@@ -1,3 +1,4 @@
+import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import {
   type LearningDeliveryActor,
@@ -82,7 +83,14 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       )
       .post(
         '/access-check',
-        ({ body }) => deps.accessCheck.execute(body.userId, body.courseRefs, body.profileId),
+        ({ body }) =>
+          deps.accessCheck.execute(body.userId, body.courseRefs, body.profileId, {
+            // O Hub consulta o Estúdio ao publicar. Reutiliza a prova de plano do editor
+            // adulto, sem estender o pacote ao Clube, a cursos ou ao perfil Kids.
+            adultTools:
+              body.profileId === undefined &&
+              body.courseRefs.includes(creativeToolAccessRef('estudio-completo', 'adult')),
+          }),
         { body: AccessCheckBody },
       )
       // Só para conta com a cerca de exclusão (409 sem ela, nada apagado): o worker

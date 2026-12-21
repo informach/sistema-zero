@@ -3,6 +3,7 @@ import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import {
   type ComponentFulfillmentReceipt,
   FAMILY_ORDER_BILLING_SOURCE,
+  FamilyAccountExtraOrderRequestSchema,
   FamilyAccountSubscribeOrderRequestSchema,
   FamilyAccountWorkshopGroupOrderRequestSchema,
   FamilyAccountWorkshopOrderRequestSchema,
@@ -16,9 +17,12 @@ import {
 } from '@sistemazero/core/commerce/family-order'
 import type {
   CourseCreditReceipt,
+  FamilyPricingQuote,
+  FamilyQuoteCoverage,
   PurchasedOfferComponent,
 } from '@sistemazero/core/family-commerce'
 import {
+  FAMILY_EXTRA_PROFILES_MAX,
   familyAnnualRenewal,
   familyQuoteLibraryScope,
   riderCycleComponent,
@@ -46,10 +50,13 @@ import {
   CreditRefusedError,
   type CreditsPort,
   DeliveryRefusedError,
+  FAMILY_EXTRA_REFUSAL_MESSAGES,
   type FamilyAuthority,
+  FamilyExtraRefusedError,
   FamilyOrderConflictError,
   FamilyOrderNotFoundError,
   FamilyOrderValidationError,
+  FamilyQuoteExpiredError,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -132,6 +139,8 @@ export const CreateWorkshopOrderInputSchema = z.strictObject({
 })
 export type CreateWorkshopOrderInput = z.input<typeof CreateWorkshopOrderInputSchema>
 type ParsedOrderInput = z.output<typeof CreateFamilyOrderInputSchema>
+/** O que a cotação de um pedido pela conta pode trazer (`no_coterm`: assinatura e biblioteca). */
+export type AccountQuoteShape = 'no_coterm' | 'extra_only'
 
 export const CourseCreditOptionsInputSchema = z.strictObject({
   accountId: uuid,
@@ -807,9 +816,68 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
     return charges.length
   }
 
+  /**
+   * O que a cotação reservada pode ser, por porta da conta (Mesa da família, lote 6). A assinatura
+   * e a biblioteca nunca levam criança extra coterminal (ela tem porta própria, com login recente e
+   * as guardas da mensalidade); a criança extra só leva crianças extras da base vigente da família,
+   * no meio que a cotação mostrou e sem passar do teto. Só vale para pedido NOVO: a repetição de um
+   * pedido conhecido sai antes, igual a qualquer outro.
+   */
+  function assertAccountQuoteShape(
+    shape: AccountQuoteShape,
+    quote: FamilyPricingQuote,
+    coverage: FamilyQuoteCoverage,
+    input: ParsedOrderInput,
+  ) {
+    if (shape === 'no_coterm') {
+      if (quote.components.some((component) => component.coTerm))
+        throw new FamilyOrderValidationError(
+          'Esta cotação é de criança extra. Inclua a criança extra pela Conta.',
+        )
+      return
+    }
+    const base = coverage.activeFamilyPlan?.base
+    if (!base)
+      throw new FamilyExtraRefusedError(
+        'FAMILY_EXTRA_BASE_NOT_CURRENT',
+        FAMILY_EXTRA_REFUSAL_MESSAGES.FAMILY_EXTRA_BASE_NOT_CURRENT,
+      )
+    const count = quote.components.length
+    if (
+      count < 1 ||
+      count > FAMILY_EXTRA_PROFILES_MAX ||
+      count !== input.acceptances.length ||
+      quote.components.some(
+        (component) =>
+          component.unit !== 'additional_profile' ||
+          component.quantity !== 1 ||
+          !component.coTerm ||
+          component.coTerm.licenseId !== base.licenseId ||
+          component.coTerm.licenseVersion !== base.licenseVersion,
+      )
+    )
+      throw new FamilyOrderValidationError('Esta cotação não é de criança extra da sua família.')
+    if (Date.parse(quote.snapshot.expiresAt) <= deps.clock().getTime())
+      throw new FamilyQuoteExpiredError()
+    if (base.extraProfiles + count > FAMILY_EXTRA_PROFILES_MAX)
+      throw new FamilyExtraRefusedError(
+        'FAMILY_EXTRA_LIMIT',
+        FAMILY_EXTRA_REFUSAL_MESSAGES.FAMILY_EXTRA_LIMIT,
+      )
+    const method = input.oneTimeMethod?.kind
+    if (
+      input.recurringCard ||
+      input.courseCredit ||
+      !method ||
+      quote.components.some((component) => !component.paymentMethods.includes(method))
+    )
+      throw new FamilyOrderValidationError('Este meio de pagamento não vale para esta cotação.')
+  }
+
   async function createOrder(
     rawInput: CreateFamilyOrderInput,
     account?: CurrentFamilyAccountAuthority,
+    shape?: AccountQuoteShape,
   ): Promise<FamilyOrderView> {
     const input = CreateFamilyOrderInputSchema.parse(rawInput)
     account?.assertAccount(input.accountId)
@@ -846,6 +914,7 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       coverage,
     })
     account?.assertCurrent()
+    if (shape) assertAccountQuoteShape(shape, quote, coverage, input)
     // Claim antigo não é um pedido financeiro já aceito. Num retry sem pedido persistido,
     // a cobertura atual ainda impede criar outra base; o replay conhecido saiu acima.
     const base = quote.components.find((item) => item.benefits.familyProfileCapacity > 0)
@@ -1356,7 +1425,44 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         throw new FamilyOrderValidationError(
           'O pedido difere do comando autorizado pela sessão atual.',
         )
-      return createOrder(input, account)
+      return createOrder(input, account, 'no_coterm')
+    },
+
+    /**
+     * A criança extra depois de assinar pela conta (Mesa da família, lote 6): só o comando que a
+     * sessão autorizou (`extra-order`), cobrança única (Pix ou cartão, sem assinatura nova nem
+     * crédito do curso) e uma cotação só de crianças extras da base vigente (`extra_only`).
+     */
+    async createExtraForAccount(
+      rawInput: CreateFamilyOrderInput,
+      account: CurrentFamilyAccountAuthority,
+      rawRequest: unknown,
+    ): Promise<FamilyOrderView> {
+      account.assertAccount(rawInput.accountId)
+      account.assertFor('extra-order', rawRequest)
+      const body = FamilyAccountExtraOrderRequestSchema.parse(rawRequest)
+      const input = CreateFamilyOrderInputSchema.parse(rawInput)
+      if (!input.payer || !input.oneTimeMethod)
+        throw new FamilyOrderValidationError('Pagador ausente.')
+      const { email: _email, ...payer } = input.payer
+      const reconstructed = FamilyAccountExtraOrderRequestSchema.parse({
+        idempotencyKey: input.idempotencyKey,
+        quoteId: input.quoteId,
+        checkoutContextId: input.checkoutContextId,
+        acceptances: input.acceptances.map(({ acceptedAt: _acceptedAt, ...item }) => item),
+        payer,
+        payment: input.oneTimeMethod,
+      })
+      if (
+        JSON.stringify(body) !== JSON.stringify(reconstructed) ||
+        input.workshopRefs.length ||
+        input.recurringCard ||
+        input.courseCredit
+      )
+        throw new FamilyOrderValidationError(
+          'O pedido difere do comando autorizado pela sessão atual.',
+        )
+      return createOrder(input, account, 'extra_only')
     },
 
     /** Webhook `payment.paid`/`subscription_period_confirmed`: `not_order` = segue o fluxo V1. */
@@ -1496,10 +1602,24 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
 
     async status(
       accountId: string,
-      orderId: string,
+      reference: string | { idempotencyKey: string; quoteId: string },
       account?: CurrentFamilyAccountAuthority,
     ): Promise<FamilyOrderView> {
       account?.assertAccount(accountId)
+      let orderId: string
+      if (typeof reference === 'string') orderId = reference
+      else {
+        if (!account) throw new FamilyOrderNotFoundError('Pedido não encontrado.')
+        const known = await deps.store.findByIdempotency(
+          accountId,
+          reference.idempotencyKey,
+          account,
+        )
+        account.assertCurrent()
+        if (!known || known.accountId !== accountId || known.quoteId !== reference.quoteId)
+          throw new FamilyOrderNotFoundError('Pedido não encontrado.')
+        orderId = known.id
+      }
       const detail = account
         ? await deps.store.detailForAccount(accountId, orderId, account)
         : await detailOrThrow(orderId)

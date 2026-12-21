@@ -9,23 +9,147 @@
       "plannedVideo": "Título: Poupar é uma ação; poupança é um produto\n\nDistinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Os títulos do Tesouro e seus objetivos\n\nRelacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a10-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Pessoa física. Depósitos de R$ 500 em 4 de abril e R$ 300 em 18 de abril. Use 0,5% ao mês e TR zero, sem retiradas. Os créditos ocorrem nos aniversários mensais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada depósito ao seu primeiro crédito.",
+                "hints": [
+                  "Em 12 de maio, apenas um dos depósitos completou o ciclo.",
+                  "Some os dois capitais e os juros. A pergunta pede o saldo.",
+                  "A data de início determina o fechamento de cada ciclo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "depois": "O que impede tratar os R$ 800 como um depósito único em 4 de abril?",
+                  "apoio": "Um depósito de R$ 200 no dia 7 completa o ciclo no dia 7 do mês seguinte. Com taxa de 0,5% no exemplo, o primeiro crédito é R$ 1.",
+                  "titulo": "Aniversário de dois depósitos",
+                  "consulta": "Pessoa física. Depósitos de R$ 500 em 4 de abril e R$ 300 em 18 de abril. Use 0,5% ao mês e TR zero, sem retiradas. Os créditos ocorrem nos aniversários mensais.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 2,50", "18 de maio", "4 de maio", "R$ 4"],
+                    "alvos": [
+                      "Primeiro aniversário",
+                      "Segundo aniversário",
+                      "Rendimento até 12 de maio"
+                    ]
+                  },
+                  "respostas": [
+                    "Um valor menor nunca rende.",
+                    "A TR depende do valor de cada depósito.",
+                    "Os dois depósitos começaram seus ciclos em datas diferentes."
+                  ],
+                  "leituras": [
+                    "Pessoa física. Depósitos de R$ 500 em 4 de abril e R$ 300 em 18 de abril. Use 0,5% ao mês e TR zero, sem retiradas. Os créditos ocorrem nos aniversários mensais. Destinos. Primeiro aniversário, Segundo aniversário, Rendimento até 12 de maio. Peças. R$ 2,50, 18 de maio, 4 de maio, R$ 4.",
+                    "Opção 1. Um valor menor nunca rende. Opção 2. A TR depende do valor de cada depósito. Opção 3. Os dois depósitos começaram seus ciclos em datas diferentes."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em 12 de maio já foram creditados R$ 4?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se ambos permanecerem até 18 de maio, qual será o saldo total com os dois créditos?",
+                    "unidade": "R$",
+                    "modelo": "Saldo = depósitos originais + primeiro crédito de cada depósito."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 19,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 80400,
+                  "variacao": "Confira a conta. Some os dois capitais e os juros. A pergunta pede o saldo.",
+                  "ajuste": "Confira o quadro. Em 12 de maio, apenas um dos depósitos completou o ciclo.",
+                  "tente": "A data de início determina o fechamento de cada ciclo.",
+                  "explanation": "Até o dia 12, apenas R$ 2,50 foram creditados. No dia 18 entram mais R$ 1,50. O saldo é R$ 804 sob as hipóteses dadas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Depois da acumulação, a simulação prevê Educa+ de R$ 800 por mês por 5 anos ou RendA+ de R$ 190 por mês por 20 anos. Some em reais de hoje sem desconto temporal.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize períodos e somas antes de comparar.",
+                "hints": [
+                  "Converta cada prazo em meses. Multiplique a prestação pelo número de pagamentos.",
+                  "Distribua a soma em 240 meses.",
+                  "Compare o calendário de recebimentos com o objetivo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "depois": "Por que igualar as somas não torna os planos equivalentes?",
+                  "apoio": "Doze parcelas de R$ 100 e seis de R$ 200 somam R$ 1.200. Para decidir qual atende uma despesa, veja em quais meses haverá pagamento.",
+                  "titulo": "Renda por prazo determinado",
+                  "consulta": "Depois da acumulação, a simulação prevê Educa+ de R$ 800 por mês por 5 anos ou RendA+ de R$ 190 por mês por 20 anos. Some em reais de hoje sem desconto temporal.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 45.600", "60", "R$ 48.000", "240"],
+                    "alvos": [
+                      "Meses de Educa+",
+                      "Meses de RendA+",
+                      "Soma de Educa+",
+                      "Soma de RendA+"
+                    ]
+                  },
+                  "respostas": [
+                    "As datas, a duração e o capital necessário podem ser diferentes.",
+                    "Os dois pagamentos duram para sempre.",
+                    "O emissor muda a cada mês."
+                  ],
+                  "leituras": [
+                    "Depois da acumulação, a simulação prevê Educa+ de R$ 800 por mês por 5 anos ou RendA+ de R$ 190 por mês por 20 anos. Some em reais de hoje sem desconto temporal. Destinos. Meses de Educa+, Meses de RendA+, Soma de Educa+, Soma de RendA+. Peças. R$ 45.600, 60, R$ 48.000, 240.",
+                    "Opção 1. As datas, a duração e o capital necessário podem ser diferentes. Opção 2. Os dois pagamentos duram para sempre. Opção 3. O emissor muda a cada mês."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual fluxo tem a maior soma?",
+                    "opcoes": ["RendA+", "Educa+", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Qual renda mensal por 20 anos igualaria a soma do Educa+?",
+                    "unidade": "R$",
+                    "modelo": "Renda mensal = total do Educa+ ÷ número de parcelas do RendA+."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 20,
+                  "inicio": [[1, 3, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 20000,
+                  "variacao": "Confira a conta. Distribua a soma em 240 meses.",
+                  "ajuste": "Confira o quadro. Converta cada prazo em meses. Multiplique a prestação pelo número de pagamentos.",
+                  "tente": "Compare o calendário de recebimentos com o objetivo.",
+                  "explanation": "O Educa+ soma R$ 48 mil e o RendA+, R$ 45.600. Com R$ 200 por 240 meses, as somas empatam. Para comparar o valor hoje, ainda faltam as datas e uma taxa de desconto."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +159,7 @@
       "title": "Poupar é uma ação; poupança é um produto",
       "objective": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +173,7 @@
       "title": "Os títulos do Tesouro e seus objetivos",
       "objective": "Relacionar emissão pública, regra de rendimento e fluxo de pagamentos dos principais títulos.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +181,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verificar datas de crédito na poupança e a duração dos pagamentos de títulos públicos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

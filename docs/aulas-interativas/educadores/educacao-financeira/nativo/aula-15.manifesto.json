@@ -25,7 +25,73 @@
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "text": "Na seção Faça você, formule uma hipótese, explore o apoio e aplique a ideia em outro caso."
+      }
+    },
+    {
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A habilidade é comparar custo total em pagamentos à vista e parcelados. Qual evidência mostra essa comparação?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Pedir a definição de pagamento parcelado</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dar como evidência apenas o tempo de resolução</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Pedir que registrem os dois totais e justifiquem a comparação</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O problema precisa incluir valor à vista, entrada e parcelas com quantidade definida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "A habilidade é comparar custo total em pagamentos à vista e parcelados. Qual evidência mostra essa comparação?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pedir a definição de pagamento parcelado"
+            },
+            {
+              "id": "b",
+              "label": "Dar como evidência apenas o tempo de resolução"
+            },
+            {
+              "id": "c",
+              "label": "Pedir que registrem os dois totais e justifiquem a comparação"
+            }
+          ],
+          "correctChoiceId": "c",
+          "explanation": "Comparar exige reconstruir os dois custos e explicar como os dados sustentam a escolha."
+        }
+      }
+    },
+    {
+      "key": "faca-voce-aplicar",
+      "content": {
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma estudante explica o que é desconto oralmente, mas omite um valor quando o anúncio tem layout carregado. Qual diagnóstico testar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Oferecer os mesmos dados em tabela rotulada e pedir a mesma justificativa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Trocar o objetivo por adição sem contexto</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Concluir pelo primeiro item que ela não compreendeu desconto</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Há uma hipótese de barreira de leitura que pode ser testada antes de mudar a meta matemática.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Uma estudante explica o que é desconto oralmente, mas omite um valor quando o anúncio tem layout carregado. Qual diagnóstico testar?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Oferecer os mesmos dados em tabela rotulada e pedir a mesma justificativa"
+            },
+            {
+              "id": "b",
+              "label": "Trocar o objetivo por adição sem contexto"
+            },
+            {
+              "id": "c",
+              "label": "Concluir pelo primeiro item que ela não compreendeu desconto"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Com a mesma pergunta e menos ruído de leitura, é possível observar a relação matemática."
+        }
       }
     }
   ],
@@ -56,6 +122,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Use a evidência do caso para escolher uma estratégia de ensino, mediação ou avaliação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
       }
     }
   ]

@@ -11,6 +11,8 @@ export interface GuardianDashboardFacts {
   badgesCount: number
   coursesInProgress: number
   coursesCompleted: number
+  /** Mesa da família: os cursos começados e não concluídos, os mais recentes primeiro (até 20). */
+  courses?: GuardianDashboardCourse[]
   submissionsCount: number
   learningTopics: LearningTopicSummary[]
   skills: ChildSkillsView
@@ -22,6 +24,13 @@ export interface GuardianDashboardFacts {
     badgesUnlocked: number
     submissionsSubmitted: number
   }
+}
+export interface GuardianDashboardCourse {
+  courseId: string
+  title: string
+  currentLesson: number
+  totalLessons: number
+  completedLessons: number
 }
 export interface GuardianDashboardReader {
   read(authorization: GuardianActionAuthorization): Promise<GuardianDashboardFacts>

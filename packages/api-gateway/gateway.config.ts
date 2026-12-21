@@ -402,6 +402,9 @@ const config: GatewayConfigInput = {
               'messaging-message-suppress',
               'messaging-intent-suppress',
               FAMILY_PAUSE_RETURN_ROUTE_ID,
+              // Mesa da família, lote 6: a família da conta e os contatos dos adultos (avisos).
+              'auth-internal-family-commerce-authority',
+              'auth-internal-users-emails',
             ],
           },
         ]
@@ -883,6 +886,58 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       audit: {},
     },
+    // Mesa da família, lote 6: a cobrança da família. Qualquer adulto atual vê a assinatura do
+    // pacote e pausa ou cancela a renovação; a família vem do Auth pela conta (o payments chama
+    // `billing_view_scope`), nunca do corpo nem da query. Literal `family-subscriptions` vence
+    // o param `/payments/my/:id`. Pausar e cancelar pedem login recente (no payments).
+    // As leituras da família pedem o Auth (escopo e contatos) por um balde agregado do consumidor
+    // `payments`: o limite por pessoa é baixo para ninguém esgotar o balde de todas as famílias.
+    {
+      id: 'payments-my-family-subscriptions',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-subscriptions',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // O histórico da família (o Família chama `/api/payments/my?scope=family`; o BFF troca pela
+      // rota própria para o limite menor valer). Literal vence o param `/payments/my/:id`.
+      id: 'payments-my-family-payments',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-payments',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'payments-my-family-subscription-cancel',
+      methods: ['DELETE'],
+      pathPattern: '/payments/my/family-subscriptions/:id',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    {
+      id: 'payments-my-family-subscription-pause',
+      methods: ['POST'],
+      pathPattern: '/payments/my/family-subscriptions/:id/pause',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
     {
       id: 'payments-my-card-config',
       methods: ['GET'],
@@ -1082,6 +1137,7 @@ const config: GatewayConfigInput = {
     ...[
       'grants/list',
       'grants',
+      'pin',
       'device',
       'redeem',
       'enter',
@@ -1403,7 +1459,13 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/auth/internal/family-commerce-authority',
       service: 'auth',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      // Mesa da família, lote 6: o payments lê `billing_view_scope` (a cobrança da família).
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
       transforms: authInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
@@ -1420,15 +1482,22 @@ const config: GatewayConfigInput = {
     },
     {
       // Proposta Família, avisos de 30 e 7 dias do plano de 12 meses: e-mail e primeiro nome de
-      // quem comprou, em lotes de até 100 contas. Só o funil, por HMAC; nunca JWT nem criança.
+      // quem comprou, em lotes de até 100 contas. Só por HMAC; nunca JWT nem criança. Desde o lote
+      // 6 da Mesa da família também o payments (os avisos de pausa e cancelamento aos adultos e o
+      // histórico da família); o limite é por consumidor e subiu para o histórico caber.
       id: 'auth-internal-users-emails',
       methods: ['POST'],
       pathPattern: '/auth/internal/users/emails',
       service: 'auth',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
       transforms: authInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'auth-jwks',
@@ -1750,6 +1819,9 @@ const config: GatewayConfigInput = {
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 6 (16/12/2026): a entrada também vai à auditoria da borda (ator real
+    // pelo `act.sub`, criança no `targetId`). O registro que a família lê é o do Auth
+    // (`support_child_views`, gravado antes da sessão sair); este é a trilha da equipe.
     {
       id: 'auth-support-child-view',
       methods: ['POST'],
@@ -1759,6 +1831,7 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      audit: {},
     },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
@@ -3223,6 +3296,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família (uma
+    // leitura por página). A mesma régua do children-stats: `read_progress` de cada perfil no Auth.
+    {
+      id: 'members-children-bands',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children-bands',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 240, windowMs: 60_000, by: 'principal' },
+    },
     // Preferência do REPORT semanal dos pais (opt-out) — mesma régua do
     // children-stats: keyada na CONTA; o BFF gateia atrás do portão de senha.
     {
@@ -3332,6 +3417,205 @@ const config: GatewayConfigInput = {
       id: 'members-guardian-lesson-drawings',
       methods: ['GET'],
       pathPattern: '/members/parents/children/:profileId/lesson-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Criações na área do responsável (16/12/2026): a aba Criações do Família lista e baixa as
+    // criações do Pinta e do Molda da criança (`read_progress`) e manda um arquivo para ela
+    // (`manage_consents`). Só a sessão do responsável: a política Kids fecha `/members/parents/*` à
+    // criança. O arquivo nunca passa pela borda (o BFF guarda no bucket; aqui vai só a chave).
+    {
+      id: 'members-guardian-creations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-download',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/:creationId/download',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-post',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-creation-drop-delete',
+      methods: ['DELETE'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops/:dropId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): a lista com os tirados
+    // (`read_progress`), trazer de volta e o nome novo (`manage_consents`). Só a sessão do
+    // responsável: a política Kids fecha `/members/parents/*` à criança.
+    {
+      id: 'members-guardian-studio-games',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/studio-games',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-studio-game-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-studio-game-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/studio-games/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): as mesmas regras dos jogos.
+    {
+      id: 'members-guardian-pinta-drawings',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-pinta-drawing-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pinta-drawing-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/pinta-drawings/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): as mesmas regras.
+    {
+      id: 'members-guardian-molda-models',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/molda-models',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-molda-model-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/molda-models/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-molda-model-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/molda-models/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As ideias do Pensa: as mesmas três rotas e a baixa do documento do quadro.
+    {
+      id: 'members-guardian-pensa-ideas',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-pensa-idea-restore',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/restore',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pensa-idea-name',
+      methods: ['PUT', 'DELETE'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/name',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-pensa-idea-download',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/pensa-ideas/:gameId/download',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -3457,6 +3741,30 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 4 (16/12/2026): a transcrição dos vídeos da aula, sob demanda (o
+    // mesmo acesso da leitura da aula) e a dúvida sobre o curso inteiro, que vira conversa nos
+    // Recados (o Members recusa a criança: a dela é o "Preciso de ajuda").
+    {
+      id: 'members-lesson-transcripts',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/lessons/:lessonId/transcripts',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-help',
+      methods: ['POST'],
+      pathPattern: '/members/courses/:slug/course-help',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     // Resolução de download de anexo (devolve a localização real do arquivo) —
     // consumida SÓ pelo servidor do community; a storageRef nunca chega ao browser.
     {
@@ -3557,6 +3865,52 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    // O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026).
+    {
+      id: 'members-course-next-step-get',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/next-step',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-next-step-put',
+      methods: ['PUT'],
+      pathPattern: '/members/courses/:slug/next-step',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 2048,
+    },
+    // Onde parei e ideia para casa (Mesa da família, lote 4, 16/12/2026): a lista da pessoa em
+    // todos os cursos (o literal `next-steps` vence o `:slug` do detalhe, como o `saved`) e o
+    // "Marcar como feita" da ideia. Mesmo perfil do próximo passo; o members decide o dono.
+    {
+      id: 'members-course-next-steps-list',
+      methods: ['GET'],
+      pathPattern: '/members/courses/next-steps',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-next-step-idea-patch',
+      methods: ['PATCH'],
+      pathPattern: '/members/courses/:slug/next-step/idea',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 1024,
     },
     {
@@ -3892,6 +4246,164 @@ const config: GatewayConfigInput = {
     // A imagem que a criança baixou do Pinta (o Meu acervo do Construtor, 11/12/2026): o Pinta
     // registra o formato e a data, e o acervo lê numa consulta só. A política Kids já deixa a criança
     // em `/members/*` (o crachá da escola não alcança); o Members aceita só o perfil da criança.
+    // "Trazer arquivo para a criança" (Criações, 16/12/2026), o lado da criança: o host do Pinta e do
+    // Molda lê os arquivos que o responsável mandou e confirma o que importou. A política Kids deixa
+    // a criança em `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-drop-ack',
+      methods: ['POST'],
+      pathPattern: '/members/creation-drops/:dropId/ack',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos jogos do Estúdio, o lado da criança (18/12/2026): o "Tirar daqui" grava a
+    // marca e o host do Estúdio lê e confirma as abertas. A política Kids deixa a criança em
+    // `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-studio-game-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/studio-game-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-studio-game-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-studio-game-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/studio-game-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos desenhos do Pinta, o lado da criança (19/12/2026): o mesmo jeito dos jogos.
+    {
+      id: 'members-pinta-drawing-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/pinta-drawing-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pinta-drawing-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/pinta-drawing-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-pinta-drawing-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/pinta-drawing-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As marcas dos modelos do Molda e das ideias do Pensa, o lado da criança (19/12/2026).
+    {
+      id: 'members-molda-model-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/molda-model-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-molda-model-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/molda-model-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-molda-model-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/molda-model-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // As ideias do Pensa: ler as marcas também apaga de vez as ideias vencidas, no Members.
+    {
+      id: 'members-pensa-idea-marks-get',
+      methods: ['GET'],
+      pathPattern: '/members/pensa-idea-marks',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-pensa-idea-marks-removed',
+      methods: ['POST'],
+      pathPattern: '/members/pensa-idea-marks/removed',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-pensa-idea-mark-resolve',
+      methods: ['POST'],
+      pathPattern: '/members/pensa-idea-marks/:markId/resolve',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-creation-exports-get',
       methods: ['GET'],
@@ -4247,6 +4759,27 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    // A lista e a exportação são privadas. O Members resolve o titular pela sessão.
+    {
+      id: 'members-certificate-list',
+      methods: ['GET'],
+      pathPattern: '/members/certificates',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-certificate-export',
+      methods: ['GET'],
+      pathPattern: '/members/certificates/:id/export',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     // Validação PÚBLICA do certificado pelo id (lido do QR — `/validar/:id`): SEM login
     // (o BFF chama server-side, sem Bearer), mas o gateway injeta o `x-internal-token`
@@ -5958,6 +6491,18 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: hubInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apaga a própria resposta (apagamento lógico;
+    // o Hub confere que é o autor e devolve a marca "Resposta apagada"). Sem corpo.
+    {
+      id: 'hub-comment-delete',
+      methods: ['DELETE'],
+      pathPattern: '/hub/comments/:id',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...communityAgreementsGatewayRoutes(hubInternalTransforms),

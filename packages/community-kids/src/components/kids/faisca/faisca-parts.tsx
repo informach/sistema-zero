@@ -34,6 +34,7 @@ export const FAISCA_PARTE_DO_MENU: Readonly<Record<string, FaiscaParte>> = {
   '/mural-dos-criadores': 'rosa',
   '/comunidade': 'rosa',
   '/perfil': 'espaco',
+  '/arquipelago': 'molda',
 }
 
 export function corDa(parte: FaiscaParte): CSSProperties {
@@ -46,16 +47,42 @@ export function FaiscaCabecalho({
   titulo,
   fala,
   extra,
+  compactoNoCelular = false,
 }: {
   titulo: string
   /** O que o Ouvir lê: o título e as escolhas da tela. */
   fala: readonly string[]
   extra?: ReactNode
+  /**
+   * No celular, tudo numa linha: o título um passo menor e o Ouvir redondo (o Aprender, canvas
+   * de 15/12/2026). A partir do `sm`, o cabeçalho de sempre.
+   */
+  compactoNoCelular?: boolean
 }) {
+  const pilula = 'fx-ouvir min-h-14 px-6 text-xl [&_svg]:size-6'
   return (
-    <header className="flex flex-wrap items-center gap-4">
-      <h1 className="sz-display text-5xl md:text-6xl">{titulo}</h1>
-      <ZappyOuvirButton textos={fala} className="fx-ouvir px-5" />
+    <header
+      className={cn(
+        'flex items-center gap-4',
+        compactoNoCelular ? 'max-sm:gap-2.5 sm:flex-wrap' : 'flex-wrap',
+      )}
+    >
+      <h1
+        className={cn(
+          'sz-display text-5xl md:text-6xl',
+          compactoNoCelular && 'max-sm:text-[2.625rem] max-sm:leading-none',
+        )}
+      >
+        {titulo}
+      </h1>
+      {compactoNoCelular ? (
+        <>
+          <ZappyOuvirButton textos={fala} compacto className="fx-ouvir sm:hidden" />
+          <ZappyOuvirButton textos={fala} className={cn(pilula, 'max-sm:hidden')} />
+        </>
+      ) : (
+        <ZappyOuvirButton textos={fala} className={pilula} />
+      )}
       {extra ? <div className="ml-auto flex items-center gap-3">{extra}</div> : null}
     </header>
   )
@@ -91,15 +118,22 @@ export function FaiscaEstrelas({
   acesas,
   total = 3,
   className = 'size-8',
+  paraGanhar = false,
 }: {
   acesas: number
   total?: number
   className?: string
+  /**
+   * As apagadas viram estrelas "para ganhar" (contorno dourado tracejado), e não o cinza que lê
+   * como "falhou". O Início da Faísca usa (15/12/2026); as outras telas seguem como eram.
+   */
+  paraGanhar?: boolean
 }) {
   return (
     <span
       role="img"
       aria-label={`${acesas} de ${total} estrelas acesas`}
+      data-para-ganhar={paraGanhar || undefined}
       className="inline-flex items-center gap-1.5"
     >
       {Array.from({ length: total }, (_, index) => (
@@ -185,6 +219,7 @@ export function FaiscaBotao({
   children,
   icone,
   branco = false,
+  amarelo = false,
   grande = false,
   parte = 'aprender',
   className,
@@ -193,6 +228,8 @@ export function FaiscaBotao({
   children: ReactNode
   icone?: ReactNode
   branco?: boolean
+  /** O amarelo da marca com tinta escura: a ação principal sobre um herói colorido. */
+  amarelo?: boolean
   grande?: boolean
   /** A cor do botão (o verde do "Continuar" é o de Aprender). */
   parte?: FaiscaParte
@@ -202,8 +239,14 @@ export function FaiscaBotao({
     <Link
       href={href}
       prefetch={false}
-      style={branco ? undefined : corDa(parte)}
-      className={cn('fx-botao', branco && 'fx-botao--branco', grande && 'fx-botao--g', className)}
+      style={branco || amarelo ? undefined : corDa(parte)}
+      className={cn(
+        'fx-botao',
+        branco && 'fx-botao--branco',
+        amarelo && 'fx-botao--amarelo',
+        grande && 'fx-botao--g',
+        className,
+      )}
     >
       {icone}
       <span className="min-w-0 break-words">{children}</span>

@@ -69,6 +69,19 @@ export function supportRoutingGatewayRoutes(transforms: Route['transforms']): Ro
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
     {
+      // Mesa da família, lote 6: o responsável cancela o pedido já entregue à equipe.
+      id: 'members-parents-child-conversation-withdraw',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/conversations/:conversationId/withdraw',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1_024,
+      audit: {},
+    },
+    {
       id: 'members-parents-child-help-requests',
       methods: ['GET'],
       pathPattern: '/members/parents/children/:profileId/help-requests',

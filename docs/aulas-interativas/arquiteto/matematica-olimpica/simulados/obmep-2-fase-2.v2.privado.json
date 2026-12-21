@@ -1,0 +1,183 @@
+{
+  "id": "obmep-2-fase-2",
+  "titulo": "OBMEP 2 · 2ª fase",
+  "band": "arquiteto",
+  "versao": 2,
+  "questoes": 6,
+  "pausas": [2, 4],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Dois descontos seguidos não se somam",
+      "aula": 11,
+      "jogo": 7,
+      "prompt": "Uma bicicleta custa 200 reais. A loja dá 20% de desconto e, para quem paga à vista, mais 10% de desconto sobre o novo preço.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quanto custa a bicicleta depois do primeiro desconto?",
+          "answer": "160",
+          "unit": "reais"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Quanto paga quem compra à vista, com os dois descontos?",
+          "answer": "144",
+          "unit": "reais"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Dois descontos seguidos, de 20% e de 10%, valem o mesmo que um só de 30%? Mostre por quê.",
+          "sampleResponse": "O que vou mostrar: Não. Os dois descontos seguidos tiram 28% do preço, não 30%.\nPor quê: Depois dos 20%, sobram 80% do preço. Os 10% saem desses 80%, e 10% de 80% são 8% do preço. O desconto todo é 20% + 8% = 28%. Isso vale para qualquer preço, porque não usei os 200 reais.\nComo conferi: Com 200 reais: paga-se 144, e 200 − 144 = 56, que são 28% de 200. Com 100 reais: 100 vira 80 e depois 72."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "tema": "Dois tipos de ingresso: o sistema e a conta que não fecha",
+      "aula": 28,
+      "jogo": 12,
+      "prompt": "No teatro, a inteira custa 30 reais e a meia, 15 reais. Toda sessão lota: são vendidos sempre 50 ingressos.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Numa sessão, foram vendidas 20 inteiras. Quanto o teatro arrecadou?",
+          "answer": "1050",
+          "unit": "reais"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Noutra sessão, o teatro arrecadou 1200 reais. Quantas meias foram vendidas?",
+          "answer": "20",
+          "unit": "meias"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Alguém anotou que uma sessão arrecadou 1000 reais. Mostre que a anotação está errada.",
+          "sampleResponse": "O que vou mostrar: Nenhuma sessão arrecada exatamente 1000 reais.\nPor quê: Com todas meias, são 750 reais. Cada meia trocada por inteira soma 15 reais. Então a sessão arrecada 750, 765, 780, …: sempre 750 mais um múltiplo de 15. Para dar 1000, faltariam 250, e 250 não é múltiplo de 15 (15 × 16 = 240 e 15 × 17 = 255).\nComo conferi: 16 inteiras dão 750 + 240 = 990 reais, e 17 dão 1005: o 1000 fica no meio. Confiro a de 16 direto: 16 × 30 + 34 × 15 = 480 + 510 = 990."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "tema": "Apertos de mão: a regra e o número que nunca aparece",
+      "aula": 3,
+      "jogo": 13,
+      "prompt": "Numa festa, cada pessoa aperta a mão de todas as outras uma vez. Cada linha da figura é um aperto de mão.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quantos apertos de mão há numa festa com 6 pessoas?",
+          "answer": "15",
+          "unit": "apertos"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Numa festa houve 45 apertos de mão. Quantas pessoas havia?",
+          "answer": "10",
+          "unit": "pessoas"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Alguma festa pode ter exatamente 50 apertos de mão? Mostre por quê.",
+          "sampleResponse": "O que vou mostrar: Não. Nenhuma festa tem exatamente 50 apertos de mão.\nPor quê: Cada pessoa aperta a mão de todas as outras, e cada aperto junta duas pessoas: o total é pessoas × (pessoas − 1) ÷ 2. Cada pessoa que chega traz apertos novos, então o total só cresce: 10 pessoas dão 45 e 11 dão 55. O 50 fica entre 45 e 55 e nunca aparece.\nComo conferi: Pela tabela: 2 → 1, 3 → 3, 4 → 6, 5 → 10, … 10 → 45, 11 → 55. E 4 pessoas dão 6 apertos, como na figura."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "tema": "Ampliar uma figura: o contorno e a área crescem diferente",
+      "aula": 15,
+      "jogo": 10,
+      "prompt": "A planta de uma sala é um retângulo de 4 cm por 3 cm. O arquiteto amplia o desenho: cada medida fica 3 vezes maior.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Qual é o perímetro do desenho ampliado?",
+          "answer": "42",
+          "unit": "cm"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Outra ampliação da mesma planta ficou com 48 cm² de área. Cada medida ficou quantas vezes maior?",
+          "answer": "2",
+          "unit": "vezes"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "O cliente diz: “as medidas triplicaram, então a área também triplicou”. Ele tem razão? Mostre por quê.",
+          "sampleResponse": "O que vou mostrar: Não. Com as medidas 3 vezes maiores, a área fica 9 vezes maior.\nPor quê: Divido a planta em quadradinhos de 1 cm. Na ampliação, cada quadradinho vira um quadrado de 3 cm por 3 cm, que tem 3 × 3 = 9 quadradinhos. Isso vale para todo quadradinho, então a área toda fica 9 vezes maior, não 3.\nComo conferi: A planta tem 4 × 3 = 12 cm². Ampliada, mede 12 cm por 9 cm: 108 cm², e 108 = 9 × 12."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "tema": "Pitágoras em escada: a diagonal da caixa e a rota pelas paredes",
+      "aula": 16,
+      "jogo": 22,
+      "prompt": "Uma caixa tem fundo de 4 cm por 3 cm e 12 cm de altura. A e B são cantos opostos: A embaixo, B no alto.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quanto mede a diagonal do fundo da caixa?",
+          "answer": "5",
+          "unit": "cm"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Qual é a distância em linha reta de A até B, por dentro da caixa?",
+          "answer": "13",
+          "unit": "cm"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Mostre que uma formiga, andando só pelas paredes, vai de A até B com menos de 14 cm.",
+          "sampleResponse": "O que vou mostrar: Há um caminho pelas paredes, de A até B, com menos de 14 cm.\nPor quê: Abro as duas paredes que a formiga usa, a de 4 cm e a de 3 cm, uma ao lado da outra: viram um retângulo de 7 cm por 12 cm, com A e B em cantos opostos. Em linha reta nesse retângulo, o caminho ao quadrado é 7 × 7 + 12 × 12 = 49 + 144 = 193. Como 14 × 14 = 196, o caminho tem menos de 14 cm.\nComo conferi: Não pode ter menos de 13 cm, a reta por dentro: 13 × 13 = 169, menor que 193. E é mais curto que subir pela aresta e cruzar a tampa: 12 + 5 = 17 cm."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "tema": "Fichas que viram de duas em duas: o que nunca muda",
+      "aula": 22,
+      "jogo": 16,
+      "prompt": "Dez fichas têm um lado azul e o outro branco. Começam todas com o azul para cima. Cada jogada vira exatamente duas fichas, quaisquer.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Depois de 3 jogadas, qual é o maior número possível de fichas brancas para cima?",
+          "answer": "6",
+          "unit": "fichas"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Depois de exatamente 4 jogadas, quantas quantidades diferentes de fichas brancas para cima são possíveis?",
+          "answer": "5"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Dá para deixar exatamente 7 fichas brancas para cima? Mostre por quê.",
+          "sampleResponse": "O que vou mostrar: Não dá: o número de fichas brancas para cima é sempre par, e 7 é ímpar.\nPor quê: No começo há 0 brancas, um número par. Cada jogada vira duas fichas: se as duas eram azuis, as brancas aumentam 2; se eram brancas, diminuem 2; se era uma de cada, uma vira branca e a outra azul, e o número fica igual. Somar 2, tirar 2 ou não mudar nunca troca um número par por um ímpar.\nComo conferi: Testei: depois de 1 jogada, 2 brancas; de 2, 0, 2 ou 4. Nunca apareceu ímpar. E 7 brancas deixariam 3 azuis, também ímpar."
+        }
+      ]
+    }
+  ]
+}

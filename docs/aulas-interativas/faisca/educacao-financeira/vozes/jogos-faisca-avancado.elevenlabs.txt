@@ -1,0 +1,1151 @@
+[warm, playful voice] Temos cinco fichas para o lanche.
+
+[warm, playful voice] Junte a maçã e o suco. Veja se as fichas dão.
+
+[warm, playful voice] Dá para pagar os dois?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque no primeiro alimento.
+
+[warm, playful voice] Foi para a cesta. Veja as fichas.
+
+[warm, playful voice] A comida voltou. As fichas também!
+
+[gentle, encouraging voice] Compare o preço dos dois com as cinco fichas da carteira.
+
+[cheerful, celebrating voice] Os dois custam sete. Faltam duas fichas!
+
+[warm, playful voice] Coloque o pão na cesta.
+
+[warm, playful voice] Na padaria, o pão custa duas fichas.
+
+[warm, playful voice] Quantas fichas sobraram?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 4
+
+[warm, playful voice] 6
+
+[warm, playful voice] Toque no primeiro alimento.
+
+[warm, playful voice] Foi para a cesta. Veja as fichas.
+
+[warm, playful voice] A comida voltou. As fichas também!
+
+[gentle, encouraging voice] Conte só as fichas que ficaram na carteira.
+
+[cheerful, celebrating voice] Você usou duas das seis. Sobraram quatro.
+
+[warm, playful voice] Monte um lanche com duas coisas e deixe duas fichas.
+
+[warm, playful voice] Guarde duas fichas para a volta.
+
+[warm, playful voice] Quanto custou o lanche?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] 7
+
+[warm, playful voice] Toque no primeiro alimento.
+
+[warm, playful voice] Foi para a cesta. Veja as fichas.
+
+[warm, playful voice] A comida voltou. As fichas também!
+
+[gentle, encouraging voice] Troque o bolo por algo mais barato. Confira a sobra.
+
+[cheerful, celebrating voice] A maçã e o suco custam cinco. Duas ficam para a volta.
+
+[warm, playful voice] A volta para casa custa duas fichas.
+
+[warm, playful voice] Separe duas fichas para a viagem.
+
+[warm, playful voice] Quantas ficaram livres?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 5
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Conte só as fichas que ficaram fora da viagem.
+
+[cheerful, celebrating voice] Duas para a volta e três livres!
+
+[warm, playful voice] Separe duas para a volta. Depois, uma para a maçã.
+
+[warm, playful voice] Hoje também tem maçã no passeio.
+
+[warm, playful voice] Quantas ficaram livres?
+
+[warm, playful voice] 4
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Olhe a carteira depois de separar os dois grupos.
+
+[cheerful, celebrating voice] Duas mais uma saíram da carteira. Ficaram três.
+
+[warm, playful voice] Separe três para a volta e duas para o pão.
+
+[warm, playful voice] A volta ficou mais cara e o pão custa duas fichas.
+
+[warm, playful voice] Quanto sobra para brincar?
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Confira o preço da volta antes de comprar o pão.
+
+[cheerful, celebrating voice] Você planejou a volta e o pão. Ainda tem duas!
+
+[warm, playful voice] Lia tem um cartão de débito. A conta está vazia.
+
+[warm, playful voice] Passe o cartão para tentar comprar o suco.
+
+[warm, playful voice] O cartão coloca dinheiro na conta?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Escolha o cartão de débito.
+
+[warm, playful voice] Agora toque no suco.
+
+[warm, playful voice] Confira se o pagamento passou.
+
+[gentle, encouraging voice] Procure alguma ficha que tenha entrado na conta.
+
+[cheerful, celebrating voice] A conta está vazia. O cartão sozinho não paga o suco.
+
+[warm, playful voice] Pague o suco com o cartão.
+
+[warm, playful voice] Entraram cinco fichas na conta de Lia.
+
+[warm, playful voice] Quanto ficou na conta?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 5
+
+[warm, playful voice] Escolha o cartão de débito.
+
+[warm, playful voice] Agora toque no suco.
+
+[warm, playful voice] Confira se o pagamento passou.
+
+[gentle, encouraging voice] Duas fichas vão para a loja. Conte as que ficam.
+
+[cheerful, celebrating voice] O cartão usou duas da conta. Agora há três.
+
+[warm, playful voice] Pague o suco e tente comprar o bolo.
+
+[warm, playful voice] Temos seis na conta. Primeiro vem o suco.
+
+[warm, playful voice] Quanto falta para o bolo?
+
+[warm, playful voice] 0
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] Escolha o cartão de débito.
+
+[warm, playful voice] Agora toque no suco.
+
+[warm, playful voice] Confira se o pagamento passou.
+
+[gentle, encouraging voice] Compare as fichas que ficaram na conta com o preço do bolo.
+
+[cheerful, celebrating voice] Restaram quatro. Falta uma para o bolo e a conta continua com quatro.
+
+[warm, playful voice] Lia já tem uma capa. Ela quer uma bola.
+
+[warm, playful voice] Descubra se Lia já guardou o preço da bola.
+
+[warm, playful voice] Ela já pode escolher a bola?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+
+[warm, playful voice] A primeira pista apareceu!
+
+[warm, playful voice] Na sua vez, abra também a outra.
+
+[gentle, encouraging voice] Veja se Lia está protegida e se guardou o suficiente.
+
+[cheerful, celebrating voice] Com a capa e as fichas guardadas, a bola já é uma opção.
+
+[warm, playful voice] Abra as pistas do material que Lia ganhou.
+
+[warm, playful voice] Lia ganhou o material de aula de presente.
+
+[warm, playful voice] Qual brinquedo pode esperar?
+
+[warm, playful voice] Pipa
+
+[warm, playful voice] Bola
+
+[warm, playful voice] Caderno
+
+[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+
+[warm, playful voice] A primeira pista apareceu!
+
+[warm, playful voice] Na sua vez, abra também a outra.
+
+[gentle, encouraging voice] Ela já tem caderno e lápis. Qual brincadeira pode ficar para depois?
+
+[cheerful, celebrating voice] A pipa e a bola podem esperar. As duas escolhas valem.
+
+[warm, playful voice] Abra as pistas da saída da escola.
+
+[warm, playful voice] Vai chover na saída e Lia está sem capa.
+
+[warm, playful voice] O que levar primeiro para ficar seca?
+
+[warm, playful voice] Bola
+
+[warm, playful voice] Pipa
+
+[warm, playful voice] Guarda-chuva
+
+[warm, playful voice] Bolo
+
+[warm, playful voice] Carrinho
+
+[warm, playful voice] Abra uma pista para descobrir o que Lia tem.
+
+[warm, playful voice] A primeira pista apareceu!
+
+[warm, playful voice] Na sua vez, abra também a outra.
+
+[gentle, encouraging voice] O caderno já está na mochila. O que cobre a cabeça?
+
+[cheerful, celebrating voice] O guarda-chuva protege da chuva. O brinquedo pode esperar.
+
+[warm, playful voice] O mesmo suco tem duas etiquetas.
+
+[warm, playful voice] Inclua a entrega nas duas barracas.
+
+[warm, playful voice] Onde fica mais barato?
+
+[warm, playful voice] A
+
+[warm, playful voice] B
+
+[warm, playful voice] Toque na primeira barraca.
+
+[warm, playful voice] A entrega entrou no total.
+
+[warm, playful voice] Desfaça e veja só a etiqueta.
+
+[gentle, encouraging voice] Some a entrega ao preço em cada barraca.
+
+[cheerful, celebrating voice] Com a entrega, são cinco em A e quatro em B.
+
+[warm, playful voice] Veja as duas contas completas.
+
+[warm, playful voice] Os dois preços mudaram. Confira a entrega.
+
+[warm, playful voice] Quanto custa em A e quanto custa em B?
+
+[warm, playful voice] 4 e 5
+
+[warm, playful voice] 6 e 5
+
+[warm, playful voice] 6 e 7
+
+[warm, playful voice] Toque na primeira barraca.
+
+[warm, playful voice] A entrega entrou no total.
+
+[warm, playful voice] Desfaça e veja só a etiqueta.
+
+[gentle, encouraging voice] Em A, junte duas ao preço. Em B, a entrega já está incluída.
+
+[cheerful, celebrating voice] A cobra seis no total. B cobra cinco.
+
+[warm, playful voice] Compare os totais com a entrega.
+
+[warm, playful voice] Agora as duas barracas cobram a entrega.
+
+[warm, playful voice] Onde o pedido custa cinco fichas?
+
+[warm, playful voice] Só A
+
+[warm, playful voice] Só B
+
+[warm, playful voice] Nenhuma
+
+[warm, playful voice] As duas
+
+[warm, playful voice] Falta o preço
+
+[warm, playful voice] Toque na primeira barraca.
+
+[warm, playful voice] A entrega entrou no total.
+
+[warm, playful voice] Desfaça e veja só a etiqueta.
+
+[gentle, encouraging voice] Olhe se alguma conta passa de cinco.
+
+[cheerful, celebrating voice] As duas custam cinco. Você pode escolher qualquer uma.
+
+[warm, playful voice] Hoje só precisamos de uma maçã.
+
+[warm, playful voice] Monte um pedido em cada barraca.
+
+[warm, playful voice] Qual pedido custa menos?
+
+[warm, playful voice] A
+
+[warm, playful voice] B
+
+[warm, playful voice] Toque na barraca para pôr um pacote no pedido.
+
+[warm, playful voice] Veja as maçãs. Toque no menos para tirar.
+
+[warm, playful voice] O pacote saiu. A entrega também.
+
+[gentle, encouraging voice] Em A, o pacote vem com duas. Em B, dá para levar uma.
+
+[cheerful, celebrating voice] Uma maçã em B custa quatro. O pacote de A com entrega custa oito.
+
+[warm, playful voice] Peça três maçãs em cada lugar. Pode sobrar uma.
+
+[warm, playful voice] Agora são três crianças. Uma maçã para cada uma.
+
+[warm, playful voice] Qual pedido custa menos?
+
+[warm, playful voice] A
+
+[warm, playful voice] B
+
+[warm, playful voice] Toque na barraca para pôr um pacote no pedido.
+
+[warm, playful voice] Veja as maçãs. Toque no menos para tirar.
+
+[warm, playful voice] O pacote saiu. A entrega também.
+
+[gentle, encouraging voice] Compare as fileiras de fichas. A entrega entra uma vez só.
+
+[cheerful, celebrating voice] Três em B custam doze. Quatro em A custam catorze, e sobra uma.
+
+[warm, playful voice] Compare os dois pedidos para quatro crianças.
+
+[warm, playful voice] Chegou mais uma criança. São quatro maçãs!
+
+[warm, playful voice] Quantas fichas custa o pedido mais barato?
+
+[warm, playful voice] 8
+
+[warm, playful voice] 10
+
+[warm, playful voice] 12
+
+[warm, playful voice] 14
+
+[warm, playful voice] 16
+
+[warm, playful voice] Toque na barraca para pôr um pacote no pedido.
+
+[warm, playful voice] Veja as maçãs. Toque no menos para tirar.
+
+[warm, playful voice] O pacote saiu. A entrega também.
+
+[gentle, encouraging voice] Em A, dois pacotes já dão quatro maçãs. Junte a entrega uma vez.
+
+[cheerful, celebrating voice] Desta vez A ganha. Catorze fichas em vez de dezesseis.
+
+[warm, playful voice] Já temos quatro fichas para a bola.
+
+[warm, playful voice] Guarde um cartão de duas fichas.
+
+[warm, playful voice] Já chegou a seis?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Veja os espaços vazios.
+
+[warm, playful voice] Um cartão colocou duas fichas.
+
+[warm, playful voice] Desfaça para tirar as duas.
+
+[gentle, encouraging voice] Procure algum espaço vazio na fileira da bola.
+
+[cheerful, celebrating voice] Quatro mais duas! A bola já cabe no plano.
+
+[warm, playful voice] Complete a fileira com cartões de duas fichas.
+
+[warm, playful voice] A bola maior custa oito. Já há quatro.
+
+[warm, playful voice] Quantos cartões você usou?
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 4
+
+[warm, playful voice] Veja os espaços vazios.
+
+[warm, playful voice] Um cartão colocou duas fichas.
+
+[warm, playful voice] Desfaça para tirar as duas.
+
+[gentle, encouraging voice] Cada cartão cobre dois espaços. Conte os cartões novos.
+
+[cheerful, celebrating voice] Dois cartões trouxeram quatro fichas. Agora há oito.
+
+[warm, playful voice] Complete o pote, duas fichas por vez.
+
+[warm, playful voice] Duas já estão no pote. A meta continua oito.
+
+[warm, playful voice] Quantos cartões de duas você usou?
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] Veja os espaços vazios.
+
+[warm, playful voice] Um cartão colocou duas fichas.
+
+[warm, playful voice] Desfaça para tirar as duas.
+
+[gentle, encouraging voice] Deixe as duas primeiras no pote. Conte só os cartões que chegaram.
+
+[cheerful, celebrating voice] Três cartões de duas fichas completaram a meta.
+
+[warm, playful voice] Amanhã tem passeio. Vamos guardar um pouco?
+
+[warm, playful voice] Guarde duas fichas no cofrinho.
+
+[warm, playful voice] Quantas fichas sobraram para hoje?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 4
+
+[warm, playful voice] 0
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Confira as fichas que estão fora do porquinho.
+
+[cheerful, celebrating voice] Você guardou duas para depois e deixou duas para hoje.
+
+[warm, playful voice] Toque no relógio. Depois, abra a caixa.
+
+[warm, playful voice] Tem quatro na caixa. Nada entra e nada sai.
+
+[warm, playful voice] Quantas há agora?
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] Olhe a caixa antes.
+
+[warm, playful voice] A rodada passou. Abra a caixa.
+
+[warm, playful voice] Agora conte o que ficou.
+
+[gentle, encouraging voice] O tempo passou. Alguma ficha entrou ou saiu?
+
+[cheerful, celebrating voice] As quatro continuam lá. Nesta caixa não há rendimento.
+
+[warm, playful voice] Guarde as duas e abra a caixa depois.
+
+[warm, playful voice] Lia trouxe mais duas fichas para a caixa.
+
+[warm, playful voice] Quantas ficaram na caixa?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] 6
+
+[warm, playful voice] Veja as quatro fichas da caixa.
+
+[warm, playful voice] Lia colocou mais duas. Toque na caixa.
+
+[warm, playful voice] Agora veja o que entrou.
+
+[gentle, encouraging voice] Conte as quatro de antes e as duas que Lia colocou.
+
+[cheerful, celebrating voice] Agora são seis. A diferença veio das duas que Lia guardou.
+
+[warm, playful voice] Há sete fichas. A bola custa duas.
+
+[warm, playful voice] Use quatro no suco e guarde duas no porquinho.
+
+[warm, playful voice] Dá para comprar a bola sem mexer no cofrinho?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Conte as livres sem mexer no que foi guardado.
+
+[cheerful, celebrating voice] Só ficou uma livre. Falta uma para a bola.
+
+[warm, playful voice] Use quatro no suco e guarde duas para depois.
+
+[warm, playful voice] Desta vez temos oito. A bola ainda custa duas.
+
+[warm, playful voice] Agora a bola de duas cabe?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Veja o que mudou na carteira com uma ficha a mais.
+
+[cheerful, celebrating voice] Agora sobraram duas livres. Dá para pagar a bola!
+
+[warm, playful voice] Use três no pão e guarde duas para amanhã.
+
+[warm, playful voice] O pão custa três. O cofrinho precisa de duas.
+
+[warm, playful voice] Qual é o maior preço que ainda cabe?
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] As duas do cofrinho são para depois. Olhe só as livres.
+
+[cheerful, celebrating voice] Você pode gastar até três sem abrir o porquinho.
+
+[warm, playful voice] A caixa B devolve mais. A festa é na rodada dois.
+
+[warm, playful voice] Teste as duas caixas até a festa.
+
+[warm, playful voice] Por que a caixa B não serve para a festa?
+
+[warm, playful voice] Abre tarde
+
+[warm, playful voice] Tem poucas fichas
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] Compare a bandeira da festa com a hora de abrir B.
+
+[cheerful, celebrating voice] B dá mais fichas, mas só abre depois da festa.
+
+[warm, playful voice] Teste outra vez. Quais abrem até a festa?
+
+[warm, playful voice] A festa mudou para a rodada cinco.
+
+[warm, playful voice] Quais chegam a tempo?
+
+[warm, playful voice] Só A
+
+[warm, playful voice] Só B
+
+[warm, playful voice] As duas
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] A festa mudou. Veja se a caixa B ainda está fechada na festa.
+
+[cheerful, celebrating voice] Na quinta rodada as duas já abriram. O prazo agora serve para ambas.
+
+[warm, playful voice] Veja os prazos e as fichas das caixas.
+
+[warm, playful voice] A festa será na quarta rodada.
+
+[warm, playful voice] Qual caixa dá mais fichas até a festa?
+
+[warm, playful voice] Caixa A
+
+[warm, playful voice] Caixa B
+
+[warm, playful voice] Empate
+
+[warm, playful voice] Nenhuma
+
+[warm, playful voice] Falta o valor
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] Pode abrir no dia da festa. Compare as duas quantidades.
+
+[cheerful, celebrating voice] B abre na hora da festa e libera sete. A libera cinco.
+
+[warm, playful voice] Uma caixa abre hoje. Outra, daqui a três rodadas.
+
+[warm, playful voice] Teste as duas caixas para a quarta rodada.
+
+[warm, playful voice] Só o prazo mostra qual é melhor?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] Se as duas abrem a tempo, o que mais você gostaria de saber?
+
+[cheerful, celebrating voice] As duas abrem a tempo. Falta saber quanto cada uma devolve.
+
+[warm, playful voice] Confira quais abrem até a segunda rodada.
+
+[warm, playful voice] Agora precisamos das fichas na segunda rodada.
+
+[warm, playful voice] Qual abre a tempo?
+
+[warm, playful voice] A
+
+[warm, playful voice] B
+
+[warm, playful voice] As duas
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] A caixa de hoje já está aberta. Quando a outra abre?
+
+[cheerful, celebrating voice] A já está aberta. B só abre na terceira rodada.
+
+[warm, playful voice] Teste as caixas para a segunda rodada.
+
+[warm, playful voice] A caixa de hoje tem quatro. A outra tem seis.
+
+[warm, playful voice] Quantas fichas estão livres nessa rodada?
+
+[warm, playful voice] 0
+
+[warm, playful voice] 2
+
+[warm, playful voice] 4
+
+[warm, playful voice] 6
+
+[warm, playful voice] 10
+
+[warm, playful voice] Encontre a bandeira da festa.
+
+[warm, playful voice] A marca azul mostra quando a caixa abre.
+
+[warm, playful voice] Na sua vez, compare as duas caixas.
+
+[gentle, encouraging voice] As fichas da caixa fechada ainda não podem sair.
+
+[cheerful, celebrating voice] Só as quatro de A estão livres. As seis de B precisam esperar.
+
+[warm, playful voice] Dois empréstimos começam com quatro fichas cada.
+
+[warm, playful voice] Abra os cartões dos dois combinados.
+
+[warm, playful voice] O que muda de um empréstimo para o outro?
+
+[warm, playful voice] A data
+
+[warm, playful voice] O valor inicial
+
+[warm, playful voice] Toque no primeiro papel.
+
+[warm, playful voice] Aqui está a data de devolução.
+
+[warm, playful voice] Na sua vez, confira os dois prazos.
+
+[gentle, encouraging voice] Os dois começam com quatro. Compare os calendários.
+
+[cheerful, celebrating voice] As datas de devolução são diferentes. É preciso conferir o prazo.
+
+[warm, playful voice] Compare as duas datas de devolução.
+
+[warm, playful voice] As fichas fazem falta na terceira rodada.
+
+[warm, playful voice] Quem promete devolver a tempo?
+
+[warm, playful voice] A
+
+[warm, playful voice] B
+
+[warm, playful voice] Os dois
+
+[warm, playful voice] Toque no primeiro papel.
+
+[warm, playful voice] Aqui está a data de devolução.
+
+[warm, playful voice] Na sua vez, confira os dois prazos.
+
+[gentle, encouraging voice] Veja qual data fica antes da bandeira.
+
+[cheerful, celebrating voice] A prevê devolver na segunda rodada. B só na quarta.
+
+[warm, playful voice] Confira quanto volta e quando.
+
+[warm, playful voice] Agora dá para esperar até a quarta rodada.
+
+[warm, playful voice] Qual promete devolver mais até a quarta rodada?
+
+[warm, playful voice] Papel A
+
+[warm, playful voice] Papel B
+
+[warm, playful voice] Empate
+
+[warm, playful voice] Nenhum
+
+[warm, playful voice] Falta a data
+
+[warm, playful voice] Toque no primeiro papel.
+
+[warm, playful voice] Aqui está a data de devolução.
+
+[warm, playful voice] Na sua vez, confira os dois prazos.
+
+[gentle, encouraging voice] A data da própria festa também vale. Veja os totais.
+
+[cheerful, celebrating voice] Os dois prazos servem. B combina devolver seis em vez de cinco.
+
+[warm, playful voice] Lia emprestou fichas ao governo num título público.
+
+[warm, playful voice] Siga a seta do título e veja quem recebeu.
+
+[warm, playful voice] É igual a guardar na caixa de casa?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque na ficha de Lia.
+
+[warm, playful voice] A ficha está pronta. Siga a seta.
+
+[warm, playful voice] Veja onde a ficha chegou.
+
+[gentle, encouraging voice] Veja onde a ficha foi parar. Quem combinou devolver?
+
+[cheerful, celebrating voice] O governo recebeu o empréstimo e combinou devolver.
+
+[warm, playful voice] Leve a ficha a quem pediu desta vez.
+
+[warm, playful voice] Antes era o governo. Agora é o banco que pede emprestado.
+
+[warm, playful voice] Quem deve devolver agora?
+
+[warm, playful voice] Governo
+
+[warm, playful voice] Banco
+
+[warm, playful voice] Lia
+
+[warm, playful voice] Toque na ficha de Lia.
+
+[warm, playful voice] A ficha está pronta. Siga a seta.
+
+[warm, playful voice] Veja onde a ficha chegou.
+
+[gentle, encouraging voice] Siga o novo pedido. Quem ficou com a ficha de Lia?
+
+[cheerful, celebrating voice] O banco recebeu. Mudou quem precisa devolver.
+
+[warm, playful voice] Mostre quem recebe no novo combinado.
+
+[warm, playful voice] Lia trocou o empréstimo ao banco por um título público.
+
+[warm, playful voice] Quem deve devolver as fichas a Lia?
+
+[warm, playful voice] Lia
+
+[warm, playful voice] Loja
+
+[warm, playful voice] Banco
+
+[warm, playful voice] Governo
+
+[warm, playful voice] Ninguém
+
+[warm, playful voice] Toque na ficha de Lia.
+
+[warm, playful voice] A ficha está pronta. Siga a seta.
+
+[warm, playful voice] Veja onde a ficha chegou.
+
+[gentle, encouraging voice] Num título público, siga a seta até o prédio do governo.
+
+[cheerful, celebrating voice] Quem recebe pelo título público é o governo. Ele combina a devolução.
+
+[warm, playful voice] Uma ação é um pedacinho de uma empresa.
+
+[warm, playful voice] Teste dois caminhos para a ação de cinco.
+
+[warm, playful voice] Dá para prometer que sempre sobe?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque para ver a primeira fileira.
+
+[warm, playful voice] Compare com o começo.
+
+[warm, playful voice] Na sua vez, explore os dois caminhos.
+
+[gentle, encouraging voice] Olhe o caminho que termina abaixo de cinco.
+
+[cheerful, celebrating voice] Ela pode valer quatro ou seis. Subir não é certeza.
+
+[warm, playful voice] Veja o preço de hoje e teste o que pode vir depois.
+
+[warm, playful voice] Ontem valia cinco. Hoje a ação vale seis.
+
+[warm, playful voice] Subiu hoje. Vai subir de novo com certeza?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque para ver a primeira fileira.
+
+[warm, playful voice] Compare com o começo.
+
+[warm, playful voice] Na sua vez, explore os dois caminhos.
+
+[gentle, encouraging voice] O que já aconteceu é diferente do que ainda pode acontecer.
+
+[cheerful, celebrating voice] Subiu uma ficha hoje. Depois o preço pode cair.
+
+[warm, playful voice] Compare as duas chegadas.
+
+[warm, playful voice] O cartão de seis tem dois caminhos possíveis.
+
+[warm, playful voice] Quantas fichas há na fileira menor?
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] 6
+
+[warm, playful voice] 7
+
+[warm, playful voice] Toque para ver a primeira fileira.
+
+[warm, playful voice] Compare com o começo.
+
+[warm, playful voice] Na sua vez, explore os dois caminhos.
+
+[gentle, encouraging voice] Procure a fileira que ficou mais curta.
+
+[cheerful, celebrating voice] De seis para três, perdeu três de valor. Sete era outra possibilidade.
+
+[warm, playful voice] Na bolsa, Lia compra uma ação de Léo.
+
+[warm, playful voice] Faça a troca e veja o novo preço.
+
+[warm, playful voice] A bolsa impede que o preço caia?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Veja quem tem a ação e quem tem as fichas.
+
+[warm, playful voice] Olhe a troca. A ação foi para Lia.
+
+[warm, playful voice] Na sua vez, descubra o novo preço.
+
+[gentle, encouraging voice] Veja o que aconteceu depois da troca por cinco.
+
+[cheerful, celebrating voice] A bolsa organiza a troca. O preço ainda pode cair.
+
+[warm, playful voice] Troque a ação e confira a nova etiqueta.
+
+[warm, playful voice] Léo vendeu por seis. O preço caiu depois.
+
+[warm, playful voice] O que mudou de valor?
+
+[warm, playful voice] A bolsa
+
+[warm, playful voice] A ação
+
+[warm, playful voice] Veja quem tem a ação e quem tem as fichas.
+
+[warm, playful voice] Olhe a troca. A ação foi para Lia.
+
+[warm, playful voice] Na sua vez, descubra o novo preço.
+
+[gentle, encouraging voice] A bolsa é o lugar da troca. Veja quem ganhou a nova etiqueta.
+
+[cheerful, celebrating voice] A ação passou de seis para quatro. A bolsa continua sendo o lugar da troca.
+
+[warm, playful voice] Faça a troca e abra a nova etiqueta.
+
+[warm, playful voice] Lia pagou cinco. Depois apareceu outro preço.
+
+[warm, playful voice] Se vendesse por três, quantas fichas perderia?
+
+[warm, playful voice] 0
+
+[warm, playful voice] 1
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 5
+
+[warm, playful voice] Veja quem tem a ação e quem tem as fichas.
+
+[warm, playful voice] Olhe a troca. A ação foi para Lia.
+
+[warm, playful voice] Na sua vez, descubra o novo preço.
+
+[gentle, encouraging voice] Compare o que Lia pagou com o que receberia agora.
+
+[cheerful, celebrating voice] Pagou cinco. Receberia três. A diferença é de duas fichas.
+
+[warm, playful voice] Emprestar tem um combinado. Participar é virar sócio.
+
+[warm, playful voice] Teste os dois caminhos da participação.
+
+[warm, playful voice] Se chegou a seis, o que dá para dizer?
+
+[warm, playful voice] Sempre sobe
+
+[warm, playful voice] Subiu dessa vez
+
+[warm, playful voice] Toque para ver a primeira fileira.
+
+[warm, playful voice] Compare com o começo.
+
+[warm, playful voice] Na sua vez, explore os dois caminhos.
+
+[gentle, encouraging voice] Veja se o outro caminho de cinco também subiu.
+
+[cheerful, celebrating voice] Só subiu naquele caminho. O preço da participação pode cair.
+
+[warm, playful voice] Compare o caminho de três e o de sete.
+
+[warm, playful voice] Agora a participação começa com seis.
+
+[warm, playful voice] Chegar a sete garante sete depois?
+
+[warm, playful voice] Sim
+
+[warm, playful voice] Não
+
+[warm, playful voice] Toque para ver a primeira fileira.
+
+[warm, playful voice] Compare com o começo.
+
+[warm, playful voice] Na sua vez, explore os dois caminhos.
+
+[gentle, encouraging voice] O caminho que cai mostra que o valor pode mudar.
+
+[cheerful, celebrating voice] Sete foi um resultado possível. Não é uma promessa de devolução.
+
+[warm, playful voice] Veja o valor combinado e os dois caminhos da ação.
+
+[warm, playful voice] Lia pode emprestar quatro ou comprar uma participação.
+
+[warm, playful voice] Quem emprestou espera receber quantas fichas?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] 6
+
+[warm, playful voice] Toque no papel do empréstimo.
+
+[warm, playful voice] Veja o que foi combinado.
+
+[warm, playful voice] Na ação, veja duas possibilidades.
+
+[gentle, encouraging voice] Procure o papel do empréstimo. A ação tem dois caminhos.
+
+[cheerful, celebrating voice] O empréstimo prevê cinco. Na ação, dois e seis são possibilidades.
+
+[warm, playful voice] O baú esconde um convite para o parque!
+
+[warm, playful voice] Leve duas coisas e deixe uma ficha para a volta.
+
+[warm, playful voice] Quanto gastou no lanche?
+
+[warm, playful voice] 4
+
+[warm, playful voice] 5
+
+[warm, playful voice] 6
+
+[warm, playful voice] Toque no primeiro alimento.
+
+[warm, playful voice] Foi para a cesta. Veja as fichas.
+
+[warm, playful voice] A comida voltou. As fichas também!
+
+[gentle, encouraging voice] Experimente tirar o suco e levar o pão.
+
+[cheerful, celebrating voice] Maçã e pão custam cinco. Uma ficha garante a volta!
+
+[warm, playful voice] Separe três para a viagem e três para amanhã.
+
+[warm, playful voice] A volta ficou mais cara. Também queremos guardar para amanhã.
+
+[warm, playful voice] Quantas pode usar no lanche?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 5
+
+[warm, playful voice] Toque para guardar uma ficha.
+
+[warm, playful voice] A ficha chegou. Toque em tirar uma.
+
+[warm, playful voice] Ela voltou para a carteira.
+
+[gentle, encouraging voice] Deixe os dois grupos protegidos e olhe a carteira.
+
+[cheerful, celebrating voice] Duas livres para o lanche. O passeio e a reserva estão garantidos!
+
+[warm, playful voice] Teste as caixas. Depois, separe duas para a volta.
+
+[warm, playful voice] A festa é na segunda rodada. A volta custa duas.
+
+[warm, playful voice] Se guardar duas para a volta, quanto fica para a festa?
+
+[warm, playful voice] 2
+
+[warm, playful voice] 3
+
+[warm, playful voice] 4
+
+[warm, playful voice] 6
+
+[warm, playful voice] 8
+
+[warm, playful voice] Veja a bandeira. A festa tem hora.
+
+[warm, playful voice] Teste uma caixa de cada vez.
+
+[warm, playful voice] Depois, toque no carro para separar a volta.
+
+[gentle, encouraging voice] Só a caixa que abre a tempo pode pagar a volta. Separe duas.
+
+[cheerful, celebrating voice] Você contou o prazo e guardou a volta. Quatro para a festa!

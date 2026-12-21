@@ -1,0 +1,102 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { normalizeAssetName } from '../core/projectConfig'
+import type { PintaDrawingMarks } from '../core/types'
+import { uniqueName } from './importPlan'
+
+/**
+ * O que a galeria precisa para aplicar as marcas (só leitura do que existe e as duas gravações).
+ * Passada pela `GalleryScreen` (a galeria do Pinta, sem importar o store aqui).
+ */
+export interface DrawingMarksGallery {
+  /** Os desenhos deste aparelho (id e nome). */
+  drawings(): readonly { id: string; name: string }[]
+  /** Apaga de vez. `false` = não deu (um mapa usa, ou o armazenamento recusou). */
+  remove(id: string): Promise<boolean>
+  /** Renomeia como dono. `false` = não deu. */
+  rename(id: string, name: string): Promise<boolean>
+}
+
+const VAZIO: ReadonlySet<string> = new Set()
+
+/**
+ * As marcas dos desenhos (galeria do Pinta da Faísca, 19/12/2026), o molde do `useStudioGameMarks`
+ * do Estúdio: lê UMA vez por galeria montada, depois da primeira leitura; esconde os tirados (em
+ * toda faixa), apaga de vez os vencidos que estão neste aparelho pelo relógio do SERVIDOR e aplica
+ * os nomes novos (com o número, se o nome já é de outro desenho). O `remove` grava a marca e só
+ * então esconde.
+ */
+export function usePintaDrawingMarks(
+  adapter: PintaDrawingMarks | undefined,
+  loaded: boolean,
+  gallery: DrawingMarksGallery,
+) {
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(VAZIO)
+  const galleryRef = useRef(gallery)
+  galleryRef.current = gallery
+  const ready = adapter !== undefined && loaded
+
+  useEffect(() => {
+    if (!ready || !adapter) return
+    let alive = true
+    void (async () => {
+      let marks: Awaited<ReturnType<PintaDrawingMarks['list']>>
+      try {
+        marks = await adapter.list()
+      } catch {
+        return
+      }
+      if (!alive) return
+      setHidden(new Set(marks.removed.map((mark) => mark.itemId)))
+      const here = new Map(galleryRef.current.drawings().map((d) => [d.id, d.name]))
+      // Nunca o relógio do aparelho para uma exclusão definitiva (sem `checkedAt`, só esconde).
+      const now = Date.parse(marks.checkedAt ?? '')
+      const expired = marks.removed.filter(
+        (mark) => here.has(mark.itemId) && Date.parse(mark.expiresAt) <= now,
+      )
+      for (const mark of expired) {
+        if (!alive) return
+        try {
+          if (!(await galleryRef.current.remove(mark.itemId))) continue
+          await adapter.resolve(mark.id, 'deleted')
+        } catch {
+          // Fica para a próxima vez (o desenho segue escondido).
+        }
+      }
+      for (const mark of marks.renames) {
+        if (!alive) return
+        const current = here.get(mark.itemId)
+        const target = normalizeAssetName(mark.name)
+        if (current === undefined || !target) continue
+        try {
+          if (current !== target) {
+            const taken = new Set(
+              galleryRef.current
+                .drawings()
+                .filter((d) => d.id !== mark.itemId)
+                .map((d) => d.name),
+            )
+            const name = uniqueName(target, taken)
+            if (!name || !(await galleryRef.current.rename(mark.itemId, name))) continue
+          }
+          await adapter.resolve(mark.id, 'applied')
+        } catch {
+          // O nome novo continua esperando.
+        }
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [ready, adapter])
+
+  const remove = useCallback(
+    async (itemId: string, name: string) => {
+      if (!adapter) return
+      await adapter.remove(itemId, name)
+      setHidden((current) => new Set(current).add(itemId))
+    },
+    [adapter],
+  )
+
+  return { hidden, remove: adapter ? remove : null }
+}

@@ -7,6 +7,7 @@
 import { TRANSPARENT_INDEX } from '../core/palette'
 import type { PintaBitmap } from '../core/project'
 import { cloneBitmap, type Vec2 } from './bitmap'
+import { rotate90 } from './ops'
 
 export interface SelectionRect {
   x: number
@@ -126,4 +127,28 @@ export function stampSelection(bitmap: PintaBitmap, floating: FloatingSelection)
     }
   }
   return next
+}
+
+/**
+ * Gira o pedaço flutuante um quarto de volta (horário) em volta do próprio centro: o pedaço que não
+ * é quadrado troca largura e altura. O resultado fica PRESO dentro do quadro (`frameWidth` x
+ * `frameHeight`): o canto é empurrado para dentro quando o giro passaria da borda. `null` quando o
+ * pedaço girado não cabe no quadro de jeito nenhum (mais largo ou mais alto que ele).
+ */
+export function rotateFloatingInside(
+  floating: FloatingSelection,
+  frameWidth: number,
+  frameHeight: number,
+): FloatingSelection | null {
+  const { width, height } = floating.bitmap
+  // Girado, a largura vira a altura e vice-versa.
+  if (height > frameWidth || width > frameHeight) return null
+  const turned = rotate90(floating.bitmap)
+  const x = floating.x + Math.floor((width - height) / 2)
+  const y = floating.y + Math.floor((height - width) / 2)
+  return {
+    bitmap: turned,
+    x: Math.min(Math.max(x, 0), frameWidth - turned.width),
+    y: Math.min(Math.max(y, 0), frameHeight - turned.height),
+  }
 }

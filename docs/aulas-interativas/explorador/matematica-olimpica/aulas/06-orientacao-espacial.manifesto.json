@@ -29,45 +29,84 @@
       "plannedVideo": "Título: Mapas e instruções\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 6."
     },
     {
-      "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 4 passos para a direita e 2 para cima. 4 mais 2 é igual a 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve a Debinha até a estrela. Um passo de cada vez.",
+                "hints": [
+                  "Ande para a direita até ficar embaixo da estrela. Depois suba.",
+                  "Conte os números do caminho."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_direita",
+                  "momento": 1,
+                  "colunas": 6,
+                  "linhas": 4,
+                  "direita": 4,
+                  "cima": 2,
+                  "cartas": [4, 6, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_direita",
+                  "resposta": 6,
+                  "whys": [
+                    {
+                      "value": 4,
+                      "text": "4 é só para a direita. Conte os para cima também."
+                    },
+                    {
+                      "value": 8,
+                      "text": "8 é demais. Conte os números do caminho."
+                    }
+                  ],
+                  "explanation": "Isso! 4 para a direita e 2 para cima: 6 passos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a direita da página pode ser diferente da direita de quem está andando.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O Dedé está de frente para nós. Ele vai virar para a direita DELE. Para onde ele vai?",
+                "hints": [
+                  "Imagine que você é o Dedé. Olhe para onde ele olha.",
+                  "Ele vira para um lado: não segue reto."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_direita",
+                  "momento": 2,
+                  "pedidos": ["frente", "costas"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_direita",
+                  "explanation": "Isso! A direita dele depende de para onde ele olha."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "16.0"
-              },
-              {
-                "id": "b",
-                "label": "17.0"
-              },
-              {
-                "id": "c",
-                "label": "18.0"
-              },
-              {
-                "id": "d",
-                "label": "19.0"
-              },
-              {
-                "id": "e",
-                "label": "15.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
-          }
-        ]
-      }
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-orientacao-espacial.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +195,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar localizar, girar e mudar de perspectiva, conferindo condições e resultado.",
@@ -168,20 +221,7 @@
         "version": 1,
         "blockIds": ["video-6-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

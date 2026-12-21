@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-construtor-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-construtor-intermediario",
     "title": "Matemática · Construtor · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.cubos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 46",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -293,7 +293,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.cubos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 47",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -316,7 +316,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -596,7 +596,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.cubos.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 48",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -619,7 +619,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -923,7 +923,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.transformacoes.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 49",
         "description": "Resolver, conferir e explicar uma relação de transformacoes.",
@@ -946,7 +946,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 12 · Uma volta e mais um pouco. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1076,7 +1076,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.transformacoes.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 50",
         "description": "Resolver, conferir e explicar uma relação de transformacoes.",
@@ -1099,7 +1099,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 12 · Uma volta e mais um pouco. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1229,7 +1229,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.transformacoes.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 51",
         "description": "Resolver, conferir e explicar uma relação de transformacoes.",
@@ -1252,7 +1252,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 12 · Uma volta e mais um pouco. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1382,7 +1382,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.transformacoes.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 52",
         "description": "Resolver, conferir e explicar uma relação de transformacoes.",
@@ -1405,7 +1405,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 12 · Uma volta e mais um pouco. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1535,7 +1535,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.conjuntos.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 53",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1558,7 +1558,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1688,7 +1688,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.conjuntos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 54",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1711,7 +1711,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1841,7 +1841,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.conjuntos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 55",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1864,7 +1864,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1994,7 +1994,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.conjuntos.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 56",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -2017,7 +2017,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2147,7 +2147,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.contagem.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 57",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2170,7 +2170,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 4 · A fábrica de pares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2412,7 +2412,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.contagem.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 58",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2435,7 +2435,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 4 · A fábrica de pares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2653,7 +2653,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.contagem.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 59",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2676,7 +2676,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 4 · A fábrica de pares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2950,7 +2950,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.contagem.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 60",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2973,7 +2973,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 4 · A fábrica de pares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3319,7 +3319,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.caminhos.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 61",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3342,7 +3342,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 7 · Caminhos na malha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3472,7 +3472,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.caminhos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 62",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3495,7 +3495,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 7 · Caminhos na malha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3625,7 +3625,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.caminhos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 63",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3648,7 +3648,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 7 · Caminhos na malha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3778,7 +3778,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.logica.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 64",
         "description": "Resolver, conferir e explicar uma relação de logica.",
@@ -3801,7 +3801,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3933,7 +3933,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.dados.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 65",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -3956,7 +3956,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4086,7 +4086,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.dados.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 66",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -4109,7 +4109,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4239,7 +4239,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.dados.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 67",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -4262,7 +4262,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4392,7 +4392,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.dados.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 68",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -4415,7 +4415,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 19 · O clube dos enigmas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4545,7 +4545,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.operacoes.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 69",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4568,7 +4568,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 5 · A última viagem. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4698,7 +4698,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.operacoes.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 70",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4721,7 +4721,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 5 · A última viagem. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4851,7 +4851,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.operacoes.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 71",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4874,7 +4874,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 5 · A última viagem. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5004,7 +5004,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.operacoes.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 72",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -5027,7 +5027,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 5 · A última viagem. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5157,7 +5157,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.trocas-posicionais.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 73",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5180,7 +5180,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 20 · O cofre dos números. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5310,7 +5310,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.trocas-posicionais.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 74",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5333,7 +5333,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 20 · O cofre dos números. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5463,7 +5463,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.trocas-posicionais.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 75",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5486,7 +5486,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 20 · O cofre dos números. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5616,7 +5616,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.trocas-posicionais.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 76",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5639,7 +5639,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 20 · O cofre dos números. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5769,7 +5769,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.multiplicar-decompor.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 77",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5792,7 +5792,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5922,7 +5922,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.multiplicar-decompor.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 78",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5945,7 +5945,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6075,7 +6075,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.multiplicar-decompor.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 79",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -6098,7 +6098,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6228,7 +6228,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.multiplicar-decompor.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 80",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -6251,7 +6251,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Blocos e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

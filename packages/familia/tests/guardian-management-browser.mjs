@@ -1,4 +1,5 @@
-// Os responsáveis no Família (veio do Kids em 12/2026): gerenciar, convidar e encerrar vínculo.
+// Adultos da casa no Família (Mesa da família, lote 3; antes "Responsáveis", que veio do Kids em
+// 12/2026): a grade de permissões, o convite e encerrar o acesso confirmado na própria linha.
 import assert from 'node:assert/strict'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
@@ -51,6 +52,20 @@ await runFamiliaComponentBrowser(
       for await (const chunk of request) raw += chunk
       const body = raw ? JSON.parse(raw) : null
       requests.push({ path: url.pathname, method: request.method, body })
+      if (request.method === 'GET' && url.pathname === '/api/familia/guardians')
+        return send({
+          profiles: [
+            {
+              profileId,
+              label: 'Lia',
+              avatarUrl: null,
+              admission: 'ready',
+              custodyKind: 'family_account',
+              guardian: { role: 'principal', permissions, authorizationVersion: 1 },
+            },
+          ],
+          nextCursor: null,
+        })
       if (
         request.method === 'GET' &&
         url.pathname === `/api/familia/children/${profileId}/guardians`
@@ -118,7 +133,7 @@ await runFamiliaComponentBrowser(
   },
   async ({ page, origin, artifacts, requests: urls, assertFonts }) => {
     await page.goto(`${origin}/minha-familia/responsaveis`)
-    await page.getByText('Ana (você)', { exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Ana · você', exact: true }).waitFor()
     await assertFonts()
     for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
@@ -130,7 +145,7 @@ await runFamiliaComponentBrowser(
     }
     await page.setViewportSize({ width: 1024, height: 1000 })
     await page.getByLabel('Email da pessoa convidada', { exact: true }).fill('carlos@example.test')
-    await page.getByLabel('Organizar atividades, cadastro e aparelhos', { exact: true }).check()
+    await page.getByLabel('Organizar atividades e aparelhos', { exact: true }).check()
     await page.getByRole('button', { name: 'Criar convite', exact: true }).click()
     await page.getByRole('button', { name: 'Tentar a mesma solicitação', exact: true }).click()
     await page.getByText('O convite já foi criado.', { exact: false }).waitFor()
@@ -140,7 +155,10 @@ await runFamiliaComponentBrowser(
     assert.equal(issueRequests.length, 2)
     assert.deepEqual(issueRequests[0].body, issueRequests[1].body)
     assert.equal(await page.getByLabel('Link privado do convite').count(), 0)
-    await page.getByRole('button', { name: 'Gerar novo link', exact: true }).click()
+    await page
+      .getByRole('region', { name: 'Convites esperando' })
+      .getByRole('button', { name: 'Gerar novo link', exact: true })
+      .click()
     await page.locator('form').getByRole('button', { name: 'Gerar novo link', exact: true }).click()
     const linkInput = page.getByLabel('Link privado do convite', { exact: true })
     await linkInput.waitFor()
@@ -167,30 +185,42 @@ await runFamiliaComponentBrowser(
       current: true,
       permissions: invitations.at(-1).permissions,
       authorizationVersion: 1,
+      acceptedAt: '2026-12-10T15:00:00.000Z',
     })
     await page.goto(`${origin}/minha-familia/responsaveis`)
-    await page.getByText('Carlos', { exact: true }).waitFor()
-    await page.getByRole('button', { name: 'Encerrar vínculo', exact: true }).click()
-    const dialog = page.getByRole('dialog'),
-      confirm = dialog.getByRole('button', { name: 'Encerrar vínculo', exact: true })
+    const carlos = page.getByRole('article', { name: 'Carlos' })
+    await carlos.waitFor()
+    await carlos.getByText(/aceitou o convite em 10 de dezembro/).waitFor()
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 1000 })
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      )
+      await page.screenshot({
+        path: join(artifacts, `adultos-com-carlos-${width}.png`),
+        fullPage: true,
+      })
+    }
+    await page.setViewportSize({ width: 1024, height: 1000 })
+    // Encerrar é confirmado na própria linha; a resposta perdida repete o MESMO pedido.
+    await carlos.getByRole('button', { name: 'Encerrar o acesso de Carlos', exact: true }).click()
+    const confirm = carlos.getByRole('button', { name: 'Encerrar o acesso', exact: true })
     await confirm.click()
-    await dialog.getByRole('alert').waitFor()
+    await carlos.getByRole('alert').waitFor()
     await confirm.click()
-    await page.getByText('Vínculo encerrado', { exact: true }).waitFor()
+    await page.getByText(/O acesso de Carlos foi encerrado/).waitFor()
+    await carlos.getByText('Acesso encerrado', { exact: true }).waitFor()
     assert.deepEqual(mutations[0], mutations[1])
     guardians[1].state = 'active'
     guardians[1].current = true
     guardians[1].authorizationVersion++
     reauth = true
     await page.reload()
-    await page.getByRole('button', { name: 'Encerrar vínculo', exact: true }).click()
-    await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Encerrar vínculo', exact: true })
-      .click()
-    const login = page
-      .getByRole('dialog')
-      .getByRole('link', { name: 'Entrar como responsável', exact: true })
+    await carlos.getByRole('button', { name: 'Encerrar o acesso de Carlos', exact: true }).click()
+    await carlos.getByRole('button', { name: 'Encerrar o acesso', exact: true }).click()
+    // Mesa da família, lote 7: o link é a reserva sem JS; o clique abre o diálogo no lugar.
+    const login = carlos.getByRole('link', { name: 'Confirmar que é você', exact: true })
     await login.waitFor()
     const loginUrl = new URL(await login.getAttribute('href'), origin)
     assert.equal(loginUrl.pathname, '/minha-familia/confirmar')
@@ -198,6 +228,12 @@ await runFamiliaComponentBrowser(
       loginUrl.searchParams.get('next'),
       `/minha-familia/responsaveis?perfil=${profileId}`,
     )
+    assert.equal(loginUrl.searchParams.get('acao'), 'encerrar-acesso-adulto')
+    await login.click()
+    const dialogo = page.getByRole('dialog', { name: 'Confirme que é você' })
+    await dialogo.waitFor()
+    await dialogo.getByRole('button', { name: 'Agora não', exact: true }).click()
+    await dialogo.waitFor({ state: 'detached' })
     assert.equal(guardians[1].state, 'active')
     assert.equal(
       urls.some((url) => url.includes(activeToken)),

@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-7",
+  "title": "Dados sob cuidado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um contador discreto\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma nova integração\n\nReduzir a coleta e escolher uma resposta segura a um pedido suspeito.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a07-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "A escola usa só o total por semana e o descarta após 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte visitas sem identificar pessoas e descarte o total no prazo.",
+                "hints": [
+                  "É preciso saber quem visitou?",
+                  "Considere o último dia de uso previsto."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "coleta",
+                  "historia": "A escola quer saber o total de visitas semanais ao painel. Uma visita não é a mesma coisa que uma pessoa única. Um contador agregado atende ao pedido. A equipe precisa justificar quem acessa os dados e por quanto tempo eles ficam guardados.",
+                  "titulo": "Um contador discreto",
+                  "quadro": "A escola usa só o total por semana e o descarta após 4 semanas. A mesma pessoa pode visitar mais de uma vez.",
+                  "grupos": [
+                    {
+                      "nome": "Dado",
+                      "opcoes": ["Nomes e horários", "Contador semanal"]
+                    },
+                    {
+                      "nome": "Retenção",
+                      "opcoes": ["4 semanas", "Sem prazo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "coleta",
+                  "planos": [[1, 0]],
+                  "ajuste": "O nome não é necessário para contar acessos.",
+                  "tente": "O painel usa só as últimas quatro semanas.",
+                  "explanation": "O contador mede visitas, sem criar perfis. O histórico tem prazo definido."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Proteja os contatos e encaminhe a suspeita sem expor colegas.",
+                "hints": [
+                  "Compare a permissão com a finalidade.",
+                  "Relate o pedido pelo canal oficial, sem anexar dados pessoais."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "aviso",
+                  "historia": "Uma extensão que promete prever a chuva pede acesso aos contatos da turma. Um pedido inesperado merece verificação. Interrompa a instalação e peça apoio pelo canal oficial da escola. Registre os sinais observados sem copiar listas de contatos nem credenciais.",
+                  "titulo": "Uma nova integração",
+                  "quadro": "A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.",
+                  "grupos": [
+                    {
+                      "nome": "Permissão",
+                      "opcoes": ["Bloquear instalação", "Liberar contatos"]
+                    },
+                    {
+                      "nome": "Ajuda",
+                      "opcoes": ["Enviar lista no grupo", "Avisar suporte oficial"]
+                    },
+                    {
+                      "nome": "Relato",
+                      "opcoes": ["Permissão solicitada", "Dados da turma"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "aviso",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "A lista de contatos não é necessária para prever o clima.",
+                  "tente": "Restrinja tanto o canal quanto o conteúdo do relato.",
+                  "explanation": "A instalação foi interrompida e o suporte recebeu o sinal relevante."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um contador discreto",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma nova integração",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reduzir a coleta e escolher uma resposta segura a um pedido suspeito.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

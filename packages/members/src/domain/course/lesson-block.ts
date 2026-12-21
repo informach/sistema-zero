@@ -482,6 +482,11 @@ export interface PintaBlock {
    * recebe a entrega deste bloco como imagem do jogo. Ver `StudioBlock.artSlots`.
    */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /**
+   * A Proposta da parte (Visionário, 18/12/2026): público, critérios e o pedido de teste com
+   * pessoas. Ver `core/src/learning/lesson-brief.ts`; validado pelo `lessonBriefIssue`.
+   */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 
 /**

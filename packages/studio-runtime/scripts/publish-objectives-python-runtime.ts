@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
+import { classifyOperationalFailure } from './operational-failure.mjs'
 import { uploadPythonPromotion } from './python-promotion-r2'
 
 async function main() {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
+  assert.equal(process.versions.bun, undefined, 'Run the qualified Node publisher bundle')
   const environment = process.env.RUNTIME_TARGET
   assert(environment === 'production' || environment === 'staging')
   const descriptor = JSON.parse(
@@ -37,10 +39,10 @@ async function main() {
 
 try {
   await main()
-} catch {
+} catch (error) {
   // Provider errors can contain credentials; never persist or print their bodies.
   console.error(
-    'Distribuição não publicada integralmente; seletores não foram ativados. Confira o recibo e a origem antes de repetir.',
+    `Distribuição não publicada integralmente (${classifyOperationalFailure('', error)}); seletores não foram ativados. Confira o recibo e a origem antes de repetir.`,
   )
   process.exitCode = 1
 }

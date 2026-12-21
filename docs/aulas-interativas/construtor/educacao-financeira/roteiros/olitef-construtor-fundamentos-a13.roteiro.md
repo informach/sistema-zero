@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a13-p01`
 
-**Na tela:** No "Aparece uma mensagem: compre agora, sem contar para ninguém", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O estudo usa telas e ofertas fictícias", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma mochila custa quarenta reais na loja A e cinquenta na loja B", exibir as duas etiquetas e revelar o frete só após a primeira comparação. No "Agora A custa cinquenta e cinco reais", preencher as três linhas da conta de A e manter o total de B separado. No "Surge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo", mostrar mensagem fictícia sem link real ou campo de dados. Fechar a mensagem e indicar a conversa com um adulto.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Aparece uma mensagem: compre agora, sem contar para ninguém. Podemos parar. Não precisamos apertar o anúncio nem usar fichas para descobrir o que acontece. Uma pessoa responsável pode ajudar a conferir.
+[curious] Uma mochila custa quarenta reais na loja A e cinquenta na loja B. Parece fácil escolher. Antes de decidir, abra as condições de entrega. A cobra quinze reais de frete e B inclui a entrega no preço.
 
-[engaging, conversational voice] Na nossa loja desenhada, vamos olhar a etiqueta, o que será recebido e se existe outro custo. Para aprender não vamos usar senha, cartão, nome completo ou uma compra verdadeira. A escolha pode ser pedir ajuda. Isso também mostra que entendemos a situação.
+[engaging, conversational voice] Agora A custa cinquenta e cinco reais. Com um desconto confirmado de cinco reais, as lojas empatam. Como conferir? Some produto e entrega e retire o desconto uma única vez. Compare o resultado com a outra loja.
 
-[engaging, conversational voice] O estudo usa telas e ofertas fictícias. Compare preço e frete e reconheça pedidos de segredo, senha ou código. A criança pode interromper e pedir apoio sem realizar uma transação.
-
-[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.
+[engaging, conversational voice] Surge uma mensagem oferecendo mais desconto se você enviar sua senha em segredo. Pare e procure uma pessoa adulta de confiança. Não envie dados, nem parte da senha, nem abra o link. A urgência pode ser uma tentativa de impedir a conferência.
 ```
 
 ## Parte 2. Como pensar e conferir suas respostas
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-construtor-fundamentos-a13-p02`
 
-**Na tela:** No "Vamos olhar uma pergunta de cada vez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando terminamos, vale conferir se respondemos ao que foi perguntado", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No treino pode haver explicação e novas tentativas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Volte ao que a pergunta pede", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem", destacar a palavra juros e sublinhar os dois valores sem realçar ainda uma alternativa. No "Vamos separar os dados", usar duas barras alinhadas. Separar a diferença e permitir uma pausa antes de refazer a soma. No "Oitenta mais vinte dão cem", trocar apenas a pergunta e apontar a nova parte da barra. Encerrar com a sequência de revisão sem cronômetro.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos olhar uma pergunta de cada vez. Primeiro: o que ela quer descobrir? Depois: quais números ou imagens ajudam? Podemos apontar a resposta, explicar com objetos ou pedir que a frase seja lida novamente durante o estudo.
+[curious] Uma questão informa que alguém tomou oitenta reais emprestados e devolveu cem. A única cobrança adicional foi de juros. O enunciado pergunta quanto a pessoa pagou só de juros. Antes de calcular, aponte o que a pergunta procura.
 
-[engaging, conversational voice] Quando terminamos, vale conferir se respondemos ao que foi perguntado. Uma pergunta pode querer o que sobra; outra, o que foi gasto. No treino, a explicação ajuda a revisar. A gente pode voltar ao exemplo, pedir uma leitura ou mostrar a ideia com objetos. Em uma avaliação, os recursos de acesso são combinados antes.
+[engaging, conversational voice] Vamos separar os dados. Oitenta é o capital. Cem é o montante, o total devolvido. Para achar os juros, compare o montante com o capital. A diferença é de vinte reais. Como você pode conferir?
 
-[engaging, conversational voice] No treino pode haver explicação e novas tentativas. No simulado, a resposta vem antes da solução. A leitura em voz alta na prova segue o regulamento; ela não inclui explicar qual alternativa escolher.
-
-[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 80 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 100. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.
+[engaging, conversational voice] Oitenta mais vinte dão cem. Se a questão pedisse o montante, a resposta mudaria. Para revisar, volte ao pedido, selecione os dados e confira a unidade da alternativa. No estudo, explique sua escolha falando, apontando ou montando outro exemplo.
 ```

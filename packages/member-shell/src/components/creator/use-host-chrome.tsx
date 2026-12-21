@@ -8,7 +8,10 @@ import type {
   HostChrome,
   HostChromeAccount,
   HostChromeBack,
+  HostChromeHelp,
   HostChromeStatus,
+  HostEditorFrame,
+  HostEditorFrameData,
 } from '../../lib/host-chrome'
 
 type BackDestination = { href: string; label: string } | null
@@ -51,10 +54,25 @@ export function useHostChrome({
   cloud,
   syncing = false,
   resolveBack = backToCreation,
+  askHelp = null,
+  askGuidance = null,
+  frame = null,
+  hostBack = true,
 }: {
   cloud: CreationsCloud | null
   syncing?: boolean
   resolveBack?: (pathname: string) => BackDestination
+  /** O "Me ajuda" da barra (só a tela da Faísca pede). Passe um objeto estável ou `null`. */
+  askHelp?: { href: string; label: string; onNavigate?: () => void } | null
+  /** O "Pedir orientação à equipe" do Visionário no Pinta. Objeto estável ou `null`. */
+  askGuidance?: { href: string; label: string } | null
+  /** A moldura do Família (só a página adulta manda). Objeto estável da página ou `null`. */
+  frame?: HostEditorFrameData | null
+  /**
+   * `false` tira a seta de voltar da barra da ferramenta: o host já a mostra por cima (o
+   * cabeçalho do Família, 18/12/2026). Padrão `true`.
+   */
+  hostBack?: boolean
 }): { chrome: HostChrome; announcement: string } {
   const state = useCloudSyncState(cloud)
   const router = useRouter()
@@ -67,7 +85,10 @@ export function useHostChrome({
   // A seta volta para a página principal da parte (Criar, para as quatro ferramentas). O
   // `router` do App Router é estável, e a rota não muda entre a galeria e o editor (a troca
   // é estado de dentro da ferramenta), então o objeto só nasce de novo se a rota mudar.
-  const section = useMemo(() => resolveBack(pathname), [pathname, resolveBack])
+  const section = useMemo(
+    () => (hostBack ? resolveBack(pathname) : null),
+    [hostBack, pathname, resolveBack],
+  )
   const back = useMemo<HostChromeBack | null>(
     () =>
       section
@@ -87,9 +108,41 @@ export function useHostChrome({
     () => (accountOn ? { label: CLOUD_ACCOUNT_COPY.label } : null),
     [accountOn],
   )
+  const helpHref = askHelp?.href ?? null
+  const helpLabel = askHelp?.label ?? null
+  const onHelp = askHelp?.onNavigate
+  const help = useMemo<HostChromeHelp | null>(
+    () =>
+      helpHref && helpLabel
+        ? { label: helpLabel, href: helpHref, onNavigate: onHelp ?? (() => router.push(helpHref)) }
+        : null,
+    [helpHref, helpLabel, onHelp, router],
+  )
+  const guidanceHref = askGuidance?.href ?? null
+  const guidanceLabel = askGuidance?.label ?? null
+  const guidance = useMemo<HostChromeHelp | null>(
+    () =>
+      guidanceHref && guidanceLabel
+        ? { label: guidanceLabel, href: guidanceHref, onNavigate: () => router.push(guidanceHref) }
+        : null,
+    [guidanceHref, guidanceLabel, router],
+  )
+  const frameInfo = useMemo<HostEditorFrame | null>(
+    () => (frame ? { ...frame, onNavigate: (href: string) => router.push(href) } : null),
+    [frame, router],
+  )
   const chrome = useMemo<HostChrome>(
-    () => ({ menu: null, status, back, account }),
-    [status, back, account],
+    () => ({
+      menu: null,
+      status,
+      back,
+      account,
+      askHelp: help,
+      // Só com o botão: sem ele, o objeto fica como antes (a chave nem aparece).
+      ...(guidance ? { askGuidance: guidance } : {}),
+      frame: frameInfo,
+    }),
+    [status, back, account, help, guidance, frameInfo],
   )
   return { chrome, announcement: view?.announce ? view.text : '' }
 }

@@ -1,3 +1,4 @@
+import type { CustomerTicketQueue } from '@sistemazero/helpdesk-contracts'
 import type { Ticket, TicketStatus } from '../ticket/ticket'
 import type { TicketMessage } from '../ticket/ticket-message'
 
@@ -9,6 +10,8 @@ export interface CustomerTicketOwner {
 
 export interface CustomerTicketsFilter extends CustomerTicketOwner {
   status?: TicketStatus
+  /** Lote 6: fila do cliente (`customerTicketQueueConditions`), aplicada no WHERE e no total. */
+  queue?: CustomerTicketQueue
   limit: number
   /** Último item já visto, na ordem `lastMessageAt DESC, id ASC`. */
   cursor: CustomerTicketCursor | null

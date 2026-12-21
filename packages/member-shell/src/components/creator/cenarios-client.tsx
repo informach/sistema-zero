@@ -19,6 +19,7 @@ import {
 import { enderecoDaRota, idDoEndereco as id, rotaDoEndereco } from '../../lib/cenarios-endereco'
 import { criarFonteDeMoldes, criarFonteDeTexturas } from '../../lib/cenarios-moldes'
 import { sessionFetch } from '../../lib/session-fetch'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 
@@ -103,20 +104,26 @@ export function CenariosClient({
   return (
     <div className={EMBEDDED_APP_FRAME}>
       {falhou ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar os cenários.</p>
-            <button
-              type="button"
-              onClick={carregar}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="cenarios"
+          tentarDeNovo={carregar}
+          padrao={
+            <div className="grid flex-1 place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar os cenários.</p>
+                <button
+                  type="button"
+                  onClick={carregar}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : mod === null || host === null ? (
-        <EmbeddedAppLoadingBody label="Carregando os cenários…" />
+        <EmbeddedAppLoadingBody label="Carregando os cenários…" ferramenta="cenarios" />
       ) : (
         // O wrapper dá ao `height: 100%` da oficina uma altura definida.
         <div className="flex min-h-0 flex-1 flex-col">

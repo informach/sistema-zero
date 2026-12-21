@@ -1,0 +1,551 @@
+'use client'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  LockKeyhole,
+  LockKeyholeOpen,
+  Play,
+  Sun,
+  X,
+} from 'lucide-react'
+import { type ReactNode, useEffect, useState } from 'react'
+import { FaiscaFinArt } from '../faisca-fin-art'
+import { useFaiscaDrag } from '../faisca-game-kit'
+import type { ExploradorGameProps } from './tipos'
+import { useMoverFicha } from './use-mover-ficha'
+
+type Props = ExploradorGameProps<'aula_financas'>
+type Cena = Props['config']['cena']
+type Escolher = (valor: number, nome: string, arte: ReactNode) => ReactNode
+const numeros = [0, 1, 2, 3, 4, 5]
+function Pessoa({ dede = false }: { dede?: boolean }) {
+  return (
+    <img
+      className="ef-person"
+      src={dede ? '/ilustra/dede.webp' : '/ilustra/debinha.webp'}
+      alt=""
+      draggable={false}
+    />
+  )
+}
+function Icone({
+  tipo,
+}: {
+  tipo: 'lapis' | 'loja' | 'cartao' | 'predio' | 'caixa' | 'papel' | 'celular'
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 110"
+      aria-hidden="true"
+      className="ef-picture"
+      stroke="#142747"
+      strokeWidth="4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      fill="none"
+    >
+      {tipo === 'lapis' && (
+        <g transform="rotate(39 60 55)">
+          <rect x="44" y="6" width="32" height="77" rx="6" fill="#f58098" />
+          <path d="M44 21h32v56L60 102 44 77Z" fill="#ffce49" />
+          <path d="M44 77h32L60 102Z" fill="#ffe0bc" />
+          <path d="M55 94h10l-5 8Z" fill="#142747" />
+          <path d="M44 21h32v10H44z" fill="#aad9ee" />
+          <path d="M55 36v34" stroke="#fff5a3" />
+        </g>
+      )}
+      {tipo === 'loja' && (
+        <>
+          <path d="M20 34h80v62H20z" fill="#ffce49" />
+          <path d="M30 44h60v30H30z" fill="#beefff" />
+          <path d="M14 75h92v10H14z" fill="#fb957b" />
+          <path d="M20 14h80l12 20H8Z" fill="#fff" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path
+              key={i}
+              d={`M${20 + 16 * i} 14h16L${8 + 20.8 * (i + 1)} 34v3a10.4 11 0 0 1-20.8 0v-3Z`}
+              fill={i % 2 ? '#fff' : '#ff7a6a'}
+            />
+          ))}
+        </>
+      )}
+      {tipo === 'cartao' && (
+        <g transform="rotate(-10 60 55)">
+          <rect x="9" y="21" width="102" height="70" rx="11" fill="#77c9ff" />
+          <path d="m41 34 7 13 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2z" fill="#ffcf42" />
+          <path d="M73 43h23M73 55h17M73 67h11" strokeWidth="6" stroke="white" />
+        </g>
+      )}
+      {tipo === 'predio' && (
+        <>
+          <path d="M18 37h84v52H18Z" fill="#92d5f6" />
+          {[22, 44, 66, 88].map((x) => (
+            <rect key={x} x={x} y="36" width="10" height="52" fill="#fff" />
+          ))}
+          <path d="M60 8 8 34v5h104v-5Z" fill="#5e9bff" />
+          <circle cx="60" cy="27" r="5" fill="#ffd861" />
+          <path d="M12 86h96v10H12z" fill="#fff" />
+          <path d="M5 98h110" />
+        </>
+      )}
+      {tipo === 'caixa' && (
+        <>
+          <path d="M16 42h88v52H16z" fill="#ffbd49" />
+          <path d="M10 29h100v19H10z" fill="#ffda75" />
+          <rect x="49" y="42" width="22" height="23" rx="4" fill="#f2f7ff" />
+          <path d="M60 52v5" />
+        </>
+      )}
+      {tipo === 'papel' && (
+        <>
+          <rect x="19" y="9" width="82" height="92" rx="10" fill="white" />
+          <circle cx="76" cy="34" r="12" fill="#ffce49" />
+          <path d="m27 80 21-36 18 27 11-11 16 20Z" fill="#54d1a3" />
+        </>
+      )}
+      {tipo === 'celular' && (
+        <>
+          <rect x="30" y="4" width="60" height="102" rx="10" fill="#459aea" />
+          <rect x="37" y="17" width="46" height="70" rx="4" fill="#d3f5ff" />
+          <path d="M55 96h10M50 52l7 7 14-16" />
+        </>
+      )}
+    </svg>
+  )
+}
+function Fichas({ n }: { n: number }) {
+  return (
+    <span className="ef-minis" role="img" aria-label={n === 1 ? 'Uma ficha' : `${n} fichas`}>
+      {numeros.slice(0, n).map((i) => (
+        <FaiscaFinArt name="moeda" key={i} />
+      ))}
+    </span>
+  )
+}
+
+const grupos = {
+  loja: [5, 0, 3, 'Carteira', 'Loja', 'Pagar'],
+  celular: [5, 0, 2, 'Celular', 'Loja', 'Enviar'],
+  sobrou: [5, 0, 2, 'Disponíveis', 'Usadas', 'Comparar'],
+  caminho: [2, 2, 6, 'Chegaram', 'Meta', 'Conferir'],
+  guardar: [1, 2, 3, 'Debinha', 'Na caixa', 'Guardar'],
+} as const
+
+function Transferir({
+  props,
+  escolha,
+  segunda,
+  feito,
+  cena,
+}: {
+  props: Props
+  escolha: Escolher
+  segunda: boolean
+  feito: boolean
+  cena: keyof typeof grupos
+}) {
+  const { play, disabled, onPlay, onDecide } = props
+  const [total, base, alvo, fonte, destino, verbo] = grupos[cena]
+  const [demo, setDemo] = useState(0)
+  const { quadro, lembrar } = useMoverFicha()
+  // A demonstração usa as duas bandejas reais, sem enviar uma tentativa.
+  useEffect(() => {
+    if (!demo) return
+    const timer = setTimeout(
+      () => {
+        lembrar(0)
+        setDemo(demo === 3 ? 0 : demo + 1)
+      },
+      demo === 2 ? 1450 : 850,
+    )
+    return () => clearTimeout(timer)
+  }, [demo, lembrar])
+  const moved = demo === 2 ? [0] : play.movidas
+  const bloqueado = !!demo || disabled || segunda
+  function mover(id: number) {
+    if (bloqueado) return
+    lembrar(id)
+    onPlay({
+      ...play,
+      movidas: moved.includes(id) ? moved.filter((v) => v !== id) : [...moved, id],
+      inicio: null,
+      fim: null,
+    })
+  }
+  const drag = useFaiscaDrag((item, target) => {
+    const id = Number(item)
+    if (target === (moved.includes(id) ? 'fonte' : 'destino')) mover(id)
+  })
+  const soltas = numeros.slice(0, total).filter((i) => !moved.includes(i))
+  function ficha(id: number) {
+    const devolver = moved.includes(id)
+    const nome = cena === 'celular' ? 'marca' : 'ficha'
+    return (
+      <button
+        key={id}
+        type="button"
+        className="ef-coin"
+        data-ficha={id}
+        disabled={bloqueado}
+        aria-label={`${(devolver ? 'Devolver ' : 'Mover ') + nome} ${id + 1}`}
+        {...drag.bind(String(id), bloqueado)}
+        onClick={drag.tap(() => mover(id))}
+      >
+        {cena === 'celular' ? <span className="ef-dot" /> : <FaiscaFinArt name="moeda" />}
+      </button>
+    )
+  }
+  const extra = feito && cena === 'caminho' ? 2 : 0
+  return (
+    <>
+      <div ref={quadro} className="ef-trays" data-demonstracao={demo}>
+        <div className="ef-bin" data-fg-drop="fonte">
+          <div className="ef-label">
+            {cena === 'guardar' ? (
+              <Pessoa />
+            ) : cena === 'celular' ? (
+              <Icone tipo="celular" />
+            ) : (
+              <FaiscaFinArt name="carteira" />
+            )}
+            {fonte}
+            {segunda && cena === 'loja' && <Icone tipo="lapis" />}
+          </div>
+          <div
+            className="ef-slots"
+            role="group"
+            aria-label={`${fonte}, ${soltas.length} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+          >
+            {soltas.map(ficha)}
+            {!soltas.length && <span className="ef-empty">0</span>}
+          </div>
+        </div>
+        <div className="ef-bin" data-fg-drop="destino">
+          <div className="ef-label">
+            {cena === 'loja' && !segunda ? (
+              <Icone tipo="lapis" />
+            ) : cena === 'guardar' ? (
+              <Icone tipo="caixa" />
+            ) : cena === 'caminho' ? (
+              <FaiscaFinArt name="cofrinho" />
+            ) : cena === 'sobrou' ? (
+              <FaiscaFinArt name="cesta" />
+            ) : (
+              <Icone tipo="loja" />
+            )}
+            {destino}
+          </div>
+          <div
+            className="ef-slots"
+            role="group"
+            aria-label={`${destino}, ${base + moved.length + extra} de ${alvo} ${cena === 'celular' ? 'marcas' : 'fichas'}`}
+          >
+            {numeros.slice(0, base).map((i) => (
+              <span className="ef-saved" key={`b${i}`}>
+                <FaiscaFinArt name="moeda" />
+              </span>
+            ))}
+            {moved.map(ficha)}
+            {numeros.slice(0, extra).map((i) => (
+              <span className="ef-saved fg-pop" key={`n${i}`}>
+                <FaiscaFinArt name="moeda" />
+              </span>
+            ))}
+            {numeros.slice(0, Math.max(0, alvo - moved.length - base - extra)).map((i) => (
+              <span key={`v${i}`} className="ef-hole" />
+            ))}
+          </div>
+        </div>
+      </div>
+      {!segunda ? (
+        <div className="ef-actions">
+          {!moved.length || demo ? (
+            <button
+              type="button"
+              className="ef-demo"
+              disabled={disabled}
+              onClick={() => {
+                if (demo === 2) lembrar(0)
+                setDemo(demo ? 0 : 1)
+              }}
+            >
+              {demo ? <X /> : <Play />}
+              {demo ? 'Parar' : 'Ver como'}
+            </button>
+          ) : null}
+          {demo ? (
+            <span role="status">
+              {demo === 1
+                ? cena === 'celular'
+                  ? 'Veja uma marca.'
+                  : 'Observe uma ficha.'
+                : demo === 2
+                  ? 'Ela foi para lá.'
+                  : 'E voltou!'}
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="ef-send"
+              disabled={disabled || !moved.length}
+              onClick={() => (onDecide ?? onPlay)({ ...play, inicio: moved.length })}
+            >
+              <Check />
+              {verbo}
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="ef-pair" data-compact="true">
+          {cena === 'guardar' ? (
+            <>
+              {escolha(1, 'Debinha', <Pessoa />)}
+              {escolha(2, 'Caixa', <Icone tipo="caixa" />)}
+            </>
+          ) : cena === 'sobrou' ? (
+            <>
+              {escolha(1, 'Antes', <Fichas n={2} />)}
+              {escolha(2, 'Agora', <Fichas n={3} />)}
+            </>
+          ) : (
+            (cena === 'celular' ? [1, 2, 3] : [2, 3, 4]).map((n) =>
+              escolha(
+                n,
+                String(n),
+                cena === 'celular' ? (
+                  <span className="ef-minis">
+                    {numeros.slice(0, n).map((i) => (
+                      <span key={i} className="ef-mark" />
+                    ))}
+                  </span>
+                ) : (
+                  <Fichas n={n} />
+                ),
+              ),
+            )
+          )}
+        </div>
+      )}
+    </>
+  )
+}
+
+function Comparar({
+  cena,
+  segunda,
+  feito,
+  escolha,
+}: {
+  cena: Cena
+  segunda: boolean
+  feito: boolean
+  escolha: Escolher
+}) {
+  const bola = <FaiscaFinArt name="bola" />
+  const lapis = <Icone tipo="lapis" />
+  const caixa = <Icone tipo="caixa" />
+  const pessoa = <Pessoa />
+  const cartao = <Icone tipo="cartao" />
+  const feira = <Icone tipo="loja" />
+
+  const dupla = (esquerda: ReactNode, direita: ReactNode) => (
+    <div className="ef-pair" key={segunda ? 'depois' : 'antes'}>
+      {esquerda}
+      {direita}
+    </div>
+  )
+  const barraca = (id: number, nome: string, preco: number) =>
+    escolha(
+      id,
+      nome,
+      <>
+        <div className="ef-awning" />
+        {lapis}
+        <Fichas n={preco} />
+      </>,
+    )
+  const seta = (volta: boolean) => (volta ? <ArrowLeft size={40} /> : <ArrowRight size={40} />)
+  switch (cena) {
+    case 'desenho':
+      return (
+        <>
+          <div className="ef-summary">
+            {pessoa}
+            {segunda ? <Icone tipo="papel" /> : <span className="ef-blank" />}
+            {feito ? bola : segunda ? 'Vamos brincar!' : 'Hora de desenhar'}
+          </div>
+          {dupla(escolha(1, 'Lápis', lapis), escolha(2, 'Bola', bola))}
+        </>
+      )
+    case 'precos':
+      return (
+        <>
+          {segunda && <div className="ef-summary">Novos preços</div>}
+          {dupla(barraca(1, 'Sol', segunda ? 4 : 2), barraca(2, 'Lua', 3))}
+        </>
+      )
+    case 'prazo':
+      return (
+        <>
+          <div className="ef-summary">
+            {segunda ? 'Passaram três dias' : 'Preciso amanhã'}
+            {numeros.slice(0, segunda ? 3 : 1).map((i) => (
+              <Sun key={i} fill="#ffd351" />
+            ))}
+          </div>
+          {dupla(
+            escolha(
+              1,
+              segunda ? 'Aberta desde o início' : 'Abre hoje',
+              <>
+                {caixa}
+                <LockKeyholeOpen color="#007552" />
+              </>,
+            ),
+            escolha(
+              2,
+              segunda ? 'Já abriu' : 'Em três dias',
+              <>
+                {caixa}
+                {segunda ? <LockKeyholeOpen color="#007552" /> : <LockKeyhole color="#a33345" />}
+              </>,
+            ),
+          )}
+        </>
+      )
+    case 'devolver':
+      return (
+        <>
+          <div className="ef-summary">
+            {segunda ? 'Devolver' : 'Emprestar'}
+            {seta(segunda)}
+            <Fichas n={1} />
+          </div>
+          {dupla(
+            escolha(
+              1,
+              'Debinha',
+              <>
+                {pessoa}
+                {(!segunda || feito) && <Fichas n={1} />}
+              </>,
+            ),
+            escolha(
+              2,
+              'Dedé',
+              <>
+                <Pessoa dede />
+                {segunda && !feito && <Fichas n={1} />}
+              </>,
+            ),
+          )}
+        </>
+      )
+    case 'governo':
+      return (
+        <>
+          <div className="ef-summary">
+            {segunda ? <Icone tipo="predio" /> : pessoa}
+            {segunda ? <Check aria-label="Combinado" /> : <Fichas n={2} />}
+            {seta(false)}
+            {segunda ? pessoa : <Icone tipo="predio" />}
+          </div>
+          {segunda
+            ? dupla(escolha(1, 'Governo', <Icone tipo="predio" />), escolha(2, 'Debinha', pessoa))
+            : dupla(escolha(1, 'Caixa', caixa), escolha(2, 'Governo', <Icone tipo="predio" />))}
+        </>
+      )
+    case 'valor':
+      return (
+        <>
+          <div className="ef-summary">
+            Antes{cartao}
+            <Fichas n={5} />
+          </div>
+          {dupla(
+            escolha(
+              1,
+              '6',
+              <>
+                {cartao}
+                <Fichas n={6} />
+              </>,
+            ),
+            escolha(
+              2,
+              '4',
+              <>
+                {cartao}
+                <Fichas n={4} />
+              </>,
+            ),
+          )}
+        </>
+      )
+    case 'feira':
+      return (
+        <>
+          <div className="ef-summary">
+            {pessoa}
+            {feito ? cartao : feira}
+            <Pessoa dede />
+          </div>
+          {dupla(escolha(1, 'Cartão', cartao), escolha(2, 'Feira', feira))}
+        </>
+      )
+  }
+}
+
+export function AulaFinancas(props: Props) {
+  const { play, config, marks, disabled, onDecide, onPlay } = props
+  const { cena } = config
+  const segunda = marks.has('etapa-2') || (play.fim !== null && !marks.has('ajustar'))
+  const feito = marks.has('concluida')
+  const escolha: Escolher = (v, nome, arte) => {
+    const marcado = (segunda ? play.fim : play.inicio) === v && (feito || marks.has('ajustar'))
+    return (
+      <button
+        type="button"
+        key={v}
+        disabled={disabled}
+        aria-label={nome}
+        aria-description={
+          cena === 'precos'
+            ? `Lápis por ${v === 2 ? 3 : segunda ? 4 : 2} fichas`
+            : cena === 'sobrou'
+              ? `${v === 1 ? 2 : 3} fichas disponíveis`
+              : undefined
+        }
+        aria-pressed={marcado}
+        className="ef-choice"
+        data-erro={marcado && marks.has('ajustar')}
+        onClick={() =>
+          (onDecide ?? onPlay)(segunda ? { ...play, fim: v } : { ...play, inicio: v, fim: null })
+        }
+      >
+        {arte}
+        <span>{nome}</span>
+        {marcado &&
+          (marks.has('ajustar') ? (
+            <X className="ef-check" />
+          ) : feito ? (
+            <Check className="ef-check" />
+          ) : null)}
+      </button>
+    )
+  }
+  return (
+    <div className="ef-scene" data-cena={cena}>
+      {cena === 'loja' ||
+      cena === 'celular' ||
+      cena === 'caminho' ||
+      cena === 'guardar' ||
+      cena === 'sobrou' ? (
+        <Transferir props={props} cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
+      ) : (
+        <Comparar cena={cena} segunda={segunda} feito={feito} escolha={escolha} />
+      )}
+    </div>
+  )
+}

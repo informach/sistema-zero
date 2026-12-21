@@ -1,5 +1,15 @@
 import { STUDIO_PYTHON_MATERIAL_DATA_LIMITS } from '@sistemazero/core/studio/python-material-policy'
-import { type JSX, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import {
+  type JSX,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { PROJECT_ASSET_LIMITS, type ProjectAsset } from '#core'
 import { Button, ConfirmDialog, Modal } from '#ui'
@@ -36,6 +46,7 @@ import {
 } from '../../state/proWorkspaceOperations'
 import { useStudioRuntimeCapture } from '../../state/studioStores'
 import type { AssetsTab } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useStudioEditCreation } from '../../studio/edit-creation'
 import { useStudioEditDrawing } from '../../studio/edit-drawing'
 import { useT } from '../../studio/i18n'
@@ -62,6 +73,12 @@ import {
 import { MoldaImportDialog } from './MoldaImportDialog'
 import { PintaImportDialog } from './PintaImportDialog'
 import { TeamImportDialog } from './TeamImportDialog'
+import type { TrazerFonte } from './trazer/trazerModel'
+
+// As janelas por faixa (16/12/2026): só baixam quando a faixa as usa.
+const TrazerPagina = lazy(() => import('./trazer/TrazerPagina'))
+const TrazerMateriais = lazy(() => import('./trazer/TrazerMateriais'))
+
 import { TileConfigDialog, type TileConfigDialogProps } from './TileConfigDialog'
 import { type AssetsTabItem, AssetsTabStrip } from './tabs/common'
 import { FontsTab } from './tabs/FontsTab'
@@ -108,7 +125,7 @@ export interface AssetsPanelProps {
    * Alguém de fora pediu para trazer do Pinta ou do Molda (o + do palco da Cena Viva): a janela
    * abre o diálogo da biblioteca e avisa que atendeu (`onLibraryImportHandled`).
    */
-  libraryImportPending?: 'pinta' | 'molda' | null
+  libraryImportPending?: 'pinta' | 'pinta-cenario' | 'molda' | null
   onLibraryImportHandled?: () => void
 }
 
@@ -285,6 +302,7 @@ export function AssetsPanel({
   const pintaLibrary = useStudioPintaLibrary()
   const [pintaOpen, setPintaOpen] = useState(false)
   const [pintaTarget, setPintaTarget] = useState<ProjectAsset | undefined>()
+  const [pintaCenario, setPintaCenario] = useState(false)
   // "Trazer do Molda" (modelos .glb, texturas .png, céus .hdr): mesma mecânica, outra
   // galeria. O import também grava na biblioteca pessoal (com `kind`), então a
   // re-listagem abaixo serve aos dois.
@@ -292,16 +310,50 @@ export function AssetsPanel({
   const [moldaOpen, setMoldaOpen] = useState(false)
   // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem a biblioteca ligada
   // (aula, admin), a janela fica na aba e o pedido também é limpo.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: as portas leem a faixa de agora; o pedido é que dispara.
   useEffect(() => {
     if (!open || !libraryImportPending) return
-    if (libraryImportPending === 'pinta' && pintaLibrary) setPintaOpen(true)
-    if (libraryImportPending === 'molda' && moldaLibrary) setMoldaOpen(true)
+    if (libraryImportPending === 'pinta' && pintaLibrary) abrirPinta(false)
+    if (libraryImportPending === 'pinta-cenario' && pintaLibrary) abrirPinta(true)
+    if (libraryImportPending === 'molda' && moldaLibrary) abrirMolda()
     onLibraryImportHandled?.()
   }, [open, libraryImportPending, pintaLibrary, moldaLibrary, onLibraryImportHandled])
   // "Trazer da equipe" (Pensa em equipe): as artes que as colegas entregaram nas missões
   // do plano. Sem o adapter (jogo fora do Pensa, plano solo, aula, admin) nem o botão existe.
   const teamLibrary = useStudioTeamLibrary()
   const [teamOpen, setTeamOpen] = useState(false)
+  // As janelas por faixa (canvas "Trazer do Pinta e do Molda: janelas por faixa", 16/12/2026):
+  // o Construtor e o Inventor ganham a PÁGINA dentro desta janela; do Arquiteto em diante, a
+  // janela única "Trazer materiais" (que também é a porta da equipe). Só JavaScript: o Python
+  // precisa da escolha de imagem das janelas de sempre.
+  const studioConfig = useStudioConfig()
+  const usaPagina = studioConfig.construtor && !isPython
+  const usaJanelaUnica = studioConfig.arquiteto && !isPython
+  const [trazerPagina, setTrazerPagina] = useState<{
+    fonte: 'pinta' | 'molda'
+    cenario: boolean
+  } | null>(null)
+  const [materiaisDe, setMateriaisDe] = useState<TrazerFonte | null>(null)
+  const [trouxe, setTrouxe] = useState<string | null>(null)
+  const abrirPinta = (cenario: boolean) => {
+    setTrouxe(null)
+    if (usaJanelaUnica && !cenario) return setMateriaisDe('pinta')
+    if (usaPagina) return setTrazerPagina({ fonte: 'pinta', cenario })
+    setPintaTarget(undefined)
+    setPintaCenario(cenario)
+    setPintaOpen(true)
+  }
+  const abrirMolda = () => {
+    setTrouxe(null)
+    if (usaJanelaUnica) return setMateriaisDe('molda')
+    if (usaPagina) return setTrazerPagina({ fonte: 'molda', cenario: false })
+    setMoldaOpen(true)
+  }
+  const abrirEquipe = () => {
+    setTrouxe(null)
+    if (usaJanelaUnica) return setMateriaisDe('equipe')
+    setTeamOpen(true)
+  }
   // "Editar a criação no Molda" (o gêmeo do `onEditDrawing`).
   const onEditCreation = useStudioEditCreation()
   const [personalTick, setPersonalTick] = useState(0)
@@ -954,9 +1006,11 @@ export function AssetsPanel({
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      // Com a página "Trazer" aberta, o Esc e o fundo voltam aos materiais (não fecham tudo).
+      onClose={trazerPagina ? () => setTrazerPagina(null) : onClose}
       title={t('assets.title')}
-      className="w-[680px] max-w-[92vw]"
+      // O `!` vence o `max-w-[640px]` da base do Modal (o `cn` só junta as classes).
+      className={trazerPagina ? 'w-[1180px] max-w-[96vw]!' : 'w-[680px] max-w-[92vw]'}
       footer={
         <Button variant="ghost" size="sm" onClick={onClose}>
           Fechar
@@ -1016,169 +1070,193 @@ export function AssetsPanel({
             </>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <AssetsTabStrip
-              items={tabs}
-              active={activeTab}
-              onSelect={selectTab}
-              baseId={tabsBaseId}
-            />
-            {/* A cota é do PROJETO inteiro, não de um tipo: fica fora das abas. */}
-            <span className="text-xs text-sz-fg-soft">
-              {assets.length}/{PROJECT_ASSET_LIMITS.maxAssetsCount} arquivos · {budgetPct}% do
-              espaço
-            </span>
-          </div>
-
-          {/* No Pro os caminhos para usar no código moram no painel Materiais do trilho
-              (redesenho de 11/2026): um lugar só, em vez desta cópia recolhida. */}
-          {isPro && materialNotice && (
-            <p role="status" className="text-sm">
-              {materialNotice}
-            </p>
-          )}
-          {isPro && pendingMaterialSave && (
-            <Button
-              size="sm"
-              disabled={deleting}
-              onClick={() => {
-                setDeleting(true)
-                void retryProApplication(
-                  storeApi,
-                  pendingMaterialSave.projectId,
-                  pendingMaterialSave.id,
-                )
-                  .then((receipt) => {
-                    if (receipt.status === 'saved') {
-                      setPendingMaterialSave(null)
-                      setMaterialNotice('Material removido e recuperação guardada neste aparelho.')
-                    } else setError(receipt.error ?? 'A gravação ainda está pendente.')
-                  })
-                  .catch((cause: unknown) =>
-                    setError(cause instanceof Error ? cause.message : 'A gravação falhou.'),
-                  )
-                  .finally(() => setDeleting(false))
-              }}
-            >
-              Tentar guardar de novo
-            </Button>
-          )}
-          <p aria-live="polite" className="text-xs text-sz-fg-soft">
-            {preparingExample
-              ? `Copiando o desenho "${preparingExample}" para a sua galeria do Pinta…`
-              : ''}
-          </p>
-          {error && (
-            <p
-              role="alert"
-              className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
-            >
-              {error}
-            </p>
-          )}
-
-          <div
-            role="tabpanel"
-            id={`${tabsBaseId}-panel-${activeTab}`}
-            aria-labelledby={`${tabsBaseId}-tab-${activeTab}`}
-          >
-            {activeTab === 'images' ? (
-              <ImagesTab
-                images={images}
-                allowUpload={allowUpload}
-                busy={busy}
-                onUpload={() => fileRef.current?.click()}
-                onOpenPinta={
-                  pintaLibrary
-                    ? () => {
-                        setPintaTarget(undefined)
-                        setPintaOpen(true)
-                      }
-                    : null
-                }
-                onReviewPintaImage={
-                  pintaLibrary && isPython
-                    ? (asset) => {
-                        setPintaTarget(structuredClone(asset))
-                        setPintaOpen(true)
-                      }
-                    : undefined
-                }
-                onOpenTeam={teamLibrary ? () => setTeamOpen(true) : null}
-                onConfigureTiles={(asset, mode) => setTileConfig({ asset, mode })}
-                onRename={handleRename}
-                onDelete={deleteFromProject}
-                codeNameOf={codeNameOf}
-                editTargetOf={editTargetOf}
-                onOpenInOrigin={openInOriginApp}
-                isOriginUnknown={isOriginUnknown}
-                personalImages={personalNamespace && !pintaLibrary ? personalImages : null}
-                onAddFromPersonal={addFromPersonal}
-                onEditDrawing={onEditDrawing}
-                coverAssetName={coverAssetName}
-                onSetCover={handleSetCover}
-                onDeletePersonal={(drawing) =>
-                  setPendingDeletion({
-                    scope: 'personal',
-                    namespace: personalNamespace,
-                    id: drawing.id,
-                    name: drawing.name,
-                    regional: drawing.regional && {
-                      sha256: drawing.regional.sha256,
-                      updatedAt: drawing.updatedAt,
-                    },
-                  })
-                }
-                // The library pictures are SVG, which the desktop raylib does not open.
-                onAddFromLibrary={usesRaylib ? null : addFromLibrary}
-              />
-            ) : null}
-            {activeTab === 'sounds' ? (
-              <SoundsTab
-                sounds={sounds}
-                allowUpload={allowUpload}
-                busy={busy}
-                pgzero={usesPgzero}
-                raylib={usesRaylib}
-                onUpload={(role) => {
-                  audioRoleRef.current = role
-                  soundRef.current?.click()
+          {trazerPagina ? (
+            <Suspense fallback={<p role="status">{t('pintaImport.loading')}</p>}>
+              <TrazerPagina
+                fonte={trazerPagina.fonte}
+                cenario={trazerPagina.cenario}
+                inventor={studioConfig.inventor}
+                onBack={() => setTrazerPagina(null)}
+                onImported={() => setPersonalTick((tick) => tick + 1)}
+                onBrought={(nome) => {
+                  const fonte = trazerPagina.fonte
+                  const cenario = trazerPagina.cenario
+                  setTrazerPagina(null)
+                  // O cenário veio do painel da Cena Viva: a janela dos materiais era só o caminho.
+                  if (cenario) return onClose()
+                  selectTab(fonte === 'molda' ? 'models3d' : 'images')
+                  setTrouxe(t('trazer.trouxe', { nome }))
                 }}
-                onRename={handleRename}
-                onDelete={deleteFromProject}
-                codeNameOf={codeNameOf}
               />
-            ) : null}
-            {activeTab === 'fonts' ? (
-              <FontsTab
-                fonts={fonts}
-                allowUpload={allowUpload && usesRaylib}
-                busy={busy}
-                onUpload={() => fontRef.current?.click()}
-                onRename={handleRename}
-                onDelete={deleteFromProject}
-                codeNameOf={codeNameOf}
-              />
-            ) : null}
-            {activeTab === 'models3d' ? (
-              <Models3DTab
-                dadosDeCenario={dadosDeCenario}
-                models3d={models3d}
-                allowUpload={allowUpload}
-                busy={busy}
-                has3DExtension={has3DExtension}
-                onUpload={() => modelRef.current?.click()}
-                onOpenMolda={moldaLibrary ? () => setMoldaOpen(true) : null}
-                onOpenTeam={teamLibrary ? () => setTeamOpen(true) : null}
-                onRename={handleRename}
-                onDelete={deleteFromProject}
-                editTargetOf={editTargetOf}
-                onOpenInOrigin={openInOriginApp}
-                raylib={usesRaylib}
-                codeNameOf={codeNameOf}
-              />
-            ) : null}
-          </div>
+            </Suspense>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <AssetsTabStrip
+                  items={tabs}
+                  active={activeTab}
+                  onSelect={selectTab}
+                  baseId={tabsBaseId}
+                />
+                {/* A cota é do PROJETO inteiro, não de um tipo: fica fora das abas. */}
+                <span className="text-xs text-sz-fg-soft">
+                  {assets.length}/{PROJECT_ASSET_LIMITS.maxAssetsCount} arquivos · {budgetPct}% do
+                  espaço
+                </span>
+              </div>
+
+              {/* No Pro os caminhos para usar no código moram no painel Materiais do trilho
+              (redesenho de 11/2026): um lugar só, em vez desta cópia recolhida. */}
+              {isPro && materialNotice && (
+                <p role="status" className="text-sm">
+                  {materialNotice}
+                </p>
+              )}
+              {isPro && pendingMaterialSave && (
+                <Button
+                  size="sm"
+                  disabled={deleting}
+                  onClick={() => {
+                    setDeleting(true)
+                    void retryProApplication(
+                      storeApi,
+                      pendingMaterialSave.projectId,
+                      pendingMaterialSave.id,
+                    )
+                      .then((receipt) => {
+                        if (receipt.status === 'saved') {
+                          setPendingMaterialSave(null)
+                          setMaterialNotice(
+                            'Material removido e recuperação guardada neste aparelho.',
+                          )
+                        } else setError(receipt.error ?? 'A gravação ainda está pendente.')
+                      })
+                      .catch((cause: unknown) =>
+                        setError(cause instanceof Error ? cause.message : 'A gravação falhou.'),
+                      )
+                      .finally(() => setDeleting(false))
+                  }}
+                >
+                  Tentar guardar de novo
+                </Button>
+              )}
+              {trouxe ? (
+                <p role="status" className="text-sm font-semibold text-sz-fg">
+                  {trouxe}
+                </p>
+              ) : null}
+              <p aria-live="polite" className="text-xs text-sz-fg-soft">
+                {preparingExample
+                  ? `Copiando o desenho "${preparingExample}" para a sua galeria do Pinta…`
+                  : ''}
+              </p>
+              {error && (
+                <p
+                  role="alert"
+                  className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
+                >
+                  {error}
+                </p>
+              )}
+
+              <div
+                role="tabpanel"
+                id={`${tabsBaseId}-panel-${activeTab}`}
+                aria-labelledby={`${tabsBaseId}-tab-${activeTab}`}
+              >
+                {activeTab === 'images' ? (
+                  <ImagesTab
+                    images={images}
+                    allowUpload={allowUpload}
+                    busy={busy}
+                    onUpload={() => fileRef.current?.click()}
+                    onOpenPinta={pintaLibrary ? () => abrirPinta(false) : null}
+                    onReviewPintaImage={
+                      pintaLibrary && isPython
+                        ? (asset) => {
+                            setPintaTarget(structuredClone(asset))
+                            setPintaCenario(false)
+                            setPintaOpen(true)
+                          }
+                        : undefined
+                    }
+                    onOpenTeam={teamLibrary ? abrirEquipe : null}
+                    onConfigureTiles={(asset, mode) => setTileConfig({ asset, mode })}
+                    onRename={handleRename}
+                    onDelete={deleteFromProject}
+                    codeNameOf={codeNameOf}
+                    editTargetOf={editTargetOf}
+                    onOpenInOrigin={openInOriginApp}
+                    isOriginUnknown={isOriginUnknown}
+                    personalImages={personalNamespace && !pintaLibrary ? personalImages : null}
+                    onAddFromPersonal={addFromPersonal}
+                    onEditDrawing={onEditDrawing}
+                    coverAssetName={coverAssetName}
+                    onSetCover={handleSetCover}
+                    onDeletePersonal={(drawing) =>
+                      setPendingDeletion({
+                        scope: 'personal',
+                        namespace: personalNamespace,
+                        id: drawing.id,
+                        name: drawing.name,
+                        regional: drawing.regional && {
+                          sha256: drawing.regional.sha256,
+                          updatedAt: drawing.updatedAt,
+                        },
+                      })
+                    }
+                    // The library pictures are SVG, which the desktop raylib does not open.
+                    onAddFromLibrary={usesRaylib ? null : addFromLibrary}
+                  />
+                ) : null}
+                {activeTab === 'sounds' ? (
+                  <SoundsTab
+                    sounds={sounds}
+                    allowUpload={allowUpload}
+                    busy={busy}
+                    pgzero={usesPgzero}
+                    raylib={usesRaylib}
+                    onUpload={(role) => {
+                      audioRoleRef.current = role
+                      soundRef.current?.click()
+                    }}
+                    onRename={handleRename}
+                    onDelete={deleteFromProject}
+                    codeNameOf={codeNameOf}
+                  />
+                ) : null}
+                {activeTab === 'fonts' ? (
+                  <FontsTab
+                    fonts={fonts}
+                    allowUpload={allowUpload && usesRaylib}
+                    busy={busy}
+                    onUpload={() => fontRef.current?.click()}
+                    onRename={handleRename}
+                    onDelete={deleteFromProject}
+                    codeNameOf={codeNameOf}
+                  />
+                ) : null}
+                {activeTab === 'models3d' ? (
+                  <Models3DTab
+                    dadosDeCenario={dadosDeCenario}
+                    models3d={models3d}
+                    allowUpload={allowUpload}
+                    busy={busy}
+                    has3DExtension={has3DExtension}
+                    onUpload={() => modelRef.current?.click()}
+                    onOpenMolda={moldaLibrary ? abrirMolda : null}
+                    onOpenTeam={teamLibrary ? abrirEquipe : null}
+                    onRename={handleRename}
+                    onDelete={deleteFromProject}
+                    editTargetOf={editTargetOf}
+                    onOpenInOrigin={openInOriginApp}
+                    raylib={usesRaylib}
+                    codeNameOf={codeNameOf}
+                  />
+                ) : null}
+              </div>
+            </>
+          )}
         </div>
       )}
       {tileConfig ? (
@@ -1191,7 +1269,15 @@ export function AssetsPanel({
       {pintaOpen && pintaLibrary ? (
         <PintaImportDialog
           initialTarget={pintaTarget}
-          onClose={() => setPintaOpen(false)}
+          {...(pintaCenario ? { purpose: 'cenario' as const } : {})}
+          onClose={() => {
+            setPintaOpen(false)
+            // O cenário veio do painel da Cena Viva: a janela dos materiais era só o caminho.
+            if (pintaCenario) {
+              setPintaCenario(false)
+              onClose()
+            }
+          }}
           onImported={() => setPersonalTick((tick) => tick + 1)}
         />
       ) : null}
@@ -1200,6 +1286,15 @@ export function AssetsPanel({
           onClose={() => setMoldaOpen(false)}
           onImported={() => setPersonalTick((tick) => tick + 1)}
         />
+      ) : null}
+      {materiaisDe ? (
+        <Suspense fallback={null}>
+          <TrazerMateriais
+            fonteInicial={materiaisDe}
+            onClose={() => setMateriaisDe(null)}
+            onImported={() => setPersonalTick((tick) => tick + 1)}
+          />
+        </Suspense>
       ) : null}
       {teamOpen && teamLibrary ? (
         <TeamImportDialog

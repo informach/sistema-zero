@@ -29,45 +29,96 @@
       "plannedVideo": "Título: Contar para decidir\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 6."
     },
     {
-      "key": "video-7-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 5 símbolos e 3 molduras. Para cada símbolo há 3 molduras: 5 vezes 3 é igual a 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para fazer o par. Ou toque no símbolo para testar cada moldura.",
+                "hints": [
+                  "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.",
+                  "Cada linha tem 3 pares. Conte linha por linha."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_tabela",
+                  "momento": 1,
+                  "simbolos": ["estrela", "lua", "coracao", "gota", "raio"],
+                  "molduras": ["circulo", "quadrado", "triangulo"],
+                  "cartas": [8, 15, 18]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_tabela",
+                  "resposta": 15,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "5 mais 3 conta as peças, não os pares. Cada linha tem 3 pares."
+                    },
+                    {
+                      "value": 18,
+                      "text": "18 é demais. Cada linha tem 3 pares. Conte linha por linha."
+                    }
+                  ],
+                  "explanation": "Isso! 5 símbolos, 3 molduras cada: 15 pares."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se uma combinação não pode ser usada, marque qual é e retire só ela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 símbolos e 4 molduras. O par do cadeado é proibido.",
+                "hints": [
+                  "Faça linha por linha. Pule só a casa do cadeado.",
+                  "Conte os pares de cada linha."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_tabela",
+                  "momento": 2,
+                  "simbolos": ["estrela", "lua", "coracao", "gota"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
+                  "proibido": [2, 1],
+                  "cartas": [8, 15, 16]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_tabela",
+                  "resposta": 15,
+                  "whys": [
+                    {
+                      "value": 16,
+                      "text": "16 é a tabela toda. Um par é proibido."
+                    },
+                    {
+                      "value": 8,
+                      "text": "4 mais 4 conta as peças, não os pares. Conte os pares de cada linha."
+                    }
+                  ],
+                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "17.0"
-              },
-              {
-                "id": "b",
-                "label": "18.0"
-              },
-              {
-                "id": "c",
-                "label": "19.0"
-              },
-              {
-                "id": "d",
-                "label": "15.0"
-              },
-              {
-                "id": "e",
-                "label": "16.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "16 pares totais menos um proibido: 15."
-          }
-        ]
-      }
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-contagem-inicial.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +207,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar contar com organização, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contar com organização, conferindo condições e resultado.",
@@ -168,20 +233,7 @@
         "version": 1,
         "blockIds": ["video-7-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

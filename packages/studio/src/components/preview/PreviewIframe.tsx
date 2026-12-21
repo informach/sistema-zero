@@ -47,6 +47,7 @@ import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
 import {
   CENA_VIVA_EXPLORADOR_HINT,
+  CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
 import {
@@ -208,7 +209,7 @@ export function PreviewIframe(): JSX.Element {
     [projectStore, runIdentity, persistence, pendingEdits],
   )
   const pushLog = useLogsStore((s) => s.push)
-  const { previewSecurity, explorador } = useStudioConfig()
+  const { previewSecurity, explorador, faisca } = useStudioConfig()
   const previewRunning = useUIStore((s) => s.previewRunning)
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -451,9 +452,34 @@ export function PreviewIframe(): JSX.Element {
   // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
   // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
   const cenaHoldRef = useRef(false)
+  // F2 (proposta do canvas da Faísca, 15/12/2026): o palco está parado (o Parar do palco, ou o
+  // documento que abriu parado depois de arrumar). A pílula diz "Parado" e o botão diz "Rodar".
+  const [cenaHeld, setCenaHeld] = useState(false)
+  // Outro projeto abre como sempre (roda sozinho, sem "Parado").
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `projectId` é só o GATILHO
+  useEffect(() => {
+    cenaHoldRef.current = false
+    setCenaHeld(false)
+  }, [projectId])
   // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
   const cenaInstalledRef = useRef(false)
   cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+  // Arrumar pelo painel do Estúdio (`CenaArrumacao`: pôr, tirar, escolher, trocar o cenário) também
+  // não roda o programa: o documento seguinte abre parado, como ao arrumar no palco.
+  useEffect(
+    () =>
+      ui.subscribe((state, previous) => {
+        if (!cenaInstalledRef.current) return
+        if (
+          state.cenaArrumacao.length > previous.cenaArrumacao.length ||
+          state.cenaStageRequests.length > previous.cenaStageRequests.length
+        ) {
+          cenaHoldRef.current = true
+          setCenaHeld(true)
+        }
+      }),
+    [ui],
+  )
   // O bloco aceso do Explorador: a prévia escreve as linhas que rodam (e as apaga a cada documento).
   const cenaHighlight = useHighlightStoreApi()
 
@@ -471,6 +497,7 @@ export function PreviewIframe(): JSX.Element {
     if (execution.editingAccess === 'observer') return
     // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
     cenaHoldRef.current = false
+    setCenaHeld(false)
     // E conta como um teste no "Uma mudança, um teste" do Explorador.
     ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
     void preparation.run(() => {
@@ -942,6 +969,8 @@ export function PreviewIframe(): JSX.Element {
           ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
           // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
           ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
+          // E o da Faísca (F6): o mesmo guia, sem os textos.
+          ...(faisca && !explorador && cenaInstalledRef.current ? [CENA_VIVA_FAISCA_HINT] : []),
         ],
         extensionImports,
         installedPermissions,
@@ -996,6 +1025,7 @@ export function PreviewIframe(): JSX.Element {
     models3dManifest,
     previewSecurity,
     explorador,
+    faisca,
     renderNonce,
     execution.editingAccess,
     shell?.origin,
@@ -1536,21 +1566,21 @@ export function PreviewIframe(): JSX.Element {
         if (stage.request.acao === 'rodar') {
           // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
           cenaHoldRef.current = false
+          setCenaHeld(false)
           ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
           return
         }
-        if (stage.request.acao === 'trazer') {
-          ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' })
-          return
-        }
-        if (stage.request.acao === 'trazer-molda') {
-          ui.setState({ showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' })
+        if (stage.request.acao === 'parar') {
+          // O Parar do palco: "Parado" no Estúdio, e as edições seguintes abrem paradas.
+          cenaHoldRef.current = true
+          setCenaHeld(true)
           return
         }
         // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.
         if (!ui.getState().cenaStageEditorOpen) return
         // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
         cenaHoldRef.current = true
+        setCenaHeld(true)
         ui.setState((state) => ({
           cenaStageRequests: [...state.cenaStageRequests, { projectId, request: stage.request }],
         }))
@@ -1648,8 +1678,10 @@ export function PreviewIframe(): JSX.Element {
       }
     if (!documentResourcesReady)
       return { phase: 'preparing', step: { index: 1, total: 1 }, canRun: false, canStop: !observer }
+    if (cenaHeld) return { phase: 'running', held: true, canRun: !observer, canStop: false }
     return { phase: 'running', canRun: !observer, canStop: !observer }
   }, [
+    cenaHeld,
     preparingRun,
     preparationError,
     previewRunning,

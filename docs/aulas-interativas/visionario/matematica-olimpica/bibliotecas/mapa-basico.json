@@ -1,0 +1,1795 @@
+{
+  "biblioteca": "matematica-visionario-basico",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Códigos e posições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.decimal.basic.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.basic.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.basic.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.basic.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.extremos.basic.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.extremos.basic.2",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.extremos.basic.3",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.extremos.basic.4",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.fila.basic.1",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.basic.2",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.basic.3",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.basic.4",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para numerar um lote, use 0, 4 e 9 uma vez cada. Qual é o menor código de três algarismos sem zero inicial?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Somar e equilibrar",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.igualdade.basic.1",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.basic.2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.basic.3",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.basic.4",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.trocas-posicionais.basic.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.basic.2",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.basic.3",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.basic.4",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.quadrados-magicos.basic.1",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.quadrados-magicos.basic.2",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.quadrados-magicos.basic.3",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.quadrados-magicos.basic.4",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O saldo de uma coluna é 30. Dois lançamentos somam 17. Qual valor completa a coluna?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Produtos em partes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.operacoes.basic.1",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.basic.2",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.operacoes.basic.3",
+            "etapa": 1,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.basic.4",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.basic.1",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.multiplicar-decompor.basic.2",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.basic.3",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.basic.4",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um estúdio imprime 19 folhas para cada um de 24 kits. Que conta dá o total?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Divisão e ciclos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.divisibilidade.basic.1",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisibilidade.basic.2",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisibilidade.basic.3",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisibilidade.basic.4",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.divisao-euclidiana.basic.1",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.basic.2",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.basic.3",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.basic.4",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.calendario.basic.1",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.basic.2",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.basic.3",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.basic.4",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.divisibilidade",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.divisibilidade",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Um painel troca de cor a cada dia num ciclo de 6 dias. Após 38 trocas, qual o avanço dentro do ciclo?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Medidas e lotes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.medidas-unidades.basic.1",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.basic.2",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.basic.3",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.basic.4",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.fracoes.basic.1",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.basic.2",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.basic.3",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.basic.4",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.mdc.basic.1",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.basic.2",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.basic.3",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.basic.4",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Cabos de 1,2 m e 2 m serão cortados sem sobras. Qual o maior corte comum?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Pares e escolhas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.contagem.basic.1",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.basic.2",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.basic.3",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.basic.4",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.combinatoria.basic.1",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.basic.2",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.basic.3",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.basic.4",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.basic.1",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há seis candidatos para dois cargos diferentes. Quantas duplas com funções definidas existem?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Rotas e coordenadas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.caminhos.basic.1",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.caminhos.basic.2",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.caminhos.basic.3",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.coordenadas.basic.1",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.basic.2",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.basic.3",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.basic.4",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l07.distancia-ponto-medio",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.distancia-ponto-medio",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Um entregador sai de (−2, 1) e termina em (6, 5). Qual é o ponto médio em linha reta?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Grupos e garantias",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.conjuntos.basic.1",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.basic.2",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.basic.3",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.basic.4",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.gavetas.basic.1",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.basic.2",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.gavetas.basic.3",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.basic.4",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Treze estudantes entram em quatro salas. Alguma sala tem ao menos quatro?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Dados e chances",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.dados.basic.1",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.basic.2",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.basic.3",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.basic.4",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.probabilidade.basic.1",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.basic.2",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.basic.3",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.basic.4",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.condicional.basic.1",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um dado justo mostrou um resultado acima de 3. Qual a chance de ser par?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Condições e lógica",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l15.conectivos-basicos",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.conectivos-basicos",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.logica.basic.1",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.invariante.basic.1",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O sistema libera quem tem senha e convite. Uma pessoa com convite e sem senha pode entrar por essa regra?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Máquinas e funções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.algoritmos.basic.1",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.basic.2",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.basic.3",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.basic.4",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.funcional.basic.3",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.basic.1",
+            "etapa": 1,
+            "caso": 101,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.basic.4",
+            "etapa": 1,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.basic.2",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.funcao.basic.4",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.basic.2",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.basic.1",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.basic.3",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma plataforma cobra R$ 4 por uso e uma taxa única de R$ 9. Quanto custam cinco usos?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Equações e sistemas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.equacao.basic.1",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.basic.2",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.basic.3",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.basic.4",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.sistemas.basic.1",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.basic.2",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.basic.3",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.basic.4",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-recuperacao-2",
+            "etapa": 3,
+            "caso": 117,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-recuperacao-1",
+            "etapa": 2,
+            "caso": 118,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma sessão vendeu 40 ingressos. Houve 8 inteiras a mais que meias. Quantas inteiras foram vendidas?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Potências e raízes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.potencias.basic.1",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.basic.2",
+            "etapa": 1,
+            "caso": 120,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.basic.3",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.basic.4",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.radicais.basic.1",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.basic.2",
+            "etapa": 1,
+            "caso": 124,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.basic.3",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.basic.4",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-em-recuperacao-1",
+            "etapa": 3,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-recuperacao-2",
+            "etapa": 1,
+            "caso": 128,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-recuperacao-2",
+            "etapa": 2,
+            "caso": 129,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "A versão ampliada de uma imagem quadrada tem o quádruplo de pixels da original. Qual o fator entre os lados?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Polinômios e zeros",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.polinomio.basic.1",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.basic.2",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.basic.3",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.basic.4",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l08.termos-grau-coeficientes",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.termos-grau-coeficientes",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l08.fatoracao-raizes",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.fatoracao-raizes",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": true
+          },
+          {
+            "chave": "equacoes-em-recuperacao-1",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um modelo de altura é h(t) = (t − 2)(8 − t). Para quais tempos h vale zero?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Inclinação e escala",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.proporcao.basic.1",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.basic.2",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.basic.3",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.basic.4",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.semelhanca.basic.1",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.basic.2",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.basic.3",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.basic.4",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l06.correspondencia-de-lados",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.correspondencia-de-lados",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l11.retas-inclinacao",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.retas-inclinacao",
+            "etapa": 1,
+            "caso": 150,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Uma reta passa por (0, 4) e (3, 10). Qual é a variação de y por unidade de x?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Progressões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.ciclo.basic.1",
+            "etapa": 1,
+            "caso": 151,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.basic.2",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.basic.3",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.basic.4",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.recorrencia.basic.1",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.basic.2",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.basic.3",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.basic.4",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "recorrencias-1",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 2,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 3,
+            "caso": 161,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 4,
+            "caso": 162,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma arquibancada tem 12 lugares na primeira fila e ganha 3 por fila. Quantos há na oitava?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Sequências em uso",
+      "rodadas": [
+        [
+          {
+            "chave": "recorrencias-1",
+            "etapa": 5,
+            "caso": 163,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 6,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 7,
+            "caso": 165,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-1",
+            "etapa": 8,
+            "caso": 166,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "recorrencias-recuperacao-1",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-recuperacao-1",
+            "etapa": 2,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-recuperacao-1",
+            "etapa": 3,
+            "caso": 169,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "recorrencias-recuperacao-2",
+            "etapa": 1,
+            "caso": 170,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-recuperacao-2",
+            "etapa": 2,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-recuperacao-2",
+            "etapa": 3,
+            "caso": 172,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O alcance de um vídeo começa em 40 e dobra a cada ciclo. Qual o alcance após três ciclos?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Indução e padrões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.inducao.basic.1",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.inducao.basic.2",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.inducao.basic.3",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.inducao.basic.4",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-recuperacao-1",
+            "etapa": 1,
+            "caso": 177,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "inducao-recuperacao-1",
+            "etapa": 2,
+            "caso": 178,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-recuperacao-1",
+            "etapa": 3,
+            "caso": 179,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma moldura amplia uma malha de 6 × 6 para 7 × 7. Quantas células novas são necessárias?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Ângulos e retas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.angulos.basic.1",
+            "etapa": 1,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.basic.2",
+            "etapa": 1,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.basic.3",
+            "etapa": 1,
+            "caso": 182,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.basic.4",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 1,
+            "caso": 184,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 3,
+            "caso": 185,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 4,
+            "caso": 186,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 6,
+            "caso": 187,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 7,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-recuperacao-1",
+            "etapa": 1,
+            "caso": 189,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.angulos-e-paralelas",
+            "etapa": 1,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.angulos-e-paralelas",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Duas faixas se cruzam formando um ângulo de 38°. Quanto mede o adjacente na mesma reta?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Áreas e polígonos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.area.basic.1",
+            "etapa": 1,
+            "caso": 192,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.basic.2",
+            "etapa": 1,
+            "caso": 193,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.basic.3",
+            "etapa": 1,
+            "caso": 194,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.basic.4",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 2,
+            "caso": 196,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 5,
+            "caso": 197,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-1",
+            "etapa": 8,
+            "caso": 198,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-recuperacao-2",
+            "etapa": 1,
+            "caso": 199,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l05.cortar-completar-area",
+            "etapa": 1,
+            "caso": 200,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.cortar-completar-area",
+            "etapa": 1,
+            "caso": 201,
+            "transferencia": true
+          },
+          {
+            "chave": "geometria-plana-recuperacao-1",
+            "etapa": 2,
+            "caso": 202,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-recuperacao-2",
+            "etapa": 2,
+            "caso": 203,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um piso de 6 por 4 metros recebe placas quadradas de 50 cm de lado. Quantas placas inteiras cabem?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Círculos e setores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.circulo.basic.1",
+            "etapa": 1,
+            "caso": 204,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.basic.2",
+            "etapa": 1,
+            "caso": 205,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.circulo.basic.3",
+            "etapa": 1,
+            "caso": 206,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.basic.4",
+            "etapa": 1,
+            "caso": 207,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-recuperacao-1",
+            "etapa": 3,
+            "caso": 208,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-recuperacao-2",
+            "etapa": 3,
+            "caso": 209,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma praça circular de raio 10 m tem um canteiro concêntrico de raio 6 m. Qual a área livre?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Triângulos e razões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.pitagoras.basic.1",
+            "etapa": 1,
+            "caso": 210,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.basic.2",
+            "etapa": 1,
+            "caso": 211,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.basic.3",
+            "etapa": 1,
+            "caso": 212,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.basic.4",
+            "etapa": 1,
+            "caso": 213,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.trigonometria.basic.1",
+            "etapa": 1,
+            "caso": 214,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.2",
+            "etapa": 1,
+            "caso": 215,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.3",
+            "etapa": 1,
+            "caso": 216,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.4",
+            "etapa": 1,
+            "caso": 217,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "trigonometria-1",
+            "etapa": 1,
+            "caso": 218,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-1",
+            "etapa": 2,
+            "caso": 219,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-1",
+            "etapa": 3,
+            "caso": 220,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-recuperacao-1",
+            "etapa": 1,
+            "caso": 221,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um cabo de 13 m sobe 5 m na vertical. Qual é a projeção horizontal do cabo esticado?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Rampas e distâncias",
+      "rodadas": [
+        [
+          {
+            "chave": "trigonometria-1",
+            "etapa": 4,
+            "caso": 222,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-1",
+            "etapa": 5,
+            "caso": 223,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "trigonometria-1",
+            "etapa": 6,
+            "caso": 224,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-1",
+            "etapa": 7,
+            "caso": 225,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-1",
+            "etapa": 8,
+            "caso": 226,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "trigonometria-recuperacao-1",
+            "etapa": 2,
+            "caso": 227,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-recuperacao-1",
+            "etapa": 3,
+            "caso": 228,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rampa vence 1,2 m em 15 m horizontais. Qual é a inclinação percentual?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Sólidos e diagonais",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.cubos.basic.1",
+            "etapa": 1,
+            "caso": 229,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.basic.2",
+            "etapa": 1,
+            "caso": 230,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.basic.3",
+            "etapa": 1,
+            "caso": 231,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.basic.4",
+            "etapa": 1,
+            "caso": 232,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.espacial.basic.1",
+            "etapa": 1,
+            "caso": 233,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.basic.2",
+            "etapa": 1,
+            "caso": 234,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.basic.3",
+            "etapa": 1,
+            "caso": 235,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.basic.4",
+            "etapa": 1,
+            "caso": 236,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "espaco-recuperacao-2",
+            "etapa": 1,
+            "caso": 237,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-recuperacao-2",
+            "etapa": 2,
+            "caso": 238,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-recuperacao-2",
+            "etapa": 3,
+            "caso": 239,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.analitica3d.basic.1",
+            "etapa": 1,
+            "caso": 240,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um sensor vai de (0, 0, 0) a (3, 4, 12) em linha reta. Que distância percorre?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina de sólidos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 241,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.basic",
+            "etapa": 2,
+            "caso": 242,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.basic",
+            "etapa": 3,
+            "caso": 243,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma maquete tem a frente toda preenchida, com 3 × 3 quadrados. Isso prova que há 27 cubos?"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ import { MediaNotConfiguredError, r2ObjectExists, r2PublicUrl, r2PutObject } fro
  * conhecem: eles recebem URL de MP3 público, como qualquer outra mídia de aula.
  */
 
-/** Voz própria do Zappy. A env permite trocar a voz sem alterar o código. */
+/** Voz própria do Zappy. O mesmo identificador usado no player. */
 // ⚠️ Os três (voz, modelo, formato) moram no core desde 11/12/2026: o "Ouvir" da plataforma do Kids
 // gera no MESMO bucket e com a MESMA key, e reaproveita o que a autoria já gerou (e vice-versa).
 const VOZ_PADRAO = ZAPPY_VOZ_PADRAO
@@ -72,8 +72,7 @@ export const MAX_CARACTERES_POR_TEXTO = VOZ_LIMITS.chave
  * Teto do que vale a pena GRAVAR.
  *
  * ⚠⚠ A autoria aceita uma pergunta de 5000 caracteres; virar áudio daria ~5 minutos de fala e
- * ~5000 créditos numa frase só. A fala longa fica de FORA (o player a lê na voz do navegador, como
- * sempre) e o botão diz quantas ficaram — recusar o pedido inteiro por causa de uma castigaria
+ * ~5000 créditos numa frase só. A fala longa fica de FORA (o player pede trechos menores ao Zappy) e o botão diz quantas ficaram — recusar o pedido inteiro por causa de uma castigaria
  * todas as outras falas da aula.
  */
 export const MAX_CARACTERES_PARA_GRAVAR = 1200
@@ -87,7 +86,7 @@ function requireVozConfig() {
       'Voz do Zappy indisponível: configure ELEVENLABS_API_KEY no admin.',
     )
   }
-  return { apiKey: env.ELEVENLABS_API_KEY, voiceId: env.ELEVENLABS_VOICE_ID || VOZ_PADRAO }
+  return { apiKey: env.ELEVENLABS_API_KEY, voiceId: VOZ_PADRAO }
 }
 
 /**
@@ -105,7 +104,7 @@ export function keyDaVoz(roteiro: string, voiceId: string): string {
 }
 /** Cache signature only. It neither requires an API key nor synthesizes an empty utterance. */
 export function perfilDaVozDoZappy(): string {
-  return keyDaVoz('', getEnv().ELEVENLABS_VOICE_ID || VOZ_PADRAO)
+  return keyDaVoz('', VOZ_PADRAO)
 }
 
 export interface GeracaoDeVoz {
@@ -116,7 +115,7 @@ export interface GeracaoDeVoz {
   reaproveitadas: number
   /** Os caracteres efetivamente enviados ao ElevenLabs. É o que o plano cobra. */
   caracteres: number
-  /** Falas longas demais para gravar (ver `MAX_CARACTERES_PARA_GRAVAR`); ficam na voz do navegador. */
+  /** Falas longas demais para gravar (ver `MAX_CARACTERES_PARA_GRAVAR`); o player pede os trechos. */
   longasDemais: number
 }
 
@@ -152,8 +151,7 @@ async function sintetizar(
  * várias cenas da mesma aula.
  *
  * ⚠️⚠️ Uma frase que falhar NÃO derruba as outras: ela fica de fora do dicionário, e o player já
- * sabe o que fazer com dicionário incompleto (lê a fala inteira na voz do navegador, nunca metade
- * em cada voz). O erro sobe só quando NADA foi gerado, que é quando o operador precisa saber.
+ * pode completar o dicionário consultando a rota da plataforma. O erro sobe só quando NADA foi gerado, que é quando o operador precisa saber.
  */
 export async function gerarVozes(falas: readonly FalaParaGerarVozDoZappy[]): Promise<GeracaoDeVoz> {
   const cfg = requireVozConfig()

@@ -1,4 +1,6 @@
 import { describe, expect, spyOn, test } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../../../core/copy'
@@ -121,6 +123,7 @@ function setup(
   asset = migrateLegacyModel(makeModel()).document,
   persistedEditor?: SceneEditorStore,
   options: {
+    band?: 'faisca' | 'explorador'
     renderThumb?: () => string | null
     resyncToStudio?: (asset: {
       id: string
@@ -220,12 +223,16 @@ function setup(
   }
   const view = render(
     <StrictMode>
-      <SceneWorkshop
-        editor={editor}
-        storage={persistedEditor?.storage}
-        viewportFactory={factory}
-        {...(options.resyncToStudio ? { resyncToStudio: options.resyncToStudio as never } : {})}
-      />
+      <CreatorPresentationProvider
+        value={options.band ? creatorPedagogicalPresentation('molda', options.band) : null}
+      >
+        <SceneWorkshop
+          editor={editor}
+          storage={persistedEditor?.storage}
+          viewportFactory={factory}
+          {...(options.resyncToStudio ? { resyncToStudio: options.resyncToStudio as never } : {})}
+        />
+      </CreatorPresentationProvider>
     </StrictMode>,
   )
   function openInspector() {
@@ -245,6 +252,42 @@ function swatch(
 }
 
 describe('scene workshop integration', () => {
+  for (const band of ['faisca', 'explorador'] as const) {
+    test(`${band} oferece as formas e mostra só o ajuste escolhido`, async () => {
+      const { editor, ports, view } = setup(undefined, undefined, { band })
+      try {
+        await waitFor(() => expect(ports.length).toBeGreaterThan(0))
+        const button = (name: string) => screen.getByRole('button', { name })
+        expect(button('Rampa').querySelector('svg')).not.toBeNull()
+        expect(screen.queryByRole('button', { name: 'Aro' })).toBeNull()
+        fireEvent.click(button('Mais formas'))
+        fireEvent.click(button('Aro'))
+        expect(editor.getState().asset.geometries.at(-1)?.kind).toBe('torus')
+        fireEvent.click(button('Mover'))
+        expect(screen.getByRole('region', { name: 'Mover' })).toBeTruthy()
+        expect(screen.queryByRole('button', { name: 'Maior' })).toBeNull()
+        fireEvent.click(screen.getByRole('tab', { name: 'Peças' }))
+        fireEvent.click(button('Tamanho'))
+        expect(screen.getByRole('tab', { name: 'Ajustar' }).getAttribute('aria-selected')).toBe(
+          'true',
+        )
+        expect(button('Maior')).toBeTruthy()
+        expect(screen.queryByRole('region', { name: 'Mover' })).toBeNull()
+        fireEvent.click(button('Girar'))
+        expect(screen.getByRole('region', { name: 'Girar' })).toBeTruthy()
+        expect(screen.queryByRole('button', { name: 'Maior' })).toBeNull()
+        expect(
+          screen
+            .getByText('Mais opções', { selector: '.mld-rail-more > summary' })
+            .closest('details')?.open,
+        ).toBe(false)
+      } finally {
+        view.unmount()
+        editor.getState().dispose()
+      }
+    })
+  }
+
   test('o cone pode ser criado pelo ladrilho de formas 3D e desfeito', async () => {
     const { editor, ports, view } = setup()
     try {

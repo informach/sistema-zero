@@ -428,6 +428,34 @@
       "when": 1796738788462,
       "tag": "0060_goofy_robbie_robertson",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1797112755311,
+      "tag": "0061_cooing_vulture",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1797355835557,
+      "tag": "0062_study_profile_pin_continuous",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797413018969,
+      "tag": "0063_guardian_invitation_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797447961135,
+      "tag": "0064_support_child_views_welcome_purposes",
+      "breakpoints": true
     }
   ]
 }

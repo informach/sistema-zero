@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-realizador-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-realizador-avancado",
     "title": "Matemática · Realizador · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Teste hipóteses, compare estratégias e justifique suas conclusões em três rodadas por jogo e um desafio final.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.equacao.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 71",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 16 · Equações e sistemas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.equacao.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 72",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 16 · Equações e sistemas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.potencias.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 73",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 17 · Raízes e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -473,7 +473,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.potencias.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 74",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -496,7 +496,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 17 · Raízes e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -626,7 +626,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.potencias.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 75",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -649,7 +649,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 17 · Raízes e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.potencias.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 76",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 17 · Raízes e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -932,7 +932,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.angulos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 77",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -955,7 +955,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 22 · Ângulos e limites. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1085,7 +1085,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.circulo.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 78",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -1108,7 +1108,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 24 · Formas e projeções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1238,7 +1238,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.coordenadas.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 79",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -1261,7 +1261,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 23 · Distâncias e planos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1391,7 +1391,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.probabilidade.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 80",
         "description": "Resolver, conferir e explicar uma relação de probabilidade.",
@@ -1414,7 +1414,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 13 · Eventos e evidências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1544,7 +1544,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.invariante.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 81",
         "description": "Resolver, conferir e explicar uma relação de invariante.",
@@ -1567,7 +1567,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 2 · Transferências e saldo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1697,7 +1697,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.quadrados-magicos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 82",
         "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
@@ -1720,7 +1720,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 15 · Ciclos e padrões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1850,7 +1850,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.algoritmos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 83",
         "description": "Resolver, conferir e explicar uma relação de algoritmos.",
@@ -1873,7 +1873,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 6 · Unidades e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2003,7 +2003,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.espacial.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 84",
         "description": "Resolver, conferir e explicar uma relação de espacial.",
@@ -2026,7 +2026,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 24 · Formas e projeções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2156,7 +2156,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.pitagoras.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 85",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2179,7 +2179,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 23 · Distâncias e planos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2309,7 +2309,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.semelhanca.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 86",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -2332,7 +2332,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 21 · Escala e área. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2462,7 +2462,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcao.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 87",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -2485,7 +2485,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 18 · Mínimos e funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2615,7 +2615,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcao.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 88",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -2638,7 +2638,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 18 · Mínimos e funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2768,7 +2768,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcao.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 89",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -2791,7 +2791,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 18 · Mínimos e funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2921,7 +2921,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcao.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 90",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -2944,7 +2944,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 18 · Mínimos e funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3074,7 +3074,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.polinomio.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 91",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -3097,7 +3097,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 19 · Fatores e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3227,7 +3227,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.polinomio.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 92",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -3250,7 +3250,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 19 · Fatores e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3380,7 +3380,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.polinomio.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 93",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -3403,7 +3403,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 19 · Fatores e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3533,7 +3533,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.polinomio.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 94",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -3556,7 +3556,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 19 · Fatores e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3686,7 +3686,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.combinatoria.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 95",
         "description": "Resolver, conferir e explicar uma relação de combinatoria.",
@@ -3709,7 +3709,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 12 · Garantias e restrições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3839,7 +3839,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.combinatoria.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 96",
         "description": "Resolver, conferir e explicar uma relação de combinatoria.",
@@ -3862,7 +3862,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 12 · Garantias e restrições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3992,7 +3992,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.combinatoria.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 97",
         "description": "Resolver, conferir e explicar uma relação de combinatoria.",
@@ -4015,7 +4015,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 12 · Garantias e restrições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4145,7 +4145,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.combinatoria.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 98",
         "description": "Resolver, conferir e explicar uma relação de combinatoria.",
@@ -4168,7 +4168,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 12 · Garantias e restrições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4298,7 +4298,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.sistemas.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 99",
         "description": "Resolver, conferir e explicar uma relação de sistemas.",
@@ -4321,7 +4321,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 16 · Equações e sistemas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4451,7 +4451,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.recorrencia.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 100",
         "description": "Resolver, conferir e explicar uma relação de recorrencia.",
@@ -4474,7 +4474,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 15 · Ciclos e padrões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4604,7 +4604,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.inducao.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 101",
         "description": "Resolver, conferir e explicar uma relação de inducao.",
@@ -4627,7 +4627,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 20 · Provas e limites. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4757,7 +4757,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.condicional.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 102",
         "description": "Resolver, conferir e explicar uma relação de condicional.",
@@ -4780,7 +4780,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 13 · Eventos e evidências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4910,7 +4910,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.trigonometria.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 103",
         "description": "Resolver, conferir e explicar uma relação de trigonometria.",
@@ -4933,7 +4933,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 22 · Ângulos e limites. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5063,7 +5063,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.analitica3d.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 104",
         "description": "Resolver, conferir e explicar uma relação de analitica3d.",
@@ -5086,7 +5086,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 23 · Distâncias e planos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5216,7 +5216,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcional.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 105",
         "description": "Resolver, conferir e explicar uma relação de funcional.",
@@ -5239,7 +5239,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 18 · Mínimos e funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar taxas sucessivas ou dividir pela quantidade final quando a pergunta pede variação sobre a inicial. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 400×1,2×0,75=360.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Barras comparativas com bases nomeadas e tabela antes/depois; a alteração da base fica visível.
+Depois de aumentar 20%, um preço ficou em R$ 180. Qual era o preço?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** 180 corresponde a 120% do valor inicial.
+
+**Resposta e devolutiva.** R$ 150. Desfaça o fator 1,2 com a divisão 180 ÷ 1,2.
+
+### Aplique em outro caso
+
+Com desconto de 25%, um preço passou a R$ 90. Qual era o preço?
+
+**Apoio.** O valor pago corresponde a 75% da base original.
+
+**Resposta e devolutiva.** R$ 120. Divida 90 por 0,75.

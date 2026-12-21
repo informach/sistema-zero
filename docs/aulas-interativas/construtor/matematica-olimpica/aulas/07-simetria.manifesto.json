@@ -29,45 +29,124 @@
       "plannedVideo": "Título: Compor transformações\n\nFala integral e direção visual no roteiro 07-simetria.roteiro.md, Parte 6."
     },
     {
-      "key": "video-7-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-simetria.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a cada passo, a roda avança um quarto de volta. Depois de 12 passos, tire as voltas de 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A roda gira um quarto a cada passo. Dê 12 passos com o botão +1 quarto.",
+                "hints": ["Gire de quarto em quarto. A cada 4 passos, a seta volta para cima."],
+                "config": {
+                  "mechanic": "aula_con_giros",
+                  "momento": 1,
+                  "alvo": 12,
+                  "registro": [2, 2],
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_giros",
+                  "lacunas": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os passos. Cada 4 passos fazem uma volta."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 são os quartos de uma volta. Conte as voltas."
+                        }
+                      ],
+                      "outro": "Conte os grupos de 4 passos: cada grupo é uma volta."
+                    },
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos fecham mais uma volta. Sobra algum passo?"
+                        }
+                      ],
+                      "outro": "Olhe os grupos: depois de 3 voltas, sobra algum passo?"
+                    }
+                  ],
+                  "proximos": [
+                    "Isso, 3 voltas. E quantos quartos sobram depois delas?",
+                    "Sobram 0 quartos. Para onde a seta aponta?"
+                  ],
+                  "direcao": 0,
+                  "explanation": "Isso! 12 passos = 3 voltas + 0 quartos. A seta volta para cima."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: quatro quartos de volta completam uma volta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 14 passos. Gire a roda. Pode usar +1 volta.",
+                "hints": ["Tire as voltas de 4. Quantos passos ficam fora delas?"],
+                "config": {
+                  "mechanic": "aula_con_giros",
+                  "momento": 2,
+                  "alvo": 14,
+                  "registro": [2],
+                  "plano": ["Uma volta tem 4", "Tirar voltas", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_giros",
+                  "lacunas": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Cada 4 quartos é uma volta e a roda volta ao início."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 são as voltas inteiras. A pergunta é o que sobra."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 quartos já fecham uma volta. Conte o que sobra."
+                        }
+                      ],
+                      "outro": "Tire as voltas de 4. Conte os passos que ficam fora delas."
+                    }
+                  ],
+                  "explanation": "Isso! 14 passos = 3 voltas + 2 quartos. Sobram 2 quartos."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "4.0"
-              },
-              {
-                "id": "b",
-                "label": "5.0"
-              },
-              {
-                "id": "c",
-                "label": "6.0"
-              },
-              {
-                "id": "d",
-                "label": "2.0"
-              },
-              {
-                "id": "e",
-                "label": "3.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Reduza 14 módulo quatro: resto 2."
-          }
-        ]
-      }
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-simetria.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +235,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar o que muda e o que se conserva, conferindo condições e resultado.",
@@ -168,20 +261,7 @@
         "version": 1,
         "blockIds": ["video-7-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

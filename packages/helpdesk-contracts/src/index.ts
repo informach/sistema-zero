@@ -201,6 +201,112 @@ export const CUSTOMER_TICKET_CATEGORY_LABEL: Record<TicketCategory, string> = {
   outro: 'Outro assunto',
 }
 
+/**
+ * Filas do cliente (Mesa da família, lote 6, 16/12/2026): os três cartões "Falar com a equipe" da
+ * Ajuda adulta. A fila não é coluna: é um nome para um par `{purpose, category}` que já existe.
+ * O pedido sobre os dados (`privacy`) fica fora das filas, num link próprio.
+ */
+export const CUSTOMER_TICKET_QUEUES = [
+  'acesso_conta_compra',
+  'denuncia_comunidade',
+  'incidente_tecnico',
+] as const
+export type CustomerTicketQueue = (typeof CUSTOMER_TICKET_QUEUES)[number]
+
+export const CUSTOMER_TICKET_QUEUE_LABEL: Record<CustomerTicketQueue, string> = {
+  acesso_conta_compra: 'Acesso, conta e compra',
+  denuncia_comunidade: 'Denúncia na comunidade',
+  incidente_tecnico: 'Incidente técnico ou de dados',
+}
+
+/** A frase de cada cartão da prancha `Ajuda.dc.html`. */
+export const CUSTOMER_TICKET_QUEUE_HINT: Record<CustomerTicketQueue, string> = {
+  acesso_conta_compra: 'Entrar, cobrança, assinatura, aparelhos',
+  denuncia_comunidade: 'Algo que fere os combinados',
+  incidente_tecnico: 'Algo quebrou ou um dado parece errado',
+}
+
+export function isCustomerTicketQueue(value: unknown): value is CustomerTicketQueue {
+  return typeof value === 'string' && (CUSTOMER_TICKET_QUEUES as readonly string[]).includes(value)
+}
+
+/**
+ * Categorias que cada fila aceita; a primeira é o padrão quando o chamado vem sem categoria.
+ * Na fila de acesso, `pagamento_reembolso` (a única categoria de pagamento de
+ * `TICKET_CATEGORIES`) vira a finalidade `financial`, o canal de cobrança que já existia; as
+ * demais seguem `support`. Denúncia não tem categoria (o caso protegido é triado pela equipe).
+ */
+export const CUSTOMER_TICKET_QUEUE_CATEGORIES: Record<
+  CustomerTicketQueue,
+  readonly TicketCategory[]
+> = {
+  acesso_conta_compra: ['curso_acesso', 'pagamento_reembolso'],
+  denuncia_comunidade: [],
+  incidente_tecnico: ['problema_tecnico', 'studio'],
+}
+
+export interface CustomerTicketQueueTarget {
+  purpose: TicketPurpose
+  category: TicketCategory | null
+}
+
+/**
+ * Fila → `{purpose, category}` do chamado novo. `null` quando a categoria não pertence à fila
+ * (o serviço responde 400). Puro: o helpdesk e os apps concordam por construção.
+ */
+export function customerTicketQueueTarget(
+  queue: CustomerTicketQueue,
+  category?: TicketCategory | null,
+): CustomerTicketQueueTarget | null {
+  const allowed = CUSTOMER_TICKET_QUEUE_CATEGORIES[queue]
+  if (queue === 'denuncia_comunidade') {
+    return category ? null : { purpose: 'safety', category: null }
+  }
+  const chosen = category ?? allowed[0]
+  if (!chosen || !allowed.includes(chosen)) return null
+  if (chosen === 'pagamento_reembolso') return { purpose: 'financial', category: chosen }
+  return { purpose: 'support', category: chosen }
+}
+
+/**
+ * O inverso: a fila de um chamado existente. Cobrança (`financial`) é sempre acesso, conta e
+ * compra; denúncia (`safety`) é a fila de denúncia; atendimento segue a categoria. Privacidade,
+ * atendimento sem categoria ou com categoria fora das filas → `null`.
+ */
+export function queueOfTicket(ticket: {
+  purpose: TicketPurpose
+  category: TicketCategory | null
+}): CustomerTicketQueue | null {
+  if (ticket.purpose === 'safety') return 'denuncia_comunidade'
+  if (ticket.purpose === 'financial') return 'acesso_conta_compra'
+  if (ticket.purpose !== 'support' || !ticket.category) return null
+  for (const queue of CUSTOMER_TICKET_QUEUES) {
+    if (CUSTOMER_TICKET_QUEUE_CATEGORIES[queue].includes(ticket.category)) return queue
+  }
+  return null
+}
+
+/**
+ * O filtro `?queue=` em termos de colunas: um chamado está na fila quando casa com UMA das
+ * condições (`categories: null` = qualquer categoria daquela finalidade). Mesma régua de
+ * `queueOfTicket`, para o SQL do helpdesk.
+ */
+export function customerTicketQueueConditions(
+  queue: CustomerTicketQueue,
+): Array<{ purpose: TicketPurpose; categories: readonly TicketCategory[] | null }> {
+  switch (queue) {
+    case 'acesso_conta_compra':
+      return [
+        { purpose: 'financial', categories: null },
+        { purpose: 'support', categories: CUSTOMER_TICKET_QUEUE_CATEGORIES[queue] },
+      ]
+    case 'denuncia_comunidade':
+      return [{ purpose: 'safety', categories: null }]
+    case 'incidente_tecnico':
+      return [{ purpose: 'support', categories: CUSTOMER_TICKET_QUEUE_CATEGORIES[queue] }]
+  }
+}
+
 export interface CursorPage<T> {
   items: T[]
   total: number
@@ -373,6 +479,11 @@ export interface CustomerTicketView {
   status: CustomerTicketStatus
   category: CustomerTicketCategory | null
   purpose: TicketPurpose
+  /**
+   * Fila do cliente derivada de `purpose` + `category` (`queueOfTicket`); `null` para privacidade
+   * e atendimento fora das filas. Opcional: um helpdesk anterior ao lote 6 não manda.
+   */
+  queue?: CustomerTicketQueue | null
   lastMessageAt: string
   messageCount: number
   createdAt: string

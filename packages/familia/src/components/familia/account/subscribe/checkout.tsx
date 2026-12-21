@@ -1,6 +1,7 @@
 'use client'
 
 import type {
+  FamilyAccountExtraOrderRequest,
   FamilyAccountSubscribeOrderRequest,
   FamilyAccountSubscribeOrderView,
   FamilyAccountWorkshopGroupOrderRequest,
@@ -45,10 +46,15 @@ import { OrderStatus } from './order-status'
  * dos termos e o pedido (envio, repetição sem resposta com a MESMA chave e acompanhamento). As
  * duas telas mandam o pedido para a mesma porta (`/api/familia/conta/assinatura/pedido|estado`).
  */
+
+/** Os campos com 44 px de alvo no mínimo e a letra do texto (o `h-9` do `ui` dá 40 px aqui). */
+const CAMPO = 'h-11 rounded-[10px] bg-card text-base'
+
 export const ORDER_BASE = '/api/familia/conta/assinatura'
 /** Os pedidos pela conta: a assinatura (e a biblioteca) ou o ingresso da oficina. */
 export type CheckoutOrderBody =
   | FamilyAccountSubscribeOrderRequest
+  | FamilyAccountExtraOrderRequest
   | FamilyAccountWorkshopOrderRequest
   | FamilyAccountWorkshopGroupOrderRequest
 const POLL_MS = 5000
@@ -56,12 +62,35 @@ const POLL_MS = 5000
 export function Section({
   title,
   id,
+  step,
   children,
 }: {
   title: string
   id?: string
+  /**
+   * O passo numerado do Assinar (Mesa da família, lote 6, prancha `Assinar`): o número na bolinha
+   * marinho ao lado do título. Sem ele, o cartão de sempre (biblioteca, oficina).
+   */
+  step?: number
   children: ReactNode
 }) {
+  if (step !== undefined)
+    return (
+      <section className="sz-card grid grid-cols-[2rem_minmax(0,1fr)] gap-3.5 p-6 max-md:gap-3 max-md:p-4">
+        <span
+          aria-hidden
+          className="grid size-8 place-items-center rounded-full bg-(--parte-conta) font-black text-(--pen-cartao)"
+        >
+          {step}
+        </span>
+        <div className="flex min-w-0 flex-col gap-3.5">
+          <h2 id={id} className="sz-h2">
+            {title}
+          </h2>
+          {children}
+        </div>
+      </section>
+    )
   return (
     <section className="sz-card flex flex-col gap-4 p-6 md:p-8">
       <h2 id={id} className="sz-h3">
@@ -115,20 +144,23 @@ export function PayerSection({
   issue,
   locked,
   setField,
+  step,
 }: {
   id: string
   payer: PayerForm
   issue: (key: PayerField) => string | undefined
   locked: boolean
   setField: (key: PayerField, value: string) => void
+  /** O passo numerado do Assinar (lote 6). */
+  step?: number
 }) {
   return (
-    <Section title="Quem paga">
+    <Section title="Quem paga" step={step}>
       <p className="text-muted-foreground">
         O e-mail é o da sua conta: a compra aparece em Compras. Os dados vão para a cobrança e a
         nota fiscal.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 [&_label]:font-bold">
         <Field
           label="Nome completo"
           htmlFor={`${id}-name`}
@@ -136,6 +168,7 @@ export function PayerSection({
           className="sm:col-span-2"
         >
           <Input
+            className={CAMPO}
             id={`${id}-name`}
             autoComplete="name"
             value={payer.name}
@@ -145,6 +178,7 @@ export function PayerSection({
         </Field>
         <Field label="CPF" htmlFor={`${id}-cpf`} error={issue('cpf')}>
           <Input
+            className={CAMPO}
             id={`${id}-cpf`}
             inputMode="numeric"
             autoComplete="off"
@@ -156,6 +190,7 @@ export function PayerSection({
         </Field>
         <Field label="Data de nascimento" htmlFor={`${id}-birth`} error={issue('birth')}>
           <Input
+            className={CAMPO}
             id={`${id}-birth`}
             type="date"
             autoComplete="bday"
@@ -166,6 +201,7 @@ export function PayerSection({
         </Field>
         <Field label="Telefone com DDD" htmlFor={`${id}-phone`} error={issue('phone')}>
           <Input
+            className={CAMPO}
             id={`${id}-phone`}
             inputMode="tel"
             autoComplete="tel"
@@ -177,6 +213,7 @@ export function PayerSection({
         </Field>
         <Field label="CEP" htmlFor={`${id}-zipcode`} error={issue('zipcode')}>
           <Input
+            className={CAMPO}
             id={`${id}-zipcode`}
             inputMode="numeric"
             autoComplete="postal-code"
@@ -194,6 +231,7 @@ export function PayerSection({
             error={issue(field.key)}
           >
             <Input
+              className={CAMPO}
               id={`${id}-${field.key}`}
               autoComplete={field.autoComplete}
               value={payer[field.key]}
@@ -204,6 +242,7 @@ export function PayerSection({
         ))}
         <Field label="Estado" htmlFor={`${id}-state`} error={issue('state')}>
           <Select
+            className={CAMPO}
             id={`${id}-state`}
             autoComplete="address-level1"
             value={payer.state}
@@ -301,6 +340,7 @@ export function PaymentSection({
   sending,
   card,
   setCard,
+  step,
 }: {
   id: string
   methods: readonly ('pix' | 'card')[]
@@ -310,10 +350,29 @@ export function PaymentSection({
   sending: boolean
   card: CardForm
   setCard: (update: (current: CardForm) => CardForm) => void
+  /** O passo numerado do Assinar (lote 6): os dois meios viram as pílulas da prancha. */
+  step?: number
 }) {
   return (
-    <Section title="Como pagar" id={`${id}-meio`}>
-      {methods.length > 1 ? (
+    <Section title="Como pagar" id={`${id}-meio`} step={step}>
+      {methods.length > 1 && step !== undefined ? (
+        <div role="radiogroup" aria-labelledby={`${id}-meio`} className="flex flex-wrap gap-2">
+          {(['card', 'pix'] as const).map((method) => (
+            <button
+              key={method}
+              type="button"
+              role="radio"
+              aria-checked={chosen === method}
+              data-on={chosen === method}
+              disabled={locked || sending}
+              onClick={() => onChoose(method)}
+              className="sz-filtro min-h-11 text-[0.85rem] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {method === 'card' ? 'Cartão de crédito' : 'Pix'}
+            </button>
+          ))}
+        </div>
+      ) : methods.length > 1 ? (
         <div role="radiogroup" aria-labelledby={`${id}-meio`} className="grid grid-cols-2 gap-3">
           <Choice
             checked={chosen === 'pix'}
@@ -344,9 +403,10 @@ export function PaymentSection({
       ) : locked ? (
         <p className="text-muted-foreground">Os dados do cartão já foram enviados neste pedido.</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 [&_label]:font-bold">
           <Field label="Número do cartão" htmlFor={`${id}-card`} className="sm:col-span-2">
             <Input
+              className={CAMPO}
               id={`${id}-card`}
               inputMode="numeric"
               autoComplete="cc-number"
@@ -365,6 +425,7 @@ export function PaymentSection({
             className="sm:col-span-2"
           >
             <Input
+              className={CAMPO}
               id={`${id}-card-name`}
               autoComplete="cc-name"
               value={card.name}
@@ -373,6 +434,7 @@ export function PaymentSection({
           </Field>
           <Field label="Validade (MM/AA)" htmlFor={`${id}-card-expiry`}>
             <Input
+              className={CAMPO}
               id={`${id}-card-expiry`}
               inputMode="numeric"
               autoComplete="cc-exp"
@@ -389,6 +451,7 @@ export function PaymentSection({
           </Field>
           <Field label="Código de segurança" htmlFor={`${id}-card-cvv`}>
             <Input
+              className={CAMPO}
               id={`${id}-card-cvv`}
               inputMode="numeric"
               autoComplete="cc-csc"
@@ -423,7 +486,7 @@ export function TermsAcceptance({
   onChange: (accepted: boolean) => void
 }) {
   return (
-    <label className="flex items-start gap-3">
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
       <input
         type="checkbox"
         className="mt-1 size-5 shrink-0"

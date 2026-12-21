@@ -483,3 +483,39 @@ describe('o Pinta livre e o Estúdio selado (a régua da V4)', () => {
     expect(mergePintaUnitCopy(done)).toEqual(done)
   })
 })
+
+describe('a nota do responsável no item c (18/12/2026)', () => {
+  test('vai com a tentativa, pelo perfil, e a volta acha a linha pela tentativa e o passo', () => {
+    const grades = MEMBERS_MERGE_ATTEMPT_DEPENDENTS.find(
+      (dependent) => dependent.table === 'activity_assessment_grades',
+    )
+    expect(grades).toEqual({
+      table: 'activity_assessment_grades',
+      owner: 'profile',
+      key: ['attempt_id', 'step_id'],
+      follows: 'attempt',
+    })
+    expect(mergeNaturalKey('activity_assessment_grades')).toEqual([
+      'profile_id',
+      'attempt_id',
+      'step_id',
+    ])
+    expect(MEMBERS_LEARNER_COVERAGE.activity_assessment_grades).toEqual({ action: 'deleted' })
+  })
+})
+
+describe('o plano da prova do Arquiteto (18/12/2026)', () => {
+  test('vai com a tentativa, pelo perfil, e a volta acha a linha pela tentativa', () => {
+    const plans = MEMBERS_MERGE_ATTEMPT_DEPENDENTS.find(
+      (dependent) => dependent.table === 'activity_assessment_plans',
+    )
+    expect(plans).toEqual({
+      table: 'activity_assessment_plans',
+      owner: 'profile',
+      key: ['attempt_id'],
+      follows: 'attempt',
+    })
+    expect(mergeNaturalKey('activity_assessment_plans')).toEqual(['profile_id', 'attempt_id'])
+    expect(MEMBERS_LEARNER_COVERAGE.activity_assessment_plans).toEqual({ action: 'deleted' })
+  })
+})

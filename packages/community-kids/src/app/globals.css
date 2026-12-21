@@ -11,6 +11,7 @@
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/faisca-games.css";
 @import "../../../member-shell/src/styles/conheca.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind do kids: registra as cores
    sz (--color-sz-…) para o @source conseguir GERAR as utilitárias (bg-sz, text-sz,
@@ -35,6 +36,9 @@
 /* Os tokens de cada uma das 7 faixas (toque, raio, relevo, interruptor), em `[data-band]`. */
 @import "./faixa-tokens.css";
 /* A apresentação da Faísca (5–6 anos): peças `fx-*`, só nas telas dessa faixa. */
+/* As primitivas da Faísca (bloco, peça, balão, botão, Ouvir, carta, espera) moram no ui, para o
+   Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
+@import "@sistemazero/ui/faixa-faisca.css";
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./arquiteto.css";
@@ -122,6 +126,22 @@
   [data-sz-large-controls="true"] .fx-ouvir {
     min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
   }
+  /* No perfil, o interruptor e o estado escrito podem ocupar outra linha.
+     A coluna disponível também depende do menu lateral e da faixa. */
+  .kids-preferencias .sz-op-linha {
+    flex-wrap: wrap;
+  }
+  .kids-preferencias .sz-op-linha__texto {
+    flex-basis: 7.75rem;
+    overflow-wrap: anywhere;
+  }
+  .kids-preferencias .sz-int {
+    max-width: 100%;
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
   /* O menu: o ladrilho e o item seguem o ladrilho da faixa (um degrau acima). */
   [data-sz-large-controls="true"] .kids-menu :is(.fx-ladrilho, .aq-tile) {
     width: max(var(--fx-ladrilho, 2.75rem), 2rem);

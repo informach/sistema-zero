@@ -25,13 +25,21 @@ import {
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { createInventorPintaSketches } from '../../lib/inventor-pinta-sketches'
 import {
   createCloudMirroredMoldaPersistence,
   type MoldaPersistenceLike,
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
+import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { useFaiscaEditorHost } from './faisca-editor-help'
+import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
+import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
@@ -43,6 +51,7 @@ import {
   usePensaMissionOutline,
   usePensaMissionSession,
 } from './use-pensa-mission-session'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O pacote é client-only (zustand/WebGL/IndexedDB); carregamos DENTRO de um
 // effect (igual ao pinta-client) e o server renderiza só o placeholder.
@@ -65,6 +74,8 @@ const MOLDA_CLOUD_IDLE_MS = 5_000
 export function MoldaClient({
   viewerId,
   audience = 'kids',
+  frame = null,
+  hostBack = true,
   band,
   creationSource,
   studioAvailable,
@@ -73,11 +84,17 @@ export function MoldaClient({
   narrationEnabled = false,
   onCompletionControlChange,
   initialModel,
+  voiceInputEnabled = false,
+  authorNickname = null,
 }: {
   viewerId: string | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
   band?: AgeBand | null
   studioAvailable: boolean
   /** A oficina de cenários abre para esta pessoa (o members decide): a galeria ganha o atalho. */
@@ -88,6 +105,13 @@ export function MoldaClient({
   toolAccess?: MoldaToolAccess | null
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
+  /**
+   * O "Falar" do Registro da tela do Inventor: a página do Kids liga com a mesma régua dos outros
+   * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
+   */
+  voiceInputEnabled?: boolean
+  /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
+  authorNickname?: string | null
 }) {
   const paletteAccount = usePintaAccount(viewerId, audience)
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
@@ -131,6 +155,31 @@ export function MoldaClient({
   const loadRevision = useRef(0)
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
+  // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp, helpDialog } = useFaiscaEditorHost('molda', presentation?.band, workspaceOpen)
+  // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
+  // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
+  const guardianInbox = useMemo(
+    () => (audience === 'kids' && viewerId ? quietGuardianInbox('molda', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  // As marcas dos modelos (galeria "Meus modelos" da Faísca, 19/12/2026): o "Tirar daqui" esconde
+  // por 30 dias e o nome novo do responsável é aplicado aqui. Só o perfil da criança no Kids.
+  const modelMarks = useMemo(
+    () =>
+      audience === 'kids' && viewerId
+        ? createStudioGameMarks({ viewerId, basePath: MOLDA_MODEL_MARKS_API })
+        : undefined,
+    [audience, viewerId],
+  )
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   // O Molda SEGUE a plataforma (hoje só claro) — sem toggle próprio.
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -323,12 +372,50 @@ export function MoldaClient({
     }
   }, [persistence])
 
+  const planParts = useMemo(
+    () =>
+      (missionSession?.assetSlots ?? [])
+        .filter((item) => item.kind === 'model')
+        .map((item) => ({ id: item.id, name: item.name })),
+    [missionSession],
+  )
+  // A tela do Inventor (17/12/2026): o "Falar" do Registro (texto da criança, nunca a voz da
+  // plataforma) e o "Esboço do Pinta" (a galeria do Pinta do mesmo perfil). Só no Kids.
+  const renderVoiceInput = useMemo(
+    () =>
+      inventorVoiceInput(
+        viewerId,
+        audience === 'kids' && voiceInputEnabled,
+        'Molda: registro do meu modelo',
+      ),
+    [viewerId, audience, voiceInputEnabled],
+  )
+  const pintaSketches = useMemo(
+    () =>
+      audience === 'kids'
+        ? createInventorPintaSketches(localNamespace, {
+            // Os desenhos tirados da galeria do Pinta não aparecem (19/12/2026).
+            ...(viewerId ? { hidden: pintaHiddenDrawings(viewerId) } : {}),
+          })
+        : undefined,
+    [audience, localNamespace, viewerId],
+  )
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({
       theme,
       presentation,
       presentationControls,
+      // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas da oficina.
+      renderPlatformListen: renderZappyPlatformListen,
       ...(paletteLibrary ? { paletteLibrary } : {}),
+      ...(guardianInbox ? { guardianInbox } : {}),
+      ...(modelMarks ? { modelMarks } : {}),
+      // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao
+      // Molda. Fora de uma missão, a criança cria a lista na própria tela.
+      ...(planParts.length ? { planParts } : {}),
+      ...(renderVoiceInput ? { renderVoiceInput } : {}),
+      ...(authorNickname ? { authorNickname } : {}),
+      ...(pintaSketches ? { pintaSketches } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
       ...(cenariosAvailable ? { onOpenCenarios: () => router.push('/molda/cenarios') } : {}),
@@ -378,6 +465,9 @@ export function MoldaClient({
     // ⚠️ `theme` saiu do dep array: ele virou constante quando o tema escuro deixou de existir
     // nesta plataforma (o hook que o calculava era código morto).
     [
+      guardianInbox,
+      modelMarks,
+      planParts,
       studioAvailable,
       presentation,
       presentationControls,
@@ -388,12 +478,21 @@ export function MoldaClient({
       stableAccess,
       localNamespace,
       paletteLibrary,
+      renderVoiceInput,
+      authorNickname,
+      pintaSketches,
     ],
   )
 
   // O selo "Guardado na sua conta", a seta da galeria e o sinal da conta ficam na
   // barra do Molda. O menu lateral é da alça do shell Kids (`hostChrome.menu` é null).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({
+    cloud,
+    syncing,
+    askHelp,
+    frame,
+    hostBack,
+  })
 
   return (
     // ⚠️ A moldura é COMPARTILHADA com o `loading.tsx` da rota (ver
@@ -401,21 +500,28 @@ export function MoldaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
+      {helpDialog}
       {loadError ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Molda.</p>
-            <button
-              type="button"
-              onClick={() => void loadMolda()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="molda"
+          tentarDeNovo={() => void loadMolda()}
+          padrao={
+            <div className="grid flex-1 place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Molda.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadMolda()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Molda…" />
+        <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
         <div className="grid flex-1 place-content-center gap-4 p-6">
           <p role="status">{handoff.error ?? 'Buscando o Guia do Pensa…'}</p>
@@ -473,7 +579,7 @@ export function MoldaClient({
                   onCompletionControlChange={registerControl}
                   key={openRequest.revision}
                   adapter={adapter}
-                  onWorkspaceChange={setWorkspaceActive}
+                  onWorkspaceChange={onWorkspaceChange}
                   {...(persistence ? { persistence } : {})}
                 />
               </mod.MoldaHostChromeProvider>

@@ -104,6 +104,7 @@ export function completionBlockLabel(content: LessonBlockContent): string {
       return `Passar no quiz (${content.passingScore ?? 0}%)`
     case 'interactive':
       if (content.activity.type === 'experimentation') return 'Concluir as descobertas da cena'
+      if (content.activity.type === 'faisca-game') return 'Fazer os momentos do jogo da Faísca'
       return 'Responder à atividade'
     case 'certificate':
       return 'Emitir o certificado'

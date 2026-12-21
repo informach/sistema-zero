@@ -11,6 +11,9 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
+import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
+import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
+import { type AdultScoreboard, AVISO_RANKING_PENDENTE } from '@/lib/adult-scoreboard'
 import { cn } from '@/lib/cn'
 
 const leagueNames: Record<string, string> = {
@@ -85,31 +88,37 @@ function leagueChangeSentence(league: LeagueMeView): string {
 export function RankingClient({
   initial,
   league,
+  viewerId = null,
 }: {
-  initial: RankingLeaderboardView | null
-  league: LeagueMeView | null
+  initial: AdultScoreboard<RankingLeaderboardView>
+  league: AdultScoreboard<LeagueMeView>
+  /** A conta própria escolhe aparecer ou não para os outros (Realizador, 12/12/2026). */
+  viewerId?: string | null
 }) {
   return (
     <>
       <PageBand
-        back={{ href: '/progresso', label: 'Seu progresso' }}
+        kicker="Comunidade"
         title="Ranking e liga"
         lead="O ranking soma o seu XP do mês. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
       >
-        {/* A liga da semana é a disputa viva: mora no palco (Estúdio à noite). */}
-        <div className="mt-6">
+        <ComunidadeTabs current="ranking" />
+        <div className="mt-6 flex flex-col gap-5">
+          {viewerId && (initial.state === 'ok' || league.state === 'ok') ? (
+            <SairDoRanking viewerId={viewerId} />
+          ) : null}
           <LeagueSection league={league} />
         </div>
       </PageBand>
       <PageBody>
-        <RankingSection initial={initial} />
+        <RankingSection key={initial.state} initial={initial} />
       </PageBody>
     </>
   )
 }
 
-function RankingSection({ initial }: { initial: RankingLeaderboardView | null }) {
-  const [ranking, setRanking] = useState(initial)
+function RankingSection({ initial }: { initial: AdultScoreboard<RankingLeaderboardView> }) {
+  const [ranking, setRanking] = useState(initial.state === 'ok' ? initial.data : null)
   const [history, setHistory] = useState<RankingLeaderboardView[]>([])
   const [busy, setBusy] = useState(false)
   const pending = useRef<AbortController | null>(null)
@@ -219,6 +228,12 @@ function RankingSection({ initial }: { initial: RankingLeaderboardView | null })
             </button>
           </div>
         </>
+      ) : initial.state === 'classification-required' ? (
+        <p role="status" className="text-muted-foreground">
+          {AVISO_RANKING_PENDENTE}
+        </p>
+      ) : initial.state === 'not-in-plan' ? (
+        <p className="text-muted-foreground">Seu plano não inclui o ranking geral.</p>
       ) : (
         <p role="status" className="text-muted-foreground">
           Ranking indisponível agora. Tente atualizar a página.
@@ -240,7 +255,7 @@ function RankingRow({ entry, detached = false }: { entry: RankingEntryView; deta
       <tr
         className={cn(
           entry.isMe
-            ? '[&>td:first-child]:rounded-l-[0.6rem] [&>td:first-child]:shadow-[inset_4px_0_0_var(--cta)] [&>td:last-child]:rounded-r-[0.6rem] [&>td]:bg-(--aviso-tint)'
+            ? '[&>td:first-child]:rounded-l-[0.6rem] [&>td:first-child]:shadow-[inset_3px_0_0_var(--pen-acao)] [&>td:last-child]:rounded-r-[0.6rem] [&>td]:bg-(--aviso-tint)'
             : 'border-border border-t',
         )}
       >
@@ -256,7 +271,8 @@ function RankingRow({ entry, detached = false }: { entry: RankingEntryView; deta
   )
 }
 
-function LeagueSection({ league }: { league: LeagueMeView | null }) {
+function LeagueSection({ league: result }: { league: AdultScoreboard<LeagueMeView> }) {
+  const league = result.state === 'ok' ? result.data : null
   const total = league?.entries.length ?? 0
   return (
     <section aria-labelledby="liga-semanal" className="flex flex-col gap-4">
@@ -295,7 +311,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                     className={cn(
                       'flex flex-wrap items-center gap-x-3.5 gap-y-1 px-4 py-3',
                       index > 0 && !firstDown && 'border-border border-t',
-                      entry.isMe && 'bg-(--aviso-tint) shadow-[inset_4px_0_0_var(--cta)]',
+                      entry.isMe && 'bg-(--acao-tint) shadow-[inset_3px_0_0_var(--pen-acao)]',
                     )}
                   >
                     <span className="w-[1.8rem] font-(family-name:--font-rotulo)">
@@ -320,7 +336,7 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
                     <span
                       className={cn(
                         'font-(family-name:--font-rotulo) text-[0.95rem]',
-                        entry.isMe ? 'text-white' : 'text-(--texto-claro-2)',
+                        entry.isMe ? 'text-foreground font-bold' : 'text-(--texto-claro-2)',
                       )}
                     >
                       {numberPt.format(entry.weeklyXp)} XP
@@ -342,6 +358,12 @@ function LeagueSection({ league }: { league: LeagueMeView | null }) {
             </p>
           ) : null}
         </>
+      ) : result.state === 'classification-required' ? (
+        <p role="status" className="text-muted-foreground">
+          A liga aguarda a conferência do histórico de estudo. Você pode continuar estudando.
+        </p>
+      ) : result.state === 'not-in-plan' ? (
+        <p className="text-muted-foreground">Seu plano não inclui a liga semanal.</p>
       ) : (
         <p role="status" className="text-muted-foreground">
           Liga indisponível agora. Tente atualizar a página.

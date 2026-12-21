@@ -16,8 +16,14 @@ import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
+import type { CourseHelpReceipt, CourseHelpRequest } from '@sistemazero/core/learning/course-help'
+import type { LessonTranscripts } from '@sistemazero/core/learning/lesson-transcripts'
 import type {
+  CourseNextStepResponse,
+  CourseNextStepsResponse,
   LearningCourseDeliveryActor,
+  MarkCourseIdeaDoneBody,
+  PutCourseNextStepBody,
   SaveCourseResponse,
   SavedCourseView,
   UnsaveCourseResponse,
@@ -64,6 +70,8 @@ import type {
   CreationToolView,
   CreationUploadTicketView,
   EbookDownloadView,
+  FamilyPaymentListItem,
+  FamilySubscriptionsView,
   GamificationDelta,
   GamificationMeView,
   HelpCollectionView,
@@ -77,6 +85,7 @@ import type {
   HubPage,
   HubResolvedAttachment,
   HubSpaceView,
+  HubThreadPage,
   HubThreadSort,
   HubThreadView,
   LeagueMeView,
@@ -94,6 +103,7 @@ import type {
   OwnPintaSubmissionView,
   Paginated,
   ParentReportPrefsView,
+  PaymentKind,
   PaymentView,
   PintaSubmissionResultView,
   ProductAccessView,
@@ -124,6 +134,7 @@ import type {
 import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from './gateway'
 import { pageSellableStatus } from './page-sellable'
 import { createPensaClient } from './pensa-client'
+import { createPensaReadonlyClient } from './pensa-readonly'
 import type { AuthTokens } from './session'
 
 const enc = encodeURIComponent
@@ -1185,6 +1196,7 @@ export function createMembersClient(
       return creativeToolsAccessReadonlyCached()
     },
     ...createPensaClient(gw, audience),
+    ...createPensaReadonlyClient(gw, audience),
     /**
      * Consome 1 crédito de IA da CONTA (quota diária + mensal, keyada no members
      * pelos headers confiáveis — irmãos da mesma conta kids dividem o teto).
@@ -1443,10 +1455,21 @@ export function createMembersClient(
     /** Relatório por perfil sob read_progress atual; sessão parental própria, sem posse financeira. */
     getChildrenStats(
       profileIds: string[],
-    ): Promise<GatewayResponse<{ children: ParentDashboard[] }>> {
+    ): Promise<GatewayResponse<{ children: ParentDashboard[]; pendingProfileIds?: string[] }>> {
       return gw.gatewayFetch('/members/parents/children-stats', {
         // A experiência dos pais é adulta; os dados acompanhados são sempre das crianças.
         query: { audience: 'kids', profileIds: profileIds.join(',') },
+      })
+    },
+
+    /**
+     * Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família. Leitura
+     * de Server Component (sem refresh nem cookie); a mesma régua `read_progress` do resumo.
+     */
+    getChildBandsReadonly(profileIds: string[]): Promise<GatewayResponse<unknown>> {
+      return gw.gatewayFetchReadonly('/members/parents/children-bands', {
+        query: { profileIds: profileIds.join(',') },
+        signal: AbortSignal.timeout(2500),
       })
     },
 
@@ -1575,6 +1598,68 @@ export function createMembersClient(
     /** Idempotente: tirar o que não estava guardado também responde `{saved:false}`. */
     unsaveCourse(slug: string): Promise<GatewayResponse<UnsaveCourseResponse>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/saved`, { method: 'DELETE' })
+    },
+    /**
+     * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador,
+     * 12/12/2026): a frase de retomada. Só a conta adulta; texto vazio apaga.
+     */
+    getCourseNextStepReadonly(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetchReadonly(`/members/courses/${enc(slug)}/next-step`)
+    },
+    getCourseNextStep(slug: string): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`)
+    },
+    putCourseNextStep(
+      slug: string,
+      body: PutCourseNextStepBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      // A primeira validação converte texto vazio em null. No HTTP, o Members espera a
+      // string vazia e valida novamente antes de remover a anotação.
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, {
+        method: 'PUT',
+        body: { ...body, text: body.text ?? '' },
+      })
+    },
+    /**
+     * Onde parei e ideia para casa (Mesa da família, lote 4): as anotações da conta adulta em todos
+     * os cursos (o "Onde parei" do Seu percurso), as mais recentes primeiro.
+     */
+    listCourseNextStepsReadonly(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetchReadonly('/members/courses/next-steps')
+    },
+    listCourseNextSteps(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetch('/members/courses/next-steps')
+    },
+    /** "Marcar como feita" (`done: true`) e desfazer (`false`) da ideia para casa do curso. */
+    markCourseIdeaDone(
+      slug: string,
+      body: MarkCourseIdeaDoneBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step/idea`, {
+        method: 'PATCH',
+        body,
+      })
+    },
+    /**
+     * A transcrição dos vídeos da aula (Mesa da família, lote 4): texto limpo em parágrafos, lido
+     * sob demanda (não pesa na leitura da aula). Lista vazia = a aula não tem transcrição.
+     */
+    getLessonTranscripts(
+      slug: string,
+      lessonId: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<LessonTranscripts>> {
+      return gw.gatewayFetch(
+        `/members/courses/${enc(slug)}/lessons/${enc(lessonId)}/transcripts`,
+        courseAudienceQuery(options),
+      )
+    },
+    /** A dúvida sobre o curso inteiro (sem parte): vira conversa nos Recados, com o curso. */
+    askCourseHelp(
+      slug: string,
+      body: CourseHelpRequest,
+    ): Promise<GatewayResponse<CourseHelpReceipt>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/course-help`, { method: 'POST', body })
     },
 
     /** Submete o quiz (score no servidor; correções/gabarito só na resposta). */
@@ -2072,6 +2157,16 @@ export function createMembersClient(
         `/members/internal/certificates/${enc(id)}/validate`,
       )
     },
+
+    /**
+     * O resumo do simulado do Realizador pelo link que a pessoa gerou (a página pública
+     * `/resumo/:token`, sem sessão). O token vai no CORPO (o log de acesso da borda grava o
+     * caminho): `POST /members/public/assessment-shares/lookup`. Quem chama confere a forma
+     * do token antes e nunca o registra. 404 igual para token ruim, vencido ou desfeito.
+     */
+    lookupAssessmentShare(token: string): Promise<GatewayResponse> {
+      return publicPost('/members/public/assessment-shares/lookup', { token })
+    },
   }
 }
 
@@ -2127,9 +2222,12 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
         authors?: readonly string[]
         /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        origin?: 'team' | 'community'
         primeiroComentario?: boolean
+        /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos sem comentário. */
+        semResposta?: boolean
       } = {},
-    ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
+    ): Promise<GatewayResponse<HubThreadPage>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
         // `challenge` = prateleira do Desafio do mês (`m:YYYY-MM`) — só posts com a tag.
         query: {
@@ -2140,7 +2238,9 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
           authors: params.authors ? params.authors.join(',') : undefined,
+          origin: params.origin,
           primeiroComentario: params.primeiroComentario ? '1' : undefined,
+          semResposta: params.semResposta ? '1' : undefined,
         },
       })
     },
@@ -2197,10 +2297,24 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     },
     listComments(
       threadId: string,
-      params: { after?: string; limit?: number } = {},
+      params: {
+        after?: string
+        limit?: number
+        /** Mesa da família, lote 5: `desc` = "Mais recentes", paginado por `before`. */
+        order?: 'asc' | 'desc'
+        before?: string
+        /** Mostra a resposta apagada pelo autor que ainda tem resposta (`deleted: true`). */
+        apagadas?: boolean
+      } = {},
     ): Promise<GatewayResponse<HubPage<HubCommentView>>> {
       return gw.gatewayFetch(`/hub/threads/${enc(threadId)}/comments`, {
-        query: { after: params.after, limit: params.limit },
+        query: {
+          after: params.after,
+          limit: params.limit,
+          order: params.order,
+          before: params.before,
+          apagadas: params.apagadas ? '1' : undefined,
+        },
       })
     },
     createComment(
@@ -2218,6 +2332,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         method: 'PATCH',
         body: { body, version },
       })
+    },
+    /** Mesa da família, lote 5: o autor apaga a própria resposta (devolve a resposta apagada). */
+    deleteComment(id: string): Promise<GatewayResponse<HubCommentView>> {
+      return gw.gatewayFetch(`/hub/comments/${enc(id)}`, { method: 'DELETE' })
     },
     react(
       target: 'thread' | 'comment',
@@ -2502,9 +2620,57 @@ export function createPaymentsClient(gw: GatewayModule) {
     listMyPayments(params: {
       limit?: number
       offset?: number
-    }): Promise<GatewayResponse<Paginated<PaymentView>>> {
-      return gw.gatewayFetch('/payments/my', {
-        query: { limit: params.limit, offset: params.offset },
+      /** Só um tipo (Mesa da família, lote 6). Ausente = todos (o comportamento de antes). */
+      kind?: PaymentKind
+      /**
+       * `family`: o histórico da família (rota própria `/payments/my/family-payments`, com limite
+       * mais baixo na borda): as compras de quem vê completas e as do outro adulto só quando são
+       * da família, na visão mínima (`FamilyPaymentSummaryView`).
+       */
+      scope?: 'family'
+    }): Promise<GatewayResponse<Paginated<PaymentView | FamilyPaymentListItem>>> {
+      return gw.gatewayFetch(
+        params.scope === 'family' ? '/payments/my/family-payments' : '/payments/my',
+        {
+          query: {
+            limit: params.limit,
+            offset: params.offset,
+            ...(params.kind ? { kind: params.kind } : {}),
+          },
+        },
+      )
+    },
+
+    /**
+     * A assinatura do pacote da família (Mesa da família, lote 6): qualquer adulto atual vê. A
+     * família vem do Auth pela conta da sessão, no payments; o BFF nunca manda qual é.
+     */
+    listFamilySubscriptions(): Promise<GatewayResponse<FamilySubscriptionsView>> {
+      return gw.gatewayFetch('/payments/my/family-subscriptions')
+    },
+    /** Qualquer adulto atual pausa a renovação do pacote (lembrete em 30 ou 60 dias). */
+    pauseFamilySubscription(
+      id: string,
+      reminderDays: SubscriptionPauseReminderDays,
+    ): Promise<
+      GatewayResponse<{
+        subscription: MySubscriptionView
+        reminder: { days: SubscriptionPauseReminderDays; remindAt: string }
+      }>
+    > {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}/pause`, {
+        method: 'POST',
+        body: { reminderDays },
+      })
+    },
+    /** Qualquer adulto atual cancela a renovação do pacote (motivo opcional). */
+    cancelFamilySubscription(
+      id: string,
+      reason?: ExitReason,
+    ): Promise<GatewayResponse<MySubscriptionView>> {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}`, {
+        method: 'DELETE',
+        ...(reason ? { body: { reason } } : {}),
       })
     },
 

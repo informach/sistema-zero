@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 4cde6c664a98c4a067cd3081c128b7840a30db84709943a7b333176d47c42f69
+ * Fontes SHA-256: 970467d3700f41b004e0852b476420f5a5d50481ce870892fa1ed8461e3a15ab
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -24,6 +24,7 @@
 /* Régua das cenas de aula (--container-scene + --color-scene-…): MESMO gotcha do Estúdio —
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
+@import "../../../member-shell/src/styles/faisca-games.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` de onde os `--pen-*` abaixo
    derivam. ⚠️ Valor Pen NÃO se repete aqui — ele nasce no registro de `packages/ui/src/tokens`
    e a cor escolhida no perfil chega por `data-sz-palette` no <html>. */
@@ -105,6 +106,13 @@
   --sz-community-rem: 1.125rem;
 }
 
+/* "Texto maior" (Realizador, 12/12/2026): o botão da aula e "Como prefiro usar", em Conta, marcam o
+   <html>; as letras de toda a plataforma crescem junto. */
+html:where(:not(:has(.sz-lesson-ui)))[data-sz-texto-maior="true"],
+html[data-sz-texto-maior="true"] :where(.sz-community-chrome) {
+  font-size: 112.5%;
+}
+
 /* ============================================================
    SISTEMA ZERO — TEMA PADRÃO
    A paleta do Pen (`esboço plataforma.pen`, 11/09/2026) com o verde de destaque do adulto.
@@ -142,21 +150,48 @@
   --escuro: var(--sz-familia-dark);
   --carta: var(--sz-familia-dark-2);
   --carta-2: color-mix(in oklab, var(--sz-familia-dark-2) 82%, var(--sz-familia-dark-ink));
-  --linha-escura: color-mix(
-    in oklab,
-    var(--sz-familia-dark-2) 70%,
-    var(--sz-familia-dark-ink-muted)
-  );
+  --linha-escura: var(--sz-familia-line);
   --texto-claro: var(--sz-familia-dark-ink);
   --texto-claro-2: var(--sz-familia-dark-ink-muted);
   --legenda-clara: var(--sz-familia-dark-icon);
   --cta: var(--sz-familia-cta);
-  --cta-hover: color-mix(in oklab, var(--sz-familia-cta) 82%, white);
-  --cta-degrau: var(--sz-familia-cta-step);
+  --cta-hover: var(--sz-familia-action-hover);
+  /* O Realizador não tem degrau: o botão e o cartão são chapados (redesenho de 12/12/2026). */
+  --cta-degrau: transparent;
   --cta-tinta: var(--sz-familia-cta-ink);
-  /* O item ativo do menu: a pílula da cor de ação (as telas da proposta). */
-  --menu-ativo: var(--sz-familia-action);
-  --menu-ativo-tinta: var(--sz-familia-on-action);
+  /* O item ativo do menu: a pílula branca com a tinta marinho, sobre o trilho marinho (Mesa da
+     família, 15/12/2026). */
+  --menu-ativo: var(--pen-cartao);
+  --menu-ativo-tinta: var(--sz-familia-dark);
+
+  /* ── A MESA DA FAMÍLIA (canvas de 15/12/2026) ────────────────────────────────────────────────
+     O chão azul-acinzentado, a linha fria, a estrela do que é novo e um tom por parte da
+     plataforma. Nada disso segue a paleta: diz ONDE a pessoa está. Valores em
+     `@sistemazero/ui/system-familia.css`. */
+  --chao-2: var(--sz-familia-page-alt);
+  --linha-forte: var(--sz-familia-line-strong);
+  --estrela: var(--sz-familia-star);
+  --estrela-suave: var(--sz-familia-star-surface);
+  --ok: var(--pen-sucesso);
+  --ok-suave: var(--sz-familia-success-surface);
+  --atencao: var(--sz-familia-warning);
+  --atencao-suave: var(--sz-familia-warning-surface);
+  --erro: var(--sz-familia-danger);
+  --erro-suave: var(--sz-familia-danger-surface);
+  --parte-familia: var(--sz-familia-part-familia);
+  --parte-familia-suave: var(--sz-familia-part-familia-surface);
+  --parte-aprender: var(--sz-familia-part-aprender);
+  --parte-aprender-suave: var(--sz-familia-part-aprender-surface);
+  --parte-criar: var(--sz-familia-part-criar);
+  --parte-criar-suave: var(--sz-familia-part-criar-surface);
+  --parte-comunidade: var(--sz-familia-part-comunidade);
+  --parte-comunidade-suave: var(--sz-familia-part-comunidade-surface);
+  --parte-conta: var(--sz-familia-part-conta);
+  --parte-conta-suave: var(--sz-familia-part-conta-surface);
+  /* A sombra macia do cartão: a tinta a 6%, sem cor própria. */
+  --sombra-cartao:
+    0 1px 2px color-mix(in oklab, var(--pen-tinta) 6%, transparent),
+    0 4px 14px color-mix(in oklab, var(--pen-tinta) 6%, transparent);
   --rosa: var(--sz-community-pink);
   /* Acentos de identidade (o certinho, a Lenda, o certificado): não seguem a cor escolhida. Na
      página clara valem os tons fundos (4,5:1 sobre o fundo e o cartão); o `.sz-palco` troca pelos
@@ -167,7 +202,7 @@
   --menta: #137a46;
   --dourado: #8a5a00;
   --laranja: #a84600;
-  --degrau-claro: var(--sz-familia-card-step);
+  --degrau-claro: transparent;
 
   /* O menu lateral e as barras escuras (os nomes `--topo-*` são contrato do member-shell e do
      `cosmetics-adult.css`). */
@@ -713,14 +748,17 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     --font-sans:
       var(--font-nunito), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
       Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display: var(--font-baloo), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+    /* Realizador (12/12/2026): os títulos também em Nunito 800; a Baloo fica só na aula. */
+    --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
     --font-mono:
       var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       "Liberation Mono", "Courier New", monospace;
     /* A letra dos rótulos curtos (números de aula e de etapa, placares): a dos títulos. */
     --font-rotulo: var(--font-display);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    /* A mesa (15/12/2026): o texto em 600, com linha de 1,5. */
+    font-weight: 600;
+    line-height: 1.5;
     @apply bg-background text-foreground;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) a[href],
@@ -752,9 +790,9 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) a.bg-primary.text-primary-foreground:hover:not([aria-disabled="true"]) {
   background-color: var(--primary-hover);
 }
-/* Estúdio à noite: nas páginas da comunidade (e nos diálogos que elas abrem) a ação principal do
-   `Button` compartilhado (`data-slot="button"`, variante `default`) é o amarelo com degrau, como o
-   `.sz-btn`. Só o `Button`: filtro ativo, bolha de conversa e selo que usam `bg-primary` são acento
+/* Nas páginas do Família (e nos diálogos que elas abrem) a ação principal do `Button`
+   compartilhado (`data-slot="button"`, variante `default`) é a do `.sz-btn`: a cor de ação da
+   paleta, chapada (Realizador, 12/12/2026). Só o `Button`: filtro ativo, bolha de conversa e selo que usam `bg-primary` são acento
    da pessoa, não ação. A aula, a sala ao vivo, as ferramentas de tela
    cheia e o jogo público são peças do Kids e seguem com a cor de ação de lá. */
 :root:where(:not(:has(.sz-lesson-ui))):not(:has(.sz-aula-adulto, .sz-app[data-embedded="true"], [data-sz-public-player]))
@@ -1137,11 +1175,9 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
   /* O ESCURO (`sz-palco`): o menu lateral, as abas do celular e os destaques. Ele não pinta peça
      por peça: redefine os tokens semânticos para o subárvore inteiro, e todo cartão, chip, link,
      campo e texto apagado dentro dele vira a versão escura sozinho. */
+  /* No Realizador (12/12/2026) o palco é a moldura CLARA: o menu, as abas e os destaques ficam
+     no branco ou no cinza suave, com a tinta escura. Os acentos ficam nos tons fundos. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco {
-    --menta: var(--menta-viva);
-    --dourado: var(--dourado-vivo);
-    --laranja: var(--laranja-viva);
-    --rosa: var(--sz-community-pink-light);
     --background: var(--escuro);
     --foreground: var(--texto-claro);
     --card: var(--carta);
@@ -1154,34 +1190,24 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     --secondary-foreground: var(--texto-claro);
     --border: var(--linha-escura);
     --input: var(--legenda-clara);
-    --ring: var(--cta);
-    /* O acento pessoal (selo, ícone do menu) na versão clara da cor: a escura some sobre a carta.
-       O texto em cima dele passa a ser o escuro. */
-    --primary: var(--sz-familia-action-light);
-    --primary-foreground: var(--escuro);
-    --primary-hover: color-mix(in oklab, var(--sz-familia-action-light) 82%, white);
-    --link: var(--cta);
-    --link-hover: var(--cta-hover);
-    --interactive-text: var(--cta);
-    --interactive-text-hover: var(--cta-hover);
-    --acao-tint: color-mix(in oklab, var(--sz-familia-action-light) 22%, var(--carta));
-    --acao-texto: var(--texto-claro);
-    --sucesso-tint: color-mix(in oklab, var(--menta) 18%, var(--carta));
-    --pen-ok-texto: var(--menta);
-    --aviso-tint: color-mix(in oklab, var(--dourado) 18%, var(--carta));
-    --aviso-texto: var(--dourado);
+    /* No marinho, o link e o foco claros (a ação escura some no fundo). */
+    --link: var(--sz-familia-action-light);
+    --link-hover: var(--texto-claro);
+    --ring: var(--estrela);
     --degrau-claro: transparent;
     background-color: var(--escuro);
     color: var(--foreground);
   }
+  /* O sobretítulo da mesa: pequeno, em caixa alta e na tinta suave; o cabeçalho da parte o pinta
+     no tom dela (`sz-parte-*`). */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-kicker {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: calc(0.85 * var(--sz-community-rem, 1rem));
-    letter-spacing: 0.12em;
+    font-size: calc(0.75 * var(--sz-community-rem, 1rem));
+    letter-spacing: 0.08em;
     line-height: 1.25;
     text-transform: uppercase;
-    color: var(--acao-texto);
+    color: var(--muted-foreground);
   }
   /* O Arquipélago (pacote compilado à parte) é uma cena noturna: a raiz dele lê `--menta` e
      `--dourado` deste app e precisa dos tons vivos, como o palco. Os `--noite`/`--palco` que ele
@@ -1190,10 +1216,6 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     --menta: var(--menta-viva);
     --dourado: var(--dourado-vivo);
   }
-  /* No destaque escuro o sobretítulo é o amarelo da chamada ("Continue assistindo" da proposta). */
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-kicker {
-    color: var(--cta);
-  }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h1,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h1-sm,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h2,
@@ -1201,164 +1223,159 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h4 {
     margin: 0;
     font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
     color: var(--foreground);
   }
-  /* Escala de títulos (25/10/2026): 2,8, 2,2, 1,8, 1,3 e 1,1rem (50, 40, 32, 23 e 20 px na base de
-     18 px). */
+  /* A escala da mesa (15/12/2026), na base de 18 px: h1 de 36 px em 900, h2 de 23, h3 de 19 e h4
+     de 16. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h1 {
-    font-weight: 800;
-    font-size: calc(2.8 * var(--sz-community-rem, 1rem));
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-size: calc(2 * var(--sz-community-rem, 1rem));
+    font-weight: 900;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h1-sm {
-    font-weight: 800;
-    font-size: calc(2.2 * var(--sz-community-rem, 1rem));
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-size: calc(1.6 * var(--sz-community-rem, 1rem));
+    font-weight: 900;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h2 {
-    font-weight: 800;
-    font-size: calc(1.8 * var(--sz-community-rem, 1rem));
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    font-size: calc(1.3 * var(--sz-community-rem, 1rem));
+    font-weight: 900;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h3 {
-    font-weight: 700;
-    font-size: calc(1.3 * var(--sz-community-rem, 1rem));
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-size: calc(1.06 * var(--sz-community-rem, 1rem));
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-h4 {
-    font-weight: 700;
-    font-size: calc(1.1 * var(--sz-community-rem, 1rem));
-    line-height: 1.25;
+    font-size: calc(0.9 * var(--sz-community-rem, 1rem));
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-lead {
     margin: 0;
-    font-size: calc(1.1 * var(--sz-community-rem, 1rem));
-    line-height: 1.55;
+    font-size: calc(1 * var(--sz-community-rem, 1rem));
+    line-height: 1.5;
+    text-wrap: pretty;
     color: var(--muted-foreground);
-  }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-lead {
-    color: var(--texto-claro-2);
   }
   /* A FOLHA da bancada: o cartão branco com o degrau embaixo, o mesmo gesto do botão. No palco ele
      vira a carta escura, sem degrau (o token do degrau some lá dentro). */
+  /* O cartão da mesa: branco, linha fria de 1 px, cantos de 20 px e a sombra macia. No palco
+     marinho ele vira a carta, sem sombra. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-card {
     border: 1px solid var(--border);
-    border-radius: calc(1.2 * var(--sz-community-rem, 1rem));
+    border-radius: 20px;
     background: var(--card);
     color: var(--card-foreground);
-    box-shadow: 0 4px 0 var(--degrau-claro);
+    box-shadow: var(--sombra-cartao);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-card-sm {
     border: 1px solid var(--border);
-    border-radius: calc(1 * var(--sz-community-rem, 1rem));
+    border-radius: 14px;
     background: var(--card);
     color: var(--card-foreground);
-    box-shadow: 0 3px 0 var(--degrau-claro);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco :is(.sz-card, .sz-card-sm) {
+    box-shadow: none;
+  }
+  /* A caixa rebaixada dentro do cartão (`.flat` da proposta): o chão mais fundo, sem linha. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-flat {
+    border-radius: 14px;
+    background: var(--chao-2);
   }
   /* Os cartões da sala ao vivo e da aula são do Kids: sem o degrau do Estúdio à noite. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-aula-adulto .sz-card-sm {
     box-shadow: none;
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-soft {
-    border-radius: calc(0.8 * var(--sz-community-rem, 1rem));
-    background: var(--background);
+    border-radius: 14px;
+    background: var(--chao-2);
   }
+  /* Os botões da mesa (15/12/2026): 44 px de alvo, cantos de 12 px e letra 800 de 15 px.
+     Primário na cor de ação da paleta (um por tela), secundário branco com a linha forte, quieto
+     só com a tinta da ação e o de perigo com a tinta do erro. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-outline,
 :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-quiet,
-:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white {
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-danger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(0.5 * var(--sz-community-rem, 1rem));
-    min-height: calc(2.8 * var(--sz-community-rem, 1rem));
-    padding: 0 calc(1.3 * var(--sz-community-rem, 1rem));
-    border: 0;
-    border-radius: calc(0.7 * var(--sz-community-rem, 1rem));
+    gap: calc(0.45 * var(--sz-community-rem, 1rem));
+    min-height: calc(2.45 * var(--sz-community-rem, 1rem));
+    padding: 0 calc(1 * var(--sz-community-rem, 1rem));
+    border: 1.5px solid transparent;
+    border-radius: 12px;
     font: inherit;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: calc(0.85 * var(--sz-community-rem, 1rem));
+    font-weight: 800;
+    line-height: 1.1;
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition:
       background-color 0.15s ease,
-      color 0.15s ease,
-      transform 0.08s ease,
-      box-shadow 0.08s ease;
+      border-color 0.15s ease,
+      color 0.15s ease;
   }
-  /* O botão principal: o amarelo com o degrau de 4 px (o gesto do Kids, em tom adulto). Um por
-     tela, para a ação nunca precisar ser procurada. Ao apertar, ele desce o degrau. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn {
     background-color: var(--cta);
     color: var(--cta-tinta);
-    box-shadow: 0 4px 0 var(--cta-degrau);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn:hover {
     background-color: var(--cta-hover);
     color: var(--cta-tinta);
   }
-  /* O secundário: na bancada, branco com contorno e degrau; no palco, só o contorno claro. */
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-outline {
-    background-color: var(--card);
-    color: var(--foreground);
-    box-shadow:
-      inset 0 0 0 2px var(--foreground),
-      0 4px 0 var(--degrau-claro);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-outline,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white {
+    border-color: var(--linha-forte);
+    background-color: var(--pen-cartao);
+    color: var(--pen-tinta);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-outline:hover {
-    background-color: var(--muted);
-    color: var(--foreground);
-  }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-btn-outline {
-    background-color: transparent;
-    box-shadow: inset 0 0 0 2px var(--texto-claro-2);
-  }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-btn-outline:hover {
-    background-color: var(--carta-2);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-outline:hover,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white:hover {
+    border-color: var(--pen-tinta-suave);
+    color: var(--pen-tinta);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-quiet {
-    background-color: var(--muted);
-    color: var(--foreground);
+    padding-inline: calc(0.55 * var(--sz-community-rem, 1rem));
+    background-color: transparent;
+    color: var(--link);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-quiet:hover {
-    background-color: color-mix(in oklab, var(--foreground) 9%, var(--muted));
-    color: var(--foreground);
+    background-color: color-mix(in oklab, var(--link) 8%, transparent);
+    color: var(--link-hover);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white {
-    background-color: var(--texto-claro);
-    color: var(--escuro);
-    box-shadow: 0 4px 0 var(--legenda-clara);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-btn-quiet {
+    color: var(--texto-claro);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-white:hover {
-    background-color: white;
-    color: var(--escuro);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-danger {
+    border-color: color-mix(in oklab, var(--erro) 35%, white);
+    background-color: var(--pen-cartao);
+    color: var(--erro);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-white):active:not(:disabled, [aria-disabled="true"]) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--cta-degrau);
-    }
-    :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn-outline, .sz-btn-white):active:not(:disabled, [aria-disabled="true"]) {
-      box-shadow: inset 0 0 0 2px var(--sz-community-line);
-    }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-danger:hover {
+    background-color: var(--erro-suave);
+    color: var(--erro);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-btn-sm {
-    min-height: calc(2.5 * var(--sz-community-rem, 1rem));
-    padding: 0 calc(0.9 * var(--sz-community-rem, 1rem));
-    font-size: calc(0.9 * var(--sz-community-rem, 1rem));
+    min-height: calc(2 * var(--sz-community-rem, 1rem));
+    padding: 0 calc(0.7 * var(--sz-community-rem, 1rem));
+    border-radius: 10px;
+    font-size: calc(0.8 * var(--sz-community-rem, 1rem));
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white):disabled,
-:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white)[aria-disabled="true"] {
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger):disabled,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(
+    .sz-btn,
+    .sz-btn-outline,
+    .sz-btn-quiet,
+    .sz-btn-white,
+    .sz-btn-danger
+  )[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-iconbtn) svg {
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-btn-danger, .sz-iconbtn) svg {
     flex: none;
     width: 1.1em;
     height: 1.1em;
@@ -1368,10 +1385,10 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     flex: none;
     align-items: center;
     justify-content: center;
-    width: calc(2.6 * var(--sz-community-rem, 1rem));
-    height: calc(2.6 * var(--sz-community-rem, 1rem));
-    border: 2px solid var(--border);
-    border-radius: calc(0.6 * var(--sz-community-rem, 1rem));
+    width: calc(2.45 * var(--sz-community-rem, 1rem));
+    height: calc(2.45 * var(--sz-community-rem, 1rem));
+    border: 1.5px solid var(--linha-forte);
+    border-radius: 12px;
     background: var(--card);
     color: var(--foreground);
     cursor: pointer;
@@ -1388,47 +1405,355 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-link:hover {
     color: var(--link-hover);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip {
+  /* A ETIQUETA da mesa (`.tag` da proposta): pílula de 26 px com texto, nunca só cor. O
+     `sz-chip` é o nome antigo e segue valendo, com as mesmas variantes. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tag {
     display: inline-flex;
     align-items: center;
-    gap: calc(0.3 * var(--sz-community-rem, 1rem));
-    min-height: calc(1.7 * var(--sz-community-rem, 1rem));
-    padding: 0 calc(0.6 * var(--sz-community-rem, 1rem));
+    gap: calc(0.35 * var(--sz-community-rem, 1rem));
+    min-height: calc(1.45 * var(--sz-community-rem, 1rem));
+    padding: 0 calc(0.55 * var(--sz-community-rem, 1rem));
     border-radius: 9999px;
-    background: var(--muted);
-    color: var(--muted-foreground);
-    font-size: calc(0.85 * var(--sz-community-rem, 1rem));
-    font-weight: 700;
+    background: var(--chao-2);
+    color: var(--pen-tinta-suave);
+    font-size: calc(0.75 * var(--sz-community-rem, 1rem));
+    font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip svg {
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip, .sz-tag) svg {
     flex: none;
     width: 1em;
     height: 1em;
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip-ok {
-    background: var(--sucesso-tint);
-    color: var(--pen-ok-texto);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip-ok, .sz-tag-ok) {
+    background: var(--ok-suave);
+    color: var(--ok);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip-acao {
-    background: var(--acao-tint);
-    color: var(--acao-texto);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip-aviso, .sz-tag-atencao) {
+    background: var(--atencao-suave);
+    color: var(--atencao);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip-aviso {
-    background: var(--aviso-tint);
-    color: var(--aviso-texto);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tag-erro {
+    background: var(--erro-suave);
+    color: var(--erro);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip-novo {
-    background: var(--cta);
-    color: var(--cta-tinta);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip-acao, .sz-tag-azul) {
+    background: var(--parte-aprender-suave);
+    color: var(--parte-aprender);
   }
-  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-chip-escuro {
-    background: var(--topo);
-    color: var(--texto-claro);
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip-escuro, .sz-tag-marinho) {
+    background: var(--parte-conta-suave);
+    color: var(--parte-conta);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-chip-novo, .sz-tag-estrela) {
+    background: var(--estrela);
+    color: var(--parte-conta);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-palco .sz-chip-escuro {
     background: var(--carta-2);
+    color: var(--texto-claro);
+  }
+  /* O FILTRO (`.chip` da proposta): pílula de 36 px com contorno; a escolhida fica na tinta. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.35 * var(--sz-community-rem, 1rem));
+    min-height: calc(2.45 * var(--sz-community-rem, 1rem));
+    padding: 0 calc(0.8 * var(--sz-community-rem, 1rem));
+    border: 1.5px solid var(--linha-forte);
+    border-radius: 9999px;
+    background: var(--pen-cartao);
+    color: var(--pen-tinta);
+    font-size: calc(0.8 * var(--sz-community-rem, 1rem));
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-filtro:hover {
+    border-color: var(--pen-tinta-suave);
+    color: var(--pen-tinta);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-filtro:is(
+    [aria-current]:not([aria-current="false"]),
+    [aria-pressed="true"],
+    [data-on="true"]
+  ) {
+    border-color: var(--pen-tinta);
+    background: var(--pen-tinta);
+    color: var(--pen-cartao);
+  }
+  /* AS ABAS da página: o sublinhado de 3 px na tinta. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(0.25 * var(--sz-community-rem, 1rem));
+    border-bottom: 1px solid var(--border);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-aba {
+    margin-bottom: -1px;
+    padding: calc(0.65 * var(--sz-community-rem, 1rem)) calc(0.8 * var(--sz-community-rem, 1rem));
+    border-bottom: 3px solid transparent;
+    color: var(--pen-tinta-suave);
+    font-size: calc(0.85 * var(--sz-community-rem, 1rem));
+    font-weight: 800;
+    text-decoration: none;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-aba:hover {
+    color: var(--pen-tinta);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-aba:is([aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+    border-color: var(--pen-tinta);
+    color: var(--pen-tinta);
+  }
+  /* O INTERRUPTOR (`role="switch"`): 44 por 26, verde quando ligado. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-switch {
+    position: relative;
+    flex: none;
+    width: calc(2.45 * var(--sz-community-rem, 1rem));
+    height: calc(1.45 * var(--sz-community-rem, 1rem));
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--linha-forte);
+    cursor: pointer;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-switch::after {
+    content: "";
+    position: absolute;
+    top: calc(0.17 * var(--sz-community-rem, 1rem));
+    left: calc(0.17 * var(--sz-community-rem, 1rem));
+    width: calc(1.11 * var(--sz-community-rem, 1rem));
+    height: calc(1.11 * var(--sz-community-rem, 1rem));
+    border-radius: 50%;
+    background: var(--pen-cartao);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--pen-tinta) 25%, transparent);
+    transition: transform 0.15s ease;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-switch[aria-checked="true"] {
+    background: var(--ok);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-switch[aria-checked="true"]::after {
+    transform: translateX(calc(1 * var(--sz-community-rem, 1rem)));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-switch:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* A BARRA de progresso fina (8 px). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-barra {
+    height: calc(0.45 * var(--sz-community-rem, 1rem));
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--chao-2);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-barra > i,
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--parte, var(--primary));
+  }
+  /* A TABELA de produto: cabeçalho em caixa alta, linhas frias. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(0.85 * var(--sz-community-rem, 1rem));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tabela th {
+    padding: calc(0.55 * var(--sz-community-rem, 1rem)) calc(0.65 * var(--sz-community-rem, 1rem));
+    border-bottom: 1px solid var(--border);
+    color: var(--pen-tinta-suave);
+    font-size: calc(0.7 * var(--sz-community-rem, 1rem));
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tabela td {
+    padding: calc(0.8 * var(--sz-community-rem, 1rem)) calc(0.65 * var(--sz-community-rem, 1rem));
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  /* O LADRILHO do ícone (40 px, cantos de 12) no tom da parte. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-ico {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: calc(2.2 * var(--sz-community-rem, 1rem));
+    height: calc(2.2 * var(--sz-community-rem, 1rem));
+    border-radius: 12px;
+    background: var(--parte-suave, var(--chao-2));
+    color: var(--parte, var(--pen-tinta));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-ico svg {
+    width: calc(1.2 * var(--sz-community-rem, 1rem));
+    height: calc(1.2 * var(--sz-community-rem, 1rem));
+  }
+  /* O ladrilho cheio (o cabeçalho da parte): a cor da parte com o ícone branco. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-ico-forte {
+    width: calc(2.65 * var(--sz-community-rem, 1rem));
+    height: calc(2.65 * var(--sz-community-rem, 1rem));
+    border-radius: 14px;
+    background: var(--parte, var(--parte-conta));
+    color: var(--pen-cartao);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-ico-forte svg {
+    width: calc(1.35 * var(--sz-community-rem, 1rem));
+    height: calc(1.35 * var(--sz-community-rem, 1rem));
+  }
+  /* O CABEÇALHO DA PARTE (Mesa da família): a faixa tingida com o -50 da parte, o ladrilho e o
+     sobretítulo na cor dela (pranchas Aprender, Criar, Comunidade, Recados e Minha família). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-band-tone {
+    border-radius: 20px;
+    background: var(--parte-suave);
+    padding: calc(1.45 * var(--sz-community-rem, 1rem)) calc(1.55 * var(--sz-community-rem, 1rem));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-band-tone .sz-kicker {
+    color: var(--parte);
+  }
+  /* O TOM DE CADA PARTE: quem está dentro lê `--parte` e `--parte-suave`. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-parte-familia {
+    --parte: var(--parte-familia);
+    --parte-suave: var(--parte-familia-suave);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-parte-aprender {
+    --parte: var(--parte-aprender);
+    --parte-suave: var(--parte-aprender-suave);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-parte-criar {
+    --parte: var(--parte-criar);
+    --parte-suave: var(--parte-criar-suave);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-parte-comunidade {
+    --parte: var(--parte-comunidade);
+    --parte-suave: var(--parte-comunidade-suave);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-parte-conta {
+    --parte: var(--parte-conta);
+    --parte-suave: var(--parte-conta-suave);
+  }
+  /* A PESSOA: a bolinha com a inicial, na cor da faixa da criança (`--faixa`, posta pelo
+     `ChildAvatar`) ou no marinho para o adulto. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-av {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: calc(2.45 * var(--sz-community-rem, 1rem));
+    height: calc(2.45 * var(--sz-community-rem, 1rem));
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--faixa, var(--parte-conta));
+    color: var(--pen-cartao);
+    font-size: calc(0.95 * var(--sz-community-rem, 1rem));
+    font-weight: 900;
+    line-height: 1;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-av-sm {
+    width: calc(1.8 * var(--sz-community-rem, 1rem));
+    height: calc(1.8 * var(--sz-community-rem, 1rem));
+    font-size: calc(0.72 * var(--sz-community-rem, 1rem));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-av-lg {
+    width: calc(3.55 * var(--sz-community-rem, 1rem));
+    height: calc(3.55 * var(--sz-community-rem, 1rem));
+    font-size: calc(1.33 * var(--sz-community-rem, 1rem));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* O INÍCIO (Mesa da família, lote 2). A criança: quem está dentro lê a cor da faixa dela como a
+     `--parte` (a barra, o ladrilho, a etiqueta) e o tom suave dela (13% sobre o cartão). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-crianca {
+    --parte: var(--faixa, var(--parte-conta));
+    --parte-suave: color-mix(in oklab, var(--parte) 13%, var(--card));
+  }
+  /* A etiqueta na cor da parte ou da criança ("Planejar · 1 vez"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tag-parte {
+    background: color-mix(in oklab, var(--parte, var(--parte-conta)) 12%, var(--card));
+    color: var(--parte, var(--parte-conta));
+  }
+  /* A tinta escura da parte: a frase de apoio sobre o tom suave ("Só o que depende…"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tinta-parte-escura {
+    color: color-mix(in oklab, var(--parte) 70%, var(--foreground));
+  }
+  /* O ladrilho da data ("18 / qui") de "Nos próximos dias". */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-data {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(3.2 * var(--sz-community-rem, 1rem));
+    height: calc(3.2 * var(--sz-community-rem, 1rem));
+    border-radius: 14px;
+    background: var(--parte-suave);
+    color: var(--parte);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+  /* A CAPA de curso da mesa: o bloco na cor da parte com o número de aulas e o título em branco.
+     Com a imagem da autoria por baixo, uma sombra marinho do pé garante a leitura do título. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: calc(0.6 * var(--sz-community-rem, 1rem));
+    min-height: calc(8.3 * var(--sz-community-rem, 1rem));
+    overflow: hidden;
+    border-radius: 16px;
+    padding: calc(1 * var(--sz-community-rem, 1rem));
+    background: var(--parte, var(--topo));
+    color: var(--pen-cartao);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa:has(> img)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--topo) 90%, transparent),
+      color-mix(in oklab, var(--topo) 40%, transparent)
+    );
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa .sz-kicker {
+    color: color-mix(in oklab, var(--pen-cartao) 82%, var(--parte, var(--topo)));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa :is(h2, h3) {
+    color: var(--pen-cartao);
+  }
+  /* O convite tracejado no tom da criança ("Sugerir uma atividade"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-convite {
+    border: 1px dashed color-mix(in oklab, var(--parte) 45%, var(--card));
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--parte) 6%, var(--card));
+  }
+  /* A linha verde de "Nenhuma decisão esperando por você.". */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-linha-ok {
+    border-radius: 14px;
+    background: var(--ok-suave);
+    color: var(--ok);
+  }
+  /* O cartão chapado no tom da parte ("Na comunidade"): sem linha nem sombra. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-cartao-parte {
+    border-radius: 20px;
+    background: var(--parte-suave);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-num {
     display: inline-flex;
@@ -1443,7 +1768,7 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     font-family: var(--font-rotulo);
     font-size: calc(0.85 * var(--sz-community-rem, 1rem));
   }
-  /* O "você está aqui" é o amarelo da ação, o mesmo do botão que leva até lá. */
+  /* O "você está aqui" é a cor da ação, a mesma do botão que leva até lá. */
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-num-acao {
     background: var(--cta);
     color: var(--cta-tinta);
@@ -1540,7 +1865,17 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
 
 /* Foco sempre visível e largo nas peças da pele adulta, na cor de ação (3:1 sobre o claro). Sobre
    o escuro (a barra do topo, as faixas `--topo`) a cor de ação clara é a que aparece. */
-:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(.sz-btn, .sz-btn-outline, .sz-btn-quiet, .sz-btn-white, .sz-iconbtn, .sz-link):focus-visible {
+:where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) :is(
+  .sz-btn,
+  .sz-btn-outline,
+  .sz-btn-quiet,
+  .sz-btn-white,
+  .sz-btn-danger,
+  .sz-iconbtn,
+  .sz-link,
+  .sz-filtro,
+  .sz-aba
+):focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
@@ -3488,6 +3823,14 @@ body[data-print="game-card"] .game-card-print :where(.sz-community-chrome) {
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:hover:not(:disabled) {
   background: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
 }
+/* "Próxima parte" travada: o `disabled:opacity-50` do Button deixava branco sobre azul-claro
+   (contraste perto de 2:1). Cinza com a tinta apagada, legível e claramente parado. Fora das
+   faixas do Kids, que desenham o próprio botão (`faixa-aula.css`). */
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections:not([data-sz-faixa] *) .sz-lesson-nav .sz-lesson-nav-next:disabled {
+  opacity: 1;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help {
   color: var(--muted-foreground);
   font-weight: 700;
@@ -4241,4 +4584,33 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     height: fit-content;
     max-width: 26rem;
   }
+}
+
+/* ============================================================
+   A AULA DO FAMÍLIA NO REALIZADOR (redesenho de 12/12/2026)
+   O adulto deixa o tema infantil: chão branco, degrau no tom da linha e títulos em Nunito 800,
+   como a aula do Realizador no Kids (`community-kids/src/app/realizador.css`). Só vale com
+   `data-sz-system="familia"` e `data-band="realizador"` no <html>: o Kids e a Escola não mudam.
+   ============================================================ */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] {
+  --pen-chao: var(--sz-community-card);
+  --pen-chao-alt: var(--sz-community-surface-2);
+  --pen-degrau-cartao: var(--sz-community-line);
+  /* A barra de cima da aula no celular também clareia (como o menu do app). */
+  --menu: var(--sz-community-card);
+  --menu-2: var(--sz-community-line);
+  --menu-texto: var(--sz-community-ink-muted);
+  --menu-icone: var(--sz-community-ink-muted);
+  --menu-vidro: var(--sz-community-surface-2);
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] .sz-display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* "Texto maior" na aula do adulto (o botão da aula e "Como prefiro usar", em Conta). */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-sz-texto-maior="true"] {
+  font-size: 112.5%;
 }

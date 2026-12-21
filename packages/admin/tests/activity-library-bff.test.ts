@@ -111,6 +111,9 @@ const reviews = await import('../src/app/api/activity-library/previews/[previewI
 const revisions = await import(
   '../src/app/api/activity-library/activities/[activityId]/revisions/route'
 )
+const assessmentResults = await import(
+  '../src/app/api/activity-library/activities/[activityId]/assessment-results/route'
+)
 const withdraw = await import(
   '../src/app/api/activity-library/revisions/[revisionId]/withdraw/route'
 )
@@ -237,6 +240,7 @@ test('cada rota válida segue ao caminho certo do Members, sem cache', async () 
       ctx('previewId', ID),
     ),
     await revisions.GET(get(), ctx('activityId', ID)),
+    await assessmentResults.GET(get(), ctx('activityId', ID)),
     await withdraw.POST(
       send('POST', {
         ...request,
@@ -272,6 +276,7 @@ test('cada rota válida segue ao caminho certo do Members, sem cache', async () 
     `GET ${base}/activity-previews/${ID}/reviews`,
     `POST ${base}/activity-previews/${ID}/reviews`,
     `GET ${base}/library-activities/${ID}/revisions`,
+    `GET ${base}/library-activities/${ID}/assessment-results`,
     `POST ${base}/activity-revisions/${ID}/withdraw`,
   ])
 })
@@ -282,6 +287,7 @@ test('id torto, id do caminho diferente do corpo e campo a mais param no BFF', a
     await draft.GET(get(), ctx('draftId', '../x')),
     await preview.GET(get(), ctx('previewId', 'x')),
     await revisions.GET(get(), ctx('activityId', 'x')),
+    await assessmentResults.GET(get(), ctx('activityId', 'x')),
     await withdraw.POST(send('POST', {}), ctx('revisionId', 'x')),
   ]
   for (const response of notFound) expect(response.status).toBe(404)

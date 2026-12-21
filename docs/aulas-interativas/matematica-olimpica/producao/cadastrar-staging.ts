@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { AMBIENTES, noServico, variaveis } from '../../../../scripts/cursos/lib/railway'
+import { withMaterials } from './apoios'
 import { createAdminTransport } from './staging-admin'
 import { runUsingAdmin } from './staging-remoto.mjs'
 
@@ -42,32 +43,6 @@ const selected = process.argv.find((x) => x.startsWith('--only='))?.slice(7)
 const courses = catalog.courses.filter((c: any) => !selected || c.profile === selected)
 const action = process.argv[2]
 
-function withMaterials(document: any, first: boolean) {
-  if (!first) return document
-  const key = 'apoios-opcionais-matematica'
-  return {
-    ...document,
-    blocks: [
-      ...document.blocks,
-      { key, content: { kind: 'materials', title: 'Apoios opcionais do curso', items: [] } },
-    ],
-    sections: [
-      ...document.sections,
-      {
-        key,
-        title: 'Consultar e relembrar',
-        objective: 'Consultar o apoio quando precisar; a prática principal é interativa.',
-        intent: 'explanation',
-        blockKeys: [key],
-        workspaceKey: null,
-        externalTool: null,
-        pendingMedia: [],
-        completion: { version: 1, blockIds: [] },
-      },
-    ],
-  }
-}
-
 if (action === 'probe' || action === 'area') {
   const result = await call({ action })
   save(receipt('operations', action), result)
@@ -84,19 +59,31 @@ if (action === 'probe' || action === 'area') {
           },
     ),
   )
-} else if (action === 'courses') {
+} else if (action === 'courses' || action === 'final-lessons') {
+  const finaisApenas = action === 'final-lessons'
+  const final = '/simulado-final-formacao.manifesto.json'
   for (const course of courses) {
+    if (finaisApenas && !['pais', 'professores'].includes(course.profile)) continue
     const path = receipt('courses', course.slug)
-    if (!existsSync(path)) save(path, await call({ action: 'course', course }))
+    if (!existsSync(path)) {
+      if (finaisApenas) throw Error('Falta o recibo do curso existente: ' + course.slug)
+      save(path, await call({ action: 'course', course }))
+    }
     const registered = read(path)
     const all = course.modules.flatMap((m: any) => m.lessons)
     for (const [index, module] of course.modules.entries()) {
-      for (let offset = 0; offset < module.lessons.length; offset += 5) {
-        const files = module.lessons.slice(offset, offset + 5)
-        const documents = files.map((file: string) =>
+      const regulares = module.lessons.filter((file: string) => !file.endsWith(final))
+      const batches: { key: string; files: string[] }[] = []
+      if (!finaisApenas)
+        for (let offset = 0; offset < regulares.length; offset += 5)
+          batches.push({ key: String(offset), files: regulares.slice(offset, offset + 5) })
+      for (const file of module.lessons.filter((file: string) => file.endsWith(final)))
+        batches.push({ key: 'simulado-final', files: [file] })
+      for (const { key, files } of batches) {
+        const documents = files.map((file) =>
           withMaterials(read(resolve(root, file)), file === all[0]),
         )
-        const batchPath = receipt('lessons', course.slug + '-' + index + '-' + offset)
+        const batchPath = receipt('lessons', course.slug + '-' + index + '-' + key)
         const inputHash = hash(documents)
         if (existsSync(batchPath)) {
           if (read(batchPath).inputHash !== inputHash)
@@ -104,7 +91,7 @@ if (action === 'probe' || action === 'area') {
           continue
         }
         const result = await call({
-          action: 'lessons',
+          action: key === 'simulado-final' ? 'final-lessons' : 'lessons',
           courseId: registered.id,
           moduleId: registered.modules[index].id,
           documents,
@@ -115,7 +102,7 @@ if (action === 'probe' || action === 'area') {
         )
       }
     }
-    console.log('Curso cadastrado: ' + course.slug)
+    console.log((finaisApenas ? 'Simulado cadastrado: ' : 'Curso cadastrado: ') + course.slug)
   }
 } else if (action === 'libraries') {
   const failures = []
@@ -264,5 +251,5 @@ if (action === 'probe' || action === 'area') {
   console.log('Auditoria real salva.')
 } else
   throw Error(
-    'Use probe, area, courses, libraries, previews, tracks, materials ou audit. Nenhuma ação publica conteúdo.',
+    'Use probe, area, courses, final-lessons, libraries, previews, tracks, materials ou audit. Nenhuma ação publica conteúdo.',
   )

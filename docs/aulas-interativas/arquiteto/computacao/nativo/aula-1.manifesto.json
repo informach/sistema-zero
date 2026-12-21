@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-1",
+  "title": "O inventário da feira",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quais postos precisam de kits?\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mudança de turno\n\nPercorrer uma lista e atualizar um item sem apagar os outros.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. O limite de reposição é estrito.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Liste os postos com menos de três kits.",
+                "hints": [
+                  "Experimente a regra no posto C.",
+                  "Quem vai entregar os kits precisa saber aonde ir."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "estoque",
+                  "historia": "A antiga estação vai receber uma feira de ciência. Antes de abrir os portões, precisamos saber onde falta material. Uma lista guarda as quantidades na ordem dos postos. Um programa pode percorrê-la, comparar cada valor com um limite e guardar os nomes que atendem à regra.",
+                  "titulo": "Quais postos precisam de kits?",
+                  "quadro": "Postos A, B, C e D têm 4, 1, 3 e 2 kits. O limite de reposição é estrito.",
+                  "grupos": [
+                    {
+                      "nome": "A cada posto",
+                      "opcoes": ["Até 3", "Menos de 3", "Mais de 3"]
+                    },
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Nome do posto", "Quantidade"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantos postos entram na lista?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "estoque",
+                  "planos": [[1, 0]],
+                  "ajuste": "C tem exatamente três. Examine se a comparação inclui o limite.",
+                  "tente": "Você encontrou valores baixos. Agora identifique os postos.",
+                  "explanation": "B e D precisam de kits. O valor três ficou fora porque a comparação é estrita."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A lista começa na posição 1. Saldo inicial • 4, 1, 3, 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Acrescente dois kits ao posto B. Preserve os demais.",
+                "hints": [
+                  "Localize B na ordem dos postos.",
+                  "Uma entrega se junta ao estoque existente."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "editar",
+                  "historia": "Chegaram dois kits para o segundo posto. Guardar um número na posição errada pode parecer correto se você olhar só para a soma. Compare cada posição antes e depois. Acompanhe também a diferença entre somar uma entrega e substituir o saldo.",
+                  "titulo": "Mudança de turno",
+                  "quadro": "A lista começa na posição 1. Saldo inicial • 4, 1, 3, 2.",
+                  "grupos": [
+                    {
+                      "nome": "Posição",
+                      "opcoes": ["1", "2", "3", "4"]
+                    },
+                    {
+                      "nome": "Operação",
+                      "opcoes": ["Definir 2", "Somar 2", "Retirar 1"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Qual será o novo saldo de B?",
+                    "opcoes": ["2", "3", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "editar",
+                  "planos": [[1, 1]],
+                  "ajuste": "O saldo mudou no posto errado. Compare a coluna destacada com a etiqueta B.",
+                  "tente": "A operação precisa considerar o kit que já estava lá.",
+                  "explanation": "Só B mudou, de um para três. Conferir as demais posições ajuda a detectar alterações indevidas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quais postos precisam de kits?",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mudança de turno",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Percorrer uma lista e atualizar um item sem apagar os outros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

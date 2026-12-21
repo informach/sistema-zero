@@ -6,7 +6,7 @@ import type { AiCreditsView } from '@sistemazero/core/ai-credits'
 // o comentário no `studio-full-client.tsx`. Aqui só orquestramos o editor PRO.
 import { StudioProEditor } from '@sistemazero/member-shell/components/studio/studio-pro-editor'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { avisarOJogo } from '../../lib/arquipelago-pro-mensagem'
 import {
   creationSourceFromServer,
@@ -15,11 +15,13 @@ import {
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import {
   clearPensaRestore,
   pensaRestoreRevision,
   reconcilePensaOpen,
 } from '../../lib/pensa-restore-pending'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { reportStudioError } from '../../lib/studio-error'
@@ -125,11 +127,22 @@ function StudioProClientSession({
   const [loadIssue, setLoadIssue] = useState<string | null>(null)
   const [loadAttempt, setLoadAttempt] = useState(0)
   const [syncing, setSyncing] = useState(false)
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
+    hiddenMolda,
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.
@@ -326,7 +339,7 @@ function StudioProClientSession({
           />
         </mod.StudioHostChromeProvider>
       ) : (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       )}
     </div>
   )

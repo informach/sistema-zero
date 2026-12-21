@@ -294,7 +294,7 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
       'true',
     )
     fireEvent.click(screen.getByRole('button', { name: 'Mais jogados' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Todos os jogos' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Atividade' }))
     expect(onSortChange.mock.calls).toEqual([['plays'], ['activity']])
     // "Da minha turma" da imagem não existe no sistema: não pode aparecer como filtro.
     expect(screen.queryByRole('button', { name: /minha turma/i })).toBeNull()

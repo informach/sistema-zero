@@ -750,6 +750,15 @@ describe('assinatura pela conta: o pedido e o estado', () => {
     )
     expect(FamilyAccountSubscribeOrderViewSchema.parse(view)).toEqual(view)
     expect(asked).toContainEqual(['status', accountId, orderId])
+    const lookup = { idempotencyKey, quoteId }
+    expect(
+      await subscribe.statusForAccount(
+        accountId,
+        lookup,
+        await syntheticFamilyAccountAuthority('subscribe-status', accountId, lookup, () => NOW),
+      ),
+    ).toEqual(view)
+    expect(asked).toContainEqual(['status', accountId, lookup])
     expect(asked.some((entry) => (entry as unknown[])[0] === 'pix')).toBe(false)
     expect(view.inReview).toBe(true)
     expect(view.components.map((item) => item.inReview)).toEqual([true, false])

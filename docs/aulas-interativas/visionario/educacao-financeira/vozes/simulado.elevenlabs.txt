@@ -1,0 +1,243 @@
+Simulado de educação financeira
+
+Escute a situação e cada alternativa antes de escolher.
+
+Questão 1. A fatura fecha em R$ 800. Pagar apenas o mínimo deixa parte do saldo financiada. O que comparar antes de escolher como quitar o restante?
+
+Alternativa A. Só o tamanho da primeira parcela.
+
+Alternativa B. A data em que o cartão foi emitido.
+
+Alternativa C. O custo efetivo total e as datas das parcelas de cada proposta.
+
+Alternativa D. Só o limite que volta a ficar disponível.
+
+Alternativa E. Somente os pontos oferecidos pelo cartão.
+
+Questão 2. Um investimento rendeu 10% líquidos enquanto a cesta de referência encareceu 10% no mesmo intervalo. O que ocorreu com o poder de compra em relação à cesta?
+
+Alternativa A. Ficou igual, pois o saldo e os preços cresceram na mesma proporção.
+
+Alternativa B. Caiu pela metade.
+
+Alternativa C. Aumentou 20%.
+
+Alternativa D. Diminuiu 10%.
+
+Alternativa E. Aumentou 10%.
+
+Questão 3. Na preparação de um festival. A equipe recebeu 600 reais. Dos 180 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+
+Alternativa A. R$ 420,00
+
+Alternativa B. R$ 510,00
+
+Alternativa C. R$ 600,00
+
+Alternativa D. R$ 690,00
+
+Alternativa E. R$ 90,00
+
+Questão 4. Na preparação de um festival. Um fornecedor pede 125 reais à vista. Outro cobra 5 parcelas de 27 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+
+Alternativa A. R$ 135,00
+
+Alternativa B. R$ 127,00
+
+Alternativa C. R$ 125,00
+
+Alternativa D. R$ 130,00
+
+Alternativa E. R$ 27,00
+
+Questão 5. Na preparação de um festival. Uma cesta que custava 125 reais passou a custar 150 reais. Qual foi o aumento percentual dessa cesta?
+
+Alternativa A. 10%
+
+Alternativa B. 20%
+
+Alternativa C. 40%
+
+Alternativa D. 25%
+
+Alternativa E. 19%
+
+Questão 6. Na preparação de um festival. Uma simulação aplica juros simples de 20% por período a 600 reais durante 5 períodos. Qual é só o total de juros?
+
+Alternativa A. R$ 0,00
+
+Alternativa B. R$ 1.200,00
+
+Alternativa C. R$ 480,00
+
+Alternativa D. R$ 120,00
+
+Alternativa E. R$ 600,00
+
+Questão 7. Na preparação de um festival. Num modelo sem taxas ou aportes, 600 reais rendem 20% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+
+Alternativa A. R$ 720,00
+
+Alternativa B. R$ 984,00
+
+Alternativa C. R$ 864,00
+
+Alternativa D. R$ 600,00
+
+Alternativa E. R$ 840,00
+
+Questão 8. Na preparação de um festival. O preço de 125 reais sobe 25 reais e depois recebe 20% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
+
+Alternativa A. R$ 120,00
+
+Alternativa B. R$ 100,00
+
+Alternativa C. R$ 175,00
+
+Alternativa D. R$ 150,00
+
+Alternativa E. R$ 125,00
+
+Questão 9. Na preparação de um festival. A equipe já separou 180 reais para uma meta de 600 reais. Vai guardar mais 125 reais por mês durante 5 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+
+Alternativa A. R$ 0,00
+
+Alternativa B. R$ 600,00
+
+Alternativa C. R$ 205,00
+
+Alternativa D. R$ 125,00
+
+Alternativa E. R$ 180,00
+
+Questão 10. Na preparação de um festival. Uma aplicação rende 20% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 720 reais no fim desse período?
+
+Alternativa A. R$ 840,00
+
+Alternativa B. R$ 720,00
+
+Alternativa C. R$ 120,00
+
+Alternativa D. R$ 600,00
+
+Alternativa E. R$ 480,00
+
+Questão 11. Duas aplicações acompanham o CDI. A primeira informa 100% do CDI antes dos custos. A segunda informa um percentual maior e cobra taxa. O que comparar?
+
+Alternativa A. Só o maior percentual destacado.
+
+Alternativa B. Somente a duração em meses.
+
+Alternativa C. O resultado líquido no mesmo prazo, com os custos e condições de cada aplicação.
+
+Alternativa D. O último valor do CDI como se fosse o valor garantido para o próximo ano.
+
+Alternativa E. A taxa com o custo somado ao rendimento.
+
+Questão 12. Uma instituição recebe pedidos até as 14 horas para crédito no mesmo dia útil. Depois disso, credita no próximo dia útil. Um pedido feito às 16 horas de sexta chega quando, sem feriados?
+
+Alternativa A. Apenas na terça-feira.
+
+Alternativa B. Na segunda-feira seguinte.
+
+Alternativa C. No domingo à noite.
+
+Alternativa D. No sábado de manhã.
+
+Alternativa E. Na sexta, às 16 horas.
+
+Questão 13. Uma empresa quer captar recursos sem admitir novos sócios. Entre emitir ações e emitir debêntures simples sem conversão, que escolha atende a essa condição?
+
+Alternativa A. Emitir ações em número menor que o de funcionários.
+
+Alternativa B. Emitir ações e prometer recomprá-las algum dia.
+
+Alternativa C. Emitir ações e suspender os dividendos.
+
+Alternativa D. Emitir ações sem divulgar o preço aos novos investidores.
+
+Alternativa E. Emitir debêntures, assumindo uma obrigação de pagamento.
+
+Questão 14. Uma pessoa encontra dois CDBs de bancos do mesmo conglomerado e planeja concentrar todo o dinheiro neles. Que regra precisa conferir antes de contar com a garantia ordinária do FGC?
+
+Alternativa A. A quantidade de aplicativos que oferecem os CDBs.
+
+Alternativa B. O limite de cada oferta como se os bancos fossem sempre independentes.
+
+Alternativa C. Só o percentual do CDI.
+
+Alternativa D. Os limites e critérios aplicáveis ao conjunto do conglomerado.
+
+Alternativa E. Se há ações do grupo na bolsa.
+
+Questão 15. Um título prefixado tem pagamento previsto no vencimento. A pessoa pensa em vender antes porque mudou de emprego. O que deve verificar?
+
+Alternativa A. O preço de venda naquele dia e os custos da operação.
+
+Alternativa B. Só o valor prometido para o vencimento.
+
+Alternativa C. Só o dinheiro originalmente aplicado.
+
+Alternativa D. A taxa da compra como se ainda fosse o preço de saída.
+
+Alternativa E. A nota de crédito como se fixasse qualquer preço de venda.
+
+Questão 16. Uma formação prevê mensalidades por dois anos, começando no próximo semestre. O investimento avaliado começa a pagar depois de três anos. O que deve ser comparado antes de contratar?
+
+Alternativa A. A palavra “educação” no nome do produto.
+
+Alternativa B. A idade dos participantes, mesmo se não mudar o fluxo.
+
+Alternativa C. O total das mensalidades dividido pelo número de investimentos.
+
+Alternativa D. A soma de todas as entradas, sem considerar as datas.
+
+Alternativa E. As datas das despesas e das entradas previstas, mês a mês.
+
+Questão 17. Um CDB e um fundo anunciam a mesma rentabilidade bruta para um período. O que pode fazer o valor líquido resgatado ser diferente?
+
+Alternativa A. O nome dado à meta pelo investidor.
+
+Alternativa B. O número de dígitos da conta.
+
+Alternativa C. O modelo do celular usado no resgate.
+
+Alternativa D. A ordem em que aparecem na pesquisa.
+
+Alternativa E. A incidência de tributos e os custos de cada produto.
+
+Questão 18. Uma pessoa compra dois papéis da mesma empresa com nomes diferentes. Qual risco pode continuar concentrado?
+
+Alternativa A. O risco desaparece porque os nomes são diferentes.
+
+Alternativa B. Toda oscilação de preço passa a ser coberta pelo FGC.
+
+Alternativa C. O único risco é perder o acesso ao celular.
+
+Alternativa D. A dificuldade dessa empresa para honrar seus compromissos.
+
+Alternativa E. O risco depende apenas da tela usada para comprar.
+
+Questão 19. Uma pessoa lê que o Ibovespa subiu. Ela possui ações que não fazem parte do índice. O que pode concluir sobre a própria carteira?
+
+Alternativa A. As ações passaram a ter retorno fixo.
+
+Alternativa B. O índice pagará a diferença se alguma ação cair.
+
+Alternativa C. A carteira necessariamente subiu o mesmo percentual.
+
+Alternativa D. Precisa conferir as ações da carteira, pois o índice mede outra composição.
+
+Alternativa E. Toda ação brasileira subiu naquele período.
+
+Questão 20. Uma ação distribuiu dinheiro no ano, mas seu preço caiu. O que deve entrar no cálculo do resultado de quem a vendeu?
+
+Alternativa A. Só a distribuição, pois ela compensa qualquer queda.
+
+Alternativa B. O valor recebido na distribuição, a venda, o custo da compra e os custos da operação.
+
+Alternativa C. A alta de um índice que não contém a ação.
+
+Alternativa D. Só a venda, pois a distribuição não faz parte do investimento.
+
+Alternativa E. Só o preço da ação no dia da compra.

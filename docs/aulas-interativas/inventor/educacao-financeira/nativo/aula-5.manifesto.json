@@ -9,23 +9,120 @@
       "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre os juros e o valor final separadamente.",
+                "hints": [
+                  "Calcule 1% de R$ 300, dobre e repita a parcela três vezes.",
+                  "Observe a base da taxa e a unidade do prazo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Por que o acréscimo mensal é constante?",
+                  "titulo": "Taxa por mês",
+                  "consulta": "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juro de 1 mês", "Juros de 3 meses", "Montante"],
+                    "itens": ["R$ 318", "R$ 18", "R$ 6", "R$ 306"]
+                  },
+                  "respostas": [
+                    "A taxa incide nos R$ 300 iniciais.",
+                    "O mês seguinte sempre rende mais.",
+                    "A taxa é anual."
+                  ],
+                  "leituras": [
+                    "Capital de R$ 300, juros simples de 2% ao mês por três meses completos. Não há taxas extras. Destinos. Juro de 1 mês, Juros de 3 meses, Montante. Peças. R$ 318, R$ 18, R$ 6, R$ 306.",
+                    "Opção 1. A taxa incide nos R$ 300 iniciais. Opção 2. O mês seguinte sempre rende mais. Opção 3. A taxa é anual."
+                  ],
+                  "previsao": {
+                    "pergunta": "Os juros totais passam de R$ 20?",
+                    "opcoes": ["Não", "Sim"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Calcule 1% de R$ 300, dobre e repita a parcela três vezes.",
+                  "tente": "Teste a explicação. Observe a base da taxa e a unidade do prazo.",
+                  "explanation": "Cada mês soma R$ 6 porque o capital de referência permanece R$ 300. Três meses geram R$ 18 de juros e montante de R$ 318."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare os dois caminhos.",
+                "hints": [
+                  "No segundo período, use R$ 200 em um caso e R$ 220 no outro.",
+                  "Subtraia os dois acréscimos do segundo período."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "De onde vem a diferença?",
+                  "titulo": "Base em movimento",
+                  "consulta": "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Após 1 período, ambas", "Final simples", "Final composto"],
+                    "itens": ["R$ 240", "R$ 242", "R$ 220", "R$ 244"]
+                  },
+                  "respostas": [
+                    "De um novo depósito.",
+                    "De uma mudança da taxa.",
+                    "De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "leituras": [
+                    "Duas simulações partem de R$ 200 a 10% por período durante dois períodos. Uma usa juros simples e outra capitaliza os juros. Destinos. Após 1 período, ambas, Final simples, Final composto. Peças. R$ 240, R$ 242, R$ 220, R$ 244.",
+                    "Opção 1. De um novo depósito. Opção 2. De uma mudança da taxa. Opção 3. De 10% sobre os R$ 20 de juros anteriores."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual diferença aparece no fim?",
+                    "opcoes": ["R$ 20", "R$ 2", "Nenhuma"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. No segundo período, use R$ 200 em um caso e R$ 220 no outro.",
+                  "tente": "Teste a explicação. Subtraia os dois acréscimos do segundo período.",
+                  "explanation": "Com juros simples, entram mais R$ 20. Com capitalização, 10% de R$ 220 são R$ 22. Os R$ 2 extras vêm dos juros já acumulados."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +132,7 @@
       "title": "O valor inicial como referência",
       "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +146,7 @@
       "title": "Quando os juros entram na base",
       "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +154,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar juros simples e compostos em períodos de mesma duração.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

@@ -52,8 +52,8 @@ function sceneOf(workspace: Blockly.Workspace): CenaScene {
 }
 
 describe('vocabulário e gavetas', () => {
-  test('31 blocos em 6 gavetas, os 7 "Quando" são chapéus', () => {
-    expect(CENA_BLOCKS).toHaveLength(31)
+  test('32 blocos em 6 gavetas, os 7 "Quando" são chapéus', () => {
+    expect(CENA_BLOCKS).toHaveLength(32)
     expect(CENA_DRAWERS.map((drawer) => drawer.name)).toEqual([
       'Quando',
       'Mover',
@@ -65,7 +65,7 @@ describe('vocabulário e gavetas', () => {
     expect(CENA_HAT_TYPES).toHaveLength(7)
     for (const type of CENA_HAT_TYPES) expect(type).toMatch(/^sz_frame_cv_[a-z0-9]+$/)
     const perDrawer = CENA_DRAWERS.map((d) => CENA_BLOCKS.filter((e) => e.drawer === d.id).length)
-    expect(perDrawer).toEqual([7, 4, 5, 3, 4, 8])
+    expect(perDrawer).toEqual([7, 4, 6, 3, 4, 8])
   })
 
   test('cada bloco aparece em uma gaveta só, a da cor dele (sem desvio entre catálogo e paleta)', () => {
@@ -228,6 +228,66 @@ describe('blocos → IR → código → IR', () => {
     } finally {
       workspace.dispose()
     }
+  })
+})
+
+describe('Ponte: os cenários tirados da fileira (`fora`, 17/12/2026)', () => {
+  test('blocos → código → blocos preserva a lista; sem ela, o código é o de antes', () => {
+    const workspace = editorWorkspace()
+    const reopened = editorWorkspace()
+    const plain = editorWorkspace()
+    try {
+      const data = {
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [{ quem: 'pronta:gato', coluna: 5, linha: 0 }],
+      }
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+        ...data,
+        fora: ['pronta:noite', 'pronta:lagoa'],
+      })
+      stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
+      const code = compileStatements([sceneOf(workspace)], 0)
+      expect(code).toContain('fora: ["pronta:noite", "pronta:lagoa"],')
+      const back = parseJS(code)
+      expect(JSON.stringify(back)).not.toContain('rawJS')
+      expect(compileStatements(back, 0)).toBe(code)
+      const ir = SZIRV2Schema.parse(
+        normalizeSZIR({ html: [], css: [], js: back, extensions: [{ extensionId: 'cena-viva' }] }),
+      )
+      Blockly.serialization.workspaces.load(buildWorkspaceStateFromIR(ir), reopened)
+      const saved = Blockly.serialization.workspaces.save(reopened) as Record<string, unknown>
+      expect((saved[CENA_STAGE_DATA_KEY] as { fora?: string[] }).fora).toEqual([
+        'pronta:noite',
+        'pronta:lagoa',
+      ])
+
+      setExtensionWorkspaceData(plain, CENA_STAGE_DATA_KEY, data)
+      stack(plain, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
+      expect(compileStatements([sceneOf(plain)], 0)).not.toContain('fora')
+    } finally {
+      workspace.dispose()
+      reopened.dispose()
+      plain.dispose()
+    }
+  })
+
+  test('uma lista torta deixa a cena como código avançado', () => {
+    const scene = (fora: string) =>
+      JSON.stringify(
+        parseJS(
+          `SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", fora: ${fora}, elenco: [], roteiros: [] });`,
+        ),
+      )
+    expect(scene('["pronta:noite"]')).toContain('"cv:scene"')
+    for (const fora of [
+      '[]',
+      '["pronta:praia"]',
+      '["pronta:noite", "pronta:noite"]',
+      '[x]',
+      '"pronta:noite"',
+    ])
+      expect(scene(fora), fora).not.toContain('"cv:scene"')
   })
 })
 

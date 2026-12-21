@@ -13,40 +13,173 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 23-reais-potencias.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Calcule a raiz quadrada principal de 144.",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15.0"
-              },
-              {
-                "id": "b",
-                "label": "16.0"
-              },
-              {
-                "id": "c",
-                "label": "12.0"
-              },
-              {
-                "id": "d",
-                "label": "13.0"
-              },
-              {
-                "id": "e",
-                "label": "14.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 12 ao quadrado é 144; a raiz principal é não negativa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.",
+                "hints": ["A raiz de 144 é o lado do quadrado com 144 quadradinhos."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 1,
+                  "area": 144,
+                  "plano": ["Montar 144", "Ler o lado", "Raiz principal"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Um quadrado com 144 quadradinhos. O lado tem 72?",
+                    "opcoes": ["Tem 72", "Bem menos", "Bem mais"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para √144",
+                    "linhas": [
+                      "Quero o lado de um quadrado com 144 quadradinhos.",
+                      "Raiz é a metade: 144 ÷ 2 = 72.",
+                      "Então o lado do quadrado é 72.",
+                      "Resposta: √144 = 72."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Raiz é a metade da metade: 144 ÷ 4 = 36.",
+                      "Raiz é o número que vezes ele mesmo dá 144: 12 × 12.",
+                      "Também −12 × −12 = 144, então a raiz é −12."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 12,
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 72,
+                          "fala": "144 ÷ 2 = 72 é a metade, não o lado. 72 × 72 = 5.184."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
+                  "negativa": "−12 × −12 também dá 144, mas a raiz principal não é negativa. E um lado não mede −12.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a raiz de 144 é o lado desse quadrado.",
+                      "",
+                      "Esta vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "36 × 36 = 1.296, bem mais que 144. Confira: lado vezes lado.",
+                      "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                      "A raiz principal não é negativa. E um lado não mede −12."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "12²=144; a raiz principal é não negativa."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a raiz é o lado do quadrado. Confira lado × lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 196 quadradinhos. Monte o quadrado e leia o lado.",
+                "hints": ["Cresça o quadrado até 196 e conte o lado."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 2,
+                  "area": 196,
+                  "plano": ["Montar 196", "Ler o lado"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "De 144 para 196 quadradinhos. O lado cresce 52?",
+                    "opcoes": ["Cresce 52", "Cresce pouco"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para √196",
+                    "linhas": [
+                      "Quero o lado de um quadrado com 196 quadradinhos.",
+                      "10 × 10 = 100 e 20 × 20 = 400: fica entre 10 e 20.",
+                      "196 fica perto de 13 × 13 = 169: o lado é 13.",
+                      "Resposta: √196 = 13."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Deveria ser o mais perto de 225: lado 15.",
+                      "Nada: 13 é uma boa aproximação.",
+                      "Perto não basta: 14 × 14 = 196 exato, então o lado é 14."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 14,
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 98,
+                          "fala": "196 ÷ 2 = 98 é a metade, não o lado. 98 × 98 = 9.604."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 196. Conte a fila de cima.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "√196 = 14: 14 × 14 = 196, exato.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: a raiz de 196 é o lado desse quadrado.",
+                      "Esta está certa: 100 < 196 < 400, então o lado fica entre 10 e 20.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "15 × 15 = 225, também não é 196. Perto não basta: precisa dar 196.",
+                      "A pergunta pede o valor exato. 13 × 13 = 169: faltam 27 quadradinhos.",
+                      "√196 = 14: 14 × 14 = 196, exato."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +213,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

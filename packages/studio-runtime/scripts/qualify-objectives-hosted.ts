@@ -27,10 +27,19 @@ async function main() {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
   const environment = process.env.RUNTIME_TARGET
   assert(environment === 'staging' || environment === 'production')
-  const runtimeUrl =
+  const canonicalRuntimeUrl =
     environment === 'staging'
       ? 'https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev'
       : 'https://sistemazero-studio-runtime.helena-bcc.workers.dev'
+  const runtimeUrl = process.env.RUNTIME_QUALIFICATION_ORIGIN ?? canonicalRuntimeUrl
+  if (runtimeUrl !== canonicalRuntimeUrl) {
+    assert.equal(environment, 'staging')
+    assert(
+      /^https:\/\/sz-runtime-qualification-[0-9]{1,16}-[0-9]{1,4}\.helena-bcc\.workers\.dev$/.test(
+        runtimeUrl,
+      ),
+    )
+  }
   const runtimeToken = process.env.SZ_OBJECTIVES_RUNTIME_TOKEN
   assert(runtimeToken)
   const descriptor = JSON.parse(
@@ -210,13 +219,14 @@ async function main() {
   const receipt = {
     version: 1,
     environment,
+    runtimeOrigin: runtimeUrl,
     source: process.env.EXPECTED_SHA,
     runtimeManifestSha256: selection.manifestSha256,
     distributionSha256: descriptor.distributionSha256,
     syntheticAuthority: true,
     membersHttpAuthQualified: false,
     learnerDataRead: false,
-    databaseWrites: false,
+    learnerDatabaseWrites: false,
     observedExecutions,
     previousSdksVerified,
     stopped: true,

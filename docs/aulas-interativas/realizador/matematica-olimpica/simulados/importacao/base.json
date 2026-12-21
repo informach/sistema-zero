@@ -1,0 +1,1735 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-realizador-base",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-realizador-base",
+    "title": "Avaliação reservada · Prova de base · Realizador",
+    "description": "A prova de base do Realizador: contas do dia a dia (troco, porcentagem, frações, medidas, horários e tabelas). 15 questões em 3 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.realizador.base",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Prova de base",
+        "description": "A prova de base do Realizador: contas do dia a dia (troco, porcentagem, frações, medidas, horários e tabelas). 15 questões em 3 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Troco.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Desconto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Litros e copos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Horário de saída.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Tabela de horários.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Piso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Escala de mapa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Dias até o vencimento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Divisão que sobra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Média de gastos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Receita para mais gente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Preço por quilo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Parcelado ou à vista.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Gráfico com escala.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Estimar antes da conta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 15 questões, em 3 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, se quer uma meta de tempo (sem meta é o padrão) e quanto fazer hoje. A calculadora e a consulta ficam no topo e usar não tira ponto. \"Ler em partes\" separa o que você sabe do que a pergunta pede. Estime antes da calculadora, risque as alternativas que descartar e diga como conferiu; se pular, diga por quê. Sem pressa: o tempo não entra no resultado. O resumo é seu: no fim, você decide se gera um link para alguém.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Prova de base",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 60,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na padaria, a compra deu R$ 23,40. A pessoa pagou com uma nota de R$ 50,00. Quanto ela deve receber de troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 27,60"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 33,40"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 26,60"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 6,60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 73,40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 20", "R$ 20 a R$ 30", "mais de R$ 30"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A compra deu R$ 23,40.",
+                          "A pessoa pagou com uma nota de R$ 50,00."
+                        ],
+                        "asks": "Quanto a pessoa deve receber de troco."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirou os centavos sem trocar 1 real por 100 centavos. Confira: 23,40 + 27,60 = 51,00, um real a mais que a nota.",
+                        "b": "Em cada casa, tirou o algarismo menor do maior. Onde falta, é preciso trocar: R$ 50,00 são 49 reais e 100 centavos.",
+                        "d": "Completou de R$ 23,40 até R$ 30,00 e parou: faltam os R$ 20,00 de 30 até 50.",
+                        "e": "Somou a compra e a nota: isso diz quanto dá tudo junto, não o que volta para a pessoa."
+                      },
+                      "explanation": "Complete de R$ 23,40 até R$ 50,00: 60 centavos levam a R$ 24,00, e mais R$ 26,00 chegam a R$ 50,00. O troco é 0,60 + 26,00 = R$ 26,60.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "na conta armada",
+                        "text": "Para tirar 40 centavos de 50,00, troque 1 real por 100 centavos: ficam 49 reais e 100 centavos. 100 − 40 = 60 centavos e 49 − 23 = 26 reais. Confira: 23,40 + 26,60 = 50,00."
+                      },
+                      "variation": {
+                        "prompt": "E se a pessoa desse R$ 50,40?",
+                        "answer": "R$ 27,00: com os 40 centavos a mais, o troco fecha em reais."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao conferir o troco no caixa antes de guardar o dinheiro."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Troco",
+                      "description": "Um cupom da padaria com o total de R$ 23,40 ao lado de uma nota de R$ 50,00; o troco está como interrogação.",
+                      "desenho": "rb-troco",
+                      "valores": {
+                        "compra": "23,40",
+                        "nota": "50,00"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-54",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma panela de pressão custa R$ 85,00 e está com 10% de desconto. Quanto se paga por ela com o desconto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 8,50"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 75,00"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 93,50"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 84,15"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 76,50"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 70", "R$ 70 a R$ 85", "mais de R$ 85"]
+                      },
+                      "readingParts": {
+                        "know": ["A panela custa R$ 85,00.", "Ela está com 10% de desconto."],
+                        "asks": "Quanto se paga pela panela com o desconto."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 8,50 é o desconto. A pergunta é quanto se paga.",
+                        "b": "Tirou R$ 10 em vez de 10%. 10% de R$ 85,00 são R$ 8,50.",
+                        "c": "Somou os 10%. Confira: com desconto, o preço fica abaixo de R$ 85,00.",
+                        "d": "Calculou 1% em vez de 10%: 1% de 85 é 0,85; 10% é 8,50."
+                      },
+                      "explanation": "10% é 1 parte de cada 10: R$ 85,00 ÷ 10 = R$ 8,50 de desconto. O preço fica 85,00 − 8,50 = R$ 76,50.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "test",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "Com 10% de desconto, paga-se 90% do preço: 85 × 0,9 = 76,5, ou seja, R$ 76,50."
+                      },
+                      "variation": {
+                        "prompt": "E se o desconto fosse de 20%?",
+                        "answer": "R$ 68,00: 20% são R$ 17,00, o dobro de R$ 8,50."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao conferir, no caixa, se o desconto anunciado na etiqueta foi mesmo dado."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Desconto",
+                      "description": "A etiqueta de uma panela com o preço de R$ 85,00 e um selo de 10% de desconto; o preço com desconto está como interrogação.",
+                      "desenho": "rb-desconto",
+                      "valores": {
+                        "preco": "85,00",
+                        "desconto": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-20",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma garrafa tem 1,5 L de suco. Quantos copos de 250 mL dá para encher com ela?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6 copos"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0,006 copo"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4 copos"
+                        },
+                        {
+                          "id": "d",
+                          "label": "375 copos"
+                        },
+                        {
+                          "id": "e",
+                          "label": "60 copos"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 1 copo", "1 a 10 copos", "mais de 10 copos"]
+                      },
+                      "readingParts": {
+                        "know": ["A garrafa tem 1,5 L de suco.", "Cada copo leva 250 mL."],
+                        "asks": "Quantos copos dá para encher com a garrafa."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Dividiu 1,5 por 250 sem passar os litros para mL. As duas medidas precisam estar na mesma unidade.",
+                        "c": "Contou só o primeiro litro: 1.000 mL enchem 4 copos. Falta o meio litro.",
+                        "d": "Multiplicou 1,5 por 250. Para saber quantos copos cabem na garrafa, a conta é de dividir.",
+                        "e": "Passou 1,5 L para 15.000 mL. Confira: 1 L tem 1.000 mL, então 1,5 L tem 1.500 mL."
+                      },
+                      "explanation": "1,5 L são 1.500 mL. Cada copo leva 250 mL: 1.500 ÷ 250 = 6 copos.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "cases",
+                        "d": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em quartos de litro",
+                        "text": "250 mL é um quarto de litro. 1 L enche 4 copos, e o meio litro enche mais 2. São 6 copos."
+                      },
+                      "variation": {
+                        "prompt": "E se os copos fossem de 300 mL?",
+                        "answer": "5 copos: 1.500 ÷ 300 = 5."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao calcular quantas garrafas de refrigerante comprar para servir um copo a cada pessoa."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Litros e copos",
+                      "description": "Uma garrafa de 1,5 L de suco e um copo de 250 mL; quantos copos ela enche está como interrogação.",
+                      "desenho": "rb-garrafa",
+                      "valores": {
+                        "garrafa": "1,5 L",
+                        "copo": "250 mL"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-05",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um turno de trabalho começa às 7h40 e dura 8 horas e 20 minutos, com o almoço incluído. A que horas ele termina?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15h60"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15h40"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8h20"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16h"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17h"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["antes do meio-dia", "do meio-dia às 18h", "depois das 18h"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "O turno começa às 7h40.",
+                          "Ele dura 8 horas e 20 minutos.",
+                          "O almoço está incluído."
+                        ],
+                        "asks": "A que horas o turno termina."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou horas e minutos sem trocar. Confira: o relógio não mostra 15h60; 60 minutos formam 1 hora.",
+                        "b": "Somou as 8 horas e deixou de fora os 20 minutos.",
+                        "c": "8h20 é quanto o turno dura. A pergunta é a hora em que ele termina.",
+                        "e": "Somou mais 1 hora de almoço. O enunciado diz que o almoço já está incluído."
+                      },
+                      "explanation": "Some por partes: 7h40 + 8 horas = 15h40. Mais 20 minutos: 15h40 + 20 minutos = 16h.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "cases",
+                        "c": "question",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "horas com horas, minutos com minutos",
+                        "text": "7 + 8 = 15 horas e 40 + 20 = 60 minutos. 60 minutos formam 1 hora: 15 horas e 60 minutos são 16h."
+                      },
+                      "variation": {
+                        "prompt": "E se o turno durasse 8 horas e 30 minutos?",
+                        "answer": "Terminaria às 16h10: 10 minutos depois."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao planejar a que horas pegar o ônibus de volta depois de um turno de trabalho."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Horário de saída",
+                      "description": "Um relógio marcando 7h40, a entrada, e uma faixa com a duração de 8 horas e 20 minutos, com o almoço incluído; a hora da saída está como interrogação.",
+                      "desenho": "rb-turno",
+                      "valores": {
+                        "inicio": "7h40",
+                        "duracao": "8 horas e 20 minutos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-02",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pela tabela da linha, o ônibus sai do bairro às 6h45 e chega ao centro às 7h30. Quanto tempo dura a viagem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "85 minutos"
+                        },
+                        {
+                          "id": "b",
+                          "label": "45 minutos"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1 hora e 15 minutos"
+                        },
+                        {
+                          "id": "d",
+                          "label": "30 minutos"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1 hora"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["até meia hora", "entre meia hora e 1 hora", "1 hora ou mais"]
+                      },
+                      "readingParts": {
+                        "know": ["O ônibus sai do bairro às 6h45.", "Ele chega ao centro às 7h30."],
+                        "asks": "Quanto tempo dura a viagem."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 730 − 645, como números comuns. O relógio não conta de 100 em 100: 1 hora tem 60 minutos.",
+                        "c": "Nos minutos, fez 45 − 30, ao contrário. De 6h45 a 7h30 não chega a 1 hora.",
+                        "d": "Contou só de 7h a 7h30 e deixou de fora os 15 minutos de 6h45 a 7h.",
+                        "e": "Arredondou para a hora cheia. Confira: 6h45 + 1 hora = 7h45, depois da chegada."
+                      },
+                      "explanation": "Complete por partes: de 6h45 a 7h são 15 minutos; de 7h a 7h30, mais 30. São 15 + 30 = 45 minutos.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "relation",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "tudo em minutos",
+                        "text": "6h45 são 6 × 60 + 45 = 405 minutos depois da meia-noite; 7h30 são 450. 450 − 405 = 45 minutos."
+                      },
+                      "variation": {
+                        "prompt": "E se o ônibus saísse às 6h50 e chegasse no mesmo horário?",
+                        "answer": "40 minutos: 10 até as 7h e mais 30."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao decidir a que horas sair de casa para chegar ao trabalho no horário."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Tabela de horários",
+                      "description": "A tabela de horários de uma linha de ônibus: sai do bairro às 6h45 e chega ao centro às 7h30; o tempo de viagem está como interrogação.",
+                      "desenho": "rb-onibus",
+                      "valores": {
+                        "sai": "6h45",
+                        "chega": "7h30"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-08",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cômodo retangular mede 3 m por 4 m. Cada caixa de piso cobre 2 m². Quantas caixas são necessárias para cobrir o chão?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7 caixas"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12 caixas"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4 caixas"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6 caixas"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24 caixas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 5 caixas", "5 a 10 caixas", "mais de 10 caixas"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "O cômodo é retangular e mede 3 m por 4 m.",
+                          "Cada caixa de piso cobre 2 m²."
+                        ],
+                        "asks": "Quantas caixas cobrem o chão."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou o contorno do cômodo, 14 m, no lugar da área do chão.",
+                        "b": "12 m² é a área do chão. Cada caixa cobre 2 m² dela.",
+                        "c": "Somou os lados, 3 + 4 = 7, e dividiu por 2. Confira: 4 caixas cobrem 8 m², e o chão tem 12 m².",
+                        "e": "Multiplicou a área por 2. Cada caixa cobre 2 m²: a área se divide por 2."
+                      },
+                      "explanation": "A área do chão é 3 × 4 = 12 m². Cada caixa cobre 2 m²: 12 ÷ 2 = 6 caixas.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "test",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo desenho",
+                        "text": "Divida o chão em quadrados de 1 m de lado: são 3 fileiras de 4, ou 12 quadrados. Cada caixa cobre 2 deles: 6 caixas."
+                      },
+                      "variation": {
+                        "prompt": "E se cada caixa cobrisse 2,5 m²?",
+                        "answer": "5 caixas: 12 ÷ 2,5 = 4,8, e não se compra parte de caixa."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao calcular, na loja de material de construção, quantas caixas de piso levar para um quarto."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Piso",
+                      "description": "O chão de um cômodo retangular com os lados de 3 m e 4 m e uma caixa de piso que cobre 2 m²; o número de caixas está como interrogação.",
+                      "desenho": "rb-piso",
+                      "valores": {
+                        "lado": "3 m",
+                        "outroLado": "4 m",
+                        "caixa": "2 m²"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-11",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num mapa, cada 1 cm representa 2 km. Duas cidades estão a 3,5 cm uma da outra no mapa. Qual é a distância real entre elas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7 km"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5,5 km"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1,75 km"
+                        },
+                        {
+                          "id": "d",
+                          "label": "70 km"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6 km"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 5 km", "5 a 10 km", "mais de 10 km"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "No mapa, cada 1 cm representa 2 km.",
+                          "As cidades estão a 3,5 cm no mapa."
+                        ],
+                        "asks": "A distância real entre as duas cidades."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 3,5 e 2. Cada centímetro vale 2 km: a conta é de multiplicar.",
+                        "c": "Dividiu 3,5 por 2. No mapa tudo fica menor: a distância real é maior que a do papel.",
+                        "d": "A vírgula sumiu na conta. Confira: 3,5 × 2 fica perto de 3 × 2 = 6, não de 60.",
+                        "e": "Usou só os 3 cm inteiros e deixou de fora o meio centímetro, que vale 1 km."
+                      },
+                      "explanation": "Cada centímetro vale 2 km. 3 cm valem 6 km, e o meio centímetro vale 1 km. Juntos, 7 km.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "test",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "numa tabela",
+                        "text": "1 cm → 2 km; 2 cm → 4 km; 3 cm → 6 km; 0,5 cm → 1 km. Então 3,5 cm → 7 km."
+                      },
+                      "variation": {
+                        "prompt": "E se a escala fosse de 1 cm para 5 km?",
+                        "answer": "17,5 km: 3,5 × 5."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao estimar, num mapa impresso ou no celular, a distância de uma viagem antes de sair."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Escala de mapa",
+                      "description": "Um mapa com duas cidades ligadas por uma linha de 3,5 cm e a escala de 1 cm para 2 km; a distância real está como interrogação.",
+                      "desenho": "rb-mapa",
+                      "valores": {
+                        "mapa": "3,5 cm",
+                        "escala": "1 cm = 2 km"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-36",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é dia 27, e o mês tem 30 dias. Uma conta vence no dia 10 do mês seguinte. Quantos dias faltam para o vencimento?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "17 dias"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14 dias"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3 dias"
+                        },
+                        {
+                          "id": "d",
+                          "label": "40 dias"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13 dias"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 7 dias", "7 a 20 dias", "mais de 20 dias"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "Hoje é dia 27.",
+                          "O mês tem 30 dias.",
+                          "A conta vence no dia 10 do mês seguinte."
+                        ],
+                        "asks": "Quantos dias faltam para o vencimento."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 27 − 10, mas os dois dias são de meses diferentes.",
+                        "b": "Contou o dia de hoje. Os dias que faltam começam amanhã, no dia 28.",
+                        "c": "3 dias é o que falta para este mês acabar. A conta vence no mês seguinte.",
+                        "d": "Somou os 30 dias do mês e os 10 do outro. Confira: de hoje, dia 27, só faltam 3 dias para o mês acabar."
+                      },
+                      "explanation": "Conte a partir de amanhã: 28, 29 e 30 são 3 dias neste mês. No mês seguinte, do dia 1 ao dia 10, mais 10. São 3 + 10 = 13 dias.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "cases",
+                        "c": "question",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "continuando a numeração",
+                        "text": "Se o mês seguinte continuasse a numeração, o dia 10 seria o dia 30 + 10 = 40. De 27 até 40: 40 − 27 = 13 dias."
+                      },
+                      "variation": {
+                        "prompt": "E se o mês tivesse 31 dias?",
+                        "answer": "14 dias: entra o dia 31."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao conferir se o salário cai antes do vencimento de um boleto."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dias até o vencimento",
+                      "description": "O fim de um mês de 30 dias, com o dia 27 marcado como hoje, e o começo do mês seguinte até o dia 10, marcado como vencimento; os dias que faltam estão como interrogação.",
+                      "desenho": "rb-calendario",
+                      "valores": {
+                        "hoje": 27,
+                        "fim": 30,
+                        "vence": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-51",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma excursão vai levar 50 pessoas. Cada van leva no máximo 12 pessoas. Quantas vans são necessárias para levar todo mundo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4 vans"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5 vans"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2 vans"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4,17 vans"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Não dá: 50 não se divide por 12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 3 vans", "3 a 6 vans", "mais de 6 vans"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A excursão vai levar 50 pessoas.",
+                          "Cada van leva no máximo 12 pessoas."
+                        ],
+                        "asks": "Quantas vans são necessárias para levar todo mundo."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Arredondou para baixo. Confira: 4 vans levam 48 pessoas, e 2 ficam de fora.",
+                        "c": "2 são as pessoas que sobram depois de 4 vans cheias.",
+                        "d": "Parou no resultado da calculadora. Não existe parte de van: o 0,17 são pessoas que ainda precisam de lugar.",
+                        "e": "A divisão não precisa ser exata. O que sobra pede mais uma van."
+                      },
+                      "explanation": "4 vans levam 4 × 12 = 48 pessoas. Sobram 2, que precisam de mais uma van: 5 vans.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "c": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "na calculadora",
+                        "text": "50 ÷ 12 = 4,17. O que vem depois da vírgula quer dizer que 4 vans não bastam: arredonde para cima, 5."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 61 pessoas?",
+                        "answer": "6 vans: 5 vans levam 60, e 1 pessoa precisa de mais uma."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao contratar vans para uma excursão ou para levar a equipe a um evento."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Divisão que sobra",
+                      "description": "Um grupo de 50 pessoas, desenhadas como bolinhas, e uma van que leva no máximo 12; o número de vans está como interrogação.",
+                      "desenho": "rb-vans",
+                      "valores": {
+                        "pessoas": 50,
+                        "porVan": 12
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-56",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com transporte, uma pessoa gastou R$ 210 em março, R$ 190 em abril e R$ 260 em maio. Qual foi o gasto médio por mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 660"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 210"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 220"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 330"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 225"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 190", "R$ 190 a R$ 260", "mais de R$ 260"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "É o gasto com transporte.",
+                          "Março: R$ 210.",
+                          "Abril: R$ 190.",
+                          "Maio: R$ 260."
+                        ],
+                        "asks": "O gasto médio por mês."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 660 é o total dos três meses. A média reparte esse total pelos meses.",
+                        "b": "Ficou com o valor do meio. Confira: R$ 210 por mês dariam R$ 630, menos que os R$ 660 gastos.",
+                        "d": "Dividiu o total por 2. São 3 meses.",
+                        "e": "Fez o meio entre o menor e o maior gasto. A média usa os três meses."
+                      },
+                      "explanation": "Some os três meses: 210 + 190 + 260 = 660. Reparta igualmente pelos 3 meses: 660 ÷ 3 = R$ 220.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "test",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "nivelando os meses",
+                        "text": "Maio passa de 220 em R$ 40. Dê R$ 10 a março e R$ 30 a abril: os três meses ficam com R$ 220."
+                      },
+                      "variation": {
+                        "prompt": "E se junho custasse R$ 300?",
+                        "answer": "A média dos quatro meses vai a R$ 240: 960 ÷ 4."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao montar o orçamento do mês com base no que se gastou nos meses anteriores."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Média de gastos",
+                      "description": "Três colunas com o gasto de transporte: R$ 210 em março, R$ 190 em abril e R$ 260 em maio; a média está como interrogação.",
+                      "desenho": "rb-gastos",
+                      "valores": {
+                        "meses": ["março", "abril", "maio"],
+                        "gastos": [210, 190, 260]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-58",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma receita de arroz leva 2 xícaras para servir 4 pessoas. Quantas xícaras de arroz são necessárias para servir 10 pessoas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4 xícaras"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5 xícaras"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2,5 xícaras"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20 xícaras"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8 xícaras"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 3 xícaras", "3 a 7 xícaras", "mais de 7 xícaras"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "A receita leva 2 xícaras de arroz.",
+                          "Ela serve 4 pessoas.",
+                          "Agora são 10 pessoas."
+                        ],
+                        "asks": "Quantas xícaras de arroz servem 10 pessoas."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dobrou a receita: ela serve 8 pessoas. Faltam 2.",
+                        "c": "2,5 é quantas vezes a receita cabe em 10 pessoas. Cada vez leva 2 xícaras.",
+                        "d": "Contou 2 xícaras por pessoa. As 2 xícaras são para 4 pessoas.",
+                        "e": "Somou 6 xícaras porque são 6 pessoas a mais. Cada pessoa a mais pede meia xícara."
+                      },
+                      "explanation": "2 xícaras para 4 pessoas é meia xícara por pessoa. Para 10 pessoas: 10 × 0,5 = 5 xícaras.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "c": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em grupos de 4",
+                        "text": "4 pessoas → 2 xícaras; 8 pessoas → 4 xícaras. As 2 pessoas que faltam são metade de 4: mais 1 xícara. 4 + 1 = 5."
+                      },
+                      "variation": {
+                        "prompt": "E para 6 pessoas?",
+                        "answer": "3 xícaras: meia xícara para cada uma."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao cozinhar para mais gente do que a receita indica, num almoço de família ou nas marmitas da semana."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Receita para mais gente",
+                      "description": "À esquerda, 2 xícaras de arroz para 4 pessoas; à direita, 10 pessoas, com as xícaras como interrogação.",
+                      "desenho": "rb-receita",
+                      "valores": {
+                        "xicaras": 2,
+                        "pessoas": 4,
+                        "novas": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-21",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pacote de 400 g de biscoito custa R$ 6,00. Nesse mesmo preço, quanto custaria 1 kg do biscoito?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 24,00"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 1,50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 2,40"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 15,00"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 12,00"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 6", "R$ 6 a R$ 20", "mais de R$ 20"]
+                      },
+                      "readingParts": {
+                        "know": ["O pacote tem 400 g de biscoito.", "Ele custa R$ 6,00."],
+                        "asks": "Quanto custaria 1 kg do biscoito, no mesmo preço."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 1 kg como 4 pacotes de 400 g. 4 pacotes são 1.600 g; 1 kg tem 2 pacotes e meio.",
+                        "b": "R$ 1,50 é o preço de 100 g.",
+                        "c": "Multiplicou o preço por 0,4. Confira: 1 kg é mais que 400 g, então custa mais que R$ 6,00.",
+                        "e": "Contou 2 pacotes, 800 g. Faltam mais 200 g para 1 kg."
+                      },
+                      "explanation": "400 g custam R$ 6,00, e a metade, 200 g, custa R$ 3,00. 1 kg = 400 g + 400 g + 200 g: 6 + 6 + 3 = R$ 15,00.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "test",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "de 100 em 100 gramas",
+                        "text": "100 g custam 6,00 ÷ 4 = R$ 1,50. 1 kg são 10 vezes 100 g: 10 × 1,50 = R$ 15,00."
+                      },
+                      "variation": {
+                        "prompt": "E se outro pacote, de 500 g, custasse R$ 7,00?",
+                        "answer": "O quilo sairia R$ 14,00: mais barato que o do pacote de 400 g."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao ler, na etiqueta da prateleira, o preço do quilo para comparar embalagens de tamanhos diferentes."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Preço por quilo",
+                      "description": "Um pacote de biscoito de 400 g por R$ 6,00 e uma balança com 1 kg; o preço do quilo está como interrogação.",
+                      "desenho": "rb-pacote",
+                      "valores": {
+                        "peso": "400 g",
+                        "preco": "6,00"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-49",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma TV custa R$ 1.500 à vista ou 10 parcelas de R$ 165. Quanto se paga a mais no parcelado, em reais?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 1.650"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 150"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Nada: é o mesmo preço"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 1.335"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 50", "R$ 50 a R$ 500", "mais de R$ 500"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "À vista, a TV custa R$ 1.500.",
+                          "Parcelada, são 10 parcelas de R$ 165."
+                        ],
+                        "asks": "Quanto se paga a mais no parcelado, em reais."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 1.650 é o total do parcelado. A pergunta é quanto ele passa do preço à vista.",
+                        "b": "Olhou uma parcela só: R$ 15 a mais em cada uma, e são 10 parcelas.",
+                        "d": "Confira multiplicando: 10 × 165 = 1.650, mais que 1.500.",
+                        "e": "Tirou uma parcela do preço à vista. Compare o total das 10 parcelas com o preço à vista."
+                      },
+                      "explanation": "No parcelado, paga-se 10 × 165 = R$ 1.650. A diferença para o preço à vista: 1.650 − 1.500 = R$ 150.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "cases",
+                        "d": "test",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "por parcela",
+                        "text": "O preço à vista dividido em 10 dá 1.500 ÷ 10 = R$ 150 por mês. Cada parcela tem R$ 15 a mais; em 10 parcelas, 10 × 15 = R$ 150."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 12 parcelas de R$ 135?",
+                        "answer": "R$ 120 a mais: 12 × 135 = R$ 1.620."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao decidir, na loja, entre pagar à vista ou parcelar no cartão."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Parcelado ou à vista",
+                      "description": "Uma TV e dois cartões: à vista, R$ 1.500; parcelado, 10 parcelas de R$ 165. Quanto se paga a mais está como interrogação.",
+                      "desenho": "rb-parcelado",
+                      "valores": {
+                        "avista": "1.500",
+                        "parcelas": 10,
+                        "parcela": "165"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-34",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico mostra os visitantes de uma feira por dia. Cada quadradinho vale 50 pessoas. A barra de sábado tem 7 quadradinhos. Quantas pessoas foram à feira no sábado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7 pessoas"
+                        },
+                        {
+                          "id": "b",
+                          "label": "57 pessoas"
+                        },
+                        {
+                          "id": "c",
+                          "label": "300 pessoas"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3.500 pessoas"
+                        },
+                        {
+                          "id": "e",
+                          "label": "350 pessoas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 100", "100 a 1.000", "mais de 1.000"]
+                      },
+                      "readingParts": {
+                        "know": [
+                          "O gráfico mostra os visitantes da feira por dia.",
+                          "Cada quadradinho vale 50 pessoas.",
+                          "A barra de sábado tem 7 quadradinhos."
+                        ],
+                        "asks": "Quantas pessoas foram à feira no sábado."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "7 é o número de quadradinhos. Cada um vale 50 pessoas.",
+                        "b": "Somou 50 e 7. Cada um dos 7 quadradinhos vale 50: a conta é de multiplicar.",
+                        "c": "Contou 6 quadradinhos. Do chão ao topo, a barra tem 7.",
+                        "d": "Pôs um zero a mais. Confira: 3.500 pessoas seriam 70 quadradinhos."
+                      },
+                      "explanation": "Cada quadradinho vale 50 pessoas. 7 quadradinhos: 7 × 50 = 350 pessoas.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "cases",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "contando de 50 em 50",
+                        "text": "50, 100, 150, 200, 250, 300, 350: um número para cada quadradinho, de baixo para cima."
+                      },
+                      "variation": {
+                        "prompt": "E se cada quadradinho valesse 20 pessoas?",
+                        "answer": "140 pessoas: 7 × 20."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao ler um gráfico de público, de vendas ou de atendimentos num relatório de trabalho ou numa reportagem."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Gráfico com escala",
+                      "description": "Um gráfico de barras feitas de quadradinhos, um para cada 50 pessoas. A barra de sábado tem 7 quadradinhos; as de sexta e domingo são mais baixas. O total de sábado está como interrogação.",
+                      "desenho": "rb-grafico",
+                      "valores": {
+                        "quadradinho": 50,
+                        "sabado": 7
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-08",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mercado, uma pessoa leva 4 itens de R$ 19,90 cada. Sem fazer a conta exata, de qual valor o total fica mais perto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 80"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 100"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 800"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 50", "R$ 50 a R$ 150", "mais de R$ 150"]
+                      },
+                      "readingParts": {
+                        "know": ["A pessoa leva 4 itens.", "Cada item custa R$ 19,90."],
+                        "asks": "De qual valor o total dos 4 itens fica mais perto, sem a conta exata."
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "R$ 20 é perto do preço de um item. A pergunta é o total dos 4.",
+                        "c": "Fez 4 × 19 = 76 e contou os 4 × 90 centavos como R$ 36. 360 centavos são R$ 3,60.",
+                        "d": "Contou 3 itens: 3 × 20 = 60. São 4.",
+                        "e": "Leu R$ 19,90 como R$ 199. Confira: cada item custa perto de R$ 20, e 4 deles não chegam a R$ 100."
+                      },
+                      "explanation": "R$ 19,90 é quase R$ 20. 4 × 20 = 80: o total fica perto de R$ 80. A conta exata confirma: 4 × 19,90 = R$ 79,60.",
+                      "errorKindByChoiceId": {
+                        "b": "question",
+                        "c": "relation",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo que falta para 20",
+                        "text": "Cada item custa 10 centavos a menos que R$ 20. Os 4 juntos custam 40 centavos a menos que R$ 80: 80,00 − 0,40 = R$ 79,60."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 6 itens de R$ 19,90?",
+                        "answer": "Perto de R$ 120: 6 × 20. A conta exata dá R$ 119,40."
+                      },
+                      "estimateBand": 1,
+                      "whereItAppears": "Ao conferir de cabeça se o total do caixa faz sentido antes de pagar."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Estimar antes da conta",
+                      "description": "Quatro etiquetas iguais, de R$ 19,90 cada, numa cesta de compras; o total aproximado está como interrogação.",
+                      "desenho": "rb-compras",
+                      "valores": {
+                        "itens": 4,
+                        "preco": "19,90"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-55",
+                  "problemFamilyKey": "simulado-realizador:base",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.base.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 9
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prova própria do Realizador (adultos, 18 anos ou mais); dificuldade ainda sem calibração com estudantes.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.realizador.base",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "realizador-aula-02",
+            "realizador-aula-05",
+            "realizador-aula-08",
+            "realizador-aula-11",
+            "realizador-aula-20",
+            "realizador-aula-21",
+            "realizador-aula-34",
+            "realizador-aula-36",
+            "realizador-aula-49",
+            "realizador-aula-51",
+            "realizador-aula-54",
+            "realizador-aula-55",
+            "realizador-aula-56",
+            "realizador-aula-58"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

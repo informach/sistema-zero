@@ -99,6 +99,15 @@ jobs:
           node-version: '24'
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
+      - name: Preparar apt para o Chromium do executor Pro
+        if: matrix.pacote == '@sistemazero/studio-runtime'
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar o compilador confiável para as provas fora da imagem
+        if: matrix.pacote == '@sistemazero/studio-runtime'
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Preparar o Chromium exato do executor Pro fora da imagem
+        if: matrix.pacote == '@sistemazero/studio-runtime'
+        run: node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
       - name: Testes do pacote (os mesmos do ci.yml)
         run: bun run --filter "${{ matrix.pacote }}" test
 

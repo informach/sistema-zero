@@ -31,6 +31,7 @@ test('bibliotecas (P1-10): a equipe lê a autoria; escrever, revisar e publicar 
     ['GET', `activity-previews/${ID}`, TEAM],
     ['GET', `activity-previews/${ID}/reviews`, TEAM],
     ['GET', `library-activities/${ID}/revisions`, TEAM],
+    ['GET', `library-activities/${ID}/assessment-results`, TEAM],
     ['POST', 'activity-libraries', ADMIN],
     ['PATCH', `activity-libraries/${ID}`, ADMIN],
     ['POST', `activity-libraries/${ID}/state`, ADMIN],

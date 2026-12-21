@@ -35,7 +35,7 @@ const WEEK = {
 }
 
 describe('aba Limites: tempo de uso', () => {
-  test('mostra a semana e grava o limite por dia e o aviso', async () => {
+  test('mostra o tempo de hoje e a média, e grava o limite por dia e o aviso', async () => {
     const calls = serve((url, init) => {
       if (url.endsWith('/usage')) return Response.json({ usage: WEEK })
       if (init?.method === 'PUT')
@@ -45,24 +45,22 @@ describe('aba Limites: tempo de uso', () => {
       return Response.json({ controls: DEFAULT_PARENT_CONTROLS })
     })
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    await screen.findByText('4 h 10 min')
-    expect(document.body.textContent).toContain(
-      'Nos últimos 7 dias, Gabriel usou 4 h 10 min, em 5 dias',
-    )
-    expect(document.body.textContent).toContain('Hoje: 25 min')
+    await screen.findByText('Hoje 25 min · média de 50 min nos dias de uso')
     expect(document.body.textContent).toContain('quanto tempo usa')
 
-    const select = screen.getByRole('combobox') as HTMLSelectElement
-    expect(select.value).toBe('')
-    fireEvent.change(select, { target: { value: '60' } })
+    const semLimite = screen.getByRole('button', { name: 'Sem limite' })
+    expect(semLimite.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: '1 h' }))
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     expect(JSON.parse(String(calls.find((c) => c.init?.method === 'PUT')?.init?.body))).toEqual({
       dailyLimitMinutes: 60,
     })
-    await waitFor(() => expect(select.value).toBe('60'))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: '1 h' }).getAttribute('aria-pressed')).toBe('true'),
+    )
 
     const aviso = screen.getByRole('switch', { name: /Avisar Gabriel 5 minutos antes/ })
-    await waitFor(() => expect((aviso as HTMLInputElement).disabled).toBe(false))
+    await waitFor(() => expect((aviso as HTMLButtonElement).disabled).toBe(false))
     fireEvent.click(aviso)
     await waitFor(() =>
       expect(
@@ -79,10 +77,10 @@ describe('aba Limites: tempo de uso', () => {
       return Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, dailyLimitMinutes: 75 } })
     })
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    const select = (await screen.findByRole('combobox')) as HTMLSelectElement
-    // 75 min não está na lista curta, mas aparece porque é o que está gravado.
+    // 75 min não está nos botões: o "Outro" aparece marcado com o que está gravado.
+    const select = (await screen.findByLabelText('Outro limite por dia')) as HTMLSelectElement
     expect(select.value).toBe('75')
-    fireEvent.change(select, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sem limite' }))
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     expect(JSON.parse(String(calls.find((c) => c.init?.method === 'PUT')?.init?.body))).toEqual({
       dailyLimitMinutes: null,
@@ -96,7 +94,8 @@ describe('aba Limites: tempo de uso', () => {
         : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    await screen.findByText(/Não foi possível ler o tempo de uso agora/)
+    await screen.findByText('Não deu para ler o tempo de hoje agora.')
+    expect(screen.getByText('O limite continua valendo.')).toBeTruthy()
     expect(screen.getByRole('switch', { name: /conversar com o Zappy/ })).toBeTruthy()
   })
 })

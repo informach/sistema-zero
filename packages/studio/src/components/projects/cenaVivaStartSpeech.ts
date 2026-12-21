@@ -48,5 +48,5 @@ export function cenaVivaStartQuestionSpeech(otherGames: boolean): string {
 
 /** Fala a pergunta: chamar DENTRO do toque que abre a janela (ver o aviso do iOS acima). */
 export function speakCenaVivaStartQuestion(otherGames: boolean): void {
-  speak(cenaVivaStartQuestionSpeech(otherGames))
+  speak(cenaVivaStartQuestionSpeech(otherGames), { fixa: true })
 }

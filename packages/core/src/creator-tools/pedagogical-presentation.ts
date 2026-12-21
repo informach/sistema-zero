@@ -138,14 +138,33 @@ export function creatorBandDeProjeto(band: AgeBand | null | undefined): boolean 
   return band === 'construtor' || band === 'inventor'
 }
 
-export { type CreatorBandVisual, creatorBandVisual } from './band-visual'
+/**
+ * Arquiteto, Visionário e Realizador (13 anos ou mais): a janela única "Trazer materiais" do
+ * Estúdio, com as três fontes, filtros e marcar vários (canvas "Trazer do Pinta e do Molda:
+ * janelas por faixa", decisão dela de 16/12/2026: "Só 13+"). Adulto, sem faixa, fica de fora.
+ */
+export function creatorBandArquitetoMais(band: AgeBand | null | undefined): boolean {
+  return band === 'arquiteto' || band === 'visionario' || band === 'realizador'
+}
+
+export {
+  type CreatorBandVisual,
+  type CreatorOriginalTool,
+  creatorBandVisual,
+  creatorToolIsOriginalForBand,
+} from './band-visual'
+
+/** Realizador usa as oficinas completas. O Pensa mantém seu quadro próprio. */
+export function creatorDefaultDetail(tool: PedagogicalCreatorTool, band: AgeBand | null) {
+  return band === 'realizador' && tool !== 'pensa' ? 'expanded' : 'initial'
+}
 
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */
 export function creatorPedagogicalPresentation(
   tool: PedagogicalCreatorTool,
   band: AgeBand | null,
   supports: CreatorPresentationSupports = {},
-  detail: 'initial' | 'expanded' = 'initial',
+  detail: 'initial' | 'expanded' = creatorDefaultDetail(tool, band),
 ): CreatorPedagogicalPresentation {
   const early = band === null || band === 'faisca' || band === 'explorador'
   const actions = ACTIONS[tool]

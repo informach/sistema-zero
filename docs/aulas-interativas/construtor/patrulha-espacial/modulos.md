@@ -38,7 +38,7 @@ Cadastro editorial do **Curso da trilha 3D do Construtor**. Esta versão contém
 | Projeto contínuo | `construtor-patrulha-espacial` |
 | Estado editorial | Autoria pronta para revisão, gravação e cadastro como rascunho |
 
-O título não leva “3D”; a dimensão aparece na tag, conforme a [Jornada do Criador](../../../jornada-do-criador.md). Os dois slugs seguem a [regra de público do seed](../../../../packages/members/src/application/creator-journey/creator-journey-seed.ts). Os slugs das cinco aulas vêm do [cadastro reservado pelo seed](../../../../packages/members/src/infrastructure/persistence/drizzle/creator-journey-seed.repository.ts).
+O título não leva “3D”; a dimensão aparece na tag, conforme a [Jornada do Criador](../../../jornada-do-criador.md). Para os slugs desta versão, consulte o [histórico da configuração de trilhas](../../../jornada-criador-seed.md).
 
 Reconciliar os UUIDs existentes do curso, do módulo e das aulas em cada público. Não criar um curso de mesmo título para substituir outro, nem apagar as cinco aulas reservadas. A proposta usa **um módulo**, renomeando o módulo provisório “Plano de produção” e preservando sua identidade. A ordem das aulas permanece de 1 a 5. Este documento não inventa UUIDs nem altera a política publicada da Jornada.
 

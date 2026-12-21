@@ -1,0 +1,128 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-3",
+  "title": "A prensa de estampas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A faixa da feira\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um pedido menor\n\nContar repetições de um par e prever o desenho produzido.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Conte os pares inteiros na faixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie a faixa. Escolha o carimbo e quantas vezes usar.",
+                "hints": [
+                  "O primeiro par começa com a estrela.",
+                  "Conte os grupos de duas figuras."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "faixa",
+                  "historia": "A prensa carimba um par de figuras de cada vez. Olhe a faixa pronta. A estrela vem junto com o coração. Passe o dedo por um par e faça uma pausa. Agora conte os pares. Cada toque da prensa faz um par inteiro. Será que a prensa entende a seta do robô? Teste as duas máquinas.",
+                  "titulo": "A faixa da feira"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "faixa",
+                  "planos": [[0, 1]],
+                  "ajuste": "Seu carimbo começa com o coração. Veja o início do modelo.",
+                  "tente": "A quantidade de pares mudou. Conte os grupos do modelo.",
+                  "explanation": "Três batidas, três pares. A prensa repetiu o par inteiro."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Veja a primeira figura do novo par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Faça a tira menor, começando com o coração.",
+                "hints": ["Compare o início dos dois carimbos.", "Quantos corações há no pedido?"],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "selo",
+                  "historia": "Um visitante encomendou uma tira menor. As figuras são as mesmas, mas o coração aparece primeiro. Se eu mudar só a quantidade, será que o desenho muda de ordem? Confira o par e depois ajuste as batidas.",
+                  "titulo": "Um pedido menor"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "selo",
+                  "planos": [[1, 0]],
+                  "ajuste": "O primeiro desenho precisa ser um coração.",
+                  "tente": "Cada batida faz um coração junto com uma estrela.",
+                  "explanation": "A ordem veio do carimbo. Duas batidas deram o tamanho pedido."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A faixa da feira",
+      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um pedido menor",
+      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Contar repetições de um par e prever o desenho produzido.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

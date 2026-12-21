@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
     },
     {
       "key": "consulta",
@@ -36,6 +20,139 @@
         "items": [],
         "bookPreview": true
       }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um orçamento com espaço e uma impressão, sem café.",
+                "hints": [
+                  "Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "Separe primeiro o dinheiro que deve sobrar.",
+                  "Compare cada proposta com o novo teto."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Qual decisão preserva a reserva após o reajuste?",
+                  "apoio": "Com R$ 200 em caixa e R$ 40 de reserva, o limite de gastos é R$ 160. Uma despesa de R$ 100 deixa espaço para mais R$ 60.",
+                  "titulo": "Uma mostra de fotografia",
+                  "consulta": "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 82000,
+                    "itens": ["Espaço", "Fosca", "Brilhante", "Café"],
+                    "valores": [-42000, -26000, -29500, -6000]
+                  },
+                  "respostas": [
+                    "Manter a brilhante porque o caixa é o mesmo.",
+                    "Usar a reserva no café.",
+                    "Escolher a fosca e manter R$ 105 no caixa."
+                  ],
+                  "leituras": [
+                    "A associação tem R$ 820 e reserva R$ 100. O espaço custa R$ 420. A impressão fosca custa R$ 260 e a brilhante, R$ 295. O café é opcional. Valor inicial, 820 reais. Espaço, menos 420 reais. Fosca, menos 260 reais. Brilhante, menos 295 reais. Café, menos 60 reais.",
+                    "Opção 1. Manter a brilhante porque o caixa é o mesmo. Opção 2. Usar a reserva no café. Opção 3. Escolher a fosca e manter R$ 105 no caixa."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quais impressões cabem, uma de cada vez?",
+                    "opcoes": ["Só a fosca", "As duas", "Nenhuma"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o espaço passar a R$ 455, quanto poderá custar a impressão no máximo?",
+                    "unidade": "R$",
+                    "modelo": "Teto = caixa − reserva − novo aluguel."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 26500,
+                  "variacao": "Confira a conta. Separe primeiro o dinheiro que deve sobrar.",
+                  "ajuste": "Confira o quadro. Confira se restam pelo menos R$ 100 depois das duas despesas.",
+                  "tente": "Compare cada proposta com o novo teto.",
+                  "explanation": "Antes sobravam R$ 140 ou R$ 105. Com o aluguel de R$ 455, o teto é R$ 265. A impressão fosca cabe e a brilhante ultrapassa o teto em R$ 30."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Marque apenas os lançamentos já realizados.",
+                "hints": [
+                  "O limite é crédito e o vencimento ainda não chegou.",
+                  "Desconte a fatura uma vez. A comparação inicial era hipotética.",
+                  "Identifique quem fornece os recursos se o saldo próprio acabar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Por que o limite ficou fora das duas contas?",
+                  "apoio": "Uma conta com R$ 80 de saldo e R$ 50 de limite contém R$ 80 próprios. Se sair um débito de R$ 25, restarão R$ 55 próprios.",
+                  "titulo": "O que entrou na conta?",
+                  "consulta": "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 54000,
+                    "itens": ["Limite", "Pix recebido", "Fatura futura", "Débito"],
+                    "valores": [25000, 18500, -31000, -9000]
+                  },
+                  "respostas": [
+                    "É crédito disponível e seu uso pode gerar dívida.",
+                    "É um Pix em processamento.",
+                    "Será somado ao salário na sexta."
+                  ],
+                  "leituras": [
+                    "Saldo de abertura de R$ 540. Entrou um Pix de R$ 185 e houve débito de R$ 90. O aplicativo exibe limite de R$ 250 e uma fatura de R$ 310 para sexta. Valor inicial, 540 reais. Limite, mais 250 reais. Pix recebido, mais 185 reais. Fatura futura, menos 310 reais. Débito, menos 90 reais.",
+                    "Opção 1. É crédito disponível e seu uso pode gerar dívida. Opção 2. É um Pix em processamento. Opção 3. Será somado ao salário na sexta."
+                  ],
+                  "previsao": {
+                    "pergunta": "O saldo próprio de hoje cobre duas faturas iguais?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Na sexta serão pagos uma fatura e um boleto de R$ 208,50. Sem outras mudanças, qual será o saldo próprio?",
+                    "unidade": "R$",
+                    "modelo": "Saldo futuro = saldo atual − fatura − boleto."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 11650,
+                  "variacao": "Confira a conta. Desconte a fatura uma vez. A comparação inicial era hipotética.",
+                  "ajuste": "Confira o quadro. O limite é crédito e o vencimento ainda não chegou.",
+                  "tente": "Identifique quem fornece os recursos se o saldo próprio acabar.",
+                  "explanation": "R$ 635 cobririam até R$ 620. Na sexta saem R$ 310 e R$ 208,50. Restam R$ 116,50. Pix é um meio de transferir recursos, e o limite não é renda."
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -44,7 +161,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -58,7 +175,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -66,6 +183,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir valor disponível, limite de crédito e dinheiro reservado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

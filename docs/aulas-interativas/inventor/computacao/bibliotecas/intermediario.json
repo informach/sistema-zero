@@ -1,0 +1,1471 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-inventor-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-intermediario",
+    "title": "Computação • Inventor • Intermediário",
+    "description": "Missão Órbita para 11 e 12 anos. Depure um jogo, programe buscas, explore redes, recupere arquivos e pratique segurança e convivência digital.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-moeda",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma moeda só",
+        "description": "Identificar a primeira divergência no placar, implementar a regra de coleta e testar duas moedas em um percurso de ida e volta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Identificar a primeira divergência no placar, implementar a regra de coleta e testar duas moedas em um percurso de ida e volta.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Localiza o primeiro instante em que o resultado se afasta do esperado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Descreve e implementa uma regra de coleta usando condição, soma e mudança de estado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Confere a correção com uma segunda moeda e o retorno ao primeiro local.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O carro toca a moeda A por três instantes. Rode o teste, marque a primeira diferença e escolha uma hipótese.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.",
+          "Em qual instante os pontos aumentaram sem aparecer outra moeda? Como a sua regra impede isso?"
+        ],
+        "professionalGuidance": [
+          "Identificar a primeira divergência no placar, implementar a regra de coleta e testar duas moedas em um percurso de ida e volta.",
+          "No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.",
+          "Em qual instante os pontos aumentaram sem aparecer outra moeda? Como a sua regra impede isso?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O ponto que sobrou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O ponto que sobrou O carro toca a moeda A por três instantes. Rode o teste, marque a primeira diferença e escolha uma hipótese.",
+                    "hints": [
+                      "Uma hipótese explica o que vemos. Se fossem três moedas, por exemplo, os códigos seriam diferentes. O que a tabela mostra?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "instant",
+                          "label": "A primeira diferença aparece em outro instante"
+                        },
+                        {
+                          "id": "contact",
+                          "label": "No instante 2, o jogo volta a somar durante o contato"
+                        },
+                        {
+                          "id": "new",
+                          "label": "Uma nova moeda aparece a cada instante"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "contact",
+                      "feedbackByChoiceId": {
+                        "instant": "Uma hipótese explica o que vemos. Se fossem três moedas, por exemplo, os códigos seriam diferentes. O que a tabela mostra?",
+                        "new": "Uma hipótese explica o que vemos. Se fossem três moedas, por exemplo, os códigos seriam diferentes. O que a tabela mostra?"
+                      },
+                      "explanation": "No segundo instante, o jogo contou a mesma moeda de novo. Encontramos o primeiro erro antes do placar chegar a três."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Conserte a coleta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conserte a coleta Escolha sua regra. Toque nos blocos na ordem de execução. A mesma moeda deve valer só um ponto.",
+                    "hints": [
+                      "Comece pelo contato. Some um ponto e evite que a mesma moeda pontue outra vez. Há duas formas de fazer isso."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "sequence",
+                          "label": "Executar as ações antes de verificar a moeda"
+                        },
+                        {
+                          "id": "loop",
+                          "label": "Deixar a moeda disponível"
+                        },
+                        {
+                          "id": "once",
+                          "label": "Testar disponibilidade, somar e ocultar ou marcar o código conforme a regra escolhida"
+                        },
+                        {
+                          "id": "mismatch",
+                          "label": "Escolher uma regra e executar outra"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "once",
+                      "feedbackByChoiceId": {
+                        "sequence": "Comece pelo contato. Some um ponto e evite que a mesma moeda pontue outra vez. Há duas formas de fazer isso.",
+                        "loop": "Comece pelo contato. Some um ponto e evite que a mesma moeda pontue outra vez. Há duas formas de fazer isso.",
+                        "mismatch": "Comece pelo contato. Some um ponto e evite que a mesma moeda pontue outra vez. Há duas formas de fazer isso."
+                      },
+                      "explanation": "A moeda A só pontuou uma vez. Agora precisamos descobrir se o conserto também deixa uma moeda nova pontuar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Duas moedas iguais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas moedas iguais Adicione B. O carro vai de A para B e volta a A. Preveja o total e teste seu programa.",
+                    "hints": [
+                      "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "one",
+                          "label": "Um ponto"
+                        },
+                        {
+                          "id": "two",
+                          "label": "Dois pontos"
+                        },
+                        {
+                          "id": "three",
+                          "label": "Três pontos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "two",
+                      "feedbackByChoiceId": {
+                        "one": "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram.",
+                        "three": "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram."
+                      },
+                      "explanation": "A valeu um ponto, B valeu outro e a volta a A não mudou o total. O conserto passou nos dois percursos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.",
+              "objective": "Identificar a primeira divergência no placar, implementar a regra de coleta e testar duas moedas em um percurso de ida e volta.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-fichas",
+      "contentVersion": 1,
+      "content": {
+        "title": "Fichas de missão",
+        "description": "Editar um registro e programar uma busca no vetor que distinga carga zero de código ausente.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Editar um registro e programar uma busca no vetor que distinga carga zero de código ausente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue posição, código e campos ao atualizar um registro do vetor.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Constrói um programa que percorre um vetor de registros, compara códigos e devolve um campo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa uma busca sem resultado e verifica se um registro existente continua acessível.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A bateria B2 ganhou duas unidades de carga. Use o código para editar só a carga dela.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Cada ficha é um registro com código, nome e carga. A sequência de fichas é um vetor. No laboratório, crie uma ficha, troque a ordem do vetor e repita a busca pelo código.",
+          "Se a ficha B2 mudar de posição, o programa ainda vai encontrá-la? Por quê?"
+        ],
+        "professionalGuidance": [
+          "Editar um registro e programar uma busca no vetor que distinga carga zero de código ausente.",
+          "Cada ficha é um registro com código, nome e carga. A sequência de fichas é um vetor. No laboratório, crie uma ficha, troque a ordem do vetor e repita a busca pelo código.",
+          "Se a ficha B2 mudar de posição, o programa ainda vai encontrá-la? Por quê?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual bateria mudou?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual bateria mudou? A bateria B2 ganhou duas unidades de carga. Use o código para editar só a carga dela.",
+                    "hints": [
+                      "Há duas baterias com o mesmo nome. Encontre o código B2 e some dois à carga inicial dessa ficha."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "b2",
+                          "label": "A1 mantém 6, C3 mantém 3 e B2 passa a 6"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Deixar B2 sem o ganho ou alterar outra ficha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b2",
+                      "feedbackByChoiceId": {
+                        "other": "Há duas baterias com o mesmo nome. Encontre o código B2 e some dois à carga inicial dessa ficha."
+                      },
+                      "explanation": "O código identificou a bateria certa. Seu registro mudou de carga e as outras fichas ficaram intactas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma busca automática",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma busca automática Programe a busca por B2. Monte três blocos para percorrer o vetor e mostrar a carga certa.",
+                    "hints": [
+                      "Leia cada ficha. Compare o código com o pedido. Quando coincidir, mostre a carga daquela ficha."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "by-name",
+                          "label": "Parar na primeira bateria"
+                        },
+                        {
+                          "id": "by-code",
+                          "label": "Percorrer as fichas, comparar o código e devolver a carga ao encontrar B2"
+                        },
+                        {
+                          "id": "order",
+                          "label": "Mostrar a carga antes de verificar o código"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "by-code",
+                      "feedbackByChoiceId": {
+                        "by-name": "Leia cada ficha. Compare o código com o pedido. Quando coincidir, mostre a carga daquela ficha.",
+                        "order": "Leia cada ficha. Compare o código com o pedido. Quando coincidir, mostre a carga daquela ficha."
+                      },
+                      "explanation": "O programa percorreu o vetor e encontrou B2 pelo código. Comparar só o nome teria escolhido a outra bateria."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "E se não existir?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "E se não existir? O rádio ficou sem carga. Teste a mesma regra com Z9, C3 e B2. Como distinguir uma ficha ausente de uma carga zero?",
+                    "hints": [
+                      "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "early",
+                          "label": "Avisar na primeira diferença"
+                        },
+                        {
+                          "id": "missing",
+                          "label": "Avisar somente no fim se nenhuma ficha servir"
+                        },
+                        {
+                          "id": "zero",
+                          "label": "Usar zero para qualquer código ausente"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "missing",
+                      "feedbackByChoiceId": {
+                        "early": "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor.",
+                        "zero": "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor."
+                      },
+                      "explanation": "Z9 não existe, C3 existe com carga zero e B2 tem seis unidades. O programa distingue os três casos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada ficha é um registro com código, nome e carga. A sequência de fichas é um vetor. No laboratório, crie uma ficha, troque a ordem do vetor e repita a busca pelo código.",
+              "objective": "Editar um registro e programar uma busca no vetor que distinga carga zero de código ausente.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-rede",
+      "contentVersion": 1,
+      "content": {
+        "title": "Conexões da turma",
+        "description": "Construir uma ligação, calcular o grau, traçar o menor caminho e prever a separação da rede.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Construir uma ligação, calcular o grau, traçar o menor caminho e prever a separação da rede.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cria uma aresta e calcula o grau de um vértice.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Constrói um caminho válido e compara seu comprimento com uma alternativa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Prevê a mudança no número de componentes e verifica a hipótese ao remover uma aresta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Cada pessoa é um vértice e cada ligação é uma aresta de mão dupla. Peça que a criança explique por que certas ligações podem ser retiradas sem dividir a rede.",
+          "Qual outra ligação você criaria para manter todo o grupo conectado se a ponte falhasse?"
+        ],
+        "professionalGuidance": [
+          "Construir uma ligação, calcular o grau, traçar o menor caminho e prever a separação da rede.",
+          "Cada pessoa é um vértice e cada ligação é uma aresta de mão dupla. Peça que a criança explique por que certas ligações podem ser retiradas sem dividir a rede.",
+          "Qual outra ligação você criaria para manter todo o grupo conectado se a ponte falhasse?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quantos vizinhos?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos vizinhos? Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
+                    "hints": [
+                      "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "edge",
+                          "label": "Ligar outro par"
+                        },
+                        {
+                          "id": "degree",
+                          "label": "Ligar Caio e Duda e contar três vizinhos de Caio"
+                        },
+                        {
+                          "id": "neighbors",
+                          "label": "Ligar os dois e contar vizinhos indiretos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "degree",
+                      "feedbackByChoiceId": {
+                        "edge": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio.",
+                        "neighbors": "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio."
+                      },
+                      "explanation": "Caio tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma mensagem para Eva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma mensagem para Eva Toque nos nomes para levar uma mensagem de Ana até Eva usando o menor número de ligações.",
+                    "hints": [
+                      "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "shortest",
+                          "label": "Ana → Caio → Duda → Eva"
+                        },
+                        {
+                          "id": "detour",
+                          "label": "Fazer um desvio por Beto ou Fábio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "shortest",
+                      "feedbackByChoiceId": {
+                        "detour": "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio."
+                      },
+                      "explanation": "O caminho mais curto usa três ligações. Um caminho pode passar por vários vértices sem precisar visitar todos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma ponte na rede",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma ponte na rede Escolha uma ligação, preveja quantos grupos vão restar e retire a linha. Encontre uma que separe a rede em dois grupos.",
+                    "hints": [
+                      "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "linked",
+                          "label": "Retirar uma aresta que possui desvio"
+                        },
+                        {
+                          "id": "bridge",
+                          "label": "Retirar Caio – Duda e prever dois grupos"
+                        },
+                        {
+                          "id": "prediction",
+                          "label": "Retirar Caio – Duda e prever outra quantidade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bridge",
+                      "feedbackByChoiceId": {
+                        "linked": "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
+                        "prediction": "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio."
+                      },
+                      "explanation": "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada pessoa é um vértice e cada ligação é uma aresta de mão dupla. Peça que a criança explique por que certas ligações podem ser retiradas sem dividir a rede.",
+              "objective": "Construir uma ligação, calcular o grau, traçar o menor caminho e prever a separação da rede.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-arquivos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pasta de produção",
+        "description": "Organizar versões, compactar a pasta e recuperar os documentos para conferir conteúdo e autoria.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organizar versões, compactar a pasta e recuperar os documentos para conferir conteúdo e autoria.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Manipula arquivos e consulta nome, conteúdo e metadados para organizar a versão correta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara tamanhos e guarda uma cópia compactada em outro local simulado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Extrai o pacote e confere a versão restaurada pela autoria e pelo conteúdo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra as duas rotas e compare as datas. Mova a mais recente e o mapa para a pasta da missão.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use versões fictícias para distinguir o nome de um arquivo de seus metadados. O pacote do exercício contém uma cópia dos documentos e das fichas de autoria.",
+          "Como você provaria que recuperou a versão certa se dois documentos tivessem o mesmo nome?"
+        ],
+        "professionalGuidance": [
+          "Organizar versões, compactar a pasta e recuperar os documentos para conferir conteúdo e autoria.",
+          "Use versões fictícias para distinguir o nome de um arquivo de seus metadados. O pacote do exercício contém uma cópia dos documentos e das fichas de autoria.",
+          "Como você provaria que recuperou a versão certa se dois documentos tivessem o mesmo nome?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Duas versões da rota",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas versões da rota Abra as duas rotas e compare as datas. Mova a mais recente e o mapa para a pasta da missão.",
+                    "hints": [
+                      "Os nomes das rotas são iguais. Compare a data de edição e examine o conteúdo antes de mover."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "version",
+                          "label": "Deixar a versão anterior ou uma pasta incompleta"
+                        },
+                        {
+                          "id": "recent",
+                          "label": "Comparar as rotas e guardar a de 12/05 com o mapa"
+                        },
+                        {
+                          "id": "dates",
+                          "label": "Mover sem verificar as duas datas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "recent",
+                      "feedbackByChoiceId": {
+                        "version": "Os nomes das rotas são iguais. Compare a data de edição e examine o conteúdo antes de mover.",
+                        "dates": "Os nomes das rotas são iguais. Compare a data de edição e examine o conteúdo antes de mover."
+                      },
+                      "explanation": "Você usou a data para distinguir as versões e manteve a antiga fora da pasta de envio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma cópia menor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma cópia menor Compacte a pasta. Compare os tamanhos e escolha o que guardar na nuvem simulada para recuperar os dois arquivos depois.",
+                    "hints": [
+                      "O pacote inclui os documentos e os dados sobre cada um. Uma lista com os nomes não guarda os conteúdos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "zip",
+                          "label": "Guardar o pacote com os dois documentos e os metadados"
+                        },
+                        {
+                          "id": "partial",
+                          "label": "Guardar somente os nomes ou o mapa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "zip",
+                      "feedbackByChoiceId": {
+                        "partial": "O pacote inclui os documentos e os dados sobre cada um. Uma lista com os nomes não guarda os conteúdos."
+                      },
+                      "explanation": "A cópia compactada contém os dois arquivos. Os originais continuam no aparelho e o pacote está na nuvem simulada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Restaure a missão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Restaure a missão A pasta local ficou vazia. Extraia o pacote, abra a rota e use os detalhes para identificar a autoria e o destino.",
+                    "hints": [
+                      "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "wrong",
+                          "label": "Escolher outro autor ou outro destino"
+                        },
+                        {
+                          "id": "restored",
+                          "label": "Extrair, abrir a rota de Iara e identificar a cratera Azul"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "restored",
+                      "feedbackByChoiceId": {
+                        "wrong": "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado."
+                      },
+                      "explanation": "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Use versões fictícias para distinguir o nome de um arquivo de seus metadados. O pacote do exercício contém uma cópia dos documentos e das fichas de autoria.",
+              "objective": "Organizar versões, compactar a pasta e recuperar os documentos para conferir conteúdo e autoria.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-conta",
+      "contentVersion": 1,
+      "content": {
+        "title": "Conta protegida",
+        "description": "Reconhecer uma tentativa de engano e testar o encerramento de uma sessão e a verificação em duas etapas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer uma tentativa de engano e testar o encerramento de uma sessão e a verificação em duas etapas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "No aviso fictício, marque dois sinais de risco e escolha por onde confirmar a mensagem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os avisos e dispositivos são fictícios. Nunca peça uma senha, um código ou um relato pessoal. Pratique como chegar à ajuda pelo menu oficial de um serviço.",
+          "Se uma mensagem usasse o desenho oficial do jogo, como você verificaria o aviso com segurança?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer uma tentativa de engano e testar o encerramento de uma sessão e a verificação em duas etapas.",
+          "Os avisos e dispositivos são fictícios. Nunca peça uma senha, um código ou um relato pessoal. Pratique como chegar à ajuda pelo menu oficial de um serviço.",
+          "Se uma mensagem usasse o desenho oficial do jogo, como você verificaria o aviso com segurança?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um prêmio urgente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um prêmio urgente No aviso fictício, marque dois sinais de risco e escolha por onde confirmar a mensagem.",
+                    "hints": [
+                      "Uma tentativa de engano pode criar pressa e pedir um segredo. Procure ajuda por um caminho independente."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "risk",
+                          "label": "Usar só a aparência como sinal"
+                        },
+                        {
+                          "id": "sender",
+                          "label": "Confirmar pelo contato da mensagem"
+                        },
+                        {
+                          "id": "official",
+                          "label": "Identificar a pressa e o pedido de código e consultar a ajuda do jogo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "official",
+                      "feedbackByChoiceId": {
+                        "risk": "Uma tentativa de engano pode criar pressa e pedir um segredo. Procure ajuda por um caminho independente.",
+                        "sender": "Uma tentativa de engano pode criar pressa e pedir um segredo. Procure ajuda por um caminho independente."
+                      },
+                      "explanation": "A pressa e o pedido de código são sinais de risco. Abrir a ajuda pelo próprio jogo evita seguir o caminho do recado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Revise os acessos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Revise os acessos Proteja a conta simulada. Mantenha só o tablet da equipe conectado e exija uma confirmação nas próximas entradas.",
+                    "hints": [
+                      "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "session",
+                          "label": "Encerrar a sessão errada ou manter a desconhecida"
+                        },
+                        {
+                          "id": "secured",
+                          "label": "Manter apenas o tablet e ativar duas etapas"
+                        },
+                        {
+                          "id": "password",
+                          "label": "Depender apenas da senha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "secured",
+                      "feedbackByChoiceId": {
+                        "session": "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas.",
+                        "password": "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas."
+                      },
+                      "explanation": "A sessão estranha foi encerrada e a verificação extra ficou ativa. A equipe manteve o próprio acesso."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma entrada inesperada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma entrada inesperada Simule uma nova entrada. A equipe não pediu acesso. Decida o que fazer com a solicitação e como buscar ajuda.",
+                    "hints": [
+                      "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "approve",
+                          "label": "Aprovar a solicitação"
+                        },
+                        {
+                          "id": "deny",
+                          "label": "Recusar e buscar ajuda oficial com um adulto"
+                        },
+                        {
+                          "id": "share",
+                          "label": "Repassar o código"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "deny",
+                      "feedbackByChoiceId": {
+                        "approve": "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial.",
+                        "share": "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial."
+                      },
+                      "explanation": "A solicitação foi recusada e o incidente foi encaminhado à ajuda simulada. Na vida real, faça isso com um adulto de confiança."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Os avisos e dispositivos são fictícios. Nunca peça uma senha, um código ou um relato pessoal. Pratique como chegar à ajuda pelo menu oficial de um serviço.",
+              "objective": "Reconhecer uma tentativa de engano e testar o encerramento de uma sessão e a verificação em duas etapas.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-intermediario-conversa",
+      "contentVersion": 1,
+      "content": {
+        "title": "A conversa saiu do rumo",
+        "description": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue crítica a uma ideia de um padrão de humilhação recorrente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara propostas, justifica uma decisão e combina apoio com denúncia mediada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia o histórico fictício. Marque os dois momentos que mostram humilhação repetida contra a mesma pessoa.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+          "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+          "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+          "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Missão Órbita",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O padrão no grupo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O padrão no grupo Leia o histórico fictício. Marque os dois momentos que mostram humilhação repetida contra a mesma pessoa.",
+                    "hints": [
+                      "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "repeated",
+                          "label": "Identificar a exposição repetida de terça e quarta"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Confundir uma crítica ou oferta de ajuda com ataque"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "repeated",
+                      "feedbackByChoiceId": {
+                        "other": "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento."
+                      },
+                      "explanation": "A exposição de Lia continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Apoie sem espalhar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Apoie sem espalhar Prepare uma resposta de apoio a Lia. Simule o envio e confira quem receberia a mensagem.",
+                    "hints": [
+                      "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "public",
+                          "label": "Expor o caso ao grupo"
+                        },
+                        {
+                          "id": "blame",
+                          "label": "Responsabilizar Lia"
+                        },
+                        {
+                          "id": "support",
+                          "label": "Oferecer companhia para pedir ajuda em conversa particular"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "support",
+                      "feedbackByChoiceId": {
+                        "public": "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano.",
+                        "blame": "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano."
+                      },
+                      "explanation": "A mensagem ficou só com Lia. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma decisão em grupo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma decisão em grupo Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
+                    "hints": [
+                      "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "protect",
+                          "label": "Combinar apoio privado e denúncia com um adulto, justificando a primeira ação"
+                        },
+                        {
+                          "id": "spread",
+                          "label": "Repassar a imagem"
+                        },
+                        {
+                          "id": "reason",
+                          "label": "Apresentar justificativa incompatível com a ação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "protect",
+                      "feedbackByChoiceId": {
+                        "spread": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
+                        "reason": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
+                      },
+                      "explanation": "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+              "objective": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

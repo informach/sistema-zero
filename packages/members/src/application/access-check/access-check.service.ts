@@ -1,4 +1,5 @@
-import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import { creativeToolAccessRef, creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
   type FamilyTier,
   type FamilyTierView,
@@ -6,9 +7,17 @@ import {
 } from '@sistemazero/core/family-tier'
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
+import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
+import type { AdultCommunityAuthority } from '../../domain/ports/family-commerce-authority.port'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import type { HubAccessReadPort } from './hub-access-read.port'
 import type { ProfileScopedAccessService } from './profile-scoped-access.service'
+
+const adultToolRefs = new Set(
+  ['estudio-completo', 'pinta', 'molda', 'pensa'].map((ref) => creativeToolAccessRef(ref, 'adult')),
+)
+type AccessOptions = { clube?: boolean; adultTools?: boolean }
 
 /** Quem lê as chaves dos pais da criança (lote 17: a chave `clube`). */
 export type AccessCheckParentControls = Pick<ParentControlsService, 'forChild'>
@@ -31,6 +40,8 @@ export interface AccessCheckResult {
   hasMasterKids: boolean
   /** Chaves de COMUNIDADE ativas (entitlement `community`; o `courseRef` guarda a chave). */
   communities: string[]
+  /** A prova curta de vínculo da casa nunca entra no cache de matrículas da conta. */
+  familyTool?: true
   /**
    * O degrau da CONTA (lote 12, Famílias e Escolas). O `execute` sempre preenche; opcional só no
    * tipo, para quem consome no processo (Molda, Estúdio livre) não precisar dele.
@@ -66,6 +77,7 @@ export class AccessCheckService {
      */
     private readonly parentControls?: AccessCheckParentControls,
     private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
+    private readonly family?: { authority?: AdultCommunityAuthority; reader: HubAccessReadPort },
   ) {}
 
   async commerceAccess(userId: string) {
@@ -107,7 +119,7 @@ export class AccessCheckService {
     userId: string,
     courseRefs: string[],
     profileId?: string,
-    options: { clube?: boolean } = {},
+    options: AccessOptions = {},
   ): Promise<AccessCheckResult> {
     return (await this.executeQualified(userId, courseRefs, profileId, options)).access
   }
@@ -123,18 +135,17 @@ export class AccessCheckService {
     userId: string,
     courseRefs: string[],
     profileId?: string,
-    options: { clube?: boolean } = {},
+    options: AccessOptions = {},
   ) {
     const asksClube = options.clube ?? courseRefs.some((ref) => CLUB_REFS.has(ref))
     const clube = profileId === undefined || !asksClube ? undefined : await this.clubeOf(profileId)
-    if (profileId && this.profiles) {
-      const scoped = await this.profiles.read(profileId, courseRefs)
-      if (scoped)
-        return {
-          ...scoped,
-          access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
-        }
-    }
+    const scoped =
+      profileId && this.profiles ? await this.profiles.read(profileId, courseRefs, true) : null
+    if (scoped && !scoped.supplemental)
+      return {
+        ...scoped,
+        access: { ...scoped.access, ...(clube === undefined ? {} : { clube }) },
+      }
     const at = this.clock()
     const active = await this.entitlements.listActiveByUser(userId, at)
     const hasMaster = active.some((e) => e.accessType === 'all_courses')
@@ -178,11 +189,82 @@ export class AccessCheckService {
         ? null
         : new Date(Math.max(...covering.map((entry) => (entry.expiresAt as Date).getTime())))
     }
+    if (scoped?.access.communities.length) {
+      // O perfil familiar pode ter produtos antigos e uma vaga comprada. A vaga só
+      // complementa as ferramentas expressamente concedidas ao próprio perfil.
+      if (this.clock().getTime() >= scoped.nextChangeAt.getTime())
+        throw new LearningIdentityUnavailableError()
+      boundaries.push(scoped.nextChangeAt.getTime())
+      for (const ref of scoped.access.communities) {
+        if (!communities.includes(ref)) communities.push(ref)
+        const end = scoped.coverage[ref]
+        const current = coverage[ref]
+        if (
+          end !== undefined &&
+          (current === undefined || (current !== null && (end === null || end > current)))
+        )
+          coverage[ref] = end
+      }
+    }
+    // A conta adulta usa a própria licença, ou a base paga da família atual.
+    // Só complementa o que foi pedido por um consumidor adulto, nunca um perfil ou curso.
+    if (options.adultTools && profileId === undefined && this.family?.authority) {
+      const missing = [...wanted].filter(
+        (ref) => adultToolRefs.has(ref) && !owned.has(ref) && !communities.includes(ref),
+      )
+      if (missing.length) {
+        const until = await this.adultPackageUntil(
+          userId,
+          this.family.authority,
+          this.family.reader,
+        )
+        const now = this.clock().getTime()
+        if (boundaries.some((end) => end <= now)) throw new LearningIdentityUnavailableError()
+        if (until !== null && until > now) {
+          boundaries.push(until)
+          access.familyTool = true
+          for (const ref of missing) {
+            communities.push(ref)
+            coverage[ref] = new Date(until)
+          }
+        }
+      }
+    }
     return {
       access,
       nextChangeAt: boundaries.length ? new Date(Math.min(...boundaries)) : null,
       coverage,
     }
+  }
+
+  /** O pacote completo exige freeTools junto de digitalCatalog. A mesma leitura do
+   * Mural exclui avulsa, adicional isolado, compra pendente, vencida ou revogada. */
+  private async adultPackageUntil(
+    accountId: string,
+    authority: AdultCommunityAuthority,
+    reader: HubAccessReadPort,
+  ) {
+    const start = this.clock()
+    const scope = await authority.adultCommunityScope(accountId).catch(() => null)
+    if (
+      !scope ||
+      scope.accountId !== accountId ||
+      !scope.familyIds.length ||
+      !isCurrentFamilyCommerceProof(scope, start, this.clock())
+    )
+      return null
+    const deadline = Date.parse(scope.validUntil)
+    const assertCurrent = () => {
+      const now = this.clock()
+      if (!isCurrentFamilyCommerceProof(scope, start, now))
+        throw new LearningIdentityUnavailableError()
+      return now.getTime()
+    }
+    const end = await reader.read(
+      { validUntil: scope.validUntil, assertCurrent },
+      async (session) => session.adultCommunityUntil?.(scope.familyIds) ?? null,
+    )
+    return end !== null && Number.isFinite(end) ? Math.min(deadline, end) : null
   }
 
   private async clubeOf(profileId: string): Promise<boolean> {

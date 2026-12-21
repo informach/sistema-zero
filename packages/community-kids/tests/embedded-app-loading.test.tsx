@@ -22,26 +22,30 @@ import {
 describe('a espera dos apps embarcados vem toda do mesmo lugar', () => {
   it('Pensa usa a moldura compartilhada', () => {
     expect(renderToStaticMarkup(<PensaLoading />)).toBe(
-      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Pensa…" />),
+      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Pensa…" ferramenta="pensa" />),
     )
   })
 
   it('Pinta usa a moldura compartilhada', () => {
     expect(renderToStaticMarkup(<PintaLoading />)).toBe(
-      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Pinta…" />),
+      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Pinta…" ferramenta="pinta" />),
     )
   })
 
   it('Molda usa a moldura compartilhada', () => {
     expect(renderToStaticMarkup(<MoldaLoading />)).toBe(
-      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Molda…" />),
+      renderToStaticMarkup(<EmbeddedAppLoading label="Carregando o Molda…" ferramenta="molda" />),
     )
   })
 
   it('Estúdio usa a moldura compartilhada (a variante BLOCO)', () => {
     expect(renderToStaticMarkup(<EstudioLoading />)).toBe(
       renderToStaticMarkup(
-        <EmbeddedAppLoading label="Carregando o Estúdio…" frame={EMBEDDED_STUDIO_FRAME} />,
+        <EmbeddedAppLoading
+          label="Carregando o Estúdio…"
+          ferramenta="estudio"
+          frame={EMBEDDED_STUDIO_FRAME}
+        />,
       ),
     )
   })

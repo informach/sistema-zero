@@ -1,13 +1,28 @@
 import { expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
+import { evaluateActivityInteraction } from '../../../packages/core/src/activity-interactions/evaluate'
 import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
 import { toLearnerActivityContent } from '../../../packages/core/src/activity-library/learner'
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
-import { isLearningManifest } from '../../../packages/core/src/learning'
+import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '../../../packages/core/src/age-bands'
+import {
+  evaluateLearning,
+  isLearningManifest,
+  type LearningManifest,
+  publicInteractiveBlock,
+  sectionCompletionIssues,
+} from '../../../packages/core/src/learning'
+import { withMaterials } from '../../aulas-interativas/matematica-olimpica/producao/apoios'
+import { comFacaVoceArquiteto } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto'
+import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-construtor'
+import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
+import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
+import { comFacaVoceInventor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-inventor'
+import { comFacaVoceVisionario } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-visionario'
 
 const root = resolve(import.meta.dir, '../../..')
 const common = resolve(root, 'docs/aulas-interativas/matematica-olimpica')
@@ -89,7 +104,25 @@ test('matemática: a conferência independente corresponde aos bancos atuais', (
   expect(report.verificadasPorReferenciaIndependente).toBe(report.fechadas)
   expect(report.questoesDeSimuladoRecalculadas).toBe(report.alternativasVerificadas)
   expect(report.arquivosVerificados).toHaveLength(23)
-  for (const file of report.arquivosVerificados) {
+  const active = report.conferenciaDosPercursos
+  expect(active.simulados).toBe(25)
+  expect(active.questoes).toBe(476)
+  expect(active.etapas).toEqual({ choice: 436, numeric: 65, justification: 25 })
+  const staging = read(resolve(common, 'producao/catalogo-staging.json'))
+  const selected = new Set(
+    staging.tracks.flatMap((track: any) => track.items.map((item: any) => item.slug)),
+  )
+  const sources = staging.libraries
+    .filter((lib: any) => lib.kind === 'simulados' && selected.has(lib.slug))
+    .flatMap((lib: any) => lib.files)
+    .flatMap((file: string) => [
+      file,
+      file.replace('/importacao/', '/').replace(/\.json$/, '.privado.json'),
+    ])
+  expect(active.arquivos.map((file: { arquivo: string }) => file.arquivo).sort()).toEqual(
+    sources.sort(),
+  )
+  for (const file of [...report.arquivosVerificados, ...active.arquivos]) {
     const hash = createHash('sha256')
       .update(readFileSync(resolve(root, file.arquivo)))
       .digest('hex')
@@ -108,10 +141,149 @@ test('matemática: os nove cursos têm todas as aulas em manifestos nativos', ()
   }
 })
 
+test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formativo nem o download', () => {
+  const { courses } = read(resolve(common, 'producao/catalogo-staging.json')) as {
+    courses: { modules: { lessons: string[] }[] }[]
+  }
+  for (const course of courses) {
+    const files = course.modules.flatMap((module) => module.lessons)
+    for (const [i, file] of files.entries()) {
+      const m = withMaterials(read(resolve(root, file)) as LearningManifest, i === 0)
+      expect(isLearningManifest(m), file).toBe(true)
+      const sections = m.sections.map((s) => ({
+        ...s,
+        id: s.key,
+        blockIds: s.blockKeys,
+        workspaceBlockId: s.workspaceKey,
+      }))
+      const blocks = m.blocks.map((b) => ({
+        id: b.key,
+        content: 'content' in b ? b.content : { kind: 'video' },
+      }))
+      expect(sectionCompletionIssues(sections, blocks), file).toEqual([])
+      const required = sections.flatMap((s) => s.completion?.blockIds ?? [])
+      expect(required.sort(), file).toEqual(
+        blocks
+          .filter(
+            (b) =>
+              ['video', 'interactive', 'certificate'].includes(b.content.kind) ||
+              (m.lessonSlug.endsWith('-simulado-final') && b.content.kind === 'quiz'),
+          )
+          .map((b) => b.id)
+          .sort(),
+      )
+      expect(
+        blocks.filter((b) => b.content.kind === 'materials'),
+        file,
+      ).toHaveLength(i === 0 ? 1 : 0)
+    }
+  }
+})
+
+test('matemática para adultos: as duas práticas de cada aula validam participação e resposta', () => {
+  let praticas = 0
+  let aposentados = 0
+  for (const curso of catalog.filter((c) =>
+    ['realizador', 'pais', 'professores'].includes(c.band),
+  )) {
+    const pasta = resolve(root, curso.pasta, curso.band === 'pais' ? '.' : 'aulas')
+    for (const arquivo of new Bun.Glob('*.manifesto.json').scanSync({ cwd: pasta })) {
+      const manifesto = read(resolve(pasta, arquivo)) as LearningManifest
+      const indice = manifesto.sections.findIndex((s) => s.key === 'faca-voce')
+      const fechamento = manifesto.sections.findIndex((s) => s.key === 'conferir')
+      expect(indice, arquivo).toBe(fechamento < 0 ? manifesto.sections.length - 1 : fechamento - 1)
+      const secao = manifesto.sections[indice]
+      expect(secao.blockKeys).toEqual(['faca-voce-explorar', 'faca-voce-aplicar'])
+      expect(secao.completion?.blockIds).toEqual(secao.blockKeys)
+      expect(manifesto.blocks.some((b) => b.key === 'verificacao')).toBe(false)
+      if (manifesto.retireBlockKeys?.includes('verificacao')) aposentados++
+      for (const chave of secao.blockKeys) {
+        const item = manifesto.blocks.find((b) => b.key === chave)
+        if (!item || !('content' in item) || item.content.kind !== 'interactive')
+          throw new Error(`Prática ausente: ${arquivo}/${chave}`)
+        const bloco = item.content
+        const pergunta = bloco.checkpoint
+        if (!pergunta || bloco.activity.type !== 'html')
+          throw new Error(`Prática sem painel ou pergunta: ${arquivo}/${chave}`)
+        expect(bloco.required).toBe(true)
+        const correta = pergunta.correctChoiceId
+        const incorreta = pergunta.choices.find((opcao) => opcao.id !== correta)?.id
+        expect(evaluateLearning(bloco, { checkpoint: correta }).passed).toBe(false)
+        expect(
+          evaluateLearning(bloco, { participated: true, checkpoint: incorreta ?? '' }).passed,
+        ).toBe(false)
+        expect(evaluateLearning(bloco, { participated: true, checkpoint: correta })).toMatchObject({
+          passed: true,
+          verifiedBy: 'server',
+        })
+        const paraAluno = publicInteractiveBlock(bloco)
+        expect(paraAluno.checkpoint).toEqual({ prompt: pergunta.prompt, choices: pergunta.choices })
+        expect(bloco.activity.html).not.toContain(pergunta.explanation)
+        praticas++
+      }
+    }
+  }
+  expect(praticas).toBe(172)
+  expect(aposentados).toBe(58)
+})
+
+test('Faísca encerra Matemática com seis desafios ilustrados de prática', () => {
+  const staging = read(resolve(common, 'producao/catalogo-staging.json'))
+  const slug = 'matematica-faisca-desafio-final'
+  const track = staging.tracks.find((entry: { ageBand: string }) => entry.ageBand === 'faisca')
+  expect(track?.items.slice(-2)).toEqual([
+    { kind: 'library', slug: 'matematica-faisca-avancado' },
+    { kind: 'library', slug },
+  ])
+  const library = staging.libraries.find((entry: { slug: string }) => entry.slug === slug)
+  expect(library).toMatchObject({ kind: 'desafios', profile: 'faisca', items: 1 })
+  expect(library.files).toHaveLength(1)
+  const manifest = parseActivityManifestJson(readFileSync(resolve(root, library.files[0]), 'utf8'))
+  if (manifest.kind !== 'library') throw Error('Desafio sem biblioteca')
+  expect(manifest.activities).toHaveLength(1)
+  const content = ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(manifest.activities[0]!.content, () => randomUUID()),
+  )
+  expect(content.record.ageBand).toBe('faisca')
+  expect(content.variants.map((variant) => variant.audience)).toEqual(['home', 'professional'])
+  for (const variant of content.variants) {
+    expect(deriveCompletionPolicy(content, variant.id)?.interactionMode).toBe('practice')
+    expect(variant.steps).toHaveLength(6)
+    const learner = toLearnerActivityContent(content, variant.id)
+    expect(learner).not.toBeNull()
+    for (const [index, step] of variant.steps.entries()) {
+      if (step.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== 'choice')
+        throw Error('Cada desafio pede uma escolha')
+      const interaction = step.workspace.interaction
+      expect(interaction.figure?.kind).toBe('illustration')
+      expect(interaction.hints).toHaveLength(1)
+      expect(interaction.config.choices).toHaveLength(3)
+      const workspace = learner?.steps[index]?.workspace
+      if (workspace?.kind !== 'interactive') throw Error('Desafio ausente na visão da criança')
+      expect(workspace.interaction).not.toHaveProperty('solution')
+      const expected = ['7 fichas', 'Bandeja A', '5 bolinhas', 'Círculo', 'Círculo', '3 fichas'][
+        index
+      ]
+      for (const option of interaction.config.choices) {
+        expect(
+          evaluateActivityInteraction(interaction, { kind: 'choice', choiceId: option.id }).result,
+        ).toBe(option.label === expected ? 'passed' : 'not_yet')
+      }
+    }
+  }
+})
+
 test('matemática: toda etapa publicada encontra atividades de sua própria faixa', () => {
   const staging = read(resolve(common, 'producao/catalogo-staging.json'))
   const libraries = new Map<string, any>(staging.libraries.map((l: any) => [l.slug, l]))
-  let adapted = 0
+  const adapted: string[] = []
+  const adult: string[] = []
+  const routes = read(
+    resolve(common, '../realizador/matematica-olimpica/simulados/percursos.json'),
+  ) as { atividadeNativa: string; questoes: number; discursivo: boolean }[]
+  expect(routes).toHaveLength(6)
+  expect(new Set(routes.map((route) => route.atividadeNativa)).size).toBe(6)
+  expect(routes.reduce((n, route) => n + route.questoes, 0)).toBe(92)
   for (const track of staging.tracks) {
     for (const item of track.items.filter((i: any) => i.kind === 'library')) {
       const library = libraries.get(item.slug)!
@@ -119,22 +291,194 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
       for (const file of library.files) {
         const manifest = parseActivityManifestJson(readFileSync(resolve(root, file), 'utf8'))
         if (manifest.kind !== 'library') throw Error('Etapa sem biblioteca')
-        expect(manifest.activities.some((a) => a.content.record.ageBand === track.ageBand)).toBe(
+        expect(manifest.activities.every((a) => a.content.record.ageBand === track.ageBand)).toBe(
           true,
         )
+        if (library.kind === 'simulados' && track.ageBand === 'realizador') {
+          expect(manifest.activities).toHaveLength(1)
+          const activity = manifest.activities[0]!
+          const route = routes.find((r) => r.atividadeNativa === activity.key)
+          if (!route) throw Error(`Simulado fora do percurso: ${activity.key}`)
+          adult.push(activity.key)
+          expect(activity.content.record.suggestedAges).toBeNull()
+          expect(activity.content.learning?.sourceKey).toBe(activity.key)
+          expect(activity.content.variants).toHaveLength(1)
+          expect(activity.content.variants[0]!.steps).toHaveLength(
+            route.questoes * (route.discursivo ? 3 : 1),
+          )
+        }
         if (!file.includes('/adaptado-')) continue
-        adapted++
-        const examId = file.split('/adaptado-')[1].replace('.json', '')
-        const originalLibrary = libraries.get('avaliacao-' + examId)!
-        const original = read(resolve(root, originalLibrary.files[0]))
+        adapted.push(item.slug)
+        const definition = AGE_BAND_DEFINITIONS[AgeBandSchema.parse(track.ageBand)]
+        expect(manifest.activities[0]!.content.record.suggestedAges).toEqual({
+          from: definition.minAge,
+          to: definition.maxAge,
+        })
+        const match = /\/adaptado-([\w-]+)(\.v2)?\.json$/.exec(file)
+        if (!match?.[1]) throw Error(`Nome de adaptação inválido: ${file}`)
+        const examId = match[1]
+        const originalLibrary = libraries.get(`avaliacao-${examId}`)
+        const source = originalLibrary?.files[0]
+        if (!source) throw Error(`Sem avaliação de origem para ${file}`)
+        // As adaptações v1 do Realizador continuam ligadas à edição original, inclusive
+        // quando a prova de outra faixa passou a ter uma v2 com questões próprias.
+        const original = read(
+          resolve(root, match[2] ? source : source.replace(/\.v2\.json$/, '.json')),
+        )
         const activity = manifest.activities[0]!
-        expect(activity.content.variants).toEqual(original.activities[0].content.variants)
-        expect(activity.content.criteria).toEqual(original.activities[0].content.criteria)
+        if (match[2]) {
+          const exam = read(
+            resolve(root, file.replace('/importacao/', '/').replace(/\.json$/, '.privado.json')),
+          )
+          expect(activity.key).toBe(`exam.mo.${examId}.${track.ageBand}`)
+          expect(exam.versao).toBe(2)
+          expect(exam.band).toBe(track.ageBand)
+          expect(exam.items).toHaveLength(original.activities[0].content.variants[0].steps.length)
+          expect(activity.content.variants).toHaveLength(1)
+          const steps = activity.content.variants[0]!.steps
+          expect(steps).toHaveLength(exam.items.length)
+          expect(activity.content.criteria).toHaveLength(exam.items.length)
+          for (const [i, step] of steps.entries()) {
+            const item = exam.items[i]
+            expect(item.numero).toBe(i + 1)
+            if (
+              step.workspace.kind !== 'interactive' ||
+              step.workspace.interaction.kind !== 'choice'
+            )
+              throw Error('Questão adaptada sem alternativas')
+            const { interaction } = step.workspace
+            expect(interaction.prompt).toBe(item.prompt)
+            expect(interaction.solution.answerId).toBe(item.correctChoice.toLowerCase())
+            expect(
+              interaction.config.choices.find(
+                (choice) => choice.id === interaction.solution.answerId,
+              )?.label,
+            ).toBe(item.answer)
+            expect(step.learning?.skillKey).toBe(
+              `${track.ageBand}-aula-${String(item.aula).padStart(2, '0')}`,
+            )
+            expect(step.learning?.problemFamilyKey).toBe(
+              `simulado-${track.ageBand}:adaptado-${examId}:${item.points}pts`,
+            )
+            expect(activity.content.criteria[i]?.statement).toBe(`Questão ${i + 1}: ${item.tema}.`)
+          }
+        } else {
+          expect(activity.content.variants).toEqual(original.activities[0].content.variants)
+          expect(activity.content.criteria).toEqual(original.activities[0].content.criteria)
+        }
         expect(activity.key).not.toBe(original.activities[0].key)
         expect(activity.content.learning?.sourceKey).toBe(activity.key)
-        if (track.ageBand === 'realizador') expect(activity.content.record.suggestedAges).toBeNull()
       }
     }
   }
-  expect(adapted).toBe(19)
+  expect(adapted.sort()).toEqual([
+    'avaliacao-canguru-b-inventor',
+    'avaliacao-canguru-e-construtor',
+    'avaliacao-canguru-p-explorador',
+  ])
+  expect(adult.sort()).toEqual(routes.map((route) => route.atividadeNativa).sort())
+})
+
+test('faísca: cada aula tem o "Faça você" do catálogo e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/faisca/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(12)
+  for (const nome of nomes) {
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoce(manifesto, Number(nome.slice(0, 2)))).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    expect(manifesto.sections.at(-1).key).toBe('faca-voce')
+  }
+})
+
+test('explorador: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/explorador/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(18)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceExplorador(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–13: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 14–18: depois do vídeo 2.
+    if (numero <= 13) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('construtor: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/construtor/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(25)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceConstrutor(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–15: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 16–25: depois do vídeo 2.
+    if (numero <= 15) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('inventor: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/inventor/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(32)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceInventor(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–18: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 19–32: depois do vídeo 2.
+    if (numero <= 18) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('arquiteto: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/arquiteto/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(38)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceArquiteto(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–22: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 23–38: depois do vídeo 2.
+    if (numero <= 22) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('visionario: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/visionario/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(42)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceVisionario(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–23: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 24–42: depois do vídeo 2.
+    if (numero <= 23) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
 })

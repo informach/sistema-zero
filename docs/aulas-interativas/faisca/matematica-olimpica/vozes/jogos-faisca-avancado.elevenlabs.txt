@@ -1,0 +1,389 @@
+[warm, playful voice] Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.
+
+[gentle, encouraging voice] Encha cada carrinho antes de usar outro.
+
+[cheerful, celebrating voice] Isso! Quatro carrinhos. Menos que isso, alguém fica de fora.
+
+[warm, playful voice] A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.
+
+[gentle, encouraging voice] Toque numa criança de cima e numa de baixo para fazer um par.
+
+[cheerful, celebrating voice] Isso! Sobrou uma embaixo: embaixo tem mais. Eu me enganei!
+
+[warm, playful voice] Dez crianças vão passear. Cada carro leva três. Quantos carros, no mínimo, para ninguém ficar de fora?
+
+[warm, clear voice, reading options slowly] A, três. B, quatro. C, cinco. D, sete. E, dez.
+
+[warm, playful voice] Sente as dez crianças nos carros, enchendo um de cada vez.
+
+[gentle, encouraging voice] Encha os carros de três em três: 3, 6, 9... e a décima?
+
+[gentle, encouraging voice] Três carros levam só nove. Uma criança fica de fora!
+
+[gentle, encouraging voice] Com cinco sobra carro vazio. Dá com menos.
+
+[gentle, encouraging voice] Sete carros é demais.
+
+[gentle, encouraging voice] Dez seria um carro para cada criança.
+
+[cheerful, celebrating voice] Isso! Quatro carros: três cheios e um com a décima criança.
+
+[warm, playful voice] O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.
+
+[gentle, encouraging voice] Do 2 até o 5 faltam 3. Quantos entram em cada andar?
+
+[cheerful, celebrating voice] Dois jeitos diferentes! Os dois chegam com 5.
+
+[warm, playful voice] No fim, o elevador tem 6 pessoas. No 1º andar saíram 2. No 2º andar entraram 3. Quantas havia no começo?
+
+[gentle, encouraging voice] Aperte Voltar o filme. Quem entrou sai. Quem saiu volta.
+
+[cheerful, celebrating voice] Isso! Havia 5. Saíram 2: 3. Entraram 3: 6.
+
+[warm, playful voice] Numa parada, desceram três e subiram cinco. Agora há nove. Quantos havia antes?
+
+[warm, clear voice, reading options slowly] A, sete. B, onze. C, nove. D, 17. E, um.
+
+[warm, playful voice] Aperte Voltar o filme. Depois escolha uma carta.
+
+[gentle, encouraging voice] Volte o filme: os 5 que subiram descem e os 3 que desceram voltam.
+
+[gentle, encouraging voice] Ao contrário: quem subiu desce, quem desceu sobe.
+
+[gentle, encouraging voice] Nove é agora. E antes?
+
+[gentle, encouraging voice] Somou tudo.
+
+[gentle, encouraging voice] Fez a mesma conta de ida.
+
+[cheerful, celebrating voice] Isso! Havia sete. Desceram três: quatro. Subiram cinco: nove.
+
+[warm, playful voice] A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.
+
+[gentle, encouraging voice] Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs.
+
+[cheerful, celebrating voice] Isso! Quatro maçãs: a melancia vale dois abacaxis, e cada abacaxi vale duas maçãs.
+
+[warm, playful voice] Agora a melancia tem uma maçã junto. Equilibre usando o MENOR número de frutas.
+
+[gentle, encouraging voice] Abacaxi pesa como duas maçãs. Use abacaxis para gastar menos frutas.
+
+[cheerful, celebrating voice] Isso! Só três frutas: dois abacaxis e uma maçã.
+
+[warm, playful voice] A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?
+
+[warm, clear voice, reading options slowly] A, cinco. B, seis. C, três. D, dois. E, nove.
+
+[warm, playful voice] Ponha caixas pequenas no prato até a balança ficar reta.
+
+[gentle, encouraging voice] A grande vale duas médias. Cada média vale três pequenas.
+
+[gentle, encouraging voice] Cinco é dois mais três. Cada média vale três!
+
+[gentle, encouraging voice] Três é uma média só.
+
+[gentle, encouraging voice] Dois é em médias.
+
+[gentle, encouraging voice] Nove seria com três médias.
+
+[cheerful, celebrating voice] Isso! Seis pequenas: cada média vale três, e a grande vale duas médias.
+
+[warm, playful voice] Olhe as figuras 1, 2 e 3. Pinte a figura 4 na malha.
+
+[gentle, encouraging voice] Compare a figura 2 com a 3: o que ela ganhou?
+
+[cheerful, celebrating voice] Isso! Sete: um em cima e um do lado a mais que a figura 3.
+
+[warm, playful voice] Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.
+
+[gentle, encouraging voice] Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?
+
+[cheerful, celebrating voice] Dois colares diferentes! Nos dois, a 1ª conta do bloco é vermelha.
+
+[warm, playful voice] Figura 1, um quadradinho. Figura 2, três. Figura 3, cinco. Quantos quadradinhos terá a figura 5?
+
+[warm, clear voice, reading options slowly] A, sete. B, oito. C, nove. D, dez. E, onze.
+
+[warm, playful voice] Pinte a figura 5 na malha.
+
+[gentle, encouraging voice] Pinte a figura 4 de cabeça e depois ponha mais um em cima e um do lado.
+
+[gentle, encouraging voice] Sete é a figura 4.
+
+[gentle, encouraging voice] Oito? Os números pulam de dois: 1, 3, 5, 7...
+
+[gentle, encouraging voice] Não é o dobro: cresce dois de cada vez.
+
+[gentle, encouraging voice] Onze já é a figura 6.
+
+[cheerful, celebrating voice] Isso! Nove: 1, 3, 5, 7, 9. Cada figura ganha dois.
+
+[warm, playful voice] Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.
+
+[gentle, encouraging voice] Ponha a moldura pequena em cada casa. E a grande?
+
+[cheerful, celebrating voice] Cinco! Quatro pequenos e um grande.
+
+[warm, playful voice] Agora ache TODAS as fileiras: de uma casa, de duas e de três.
+
+[gentle, encouraging voice] Primeiro todas de um. Depois todas de dois. Depois a de três.
+
+[cheerful, celebrating voice] Seis! Três de um, duas de dois e uma de três.
+
+[warm, playful voice] Quantos quadrados há nesta figura? Conte os pequenos e os grandes.
+
+[warm, clear voice, reading options slowly] A, seis. B, sete. C, oito. D, nove. E, dez.
+
+[warm, playful voice] Use as molduras e guarde todos os quadrados.
+
+[gentle, encouraging voice] Primeiro os pequenos. Depois procure os quadrados grandes.
+
+[gentle, encouraging voice] Seis são só os pequenos. E os grandes?
+
+[gentle, encouraging voice] Tem mais de um quadrado grande!
+
+[gentle, encouraging voice] Nove é demais. Aqui não cabe quadrado de três.
+
+[gentle, encouraging voice] Dez é demais. Contou algum duas vezes?
+
+[cheerful, celebrating voice] Isso! Oito: seis pequenos e dois grandes.
+
+[warm, playful voice] Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.
+
+[gentle, encouraging voice] Ande com o dedo seta por seta. Onde bate?
+
+[cheerful, celebrating voice] Isso! Só a terceira seta estava errada.
+
+[warm, playful voice] Ache TODOS os caminhos de exatamente três setas até a casa. Guarde cada um.
+
+[gentle, encouraging voice] A seta para cima pode ir no começo, no meio ou no fim.
+
+[cheerful, celebrating voice] Três caminhos! A seta para cima no começo, no meio ou no fim.
+
+[warm, playful voice] Andando só para a direita e para cima, quantos caminhos diferentes levam até a casa?
+
+[warm, clear voice, reading options slowly] A, dois. B, quatro. C, cinco. D, seis. E, oito.
+
+[warm, playful voice] Monte caminhos de quatro setas e guarde cada um.
+
+[gentle, encouraging voice] Comece pelos caminhos das beiradas. Depois os de zigue-zague.
+
+[gentle, encouraging voice] Tem mais que os dois das beiradas.
+
+[gentle, encouraging voice] Faltam os que fazem zigue-zague.
+
+[gentle, encouraging voice] Falta um. Teste no brinquedo!
+
+[gentle, encouraging voice] Oito é demais. Algum se repetiu?
+
+[cheerful, celebrating voice] Isso! Seis caminhos: dois pelas beiradas e quatro em zigue-zague.
+
+[warm, playful voice] Cubra a figura com dominós. Depois cubra de OUTRO jeito.
+
+[gentle, encouraging voice] Comece pelos cantos. Um canto só tem um jeito de ser coberto?
+
+[cheerful, celebrating voice] Dois jeitos diferentes! A mesma figura, outros dominós.
+
+[warm, playful voice] Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!
+
+[gentle, encouraging voice] Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?
+
+[cheerful, celebrating voice] Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma.
+
+[warm, playful voice] Qual destas figuras NÃO dá para cobrir com dominós?
+
+[warm, clear voice, reading options slowly] A, quadrado de quatro. B, fila de quatro. C, L de seis. D, cruz de cinco. E, retângulo de seis.
+
+[warm, playful voice] Escolha uma figura e tente cobrir com dominós.
+
+[gentle, encouraging voice] Conte as casas de cada figura. Dá para fazer pares?
+
+[gentle, encouraging voice] Essa dá: olhe os pares.
+
+[gentle, encouraging voice] Essa dá: olhe os pares.
+
+[gentle, encouraging voice] Essa dá: olhe os pares.
+
+[gentle, encouraging voice] Essa dá: olhe os pares.
+
+[cheerful, celebrating voice] Isso! A cruz tem cinco casas. Dominó cobre de dois em dois: sempre sobra.
+
+[warm, playful voice] A régua quebrou e começa no 3. Quanto mede a fita?
+
+[gentle, encouraging voice] Não conte as marcas. Conte os pulinhos de uma marca até a outra.
+
+[cheerful, celebrating voice] Isso! Do 3 ao 7 são 4 pulinhos. A fita mede 4.
+
+[warm, playful voice] As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.
+
+[gentle, encouraging voice] Toque em cada lado da borda. A formiga conta a volta.
+
+[cheerful, celebrating voice] Isso! A fila: 10 pedacinhos. O quadrado: 8. Eu me enganei!
+
+[warm, playful voice] A régua quebrou e começa no 4. O lápis vai do 4 ao 9. Quanto mede o lápis?
+
+[warm, clear voice, reading options slowly] A, quatro. B, cinco. C, seis. D, nove. E, 13.
+
+[warm, playful voice] Toque nos pulinhos do lápis, do 4 até o 9.
+
+[gentle, encouraging voice] Comece no 4 e pule até o 9. Quantos pulinhos?
+
+[gentle, encouraging voice] Quatro é onde o lápis começa.
+
+[gentle, encouraging voice] Seis conta as marcas. Conte os pulinhos!
+
+[gentle, encouraging voice] Nove é onde o lápis acaba.
+
+[gentle, encouraging voice] Somou o começo e o fim.
+
+[cheerful, celebrating voice] Isso! Do 4 ao 9 são cinco pulinhos. O lápis mede 5.
+
+[warm, playful voice] Hoje é quinta. O aniversário é na segunda. Quantas noites faltam?
+
+[gentle, encouraging voice] Conte as luas entre hoje e o aniversário. Não conte os dias!
+
+[cheerful, celebrating voice] Isso! Quatro noites: de quinta para sexta, sábado, domingo e segunda.
+
+[warm, playful voice] O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.
+
+[gentle, encouraging voice] Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado.
+
+[cheerful, celebrating voice] Isso! Sexta ou domingo: os dois ficam do lado do sábado.
+
+[warm, playful voice] Ontem foi sexta. Que dia vai ser depois de amanhã?
+
+[warm, clear voice, reading options slowly] A, sábado. B, domingo. C, segunda. D, terça. E, sexta.
+
+[warm, playful voice] Toque em ontem, hoje, amanhã e depois de amanhã.
+
+[gentle, encouraging voice] Se ontem foi sexta, hoje é o dia seguinte. Ande um dia de cada vez.
+
+[gentle, encouraging voice] Sábado é hoje!
+
+[gentle, encouraging voice] Domingo é amanhã. E depois?
+
+[gentle, encouraging voice] Terça passou um dia.
+
+[gentle, encouraging voice] Sexta foi ontem.
+
+[cheerful, celebrating voice] Isso! Ontem sexta, hoje sábado, amanhã domingo. Depois de amanhã: segunda.
+
+[warm, playful voice] Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.
+
+[gentle, encouraging voice] Escolha perguntas que tiram monstrinhos. Todos têm boca!
+
+[cheerful, celebrating voice] Isso! Com duas perguntas você achou o meu monstrinho.
+
+[warm, playful voice] Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.
+
+[gentle, encouraging voice] Ponha o gato na casa amarela ou na verde. Guarde. Depois troque.
+
+[cheerful, celebrating voice] Viu? Dois jeitos. Falta pista! Eu me enganei.
+
+[warm, playful voice] Lia está no meio. Téo não está perto da janela. Quem está perto da janela?
+
+[warm, clear voice, reading options slowly] A, Lia. B, Téo. C, Bia. D, Téo ou Bia. E, não dá para saber.
+
+[warm, playful voice] Sente as três crianças seguindo as pistas.
+
+[gentle, encouraging voice] Ponha a Lia no meio primeiro. Onde o Téo pode sentar?
+
+[gentle, encouraging voice] A Lia está no meio.
+
+[gentle, encouraging voice] O Téo não está perto da janela.
+
+[gentle, encouraging voice] O Téo não pode: a pista diz que ele não está perto da janela.
+
+[gentle, encouraging voice] Dá sim: só sobra uma cadeira para a Bia.
+
+[cheerful, celebrating voice] Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.
+
+[warm, playful voice] Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.
+
+[gentle, encouraging voice] Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha.
+
+[cheerful, celebrating voice] Isso! Duas caixas diferentes, as duas certas.
+
+[warm, playful voice] Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?
+
+[gentle, encouraging voice] Toque em: E se der azar? Veja as duas primeiras.
+
+[cheerful, celebrating voice] Isso! Três. Com azar, as duas primeiras são diferentes. A terceira faz par.
+
+[warm, playful voice] Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?
+
+[warm, clear voice, reading options slowly] A, dois. B, três. C, quatro. D, cinco. E, seis.
+
+[warm, playful voice] Toque em: E se der azar? Veja o que sai.
+
+[gentle, encouraging voice] E se saírem todas as azuis antes?
+
+[gentle, encouraging voice] Podem sair duas azuis.
+
+[gentle, encouraging voice] E se saírem as três azuis?
+
+[gentle, encouraging voice] Com quatro já dá.
+
+[gentle, encouraging voice] Só há cinco bolas!
+
+[cheerful, celebrating voice] Isso! Quatro. Com azar, saem as três azuis. A quarta é vermelha.
+
+[warm, playful voice] Faça TODAS as bandeiras de duas listras, uma em cima e uma embaixo, com cores diferentes.
+
+[gentle, encouraging voice] Fique com uma cor em cima e troque só a de baixo.
+
+[cheerful, celebrating voice] Seis bandeiras! A tabela encheu: são todas.
+
+[warm, playful voice] Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.
+
+[gentle, encouraging voice] Olhe quem está na frente em cada foto.
+
+[cheerful, celebrating voice] Isso! Faltavam duas fotos. Eu me enganei!
+
+[warm, playful voice] Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?
+
+[warm, clear voice, reading options slowly] A, quatro. B, seis. C, oito. D, doze. E, 16.
+
+[warm, playful voice] Ligue dois amigos para cada toca-aqui. Não repita!
+
+[gentle, encouraging voice] Comece por um amigo: ele bate com os outros três. Depois o próximo.
+
+[gentle, encouraging voice] Quatro são os amigos.
+
+[gentle, encouraging voice] Oito é demais: conte as linhas.
+
+[gentle, encouraging voice] Contou cada toca-aqui duas vezes.
+
+[gentle, encouraging voice] Ninguém bate com ele mesmo!
+
+[cheerful, celebrating voice] Isso! Seis: três, mais dois, mais um.
+
+[warm, playful voice] Olhe a construção. Pinte na malha o que se vê de CIMA. A faixa amarela é a frente.
+
+[gentle, encouraging voice] Toque em Ver de cima. Pinte cada casa que tem cubinho.
+
+[cheerful, celebrating voice] Isso! De cima são quatro casas. A torre vira uma casa só.
+
+[warm, playful voice] Quais moldes dobram numa caixa? Marque TODOS.
+
+[gentle, encouraging voice] Dobre cada molde. Olhe se fecha tudo, sem buraco.
+
+[cheerful, celebrating voice] Isso! Dois moldes viram caixa. O outro não fecha.
+
+[warm, playful voice] Esta construção tem seis cubinhos. Qual é a vista de cima? A faixa amarela é a frente.
+
+[warm, clear voice, reading options slowly] A, cinco casas. B, quatro casas. C, quatro casas. D, cinco casas. E, seis casas.
+
+[warm, playful voice] Gire a construção e pinte a vista de cima.
+
+[gentle, encouraging voice] Gire para ver lá atrás. E a torre, de cima, ocupa quantas casas?
+
+[gentle, encouraging voice] Essa está trocada: a direita foi para a esquerda.
+
+[gentle, encouraging voice] Esqueceu o cubinho lá de trás.
+
+[gentle, encouraging voice] Essa é a vista de frente, não de cima.
+
+[gentle, encouraging voice] De cima, a torre ocupa uma casa só.
+
+[cheerful, celebrating voice] Isso! Cinco casas: a torre, de cima, ocupa uma casa só.

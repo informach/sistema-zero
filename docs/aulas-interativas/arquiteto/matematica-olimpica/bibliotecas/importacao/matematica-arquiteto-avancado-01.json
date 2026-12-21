@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-arquiteto-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-arquiteto-avancado",
     "title": "Matemática · Arquiteto · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
@@ -4172,7 +4172,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -8510,11 +8510,11 @@
       "contentVersion": 103,
       "content": {
         "title": "O mapa do tesouro em coordenadas",
-        "description": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.",
+        "description": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.",
+            "observableResult": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -8576,7 +8576,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Plano cartesiano. Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.",
+          "Habilidade de referência: Plano cartesiano. Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -8614,7 +8614,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8625,7 +8625,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8658,7 +8658,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8669,7 +8669,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8702,7 +8702,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nPeça a alguém que siga as pistas; registre onde errou e o que na pista causou o erro.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nSiga as pistas desde a origem. Registre onde chegou e corrija qualquer pista ambígua.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8713,7 +8713,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8773,7 +8773,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8784,7 +8784,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8817,7 +8817,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8828,7 +8828,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8861,7 +8861,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nPeça a alguém que siga as pistas; registre onde errou e o que na pista causou o erro.",
+                    "prompt": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nSiga as pistas desde a origem. Registre onde chegou e corrija qualquer pista ambígua.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -8872,7 +8872,7 @@
                       "rubric": [
                         "Origem, unidade e coordenadas registradas com clareza (0–2)",
                         "Pistas com deslocamentos corretos e uma distância bem calculada (0–3)",
-                        "Teste com outra pessoa e análise dos erros (0–2)",
+                        "Teste das pistas e análise dos erros (0–2)",
                         "Mapa que outra pessoa consegue reproduzir (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -8921,8 +8921,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Define origem e escala de um mapa próprio, cria pistas por deslocamentos e distância reta e revisa a clareza do percurso ao testar com outra pessoa. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
-              "objective": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.",
+              "rationale": "Define origem e escala de um mapa próprio, cria pistas por deslocamentos e distância reta e revisa a clareza do percurso ao seguir as próprias pistas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.",
               "prerequisites": [
                 "Ler pares ordenados, operar com sinais e relacionar deslocamentos horizontais e verticais."
               ],
@@ -8957,11 +8957,11 @@
       "contentVersion": 103,
       "content": {
         "title": "O truque do número pensado",
-        "description": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.",
+        "description": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.",
+            "observableResult": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -9019,11 +9019,11 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Equações e incógnitas. Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.",
+          "Habilidade de referência: Equações e incógnitas. Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -9061,7 +9061,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9105,7 +9105,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9149,7 +9149,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9220,7 +9220,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9264,7 +9264,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9308,7 +9308,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.",
+                    "prompt": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -9369,7 +9369,7 @@
               },
               "status": "reviewed",
               "rationale": "Cria um procedimento invertível, testa exemplos e o demonstra simbolicamente, investigando quando ele deixa de recuperar o número inicial. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
-              "objective": "Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.",
+              "objective": "Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.",
               "prerequisites": [
                 "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
               ],
@@ -17568,7 +17568,7 @@
         "homeGuidance": [
           "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
@@ -17940,7 +17940,7 @@
         "homeGuidance": [
           "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [

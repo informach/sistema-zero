@@ -11,6 +11,122 @@
     {
       "key": "video-11-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 11-chance.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a sacola tem três estrelas e nenhuma lua. Sair uma lua é impossível.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A sacola tem três estrelas. Leve cada cartão para o cesto certo: pode sair, ou não pode sair.",
+                "hints": [
+                  "Olhe dentro da sacola. O que tem lá?",
+                  "Toque num cartão e depois num cesto."
+                ],
+                "config": {
+                  "mechanic": "aula_sacola",
+                  "momento": 1,
+                  "verbo": "sair",
+                  "sacola": ["estrela", "estrela", "estrela"],
+                  "tirada": "estrela",
+                  "itens": [
+                    {
+                      "id": "estrela",
+                      "tira": "estrela"
+                    },
+                    {
+                      "id": "lua",
+                      "tira": "lua"
+                    }
+                  ],
+                  "cestos": ["pode", "nao"]
+                },
+                "solution": {
+                  "mechanic": "aula_sacola",
+                  "cestos": [
+                    {
+                      "id": "estrela",
+                      "cesto": "pode"
+                    },
+                    {
+                      "id": "lua",
+                      "cesto": "nao"
+                    }
+                  ],
+                  "explanation": "Saiu estrela! Lua não podia sair: não tem lua na sacola."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: olhe o que tem dentro. Sair uma lua é impossível quando não tem lua.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve cada caixa para o cesto certo: vai acontecer, pode acontecer, ou não pode acontecer.",
+                "hints": [
+                  "Olhe dentro de cada caixa. Tem só uma coisa, tem as duas, ou não tem?",
+                  "Toque numa caixa e depois num cesto."
+                ],
+                "config": {
+                  "mechanic": "aula_sacola",
+                  "momento": 2,
+                  "verbo": "acontecer",
+                  "itens": [
+                    {
+                      "id": "misturada",
+                      "tira": "redonda",
+                      "caixa": ["redonda", "quadrada", "redonda", "quadrada", "redonda"]
+                    },
+                    {
+                      "id": "redondas",
+                      "tira": "redonda",
+                      "caixa": ["redonda", "redonda", "redonda", "redonda", "redonda"]
+                    },
+                    {
+                      "id": "quadrada",
+                      "tira": "quadrada",
+                      "caixa": ["redonda", "redonda", "redonda", "redonda", "redonda"]
+                    }
+                  ],
+                  "cestos": ["vai", "pode", "nao"]
+                },
+                "solution": {
+                  "mechanic": "aula_sacola",
+                  "cestos": [
+                    {
+                      "id": "misturada",
+                      "cesto": "pode"
+                    },
+                    {
+                      "id": "redondas",
+                      "cesto": "vai"
+                    },
+                    {
+                      "id": "quadrada",
+                      "cesto": "nao"
+                    }
+                  ],
+                  "explanation": "Você olhou dentro antes de decidir. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +156,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-11-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]

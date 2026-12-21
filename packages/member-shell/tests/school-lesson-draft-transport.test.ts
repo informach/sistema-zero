@@ -7,7 +7,7 @@ import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-conte
 import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { createMemorySyncedMarks } from '../src/lib/creations-sync'
 import {
-  LESSON_MOLDA_FORMAT_VERSION,
+  LESSON_MOLDA_MAX_READ_VERSION,
   LessonDraftOutdatedError,
 } from '../src/lib/lesson-draft-cloud'
 import { createSchoolLessonDraftCloud } from '../src/lib/school-lesson-draft-transport'
@@ -380,7 +380,7 @@ describe('rascunho da aula no tablet da escola', () => {
         ? Response.json({
             item: {
               revision: 4,
-              formatVersion: LESSON_MOLDA_FORMAT_VERSION + 1,
+              formatVersion: LESSON_MOLDA_MAX_READ_VERSION + 1,
               syncedAt: '2026-12-05T13:00:00.000Z',
               contentFingerprint: null,
             },
@@ -394,6 +394,37 @@ describe('rascunho da aula no tablet da escola', () => {
       error = caught
     }
     expect(error).toBeInstanceOf(LessonDraftOutdatedError)
+  })
+
+  test('Molda do Construtor, do Inventor, do Arquiteto e do Visionário (3 a 6) volta; a subida declara a versão do produtor', async () => {
+    expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(6)
+    for (const formatVersion of [3, 4, 5, 6]) {
+      const server = fakeServer(),
+        { cloud } = cloudWith(server)
+      server.answer((call) =>
+        call.url === `${base}/lesson-molda/${BLOCK}`
+          ? Response.json({
+              item: {
+                revision: 4,
+                formatVersion,
+                syncedAt: '2026-12-05T13:00:00.000Z',
+                contentFingerprint: null,
+              },
+            })
+          : undefined,
+      )
+      expect((await cloud.molda?.peek(BLOCK))?.formatVersion).toBe(formatVersion)
+    }
+    const server = fakeServer(),
+      { cloud } = cloudWith(server)
+    cloud.molda?.enqueue(BLOCK, async () => ({
+      ...(await molda(1000)()),
+      formatVersion: 4,
+    }))
+    await cloud.molda?.confirm(BLOCK, 5000)
+    const request = server.calls[0]?.body as Record<string, unknown>
+    expect(request.formatVersion).toBe(4)
+    expect(LessonCreationRequestSchema.safeParse(request).success).toBe(true)
   })
 
   test('401 que não é da sessão do crachá não vira "outro aluno no tablet"', async () => {

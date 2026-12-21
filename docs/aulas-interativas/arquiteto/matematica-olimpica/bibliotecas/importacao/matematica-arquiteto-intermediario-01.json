@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-arquiteto-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-arquiteto-intermediario",
     "title": "Matemática · Arquiteto · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
@@ -9210,7 +9210,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -10320,7 +10320,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -11652,7 +11652,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -12939,7 +12939,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -13390,7 +13390,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-          "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo.",
+          "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [

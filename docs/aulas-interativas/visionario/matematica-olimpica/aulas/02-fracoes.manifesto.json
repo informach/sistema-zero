@@ -29,45 +29,228 @@
       "plannedVideo": "Título: Frações em várias etapas\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-2-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: após usar metade, restam 6. Um terço dessas é 2; sobram 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.",
+                "hints": [
+                  "Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro."
+                ],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 1,
+                  "pecas": 12,
+                  "tesouras": true,
+                  "lacunas": [1, 1, 1],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Vão sobrar mais ou menos que 6 peças?",
+                    "opcoes": ["Mais que 6", "Menos que 6"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Usar 1/2 e depois 1/3 do resto sempre deixa peças inteiras.",
+                    "casos": ["18 peças", "12 peças, usando só 1/4", "10 peças"],
+                    "pergunta": "Para a afirmação valer, o que precisa ter o total?",
+                    "condicoes": [
+                      "O total é par.",
+                      "O total é múltiplo de 6.",
+                      "O total termina em 0."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 4,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "outro": "Conte as peças de uma metade."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 é o terço de 12. O inteiro agora é o resto: 6."
+                        }
+                      ],
+                      "outro": "Conte as peças da parte que você usou agora."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "Esse é o terço que você usou. Conte as que ficaram."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Falta tirar o terço que você usou."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 6,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "18: usa 9, restam 9; usa 3, sobram 6. Tudo inteiro: este caso só confirma.",
+                      "Usar só 1/4 não é usar 1/2 e depois 1/3: nem testa a afirmação.",
+                      "10: usa 5, restam 5. Um terço de 5 não é inteiro. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "10 é par: a metade dá 5, mas 5 não se reparte em 3 partes inteiras.",
+                      "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4.",
+                      "10 termina em 0 e mesmo assim restam 5, que não se divide por 3."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: marque qual é o todo antes e depois de cada ação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 24 peças. Use a metade, depois um terço do que restou.",
+                "hints": ["Primeiro a metade. Depois um terço do que restou, não das 24."],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 2,
+                  "pecas": 24,
+                  "tesouras": false,
+                  "lacunas": [2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora são 24 peças, o dobro. Sobra o dobro de antes?",
+                    "opcoes": ["Sim, o dobro", "Não"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Um terço do resto é o mesmo que um terço das peças do começo.",
+                    "casos": [
+                      "24, sem usar nada antes",
+                      "24, usada a metade antes",
+                      "Metade de 24"
+                    ],
+                    "pergunta": "Quando o terço do resto é o terço do começo?",
+                    "condicoes": [
+                      "Quando nada foi usado antes do terço.",
+                      "Quando o total é múltiplo de 3.",
+                      "Quando o total é par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 8,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "O terço é do resto, 12 peças, não das 24."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Essa é a metade. Falta usar um terço do resto."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Sobram 8! O terço foi do resto, 12 peças, não das 24.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Sem nada usado, o resto é o total: 1/3 de 24 = 8 nos dois. Só confirma.",
+                      "O resto é 12: 1/3 dá 4. Do começo, 1/3 de 24 dá 8. A afirmação cai!",
+                      "Aqui não há terço nenhum: metade de 24 nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Sobram 8! O terço foi do resto, 12 peças, não das 24.",
+                      "24 é múltiplo de 3, mas o resto é 12: o terço dá 4, não 8.",
+                      "24 é par, e o resto 12 dá 4, não 8. O inteiro mudou."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "10.0"
-              },
-              {
-                "id": "b",
-                "label": "11.0"
-              },
-              {
-                "id": "c",
-                "label": "12.0"
-              },
-              {
-                "id": "d",
-                "label": "8.0"
-              },
-              {
-                "id": "e",
-                "label": "9.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
-          }
-        ]
-      }
+      "key": "video-2-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-fracoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +339,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
@@ -168,20 +365,7 @@
         "version": 1,
         "blockIds": ["video-2-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

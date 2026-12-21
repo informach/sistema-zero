@@ -6,6 +6,7 @@ import {
   ConsentSelectionSchema,
   CurrentConsentStateSchema,
   consentContextKey,
+  ParentConsentChangesSchema,
   ParentConsentReviewSchema,
   type RecordConsentCommand,
   RecordConsentCommandSchema,
@@ -16,9 +17,14 @@ import {
   ParentProfileActorSchema,
 } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import { ConsentCommandError } from '../../../domain/consents/consent.errors'
+import {
+  buildConsentOverview,
+  type PublishedConsentPolicy,
+} from '../../../domain/consents/consent-overview'
 import {
   type ConsentRepository,
   type CurrentConsentState,
@@ -37,6 +43,10 @@ import {
   auditLogs,
   consentPolicies,
   guardianAuthorities,
+  institutionAccessTickets,
+  institutionBadges,
+  institutionLearnerProfiles,
+  institutionLinks,
   profileConsentDecisions,
   profileGuardians,
   profiles,
@@ -337,6 +347,12 @@ export class DrizzleConsentRepository implements ConsentRepository {
             record.userId === actor.userId &&
             consentContextKey(record.context) === consentContextKey(selection.context),
         )
+        const previous =
+          facts.policy &&
+          ownDecision?.decision === 'allow' &&
+          ownDecision.policyId !== facts.policy.id
+            ? await this.readPreviousText(tx, ownDecision)
+            : null
         const completedAt = this.clock()
         const completedSession = await this.authorSession(tx, actor, completedAt)
         // Autorizar sempre pede o login recente do próprio responsável; o suporte nunca o tem.
@@ -365,8 +381,22 @@ export class DrizzleConsentRepository implements ConsentRepository {
                 textVersion: facts.policy.textVersion,
                 textSha256: facts.policy.textSha256,
                 textBody: facts.policy.textBody,
+                changeSummary: facts.policy.changeSummary ?? null,
               }
             : null,
+          // Realizador (12/12/2026): a pessoa permitiu numa versão anterior e o texto mudou.
+          versionChange:
+            facts.policy && previous && ownDecision
+              ? {
+                  previousPolicyVersion: ownDecision.policyVersion,
+                  previousTextVersion: ownDecision.textVersion,
+                  changeSummary: facts.policy.changeSummary ?? null,
+                  // Mesa da família, lote 3 (16/12/2026): o "antes e agora" lado a lado.
+                  previousTextBody: previous.textBody,
+                  previousPublishedAt: previous.publishedAt,
+                  publishedAt: facts.policy.publishedAt?.toISOString() ?? null,
+                }
+              : null,
           ownDecision: ownDecision
             ? {
                 id: ownDecision.id,
@@ -398,6 +428,306 @@ export class DrizzleConsentRepository implements ConsentRepository {
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
+  }
+
+  /**
+   * As autorizações da criança, no contexto da plataforma, que mudaram depois que esta pessoa
+   * permitiu (o "Precisa de você" do Família, 12/12/2026): a última decisão própria por finalidade
+   * é `allow` e aponta para uma versão que não é a publicada agora. Mesma porta da conferência:
+   * sessão do responsável e `manage_consents`.
+   */
+  async changes(actorInput: ParentProfileActor, profileInput: string) {
+    const actor = ParentProfileActorSchema.parse(actorInput)
+    const profileId = IdentityUuidSchema.parse(profileInput)
+    return this.db.transaction(
+      async (tx) => {
+        const now = this.clock()
+        if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')
+        const session = await this.authorSession(tx, { kind: 'parent', ...actor }, now)
+        if (!session || session.authenticatedInFuture)
+          throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+        if (!(await readGuardian(tx, actor.userId, profileId, 'manage_consents', now, false)))
+          throw new ProfileNotFoundError()
+        const latest = await tx
+          .selectDistinctOn([profileConsentDecisions.purpose], {
+            purpose: profileConsentDecisions.purpose,
+            decision: profileConsentDecisions.decision,
+            policyId: profileConsentDecisions.policyId,
+            policyVersion: profileConsentDecisions.policyVersion,
+          })
+          .from(profileConsentDecisions)
+          .where(
+            and(
+              eq(profileConsentDecisions.profileId, profileId),
+              eq(profileConsentDecisions.userId, actor.userId),
+              eq(profileConsentDecisions.contextKey, 'platform'),
+            ),
+          )
+          .orderBy(profileConsentDecisions.purpose, desc(profileConsentDecisions.sequence))
+          .limit(100)
+        const allowed = latest.filter((row) => row.decision === 'allow')
+        if (!allowed.length) return ParentConsentChangesSchema.parse({ profileId, changes: [] })
+        const published = await tx
+          .select({
+            id: consentPolicies.id,
+            purpose: consentPolicies.purpose,
+            policyVersion: consentPolicies.policyVersion,
+            changeSummary: consentPolicies.changeSummary,
+          })
+          .from(consentPolicies)
+          .where(
+            and(
+              inArray(
+                consentPolicies.purpose,
+                allowed.map((row) => row.purpose),
+              ),
+              eq(consentPolicies.contextKind, 'platform'),
+              eq(consentPolicies.state, 'published'),
+              lte(consentPolicies.publishedAt, now),
+            ),
+          )
+        const current = new Map(published.map((row) => [row.purpose, row]))
+        const changes = allowed.flatMap((row) => {
+          const policy = current.get(row.purpose)
+          return policy && policy.id !== row.policyId
+            ? [
+                {
+                  purpose: row.purpose,
+                  previousPolicyVersion: row.policyVersion,
+                  policyVersion: policy.policyVersion,
+                  changeSummary: policy.changeSummary ?? null,
+                },
+              ]
+            : []
+        })
+        return ParentConsentChangesSchema.parse({ profileId, changes: changes.slice(0, 50) })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  /**
+   * Tudo o que a criança pode fazer (aba Autorizações do Família, Mesa da família, lote 3,
+   * 16/12/2026): plataforma, sessões de oficina e escolas numa leitura só. Mesma porta da
+   * conferência: sessão do responsável e `manage_consents` no começo e no fim, custódia familiar.
+   * O nome da escola sai do bilhete ou do crachá quando o Auth o tem; a oficina fica só com o tipo.
+   */
+  async overview(actorInput: ParentProfileActor, profileInput: string) {
+    const actor = ParentProfileActorSchema.parse(actorInput)
+    const profileId = IdentityUuidSchema.parse(profileInput)
+    return this.db.transaction(
+      async (tx) => {
+        const now = this.clock()
+        if (!Number.isFinite(now.getTime())) throw new Error('Relógio de consentimento inválido.')
+        const author = { kind: 'parent' as const, ...actor }
+        const session = await this.authorSession(tx, author, now)
+        if (!session || session.authenticatedInFuture)
+          throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+        if (!(await readGuardian(tx, actor.userId, profileId, 'manage_consents', now, false)))
+          throw new ProfileNotFoundError()
+        const [profile] = await tx
+          .select({ status: profiles.status, custodyKind: profiles.custodyKind })
+          .from(profiles)
+          .where(eq(profiles.id, profileId))
+          .limit(1)
+        if (
+          profile?.status !== 'active' ||
+          !['family_account', 'recovery_pending'].includes(profile.custodyKind ?? '')
+        )
+          throw new ProfileNotFoundError()
+        const policyRows = await tx
+          .select()
+          .from(consentPolicies)
+          .where(and(eq(consentPolicies.state, 'published'), lte(consentPolicies.publishedAt, now)))
+        const policies: PublishedConsentPolicy[] = policyRows.flatMap((row) =>
+          row.publishedAt && sha256Hex(row.textBody) === row.textSha256
+            ? [
+                {
+                  ...ConsentPolicySchema.parse({
+                    id: row.id,
+                    purpose: row.purpose,
+                    contextKind: row.contextKind,
+                    policyVersion: row.policyVersion,
+                    textVersion: row.textVersion,
+                    textSha256: row.textSha256,
+                    state: row.state,
+                  }),
+                  state: 'published' as const,
+                  publishedAt: row.publishedAt.toISOString(),
+                },
+              ]
+            : [],
+        )
+        const records = await tx
+          .selectDistinctOn([
+            profileConsentDecisions.userId,
+            profileConsentDecisions.purpose,
+            profileConsentDecisions.contextKey,
+          ])
+          .from(profileConsentDecisions)
+          .where(eq(profileConsentDecisions.profileId, profileId))
+          .orderBy(
+            profileConsentDecisions.userId,
+            profileConsentDecisions.purpose,
+            profileConsentDecisions.contextKey,
+            desc(profileConsentDecisions.sequence),
+          )
+          .limit(2_001)
+        if (records.length > 2_000)
+          throw new Error('Revisão necessária para o histórico de consentimentos.')
+        const guardians = await this.readConsentGuardians(tx, profileId, profile.custodyKind, now)
+        const links = await tx
+          .select({ institutionId: institutionLinks.institutionId })
+          .from(institutionLinks)
+          .where(
+            and(
+              eq(institutionLinks.subjectId, profileId),
+              eq(institutionLinks.subjectKind, 'profile'),
+              eq(institutionLinks.status, 'active'),
+            ),
+          )
+        const learners = await tx
+          .select({ institutionId: institutionLearnerProfiles.institutionId })
+          .from(institutionLearnerProfiles)
+          .where(
+            and(
+              eq(institutionLearnerProfiles.profileId, profileId),
+              isNull(institutionLearnerProfiles.endedAt),
+            ),
+          )
+        const decisions = records.map(decisionView)
+        const linkedInstitutionIds = [
+          ...new Set([...links, ...learners].map((row) => row.institutionId)),
+        ].sort()
+        const institutionIds = [
+          ...new Set([
+            ...linkedInstitutionIds,
+            ...decisions.flatMap((record) =>
+              record.context.kind === 'institution' ? [record.context.institutionId] : [],
+            ),
+          ]),
+        ]
+        const institutionNames = new Map<string, string>()
+        if (institutionIds.length) {
+          // O nome mais recente que a escola mandou no crachá ou no bilhete (nome público dela).
+          const named = [
+            ...(await tx
+              .select({
+                institutionId: institutionBadges.institutionId,
+                name: institutionBadges.institutionName,
+                at: institutionBadges.createdAt,
+              })
+              .from(institutionBadges)
+              .where(inArray(institutionBadges.institutionId, institutionIds))
+              .orderBy(desc(institutionBadges.createdAt))
+              .limit(500)),
+            ...(await tx
+              .select({
+                institutionId: institutionAccessTickets.institutionId,
+                name: institutionAccessTickets.institutionName,
+                at: institutionAccessTickets.createdAt,
+              })
+              .from(institutionAccessTickets)
+              .where(inArray(institutionAccessTickets.institutionId, institutionIds))
+              .orderBy(desc(institutionAccessTickets.createdAt))
+              .limit(500)),
+          ].sort((left, right) => right.at.getTime() - left.at.getTime())
+          for (const row of named)
+            if (!institutionNames.has(row.institutionId))
+              institutionNames.set(row.institutionId, row.name)
+        }
+        const overview = buildConsentOverview({
+          profileId,
+          viewerUserId: actor.userId,
+          policies,
+          decisions,
+          supportDecisionIds: new Set(
+            records.filter((row) => row.supportActorUserId !== null).map((row) => row.id),
+          ),
+          guardians: guardians.map(({ userId, authorizationVersion, authorityDecisionRef }) => ({
+            userId,
+            authorizationVersion,
+            authorityDecisionRef,
+          })),
+          linkedInstitutionIds,
+          institutionNames,
+          now,
+        })
+        const completedAt = this.clock()
+        if (completedAt.getTime() >= now.getTime() + 2_000)
+          throw new Error('A consulta de consentimento ultrapassou a validade.')
+        if (
+          !(await this.authorSession(tx, author, completedAt)) ||
+          !(await readGuardian(tx, actor.userId, profileId, 'manage_consents', completedAt, false))
+        )
+          throw new ProfileNotFoundError()
+        return overview
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  /**
+   * O texto da versão que a pessoa permitiu (o "antes" da revisão, Mesa da família, lote 3): a
+   * versão antiga continua em `consent_policies` (retirada ou substituída, nunca apagada). O texto
+   * só sai quando confere com o hash guardado e com o da decisão; senão vai `null`, sem inventar.
+   */
+  private async readPreviousText(tx: Pick<Database, 'select'>, decision: ConsentDecision) {
+    const [row] = await tx
+      .select({
+        textBody: consentPolicies.textBody,
+        textSha256: consentPolicies.textSha256,
+        publishedAt: consentPolicies.publishedAt,
+      })
+      .from(consentPolicies)
+      .where(eq(consentPolicies.id, decision.policyId))
+      .limit(1)
+    if (!row) return { textBody: null, publishedAt: null }
+    const intact =
+      row.textSha256 === decision.textSha256 && sha256Hex(row.textBody) === row.textSha256
+    return {
+      textBody: intact ? row.textBody : null,
+      publishedAt: row.publishedAt?.toISOString() ?? null,
+    }
+  }
+
+  /** Os responsáveis com `manage_consents` em vigor agora (aceite de quem saiu não conta). */
+  private async readConsentGuardians(
+    tx: Pick<Database, 'select'>,
+    profileId: string,
+    custodyKind: string | null,
+    now: Date,
+  ) {
+    return custodyKind === 'family_account'
+      ? await tx
+          .select({
+            userId: profileGuardians.userId,
+            authorizationVersion: profileGuardians.authorizationVersion,
+            authorityDecisionRef: profileGuardians.authorityDecisionRef,
+            endsAt: profileGuardians.endsAt,
+            proofEnd: guardianAuthorities.expiresAt,
+          })
+          .from(profileGuardians)
+          .innerJoin(users, eq(users.id, profileGuardians.userId))
+          .innerJoin(
+            guardianAuthorities,
+            eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+          )
+          .where(
+            and(
+              eq(profileGuardians.profileId, profileId),
+              eq(profileGuardians.state, 'active'),
+              activeAccountPredicate(),
+              lte(profileGuardians.startsAt, now),
+              or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+              guardianAuthorityMatchesActivation(),
+              eq(guardianAuthorities.state, 'confirmed'),
+              lte(guardianAuthorities.assessedAt, now),
+              or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+              sql`'manage_consents' = any(${profileGuardians.permissions})`,
+            ),
+          )
+      : []
   }
 
   private async readState(
@@ -455,37 +785,12 @@ export class DrizzleConsentRepository implements ConsentRepository {
       .limit(1_001)
     if (records.length > 1_000)
       throw new Error('Revisão necessária para o histórico de consentimentos.')
-    const guardians =
-      profile.custodyKind === 'family_account'
-        ? await tx
-            .select({
-              userId: profileGuardians.userId,
-              authorizationVersion: profileGuardians.authorizationVersion,
-              authorityDecisionRef: profileGuardians.authorityDecisionRef,
-              endsAt: profileGuardians.endsAt,
-              proofEnd: guardianAuthorities.expiresAt,
-            })
-            .from(profileGuardians)
-            .innerJoin(users, eq(users.id, profileGuardians.userId))
-            .innerJoin(
-              guardianAuthorities,
-              eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
-            )
-            .where(
-              and(
-                eq(profileGuardians.profileId, selection.profileId),
-                eq(profileGuardians.state, 'active'),
-                activeAccountPredicate(),
-                lte(profileGuardians.startsAt, now),
-                or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
-                guardianAuthorityMatchesActivation(),
-                eq(guardianAuthorities.state, 'confirmed'),
-                lte(guardianAuthorities.assessedAt, now),
-                or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
-                sql`'manage_consents' = any(${profileGuardians.permissions})`,
-              ),
-            )
-        : []
+    const guardians = await this.readConsentGuardians(
+      tx,
+      selection.profileId,
+      profile.custodyKind,
+      now,
+    )
     const decisions = records.map(decisionView)
     const result = resolveCurrentConsent({
       selection,

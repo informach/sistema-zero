@@ -1,0 +1,320 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-simulado-final",
+  "title": "Simulado final de Computação",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Escolha uma resposta por questão ou marque **Deixar em branco**. Revise suas escolhas antes de entregar. O resultado e os comentários aparecem após o envio. A conclusão pede sete acertos em dez questões."
+      }
+    },
+    {
+      "key": "simulado-final",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 70,
+        "questions": [
+          {
+            "id": "questao-1",
+            "prompt": "Uma criança continua uma sequência de blocos apenas quando vê o colega agir. Qual observação esclarece a ajuda necessária?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Registrar a velocidade de montagem coletiva."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Contar quantos blocos diferentes o grupo utilizou na atividade."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Pedir uma definição escrita de padrão."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Pedir uma continuação individual com peças acessíveis."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "Uma tentativa independente permite comparar a execução com e sem modelo."
+          },
+          {
+            "id": "questao-2",
+            "prompt": "A turma representa uma horta para localizar mudas. Que evidência sustenta a escolha de uma grade?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "A legenda usa cores escolhidas pela maioria."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Outro grupo encontra a muda pelas coordenadas."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Cada desenho reproduz todas as folhas de cada planta."
+              },
+              {
+                "id": "opcao-4",
+                "label": "O mapa tem o mesmo tamanho do canteiro."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "Localização reproduzível demonstra que a representação conserva a posição relevante."
+          },
+          {
+            "id": "questao-3",
+            "prompt": "Um controlador deve ligar a luz abaixo de 20 unidades. Qual teste diferencia menor de menor ou igual?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Executar com o valor exatamente 20."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Executar dez vezes com o valor 19."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Testar 18 e 21 alternadamente no mesmo dispositivo."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Comparar leituras em 15 e 16."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "Em 20, apenas a condição inclusiva liga a luz."
+          },
+          {
+            "id": "questao-4",
+            "prompt": "Uma pesquisa sobre empréstimos conta renovações como novos livros. O que pedir para revisar o indicador de títulos distintos?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Somar todos os empréstimos do mesmo leitor."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Remover todas as linhas de livros que aparecem mais de uma vez."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Agrupar os registros pelo identificador do título."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Ordenar pela data mais recente."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "A unidade contada é o título. Um novo evento não cria outro título."
+          },
+          {
+            "id": "questao-5",
+            "prompt": "Um laço deixa a última lâmpada apagada. Como localizar a origem do erro?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Substituir todas as lâmpadas de uma só vez."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Registrar índices visitados e condição de saída."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Aumentar a velocidade de execução e observar somente o painel final."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Comparar o comprimento dos nomes."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "O rastreamento permite distinguir uma posição pulada de uma falha na própria lâmpada."
+          },
+          {
+            "id": "questao-6",
+            "prompt": "Uma aluna usa leitor de tela. A meta é decidir a ordem dos comandos. Que adaptação preserva a meta?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Entregar a sequência resolvida para leitura em voz alta."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Usar apenas cores mais contrastantes."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Pedir ao colega que defina toda a sequência e depois a descreva."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Oferecer comandos nomeados e reordenação por teclado."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "A estudante continua responsável por escolher e rever a ordem."
+          },
+          {
+            "id": "questao-7",
+            "prompt": "Um grupo usou IA para escrever a legenda de uma imagem científica. Como verificar autoria e rigor?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Pedir outra legenda ao mesmo serviço e escolher a versão com mais detalhes."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Avaliar apenas a gramática."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Solicitar fonte, revisão dos fatos e registro do uso de IA."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Aceitar o primeiro texto se houver uma data."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "O registro explicita participação e a checagem vincula afirmações a evidências."
+          },
+          {
+            "id": "questao-8",
+            "prompt": "O sensor enviou a temperatura e perdeu a conexão antes da confirmação. Como trabalhar a incerteza?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Comparar o registro local e o remoto ao reconectar."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Assumir perda e criar outra leitura com novo horário."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Apagar a medição do aparelho."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Declarar o envio confirmado pelo indicador de energia do sensor."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "A falta de resposta não informa se a gravação ocorreu. Compare o mesmo evento nos dois pontos."
+          },
+          {
+            "id": "questao-9",
+            "prompt": "Dois grupos obtêm o mesmo resultado por caminhos diferentes. Que tarefa permite comparar as soluções?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Premiar a apresentação feita primeiro."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Dar mais pontos à equipe que usou o maior número de recursos visuais."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Escolher a descrição mais curta."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Testar outra entrada e justificar o custo de cada caminho."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "Um caso comum e um critério explícito permitem avaliar estratégias distintas."
+          },
+          {
+            "id": "questao-10",
+            "prompt": "Adultos com experiências diversas querem automatizar uma escala de trabalho. Como começar?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Exigir um curso completo de programação antes de perguntar sobre a tarefa."
+              },
+              {
+                "id": "opcao-2",
+                "label": "Mapear a rotina com o grupo e testar um turno fictício."
+              },
+              {
+                "id": "opcao-3",
+                "label": "Distribuir o mesmo roteiro infantil para todos."
+              },
+              {
+                "id": "opcao-4",
+                "label": "Solicitar a escala nominal de uma empresa."
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "A experiência prática dá contexto à solução. Um caso inventado preserva a privacidade e orienta os apoios."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "simulado-final",
+      "title": "Simulado final",
+      "objective": "Planejar intervenções e interpretar evidências de pensamento computacional.",
+      "intent": "closing",
+      "blockKeys": ["orientacao", "simulado-final"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["simulado-final"]
+      }
+    }
+  ]
+}

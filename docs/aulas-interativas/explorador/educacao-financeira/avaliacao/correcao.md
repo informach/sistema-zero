@@ -1,62 +1,93 @@
-# Respostas comentadas • simulado
-Perfil: explorador. Conteúdo de mediação, separado da tentativa.
+# Respostas comentadas
 
-## Questão1 • B
-Receber um valor e usá-lo para comprar o que precisa.
-O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.
+Faixa Explorador. Use depois da tentativa.
 
-## Questão2 • A
-O saldo passou a 11 reais.
-O pagamento movimentou 7 do saldo:18−7=11.
+## Questão 1 • C
 
-## Questão3 • C
-R$ 10,00
-Some as saídas:9+5=14. Saldo:24−14=10.
+Vender o brinquedo à colega e usar o dinheiro na banca de livros.
 
-## Questão4 • B
-Ela já não consegue comprar a mesma cesta inteira.
-O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.
+Quem compra seu objeto e quem vende o que você precisa podem ser pessoas diferentes.
 
-## Questão5 • D
-R$ 2,00
-Em B, os dois custam 20; em A,18. A diferença é 2.
+## Questão 2 • D
 
-## Questão6 • B
-O segundo acréscimo foi calculado sobre 110.
-A atualização da base explica os 11 do segundo acréscimo, no modelo composto.
+O extrato da própria conta.
 
-## Questão7 • C
-R$ 2,00
-Os compromissos somam 32; há 30. As mesmas fichas não podem ser contadas duas vezes.
+O extrato mostra os movimentos registrados na conta.
 
-## Questão8 • D
-5 rodadas
-Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.
+## Questão 3 • E
 
-## Questão9 • C
-Não; conhecer a regra não elimina todos os riscos.
-Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.
+R$ 9,00
 
-## Questão10 • C
-O Tesouro Nacional.
-O título é um compromisso do emissor público; não é participação societária.
+Os dois pagamentos somam 14. Sobram 9 reais.
 
-## Questão11 • D
-CDB: banco; debênture: empresa emissora.
-Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.
+## Questão 4 • E
 
-## Questão12 • D
-A, porque o prazo de acesso é compatível.
-A aplicação B não atende ao prazo informado; não basta olhar o retorno.
+R$ 3,00
 
-## Questão13 • B
-Produto, emissor e regras de cobertura.
-O canal de venda não determina a cobertura de todos os produtos.
+Os avulsos custam 15 reais. Tire os 12 reais do pacote para obter a economia.
 
-## Questão14 • B
-O valor da participação pode variar para mais ou para menos.
-Participação e resultado variável não são promessa de ganho.
+## Questão 5 • A
 
-## Questão15 • C
-B 3: instituição; Ibovespa: índice.
-A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.
+R$ 14,00
+
+O desconto sai do preço: 17 menos 3.
+
+## Questão 6 • C
+
+Deixar o código em segredo e pedir ajuda a um adulto de confiança.
+
+Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.
+
+## Questão 7 • D
+
+4 semanas
+
+Faltam 16 reais. Divida esse valor por 4.
+
+## Questão 8 • E
+
+R$ 1,00
+
+As duas partes somam 22 reais. Compare o total com os 23 reais disponíveis.
+
+## Questão 9 • A
+
+O governo federal, por meio do Tesouro Nacional.
+
+O Tesouro Nacional é o emissor desse título e assume o compromisso de pagar.
+
+## Questão 10 • B
+
+O Banco A.
+
+O banco emissor recebe o dinheiro e assume o compromisso descrito no CDB.
+
+## Questão 11 • C
+
+Em que dia as fichas poderão ser retiradas.
+
+Saber quanto pode entrar não diz quando será possível retirar.
+
+## Questão 12 • B
+
+Quem se compromete a pagar e o que pode acontecer se não pagar?
+
+Conhecer a regra ajuda a entender o acordo. Quem promete pagar e os riscos também importam.
+
+## Questão 13 • D
+
+Ler o tipo de produto e as condições de cobertura.
+
+A cobertura segue regras do produto e do emissor, mesmo quando a loja é a mesma.
+
+## Questão 14 • B
+
+Uma pequena participação na empresa.
+
+A ação é uma participação. Seu valor e seus resultados podem variar.
+
+## Questão 15 • A
+
+A B3 organiza mercados. O Ibovespa é um índice que acompanha uma carteira de ações.
+
+A B3 é uma instituição. Um índice é uma medida calculada com regras definidas.

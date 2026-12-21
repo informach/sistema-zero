@@ -9,23 +9,138 @@
       "plannedVideo": "Título: O que fica combinado na renda fixa?\n\nReconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a09-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: CDI, IPCA e comparações de rendimento\n\nInterpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a09-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um ano até o vencimento, A paga 10% fixos, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada proposta à regra de remuneração.",
+                "hints": [
+                  "Calcule o produto dos dois fatores de C antes de comparar com A.",
+                  "Multiplique 1,07 por 1,04 antes de retirar a unidade.",
+                  "Procure o dado que a simulação não informou."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "depois": "Por que não dá para classificar as três propostas com esses dados?",
+                  "apoio": "Combinar alta de preços de 2% e ganho real de 3% pede multiplicar 1,02 por 1,03. O fator 1,0506 equivale a 5,06% nominais.",
+                  "titulo": "Três regras de remuneração",
+                  "consulta": "Em um ano até o vencimento, A paga 10% fixos, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["C · IPCA + taxa real", "A · 10%", "B · CDI"],
+                    "alvos": ["Prefixado", "Pós-fixado", "Híbrido"]
+                  },
+                  "respostas": [
+                    "O IPCA precisa ser somado à taxa de A.",
+                    "Falta conhecer o CDI acumulado do período para calcular B.",
+                    "Renda fixa independe dos índices."
+                  ],
+                  "leituras": [
+                    "Em um ano até o vencimento, A paga 10% fixos, B acompanha 100% do CDI e C combina IPCA de 5% no cenário com taxa real de 4%. Ignore custos e tributos. Destinos. Prefixado, Pós-fixado, Híbrido. Peças. C · IPCA + taxa real, A · 10%, B · CDI.",
+                    "Opção 1. O IPCA precisa ser somado à taxa de A. Opção 2. Falta conhecer o CDI acumulado do período para calcular B. Opção 3. Renda fixa independe dos índices."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual rende mais entre A e C no cenário inicial?",
+                    "opcoes": ["A", "C", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o IPCA passar a 7% no mesmo ano, qual será a taxa nominal de C em %?",
+                    "unidade": "%",
+                    "modelo": "Taxa nominal em % = (fator de preços × fator real − 1) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 17,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1128,
+                  "variacao": "Confira a conta. Multiplique 1,07 por 1,04 antes de retirar a unidade.",
+                  "ajuste": "Confira o quadro. Calcule o produto dos dois fatores de C antes de comparar com A.",
+                  "tente": "Procure o dado que a simulação não informou.",
+                  "explanation": "Com IPCA de 5%, C rende 9,2%, abaixo de A. Com IPCA de 7%, rende 11,28% e supera A. B depende da taxa DI do período. O cálculo supõe que o emissor pague o combinado."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Transforme as taxas em reais antes de retirar os custos.",
+                "hints": [
+                  "Em X, multiplique a referência por 1,10. A cobrança de R$ 4 ocorre uma vez.",
+                  "Use 0,08 como referência e mantenha a cobrança de R$ 4.",
+                  "O percentual da referência é diferente do ganho sobre o capital."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "depois": "Que conclusão vale para o segundo cenário?",
+                  "apoio": "Em um modelo proporcional, 90% de uma taxa de 10% dão 9%. Sobre R$ 200 isso representa R$ 18 antes dos custos.",
+                  "titulo": "A taxa depois dos custos",
+                  "consulta": "Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 84", "R$ 88", "R$ 80", "R$ 76"],
+                    "alvos": ["Ganho bruto X", "Ganho líquido X", "Ganho líquido Y"]
+                  },
+                  "respostas": [
+                    "Y entrega R$ 80 e passa à frente.",
+                    "O ganho de X fica fixo em R$ 84.",
+                    "X dobra o capital porque a oferta supera 100% do CDI."
+                  ],
+                  "leituras": [
+                    "Para R$ 800 por um período, X rende 110% do CDI e desconta R$ 4 de custos. Y rende 10% sem custos. Use CDI de 10% e cálculo proporcional. Ignore impostos. Destinos. Ganho bruto X, Ganho líquido X, Ganho líquido Y. Peças. R$ 84, R$ 88, R$ 80, R$ 76.",
+                    "Opção 1. Y entrega R$ 80 e passa à frente. Opção 2. O ganho de X fica fixo em R$ 84. Opção 3. X dobra o capital porque a oferta supera 100% do CDI."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quem entrega o maior ganho líquido?",
+                    "opcoes": ["Y", "X", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o CDI cair para 8%, quanto X renderá em reais depois dos custos?",
+                    "unidade": "R$",
+                    "modelo": "Ganho líquido X = capital × 1,10 × CDI em decimal − custo."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 18,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 6640,
+                  "variacao": "Confira a conta. Use 0,08 como referência e mantenha a cobrança de R$ 4.",
+                  "ajuste": "Confira o quadro. Em X, multiplique a referência por 1,10. A cobrança de R$ 4 ocorre uma vez.",
+                  "tente": "O percentual da referência é diferente do ganho sobre o capital.",
+                  "explanation": "Com CDI de 10%, X deixa R$ 84 contra R$ 80 de Y. A 8%, X rende 8,8% brutos e deixa R$ 66,40. Contratos reais podem usar acumulação diária e impostos."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +150,7 @@
       "title": "O que fica combinado na renda fixa?",
       "objective": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +164,7 @@
       "title": "CDI, IPCA e comparações de rendimento",
       "objective": "Interpretar indicadores e percentuais de uma referência; distinguir aproximação de cálculo exato.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +172,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar regras de remuneração e recalcular a ordem das propostas quando um índice muda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -45,7 +45,7 @@ test('autoria: criar 32 camadas, desfazer/refazer, salvar e reabrir', async ({
   const seed = mapOf(envelope.assets)
   seed.layers = seed.layers.filter((layer) => layer.name === 'Chão')
   expect(seed.layers).toHaveLength(1)
-  await page.goto(`/?namespace=autoria-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=autoria-${Date.now()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -92,7 +92,7 @@ test('Vila: importar, editar, desfazer, refazer, reabrir e testar o mapa real', 
   test.setTimeout(90_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto(`/?namespace=e2e-${Date.now()}`)
+  await page.goto(`/?faixa=arquiteto&namespace=e2e-${Date.now()}`)
   await page.locator('input[type=file]').first().setInputFiles(fixture)
   const open = page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true })
   await expect(open).toBeVisible()

@@ -13,40 +13,192 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 42-quadrados-magicos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "17.0"
-              },
-              {
-                "id": "b",
-                "label": "18.0"
-              },
-              {
-                "id": "c",
-                "label": "19.0"
-              },
-              {
-                "id": "d",
-                "label": "15.0"
-              },
-              {
-                "id": "e",
-                "label": "16.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a soma de todos é 45; as três linhas têm a mesma soma: 45 ÷ 3 = 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 1 a 9.",
+                "hints": ["Siga o plano: some todos, reparta em 3 e complete a grade."],
+                "config": {
+                  "mechanic": "aula_inv_magico",
+                  "momento": 1,
+                  "primeiro": 1,
+                  "grade": [2, null, 6, null, 5, null, 4, null, 8],
+                  "pecas": [1, 3, 7, 9],
+                  "lacunas": [2, 2],
+                  "plano": ["Somar todos", "Repartir em 3", "Completar"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "A soma de cada linha passa de 10?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Todo quadrado mágico 3 × 3 tem soma 15 em cada linha.",
+                    "casos": [
+                      "1, 2, 3 / 4, 5, 6 / 7, 8, 9",
+                      "9, 2, 7 / 4, 6, 8 / 5, 10, 3",
+                      "8, 1, 6 / 3, 5, 7 / 4, 9, 2"
+                    ],
+                    "pergunta": "Qual condição garante a soma 15 em cada linha?",
+                    "condicoes": [
+                      "Os números são menores que 11.",
+                      "Usa os números de 1 a 9, uma vez cada.",
+                      "As diagonais também somam igual."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_magico",
+                  "grade": [2, 7, 6, 9, 5, 1, 4, 3, 8],
+                  "registro": [
+                    {
+                      "certo": 45,
+                      "erros": [
+                        {
+                          "valor": 36,
+                          "fala": "Faltou o 9."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é o último número. Some todos, de 1 a 9."
+                        }
+                      ],
+                      "outro": "Some de novo: 1 + 9, 2 + 8… dá para juntar de 10 em 10."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é o maior número, não a soma da linha."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "45 é a soma de todos. Reparta em 3 linhas."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "Repartir em 3 é dividir em 3 partes iguais."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Repartir em 3 é dividir em 3 partes iguais."
+                        }
+                      ],
+                      "outro": "Reparta 45 em 3 partes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Todas as linhas, colunas e diagonais somam 15.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "As linhas somam 6, 15 e 24: não é mágico. Nem testa a afirmação.",
+                      "Cada linha, coluna e diagonal soma 18. Por exemplo, 9 + 2 + 7 = 18. A afirmação cai!",
+                      "São os números de 1 a 9, e tudo soma 15. Este caso só confirma."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Os números de 2 a 10 são menores que 11 e cada linha soma 18.",
+                      "Isso! Todas as linhas, colunas e diagonais somam 15.",
+                      "As diagonais também somam 18. Em uma delas, 9 + 6 + 3 = 18."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some todos os números e reparta pelas 3 linhas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os números vão de 2 a 10. Quanto soma cada linha? Use o teclado.",
+                "hints": [
+                  "Some de 2 até 10 e reparta em 3. Depois comece por uma linha com uma casa só vazia."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_magico",
+                  "momento": 2,
+                  "primeiro": 2,
+                  "grade": [3, null, 7, null, 6, null, null, null, 9],
+                  "pecas": [2, 4, 5, 8, 10],
+                  "lacunas": [2],
+                  "plano": ["Achar a soma", "Completar"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Com 2 a 10, cada número cresceu 1. A soma de cada linha cresce quanto?",
+                    "opcoes": ["1", "3", "9"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A soma de cada linha é sempre a soma de todos ÷ 3.",
+                    "casos": ["2 a 10, em 3 × 3", "1 a 9, em 3 × 3", "1 a 16, em 4 × 4"],
+                    "pergunta": "Quando a soma da linha é a soma de todos ÷ 3?",
+                    "condicoes": [
+                      "Quando o quadrado tem 3 linhas.",
+                      "Quando os números são todos diferentes.",
+                      "Quando o quadrado é mágico."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_magico",
+                  "grade": [3, 8, 7, 10, 6, 2, 5, 4, 9],
+                  "registro": [
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Os números agora vão de 2 a 10: a soma de todos é 54."
+                        },
+                        {
+                          "valor": 54,
+                          "fala": "54 é a soma de todos. Reparta em 3 linhas."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é o maior número, não a soma da linha."
+                        }
+                      ],
+                      "outro": "Some de 2 até 10 e reparta em 3 partes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Com 2 a 10, cada linha, coluna e diagonal soma 18.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "2 + 3 + … + 10 = 54, e 54 ÷ 3 = 18: cada linha soma 18. Só confirma.",
+                      "45 ÷ 3 = 15, e cada linha soma 15. Também só confirma.",
+                      "Soma 136, e 136 ÷ 3 nem é inteiro: cada uma das 4 linhas soma 34. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Com 2 a 10, cada linha, coluna e diagonal soma 18.",
+                      "De 1 a 16 são todos diferentes, e cada linha soma 34, não 136 ÷ 3.",
+                      "O 4 × 4 de 1 a 16 é mágico, e cada linha soma 136 ÷ 4 = 34."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +232,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

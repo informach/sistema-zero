@@ -1,0 +1,130 @@
+{
+  "id": "mirim-1-fase-1",
+  "titulo": "Mirim 1 · 1ª fase",
+  "band": "explorador",
+  "versao": 2,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Centenas e o valor de cada casa",
+      "aula": 1,
+      "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?",
+      "correctChoice": "A",
+      "answer": "542"
+    },
+    {
+      "numero": 2,
+      "tema": "O número que falta",
+      "aula": 15,
+      "prompt": "Que número falta? 5 mais o número escondido dá 9.",
+      "correctChoice": "C",
+      "answer": "4"
+    },
+    {
+      "numero": 3,
+      "tema": "O colar que se repete",
+      "aula": 2,
+      "prompt": "As contas se repetem: estrela, lua, sol. Qual é a conta número 11?",
+      "correctChoice": "B",
+      "answer": "lua"
+    },
+    {
+      "numero": 4,
+      "tema": "Medir com a régua",
+      "aula": 5,
+      "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
+      "correctChoice": "E",
+      "answer": "8"
+    },
+    {
+      "numero": 5,
+      "tema": "Ler o gráfico de desenhos",
+      "aula": 8,
+      "prompt": "Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?",
+      "correctChoice": "B",
+      "answer": "4"
+    },
+    {
+      "numero": 6,
+      "tema": "Cubos pela vista de cima",
+      "aula": 3,
+      "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?",
+      "correctChoice": "D",
+      "answer": "10"
+    },
+    {
+      "numero": 7,
+      "tema": "Girar um quarto de volta",
+      "aula": 6,
+      "prompt": "A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?",
+      "correctChoice": "C",
+      "answer": "para baixo"
+    },
+    {
+      "numero": 8,
+      "tema": "Combinar sem esquecer",
+      "aula": 7,
+      "prompt": "Há 4 sabores de sorvete e 2 tipos de casquinha. Quantos sorvetes diferentes dá para montar, com um sabor e uma casquinha?",
+      "correctChoice": "A",
+      "answer": "8"
+    },
+    {
+      "numero": 9,
+      "tema": "A balança em equilíbrio",
+      "aula": 9,
+      "prompt": "Duas caixas iguais e 2 bolinhas pesam o mesmo que 8 bolinhas. Quantas bolinhas há em cada caixa?",
+      "correctChoice": "E",
+      "answer": "3"
+    },
+    {
+      "numero": 10,
+      "tema": "Caminhos na malha",
+      "aula": 10,
+      "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos diferentes existem?",
+      "correctChoice": "D",
+      "answer": "6"
+    },
+    {
+      "numero": 11,
+      "tema": "Quando os sinais tocam juntos",
+      "aula": 12,
+      "prompt": "O sino toca a cada 3 minutos e a buzina, a cada 6. Agora tocaram juntos. Nos próximos 12 minutos, quantas vezes vão tocar juntos de novo?",
+      "correctChoice": "B",
+      "answer": "2"
+    },
+    {
+      "numero": 12,
+      "tema": "Partes que se comparam",
+      "aula": 4,
+      "prompt": "Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+      "correctChoice": "C",
+      "answer": "6"
+    },
+    {
+      "numero": 13,
+      "tema": "Garantir no pior caso",
+      "aula": 13,
+      "prompt": "Na gaveta há meias azuis, vermelhas e verdes. Sem olhar, quantas meias você precisa tirar para ter certeza de pegar duas da mesma cor?",
+      "correctChoice": "E",
+      "answer": "4"
+    },
+    {
+      "numero": 14,
+      "tema": "A fila contada pelos dois lados",
+      "aula": 4,
+      "prompt": "Na fila, a Debinha é a 4ª da frente e a 3ª de trás. Quantas crianças há na fila?",
+      "correctChoice": "A",
+      "answer": "6"
+    },
+    {
+      "numero": 15,
+      "tema": "Dias da semana",
+      "aula": 17,
+      "prompt": "Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?",
+      "correctChoice": "D",
+      "answer": "quinta"
+    }
+  ]
+}

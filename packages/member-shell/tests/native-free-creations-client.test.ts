@@ -757,3 +757,55 @@ test('session request signal is captured and original short JWT bounds the actua
   expect(budgets[0]?.timeoutMs).toBe(25)
   expect(budgets[0]?.signal).toBeInstanceOf(AbortSignal)
 })
+
+test('exclusão por geração aceita a revisão zerada só com a confirmação do protocolo usado', async () => {
+  for (const kind of ['learner', 'adult'] as const) {
+    const f = fixture(kind),
+      client = f.client()
+    const catalogAudience = kind === 'adult' ? ('adult' as const) : ('kids' as const)
+    const baseGeneration = randomUUID()
+    const input = { itemId: 'item', baseRevision: 2, catalogAudience }
+    for (const tool of ['studio', 'pinta'] as const) {
+      const command =
+        tool === 'studio'
+          ? {
+              ...input,
+              tool,
+              studioSeal: { protocol: 'studio-sealed-v1' as const, baseGeneration },
+            }
+          : {
+              ...input,
+              tool,
+              paletteWrite: { protocol: 'palette-cas-v1' as const, baseGeneration },
+            }
+      const head = {
+        protocol: tool === 'studio' ? 'studio-sealed-v1' : 'palette-cas-v1',
+        exists: false,
+        adopted: true,
+        revision: 0,
+        generation: randomUUID(),
+      }
+      const result = {
+        deleted: true,
+        revision: 0,
+        storageKey: null,
+        storageKeys: [],
+        [tool === 'studio' ? 'studioHead' : 'paletteHead']: head,
+      }
+      f.respond((path, cmd) => ({ ...(reply(path, cmd, f.now()) as object), result }))
+      expect((await client.remove(command)).value).toEqual(result)
+      head.generation = baseGeneration
+      expect(await failure(() => client.remove(command))).toBeInstanceOf(
+        NativeFreeClientUnavailableError,
+      )
+      head.generation = randomUUID()
+      expect(await failure(() => client.remove({ ...input, tool }))).toBeInstanceOf(
+        NativeFreeClientUnavailableError,
+      )
+      f.respond((path, cmd) => reply(path, cmd, f.now()))
+      expect(await failure(() => client.remove(command))).toBeInstanceOf(
+        NativeFreeClientUnavailableError,
+      )
+    }
+  }
+})

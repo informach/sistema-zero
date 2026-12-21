@@ -155,7 +155,13 @@ describe('os espelhos fora do members', () => {
     expect(client).toContain('createCloudMirroredMoldaPersistence(')
     // O selo mora na barra do Molda (lote 6b): o host só manda os DADOS pelo Provider do
     // próprio pacote, e a região viva fica do lado de fora, sempre montada.
-    expect(client).toContain('useHostChrome({ cloud, syncing })')
+    // Só a página adulta envia a moldura. No Kids o host mantém o padrão sem ela.
+    // Na Família o cabeçalho da página leva a seta, e o host esconde a dele (`hostBack={false}`).
+    expect(client).toContain('frame = null')
+    expect(client).toContain('hostBack = true')
+    expect(client).toMatch(
+      /useHostChrome\(\{\s*cloud,\s*syncing,\s*askHelp,\s*frame,\s*hostBack,?\s*\}\)/,
+    )
     expect(client).toContain('<mod.MoldaHostChromeProvider value={hostChrome}>')
     expect(client).toContain('<HostChromeAnnouncer text={announcement} />')
     expect(client).not.toContain('CloudSaveBadge')

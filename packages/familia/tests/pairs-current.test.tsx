@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { act, useLayoutEffect } from 'react'
-import { type PairChild, PairsClient } from '../src/app/(app)/minha-familia/duplas/pairs-client'
+import { type PairChild, PairsClient } from '../src/components/familia/minha-familia/duplas'
 
 // HTTP doubles: exercitam o cliente real, não atestam guarda/licença/Auth.
 const kids: [PairChild, PairChild] = [

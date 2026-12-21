@@ -1,0 +1,3706 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-avancado",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-faisca-avancado",
+    "title": "Matemática · Faísca · Avançado",
+    "description": "13 jogos para 5 e 6 anos que pedem inventar outro jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra: carrinhos, elevador, balanças, figuras que crescem, quadrados escondidos, programas com defeito, dominós, régua quebrada, noites, pistas, meias no escuro, bandeiras e vistas de cima. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.01",
+      "contentVersion": 1,
+      "content": {
+        "title": "Ninguém fica de fora",
+        "description": "O mínimo e mostrar quem sobra: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Ninguém fica de fora”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Todo mundo quer andar na montanha-russa. Será que ninguém fica de fora?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quantos carros, no mínimo, para ninguém ficar de fora? Brinquem de dividir pessoas em carros ou mesas e perguntem: dá com menos?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Crianças nos carrinhos da montanha-russa e duas filas ligadas por pares. Rodadas: 7 crianças, 2 por carrinho, com o MENOR número de carrinhos (4); o Zappy diz que a fila espalhada tem mais e a criança liga os pares para mostrar que ele errou (5 contra 6); cartão “10 crianças, 3 por carro: no mínimo quantos carros?” (4).",
+          "Objetivo olímpico: divisão com resto arredondada para cima (“no mínimo”) e correspondência um a um contra a impressão do espaço, frequentes na OBMEP Mirim e no Canguru.",
+          "Observe se a criança enche um carrinho antes de usar outro e se usa os pares, e não o tamanho da fila, para dizer quem tem mais."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.",
+                    "hints": ["Encha cada carrinho antes de usar outro."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 7,
+                      "nests": 6,
+                      "perNest": 2,
+                      "theme": "carrinhos",
+                      "question": "minimo"
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 4,
+                      "explanation": "Isso! Quatro carrinhos. Menos que isso, alguém fica de fora."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:ninguem-fica-de-fora",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.01:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.",
+                    "hints": ["Toque numa criança de cima e numa de baixo para fazer um par."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "filas",
+                      "top": 5,
+                      "bottom": 6,
+                      "longer": "top",
+                      "claim": "A fila de cima é mais comprida, então tem mais crianças."
+                    },
+                    "solution": {
+                      "mechanic": "filas",
+                      "explanation": "Isso! Sobrou uma embaixo: embaixo tem mais. Eu me enganei!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:ninguem-fica-de-fora",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.01:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dez crianças vão passear. Cada carro leva três. Quantos carros, no mínimo, para ninguém ficar de fora?",
+                    "hints": ["Encha os carros de três em três: 3, 6, 9... e a décima?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 10,
+                      "nests": 5,
+                      "perNest": 3,
+                      "theme": "carrinhos",
+                      "question": "minimo",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 7
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          }
+                        ],
+                        "toyPrompt": "Sente as dez crianças nos carros, enchendo um de cada vez."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 4,
+                      "explanation": "Isso! Quatro carros: três cheios e um com a décima criança.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Três carros levam só nove. Uma criança fica de fora!",
+                          "",
+                          "Com cinco sobra carro vazio. Dá com menos.",
+                          "Sete carros é demais.",
+                          "Dez seria um carro para cada criança."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:ninguem-fica-de-fora",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.01:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Ninguém fica de fora”.",
+              "prerequisites": [
+                "O jogo do Intermediário da mesma aula: “Duas minhocas para cada filhote”."
+              ],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.01",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.02",
+      "contentVersion": 1,
+      "content": {
+        "title": "O elevador da Debinha",
+        "description": "Inventar e voltar o filme: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O elevador da Debinha”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O elevador da Debinha sobe parando em cada andar. Você inventa a viagem?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quando há mais de um jeito certo, peça outro. E para saber o começo, volte a história do fim: quem saiu volta a entrar.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Elevador que para em andares; a criança escolhe quantos entram (+) ou saem (−) em cada andar. Rodadas: inventar dois jeitos de sair com 2 e chegar com 5; voltar o filme para achar quantos havia no começo (5); cartão “desceram 3, subiram 5, agora há 9: quantos havia?” (7).",
+          "Objetivo olímpico: problemas com mais de uma solução e o raciocínio de trás para a frente (operação inversa), comuns no Canguru e na OBMEP Mirim.",
+          "Observe se, no segundo jeito, a criança muda de verdade a estratégia e se, ao voltar o filme, inverte cada passo (quem saiu volta) em vez de repetir a conta."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.",
+                    "hints": ["Do 2 até o 5 faltam 3. Quantos entram em cada andar?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 2,
+                      "theme": "elevador",
+                      "goal": "criar",
+                      "target": 5,
+                      "floors": 2,
+                      "ways": 2,
+                      "capacity": 8
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 5,
+                      "explanation": "Dois jeitos diferentes! Os dois chegam com 5."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-elevador-da-debinha",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.02:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No fim, o elevador tem 6 pessoas. No 1º andar saíram 2. No 2º andar entraram 3. Quantas havia no começo?",
+                    "hints": ["Aperte Voltar o filme. Quem entrou sai. Quem saiu volta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 6,
+                      "moves": [
+                        {
+                          "dir": "out",
+                          "count": 2
+                        },
+                        {
+                          "dir": "in",
+                          "count": 3
+                        }
+                      ],
+                      "theme": "elevador",
+                      "ask": "inicio",
+                      "options": [1, 5, 7, 11]
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 5,
+                      "whys": [
+                        {
+                          "value": 1,
+                          "text": "Voltando o filme, quem saiu volta a entrar!"
+                        },
+                        {
+                          "value": 7,
+                          "text": "Os três que entraram no 2º andar saem quando o filme volta."
+                        },
+                        {
+                          "value": 11,
+                          "text": "Somou tudo. Os três que entraram têm que sair!"
+                        }
+                      ],
+                      "explanation": "Isso! Havia 5. Saíram 2: 3. Entraram 3: 6."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-elevador-da-debinha",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.02:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa parada, desceram três e subiram cinco. Agora há nove. Quantos havia antes?",
+                    "hints": ["Volte o filme: os 5 que subiram descem e os 3 que desceram voltam."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 9,
+                      "stops": [
+                        {
+                          "in": 5,
+                          "out": 3
+                        }
+                      ],
+                      "theme": "elevador",
+                      "ask": "inicio",
+                      "options": [1, 7, 9, 11],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 7
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 11
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 17
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 1
+                          }
+                        ],
+                        "toyPrompt": "Aperte Voltar o filme. Depois escolha uma carta."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 7,
+                      "explanation": "Isso! Havia sete. Desceram três: quatro. Subiram cinco: nove.",
+                      "card": {
+                        "answer": 0,
+                        "reasons": [
+                          "",
+                          "Ao contrário: quem subiu desce, quem desceu sobe.",
+                          "Nove é agora. E antes?",
+                          "Somou tudo.",
+                          "Fez a mesma conta de ida."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-elevador-da-debinha",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.02:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O elevador da Debinha”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “O ônibus da Debinha”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.02",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.03",
+      "contentVersion": 1,
+      "content": {
+        "title": "As balanças do mercado",
+        "description": "Trocas em cadeia e o menor número: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “As balanças do mercado”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "No mercado, cada fruta pesa diferente. As balancinhas dão a dica. Vamos equilibrar?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Se uma coisa vale duas, e cada uma dessas vale duas, a primeira vale quatro. Brinquem de trocas: dá para pagar com menos moedas?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Balança com três pesos e balancinhas-dica (melancia = 2 abacaxis, abacaxi = 2 maçãs; caixas grande, média e pequena). Rodadas: equilibrar a melancia com maçãs (4); melancia e maçã com o MENOR número de frutas (2 abacaxis e 1 maçã); cartão “a grande vale quantas pequenas?” (6).",
+          "Objetivo olímpico: trocas em cadeia (equivalências transitivas) e o menor número de peças, clássicos de balança do Canguru e da OBMEP Mirim.",
+          "Observe se a criança encadeia as duas trocas ou para na primeira (o “dois” em abacaxis) e se lembra da fruta leve que está junto da melancia."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.",
+                    "hints": ["Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 4,
+                      "right": 0,
+                      "fruits": {
+                        "theme": "frutas",
+                        "left": [1, 0, 0],
+                        "basket": [0, 0, 6]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Isso! Quatro maçãs: a melancia vale dois abacaxis, e cada abacaxi vale duas maçãs."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:as-balancas-do-mercado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.03:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora a melancia tem uma maçã junto. Equilibre usando o MENOR número de frutas.",
+                    "hints": [
+                      "Abacaxi pesa como duas maçãs. Use abacaxis para gastar menos frutas."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 5,
+                      "right": 0,
+                      "fruits": {
+                        "theme": "frutas",
+                        "left": [1, 0, 1],
+                        "basket": [0, 3, 6]
+                      },
+                      "fewest": true
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Isso! Só três frutas: dois abacaxis e uma maçã."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:as-balancas-do-mercado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.03:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?",
+                    "hints": ["A grande vale duas médias. Cada média vale três pequenas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 6,
+                      "right": 0,
+                      "fruits": {
+                        "theme": "caixas",
+                        "left": [1, 0, 0],
+                        "basket": [0, 0, 8]
+                      },
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          }
+                        ],
+                        "toyPrompt": "Ponha caixas pequenas no prato até a balança ficar reta."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Isso! Seis pequenas: cada média vale três, e a grande vale duas médias.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Cinco é dois mais três. Cada média vale três!",
+                          "",
+                          "Três é uma média só.",
+                          "Dois é em médias.",
+                          "Nove seria com três médias."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:as-balancas-do-mercado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.03:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Igualdade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “As balanças do mercado”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “A balança da melancia”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.03",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.04",
+      "contentVersion": 1,
+      "content": {
+        "title": "A figura que cresce",
+        "description": "Padrões que crescem: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A figura que cresce”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Esta figura cresce um pouquinho de cada vez. Você descobre como ela cresce?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Descobrir o que muda de uma figura para a outra deixa prever as próximas sem desenhar todas. Pergunte: e a figura dez?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Malha para pintar e colar para inventar. Rodadas: as figuras 1, 2 e 3 crescem em L; pintar a figura 4 (7 casas); inventar dois colares de 9 contas com bloco de 3, duas cores e a 7ª conta vermelha; cartão “quantos quadradinhos na figura 5?” (9).",
+          "Objetivo olímpico: padrões que crescem (sequência aritmética) e a posição de um termo pelo bloco que se repete, presentes na OBMEP Mirim e no Canguru.",
+          "Observe se a criança descobre a regra (ganha um em cima e um do lado) em vez de copiar a última figura, e se conta 1, 2, 3, 1, 2, 3, 1 para achar a 7ª conta."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Olhe as figuras 1, 2 e 3. Pinte a figura 4 na malha.",
+                    "hints": ["Compare a figura 2 com a 3: o que ela ganhou?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "malha",
+                      "columns": 5,
+                      "rows": 5,
+                      "shown": [
+                        [[0, 0]],
+                        [[0, 1], [0, 0], [1, 1]],
+                        [[0, 2], [0, 1], [0, 0], [1, 2], [2, 2]]
+                      ],
+                      "label": 4,
+                      "target": [[0, 3], [0, 2], [0, 1], [0, 0], [1, 3], [2, 3], [3, 3]],
+                      "rule": "Cada figura ganha UM em cima e UM do lado."
+                    },
+                    "solution": {
+                      "mechanic": "malha",
+                      "explanation": "Isso! Sete: um em cima e um do lado a mais que a figura 3."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:a-figura-que-cresce",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.04:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.",
+                    "hints": ["Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "colar",
+                      "colors": ["vermelho", "azul", "amarelo"],
+                      "beads": [null, null, null],
+                      "cut": false,
+                      "create": {
+                        "length": 9,
+                        "position": 7,
+                        "color": "vermelho",
+                        "colors": 2
+                      },
+                      "ways": 2
+                    },
+                    "solution": {
+                      "mechanic": "colar",
+                      "block": ["vermelho", "azul", "azul"],
+                      "explanation": "Dois colares diferentes! Nos dois, a 1ª conta do bloco é vermelha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:a-figura-que-cresce",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.04:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Figura 1, um quadradinho. Figura 2, três. Figura 3, cinco. Quantos quadradinhos terá a figura 5?",
+                    "hints": [
+                      "Pinte a figura 4 de cabeça e depois ponha mais um em cima e um do lado."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "malha",
+                      "columns": 5,
+                      "rows": 5,
+                      "shown": [
+                        [[0, 0]],
+                        [[0, 1], [0, 0], [1, 1]],
+                        [[0, 2], [0, 1], [0, 0], [1, 2], [2, 2]]
+                      ],
+                      "label": 5,
+                      "target": [
+                        [0, 4],
+                        [0, 3],
+                        [0, 2],
+                        [0, 1],
+                        [0, 0],
+                        [1, 4],
+                        [2, 4],
+                        [3, 4],
+                        [4, 4]
+                      ],
+                      "rule": "Cada figura ganha UM em cima e UM do lado.",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 7
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 11
+                          }
+                        ],
+                        "toyPrompt": "Pinte a figura 5 na malha."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "malha",
+                      "explanation": "Isso! Nove: 1, 3, 5, 7, 9. Cada figura ganha dois.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Sete é a figura 4.",
+                          "Oito? Os números pulam de dois: 1, 3, 5, 7...",
+                          "",
+                          "Não é o dobro: cresce dois de cada vez.",
+                          "Onze já é a figura 6."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:a-figura-que-cresce",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.04:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Padrao",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A figura que cresce”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “O trem das figuras”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.04",
+          "skillKeys": ["f-padrao"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.05",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quantos quadrados você vê?",
+        "description": "Achar todos sem repetir: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Quantos quadrados você vê?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Tem quadrado escondido aqui dentro! Use as molduras para achar todos, sem repetir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Contar figuras escondidas pede ordem: primeiro as pequenas, depois as grandes. Pergunte: como você sabe que achou todas?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Molduras transparentes sobre a figura: cada quadrado achado é guardado e repetido não conta; Achei todos confere. Rodadas: quadrado 2×2 (5 quadrados); fileira de 3 (6 fileiras); cartão “quantos quadrados no 3×2?” (8).",
+          "Objetivo olímpico: contagem exaustiva e organizada (por tamanho), um clássico do Canguru.",
+          "Observe se a criança organiza a busca (primeiro os pequenos, depois os grandes) e como sabe que achou todos."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.",
+                    "hints": ["Ponha a moldura pequena em cada casa. E a grande?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "molduras",
+                      "columns": 2,
+                      "rows": 2,
+                      "frames": [[1, 1], [2, 2]],
+                      "noun": "quadrado"
+                    },
+                    "solution": {
+                      "mechanic": "molduras",
+                      "explanation": "Cinco! Quatro pequenos e um grande."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-quadrados-voce-ve",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.05:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora ache TODAS as fileiras: de uma casa, de duas e de três.",
+                    "hints": ["Primeiro todas de um. Depois todas de dois. Depois a de três."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "molduras",
+                      "columns": 3,
+                      "rows": 1,
+                      "frames": [[1, 1], [2, 1], [3, 1]],
+                      "noun": "fileira"
+                    },
+                    "solution": {
+                      "mechanic": "molduras",
+                      "explanation": "Seis! Três de um, duas de dois e uma de três."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-quadrados-voce-ve",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.05:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos quadrados há nesta figura? Conte os pequenos e os grandes.",
+                    "hints": ["Primeiro os pequenos. Depois procure os quadrados grandes."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "molduras",
+                      "columns": 3,
+                      "rows": 2,
+                      "frames": [[1, 1], [2, 2]],
+                      "noun": "quadrado",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 7
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 10
+                          }
+                        ],
+                        "toyPrompt": "Use as molduras e guarde todos os quadrados."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "molduras",
+                      "explanation": "Isso! Oito: seis pequenos e dois grandes.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Seis são só os pequenos. E os grandes?",
+                          "Tem mais de um quadrado grande!",
+                          "",
+                          "Nove é demais. Aqui não cabe quadrado de três.",
+                          "Dez é demais. Contou algum duas vezes?"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-quadrados-voce-ve",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.05:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Forma",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Quantos quadrados você vê?”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “A borboleta do espelho”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.05",
+          "skillKeys": ["f-forma"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.06",
+      "contentVersion": 1,
+      "content": {
+        "title": "O programa com defeito",
+        "description": "Consertar e contar caminhos: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O programa com defeito”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O programa do Zappy tem um defeito. Você conserta e ainda acha outros caminhos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Achar a única seta errada e depois todos os caminhos treina pensar como quem programa. Peça para a criança mostrar com o dedo.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Setas na malha e o botão Voar. Rodadas: o programa do Zappy bate numa pedra; trocar SÓ UMA seta para ele chegar (a 3ª); achar todos os caminhos de exatamente 3 setas (3); cartão “só para a direita e para cima: quantos caminhos?” (6).",
+          "Objetivo olímpico: depurar um algoritmo e contar caminhos em malha, ligados ao pensamento computacional e frequentes na OBMEP Mirim e no Canguru.",
+          "Observe se a criança segue o programa com o dedo para achar onde ele bate e se varia de forma organizada o lugar da seta diferente."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.",
+                    "hints": ["Ande com o dedo seta por seta. Onde bate?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 5,
+                      "rows": 4,
+                      "start": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "home": {
+                        "x": 4,
+                        "y": 2
+                      },
+                      "rocks": [
+                        {
+                          "x": 2,
+                          "y": 2
+                        },
+                        {
+                          "x": 1,
+                          "y": 0
+                        }
+                      ],
+                      "maxCommands": 5,
+                      "given": ["right", "right", "up", "right", "up"],
+                      "fix": true,
+                      "claim": "Meu programa leva para casa."
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Isso! Só a terceira seta estava errada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:o-programa-com-defeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.06:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ache TODOS os caminhos de exatamente três setas até a casa. Guarde cada um.",
+                    "hints": ["A seta para cima pode ir no começo, no meio ou no fim."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 5,
+                      "rows": 4,
+                      "start": {
+                        "x": 1,
+                        "y": 2
+                      },
+                      "home": {
+                        "x": 3,
+                        "y": 1
+                      },
+                      "rocks": [
+                        {
+                          "x": 0,
+                          "y": 0
+                        },
+                        {
+                          "x": 4,
+                          "y": 3
+                        }
+                      ],
+                      "maxCommands": 3,
+                      "goal": "todos",
+                      "length": 3
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Três caminhos! A seta para cima no começo, no meio ou no fim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:o-programa-com-defeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.06:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Andando só para a direita e para cima, quantos caminhos diferentes levam até a casa?",
+                    "hints": ["Comece pelos caminhos das beiradas. Depois os de zigue-zague."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 5,
+                      "rows": 4,
+                      "start": {
+                        "x": 1,
+                        "y": 3
+                      },
+                      "home": {
+                        "x": 3,
+                        "y": 1
+                      },
+                      "rocks": [
+                        {
+                          "x": 0,
+                          "y": 0
+                        }
+                      ],
+                      "maxCommands": 4,
+                      "goal": "todos",
+                      "length": 4,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          }
+                        ],
+                        "toyPrompt": "Monte caminhos de quatro setas e guarde cada um."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Isso! Seis caminhos: dois pelas beiradas e quatro em zigue-zague.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "Tem mais que os dois das beiradas.",
+                          "Faltam os que fazem zigue-zague.",
+                          "Falta um. Teste no brinquedo!",
+                          "",
+                          "Oito é demais. Algum se repetiu?"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:o-programa-com-defeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.06:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-localizacao-caminhos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Caminho",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “O programa com defeito”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “Zappy passa pela maçã”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.06",
+          "skillKeys": ["f-caminho"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.07",
+      "contentVersion": 1,
+      "content": {
+        "title": "Dá ou não dá?",
+        "description": "Mostrar que não dá: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Dá ou não dá?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Cada dominó cobre duas casas. Será que sempre dá para cobrir tudo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Às vezes a resposta é: não dá. Cada dominó cobre duas casas, então com um número ímpar de casas sempre sobra uma.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Dominós sobre uma figura (tocar em duas casas vizinhas) e o botão Não dá! Rodadas: cobrir a mesma figura de dois jeitos; o Zappy diz que dá para cobrir o 3×3 e a criança mostra que sempre sobra uma; cartão “qual figura NÃO dá para cobrir?” (a cruz de cinco).",
+          "Objetivo olímpico: mostrar que algo é impossível usando paridade (de dois em dois sobra um), uma ideia central da OBMEP.",
+          "Observe se a criança passa de tentar ao acaso para o argumento “nove é ímpar” e se usa a contagem das casas no cartão."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cubra a figura com dominós. Depois cubra de OUTRO jeito.",
+                    "hints": ["Comece pelos cantos. Um canto só tem um jeito de ser coberto?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "dominos",
+                      "cells": [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [2, 2], [3, 2]],
+                      "ways": 2
+                    },
+                    "solution": {
+                      "mechanic": "dominos",
+                      "explanation": "Dois jeitos diferentes! A mesma figura, outros dominós."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:da-ou-nao-da",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.07:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!",
+                    "hints": [
+                      "Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "dominos",
+                      "cells": [
+                        [0, 0],
+                        [1, 0],
+                        [2, 0],
+                        [0, 1],
+                        [1, 1],
+                        [2, 1],
+                        [0, 2],
+                        [1, 2],
+                        [2, 2]
+                      ],
+                      "claim": "Dá para cobrir tudo com dominós."
+                    },
+                    "solution": {
+                      "mechanic": "dominos",
+                      "explanation": "Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:da-ou-nao-da",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.07:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual destas figuras NÃO dá para cobrir com dominós?",
+                    "hints": ["Conte as casas de cada figura. Dá para fazer pares?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "dominos",
+                      "cells": [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "figura",
+                            "cells": [[0, 0], [1, 0], [0, 1], [1, 1]],
+                            "label": "quadrado de quatro"
+                          },
+                          {
+                            "kind": "figura",
+                            "cells": [[0, 0], [1, 0], [2, 0], [3, 0]],
+                            "label": "fila de quatro"
+                          },
+                          {
+                            "kind": "figura",
+                            "cells": [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [3, 2]],
+                            "label": "L de seis"
+                          },
+                          {
+                            "kind": "figura",
+                            "cells": [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]],
+                            "label": "cruz de cinco"
+                          },
+                          {
+                            "kind": "figura",
+                            "cells": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+                            "label": "retângulo de seis"
+                          }
+                        ],
+                        "toyPrompt": "Escolha uma figura e tente cobrir com dominós."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "dominos",
+                      "explanation": "Isso! A cruz tem cinco casas. Dominó cobre de dois em dois: sempre sobra.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "Essa dá: olhe os pares.",
+                          "Essa dá: olhe os pares.",
+                          "Essa dá: olhe os pares.",
+                          "",
+                          "Essa dá: olhe os pares."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:da-ou-nao-da",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.07:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Montagem",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Dá ou não dá?”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “A peça que sobra”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.07",
+          "skillKeys": ["f-montagem"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.08",
+      "contentVersion": 1,
+      "content": {
+        "title": "A régua quebrada",
+        "description": "Medir de verdade: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A régua quebrada”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A régua quebrou e não começa no zero. Ainda dá para medir?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Medir é contar os pulinhos, não ler o número da ponta. Meçam um lápis com a régua começando no 3 e não no zero.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Régua quebrada (começa no 3 ou no 4) com pulinhos para tocar, e a volta da formiga em duas figuras. Rodadas: medir a fita do 3 ao 7 (4); o Zappy diz que figuras de mesma área têm a mesma volta e a criança conta os lados (8 contra 10); cartão do lápis do 4 ao 9 (5).",
+          "Objetivo olímpico: medir como distância (e não ler o número da ponta) e diferenciar área de perímetro, recorrentes no Canguru e na OBMEP Mirim.",
+          "Observe se a criança conta as marcas ou os pulinhos e se separa “quantos quadradinhos” de “quanto mede a volta”."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A régua quebrou e começa no 3. Quanto mede a fita?",
+                    "hints": ["Não conte as marcas. Conte os pulinhos de uma marca até a outra."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "regua",
+                      "start": 3,
+                      "end": 10,
+                      "from": 3,
+                      "to": 7,
+                      "object": "fita",
+                      "options": [3, 4, 7, 10]
+                    },
+                    "solution": {
+                      "mechanic": "regua",
+                      "answer": 4,
+                      "whys": [
+                        {
+                          "value": 3,
+                          "text": "Três é onde a fita começa. Conte os pulinhos!"
+                        },
+                        {
+                          "value": 7,
+                          "text": "Sete é onde a fita acaba. Conte os pulinhos!"
+                        },
+                        {
+                          "value": 10,
+                          "text": "Dez é o fim da régua, não da fita."
+                        }
+                      ],
+                      "explanation": "Isso! Do 3 ao 7 são 4 pulinhos. A fita mede 4."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:a-regua-quebrada",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.08:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.",
+                    "hints": ["Toque em cada lado da borda. A formiga conta a volta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "contorno",
+                      "figures": [
+                        {
+                          "id": "quadrado",
+                          "name": "o quadrado",
+                          "cells": [[0, 0], [1, 0], [0, 1], [1, 1]]
+                        },
+                        {
+                          "id": "fila",
+                          "name": "a fila",
+                          "cells": [[0, 0], [1, 0], [2, 0], [3, 0]]
+                        }
+                      ],
+                      "claim": "As duas têm 4 quadradinhos, então a volta da formiga é igual."
+                    },
+                    "solution": {
+                      "mechanic": "contorno",
+                      "explanation": "Isso! A fila: 10 pedacinhos. O quadrado: 8. Eu me enganei!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:a-regua-quebrada",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.08:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A régua quebrou e começa no 4. O lápis vai do 4 ao 9. Quanto mede o lápis?",
+                    "hints": ["Comece no 4 e pule até o 9. Quantos pulinhos?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "regua",
+                      "start": 4,
+                      "end": 12,
+                      "from": 4,
+                      "to": 9,
+                      "object": "lapis",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 9
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 13
+                          }
+                        ],
+                        "toyPrompt": "Toque nos pulinhos do lápis, do 4 até o 9."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "regua",
+                      "answer": 5,
+                      "explanation": "Isso! Do 4 ao 9 são cinco pulinhos. O lápis mede 5.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Quatro é onde o lápis começa.",
+                          "",
+                          "Seis conta as marcas. Conte os pulinhos!",
+                          "Nove é onde o lápis acaba.",
+                          "Somou o começo e o fim."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:a-regua-quebrada",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.08:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Medida",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A régua quebrada”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “Medir com dois blocos”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.08",
+          "skillKeys": ["f-medida"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.09",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quantas noites faltam?",
+        "description": "Contar o tempo: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Quantas noites faltam?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Falta pouco para o aniversário! Quantas vezes você vai dormir até lá?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quantas noites até o passeio? Contem as noites, não os dias. E quando há duas respostas certas, procurem as duas.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar TODOS os dias seguidos ao sábado (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
+          "Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.",
+          "Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é quinta. O aniversário é na segunda. Quantas noites faltam?",
+                    "hints": ["Conte as luas entre hoje e o aniversário. Não conte os dias!"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "noites",
+                      "days": [2, 3, 4, 5, 6, 0, 1, 2],
+                      "ask": "noites",
+                      "today": 2,
+                      "event": 6,
+                      "options": [3, 4, 5]
+                    },
+                    "solution": {
+                      "mechanic": "noites",
+                      "answer": 4,
+                      "whys": [
+                        {
+                          "value": 5,
+                          "text": "Cinco são os dias, contando hoje. Conte as luas!"
+                        },
+                        {
+                          "value": 3,
+                          "text": "Três é pouco. Conte as luas até a segunda."
+                        }
+                      ],
+                      "explanation": "Isso! Quatro noites: de quinta para sexta, sábado, domingo e segunda."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:quantas-noites-faltam",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.09:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.",
+                    "hints": [
+                      "Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "noites",
+                      "days": [1, 2, 3, 4, 5, 6, 0, 1],
+                      "ask": "vizinhos",
+                      "today": 5
+                    },
+                    "solution": {
+                      "mechanic": "noites",
+                      "answer": 0,
+                      "explanation": "Isso! Sexta ou domingo: os dois ficam do lado do sábado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:quantas-noites-faltam",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.09:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ontem foi sexta. Que dia vai ser depois de amanhã?",
+                    "hints": [
+                      "Se ontem foi sexta, hoje é o dia seguinte. Ande um dia de cada vez."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "noites",
+                      "days": [3, 4, 5, 6, 0, 1, 2, 3],
+                      "ask": "dia",
+                      "today": 2,
+                      "steps": 3,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "dia",
+                            "day": 6
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 0
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 1
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 2
+                          },
+                          {
+                            "kind": "dia",
+                            "day": 5
+                          }
+                        ],
+                        "toyPrompt": "Toque em ontem, hoje, amanhã e depois de amanhã."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "noites",
+                      "answer": 0,
+                      "explanation": "Isso! Ontem sexta, hoje sábado, amanhã domingo. Depois de amanhã: segunda.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Sábado é hoje!",
+                          "Domingo é amanhã. E depois?",
+                          "",
+                          "Terça passou um dia.",
+                          "Sexta foi ontem."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:quantas-noites-faltam",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.09:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Tempo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Quantas noites faltam?”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “A roda dos dias”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.09",
+          "skillKeys": ["f-tempo"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.10",
+      "contentVersion": 1,
+      "content": {
+        "title": "A pista que falta",
+        "description": "Boas perguntas e pistas que faltam: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A pista que falta”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Escolhi um monstrinho. Faça as perguntas certas para descobrir!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma boa pergunta tira muitos de uma vez. E se ainda há dois jeitos certos, falta pista: não dá para saber.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Lia no meio, Téo longe da janela: quem fica perto da janela?” (Bia).",
+          "Objetivo olímpico: escolher boas perguntas, perceber quando falta informação e eliminar com negação, presentes no Canguru e na OBMEP Mirim.",
+          "Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.",
+                    "hints": ["Escolha perguntas que tiram monstrinhos. Todos têm boca!"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pistas",
+                      "monsters": [
+                        {
+                          "id": "a",
+                          "color": "azul",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "b",
+                          "color": "rosa",
+                          "eyes": 2,
+                          "horns": false
+                        },
+                        {
+                          "id": "c",
+                          "color": "azul",
+                          "eyes": 2,
+                          "horns": false
+                        },
+                        {
+                          "id": "d",
+                          "color": "rosa",
+                          "eyes": 2,
+                          "horns": true
+                        }
+                      ],
+                      "clues": [
+                        {
+                          "id": "chifre",
+                          "about": "chifres",
+                          "yes": true
+                        },
+                        {
+                          "id": "azul",
+                          "about": "cor",
+                          "color": "azul",
+                          "yes": false
+                        },
+                        {
+                          "id": "boca",
+                          "about": "boca",
+                          "yes": true
+                        }
+                      ],
+                      "askUseless": false,
+                      "choose": 2
+                    },
+                    "solution": {
+                      "mechanic": "pistas",
+                      "hidden": "d",
+                      "explanation": "Isso! Com duas perguntas você achou o meu monstrinho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:a-pista-que-falta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.10:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.",
+                    "hints": ["Ponha o gato na casa amarela ou na verde. Guarde. Depois troque."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "casas",
+                      "mode": "casas",
+                      "items": ["gato", "cachorro", "coelho"],
+                      "clues": [
+                        {
+                          "item": "gato",
+                          "rule": "nao_em",
+                          "slot": 0
+                        }
+                      ],
+                      "goal": "criar",
+                      "ways": 2,
+                      "claim": "Com essa pista já dá para saber onde cada um mora."
+                    },
+                    "solution": {
+                      "mechanic": "casas",
+                      "slots": [1, 0, 2],
+                      "explanation": "Viu? Dois jeitos. Falta pista! Eu me enganei."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:a-pista-que-falta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.10:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia está no meio. Téo não está perto da janela. Quem está perto da janela?",
+                    "hints": ["Ponha a Lia no meio primeiro. Onde o Téo pode sentar?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "casas",
+                      "mode": "cadeiras",
+                      "items": ["teo", "lia", "bia"],
+                      "clues": [
+                        {
+                          "item": "lia",
+                          "rule": "em",
+                          "slot": 1
+                        },
+                        {
+                          "item": "teo",
+                          "rule": "nao_em",
+                          "slot": 0
+                        }
+                      ],
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "pessoas",
+                            "ids": ["lia"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["teo"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["bia"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": ["teo", "bia"]
+                          },
+                          {
+                            "kind": "pessoas",
+                            "ids": []
+                          }
+                        ],
+                        "toyPrompt": "Sente as três crianças seguindo as pistas."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "casas",
+                      "slots": [2, 1, 0],
+                      "explanation": "Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "A Lia está no meio.",
+                          "O Téo não está perto da janela.",
+                          "",
+                          "O Téo não pode: a pista diz que ele não está perto da janela.",
+                          "Dá sim: só sobra uma cadeira para a Bia."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:a-pista-que-falta",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.10:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Pistas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “A pista que falta”.",
+              "prerequisites": [
+                "O jogo do Intermediário da mesma aula: “Quem mora em cada casa?”."
+              ],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.10",
+          "skillKeys": ["f-pistas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.11",
+      "contentVersion": 1,
+      "content": {
+        "title": "As meias no escuro",
+        "description": "Pode, certo, impossível e o azar: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “As meias no escuro”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "No escuro não dá para ver. Mas dá para pensar no azar!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Para ter certeza, pense no pior azar. Peguem meias de duas cores numa gaveta e perguntem: quantas tirar para ter um par?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas em que estrela PODE sair e lua é IMPOSSÍVEL; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).",
+          "Objetivo olímpico: possível, certo e impossível e o pior caso (princípio da casa dos pombos), clássicos da OBMEP.",
+          "Observe se a criança diferencia “pode” de “com certeza” e se pensa no maior azar antes de escolher a carta."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.",
+                    "hints": ["Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["estrela", "lua", "coracao"],
+                      "questions": [],
+                      "draws": 0,
+                      "build": {
+                        "may": "estrela",
+                        "never": "lua",
+                        "max": 8
+                      },
+                      "ways": 2
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": [],
+                      "explanation": "Isso! Duas caixas diferentes, as duas certas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:as-meias-no-escuro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.11:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?",
+                    "hints": ["Toque em: E se der azar? Veja as duas primeiras."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["azul", "azul", "azul", "vermelho", "vermelho", "vermelho"],
+                      "questions": [],
+                      "draws": 6,
+                      "worst": "par",
+                      "theme": "meias",
+                      "options": [2, 3, 4]
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": [],
+                      "count": 3,
+                      "whys": [
+                        {
+                          "value": 2,
+                          "text": "Com duas, pode sair uma de cada cor!"
+                        },
+                        {
+                          "value": 4,
+                          "text": "Com três já tem par! Quatro é demais."
+                        }
+                      ],
+                      "explanation": "Isso! Três. Com azar, as duas primeiras são diferentes. A terceira faz par."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:as-meias-no-escuro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.11:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?",
+                    "hints": ["E se saírem todas as azuis antes?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["vermelho", "vermelho", "azul", "azul", "azul"],
+                      "questions": [],
+                      "draws": 5,
+                      "worst": "cores",
+                      "theme": "bolas",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 2
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 3
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 5
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          }
+                        ],
+                        "toyPrompt": "Toque em: E se der azar? Veja o que sai."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": [],
+                      "count": 4,
+                      "explanation": "Isso! Quatro. Com azar, saem as três azuis. A quarta é vermelha.",
+                      "card": {
+                        "answer": 2,
+                        "reasons": [
+                          "Podem sair duas azuis.",
+                          "E se saírem as três azuis?",
+                          "",
+                          "Com quatro já dá.",
+                          "Só há cinco bolas!"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:as-meias-no-escuro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.11:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Chance",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “As meias no escuro”.",
+              "prerequisites": ["O jogo do Intermediário da mesma aula: “Os dois saquinhos”."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.11",
+          "skillKeys": ["f-chance"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.12",
+      "contentVersion": 1,
+      "content": {
+        "title": "Todas as bandeiras",
+        "description": "Todas, sem esquecer nem repetir: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Todas as bandeiras”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Duas listras, três cores. Quantas bandeiras diferentes dá para fazer?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Uma tabela mostra quando já estão todas. Brinquem de fotos em fila: quem vai na frente? E depois?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Bandeiras de duas listras numa tabela, fotos de três bichos em fila e toca-aqui entre amigos. Rodadas: todas as bandeiras de 3 cores com listras diferentes (6); o álbum do Zappy tem 4 fotos e a criança acha as 2 que faltam; cartão “4 amigos, cada um bate com cada outro uma vez” (6).",
+          "Objetivo olímpico: listar todas as possibilidades sem repetir (combinações e permutações), frequentes no Canguru e na OBMEP Mirim.",
+          "Observe se a criança fixa uma escolha e varia a outra, e se percebe que bandeira de cor repetida ou toca-aqui consigo mesmo não vale."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça TODAS as bandeiras de duas listras, uma em cima e uma embaixo, com cores diferentes.",
+                    "hints": ["Fique com uma cor em cima e troque só a de baixo."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "combinacoes",
+                      "theme": "bandeiras",
+                      "rows": ["vermelha", "azul", "amarela"],
+                      "columns": ["vermelha", "azul", "amarela"]
+                    },
+                    "solution": {
+                      "mechanic": "combinacoes",
+                      "explanation": "Seis bandeiras! A tabela encheu: são todas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:todas-as-bandeiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.12:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.",
+                    "hints": ["Olhe quem está na frente em cada foto."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "fotos",
+                      "animals": ["gato", "cachorro", "coelho"],
+                      "album": [[1, 0, 2], [0, 1, 2], [2, 1, 0], [0, 2, 1]],
+                      "claim": "Achei todas as fotos diferentes!"
+                    },
+                    "solution": {
+                      "mechanic": "fotos",
+                      "explanation": "Isso! Faltavam duas fotos. Eu me enganei!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:todas-as-bandeiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.12:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?",
+                    "hints": [
+                      "Comece por um amigo: ele bate com os outros três. Depois o próximo."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "tocaaqui",
+                      "people": 4,
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "numero",
+                            "value": 4
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 6
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 8
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 12
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 16
+                          }
+                        ],
+                        "toyPrompt": "Ligue dois amigos para cada toca-aqui. Não repita!"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "tocaaqui",
+                      "explanation": "Isso! Seis: três, mais dois, mais um.",
+                      "card": {
+                        "answer": 1,
+                        "reasons": [
+                          "Quatro são os amigos.",
+                          "",
+                          "Oito é demais: conte as linhas.",
+                          "Contou cada toca-aqui duas vezes.",
+                          "Ninguém bate com ele mesmo!"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:todas-as-bandeiras",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.12:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Todas as bandeiras”.",
+              "prerequisites": [
+                "O jogo do Intermediário da mesma aula: “Todas as roupas do Zappy”."
+              ],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.12",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.advanced.13",
+      "contentVersion": 1,
+      "content": {
+        "title": "Visto de cima",
+        "description": "Desafio extra em 3D: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Visto de cima”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Como o Zappy vê a construção lá de cima? Gire e imagine!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Imaginar como a gente vê de cima, ou se um papel dobra numa caixa, é ver o espaço por dentro. Montem e desmontem uma caixinha.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Construções de cubinhos em 3D que giram, malha para pintar a vista de cima e moldes de papel que dobram. Rodadas: pintar a vista de cima de 5 cubinhos com uma torre (4 casas); marcar todos os moldes que viram caixa (2 de 3); cartão “qual é a vista de cima?” com a vista espelhada e a de frente como armadilhas.",
+          "Objetivo olímpico: vistas de sólidos e planificações do cubo, desafios espaciais típicos do Canguru.",
+          "Observe se a criança gira a construção para ver lá atrás e se percebe que a torre, de cima, ocupa uma casa só."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Olhe a construção. Pinte na malha o que se vê de CIMA. A faixa amarela é a frente.",
+                    "hints": ["Toque em Ver de cima. Pinte cada casa que tem cubinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "cubos3d",
+                      "cubes": [[0, 0, 2], [1, 0, 2], [1, 1, 2], [1, 0, 1], [2, 0, 0]],
+                      "view": "cima"
+                    },
+                    "solution": {
+                      "mechanic": "cubos3d",
+                      "answer": 4,
+                      "explanation": "Isso! De cima são quatro casas. A torre vira uma casa só."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:visto-de-cima",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.13:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quais moldes dobram numa caixa? Marque TODOS.",
+                    "hints": ["Dobre cada molde. Olhe se fecha tudo, sem buraco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "moldes",
+                      "nets": [
+                        [[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [1, 2]],
+                        [[0, 1], [1, 1], [2, 1], [3, 1], [0, 0], [1, 0]],
+                        [[0, 1], [1, 1], [2, 1], [3, 1], [0, 0], [2, 2]]
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "moldes",
+                      "explanation": "Isso! Dois moldes viram caixa. O outro não fecha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:visto-de-cima",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.13:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Esta construção tem seis cubinhos. Qual é a vista de cima? A faixa amarela é a frente.",
+                    "hints": ["Gire para ver lá atrás. E a torre, de cima, ocupa quantas casas?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "cubos3d",
+                      "cubes": [[0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 0, 2], [2, 0, 2]],
+                      "view": "cima",
+                      "card": {
+                        "options": [
+                          {
+                            "kind": "vista",
+                            "cells": [[2, 0], [2, 1], [1, 1], [1, 2], [0, 2]]
+                          },
+                          {
+                            "kind": "vista",
+                            "cells": [[0, 1], [1, 1], [1, 2], [2, 2]]
+                          },
+                          {
+                            "kind": "vista",
+                            "cells": [[0, 2], [1, 2], [2, 2], [1, 1]]
+                          },
+                          {
+                            "kind": "vista",
+                            "cells": [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2]]
+                          },
+                          {
+                            "kind": "vista",
+                            "cells": [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 1]]
+                          }
+                        ],
+                        "toyPrompt": "Gire a construção e pinte a vista de cima."
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "cubos3d",
+                      "answer": 5,
+                      "explanation": "Isso! Cinco casas: a torre, de cima, ocupa uma casa só.",
+                      "card": {
+                        "answer": 3,
+                        "reasons": [
+                          "Essa está trocada: a direita foi para a esquerda.",
+                          "Esqueceu o cubinho lá de trás.",
+                          "Essa é a vista de frente, não de cima.",
+                          "",
+                          "De cima, a torre ocupa uma casa só."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:visto-de-cima",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.advanced.13:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Forma",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "objective": "Resolver e conferir as rodadas de “Visto de cima”.",
+              "prerequisites": [
+                "O jogo do Intermediário da mesma aula: “Quantos faltam para o cubão?”."
+              ],
+              "supports": [
+                "Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.advanced.13",
+          "skillKeys": ["f-forma"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

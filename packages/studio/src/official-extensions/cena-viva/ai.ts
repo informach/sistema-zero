@@ -28,9 +28,9 @@ SZCenaViva.cena({
 
 - Quando: comecar, tocar, encostar (com quem), juntar (1 a 3 estrelas), acender, cena (qual),
   sinal (sol|lua|coracao em com).
-- Comandos: andar(direita|esquerda|cima|baixo, 1 a 4), pular, irAte(quem), voltar,
+- Comandos: andar(direita|esquerda|cima|baixo, 1 a 5), pular, irAte(quem), voltar,
   cara(feliz|triste|bravo|surpreso), mostrar(aparecer|sumir), tamanho(crescer|diminuir),
-  desenho(1|2), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
+  desenho(1 a 4 conforme os quadros disponíveis), virar(), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
   repetir(2 a 4 ou "sempre", function () {…}), esperar(1 a 3), estrela, mudarCena(qual), fim.
 - Decisão: se(condicao, function () {…}); repetição: repetirAte(condicao, function () {…}).
   As únicas condições são "luz-acesa", "luz-apagada", "estrelas-0", "estrelas-1",
@@ -45,7 +45,7 @@ SZCenaViva.cena({
 - Repetir até tem limite de 1.000 voltas e 60 segundos ativos; pausa não consome esse tempo.
   O limite interrompe só a sequência, com aviso, sem avançar nem comemorar. Ciclos de sinais
   também são interrompidos. Não use esses limites como objetivo de aprendizagem.
-- O palco tem 6 casas de largura e 4 de altura. As setas são as da tela, não "virar".
+- O palco tem 6 casas de largura e 4 de altura. Na mesa 3D, cima e baixo andam no chão (trás e frente). andar(subir|descer, 1 a 5) muda a altura só nessa mesa.
 - No elenco, \`auto: true\` marca quem entrou sozinho porque um bloco o citou (sai da cena quando
   sai dos blocos); sem a marca, a casa foi escolhida pela criança. Não mude a marca.
 - Quantidades aparecem em bolinhas ou estrelas preenchidas e vazias; a criança não precisa ler

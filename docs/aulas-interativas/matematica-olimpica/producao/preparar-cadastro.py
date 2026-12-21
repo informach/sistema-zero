@@ -18,9 +18,12 @@ def prepare():
     courses = []
     libraries = {}
     exams = {}
+    # Bibliotecas com composição v2 própria da faixa (não são copiadas de outra faixa).
+    proprias = set()
     for course in read(COMMON / 'catalogo-cursos.json'):
         folder = ROOT / course['pasta']
-        documents = {p.name.replace('.manifesto.json', ''): p for p in folder.rglob('*.manifesto.json')}
+        final = folder / 'avaliacao/simulado-final-formacao.manifesto.json'
+        documents = {p.name.replace('.manifesto.json', ''): p for p in folder.rglob('*.manifesto.json') if p != final}
         modules = []
         current = None
         for line in (folder / 'modulos.md').read_text(encoding='utf-8').splitlines():
@@ -36,6 +39,10 @@ def prepare():
         if sum(len(m['lessons']) for m in modules) != expected or expected != course['aulas']:
             raise ValueError(f"Cobertura de módulos diverge: {course['slug']}")
         mediation = course['band'] in ('pais', 'professores')
+        if mediation:
+            if read(final)['courseSlug'] != course['slug']:
+                raise ValueError(f"Simulado de outra formação: {final}")
+            modules[-1]['lessons'].append(relative(final))
         courses.append({
             'profile': course['band'], 'slug': course['slug'], 'title': course['curso'],
             'folder': course['pasta'], 'audience': 'adult' if course['band'] == 'professores' else 'kids',
@@ -44,10 +51,20 @@ def prepare():
             'subtitle': COURSE_INTROS[course['band']],
             'description': course['provas'] + ' ' + COURSE_INTROS[course['band']] + ' Os vídeos estão em produção. Em staging, você já pode conferir a organização e os materiais preparados.',
         })
-        for kind in ('bibliotecas', 'simulados'):
+        for kind in ('bibliotecas', 'simulados', 'desafios'):
             for file in sorted((folder / kind / 'importacao').glob('*.json')):
                 manifest = read(file)
                 slug = manifest['library']['slug']
+                # Numa biblioteca v2 (`versaoDoConteudo >= 2`), os arquivos da versão anterior
+                # continuam no repositório como histórico, não como parte da composição vigente.
+                composition = folder / kind / 'composicao.json'
+                current = next((i for i in read(composition) if i['id'] == slug), None) if composition.exists() else None
+                if current and current.get('versaoDoConteudo', 1) >= 2:
+                    if file.name not in current['arquivos']:
+                        continue
+                    if manifest['contentVersion'] != current['versaoDoConteudo']:
+                        raise ValueError(f'Versão da biblioteca diverge: {slug}')
+                    proprias.add(slug)
                 group = libraries.setdefault(slug, {'slug': slug, 'title': manifest['library']['title'], 'profile': course['band'], 'kind': kind, 'files': [], 'items': 0})
                 group['files'].append(relative(file))
                 group['items'] += len(manifest['activities'])
@@ -63,9 +80,18 @@ def prepare():
                 slug = f'matematica-{profile}-{level}'
                 assert slug in libraries
                 items.append({'kind': 'library', 'slug': slug})
+            items.extend(
+                {'kind': 'library', 'slug': library['slug']}
+                for library in libraries.values()
+                if library['profile'] == profile and library['kind'] == 'desafios'
+            )
             for exam in read(ROOT / course['folder'] / 'simulados/percursos.json'):
                 slug = exams[exam['atividadeNativa']]
-                if libraries[slug]['profile'] != profile:
+                if libraries[slug]['profile'] != profile and f'{slug}-{profile}' in proprias:
+                    # A faixa já tem a sua edição v2 da prova (ex.: o Canguru P do Explorador,
+                    # com questões próprias): usa a composição dela em vez de copiar a original.
+                    slug = f'{slug}-{profile}'
+                elif libraries[slug]['profile'] != profile:
                     # A etapa de biblioteca filtra a faixa do aluno. A mesma prova precisa de
                     # uma edição própria para cada público, com a origem das questões mantida.
                     original = libraries[slug]

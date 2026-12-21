@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   criarSalvamentoInicial,
   PERFIS_DA_FAMILIA_MAXIMO,
+  type PermissoesDaCrianca,
   type PermissoesDaFamilia,
 } from '@sistemazero/arquipelago-contracts'
 import { IrmaoNaoEncontradoError, VisitasDesligadasError } from '../../src/application/erros'
@@ -32,9 +33,14 @@ const lia = (extra: Partial<Jogador> = {}): Jogador => ({
 function familia(
   perfis: Record<string, unknown>,
   permissoes: PermissoesDaFamilia | null = null,
+  porCrianca: PermissoesDaCrianca[] = [],
 ): Pick<
   RepositorioDaFamilia,
-  'perfisDaConta' | 'outrosPerfisDaConta' | 'salvamentos' | 'lerPermissoes'
+  | 'perfisDaConta'
+  | 'outrosPerfisDaConta'
+  | 'salvamentos'
+  | 'lerPermissoes'
+  | 'lerPermissoesDasCriancas'
 > & { limites: number[] } {
   const limites: number[] = []
   return {
@@ -47,6 +53,8 @@ function familia(
     salvamentos: async (ids) =>
       new Map(ids.filter((id) => id in perfis).map((id) => [id, perfis[id]])),
     lerPermissoes: async () => permissoes,
+    lerPermissoesDasCriancas: async (_conta, ids) =>
+      porCrianca.filter((c) => !ids || ids.includes(c.perfilId)),
   }
 }
 
@@ -113,6 +121,46 @@ describe('ServicoDasVisitas', () => {
     expect((await servico.irmaos(lia({ equipe: true }))).irmaos.map((i) => i.perfilId)).toEqual([
       TOM,
     ])
+  })
+})
+
+describe('visitas de irmãos por criança (16/12/2026, Mesa da família, lote 3)', () => {
+  const ZE = '44444444-4444-4444-8444-444444444444'
+  const LIGADA = { visitasDeIrmaos: true, visitasDeOutrasCriancas: false, fotosNoClube: false }
+  const DESLIGADA = { ...LIGADA, visitasDeIrmaos: false }
+  const tres = () => ({
+    [LIA]: criarSalvamentoInicial(AGORA),
+    [TOM]: criarSalvamentoInicial(AGORA),
+    [ZE]: criarSalvamentoInicial(AGORA),
+  })
+
+  test('quem não tem escolha própria herda a da família', async () => {
+    // Família desligada; só o Tom e a Lia ligaram para si: o Zé segue a família (desligado).
+    const f = familia(tres(), DESLIGADA, [
+      { perfilId: LIA, ...LIGADA },
+      { perfilId: TOM, ...LIGADA },
+    ])
+    const servico = new ServicoDasVisitas({ familia: f, politica: aberto })
+    expect((await servico.irmaos(lia())).irmaos.map((i) => i.perfilId)).toEqual([TOM])
+    await expect(servico.casa(lia(), ZE)).rejects.toBeInstanceOf(IrmaoNaoEncontradoError)
+    const ze = await servico.irmaos(lia({ id: ZE }))
+    expect(ze).toEqual({ versao: 1, situacao: 'desligado', irmaos: [] })
+  })
+
+  test('a visita pede o sim das duas crianças: vale o não de qualquer uma', async () => {
+    // Família ligada; a Lia desligou para si.
+    const f = familia(tres(), null, [{ perfilId: LIA, ...DESLIGADA }])
+    const servico = new ServicoDasVisitas({ familia: f, politica: aberto })
+    // Quem desligou não visita ninguém...
+    expect((await servico.irmaos(lia())).situacao).toBe('desligado')
+    await expect(servico.casa(lia(), TOM)).rejects.toBeInstanceOf(VisitasDesligadasError)
+    await expect(servico.autorizarIrmao(lia(), TOM)).rejects.toBeInstanceOf(VisitasDesligadasError)
+    // ...e ninguém a visita: ela some da lista do irmão e a casa dela não abre.
+    const tom = lia({ id: TOM })
+    expect((await servico.irmaos(tom)).irmaos.map((i) => i.perfilId)).toEqual([ZE])
+    await expect(servico.casa(tom, LIA)).rejects.toBeInstanceOf(IrmaoNaoEncontradoError)
+    await expect(servico.autorizarIrmao(tom, LIA)).rejects.toBeInstanceOf(IrmaoNaoEncontradoError)
+    expect((await servico.casa(tom, ZE)).perfilId).toBe(ZE)
   })
 })
 

@@ -58,21 +58,19 @@ export function AdultGamificationProvider({
     [refresh],
   )
   useEffect(() => () => pending.current?.abort(), [])
+  // O layout já trouxe o progresso na abertura. Na navegação ele pode continuar
+  // montado, então atualizamos a leitura mesmo sem um novo retrato do servidor.
+  const previous = useRef({ pathname, initial })
+  useEffect(() => {
+    const changed = previous.current.pathname !== pathname || previous.current.initial !== initial
+    previous.current = { pathname, initial }
+    if (changed || !initial) refresh()
+  }, [pathname, initial, refresh])
   const value = useMemo(
     () => ({ progress, unavailable, reward, refresh }),
     [progress, unavailable, reward, refresh],
   )
-  return (
-    <Context.Provider value={value}>
-      <RefreshOnNavigation key={`${pathname}:${JSON.stringify(initial)}`} refresh={refresh} />
-      {children}
-    </Context.Provider>
-  )
-}
-
-function RefreshOnNavigation({ refresh }: { refresh: () => void }) {
-  useEffect(refresh, [refresh])
-  return null
+  return <Context.Provider value={value}>{children}</Context.Provider>
 }
 
 export function useAdultGamification() {

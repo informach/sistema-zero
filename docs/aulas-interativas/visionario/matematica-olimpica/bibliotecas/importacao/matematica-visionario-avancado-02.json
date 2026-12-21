@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-visionario-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-visionario-avancado",
     "title": "Matemática · Visionário · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
@@ -4894,7 +4894,7 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.",
-          "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
+          "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
           "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico.",
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
@@ -6878,7 +6878,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.divisibilidade.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 01",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -6901,7 +6901,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 3 · Restos e saltos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7034,7 +7034,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 02",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -7057,7 +7057,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 18 · Garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7190,7 +7190,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 03",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -7213,7 +7213,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 18 · Garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7346,7 +7346,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 04",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -7369,7 +7369,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 18 · Garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7502,7 +7502,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 05",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -7525,7 +7525,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 18 · Garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7658,7 +7658,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 06",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -7681,7 +7681,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7814,7 +7814,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 07",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -7837,7 +7837,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7970,7 +7970,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 08",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -7993,7 +7993,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8126,7 +8126,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 09",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -8149,7 +8149,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8282,7 +8282,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 10",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -8305,7 +8305,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8438,7 +8438,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 11",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -8461,7 +8461,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8594,7 +8594,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 12",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -8617,7 +8617,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8750,7 +8750,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 13",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -8773,7 +8773,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 6 · Raízes sob teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8906,7 +8906,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.angulos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 14",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -8929,7 +8929,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 23 · Argumentos na figura. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9062,7 +9062,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.pitagoras.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 15",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -9085,7 +9085,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 23 · Argumentos na figura. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

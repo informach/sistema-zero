@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-5",
+  "title": "A frota em fichas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Conserto pontual\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Estação de recarga\n\nConsultar uma coleção por posição e alterar um campo sem afetar os demais registros.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Posições de 1 a 3. Lua está na segunda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atualize a carga de Lua para 5. Preserve as outras fichas.",
+                "hints": [
+                  "Observe o nome na posição escolhida.",
+                  "Compare o antes e o depois na coluna da bateria."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ficha",
+                  "historia": "A coleção tem três veículos. Cada ficha guarda nome e carga. O segundo chegou à oficina. Vamos atualizar só a carga dessa ficha. Localizar a posição e escolher o campo são decisões diferentes. Confira também as fichas que deveriam ficar como estavam.",
+                  "titulo": "Conserto pontual",
+                  "quadro": "Posições de 1 a 3. Lua está na segunda.",
+                  "grupos": [
+                    {
+                      "nome": "Selecionar ficha",
+                      "opcoes": ["1 • Sol", "2 • Lua", "3 • Íris"]
+                    },
+                    {
+                      "nome": "Definir carga",
+                      "opcoes": ["3 unidades", "5 unidades", "1 unidade"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ficha",
+                  "planos": [[1, 1]],
+                  "ajuste": "Esse índice aponta para outro veículo.",
+                  "tente": "A ficha está certa. Confira o novo valor da carga.",
+                  "explanation": "Atribuir cinco à segunda posição mudou só a carga de Lua."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some 2 só às cargas de até 2 unidades.",
+                "hints": [
+                  "A última ficha está exatamente no limite.",
+                  "Acrescentar energia preserva o que já havia."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vetor",
+                  "historia": "Em outra lista, a estação atende quem chega com até duas unidades. Percorra cada ficha e compare o campo carga. Quando a regra valer, acrescente duas unidades. Os demais seguem sem alteração. A repetição usa a mesma decisão em posições diferentes.",
+                  "titulo": "Estação de recarga",
+                  "quadro": "Cargas iniciais de Sol, Lua e Íris • 1, 4 e 2.",
+                  "grupos": [
+                    {
+                      "nome": "Para cada ficha",
+                      "opcoes": ["Se carga até 2", "Se carga menor que 2", "Sempre"]
+                    },
+                    {
+                      "nome": "Editar a carga",
+                      "opcoes": ["Substituir por 2", "Somar 2", "Subtrair 1"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantos veículos serão recarregados?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vetor",
+                  "planos": [[0, 1]],
+                  "ajuste": "Confira se a comparação inclui um e dois, mas preserva quatro.",
+                  "tente": "Observe a primeira ficha. O valor anterior precisa entrar na conta.",
+                  "explanation": "A lista terminou com três, quatro e quatro. Só a primeira e a última fichas receberam energia."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Conserto pontual",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Estação de recarga",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Consultar uma coleção por posição e alterar um campo sem afetar os demais registros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

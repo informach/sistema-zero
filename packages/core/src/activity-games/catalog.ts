@@ -1,0 +1,885 @@
+import { faiscaMirrorCells, faiscaRotateCells } from './geometry'
+import type { FAISCA_PICTURES, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
+
+/**
+ * Catálogo editorial da biblioteca Matemática · Faísca · Básico (proposta aprovada no Canvas).
+ * Contém as soluções: uso exclusivo do gerador de manifesto, dos testes e da prévia local.
+ * Nunca importe este arquivo em código que vai para o navegador.
+ */
+export type FaiscaCatalogRound = Readonly<{
+  prompt: string
+  hints: readonly string[]
+  config: FaiscaGameConfig
+  solution: FaiscaGameSolution
+}>
+
+export type FaiscaCatalogActivity = Readonly<{
+  number: number
+  slug: string
+  title: string
+  skill: string
+  island: 1 | 2 | 3 | 4 | 5
+  /** Para pais e crianças: lógica, raciocínio e resolver problemas. */
+  home: string
+  rounds: readonly [FaiscaCatalogRound, FaiscaCatalogRound, FaiscaCatalogRound]
+}>
+
+export { FAISCA_BASICO_ISLANDS } from './basico'
+
+const round = (
+  prompt: string,
+  hint: string,
+  config: FaiscaGameConfig,
+  solution: FaiscaGameSolution,
+): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+
+const L_PIECE = [
+  [0, 0],
+  [1, 0],
+  [0, 1],
+] as const
+const T_PIECE = [
+  [1, 0],
+  [0, 1],
+  [1, 1],
+  [2, 1],
+] as const
+const S_PIECE = [
+  [0, 0],
+  [0, 1],
+  [1, 1],
+  [1, 2],
+] as const
+const shifted = (cells: readonly (readonly [number, number])[], dx: number, dy: number) =>
+  cells.map(([x, y]) => [x + dx, y + dy] as const)
+
+const MONSTERS = [
+  { id: 'a', color: 'azul', eyes: 1, horns: true },
+  { id: 'b', color: 'azul', eyes: 2, horns: false },
+  { id: 'c', color: 'verde', eyes: 1, horns: false },
+  { id: 'd', color: 'verde', eyes: 2, horns: true },
+  { id: 'e', color: 'rosa', eyes: 2, horns: true },
+  { id: 'f', color: 'rosa', eyes: 1, horns: false },
+] as const
+
+const items = (
+  picture: (typeof FAISCA_PICTURES)[number],
+  points: readonly (readonly [number, number])[],
+  prefix: string = picture,
+) => points.map(([x, y], index) => ({ id: `${prefix}-${index + 1}`, picture, x, y }))
+
+export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
+  {
+    number: 1,
+    slug: 'cada-passarinho-no-seu-ninho',
+    title: 'Cada passarinho no seu ninho',
+    skill: 'Contar um a um',
+    island: 1,
+    home: 'Ligar cada coisa a um lugar é a base de contar sem pular nem repetir. Pergunte: como você sabe que não contou duas vezes?',
+    rounds: [
+      round(
+        'Leve cada passarinho para um ninho. Quantos passarinhos estão nos ninhos?',
+        'Leve um passarinho de cada vez para um ninho.',
+        { mechanic: 'ninhos', birds: 4, nests: 4, question: 'nos_ninhos', options: [3, 4, 5] },
+        {
+          mechanic: 'ninhos',
+          answer: 4,
+          explanation: 'Isso! Quatro passarinhos, um em cada ninho.',
+        },
+      ),
+      round(
+        'Agora são mais passarinhos. Encha os ninhos! Quantos passarinhos ficaram sem ninho?',
+        'Encha os ninhos. Quem ficou no chão?',
+        { mechanic: 'ninhos', birds: 5, nests: 4, question: 'sem_ninho', options: [0, 1, 2] },
+        {
+          mechanic: 'ninhos',
+          answer: 1,
+          explanation: 'Isso! Cinco passarinhos e quatro ninhos: um ficou sem ninho.',
+        },
+      ),
+      round(
+        'Encha os ninhos e veja quem sobrou. Quantos ninhos faltam para todos?',
+        'Cada passarinho no chão precisa de mais um ninho.',
+        { mechanic: 'ninhos', birds: 6, nests: 4, question: 'ninhos_faltam', options: [1, 2, 3] },
+        {
+          mechanic: 'ninhos',
+          answer: 2,
+          explanation: 'Isso! Dois passarinhos no chão, então faltam dois ninhos.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 2,
+    slug: 'o-barquinho-dos-sapos',
+    title: 'O barquinho dos sapos',
+    skill: 'Juntar e retirar',
+    island: 1,
+    home: 'Prever antes de ver treina pensar na mudança, não só contar. Peça para a criança dizer o número antes de os sapos pularem.',
+    rounds: [
+      round(
+        'Dois sapos vão pular para o barco. Quantos vão ficar no barco?',
+        'Conte os sapos do barco. Depois conte os que vão chegar.',
+        { mechanic: 'barquinho', start: 3, moves: [{ dir: 'in', count: 2 }], options: [4, 5, 6] },
+        { mechanic: 'barquinho', answer: 5, explanation: 'Isso! Três e mais dois dá cinco sapos.' },
+      ),
+      round(
+        'Dois sapos vão sair do barco. Quantos vão ficar?',
+        'Quem tem a seta vai sair do barco.',
+        { mechanic: 'barquinho', start: 5, moves: [{ dir: 'out', count: 2 }], options: [2, 3, 4] },
+        { mechanic: 'barquinho', answer: 3, explanation: 'Isso! Cinco, saem dois, ficam três.' },
+      ),
+      round(
+        'Três entram e três saem, ao mesmo tempo. Quantos ficam no barco?',
+        'Olhe bem: quantos entram e quantos saem?',
+        {
+          mechanic: 'barquinho',
+          start: 4,
+          moves: [
+            { dir: 'in', count: 3 },
+            { dir: 'out', count: 3 },
+          ],
+          options: [3, 4, 7],
+        },
+        {
+          mechanic: 'barquinho',
+          answer: 4,
+          explanation: 'Isso! Entraram três e saíram três: continua com quatro.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 3,
+    slug: 'a-balanca-das-macas',
+    title: 'A balança das maçãs',
+    skill: 'Deixar igual',
+    island: 1,
+    home: 'Igualar grupos prepara para a ideia de metade e de diferença. Pergunte: dava para fazer com menos passadas?',
+    rounds: [
+      round(
+        'Passe maçãs de um prato para o outro até a balança ficar reta.',
+        'Leve uma maçã do lado que desceu para o lado que subiu.',
+        { mechanic: 'balanca', left: 5, right: 3 },
+        { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
+      ),
+      round(
+        'Passe maçãs de um prato para o outro até a balança ficar reta.',
+        'Passe uma de cada vez e olhe a balança.',
+        { mechanic: 'balanca', left: 6, right: 2 },
+        { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
+      ),
+      round(
+        'Deixe a balança reta passando o MENOR número de maçãs.',
+        'Conte quantas sobram de um lado. Passe só a metade.',
+        { mechanic: 'balanca', left: 7, right: 3, maxMoves: 2 },
+        { mechanic: 'balanca', explanation: 'Só duas passadas! Cinco de cada lado.' },
+      ),
+    ],
+  },
+  {
+    number: 4,
+    slug: 'o-colar-que-se-repete',
+    title: 'O colar que se repete',
+    skill: 'Padrões',
+    island: 1,
+    home: 'Achar o pedaço que se repete é o começo de prever o que vem depois. Cantem juntos o padrão em voz alta.',
+    rounds: [
+      round(
+        'Que conta vem agora? Toque nas contas de baixo.',
+        'Diga em voz alta: amarela, azul, amarela, azul… E agora?',
+        {
+          mechanic: 'colar',
+          colors: ['amarelo', 'azul'],
+          beads: ['amarelo', 'azul', 'amarelo', 'azul', 'amarelo', 'azul', null, null, null],
+          cut: false,
+        },
+        {
+          mechanic: 'colar',
+          block: ['amarelo', 'azul'],
+          explanation: 'Isso! Amarela, azul, amarela, azul…',
+        },
+      ),
+      round(
+        'Complete o colar. Depois corte onde o pedaço que se repete termina.',
+        'Repita junto: amarela, azul, azul. Amarela, azul, azul…',
+        {
+          mechanic: 'colar',
+          colors: ['amarelo', 'azul', 'rosa'],
+          beads: ['amarelo', 'azul', 'azul', 'amarelo', 'azul', 'azul', null, null, null],
+          cut: true,
+        },
+        {
+          mechanic: 'colar',
+          block: ['amarelo', 'azul', 'azul'],
+          cutAfter: 3,
+          explanation: 'Isso! O pedaço tem três contas: amarela, azul, azul.',
+        },
+      ),
+      round(
+        'Uma folha caiu no colar! Quais contas estão embaixo dela?',
+        'Comece do início e vá contando até chegar na folha.',
+        {
+          mechanic: 'colar',
+          colors: ['amarelo', 'azul', 'rosa'],
+          beads: ['amarelo', 'azul', 'rosa', 'amarelo', null, null, 'amarelo', 'azul', 'rosa'],
+          leaf: [4, 5],
+          cut: false,
+        },
+        {
+          mechanic: 'colar',
+          block: ['amarelo', 'azul', 'rosa'],
+          explanation: 'Isso! Embaixo da folha estavam a azul e a rosa.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 5,
+    slug: 'gira-e-encaixa',
+    title: 'Gira e encaixa',
+    skill: 'Formas que giram',
+    island: 2,
+    home: 'Girar uma forma na cabeça é uma habilidade de visualização. Pergunte antes de girar: quantas vezes vai precisar?',
+    rounds: [
+      round(
+        'Gire a peça e encaixe no buraco.',
+        'Olhe a ponta da peça. Gire até ela ficar como no buraco.',
+        {
+          mechanic: 'encaixe',
+          piece: L_PIECE,
+          holes: [{ id: 'buraco', cells: shifted(faiscaRotateCells(L_PIECE, 3), 2, 1) }],
+          startTurns: 0,
+        },
+        {
+          mechanic: 'encaixe',
+          hole: 'buraco',
+          explanation: 'Encaixou! A peça girou e ficou igual ao buraco.',
+        },
+      ),
+      round(
+        'Outra peça! Quantas vezes precisa girar?',
+        'Gire duas vezes e compare com o buraco.',
+        {
+          mechanic: 'encaixe',
+          piece: T_PIECE,
+          holes: [{ id: 'buraco', cells: shifted(faiscaRotateCells(T_PIECE, 2), 1, 2) }],
+          startTurns: 0,
+        },
+        {
+          mechanic: 'encaixe',
+          hole: 'buraco',
+          explanation: 'Encaixou! Duas voltas e a peça ficou de cabeça para baixo.',
+        },
+      ),
+      round(
+        'Duas peças parecidas. Só uma cabe no buraco!',
+        'Gire as duas. Só uma consegue ficar igual ao buraco.',
+        {
+          mechanic: 'encaixe',
+          pieces: [
+            { id: 'laranja', cells: S_PIECE },
+            { id: 'roxa', cells: faiscaMirrorCells(S_PIECE) },
+          ],
+          holes: [{ id: 'buraco', cells: shifted(faiscaRotateCells(S_PIECE, 1), 1, 1) }],
+          startTurns: 0,
+        },
+        {
+          mechanic: 'encaixe',
+          hole: 'buraco',
+          piece: 'laranja',
+          explanation: 'Isso! A roxa é espelhada: girando, ela nunca cabe no buraco.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 6,
+    slug: 'zappy-volta-pra-casa',
+    title: 'Zappy volta pra casa',
+    skill: 'Caminhos',
+    island: 2,
+    home: 'Planejar os passos antes de andar é pensar como quem programa. Peça para a criança mostrar o caminho com o dedo primeiro.',
+    rounds: [
+      round(
+        'Monte as setas para o Zappy chegar em casa.',
+        'Conte os quadrados até a casa.',
+        {
+          mechanic: 'caminho',
+          columns: 7,
+          rows: 4,
+          start: { x: 0, y: 1 },
+          home: { x: 3, y: 1 },
+          rocks: [],
+          maxCommands: 10,
+        },
+        { mechanic: 'caminho', goal: 'reach', explanation: 'Chegou! Três setas para a direita.' },
+      ),
+      round(
+        'Cuidado com as pedras! Monte o caminho.',
+        'As pedras não deixam passar. Por onde dá?',
+        {
+          mechanic: 'caminho',
+          columns: 7,
+          rows: 4,
+          start: { x: 0, y: 3 },
+          home: { x: 2, y: 0 },
+          rocks: [
+            { x: 1, y: 3 },
+            { x: 1, y: 2 },
+          ],
+          maxCommands: 10,
+        },
+        { mechanic: 'caminho', goal: 'reach', explanation: 'Chegou! Você desviou das pedras.' },
+      ),
+      round(
+        'Ache o caminho MAIS CURTO até a casa.',
+        'Tem dois caminhos. Conte as setas de cada um.',
+        {
+          mechanic: 'caminho',
+          columns: 7,
+          rows: 4,
+          start: { x: 0, y: 1 },
+          home: { x: 4, y: 1 },
+          rocks: [
+            { x: 2, y: 1 },
+            { x: 2, y: 2 },
+          ],
+          maxCommands: 10,
+        },
+        {
+          mechanic: 'caminho',
+          goal: 'shortest',
+          explanation: 'Isso! Seis setas: o caminho mais curto.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 7,
+    slug: 'duas-pecas-um-quadrado',
+    title: 'Duas peças, um quadrado',
+    skill: 'Montar figuras',
+    island: 2,
+    home: 'Ver uma figura como soma de partes ajuda a contar áreas e a resolver quebra-cabeças. Pergunte: e se a peça girasse?',
+    rounds: [
+      round(
+        'Arraste as duas peças para cobrir o quadrado.',
+        'Uma peça em cima, outra embaixo.',
+        {
+          mechanic: 'montagem',
+          target: [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ],
+          pieces: [
+            {
+              id: 'verde',
+              cells: [
+                [0, 0],
+                [1, 0],
+              ],
+              color: 'verde',
+            },
+            {
+              id: 'laranja',
+              cells: [
+                [0, 0],
+                [1, 0],
+              ],
+              color: 'laranja',
+            },
+          ],
+        },
+        {
+          mechanic: 'montagem',
+          reference: [
+            { id: 'verde', x: 0, y: 0, turns: 0 },
+            { id: 'laranja', x: 0, y: 1, turns: 0 },
+          ],
+          explanation: 'Isso! Duas peças formaram um quadrado.',
+        },
+      ),
+      round(
+        'Outras peças! Cubra o quadrado de novo.',
+        'Ponha a peça grande primeiro. Onde sobra um buraquinho?',
+        {
+          mechanic: 'montagem',
+          target: [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ],
+          pieces: [
+            {
+              id: 'azul',
+              cells: [
+                [0, 0],
+                [0, 1],
+                [1, 1],
+              ],
+              color: 'azul',
+            },
+            { id: 'amarela', cells: [[0, 0]], color: 'amarelo' },
+          ],
+        },
+        {
+          mechanic: 'montagem',
+          reference: [
+            { id: 'azul', x: 0, y: 0, turns: 0 },
+            { id: 'amarela', x: 1, y: 0, turns: 0 },
+          ],
+          explanation: 'Isso! A peça grande e o quadradinho cobriram tudo.',
+        },
+      ),
+      round(
+        'Três peças! Uma precisa girar. Toque nela.',
+        'A peça roxa fica em pé. Toque nela para girar.',
+        {
+          mechanic: 'montagem',
+          target: [
+            [0, 0],
+            [1, 0],
+            [2, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1],
+          ],
+          pieces: [
+            { id: 'verde', cells: L_PIECE, color: 'verde' },
+            {
+              id: 'roxa',
+              cells: [
+                [0, 0],
+                [1, 0],
+              ],
+              color: 'roxo',
+            },
+            { id: 'amarela', cells: [[0, 0]], color: 'amarelo' },
+          ],
+        },
+        {
+          mechanic: 'montagem',
+          reference: [
+            { id: 'verde', x: 0, y: 0, turns: 0 },
+            { id: 'roxa', x: 2, y: 0, turns: 1 },
+            { id: 'amarela', x: 1, y: 1, turns: 0 },
+          ],
+          explanation: 'Isso! A peça roxa girou e ficou em pé.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 8,
+    slug: 'qual-cobrinha-e-maior',
+    title: 'Qual cobrinha é maior?',
+    skill: 'Medir',
+    island: 2,
+    home: 'Para comparar tamanhos, as duas coisas começam do mesmo lugar. Brinque de medir objetos da casa encostados na parede.',
+    rounds: [
+      round(
+        'Encoste as duas cobrinhas na parede. Qual é a maior?',
+        'Arraste as cobrinhas até encostar na parede.',
+        {
+          mechanic: 'medir',
+          snakes: [
+            { id: 'verde', color: 'verde', length: 5, offset: 3 },
+            { id: 'laranja', color: 'laranja', length: 7, offset: 1 },
+          ],
+          asks: ['maior'],
+          askBeforeAligning: false,
+        },
+        {
+          mechanic: 'medir',
+          bigger: 'laranja',
+          explanation: 'Isso! A laranja tem sete blocos, a verde tem cinco.',
+        },
+      ),
+      round(
+        'Encoste as duas na parede. Quantos blocos a laranja tem a mais?',
+        'Conte os blocos que sobram na laranja.',
+        {
+          mechanic: 'medir',
+          snakes: [
+            { id: 'verde', color: 'verde', length: 4, offset: 1 },
+            { id: 'laranja', color: 'laranja', length: 6, offset: 2 },
+          ],
+          asks: ['diferenca'],
+          askBeforeAligning: false,
+          options: [1, 2, 3],
+        },
+        {
+          mechanic: 'medir',
+          bigger: 'laranja',
+          difference: 2,
+          explanation: 'Isso! Sobram dois blocos na laranja.',
+        },
+      ),
+      round(
+        'Qual cobrinha é maior? Olhe bem! Depois encoste as duas na parede.',
+        'Para comparar, as duas começam no mesmo lugar.',
+        {
+          mechanic: 'medir',
+          snakes: [
+            { id: 'verde', color: 'verde', length: 5, offset: 5 },
+            { id: 'laranja', color: 'laranja', length: 7, offset: 0 },
+          ],
+          asks: ['maior', 'diferenca'],
+          askBeforeAligning: true,
+          options: [1, 2, 3],
+        },
+        {
+          mechanic: 'medir',
+          bigger: 'laranja',
+          difference: 2,
+          explanation:
+            'Isso! A verde ia mais longe, mas a laranja é maior: tem dois blocos a mais.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 9,
+    slug: 'o-que-vem-primeiro',
+    title: 'O que vem primeiro?',
+    skill: 'Tempo e sequência',
+    island: 3,
+    home: 'Ordenar acontecimentos é contar uma história com começo, meio e fim. Peça para a criança contar a história com as figuras.',
+    rounds: [
+      round(
+        'Conte a história da plantinha. O que acontece primeiro?',
+        'O que vem primeiro: a sementinha ou a flor?',
+        {
+          mechanic: 'sequencia',
+          cards: [
+            { id: 'flor', picture: 'flor' },
+            { id: 'semente', picture: 'semente' },
+            { id: 'planta', picture: 'planta' },
+            { id: 'broto', picture: 'broto' },
+          ],
+          slots: 4,
+        },
+        {
+          mechanic: 'sequencia',
+          order: ['semente', 'broto', 'planta', 'flor'],
+          explanation: 'Isso! Semente, broto, planta e flor.',
+        },
+      ),
+      round(
+        'Arrume o dia do Zappy: do amanhecer até a noite.',
+        'Quando o sol aparece? E quando chega a lua?',
+        {
+          mechanic: 'sequencia',
+          cards: [
+            { id: 'tarde', picture: 'tarde' },
+            { id: 'noite', picture: 'noite' },
+            { id: 'manha', picture: 'manha' },
+            { id: 'meiodia', picture: 'meiodia' },
+          ],
+          slots: 4,
+        },
+        {
+          mechanic: 'sequencia',
+          order: ['manha', 'meiodia', 'tarde', 'noite'],
+          explanation: 'Isso! Manhã, meio-dia, tarde e noite.',
+        },
+      ),
+      round(
+        'Conte a história da borboleta. Cuidado: uma figura não é dessa história!',
+        'A borboleta nasce de um ovinho na folha. E o pintinho?',
+        {
+          mechanic: 'sequencia',
+          cards: [
+            { id: 'casulo', picture: 'casulo' },
+            { id: 'pintinho', picture: 'pintinho' },
+            { id: 'borboleta', picture: 'borboleta' },
+            { id: 'ovos', picture: 'ovos' },
+            { id: 'lagarta', picture: 'lagarta' },
+          ],
+          slots: 4,
+        },
+        {
+          mechanic: 'sequencia',
+          order: ['ovos', 'lagarta', 'casulo', 'borboleta'],
+          explanation:
+            'Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 10,
+    slug: 'quem-e-o-monstrinho',
+    title: 'Quem é o monstrinho?',
+    skill: 'Pistas',
+    island: 3,
+    home: 'Eliminar o que não serve é um jeito poderoso de pensar. Pergunte: por que você riscou esse?',
+    rounds: [
+      round(
+        'Quem é o monstrinho escondido? Ele é verde e tem chifres. Toque para riscar quem não é.',
+        'Primeiro risque os que não são verdes.',
+        {
+          mechanic: 'pistas',
+          monsters: MONSTERS,
+          clues: [
+            { id: 'verde', about: 'cor', color: 'verde', yes: true },
+            { id: 'chifres', about: 'chifres', yes: true },
+          ],
+          askUseless: false,
+        },
+        { mechanic: 'pistas', hidden: 'd', explanation: 'Achou! Verde e com chifres.' },
+      ),
+      round(
+        'Agora são três pistas. Toque numa pista para ouvir, e risque quem não combina.',
+        'Toque numa pista e risque quem não combina com ela.',
+        {
+          mechanic: 'pistas',
+          monsters: MONSTERS,
+          clues: [
+            { id: 'nao-rosa', about: 'cor', color: 'rosa', yes: false },
+            { id: 'um-olho', about: 'olhos', eyes: 1, yes: true },
+            { id: 'sem-chifres', about: 'chifres', yes: false },
+          ],
+          askUseless: false,
+        },
+        {
+          mechanic: 'pistas',
+          hidden: 'c',
+          explanation: 'Achou! Não é rosa, tem um olho e não tem chifres.',
+        },
+      ),
+      round(
+        'Quatro pistas! Mas atenção: uma delas não ajuda em nada.',
+        'Uma pista não tira ninguém. Qual?',
+        {
+          mechanic: 'pistas',
+          monsters: MONSTERS,
+          clues: [
+            { id: 'boca', about: 'boca', yes: true },
+            { id: 'dois-olhos', about: 'olhos', eyes: 2, yes: true },
+            { id: 'nao-verde', about: 'cor', color: 'verde', yes: false },
+            { id: 'chifres', about: 'chifres', yes: true },
+          ],
+          askUseless: true,
+        },
+        {
+          mechanic: 'pistas',
+          hidden: 'e',
+          useless: 'boca',
+          explanation: 'Achou! E todo monstrinho tem boca: essa pista não tirou ninguém.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 11,
+    slug: 'o-que-vai-sair-do-saquinho',
+    title: 'O que vai sair do saquinho?',
+    skill: 'Chance',
+    island: 3,
+    home: 'Certo, pode ser e impossível são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.',
+    rounds: [
+      round(
+        'O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?',
+        'Olhe dentro do saquinho: tem alguma lua?',
+        {
+          mechanic: 'sorteio',
+          bag: ['estrela', 'estrela', 'estrela'],
+          questions: [{ target: 'estrela' }, { target: 'lua' }],
+          draws: 3,
+        },
+        {
+          mechanic: 'sorteio',
+          answers: ['certeza', 'impossivel'],
+          explanation: 'Isso! Só tem estrela: estrela é certeza e lua é impossível.',
+        },
+      ),
+      round(
+        'E agora, com estrelas e luas? Vai sair estrela?',
+        'Tem estrelas e tem luas lá dentro...',
+        {
+          mechanic: 'sorteio',
+          bag: ['estrela', 'lua', 'estrela', 'lua'],
+          questions: [{ target: 'estrela' }],
+          draws: 3,
+        },
+        {
+          mechanic: 'sorteio',
+          answers: ['pode'],
+          explanation: 'Isso! Pode sair estrela, e pode sair lua.',
+        },
+      ),
+      round(
+        'Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.',
+        'Toque nas luas para tirar do saquinho.',
+        {
+          mechanic: 'sorteio',
+          bag: ['lua', 'estrela', 'lua', 'estrela', 'lua'],
+          questions: [],
+          arrange: 'estrela',
+          draws: 3,
+        },
+        {
+          mechanic: 'sorteio',
+          answers: [],
+          explanation: 'Isso! Sem luas no saquinho, só pode sair estrela.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 12,
+    slug: 'mostre-do-seu-jeito',
+    title: 'Mostre do seu jeito',
+    skill: 'Desenhar o raciocínio',
+    island: 3,
+    home: 'Desenhar é um jeito de explicar o que pensou, sem precisar escrever. Peça para a criança contar o que desenhou.',
+    rounds: [
+      round(
+        'Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.',
+        'Faça uma roda em volta de 2 maçãs. Depois mais 2...',
+        {
+          mechanic: 'desenho',
+          items: items('maca', [
+            [140, 190],
+            [290, 230],
+            [520, 170],
+            [700, 250],
+            [220, 440],
+            [600, 450],
+          ]),
+          rule: { kind: 'grupos', size: 2, askRemainder: false },
+        },
+        { mechanic: 'desenho', explanation: 'Isso! Três rodinhas de duas maçãs.' },
+      ),
+      round(
+        'Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?',
+        'Faça rodas em volta de 3 estrelas.',
+        {
+          mechanic: 'desenho',
+          items: items('estrela', [
+            [120, 170],
+            [250, 220],
+            [140, 360],
+            [470, 160],
+            [640, 210],
+            [520, 340],
+            [840, 260],
+          ]),
+          rule: { kind: 'grupos', size: 3, askRemainder: true, options: [0, 1, 2] },
+        },
+        {
+          mechanic: 'desenho',
+          remainder: 1,
+          explanation: 'Isso! Duas rodinhas de três, e sobrou uma estrela.',
+        },
+      ),
+      round(
+        'Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.',
+        'Risque uma linha de um gatinho até um peixinho.',
+        {
+          mechanic: 'desenho',
+          items: [
+            ...items('gato', [
+              [300, 160],
+              [420, 160],
+              [540, 160],
+              [660, 160],
+              [780, 160],
+            ]),
+            ...items('peixe', [
+              [100, 440],
+              [360, 440],
+              [620, 440],
+              [880, 440],
+            ]),
+          ],
+          rule: { kind: 'pares', from: 'gato', to: 'peixe' },
+        },
+        {
+          mechanic: 'desenho',
+          more: 'gato',
+          explanation:
+            'Isso! Um gatinho ficou sem peixe: tem mais gatinhos, mesmo os peixes ocupando mais espaço.',
+        },
+      ),
+    ],
+  },
+  {
+    number: 13,
+    slug: 'quantos-cubinhos',
+    title: 'Quantos cubinhos?',
+    skill: 'Desafio extra em 3D',
+    island: 3,
+    home: 'Contar o que não se vê pede imaginar o espaço. Montem torres com blocos e contem juntos, inclusive os de baixo.',
+    rounds: [
+      round(
+        'Quantos cubinhos tem nessa torre? Você pode girar e separar.',
+        'Conte os de baixo, depois os de cima.',
+        {
+          mechanic: 'cubos3d',
+          cubes: [
+            [0, 0, 0],
+            [1, 0, 0],
+            [2, 0, 0],
+            [1, 1, 0],
+          ],
+          options: [3, 4, 5],
+        },
+        {
+          mechanic: 'cubos3d',
+          answer: 4,
+          explanation: 'Isso! Três embaixo e um em cima: quatro cubinhos.',
+        },
+      ),
+      round(
+        'Uma escada! Quantos cubinhos foram usados?',
+        'Tem cubinhos embaixo dos degraus! Gire ou separe.',
+        {
+          mechanic: 'cubos3d',
+          cubes: [
+            [0, 0, 0],
+            [1, 0, 0],
+            [2, 0, 0],
+            [1, 1, 0],
+            [2, 1, 0],
+            [2, 2, 0],
+          ],
+          options: [3, 5, 6],
+        },
+        {
+          mechanic: 'cubos3d',
+          answer: 6,
+          explanation: 'Isso! Três, mais dois, mais um: seis cubinhos.',
+        },
+      ),
+      round(
+        'Um cubão! Quantos cubinhos tem? Cuidado com o que está escondido.',
+        'Gire a torre e olhe por trás.',
+        {
+          mechanic: 'cubos3d',
+          // Falta o de baixo, atrás e à esquerda (z 1 é o fundo): de frente, parece ter oito.
+          cubes: [
+            [0, 0, 0],
+            [1, 0, 0],
+            [0, 1, 0],
+            [1, 1, 0],
+            [1, 0, 1],
+            [0, 1, 1],
+            [1, 1, 1],
+          ],
+          options: [6, 7, 8],
+        },
+        {
+          mechanic: 'cubos3d',
+          answer: 7,
+          explanation: 'Isso! Seriam oito, mas falta um atrás: sete cubinhos.',
+        },
+      ),
+    ],
+  },
+]

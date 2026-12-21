@@ -4,6 +4,10 @@ import {
   type LearningStorageContext,
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
+import {
+  familyCourseSupplements,
+  type GrantEvidence,
+} from '../../domain/access-rights/access-facts'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -62,20 +66,26 @@ export class LearnerLegacyRecordedAccessService {
     origin.assertCurrent()
     const expected = new Map(active.map((item) => [item.id, item.toSnapshot()]))
     const profileId = origin.context.scope.identity.profileId
+    const supplemental = origin.familyLegacy && !origin.teamAccess
     const inventory =
-      origin.allocationRequired && !origin.teamAccess ? this.deps.positive?.inventory : undefined
+      (origin.allocationRequired || supplemental) && !origin.teamAccess
+        ? this.deps.positive?.inventory
+        : undefined
     if (origin.allocationRequired && !origin.teamAccess && !inventory)
       throw new LearningIdentityUnavailableError()
-    const evidence = inventory ? await inventory.profileEvidence(profileId) : null
+    const readEvidence = async (store: NonNullable<typeof inventory>) => {
+      const all = await store.profileEvidence(profileId)
+      return supplemental
+        ? familyCourseSupplements(all, profileId, origin.context.scope.verifiedActor.familyId)
+        : all
+    }
+    const evidence = inventory ? await readEvidence(inventory) : null
     origin.assertCurrent()
     const selectedLicenses = new Map<
       string,
       { course: Course; ids: readonly string[]; seal: string }
     >()
-    const seal = (
-      items: readonly import('../../domain/access-rights/access-facts').GrantEvidence[],
-      ids: readonly string[],
-    ) =>
+    const seal = (items: readonly GrantEvidence[], ids: readonly string[]) =>
       JSON.stringify(
         items
           .filter((item) => ids.includes(item.grant.id))
@@ -104,8 +114,10 @@ export class LearnerLegacyRecordedAccessService {
           allowed,
           'read',
         ),
-      ...(evidence !== null
+      ...(evidence !== null && (!supplemental || evidence.length > 0)
         ? {
+            supplemental,
+            includesJourney: evidence.some(({ grant }) => grant.resource.kind === 'journey'),
             profileCourseIds: [
               ...new Set(
                 evidence.flatMap((item) =>
@@ -114,6 +126,8 @@ export class LearnerLegacyRecordedAccessService {
               ),
             ],
             profileLicense: (course: Course) => {
+              if (supplemental && (course.audience !== 'kids' || isParentsCourse(course)))
+                return null
               const covered = profileCourseCoverage(
                 profileId,
                 course,
@@ -126,7 +140,9 @@ export class LearnerLegacyRecordedAccessService {
                   ids: covered.coverage.sourceGrantIds,
                   seal: seal(evidence, covered.coverage.sourceGrantIds),
                 })
-              return covered
+              return supplemental && covered?.resource.kind === 'course'
+                ? { ...covered, independent: true }
+                : covered
             },
           }
         : {}),
@@ -137,8 +153,8 @@ export class LearnerLegacyRecordedAccessService {
             throw new LearningIdentityUnavailableError()
           return
         }
-        if (inventory) {
-          const latest = await inventory.profileEvidence(profileId)
+        if (inventory && (origin.allocationRequired || selectedLicenses.size > 0)) {
+          const latest = await readEvidence(inventory)
           origin.assertCurrent()
           for (const { course, ids, seal: previous } of selectedLicenses.values()) {
             const fresh = profileCourseCoverage(
@@ -155,8 +171,10 @@ export class LearnerLegacyRecordedAccessService {
             )
               throw new LearningIdentityUnavailableError()
           }
-          if (selected.length) throw new LearningIdentityUnavailableError()
-          return
+          if (origin.allocationRequired) {
+            if (selected.length) throw new LearningIdentityUnavailableError()
+            return
+          }
         }
         if (!accountId) {
           if (selected.length) throw new LearningIdentityUnavailableError()
@@ -241,13 +259,25 @@ export class LearnerLegacyRecordedAccessService {
         }),
       }
     }
-    if (origin.allocationRequired) {
+    const entitlement =
+      !origin.allocationRequired && accountId
+        ? await this.deps.entitlements.findActiveForCourse(
+            accountId,
+            course.slug,
+            new Date(assertCurrent()),
+            { masterType: 'all_kids_courses' },
+          )
+        : null
+    assertCurrent()
+    const supplemental = origin.familyLegacy && !entitlement && !!this.deps.positive
+    if (origin.allocationRequired || supplemental) {
       const license = await readProfileRecordedLicense(
         this.deps.positive,
         origin.context,
         course,
         action,
         assertCurrent,
+        supplemental ? 'family_supplement' : undefined,
       )
       deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
       await assertKidsProfileOfAccount(
@@ -278,15 +308,7 @@ export class LearnerLegacyRecordedAccessService {
         }),
       }
     }
-    if (!accountId) return denied()
-    const entitlement = await this.deps.entitlements.findActiveForCourse(
-      accountId,
-      course.slug,
-      new Date(assertCurrent()),
-      { masterType: 'all_kids_courses' },
-    )
-    assertCurrent()
-    if (!entitlement) return denied()
+    if (!accountId || !entitlement) return denied()
     const source = entitlement.toSnapshot()
     if (
       source.userId !== accountId ||

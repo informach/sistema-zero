@@ -61,7 +61,9 @@ export function buildScrollKeyGuardRuntime(): string {
     var axis = entry[0];
     var space = event.key === ' ' || event.key === 'Spacebar';
     var dir = space && event.shiftKey ? -1 : entry[1];
-    var el = event.target && event.target.nodeType === 1 ? event.target : null;
+    var el = null;
+    // No Firefox, ler o alvo de um evento de outro compartimento (uma extensão) pode lançar.
+    try { el = event.target && event.target.nodeType === 1 ? event.target : null; } catch (err) { el = null; }
     if (el && typeof el.closest === 'function') {
       if (el.closest(USE_KEYS)) return;
       if (space && el.closest(USE_SPACE)) return;

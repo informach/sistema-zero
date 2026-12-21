@@ -9,23 +9,136 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Vincule a dívida ao emissor.",
+                "hints": [
+                  "A corretora distribui. Verifique a obrigação que cada instrumento representa.",
+                  "A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+                  "Compare a fração da carteira que depende do pagamento pela empresa."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "O que essa mudança faz com o risco de crédito da empresa na carteira?",
+                  "titulo": "Quem assume a obrigação?",
+                  "consulta": "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Debênture", "CDB", "RDC"],
+                    "alvos": ["Banco", "Cooperativa", "Empresa"]
+                  },
+                  "respostas": [
+                    "A corretora assume toda a dívida.",
+                    "Aumenta a exposição ao mesmo emissor.",
+                    "A empresa passa a garantir o CDB."
+                  ],
+                  "leituras": [
+                    "Uma pessoa simulou R$ 400 em CDB de um banco, R$ 300 em RDC de cooperativa e R$ 300 em debênture de empresa. A mesma corretora exibe os produtos. Destinos. Banco, Cooperativa, Empresa. Peças. Debênture, CDB, RDC.",
+                    "Opção 1. A corretora assume toda a dívida. Opção 2. Aumenta a exposição ao mesmo emissor. Opção 3. A empresa passa a garantir o CDB."
+                  ],
+                  "previsao": {
+                    "pergunta": "A posição na empresa supera a posição no banco?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se R$ 150 do CDB forem transferidos para debêntures, qual será a participação da dívida da empresa na carteira, em %?",
+                    "unidade": "%",
+                    "modelo": "Participação = valor da posição ÷ total mantido × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 4500,
+                  "variacao": "Confira a conta. A posição da empresa aumenta e o total da carteira continua em R$ 1.000.",
+                  "ajuste": "Confira o quadro. A corretora distribui. Verifique a obrigação que cada instrumento representa.",
+                  "tente": "Compare a fração da carteira que depende do pagamento pela empresa.",
+                  "explanation": "O banco começa com R$ 400 e a empresa com R$ 300. Com a troca, a exposição à empresa passa de 30% para 45%. Comprar uma debênture cria relação de crédito. Uma ação daria participação societária e outros riscos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique o limite a cada conglomerado.",
+                "hints": [
+                  "Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
+                  "Use 180 + 110 + 210 e subtraia um único limite de 250.",
+                  "Separe produto, titular, conglomerado e canal de compra."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Que dado alterou a cobertura do exemplo?",
+                  "titulo": "Cobertura em dois grupos",
+                  "consulta": "Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["460 mil", "40 mil", "290 mil", "500 mil"],
+                    "alvos": ["Total do grupo A", "Dentro dos limites, A e B", "Excedente em A"]
+                  },
+                  "respostas": [
+                    "O número de aplicativos.",
+                    "O produto passou a ser uma ação.",
+                    "O agrupamento dos emissores sob o mesmo limite."
+                  ],
+                  "leituras": [
+                    "Valores com juros em milhares de reais. Um titular tem CDB de 180 e RDB de 110 no grupo A e CDB de 210 no grupo B. Considere elegibilidade e limite de 250 por grupo, com teto global disponível. Destinos. Total do grupo A, Dentro dos limites, A e B, Excedente em A. Peças. 460 mil, 40 mil, 290 mil, 500 mil.",
+                    "Opção 1. O número de aplicativos. Opção 2. O produto passou a ser uma ação. Opção 3. O agrupamento dos emissores sob o mesmo limite."
+                  ],
+                  "previsao": {
+                    "pergunta": "Todo o valor está dentro dos limites por grupo?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se A e B fossem um único conglomerado, qual seria o excedente total, em milhares de reais?",
+                    "unidade": "mil R$",
+                    "modelo": "Excedente = total elegível do grupo − limite, se o total superar o limite."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 25000,
+                  "variacao": "Confira a conta. Use 180 + 110 + 210 e subtraia um único limite de 250.",
+                  "ajuste": "Confira o quadro. Some A antes de limitar. Em B os 210 já estão abaixo do teto.",
+                  "tente": "Separe produto, titular, conglomerado e canal de compra.",
+                  "explanation": "Separados, os grupos deixam R$ 40 mil acima dos limites. Juntos, R$ 250 mil. Cobertura real exige conferir elegibilidade, teto global e regulamento do FGC. O FGCoop tem regras próprias."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +148,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +162,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +170,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar emissor, distribuidor, risco e regras de cobertura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

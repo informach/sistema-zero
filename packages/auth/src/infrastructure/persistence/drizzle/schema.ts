@@ -23,6 +23,8 @@ import {
   FAMILY_EXIT_KINDS,
   FAMILY_EXIT_REVIEW_REASONS,
   FAMILY_WELCOME_AUDIENCES,
+  FAMILY_WELCOME_PURPOSES,
+  type FamilyWelcomePurpose,
 } from '@sistemazero/core/family-membership'
 import { GUARDIANSHIP_POLICY_WITHDRAW_REASONS } from '@sistemazero/core/guardianship'
 import {
@@ -802,6 +804,16 @@ export const studyDevices = auth.table(
   ],
 )
 
+/** Um PIN por perfil, nunca parte da projeção pública de perfil ou da autorização. */
+export const studyProfilePins = auth.table('study_profile_pins', {
+  profileId: uuid('profile_id')
+    .primaryKey()
+    .references(() => profiles.id, { onDelete: 'cascade' }),
+  pinHash: text('pin_hash').notNull(),
+  failures: integer('failures').notNull().default(0),
+  blockedUntil: timestamp('blocked_until', { withTimezone: true }),
+})
+
 function studyGrantColumns() {
   return {
     id: uuid('id').primaryKey(),
@@ -815,6 +827,7 @@ function studyGrantColumns() {
       .notNull()
       .references(() => studyDevices.id, { onDelete: 'cascade' }),
     label: text('label').notNull(),
+    continuous: boolean('continuous').notNull().default(false),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
@@ -1307,6 +1320,42 @@ export const guardianInvitations = auth.table(
 )
 
 /**
+ * Um link para várias crianças (Mesa da família, lote 3, 16/12/2026). O grupo só amarra os
+ * convites por criança de `guardian_invitations` (um por perfil, com toda a régua de sempre) a
+ * UM segredo; o estado de cada criança continua no convite dela. Os ids ficam em array (lidos
+ * pela chave primária) para não precisar de coluna nem índice novo na tabela ativa de convites.
+ * O segredo dos convites por criança do grupo nunca é entregue.
+ */
+export const guardianInvitationGroups = auth.table(
+  'guardian_invitation_groups',
+  {
+    id: uuid('id').primaryKey(),
+    issuedBy: uuid('issued_by').notNull(),
+    recipientEmail: text('recipient_email').notNull(),
+    /** Na ordem do pedido; o primeiro é o que a resposta antiga (`invitationId`) mostra. */
+    invitationIds: uuid('invitation_ids').array().notNull(),
+    tokenHash: text('token_hash').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('guardian_invitation_groups_request_uq').on(t.issuedBy, t.requestId),
+    uniqueIndex('guardian_invitation_groups_token_uq').on(t.tokenHash),
+    check(
+      'guardian_invitation_groups_hash_ck',
+      sql`${t.tokenHash} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'guardian_invitation_groups_size_ck',
+      sql`cardinality(${t.invitationIds}) between 2 and 10`,
+    ),
+    check('guardian_invitation_groups_dates_ck', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
  * Identidade PÚBLICA do adulto (proposta Família): o apelido que a comunidade vê e a resposta das
  * boas-vindas. Fonte única: o Hub lê daqui; nome, sobrenome e e-mail nunca viram apelido.
  * `nickname = null` = sem participação pública até escolher (inclusive depois da moderação).
@@ -1319,6 +1368,8 @@ export const adultPublicIdentities = auth.table(
       .references(() => users.id, { onDelete: 'cascade' }),
     nickname: text('nickname'),
     welcomeAudience: text('welcome_audience', { enum: FAMILY_WELCOME_AUDIENCES }),
+    /** As marcações das boas-vindas na ordem marcada (Mesa da família, lote 6); `null` = nunca vieram. */
+    welcomePurposes: text('welcome_purposes').array().$type<FamilyWelcomePurpose[]>(),
     nicknameModeratedAt: timestamp('nickname_moderated_at', { withTimezone: true }),
     nicknameModeratedBy: uuid('nickname_moderated_by'),
     lastRequestId: uuid('last_request_id').notNull(),
@@ -1337,10 +1388,45 @@ export const adultPublicIdentities = auth.table(
       sql`${t.welcomeAudience} is null or ${t.welcomeAudience} in (${sqlList(FAMILY_WELCOME_AUDIENCES)})`,
     ),
     check(
+      'adult_public_identities_purposes_ck',
+      sql`${t.welcomePurposes} is null or (cardinality(${t.welcomePurposes}) between 1 and ${sql.raw(String(FAMILY_WELCOME_PURPOSES.length))} and ${t.welcomePurposes} <@ ARRAY[${sqlList(FAMILY_WELCOME_PURPOSES)}]::text[])`,
+    ),
+    check(
       'adult_public_identities_moderation_ck',
       sql`(${t.nicknameModeratedAt} is null) = (${t.nicknameModeratedBy} is null)`,
     ),
     check('adult_public_identities_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+  ],
+)
+
+/**
+ * Cada entrada da equipe na área da criança (Mesa da família, lote 6, 16/12/2026): a Ajuda do
+ * Família mostra as últimas à família. Gravada pelo Auth antes de emitir a sessão de leitura
+ * (falha fechada: sem a linha, a equipe não entra). `staff_name` é o primeiro nome do operador no
+ * momento da entrada (a família nunca vê e-mail nem id da equipe). A linha some com o perfil.
+ */
+export const supportChildViews = auth.table(
+  'support_child_views',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    /** A conta do responsável pela qual o suporte entrou (snapshot, sem FK). */
+    accountUserId: uuid('account_user_id').notNull(),
+    /** O operador real (snapshot, sem FK: a trilha fica mesmo se a conta da equipe sair). */
+    staffUserId: uuid('staff_user_id').notNull(),
+    staffName: text('staff_name'),
+    enteredAt: timestamp('entered_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('support_child_views_profile_entered_idx').on(t.profileId, t.enteredAt),
+    check('support_child_views_dates_ck', sql`${t.expiresAt} >= ${t.enteredAt}`),
+    check(
+      'support_child_views_name_ck',
+      sql`${t.staffName} is null or char_length(${t.staffName}) between 1 and 100`,
+    ),
   ],
 )
 
@@ -1447,6 +1533,8 @@ export const consentPolicies = auth.table(
     textVersion: text('text_version').notNull(),
     textSha256: text('text_sha256').notNull(),
     textBody: text('text_body').notNull(),
+    /** "O que mudou nesta versão" (Realizador, 12/12/2026): ajuda de leitura, fora do hash. */
+    changeSummary: text('change_summary'),
     state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
       .notNull()
       .default('draft'),
@@ -2796,6 +2884,7 @@ export const schema = {
   desktopPairings,
   desktopDevices,
   studyDevices,
+  studyProfilePins,
   studyGrants,
   studyGrantHistory,
   studyCodes,

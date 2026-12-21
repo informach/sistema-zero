@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oficinas ao vivo</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a class="on" href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+<header style="background:var(--aprender-50);border-radius:var(--r-lg);padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+  <div class="row" style="gap:16px;align-items:flex-start;max-width:720px">
+    <span class="ico" style="background:var(--aprender);color:#fff;width:48px;height:48px;border-radius:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
+    <div class="col" style="gap:6px"><span class="kicker" style="color:var(--aprender)">Aprender</span><h1>Oficinas ao vivo</h1><p class="muted">Os encontros em que você tem vaga. Câmera e microfone só são pedidos dentro da sala.</p></div>
+  </div>
+  
+</header>
+<nav class="tabs" aria-label="Partes de Aprender"><a href="Aprender.dc.html">Cursos e trilhas</a><a href="Bibliotecas.dc.html">Bibliotecas de atividades</a><a class="on" aria-current="page" href="Oficinas.dc.html">Oficinas ao vivo</a><a href="Certificados.dc.html">Certificados</a><a href="Percurso.dc.html">Seu percurso</a></nav>
+<section class="card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr)" aria-labelledby="prox">
+  <div style="background:var(--aprender);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:24px"><span class="kicker" style="color:#CFE2FF">Quinta</span><span style="font-size:56px;font-weight:900;line-height:1">18</span><span style="font-weight:800">dezembro</span><span class="tag" style="background:#fff;color:var(--aprender);margin-top:8px">19h00</span></div>
+  <div class="col" style="gap:12px;padding:24px 28px">
+    <div class="row" style="gap:8px"><span class="tag t-bl">Próximo encontro</span><span class="tag t-nv">Exemplo</span></div>
+    <h2 id="prox">[NOME DA OFICINA] · encontro 2 de 4</h2>
+    <p class="muted">Com a equipe do Sistema Zero, online. Leve o computador: a oficina usa o Estúdio.</p>
+    <div class="row" style="gap:12px;flex-wrap:wrap"><button class="btn btn-p" disabled style="opacity:.55;cursor:not-allowed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>Entrar na sala</button><span class="small muted">A sala abre 10 minutos antes.</span></div>
+    <p class="nota" style="align-self:flex-start">Proposta: dizer quando a sala abre, em vez de um botão que só falha.</p>
+  </div>
+</section>
+<section class="card col" style="gap:10px" aria-labelledby="ant">
+  <h3 id="ant">Encontros anteriores</h3>
+  <table class="tbl"><thead><tr><th>Data</th><th>Oficina</th><th>Você esteve</th><th style="text-align:right"></th></tr></thead><tbody>
+    <tr><td>11 de dezembro</td><td><b>[NOME DA OFICINA]</b> · encontro 1 de 4</td><td><span class="tag t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sim</span></td><td style="text-align:right"><a class="btn btn-q btn-sm" href="#">Ver materiais</a></td></tr>
+  </tbody></table>
+</section>
+<section class="row card" style="gap:16px;background:var(--familia-50);border-color:transparent;box-shadow:none" aria-labelledby="filhos">
+  <span class="ico" style="background:var(--familia);color:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg></span>
+  <div class="col" style="gap:2px;flex:1"><h3 id="filhos">Oficinas das crianças</h3><p class="small">Os encontros do Theo e da Sofia, os lugares da turma e a autorização de gravação ficam em Minha família.</p></div>
+  <a class="btn btn-s" href="FazerJunto.dc.html">Abrir em Minha família</a>
+</section>
+<section class="flat col" style="gap:6px;border:1px dashed var(--line-2);background:transparent">
+  <b>Quando não houver vaga</b><p class="small muted">“Você não tem encontro marcado agora. Quando houver turma aberta, ela aparece aqui.” Sem botão de compra enquanto a venda das oficinas estiver fechada.</p>
+</section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,49 +1,27 @@
 'use client'
 
-import {
-  Gift,
-  type LucideIcon,
-  Palette,
-  ShieldCheck,
-  Sparkles,
-  UserRound,
-  Users,
-} from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
-
-const SECTIONS: readonly { id: string; label: string; icon: LucideIcon }[] = [
-  { id: 'avatar', label: 'Avatar', icon: UserRound },
-  { id: 'dados', label: 'Dados pessoais', icon: UserRound },
-  { id: 'cor', label: 'Cor da plataforma', icon: Palette },
-  { id: 'identidade', label: 'Na comunidade', icon: Users },
-  { id: 'creditos', label: 'Créditos e voz', icon: Sparkles },
-  { id: 'embaixador', label: 'Embaixador', icon: Gift },
-  { id: 'senha', label: 'Senha', icon: ShieldCheck },
-]
+import type { ParteDaConta } from '@/lib/conta'
 
 /**
- * Os atalhos para cada seção do perfil: coluna fixa ao lado no computador, faixa que rola de lado no
- * celular. A parte à vista fica marcada (o link ganha `aria-current`). "Créditos e voz" e
- * "Embaixador" só aparecem quando a página monta a parte (`showAi`, `showAmbassador`).
+ * O menu lateral da Conta (Mesa da família, lote 6, prancha `Conta`), na ordem da prancha: as
+ * partes desta página (âncoras) e, no fim, Compras e "Tenho um código" (outras páginas). Coluna
+ * fixa ao lado no computador, faixa que rola de lado no celular. A parte à vista fica marcada (o
+ * link ganha `aria-current`); uma parte que mora numa gaveta fechada abre ao ser escolhida
+ * (`ContaGaveta` escuta o `hashchange`).
  */
-export function ProfileNav({
-  showAi,
-  showAmbassador = false,
-}: {
-  showAi: boolean
-  showAmbassador?: boolean
-}) {
-  const items = SECTIONS.filter(
-    (section) =>
-      (showAi || section.id !== 'creditos') && (showAmbassador || section.id !== 'embaixador'),
-  )
-  const [active, setActive] = useState(items[0]?.id ?? '')
+export function ProfileNav({ partes }: { partes: readonly ParteDaConta[] }) {
+  const ancoras = partes.filter((parte) => parte.href.startsWith('#'))
+  const [active, setActive] = useState(ancoras[0]?.id ?? '')
+  const ids = ancoras.map((parte) => parte.id).join(' ')
 
   useEffect(() => {
-    const targets = SECTIONS.map((section) => document.getElementById(section.id)).filter(
-      (element): element is HTMLElement => element !== null,
-    )
+    const targets = ids
+      .split(' ')
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null)
     if (!targets.length) return
     let frame = 0
     // A parte ativa é a última cujo topo já passou de um terço da tela; no fim da página, a
@@ -68,31 +46,39 @@ export function ProfileNav({
       window.removeEventListener('resize', schedule)
       if (frame) window.cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [ids])
+
+  const classe = (atual: boolean) =>
+    cn(
+      'flex min-h-11 flex-none items-center whitespace-nowrap rounded-[12px] px-3.5 text-[0.85rem] text-foreground no-underline transition-colors',
+      atual
+        ? 'bg-(--parte-conta-suave) font-black text-(--parte-conta)'
+        : 'font-bold hover:bg-(--chao-2)',
+    )
 
   return (
+    // `relative`: o `sr-only` de dentro de uma faixa que rola fica preso nela (lote 5).
     <nav
-      aria-label="Seções do perfil"
-      className="sz-card scrollbar-subtle flex gap-1 overflow-x-auto p-2 lg:sticky lg:top-6 lg:w-[14rem] lg:flex-none lg:flex-col lg:overflow-visible lg:p-3"
+      aria-label="Partes da conta"
+      className="sz-card scrollbar-subtle relative flex gap-0.5 overflow-x-auto p-2.5 lg:sticky lg:top-6 lg:w-[13.4rem] lg:flex-none lg:flex-col lg:overflow-visible"
     >
-      {items.map((section) => {
-        const Icon = section.icon
-        const current = active === section.id
+      {partes.map((parte) => {
+        if (!parte.href.startsWith('#'))
+          return (
+            <Link key={parte.id} href={parte.href} prefetch={false} className={classe(false)}>
+              {parte.rotulo}
+            </Link>
+          )
+        const atual = active === parte.id
         return (
           <a
-            key={section.id}
-            href={`#${section.id}`}
-            aria-current={current ? 'location' : undefined}
-            onClick={() => setActive(section.id)}
-            className={cn(
-              'flex min-h-[2.8rem] flex-none items-center gap-3 whitespace-nowrap rounded-[0.6rem] px-3.5 text-foreground no-underline transition-colors',
-              current
-                ? 'bg-(--aviso-tint) font-bold shadow-[inset_4px_0_0_var(--cta)]'
-                : 'hover:bg-muted',
-            )}
+            key={parte.id}
+            href={parte.href}
+            aria-current={atual ? 'location' : undefined}
+            onClick={() => setActive(parte.id)}
+            className={classe(atual)}
           >
-            <Icon className="size-5 flex-none" aria-hidden />
-            {section.label}
+            {parte.rotulo}
           </a>
         )
       })}

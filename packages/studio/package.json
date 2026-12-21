@@ -12,6 +12,7 @@
     ".": "./src/index.ts",
     "./cenario-raylib": "./src/runtime/python/raylib/cenarioFonte.ts",
     "./editor": "./src/studio/StudioEditor.tsx",
+    "./zappy-voice": "./src/core/deviceSpeech.ts",
     "./project": "./src/core/project.ts",
     "./course-models": "./src/core/courseModels.ts",
     "./pro-toolchain": "./src/core/proToolchain.ts",
@@ -39,10 +40,12 @@
     "./school-wall-runtime": "./src/runtime/schoolWallEnvironment.ts",
     "./project-factory": "./src/core/projectFactory.ts",
     "./pinta-game": "./src/projects/tilemapGame.ts",
+    "./pensa-cena": "./src/projects/pensaCenaProject.ts",
     "./authoring-options": "./src/core/authoringOptions.ts",
     "./free-project-options": "./src/core/freeProjectOptions.ts",
     "./project-migrations": "./src/project-migrations/index.ts",
     "./local-persistence": "./src/persistence/local.ts",
+    "./gallery": "./src/gallery.ts",
     "./project-list": "./src/projects/ProjectList.tsx",
     "./arte": "./src/arte/index.ts",
     "./cena-viva-arte": "./src/official-extensions/cena-viva/art.ts",
@@ -213,6 +216,6 @@
     "react-dom": "^19.2.6",
     "tailwindcss": "^4.3.0",
     "typescript": "5.9.3",
-    "vite": "8.1.6"
+    "vite": "8.1.7"
   }
 }

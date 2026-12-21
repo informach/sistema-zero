@@ -10,7 +10,17 @@ import type { HelpRouteRecord } from './support-routing.port'
 export type GuardianConversationHeader = Pick<
   LearningConversationView,
   'id' | 'title' | 'contextType' | 'workflowStatus' | 'lastMessageAt' | 'createdAt'
->
+> & {
+  /** Mesa da família, lote 6: lidos junto do cabeçalho (ausentes = leitor antigo). */
+  readonly lastMessageSequence?: number
+  readonly lastMessagePreview?: string | null
+  readonly lastMessageRole?: 'teacher' | 'student' | null
+  readonly courseTitle?: string | null
+  readonly lessonId?: string | null
+  readonly lessonLabel?: string | null
+  /** Alguma mensagem da equipe (`teacher`) na conversa: o pedido já não pode ser cancelado. */
+  readonly teamReplied?: boolean
+}
 export interface GuardianConversationReader {
   list(
     authority: GuardianActionAuthorization,

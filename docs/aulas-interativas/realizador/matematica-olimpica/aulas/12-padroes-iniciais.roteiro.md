@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Contar n saltos do primeiro ao enésimo termo, quando existem n menos 1, ou usar resto zero como primeira posição. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Padrões com termo oculto e controle do tamanho do bloco. Registrar a regra antes de revelar o novo caso.
+Uma tabela mostra 3, 6, 9, 12 peças para etapas 1, 2, 3, 4. Quantas peças há na etapa 7 se a regra continua?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Relacione o número da etapa com grupos de três.
+
+**Resposta e devolutiva.** 21. A etapa 7 usa sete grupos de três, totalizando 21.
+
+### Aplique em outro caso
+
+Uma montagem começa com 4 peças na etapa 1 e recebe mais 2 a cada etapa. Qual regra dá a etapa n?
+
+**Apoio.** Conte n − 1 acréscimos depois da montagem inicial.
+
+**Resposta e devolutiva.** 4 + 2(n − 1). O número de etapas e o número de acréscimos diferem em um.

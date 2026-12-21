@@ -2,7 +2,7 @@
 from pathlib import Path
 from copy import deepcopy
 import json, random
-from gerar_conteudo import ROOT,BASE,COMMON,BANDS,DIFF,LABEL,NS,dump,entry,folder,chunks
+from gerar_conteudo import ROOT,BASE,COMMON,BANDS,DIFF,LABEL,NS,dump,entry,folder,chunks,bibliotecas_v2
 from bancos import N,J
 
 COLORS=['#0b6b74','#1b5cf3','#a34a00','#7036a7','#0b7a3e','#a3271f']
@@ -58,15 +58,17 @@ def generate():
             dump(folder(band)/'experiencias/nativas'/('oficina-'+DIFF[lv]+'.json'),dict(schemaVersion=1,kind='activity',**a))
             # A mesma identidade entra na biblioteca correspondente; o arquivo avulso é uma alternativa.
             keylib='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
-            out=folder(band)/'bibliotecas/importacao';files=sorted(out.glob(keylib+'-*.json'));last=files[-1];data=json.loads(last.read_text(encoding='utf-8'))
-            found=any(any(e['sourceNamespace']==NS and e['key']==key for e in json.loads(f.read_text(encoding='utf-8'))['activities']) for f in files)
-            if not found:
-                if len(data['activities'])<35:data['activities'].append(a);dump(last,data)
-                else:
-                    data['activities']=[a];dump(out/(keylib+'-'+f'{len(files)+1:02d}'+'.json'),data)
-            comp=json.loads((folder(band)/'bibliotecas/composicao.json').read_text(encoding='utf-8'))
-            if not any(x['namespace']==NS and x['key']==key for x in comp[lv]['atividades']):comp[lv]['atividades'].append(dict(namespace=NS,key=key))
-            comp[lv]['experienciasNovas']=1;dump(folder(band)/'bibliotecas/composicao.json',comp)
+            # A oficina antiga continua avulsa. A composição de uma biblioteca v2 vem do catálogo de jogos.
+            if keylib not in bibliotecas_v2(band):
+                out=folder(band)/'bibliotecas/importacao';files=sorted(out.glob(keylib+'-*.json'));last=files[-1];data=json.loads(last.read_text(encoding='utf-8'))
+                found=any(any(e['sourceNamespace']==NS and e['key']==key for e in json.loads(f.read_text(encoding='utf-8'))['activities']) for f in files)
+                if not found:
+                    if len(data['activities'])<35:data['activities'].append(a);dump(last,data)
+                    else:
+                        data['activities']=[a];dump(out/(keylib+'-'+f'{len(files)+1:02d}'+'.json'),data)
+                comp=json.loads((folder(band)/'bibliotecas/composicao.json').read_text(encoding='utf-8'))
+                if not any(x['namespace']==NS and x['key']==key for x in comp[lv]['atividades']):comp[lv]['atividades'].append(dict(namespace=NS,key=key))
+                comp[lv]['experienciasNovas']=1;dump(folder(band)/'bibliotecas/composicao.json',comp)
             index.append(dict(id=key,faixa=band,dificuldade=DIFF[lv],motor='pieces-v1',dimensoes=[w,h,depth],pecas=count,atividade=str((folder(band)/'experiencias/nativas'/('oficina-'+DIFF[lv]+'.json')).relative_to(ROOT)).replace('\\','/'),geometria=challenge,referencia=pack['ref'],transferencia=transfer,implementacao='manifesto nativo; rascunho local, não publicado'))
     dump(COMMON/'experiencias-nativas.json',index)
     print('Experiências nativas novas:',len(index))

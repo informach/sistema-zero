@@ -57,9 +57,15 @@ function useGalleryPreview(summary: MoldaAssetSummary, previews: GalleryPreviews
 export function ProgressiveThumb({
   summary,
   previews,
+  fit = 'cover',
 }: {
   summary: MoldaAssetSummary
   previews: GalleryPreviews
+  /**
+   * `contain` (a galeria da Faísca, 19/12/2026): a foto do modelo (256 x 160) inteira no quadro;
+   * o `cover` de sempre enche a caixa 4:3 e corta os lados.
+   */
+  fit?: 'cover' | 'contain'
 }): JSX.Element {
   const { ref, preview, failed } = useGalleryPreview(summary, previews)
   const [failedImage, setFailedImage] = useState<string | null>(null)
@@ -79,7 +85,9 @@ export function ProgressiveThumb({
         className={
           summary.kind === 'texture'
             ? 'mld-pixelated size-full object-contain'
-            : 'size-full object-cover'
+            : fit === 'contain'
+              ? 'size-full object-contain'
+              : 'size-full object-cover'
         }
       />
     )

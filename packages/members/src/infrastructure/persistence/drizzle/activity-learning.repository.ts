@@ -2,12 +2,18 @@ import {
   ACTIVITY_LEARNING_NOTICE,
   type ActivityAssessmentCandidatesQuery,
   ActivityAssessmentCandidatesSchema,
+  type ActivityAssessmentStoredReport,
   type ActivityLearningQuery,
   ActivityLearningReportSchema,
   ActivitySkillObservationSchema,
+  activityAssessmentReport,
+  REALIZADOR_SIMULADO_FAMILY_PREFIX,
 } from '@sistemazero/core/activity-learning'
 import { sql } from 'drizzle-orm'
+import { z } from 'zod'
 import type { Database } from './db'
+
+import { realizadorVariant } from './realizador-attempt'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
@@ -15,7 +21,7 @@ const instant = (column: ReturnType<typeof sql>) =>
   sql`to_char(${column} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 
 /** Only pinned, own attempts. A saved answer and an adult demo are not an observation. */
-function scoped(profileId: string) {
+function scoped(profileId: string, audience: 'learner' | 'guardian' = 'learner') {
   return sql`scoped as materialized (
     select a.*, r.title, r.number as revision_number, r.content->'learning' as learning, v as variant,
       coalesce(v->'interactionPolicy'->>'mode','mastery') as mode
@@ -24,6 +30,7 @@ function scoped(profileId: string) {
     cross join lateral jsonb_array_elements(r.content->'variants') v
     where a.profile_id=${profileId}::uuid and v->>'id'=a.variant_id::text
       and r.content->'learning'->>'sourceNamespace' is not null
+      ${audience === 'guardian' ? sql`and not ${realizadorVariant(sql`v`)}` : sql``}
   )`
 }
 
@@ -31,16 +38,133 @@ function scoped(profileId: string) {
 const familyKey = (namespace: ReturnType<typeof sql>, family: ReturnType<typeof sql>) =>
   sql`jsonb_build_array(${namespace},${family})::text`
 
+const nullableText = z.string().nullable()
+/** What the SQL below projects from the pinned revision and the child's own latest evidence. */
+const AssessmentReportRowSchema = z.object({
+  attemptId: z.string(),
+  startedAt: z.string(),
+  completedAt: z.string(),
+  /** O título da revisão fixada (o resumo do Realizador mostra). */
+  title: z.string(),
+  /** O plano da prova do Arquiteto e do Visionário (`activity_assessment_plans`); null sem plano. */
+  plan: z
+    .object({
+      strategy: z.string(),
+      goalMinutes: z.number(),
+      shareProcess: z.boolean(),
+      shareLevel: z.string().nullable().optional(),
+      todaySections: z.number().nullable().optional(),
+      calculator: z.string().nullable().optional(),
+    })
+    .nullable()
+    .optional(),
+  steps: z.array(
+    z.object({
+      title: z.string(),
+      criterion: nullableText,
+      skillKey: nullableText,
+      problemFamilyKey: nullableText,
+      kind: z.string(),
+      choices: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
+      answerId: nullableText,
+      feedbackByChoiceId: z.record(z.string(), z.string()).nullable(),
+      /** O tipo do engano de cada errada e os erros típicos da numérica (Arquiteto). */
+      errorKindByChoiceId: z.record(z.string(), z.string()).nullable().optional(),
+      misreads: z
+        .array(z.object({ feedback: z.string(), kind: z.string().nullable().optional() }))
+        .nullable()
+        .optional(),
+      /** A faixa da estimativa em que a certa está (Visionário). */
+      estimateBand: z.number().nullable().optional(),
+      response: z
+        .object({
+          result: z.string(),
+          submitted: z.boolean(),
+          choiceId: nullableText,
+          summary: z.string(),
+          feedback: z.string(),
+          /** From the latest response's `support` (saved or submitted); null before measuring. */
+          readAloud: z.number().nullable(),
+          activeSeconds: z.number().nullable(),
+          /** A bandeirinha (`support.flagged`) e a numérica em branco (`state.blank`). */
+          flagged: z.boolean().nullable(),
+          /** O "conferi" (`support.checked`) e o relógio à vista (`support.clockShown`), do Inventor. */
+          checked: z.boolean().nullable().optional(),
+          clockShown: z.boolean().nullable().optional(),
+          /** Como conferiu, o que riscou e a nota que se deu no item c (Arquiteto). */
+          checkMethod: z.string().nullable().optional(),
+          struck: z.array(z.string()).nullable().optional(),
+          selfGrade: z.number().nullable().optional(),
+          /** A estimativa, a consulta e o motivo de pular (Visionário). */
+          estimate: z.number().nullable().optional(),
+          consulted: z.boolean().nullable().optional(),
+          skipReason: z.string().nullable().optional(),
+          /** A calculadora (Realizador). */
+          calculator: z.boolean().nullable().optional(),
+          blank: z.boolean().nullable(),
+        })
+        .nullable(),
+      /** A nota do responsável no item c (`activity_assessment_grades`); null sem nota. */
+      grade: z.number().nullable().optional(),
+      /** Só nos passos `justification`: o que a criança respondeu e a solução fixada. */
+      explained: z
+        .object({
+          stepId: z.string(),
+          answer: z.string(),
+          drawing: z.unknown(),
+          voice: z.unknown(),
+          sampleResponse: nullableText,
+          rubric: z.array(z.unknown()),
+        })
+        .nullable()
+        .optional(),
+    }),
+  ),
+})
+
+type AssessmentReportRow = z.infer<typeof AssessmentReportRowSchema>
+
+function reportOf(
+  row: AssessmentReportRow,
+  audience: 'guardian' | 'owner' | 'link-scores' | 'link-process',
+): ActivityAssessmentStoredReport {
+  return activityAssessmentReport({
+    startedAt: row.startedAt,
+    completedAt: row.completedAt,
+    plan: row.plan ?? null,
+    audience,
+    steps: row.steps.map((step) => ({
+      ...step,
+      explained: step.explained
+        ? {
+            ...step.explained,
+            rubric: step.explained.rubric.filter(
+              (line): line is string => typeof line === 'string',
+            ),
+          }
+        : null,
+    })),
+  })
+}
+
 /** Read through the caller's existing learner/guardian transaction and authority deadline. */
 export class DrizzleActivityLearningRepository {
   constructor(
     private readonly label: (namespace: string, skill: string) => string = (_n, s) => s,
   ) {}
 
-  async report(tx: Tx, budget: Budget, profileId: string, query: ActivityLearningQuery, now: Date) {
+  async report(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    query: ActivityLearningQuery,
+    now: Date,
+    /** O responsável não soma as provas do Visionário em que a pessoa escolheu mostrar só que fez. */
+    audience: 'learner' | 'guardian' = 'learner',
+  ) {
     await budget()
     const rows = await tx.execute<Record<string, unknown>>(sql`
-      with ${scoped(profileId)}, events as (
+      with ${scoped(profileId, audience)}, events as (
         select a.learning->>'sourceNamespace' as namespace,
           s->'learning'->>'skillKey' as skill,
           s->'learning'->>'sourceItemId' as item,
@@ -57,6 +181,12 @@ export class DrizzleActivityLearningRepository {
           and e.interaction_payload->>'submitted'='true'
         where s->'learning'->>'sourceItemId' is not null
           and (a.mode<>'assessment' or a.state='completed')
+          ${
+            audience === 'guardian'
+              ? sql`and not exists (select 1 from members.activity_assessment_plans p
+                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')`
+              : sql``
+          }
       ), responses as (
         select *,
           row_number() over(partition by namespace,skill,item order by recorded_at,attempt_started_at,attempt_id,sequence) as ordinal,
@@ -118,7 +248,7 @@ export class DrizzleActivityLearningRepository {
       .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
     await budget()
     const history = await tx.execute<Record<string, unknown>>(sql`
-      with ${scoped(profileId)}, page as (
+      with ${scoped(profileId, audience)}, page as (
         select * from scoped a where a.mode='assessment'
         and ${query.before ? sql`(a.started_at,a.id)<(${query.before}::timestamptz,${query.beforeId}::uuid)` : sql`true`}
         order by a.started_at desc,a.id desc limit 21
@@ -170,6 +300,160 @@ export class DrizzleActivityLearningRepository {
           history.length > 20 && last ? { before: last.startedAt, beforeId: last.attemptId } : null,
       },
     })
+  }
+
+  /**
+   * Per-question detail of the child's own COMPLETED assessments, with the pinned solution.
+   * Guardian-only: the learner route never calls this, and the SQL re-checks owner and state.
+   */
+  async assessmentReports(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptIds: readonly string[],
+    /** A quem o relatório se destina (só muda as provas do Realizador; ver o core). */
+    audience: 'guardian' | 'owner' | 'link-scores' | 'link-process' = 'guardian',
+  ): Promise<Map<string, ActivityAssessmentStoredReport>> {
+    return new Map(
+      [...(await this.assessmentRows(tx, budget, profileId, attemptIds))].map(([id, row]) => [
+        id,
+        reportOf(row, audience),
+      ]),
+    )
+  }
+
+  /**
+   * O resumo do Realizador de UMA tentativa encerrada da própria pessoa (ou do link): o título, a
+   * data e o relatório no recorte pedido. `null` quando a tentativa não é dela, não acabou, não é
+   * prova ou não é do Realizador.
+   */
+  async realizadorSummary(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptId: string,
+    audience: 'owner' | 'link-scores' | 'link-process',
+  ): Promise<{
+    title: string
+    completedAt: string
+    report: ActivityAssessmentStoredReport
+  } | null> {
+    const row = (await this.assessmentRows(tx, budget, profileId, [attemptId])).get(attemptId)
+    if (
+      !row?.steps.length ||
+      !row.steps.every((step) =>
+        step.problemFamilyKey?.startsWith(REALIZADOR_SIMULADO_FAMILY_PREFIX),
+      )
+    )
+      return null
+    return { title: row.title, completedAt: row.completedAt, report: reportOf(row, audience) }
+  }
+
+  private async assessmentRows(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptIds: readonly string[],
+  ): Promise<Map<string, AssessmentReportRow>> {
+    const reports = new Map<string, AssessmentReportRow>()
+    if (!attemptIds.length) return reports
+    if (attemptIds.length > 20) throw new Error('O relatório cobre no máximo uma página.')
+    await budget()
+    const rows = await tx.execute<Record<string, unknown>>(sql`
+      select a.id::text as "attemptId",${instant(sql`a.started_at`)} as "startedAt",
+        ${instant(sql`a.completed_at`)} as "completedAt", r.title as "title",
+        -- O plano do Arquiteto e do Visionário: sem a escolha da pessoa, o relatório guarda o
+        -- processo; no Visionário, o nível escolhido decide o que o adulto vê.
+        (select jsonb_build_object('strategy',p.strategy,'goalMinutes',p.goal_minutes,
+            'shareProcess',p.share_process,'shareLevel',p.share_level,
+            'todaySections',p.today_sections,'calculator',p.calculator)
+          from members.activity_assessment_plans p
+          where p.attempt_id=a.id and p.profile_id=${profileId}::uuid) as plan,
+        coalesce((select jsonb_agg(jsonb_build_object(
+          'title',coalesce(t.step->>'title',''),
+          'criterion',(select c->>'statement' from jsonb_array_elements(
+              case when jsonb_typeof(r.content->'criteria')='array' then r.content->'criteria' else '[]'::jsonb end) c
+            where c->>'id'=t.step->'criterionIds'->>0 limit 1),
+          'skillKey',t.step->'learning'->>'skillKey',
+          'problemFamilyKey',t.step->'learning'->>'problemFamilyKey',
+          'kind',coalesce(t.step->'workspace'->'interaction'->>'kind',''),
+          'choices',case when jsonb_typeof(t.step#>'{workspace,interaction,config,choices}')='array'
+            then (select jsonb_agg(jsonb_build_object('id',x.choice->>'id','label',x.choice->>'label') order by x.ord)
+              from jsonb_array_elements(t.step#>'{workspace,interaction,config,choices}') with ordinality x(choice,ord))
+            end,
+          'answerId',t.step#>>'{workspace,interaction,solution,answerId}',
+          'feedbackByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,feedbackByChoiceId}')='object'
+            then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end,
+          'errorKindByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,errorKindByChoiceId}')='object'
+            then t.step#>'{workspace,interaction,solution,errorKindByChoiceId}' end,
+          'misreads',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,misreads}')='array'
+            then (select jsonb_agg(jsonb_build_object('feedback',coalesce(m->>'feedback',''),'kind',m->>'kind'))
+              from jsonb_array_elements(t.step#>'{workspace,interaction,solution,misreads}') m) end,
+          'estimateBand',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,estimateBand}')='number'
+            then t.step#>'{workspace,interaction,solution,estimateBand}' end,
+          'response',case when e.id is not null then jsonb_build_object('result',e.result,
+              'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
+              'choiceId',e.interaction_payload#>>'{state,choiceId}',
+              'summary',coalesce(e.interaction_payload->>'summary',''),
+              'feedback',coalesce(e.interaction_payload->>'feedback',''),
+              'readAloud',case when jsonb_typeof(e.interaction_payload#>'{support,readAloud}')='number'
+                then e.interaction_payload#>'{support,readAloud}' end,
+              'activeSeconds',case when jsonb_typeof(e.interaction_payload#>'{support,activeSeconds}')='number'
+                then e.interaction_payload#>'{support,activeSeconds}' end,
+              'flagged',case when jsonb_typeof(e.interaction_payload#>'{support,flagged}')='boolean'
+                then e.interaction_payload#>'{support,flagged}' end,
+              'checked',case when jsonb_typeof(e.interaction_payload#>'{support,checked}')='boolean'
+                then e.interaction_payload#>'{support,checked}' end,
+              'clockShown',case when jsonb_typeof(e.interaction_payload#>'{support,clockShown}')='boolean'
+                then e.interaction_payload#>'{support,clockShown}' end,
+              'checkMethod',e.interaction_payload#>>'{support,checkMethod}',
+              'struck',case when jsonb_typeof(e.interaction_payload#>'{support,struck}')='array'
+                then e.interaction_payload#>'{support,struck}' end,
+              'selfGrade',case when jsonb_typeof(e.interaction_payload#>'{state,selfGrade}')='number'
+                then e.interaction_payload#>'{state,selfGrade}' end,
+              'estimate',case when jsonb_typeof(e.interaction_payload#>'{support,estimate}')='number'
+                then e.interaction_payload#>'{support,estimate}' end,
+              'consulted',case when jsonb_typeof(e.interaction_payload#>'{support,consulted}')='boolean'
+                then e.interaction_payload#>'{support,consulted}' end,
+              'skipReason',e.interaction_payload#>>'{support,skipReason}',
+              'calculator',case when jsonb_typeof(e.interaction_payload#>'{support,calculator}')='boolean'
+                then e.interaction_payload#>'{support,calculator}' end,
+              'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true') end,
+          -- A nota do responsável no item c (2ª fase da OBMEP do Inventor).
+          'grade',g.points,
+          -- A questão explicada: o passo, o que a criança respondeu (texto, desenho e fala; o
+          -- desenho e a fala são só a CHAVE) e a resposta-modelo e a rubrica da revisão fixada.
+          'explained',case when t.step#>>'{workspace,interaction,kind}'='justification' then jsonb_build_object(
+            'stepId',t.step->>'id',
+            'answer',coalesce(e.interaction_payload#>>'{state,answer}',''),
+            'drawing',e.interaction_payload#>'{state,drawing}',
+            'voice',e.interaction_payload#>'{state,voice}',
+            'sampleResponse',t.step#>>'{workspace,interaction,solution,sampleResponse}',
+            'rubric',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,rubric}')='array'
+              then t.step#>'{workspace,interaction,solution,rubric}' else '[]'::jsonb end) end
+        ) order by t.ord)
+        from jsonb_array_elements(chosen.v->'steps') with ordinality t(step,ord)
+        left join lateral (select e.* from members.participation_evidence e
+          where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
+            and e.kind='interactive_response' order by e.sequence desc limit 1) e on true
+        left join members.activity_assessment_grades g
+          on g.attempt_id=a.id and g.step_id::text=t.step->>'id'
+        where t.step->'workspace'->>'kind'='interactive'),'[]'::jsonb) as steps
+      from members.activity_attempts a
+      join members.activity_revisions r on r.id=a.revision_id
+      cross join lateral (select v from jsonb_array_elements(r.content->'variants') v
+        where v->>'id'=a.variant_id::text limit 1) chosen
+      where a.profile_id=${profileId}::uuid and a.state='completed' and a.completed_at is not null
+        and coalesce(chosen.v->'interactionPolicy'->>'mode','mastery')='assessment'
+        and a.id in (${sql.join(
+          attemptIds.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`)
+    for (const raw of rows) {
+      const row = AssessmentReportRowSchema.parse(raw)
+      reports.set(row.attemptId, row)
+    }
+    return reports
   }
 
   async candidates(

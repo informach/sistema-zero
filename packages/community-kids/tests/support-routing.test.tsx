@@ -173,6 +173,78 @@ describe('central de ajuda da criança', () => {
   })
 })
 
+describe('central de ajuda na Faísca', () => {
+  test('pedido guardado: o cartão grande no lugar da frase pequena, e o selo na lista', async () => {
+    let listed = false
+    fakeFetch((call) => {
+      if (call.method === 'GET') return Response.json({ requests: listed ? [pending] : [] })
+      listed = true
+      return Response.json({ state: 'route_pending', requestId: pending.id, version: 1 })
+    })
+    const view = render(<HelpCenter visual="faisca" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Como faço o pulo?' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+    await screen.findByText('Seu pedido está guardado aqui')
+    const cartao = view.container.querySelector('[data-faisca-pedido="guardado"]')
+    expect(cartao?.getAttribute('role')).toBe('status')
+    expect(screen.queryByText(/Sua pergunta ficou guardada/) === null).toBe(true)
+    await screen.findByText('Pedidos guardados')
+    const selo = view.container.querySelector('[data-faisca-selo-pedido]')
+    expect(selo?.getAttribute('data-faisca-selo-pedido')).toBe('guardado')
+    const tentar = screen.getByRole('button', { name: 'Tentar enviar de novo' })
+    expect(tentar.className.includes('fx-botao')).toBe(true)
+  })
+
+  test('falha ao enviar: "Não foi agora", o texto fica e o "Tentar de novo" repete a operação', async () => {
+    let attempts = 0
+    const calls = fakeFetch((call) => {
+      if (call.method === 'GET') return Response.json({ requests: [] })
+      attempts++
+      return attempts === 1
+        ? Response.json(
+            { error: { code: 'HELP_ROUTE_UNAVAILABLE', message: 'Indisponível' } },
+            { status: 503 },
+          )
+        : Response.json({ state: 'delivered', requestId: pending.id, conversationId: randomUUID() })
+    })
+    const view = render(<HelpCenter visual="faisca" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Preciso de ajuda' }))
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Dúvida' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+    await screen.findByText('Não foi agora')
+    expect(
+      view.container.querySelector('[data-faisca-pedido="falhou"]')?.getAttribute('role'),
+    ).toBe('alert')
+    expect(screen.getByText('Seu texto continua aqui.')).toBeTruthy()
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('Dúvida')
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await screen.findByText('Seu pedido foi enviado')
+    expect(screen.getByRole('link', { name: 'Abrir o recado' }).getAttribute('href')).toMatch(
+      /^\/recados\//,
+    )
+    const posts = calls.filter((call) => call.method === 'POST')
+    expect(posts).toHaveLength(2)
+    expect((posts[0]?.body as { operationId: string }).operationId).toBe(
+      (posts[1]?.body as { operationId: string }).operationId,
+    )
+  })
+
+  test('a lista que não veio vira o cartão do pedaço com "Tentar de novo"', async () => {
+    let gets = 0
+    fakeFetch(() => {
+      gets++
+      return gets === 1
+        ? Response.json({ error: { code: 'UNAVAILABLE', message: 'x' } }, { status: 503 })
+        : Response.json({ requests: [pending] })
+    })
+    render(<HelpCenter visual="faisca" />)
+    await screen.findByText('Seus pedidos guardados não vieram agora')
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await screen.findByText('Pedidos guardados')
+  })
+})
+
 describe('BFFs da ajuda', () => {
   const ID = randomUUID()
   const sessionOf = (user: unknown) => ({ getSession: async () => user as never })

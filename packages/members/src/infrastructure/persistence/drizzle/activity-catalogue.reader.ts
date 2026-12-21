@@ -5,7 +5,10 @@ import {
   ActivityCatalogueLibraryPageSchema,
   ActivityCataloguePageSchema,
   type ActivityCatalogueQuery,
+  GuardianActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
+import { ActivitySuggestedAgesSchema } from '@sistemazero/core/activity-library'
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -37,6 +40,7 @@ type ActivityRow = {
   ageBand: string | null
   learningArea: string | null
   pedagogicalClassifications?: unknown
+  suggestedAges?: unknown
   createdAt: string
 }
 const exact = (column: SQL) =>
@@ -48,6 +52,37 @@ const homeVariant = sql`exists(select 1 from jsonb_array_elements(r.content->'va
  */
 export const ACTIVITY_REVISION_ACTIVE = sql`r.id=a.current_revision_id and w.revision_id is null and ${homeVariant}`
 const active = ACTIVITY_REVISION_ACTIVE
+
+/**
+ * A importação do Explorador preserva as revisões anteriores e suas tentativas.
+ * Assim que todas as paradas estiverem publicadas uma vez cada, a biblioteca
+ * inteira mostra somente a nova composição. Vale antes de paginar e também em
+ * Aprender. Uma atividade avulsa continua acessível pelo próprio id.
+ */
+const expedicoes = FAISCA_TRAILS.filter(
+  ({ perfil, level }) => perfil === 'explorador' && !level.startsWith('financas'),
+)
+export const LIBRARY_COMPOSITION = sql`case l.slug
+  ${sql.join(
+    expedicoes.map(({ level, stops }) => {
+      const slug = `matematica-explorador-${level}`
+      const titles = sql.join(
+        stops.map(({ title }) => sql`${title}`),
+        sql`, `,
+      )
+      return sql`when ${slug} then (
+      r.title in (${titles}) or not exists (
+        select 1 from members.activity_libraries edition
+        join members.activities a on a.library_id=edition.id
+        join members.activity_revisions r on r.id=a.current_revision_id
+        left join members.activity_revision_withdrawals w on w.revision_id=r.id
+        where edition.slug=${slug} and ${active} and r.title in (${titles})
+        having count(*)=${stops.length} and count(distinct r.title)=${stops.length}
+      ))`
+    }),
+    sql` `,
+  )}
+  else true end`
 
 function after(
   query: ActivityCatalogueQuery,
@@ -197,6 +232,12 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       : band.mode === 'faixa'
         ? sql`(${ageBand}=${band.band} or ${ageBand} is null)`
         : sql`${ageBand}=${band.band}`
+    // A idade sugerida da ficha só vai ao responsável (Mesa da família, lote 4): a página da
+    // criança continua só com `levels`.
+    const guardian = !(current instanceof CurrentActivityLearner)
+    const suggestedAges = guardian
+      ? sql`,r.content->'record'->'suggestedAges' as "suggestedAges"`
+      : sql``
     return this.read(current, async (tx, budget) => {
       await budget()
       const rows = await tx.execute<ActivityRow>(sql`
@@ -205,27 +246,34 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
             from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
           r.content->'record'->'levels' as levels,
           r.content->'record'->'pedagogicalClassifications' as "pedagogicalClassifications",
-          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"
+          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"${suggestedAges}
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
-        where l.id=${libraryId}::uuid and l.state='published' and ${active} and ${byBand} and ${lower(cursor, sql`a`)}
+        where l.id=${libraryId}::uuid and l.state='published' and ${active} and ${LIBRARY_COMPOSITION} and ${byBand} and ${lower(cursor, sql`a`)}
         order by a.created_at,a.id limit ${query.limit + 1}`)
       const items = Array.from(rows).slice(0, query.limit),
         last = items.at(-1),
         hasMore = rows.length > query.limit
-      return ActivityCataloguePageSchema.parse({
-        items: items.map(({ createdAt: _at, pedagogicalClassifications, ...item }) => {
-          const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
-          const classifications = toLearnerPedagogicalClassifications(
-            coursePedagogicalClassifications({ pedagogicalClassifications }),
-            referenceBand.success ? referenceBand.data : null,
-          )
-          return {
-            ...item,
-            ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
-          }
-        }),
+      return (guardian ? GuardianActivityCataloguePageSchema : ActivityCataloguePageSchema).parse({
+        items: items.map(
+          ({ createdAt: _at, pedagogicalClassifications, suggestedAges: ages, ...item }) => {
+            const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
+            const classifications = toLearnerPedagogicalClassifications(
+              coursePedagogicalClassifications({ pedagogicalClassifications }),
+              referenceBand.success ? referenceBand.data : null,
+            )
+            // Ficha sem idade (ou de antes da ficha) = `null`; nunca derivada da faixa ou do nível.
+            const parsedAges = ActivitySuggestedAgesSchema.safeParse(ages)
+            return {
+              ...item,
+              ...(classifications.length > 0
+                ? { pedagogicalClassifications: classifications }
+                : {}),
+              ...(guardian ? { suggestedAges: parsedAges.success ? parsedAges.data : null } : {}),
+            }
+          },
+        ),
         hasMore,
         nextCursor:
           hasMore && last

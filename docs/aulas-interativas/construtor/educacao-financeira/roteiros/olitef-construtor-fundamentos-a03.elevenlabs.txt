@@ -1,17 +1,13 @@
-[curious] Na primeira barraca, o mesmo suco custa quatro fichas. Na segunda, custa três. Como a quantidade é igual, posso comparar os preços diretamente. Se eu escolher o de três, gasto uma ficha a menos.
+[curious] Uma caixa com dois tubos de tinta custa doze reais. Outra traz três por quinze. Se os tubos forem iguais, qual sai mais barato por unidade? Dividindo o preço pela quantidade, encontramos seis reais e cinco reais por tubo.
 
-[engaging, conversational voice] Agora aparece uma caixa maior. Antes de dizer que ela é melhor, vamos olhar quanto vem dentro. Uma caixa pode custar mais porque tem mais unidades. Também precisamos saber quantas queremos. Comprar mais do que precisamos só para receber um brinde pode gastar as fichas que seriam usadas em outra escolha.
+[engaging, conversational voice] A caixa maior custa mais no total. Se só precisamos de dois tubos, vale gastar mais três reais? A quantidade necessária também entra na decisão.
 
-[engaging, conversational voice] Se uma oferta tem duas unidades e a outra tem três, forme grupos iguais para comparar. No preço por unidade, dividimos o total pela quantidade. Antes de comprar mais, confira de quantas unidades o personagem precisa.
-
-[engaging, conversational voice] Compare as ofertas. Um item equivalente custa 40 reais na loja A, com entrega de seis reais. Na loja B custa 44, com entrega incluída. A custa 46; B custa 44. Nesta comparação B custa dois reais menos. O menor preço da etiqueta não produziu o menor total.
+[engaging, conversational voice] Agora compare duas caixas iguais com entrega. A primeira custa quarenta reais mais seis de frete. A segunda custa quarenta e quatro com entrega incluída. Qual vence por dois reais? Quanto o frete da primeira teria de cair para empatar?
 
 [long pause]
 
-[curious] A personagem quer um livro de seis fichas e já guardou duas. Vamos mostrar duas fichas no caminho até o seis. Faltam quatro. Se ela conseguir guardar mais duas em cada rodada da história, chega ao objetivo depois de duas rodadas.
+[curious] A próxima meta da turma custa noventa e cinco reais. Já temos vinte guardados. Antes de contar semanas, vamos descobrir o que falta. De vinte até noventa e cinco há uma diferença de setenta e cinco reais.
 
-[engaging, conversational voice] Se as fichas não chegarem, podemos esperar ou escolher outra coisa. O plano pode mudar. Quem não recebe mesada também pode aprender usando os cartões da história. Para marcar o progresso, a gente pinta os espaços que já foram preenchidos. O desenho mostra o que tem e o que ainda falta.
+[engaging, conversational voice] O grupo planeja acrescentar quinze reais por semana. Cada depósito é um aporte. Acompanhe o saldo depois de cada um. Trinta e cinco, cinquenta, sessenta e cinco, oitenta e noventa e cinco. Chegamos em cinco semanas.
 
-[engaging, conversational voice] O valor que já existe entra no plano. Primeiro encontre quanto falta; depois compare com os aportes. Se o prazo previsto não for suficiente, reveja o objetivo ou o valor guardado, sem arredondar o que falta para baixo.
-
-[engaging, conversational voice] Vamos conferir o plano. A meta do exemplo é de 95 reais. Já existem 20; faltam 75. Cada novo aporte é de 15. Sem rendimento ou mudança de preço, depois de 5 aportes completos a meta será atingida. Conferimos o aporte anterior para verificar por que ainda não seria suficiente.
+[engaging, conversational voice] Neste plano o preço fica igual e não há rendimento. Se em uma semana entrarem só dez reais, que parte do plano muda? Compare o depósito feito com o previsto e marque a diferença no desenho.

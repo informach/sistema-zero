@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Aceitar resto igual ou maior que o divisor, ou trocar a posição no ciclo sem considerar onde ele começa. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 3×2+1=7, cujo resto por 5 é 2.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Agrupamentos, reta e calendário cíclico; mostrar simultaneamente grupos completos e sobras.
+Um número deixa resto 3 ao dividir por 7. Qual resto ao somar 5?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Considere o que sobra depois dos múltiplos completos.
+
+**Resposta e devolutiva.** 1. As sobras totalizam 8, que é 7 mais 1.
+
+### Aplique em outro caso
+
+Um número deixa resto 4 por 6. Qual resto seu dobro deixa por 6?
+
+**Apoio.** Dobre primeiro o quociente completo e a sobra.
+
+**Resposta e devolutiva.** 2. O dobro da sobra é 8. Dividindo 8 por 6, sobra 2.

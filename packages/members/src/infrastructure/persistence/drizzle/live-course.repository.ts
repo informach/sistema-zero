@@ -89,6 +89,8 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       modality: courseModality(row),
       cohortSource: cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }),
       lessons: lessonsByCourse.get(row.id) ?? [],
+      ageBand: row.ageBand ?? null,
+      allAges: row.allAges,
     }))
   }
 

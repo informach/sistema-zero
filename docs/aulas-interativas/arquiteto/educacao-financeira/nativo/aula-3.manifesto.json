@@ -9,23 +9,138 @@
       "plannedVideo": "Título: Comparar o que realmente se compra\n\nComparar quantidades equivalentes, preço por unidade e custo completo.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quanto falta e em quanto tempo?\n\nRelacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a03-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Compare pedidos de 48 unidades.",
+                "hints": [
+                  "Faça quatro pacotes de A e seis de B. Some o frete uma vez.",
+                  "Compare a diferença entre os custos sem frete com a entrega de A.",
+                  "Para A vencer, o frete precisa deixar o custo total abaixo do de B. Empate não basta."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "depois": "Quando A fica estritamente mais barata?",
+                  "titulo": "Camisetas em lote",
+                  "consulta": "Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 408", "R$ 384", "R$ 414", "R$ 426"],
+                    "alvos": ["A sem entrega", "A com entrega", "B com entrega"]
+                  },
+                  "respostas": [
+                    "Frete menor que R$ 24.",
+                    "Frete de R$ 24.",
+                    "Qualquer frete, pelo preço por peça."
+                  ],
+                  "leituras": [
+                    "Para 48 camisetas, A vende pacotes de 12 por R$ 96 mais R$ 30 por pedido. B vende pacotes de 8 por R$ 68 com entrega incluída. Destinos. A sem entrega, A com entrega, B com entrega. Peças. R$ 408, R$ 384, R$ 414, R$ 426.",
+                    "Opção 1. Frete menor que R$ 24. Opção 2. Frete de R$ 24. Opção 3. Qualquer frete, pelo preço por peça."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja tem o menor custo com entrega?",
+                    "opcoes": ["Loja A", "Loja B", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o frete de A cair para R$ 24?",
+                    "opcoes": ["A vence", "B vence", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 5,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Compare a diferença entre os custos sem frete com a entrega de A.",
+                  "ajuste": "Confira o quadro. Faça quatro pacotes de A e seis de B. Some o frete uma vez.",
+                  "tente": "Para A vencer, o frete precisa deixar o custo total abaixo do de B. Empate não basta.",
+                  "explanation": "A parte dos produtos em A custa R$ 384 e em B, R$ 408. A diferença é R$ 24. Com esse frete há empate. Abaixo dele A vence."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Teste o último mês e o anterior.",
+                "hints": [
+                  "Some ao saldo inicial cinco depósitos e depois mais um.",
+                  "A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.",
+                  "Compare o saldo do sexto mês com a meta. A equipe recebe juros?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "depois": "O que justifica o novo prazo?",
+                  "titulo": "Prazo do projeto",
+                  "consulta": "Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 505", "R$ 355", "R$ 445", "R$ 360"],
+                    "alvos": [
+                      "Quanto falta no início",
+                      "Saldo após 5 depósitos",
+                      "Saldo após 6 depósitos"
+                    ]
+                  },
+                  "respostas": [
+                    "Os juros diminuíram.",
+                    "O saldo inicial mudou.",
+                    "Após seis meses ainda faltam R$ 15."
+                  ],
+                  "leituras": [
+                    "Meta de R$ 500. A equipe parte de R$ 145 e guarda R$ 60 no fim de cada mês, sem rendimentos. Não há resgates. Destinos. Quanto falta no início, Saldo após 5 depósitos, Saldo após 6 depósitos. Peças. R$ 505, R$ 355, R$ 445, R$ 360.",
+                    "Opção 1. Os juros diminuíram. Opção 2. O saldo inicial mudou. Opção 3. Após seis meses ainda faltam R$ 15."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quantos depósitos serão necessários para atingir ou superar a meta?",
+                    "opcoes": ["5", "6", "7"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se no terceiro mês entrarem só R$ 40 e os demais depósitos forem de R$ 60?",
+                    "opcoes": ["7 depósitos", "6 depósitos", "5 depósitos"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 6,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 0,
+                  "variacao": "Teste a mudança. A diferença de R$ 20 ocorre uma vez. Confira o saldo do sexto mês.",
+                  "ajuste": "Confira o quadro. Some ao saldo inicial cinco depósitos e depois mais um.",
+                  "tente": "Compare o saldo do sexto mês com a meta. A equipe recebe juros?",
+                  "explanation": "Antes, o sexto depósito levava a R$ 505. Com o aporte menor, são R$ 485, e o sétimo eleva o total a R$ 545. Não houve juros."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +150,7 @@
       "title": "Comparar o que realmente se compra",
       "objective": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +164,7 @@
       "title": "Quanto falta e em quanto tempo?",
       "objective": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +172,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Encontrar o ponto em que frete ou prazo muda uma decisão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

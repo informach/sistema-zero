@@ -1,6 +1,6 @@
 # Organizar uma rotina possível / Preparar a experiência de prova
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Organizar uma rotina possível
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: O familiar pode interpretar uma alternativa durante um simulado reservado? Isso altera a condição da tentativa. A explicação deve ocorrer na correção ou ser registrada como apoio de ensino.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+A semana ficou apertada, mas a família tem dez minutos na sexta. Qual plano cabe?
+
+**Apoio.** Há uma questão interrompida e um registro de onde a criança travou.
+
+**Resposta e devolutiva.** Retomar a questão marcada e combinar o próximo encontro. Uma tarefa focal e registrável mantém a continuidade dentro do tempo possível.
+
+### Aplique em outro caso
+
+O jovem vai experimentar um simulado cronometrado pela primeira vez. O que preparar?
+
+**Apoio.** A família quer ensaiar organização. O regulamento oficial informa o que é permitido.
+
+**Resposta e devolutiva.** Conferir regras e combinar como marcar itens para voltar depois. Condições claras permitem praticar tempo e retomada sem transformar o ensaio em pressão.

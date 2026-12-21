@@ -4,12 +4,10 @@ import type {
   GuardianCoverageResponse,
   LearnerAccessDecisionRequest,
 } from '@sistemazero/core/access-rights'
-import {
-  MISSAO_SABER_SKILL_NAMESPACE,
-  missaoSaberSkillLabel,
-} from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
+import { ActivityAssessmentPlanService } from './application/activity-attempts/activity-assessment-plan.service'
+import { ActivityAssessmentResultsService } from './application/activity-attempts/activity-assessment-results.service'
 import {
   ActivityAttemptService,
   type ActivityObjectiveEvaluator,
@@ -17,10 +15,13 @@ import {
 } from './application/activity-attempts/activity-attempt.service'
 import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
+import { activitySkillLabel } from './application/activity-attempts/activity-skill-label'
+import { RealizadorSummaryService } from './application/activity-attempts/realizador-summary.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
+import type { SuggesterNamesSource } from './application/activity-guidance/suggester-names'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
 import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
@@ -31,6 +32,9 @@ import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-aut
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { R2ActivityObjectiveMaterials } from './infrastructure/gateways/r2-activity-objective-materials'
+import { DrizzleActivityAssessmentGradesRepository } from './infrastructure/persistence/drizzle/activity-assessment-grades.repository'
+import { DrizzleActivityAssessmentPlansRepository } from './infrastructure/persistence/drizzle/activity-assessment-plans.repository'
+import { DrizzleActivityAssessmentResultsRepository } from './infrastructure/persistence/drizzle/activity-assessment-results.repository'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
@@ -42,6 +46,10 @@ import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/d
 import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import {
+  DrizzleAssessmentShareLinksRepository,
+  DrizzleRealizadorPlacementsRepository,
+} from './infrastructure/persistence/drizzle/realizador-summary.repository'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
 import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activity-guidance.routes'
 import type { activityLearningRoutes } from './interfaces/http/routes/activity-learning.routes'
@@ -67,9 +75,15 @@ export function createActivityPlayer(input: {
   }>
   clock: () => Date
   logger: Logger
+  studyOrigin?: import('./domain/ports/learner-legacy-access-origin-authority.port').LearnerLegacyAccessOriginAuthority
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   continuity?: Pick<WorkContinuityService, 'prepareStart'>
-  coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
+  coverage: {
+    coverage(
+      input: GuardianCoverageRequest,
+      detail?: { viaDigitalCatalog?: boolean },
+    ): Promise<GuardianCoverageResponse>
+  }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
   objectiveMaterials?: ActivityObjectiveMaterials | null
@@ -78,6 +92,8 @@ export function createActivityPlayer(input: {
   journeyAuthority: JourneyCourseAuthority
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
+  /** Nome público dos adultos que sugerem atividades (Mesa da família, lote 3); sem ele, sem nome. */
+  adultNames?: SuggesterNamesSource | null
 }): {
   attempts: ActivityAttemptService
   noticeEnabled: boolean
@@ -131,6 +147,7 @@ export function createActivityPlayer(input: {
     repository,
     library,
     access: input.access,
+    studyOrigin: input.studyOrigin,
     continuity: input.continuity,
     rules: new PinnedRevisionActivityRules(library, objectiveMaterials),
     evaluator: input.evaluator,
@@ -168,6 +185,7 @@ export function createActivityPlayer(input: {
     guardian: input.guardianAuthority,
     coverage: input.coverage,
     clock: input.clock,
+    adultNames: input.adultNames ?? null,
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({
@@ -180,6 +198,8 @@ export function createActivityPlayer(input: {
     coverage: input.coverage,
     clock: input.clock,
   })
+  // Uma instância para o relatório do responsável e o resumo do Realizador.
+  const realizadorLearning = new DrizzleActivityLearningRepository(activitySkillLabel)
   return {
     attempts,
     noticeEnabled: notices !== null,
@@ -189,12 +209,10 @@ export function createActivityPlayer(input: {
         learning: new ActivityLearningService({
           attempts,
           repository,
-          learning: new DrizzleActivityLearningRepository((namespace, skill) =>
-            namespace === MISSAO_SABER_SKILL_NAMESPACE
-              ? (missaoSaberSkillLabel(skill) ?? skill)
-              : skill,
-          ),
+          learning: realizadorLearning,
           guardian: input.guardianAuthority,
+          // A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026).
+          grades: new DrizzleActivityAssessmentGradesRepository(input.db),
           clock: input.clock,
         }),
         learnerSubject: input.learnerSubject,
@@ -211,6 +229,24 @@ export function createActivityPlayer(input: {
         measurements: new ActivityMeasurementService({
           attempts,
           repository: new DrizzleActivityMeasurementRepository(input.db, library, input.clock),
+          clock: input.clock,
+        }),
+        assessmentResults: new ActivityAssessmentResultsService({
+          repository: new DrizzleActivityAssessmentResultsRepository(input.db),
+        }),
+        // O plano da prova do Arquiteto e a escolha de mostrar o processo (18/12/2026).
+        assessmentPlans: new ActivityAssessmentPlanService({
+          attempts,
+          repository: new DrizzleActivityAssessmentPlansRepository(input.db),
+          clock: input.clock,
+        }),
+        // O Simulado do Realizador: o resumo da pessoa, o link e a sondagem (19/12/2026).
+        realizador: new RealizadorSummaryService({
+          attempts,
+          repository,
+          learning: realizadorLearning,
+          shareLinks: new DrizzleAssessmentShareLinksRepository(input.db),
+          placements: new DrizzleRealizadorPlacementsRepository(input.db),
           clock: input.clock,
         }),
         reader: input.reader,

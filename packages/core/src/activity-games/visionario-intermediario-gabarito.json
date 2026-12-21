@@ -1,0 +1,1394 @@
+[
+  {
+    "key": "olitef-visionario-intermediario-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 5], [1, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O dinheiro ligou a venda ao pagamento. Um jogo e dois gibis ou cinco gibis rendem R$ 30."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 0], [2, 1]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "A venda e a compra podem acontecer com pessoas diferentes.",
+        "prediction": "Sim",
+        "detail": "A venda e a compra podem acontecer com pessoas diferentes."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Buscar mais R$ 3 ou negociar o preço. Compare os R$ 32 recebidos com o novo preço. O jogo já é de Duda."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Instituição da conta · Executa o pagamento. Seguradora · Assume riscos previstos. Saldo · Recurso disponível."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "No mesmo aplicativo, serviços distintos podem ter responsáveis diferentes.",
+        "prediction": "Instituição da conta",
+        "detail": "Rastrear um Pix de R$ 28 que saiu da conta. → Instituição da conta."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 28, junto à instituição da conta. Separe o débito devido do repetido. A análise do seguro segue outro processo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Necessidade · Sem alternativa viável. Preferência · Outra opção já atende. Pressão · Prazo do anúncio."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Uma alternativa de transporte pode mudar a necessidade. O anúncio por si só não decide.",
+        "prediction": "Preferência",
+        "detail": "A bicicleta atual funciona e atende ao trajeto. → Preferência."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Comparar a carona com os custos de ter a bicicleta. O transporte é a necessidade. Uma alternativa viável muda a urgência de comprar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 1.020 menos R$ 510 mais R$ 5 deixam R$ 515."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 2]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Conte cada entrada uma única vez.",
+        "prediction": "Sim",
+        "detail": "Conte cada entrada uma única vez."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 250. Retire o crédito ainda não recebido da projeção. Parta do fechamento de R$ 270."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Com frete, A custa R$ 44. Tirar R$ 2 de B iguala as ofertas."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Compare os totais depois de cada alteração de frete.",
+        "prediction": "Não",
+        "detail": "Compare os totais depois de cada alteração de frete."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os custos empatam e B ganha no prazo. Some o novo frete apenas em A. Com preços iguais, outro critério pode decidir."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quatro depósitos de R$ 20 completam os R$ 100 com o saldo inicial."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[5, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Contribuições inteiras podem ultrapassar a meta.",
+        "prediction": "Ainda falta",
+        "detail": "Contribuições inteiras podem ultrapassar a meta."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Buscar mais R$ 5. Depois de três rodadas há R$ 95. Com R$ 10, o total fica em R$ 105."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Metade de 80 equivale a 40 figurinhas."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 4]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Identifique o conjunto antes de comparar as porcentagens.",
+        "prediction": "São iguais",
+        "detail": "Identifique o conjunto antes de comparar as porcentagens."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "80 peças. Se uma em cada quatro peças será vendida, a base precisa ser quatro vezes a venda."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A alta levou a R$ 110. Descontar R$ 11 resulta em R$ 99."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99.",
+        "prediction": "Ficará abaixo",
+        "detail": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 2 a mais. Subtraia um valor em reais, depois compare com o preço de partida."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A base ficou em R$ 100. Dois ganhos de R$ 10 levam a R$ 120."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O ganho é a diferença entre o montante e o capital.",
+        "prediction": "Serão iguais",
+        "detail": "O ganho é a diferença entre o montante e o capital."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 18. O novo contrato muda a base. Separe os juros do montante."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O segundo mês começou com R$ 110. Mais R$ 11 levam a R$ 121."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Os juros acumulados passam a fazer parte do saldo.",
+        "prediction": "Sim",
+        "detail": "Os juros acumulados passam a fazer parte do saldo."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 231. Após o saque ficam R$ 210. O segundo mês rende R$ 21."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 5]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Quatro parcelas de R$ 50 somam R$ 200, R$ 20 a mais que à vista."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 6]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "O acréscimo nominal de R$ 40 não revela o cronograma da dívida.",
+        "prediction": "Sim",
+        "detail": "O acréscimo nominal de R$ 40 não revela o cronograma da dívida."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 48. A parcela inclui os juros. Só o restante amortiza a dívida."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[5, 3]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A variação da cesta não determina a de cada produto.",
+        "prediction": "Sim",
+        "detail": "A variação da cesta não determina a de cada produto."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Uma cesta, como no início. As duas grandezas partem de R$ 100 e avançam na mesma proporção."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Meta Selic · Referência de juros. IPCA · Preços ao consumidor. Taxa DI · Depósitos entre bancos."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A Selic influencia decisões de crédito e consumo. A inflação é medida em outra série.",
+        "prediction": "Meta Selic",
+        "detail": "A decisão do Copom elevou a meta em 0,5 ponto percentual. → Meta Selic."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O IPCA do período divulgado pelo IBGE. O Copom decide a meta de juros. O IPCA mede a variação de uma cesta de preços."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "PIB · Produção final. Distribuição · Quem recebeu quanto. Bem-estar · Condições de vida."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A produção pode crescer com concentração de renda. Compare os mesmos grupos em datas diferentes.",
+        "prediction": "PIB",
+        "detail": "O volume produzido aumentou em relação ao ano passado. → PIB."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Aumentou R$ 3 mil. Compare 15% de R$ 100 mil com 12% de R$ 150 mil. A base também mudou."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Aporte · Dinheiro novo. Rendimento · Resultado da aplicação. Meta · Valor e prazo."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Separe o que entrou de fora do que o próprio saldo gerou.",
+        "prediction": "Aporte",
+        "detail": "A equipe colocou mais R$ 5 na caixa sem rendimento. → Aporte."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "20%. Divida apenas os juros pelo saldo inicial. O aporte não faz parte do rendimento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Liquidez · Acesso ao dinheiro. Mercado · Preço de venda. Crédito · Pagamento pelo devedor."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Compare a liberação com a necessidade e investigue separadamente o risco de perda.",
+        "prediction": "Liquidez",
+        "detail": "Não se pode resgatar antes do dia 90. → Liquidez."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Faltará cobertura por dois dias. O relógio continua correndo depois do pedido. Dia 90 mais sete dias dá dia 97."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Prefixado · Taxa definida. Pós-fixado · Segue um indicador. Híbrido · Índice mais taxa."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O percentual contratado pode ser fixo e a referência futura, variável.",
+        "prediction": "Prefixado",
+        "detail": "A taxa definida é 9% ao ano. → Prefixado."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A taxa nominal deixa de depender do indicador futuro. A taxa prefixada define a regra nominal. Inflação e venda antecipada exigem outros dados."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "100% de uma taxa de 8% equivalem a 8%."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 4]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A multiplicação é um modelo simplificado de um único período.",
+        "prediction": "Sim",
+        "detail": "A multiplicação é um modelo simplificado de um único período."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O fixo, por 0,2 ponto percentual. Multiplique 8% por 1,10. Compare 8,8% com 9% na mesma unidade."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Crédito · Data de aniversário. Saque · Dinheiro retirado. Poupar · Hábito de separar."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O saque pode ser permitido antes do crédito. A parte retirada perde o rendimento desse ciclo.",
+        "prediction": "Saque",
+        "detail": "Dia 17, saída para pagar uma conta. → Saque."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 50. O saque reduz o saldo elegível antes do aniversário."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Educa+ · 60 pagamentos mensais. RendA+ · 240 pagamentos mensais. Prefixado · Sem cupons neste caso."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Quantidade de pagamentos e valor de cada pagamento são dados diferentes.",
+        "prediction": "Educa+",
+        "detail": "O primeiro pagamento abre uma série de 60 meses. → Educa+."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cinco meses. Conte de março a julho, incluindo as duas pontas. Duração e início são dados diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Credor · Direito de cobrar. Sócio · Participação no negócio. Emissor · Captou recursos."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A conversão efetiva muda o direito do titular. A possibilidade de converter, sozinha, não muda o vínculo.",
+        "prediction": "Credor",
+        "detail": "Recebe uma promessa contratual de pagamento de dívida. → Credor."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Credor, com possibilidade de virar sócio. A possibilidade de converter não transfere a propriedade das ações antes da conversão."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Pode ter FGC · Verificar emissor e teto. Fora do FGC · Dívida da empresa. Cota de fundo · Sem FGC para a cota."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Produto e emissor importam mais do que a vitrine. A cobertura não nasce do aplicativo.",
+        "prediction": "Pode ter FGC",
+        "detail": "CDB bancário elegível na corretora. → Pode ter FGC."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Produto, emissor associado e limites disponíveis. O canal não determina a cobertura. A titularidade direta muda a análise."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 6]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A venda perdeu R$ 4, mas a distribuição de R$ 6 levou o ganho a R$ 2."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 8]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+        "prediction": "Sim",
+        "detail": "Desconte a tarifa do resultado bruto uma vez."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perda de cerca de 3,33%. O resultado é R$ 56 mais R$ 2 menos R$ 60. Divida a perda de R$ 2 pelo preço inicial."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "ETF · Fundo de índice. Índice · Medida de desempenho. Bolsa · Ambiente de negociação."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Acompanhar um indicador é um objetivo do fundo. A reprodução pode ter diferenças.",
+        "prediction": "ETF",
+        "detail": "Tem cotas negociadas e cobra taxa de administração. → ETF."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Sim, explicam a diferença neste período. De 5% para 4,8% a distância é de 0,2 ponto percentual. Um período não garante o seguinte."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-retorno-real",
+    "source": "Ganhar reais e ganhar poder de compra",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[5, 3]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Compare o ganho líquido com a alta dos preços.",
+        "prediction": "Exatamente uma",
+        "detail": "Compare o ganho líquido com a alta dos preços."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. A perda real fica perto de 1,89%. Depois da tarifa restam R$ 104. Divida por R$ 106 e subtraia um."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-valor-tempo",
+    "source": "Comparar valores em datas diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 100 passam a R$ 110 no primeiro mês e R$ 121 no segundo."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[8, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Para recuar só uma data, divida R$ 242 por 1,10.",
+        "prediction": "Não",
+        "detail": "Para recuar só uma data, divida R$ 242 por 1,10."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cerca de R$ 181,82. Desconte R$ 242 por três meses, dividindo por 1,10 em cada mês."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Custo único · Uma cobrança. Recorrente · Volta a cada mês. Segurança · Dado sigiloso."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Nunca entregue códigos de acesso. Confirme custos e cancelamento pelo canal oficial.",
+        "prediction": "Custo único",
+        "detail": "Uma entrega na contratação, sem renovação. → Custo único."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A economiza R$ 2. Com o novo prazo mínimo, some duas mensalidades de R$ 6 a R$ 48."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O montante é R$ 224, mas a questão pede apenas os R$ 24 de juros."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[5, 6]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Confira a grandeza e a unidade solicitadas.",
+        "prediction": "Sim",
+        "detail": "Confira a grandeza e a unidade solicitadas."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 24. Os três números descrevem o mesmo caso. A pergunta pede a diferença em reais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Banco Central · Instituições financeiras. CVM · Valores mobiliários. Susep · Seguros privados."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Verifique a atividade supervisionada. Previc acompanha entidades fechadas de previdência complementar.",
+        "prediction": "Banco Central",
+        "detail": "Fiscalização da atividade bancária. → Banco Central."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "CVM. Distinga a supervisão do mercado de valores mobiliários da fiscalização de seguros e previdência fechada."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "CDI · Juros de referência. IPCA · Inflação ao consumidor. TR · Taxa Referencial."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Juros e preços podem variar na mesma proporção em um período e divergir no seguinte.",
+        "prediction": "CDI",
+        "detail": "Taxa DI acumulada usada na remuneração do depósito. → CDI."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O IPCA acumulado no prazo. O índice contratado define a série a consultar. Confira o mesmo intervalo de tempo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Acesso · Saque permitido. Crédito · Juros lançados. Espera · Ciclo em andamento."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A parcela retirada e a que permaneceu cumpriram prazos diferentes.",
+        "prediction": "Acesso",
+        "detail": "Dia 11, o caixa autoriza o resgate. → Acesso."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. É preciso identificar a base do crédito. A data do lançamento e o saldo usado no cálculo são informações distintas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Prefixado · Taxa nominal fixa. Tesouro Selic · Referência variável. IPCA+ · Inflação e taxa real."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A taxa prefixada descreve o fluxo até o vencimento. O preço de venda antecipada varia.",
+        "prediction": "Prefixado",
+        "detail": "A taxa nominal foi combinada na compra. → Prefixado."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "10,24%. Multiplique 1,06 por 1,04. O resultado é 1,1024 antes de descontar a unidade."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Educa+ · 5 anos de renda. RendA+ · 20 anos de renda. Acumulação · Antes da renda."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Cada ano tem doze pagamentos. Subtraia da série longa os meses que já passaram.",
+        "prediction": "Educa+",
+        "detail": "A última parcela é a de número 60. → Educa+."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "168. O fluxo de 60 já terminou. Só restam 240 menos 72 parcelas da outra série."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Em manutenção · Dentro da pausa. Fora da pausa · Serviço previsto. Outra regra · Consultar outra ficha."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Horários são ilustrativos. Confira o produto, a data, o canal e as condições de liquidação.",
+        "prediction": "Em manutenção",
+        "detail": "Pedido às 2h15. → Em manutenção."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não, chega 15 minutos tarde. Some o processamento ao horário do pedido antes de comparar com o prazo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "LCI · Crédito imobiliário. LCA · Crédito do agronegócio. Propriedade · Titularidade direta."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O setor ligado ao título e o direito adquirido pelo titular são informações distintas.",
+        "prediction": "LCI",
+        "detail": "Lastro em financiamentos imobiliários. → LCI."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A exposição fica dividida entre dois emissores. Uma mudança de emissor altera a concentração. O tipo de lastro continua sendo outro dado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "RDC · Depósito cooperativo. RDB · Depósito bancário. FGCoop · Proteção cooperativa."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Identifique primeiro a instituição e o produto. Depois consulte a elegibilidade no mecanismo correspondente.",
+        "prediction": "RDC",
+        "detail": "Depósito cooperativo da associada. → RDC."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "FGC. A correção altera o tipo de instituição. Confirme a associação e os limites antes de concluir."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Elegível · Depósito coberto no caso. Sem FGC · Participação societária. Investigar · Faltam dados."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A associação do banco não estende a garantia a qualquer instrumento.",
+        "prediction": "Elegível",
+        "detail": "CDB elegível de banco associado. → Elegível."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 40 mil. Os depósitos somam R$ 50 mil, mas o limite ainda disponível é menor."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "FII · Setor imobiliário. Fiagro · Cadeias do agro. Dados faltando · Ler regulamento."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O regulamento mostra a proposta. A composição revela onde está a exposição.",
+        "prediction": "FII",
+        "detail": "Galpões e imóveis comerciais de renda. → FII."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Um sexto. Compare os seis contratos de mesmo valor. Diversificar reduz a concentração, sem eliminar o risco."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "ETF · Fundo de índice. BDR · Certificado. Referência · Índice acompanhado."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A estrutura pode permanecer igual e a carteira mudar de risco.",
+        "prediction": "ETF",
+        "detail": "Fundo que busca seguir um índice de renda fixa. → ETF."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Há exposição à mesma empresa por dois caminhos. Um ativo em comum não torna todos os outros ativos iguais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 4]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A distribuição de R$ 4 cobre apenas parte da queda de R$ 6."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 9]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+        "prediction": "Sim",
+        "detail": "Desconte a tarifa do resultado bruto uma vez."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Zero. O repasse cobre exatamente a diferença entre R$ 80 e R$ 74."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O cálculo dá 5,6% ao ano, antes da mensalização e da TR."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 3]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está.",
+        "prediction": "Sim",
+        "detail": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "5,95% ao ano. O limite pertence à faixa de até 8,5%. Calcule 70% de 8,5%."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "De R$ 270 mil, o teto ordinário comporta R$ 250 mil. Sobram R$ 20 mil fora."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 2]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O teto por conglomerado e a janela global são aplicados em conjunto.",
+        "prediction": "Sim",
+        "detail": "O teto por conglomerado e a janela global são aplicados em conjunto."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 70 mil. Os limites por grupo comportam R$ 270 mil, mas só R$ 200 mil da janela global estão livres."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[8, 6]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Faltavam R$ 1.000. Em oito meses, guardar R$ 125 por mês completa o projeto."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[10, 10]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Cada R$ 100 a mais no início diminui em R$ 10 o aporte de cada um dos dez meses.",
+        "prediction": "Não",
+        "detail": "Cada R$ 100 a mais no início diminui em R$ 10 o aporte de cada um dos dez meses."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 142,86. Divida os R$ 1.000 que faltam por sete. Arredonde para cima e confira o total."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 6]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Após seis meses o saldo é R$ 1.061,52. O segundo mês começou com R$ 1.010."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 9]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render.",
+        "prediction": "Cresce",
+        "detail": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cerca de R$ 1,52. Compare R$ 1.061,52 com R$ 1.060. Os juros anteriores só entram na base composta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[6, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O ganho real é cerca de 3,02% após seis meses. A diferença simples entre taxas é uma aproximação."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[9, 3]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "A razão mostra quantas cestas cabem no novo saldo em relação ao início.",
+        "prediction": "Zero",
+        "detail": "A razão mostra quantas cestas cabem no novo saldo em relação ao início."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cerca de −1,79%. Faça 1,10 dividido por 1,12, menos um. O poder de compra caiu."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[5, 3]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O dinheiro chega dois meses depois da conta. Nem uma taxa maior resolve essa diferença."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[7, 8]],
+        "reason": 0,
+        "explanation": "Montagem conferida.",
+        "lesson": "Uma conclusão sobre o prazo não resolve a análise de risco.",
+        "prediction": "Sim",
+        "detail": "Uma conclusão sobre o prazo não resolve a análise de risco."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Não. Paga no limite, sem a folga exigida. A nova regra exige dinheiro até o mês 8. Pagar no prazo e ter margem são condições diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "Três pacotes somam 2.250 g. O custo é R$ 36 mais R$ 4."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[3, 1]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote.",
+        "prediction": "Não",
+        "detail": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 64. Três pacotes rendem 2.137,5 g úteis. Compre quatro e acrescente o frete uma vez."
+      }
+    ]
+  },
+  {
+    "key": "olitef-visionario-intermediario-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O ganho de R$ 100 equivale a 10% dos R$ 1.000 de partida."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[4, 6]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "O mesmo ganho em reais representa uma fração maior de uma base menor.",
+        "prediction": "Sim",
+        "detail": "O mesmo ganho em reais representa uma fração maior de uma base menor."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ainda faltam R$ 60. O aumento incide sobre R$ 1.200 e leva o preço a R$ 1.440. Compare com a compra de R$ 1.500."
+      }
+    ]
+  }
+]

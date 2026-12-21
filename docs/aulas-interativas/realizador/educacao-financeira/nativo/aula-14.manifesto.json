@@ -9,23 +9,139 @@
       "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a14-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some somente os custos verificados de B.",
+                "hints": [
+                  "Não compartilhe códigos. Considere apenas o preço e os encargos confirmados.",
+                  "Use seis cobranças de R$ 15, sem incluir o suposto desconto.",
+                  "Quem controla o link e o telefone recebidos?"
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "depois": "Como verificar o desconto com segurança?",
+                  "apoio": "Uma compra de R$ 90 com duas mensalidades obrigatórias de R$ 8 custa pelo menos R$ 106. Verifique a renovação antes de decidir.",
+                  "titulo": "Compra com renovação",
+                  "consulta": "A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Produto B", "Frete", "Link", "Três meses"],
+                    "valores": [27000, 1200, -4000, 4500]
+                  },
+                  "respostas": [
+                    "Enviar uma parte do código.",
+                    "Usar o telefone da própria mensagem.",
+                    "Abrir o canal oficial por conta própria e conferir as condições sem passar códigos."
+                  ],
+                  "leituras": [
+                    "A cobra R$ 320 com entrega. B cobra R$ 270, frete de R$ 12 e assinatura mínima de três meses a R$ 15 por mês. Um link promete R$ 40 de desconto se você enviar um código de acesso. Valor inicial, 0 reais. Produto B, mais 270 reais. Frete, mais 12 reais. Link, menos 40 reais. Três meses, mais 45 reais.",
+                    "Opção 1. Enviar uma parte do código. Opção 2. Usar o telefone da própria mensagem. Opção 3. Abrir o canal oficial por conta própria e conferir as condições sem passar códigos."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual oferta confirmada custa menos?",
+                    "opcoes": ["B", "A", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a assinatura continuar por seis meses no total, quanto B custará a mais que A?",
+                    "unidade": "R$",
+                    "modelo": "Diferença = preço de B + frete + meses × mensalidade − total de A."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 27,
+                  "inicio": [[0, 1, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 5200,
+                  "variacao": "Confira a conta. Use seis cobranças de R$ 15, sem incluir o suposto desconto.",
+                  "ajuste": "Confira o quadro. Não compartilhe códigos. Considere apenas o preço e os encargos confirmados.",
+                  "tente": "Quem controla o link e o telefone recebidos?",
+                  "explanation": "O custo mínimo de B é R$ 327. Com seis mensalidades chega a R$ 372, diferença de R$ 52. Se um código já foi enviado, contate imediatamente a instituição por um canal oficial."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Confira a unidade da taxa e reconstrua os saldos.",
+                "hints": [
+                  "Divida o saldo final pelo inicial. Procure um fator que multiplicado por si mesmo dê essa razão.",
+                  "No regime simples, os R$ 84 de ganho se dividem em duas partes iguais.",
+                  "Teste o valor obtido no enunciado antes de encerrar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "depois": "Como conferir se a resposta combina com o regime?",
+                  "apoio": "Se um valor dobra em dois períodos, a alta acumulada é 100%. No regime simples, são 50% sobre o capital inicial em cada período. Em outro regime, valide pela fórmula correspondente.",
+                  "titulo": "Conferência de uma taxa",
+                  "consulta": "Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["1,10", "R$ 440", "1,21", "R$ 442"],
+                    "alvos": ["Fator acumulado", "Fator por período", "Saldo no primeiro período"]
+                  },
+                  "respostas": [
+                    "Escolher a taxa maior.",
+                    "Refazer o caminho até R$ 484 com a regra indicada em cada caso.",
+                    "Usar a taxa acumulada como taxa de um período."
+                  ],
+                  "leituras": [
+                    "Um capital de R$ 400 vira R$ 484 após dois períodos completos em regime composto, sem outros fluxos. A taxa por período é constante. A questão pede a taxa por período. Destinos. Fator acumulado, Fator por período, Saldo no primeiro período. Peças. 1,10, R$ 440, 1,21, R$ 442.",
+                    "Opção 1. Escolher a taxa maior. Opção 2. Refazer o caminho até R$ 484 com a regra indicada em cada caso. Opção 3. Usar a taxa acumulada como taxa de um período."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual resposta reproduz o saldo?",
+                    "opcoes": ["21%", "10,5%", "10%"]
+                  },
+                  "revisao": {
+                    "pergunta": "Em regime simples, qual taxa por período levaria os mesmos R$ 400 até R$ 484 nos dois períodos? Responda em %.",
+                    "unidade": "%",
+                    "modelo": "Taxa simples em % = ganho total ÷ capital ÷ períodos × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 28,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 2,
+                  "revisao": 1050,
+                  "variacao": "Confira a conta. No regime simples, os R$ 84 de ganho se dividem em duas partes iguais.",
+                  "ajuste": "Confira o quadro. Divida o saldo final pelo inicial. Procure um fator que multiplicado por si mesmo dê essa razão.",
+                  "tente": "Teste o valor obtido no enunciado antes de encerrar.",
+                  "explanation": "No composto, R$ 400 passam a R$ 440 e depois a R$ 484. No simples, dois ganhos de R$ 42 usam sempre a mesma base. Cada um representa 10,5% de R$ 400."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +151,7 @@
       "title": "Ofertas, pressão e proteção dos dados",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +165,7 @@
       "title": "Como pensar e conferir suas respostas",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +173,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Avaliar condições escondidas em ofertas e conferir uma resposta com outra estratégia.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

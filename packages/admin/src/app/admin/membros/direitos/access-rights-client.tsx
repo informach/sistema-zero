@@ -21,6 +21,7 @@ import { useCommunityRequests } from '@/components/admin/community-page'
 import { LoadError } from '@/components/admin/empty-state'
 import { TransicaoTabs } from '@/components/admin/section-tabs'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
+import { kidsMuralGrant } from '@/lib/kids-mural-grant'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 
 type Resource = Record<string, unknown> & { kind: string }
@@ -149,6 +150,7 @@ function resourceLabel(resource: Resource) {
   if (resource.kind === 'profile_native') return resource.feature === 'avatar' ? 'Avatar' : 'Quarto'
   if (resource.kind === 'created_work') return `Criação no ${String(resource.tool)}`
   if (resource.kind === 'activity_library') return 'Biblioteca de atividades'
+  if (resource.kind === 'community') return 'Espaço de comunidade'
   return resource.kind
 }
 const date = (value: string | null) =>
@@ -178,7 +180,15 @@ function message(error: unknown, fallback: string) {
  * (melhoria do admin) é o único lugar que concede e revoga: ela usa este componente com
  * `canWrite`. A tela de Direitos, em Transição, mostra o mesmo estado só para consulta.
  */
-export function ProfileRights({ profileId, canWrite }: { profileId: string; canWrite: boolean }) {
+export function ProfileRights({
+  profileId,
+  canWrite,
+  allowMural = false,
+}: {
+  profileId: string
+  canWrite: boolean
+  allowMural?: boolean
+}) {
   const { get, send } = useCommunityRequests('kids')
   const [state, setState] = useState<ProfileState | null>(null)
   const [loading, setLoading] = useState(false)
@@ -233,6 +243,8 @@ export function ProfileRights({ profileId, canWrite }: { profileId: string; canW
       ) : null}
       {dialog && state ? (
         <ManualDialog
+          allowMural={allowMural}
+          get={get}
           dialog={dialog}
           profileId={state.profileId}
           operations={operations.current}
@@ -526,6 +538,8 @@ function CoverageCheck({ profileId, send }: { profileId: string; send: Send }) {
 }
 
 function ManualDialog({
+  allowMural,
+  get,
   dialog,
   profileId,
   operations,
@@ -535,6 +549,8 @@ function ManualDialog({
 }: {
   dialog: { kind: 'grant' } | { kind: 'revoke'; sourceId: string }
   profileId: string
+  allowMural: boolean
+  get: ReturnType<typeof useCommunityRequests>['get']
   operations: Map<string, string>
   send: Send
   onClose: () => void
@@ -567,10 +583,17 @@ function ManualDialog({
     setError(null)
     try {
       if (dialog.kind === 'grant') {
-        const choice = RESOURCES[index]
+        const choice =
+          allowMural && index === RESOURCES.length ? await kidsMuralGrant(get) : RESOURCES[index]
         if (!choice) return
         const endsAt = new Date(`${ends}T23:59:59-03:00`).toISOString()
-        const fingerprint = JSON.stringify([profileId, index, endsAt, reason.trim()])
+        const fingerprint = JSON.stringify([
+          profileId,
+          choice.resource,
+          choice.actions,
+          endsAt,
+          reason.trim(),
+        ])
         await send('/api/access-rights/manual-grants', 'POST', {
           operationId: operationFor(fingerprint),
           profileId,
@@ -636,6 +659,11 @@ function ManualDialog({
                     {item.label}
                   </option>
                 ))}
+                {allowMural ? (
+                  <option value={RESOURCES.length}>
+                    Mural dos Criadores (Kids) · somente leitura
+                  </option>
+                ) : null}
               </select>
             </label>
             <label htmlFor={`${id}-ends`} className="block space-y-2 text-sm font-medium">

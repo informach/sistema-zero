@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Autorizações da Sofia</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 170px 150px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.diff{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.chead{border-radius:20px;background:color-mix(in oklab,var(--inventor) 12%,white);padding:20px 24px;display:flex;align-items:center;gap:16px}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div class="crumbs"><a href="Familia.dc.html">Minha família</a><span>/</span><span>Sofia</span></div>
+    <div class="chead">
+      <span class="av av-lg" style="background:var(--inventor)">S</span>
+      <div class="col" style="gap:4px;flex:1"><h1 style="font-size:32px">Sofia</h1><span class="small" style="color:var(--inventor);font-weight:800">Inventor · 11 e 12 anos · você é a responsável principal</span></div>
+      <a class="btn btn-s" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids da Sofia</a>
+    </div>
+    <nav class="tabs" aria-label="Partes da página da Sofia">
+      <a href="CriancaSemana.dc.html">Semana</a>
+      <a href="CriancaLimites.dc.html">Limites e aparelhos</a>
+      <a class="on" href="CriancaAutorizacoes.dc.html" aria-current="page">Autorizações<span class="tag" style="background:var(--familia);color:#fff;height:20px;margin-left:6px">1</span></a>
+      <a href="CriancaPerfil.dc.html">Perfil</a>
+    </nav>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start">
+      <div class="col" style="gap:24px">
+        <section class="card" style="padding:0;overflow:hidden" aria-labelledby="mudou">
+          <div style="background:var(--familia-50);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px">
+            <div class="col" style="gap:2px"><span class="kicker" style="color:var(--familia)">Precisa de você</span><h2 id="mudou">Publicação de criações mudou</h2><span class="small" style="color:#6B3300">Veja o que mudou antes de decidir.</span></div>
+            <span class="tag t-at">Aguardando sua decisão</span>
+          </div>
+          <div style="padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+              <div class="diff" style="background:var(--paper-2)">
+                <span class="kicker">Antes · versão de agosto</span>
+                <p class="small">A Sofia pode mostrar jogos no Mural dos Criadores depois que você aprovar cada pedido.</p>
+                <p class="small">Aparecem o apelido e o jogo.</p>
+              </div>
+              <div class="diff" style="background:var(--blue-50)">
+                <span class="kicker" style="color:var(--blue)">Agora · versão de dezembro</span>
+                <p class="small">A Sofia pode mostrar jogos no Mural dos Criadores depois que você aprovar cada pedido.</p>
+                <p class="small">Aparecem o apelido e o jogo. <b>Outras crianças podem fazer uma cópia do jogo para estudar e mudar, e a cópia diz que a ideia é dela.</b></p>
+              </div>
+            </div>
+            <p class="small muted">Nome completo, escola, foto e onde ela mora nunca aparecem, em nenhuma das versões.</p>
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
+              <div class="row" style="gap:10px"><a class="btn btn-p" href="#">Autorizar</a><a class="btn btn-s" href="#">Não autorizar</a><a class="btn btn-q" href="#">Ler o texto inteiro</a></div>
+              <span class="small muted">Até você decidir, vale a sua escolha anterior.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="todas">
+          <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:6px">
+            <div class="col" style="gap:4px"><h2 id="todas">Tudo o que a Sofia pode fazer</h2><p class="small muted">Cada linha diz para que serve. Você pode mudar quando quiser, e tudo aqui volta atrás com um toque.</p></div>
+            <div class="row" style="gap:8px"><span class="chip on">Todas</span><span class="chip">Oficinas</span><span class="chip">Escola</span></div>
+          </div>
+          <div class="prow" style="border-top:0;padding-top:6px"><span class="kicker">Para quê</span><span class="kicker">Onde vale</span><span class="kicker">Sua decisão</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Acompanhamento da aprendizagem</b><span class="small muted">Você vê o que ela pratica, conta e cria nas aulas. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-ok">Autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Participação na comunidade</b><span class="small muted">Ela comenta e reage no Clube dos Criadores, com o apelido. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-ok">Autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Publicação de criações</b><span class="small muted">Ela pede para mostrar um jogo no Mural, e você aprova cada pedido. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-at">Aguardando sua decisão</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Voz para recados</b><span class="small muted">Ela pode gravar a pergunta em vez de escrever. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-ok">Autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Conversa com o Zappy</b><span class="small muted">Ela pede dicas ao Zappy nas aulas e nas ferramentas. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-ok">Autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Microfone na oficina</b><span class="small muted">Ela fala com a turma quando a pessoa que conduz libera. <a href="#">Ler o texto</a></span></div><span class="small">Só nesta oficina</span><span class="tag t-er">Não autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Câmera na oficina</b><span class="small muted">A turma vê o rosto dela durante o encontro. <a href="#">Ler o texto</a></span></div><span class="small">Só nesta oficina</span><span class="tag t-er">Não autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Transmissão ao vivo</b><span class="small muted">Ela assiste ao encontro transmitido pela equipe. <a href="#">Ler o texto</a></span></div><span class="small">Só nesta oficina</span><span class="tag t-ok">Autorizado</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Gravação da oficina</b><span class="small muted">O encontro fica gravado para a turma rever depois. <a href="#">Ler o texto</a></span></div><span class="small">Só nesta oficina</span><span class="tag t-at">Aguardando sua decisão</span></div>
+          <div class="prow"><div class="col" style="gap:2px"><b>Ajuda do suporte na área da criança</b><span class="small muted">Quando você pede ajuda, o suporte pode ver o que ela vê. O suporte só olha, por no máximo 30 minutos a cada entrada, registrada com o nome de quem entrou. Você desliga quando quiser. <a href="#">Ler o texto</a></span></div><span class="small">Para toda a plataforma</span><span class="tag t-er">Não autorizado</span></div>
+        </section>
+      </div>
+
+      <aside class="col" style="gap:20px">
+        <section class="card col" style="gap:14px" aria-labelledby="quem">
+          <h3 id="quem">Quem vê o quê</h3>
+          <div class="row" style="align-items:flex-start;gap:12px"><span class="av av-sm" style="background:var(--navy)">R</span><div class="col" style="gap:2px"><b class="small">Rafael</b><span class="small muted">Vê a Semana da Sofia. Não decide autorizações: só você decide, porque é a principal.</span></div></div>
+          <hr class="hr">
+          <div class="col" style="gap:8px">
+            <b class="small">A escola</b>
+            <div class="flat col" style="gap:4px;padding:12px;background:var(--ok-50)"><span class="kicker" style="color:var(--ok)">A escola vê</span><span class="small">As atividades feitas na turma e os recados da professora.</span></div>
+            <div class="flat col" style="gap:4px;padding:12px"><span class="kicker">A escola não vê</span><span class="small">O que ela faz em casa, os limites da família e as suas perguntas.</span></div>
+          </div>
+          <hr class="hr">
+          <div class="row" style="align-items:flex-start;gap:12px"><span class="ico" style="background:var(--conta-50);color:var(--navy);width:32px;height:32px;border-radius:10px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/></svg></span><div class="col" style="gap:2px"><b class="small">O suporte</b><span class="small muted">Hoje não entra na área da Sofia. Ajuda você pela sua própria área.</span></div></div>
+        </section>
+        <div class="flat col" style="gap:6px;background:var(--conta-50)">
+          <b class="small" style="color:var(--navy)">Mudou de ideia?</b>
+          <p class="small">Retirar uma autorização vale a partir daquele momento. Você pode autorizar de novo depois, aqui mesmo.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

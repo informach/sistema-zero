@@ -70,7 +70,7 @@ export default async function EntryHelpPage() {
             </p>
             <ol>
               <li>
-                Em Entrar, toque em <strong>Com código no e-mail</strong>.
+                Em Entrar, toque em <strong>Com código por e-mail</strong>.
               </li>
               <li>
                 Digite o e-mail da compra e toque em <strong>Enviar código</strong>.
@@ -80,7 +80,7 @@ export default async function EntryHelpPage() {
             <p>
               Prefere ter uma senha? Use o botão da mensagem de boas-vindas ou{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>{' '}
               e escolha uma com 10 caracteres ou mais.
             </p>
@@ -91,10 +91,10 @@ export default async function EntryHelpPage() {
               olhando o e-mail que você usou na compra.
             </p>
             <p>
-              Ela não é obrigatória: entre com <strong>Com código no e-mail</strong>. Para criar a
+              Ela não é obrigatória: entre com <strong>Com código por e-mail</strong>. Para criar a
               primeira senha, use{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>
@@ -104,7 +104,7 @@ export default async function EntryHelpPage() {
               Cada link funciona uma vez e por um tempo limitado. Você pode entrar com o código no
               e-mail, sem senha. Se quiser criar a senha, peça um código em{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>
@@ -122,7 +122,7 @@ export default async function EntryHelpPage() {
           <Answer title="Esqueci a senha">
             <ol>
               <li>
-                Em Entrar, toque em <strong>Esqueci minha senha</strong>.
+                Em Entrar, toque em <strong>Esqueci a senha</strong>.
               </li>
               <li>
                 Digite o e-mail da compra e toque em <strong>Enviar código</strong>.
@@ -142,7 +142,7 @@ export default async function EntryHelpPage() {
           </Answer>
           <Answer title="Dá para entrar sem digitar a senha?">
             <p>
-              Dá. Em Entrar, toque em <strong>Com código no e-mail</strong> e use o código de 6
+              Dá. Em Entrar, toque em <strong>Com código por e-mail</strong> e use o código de 6
               números. Vale também para quem nunca criou uma senha.
             </p>
           </Answer>
@@ -152,7 +152,7 @@ export default async function EntryHelpPage() {
               <strong>Mostrar</strong> para ver o que foi digitado. Se continuar, crie uma senha
               nova em{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>
@@ -180,7 +180,7 @@ export default async function EntryHelpPage() {
           className="sz-palco flex scroll-mt-6 flex-wrap items-center gap-8 rounded-[1.2rem] p-8 md:p-10"
         >
           <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3">
-            <h2 id="ajuda-entrar-equipe" className="sz-h2 text-white">
+            <h2 id="ajuda-entrar-equipe" className="sz-h2 text-foreground">
               Ainda não conseguiu? Fale com a equipe
             </h2>
             <p className="m-0">
@@ -190,7 +190,7 @@ export default async function EntryHelpPage() {
             <p className="m-0">Quem já entrou abre e acompanha os chamados na página Ajuda.</p>
           </div>
           <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-3 rounded-2xl bg-(--topo-borda) p-6">
-            <span className="font-bold text-white">E-mail de atendimento</span>
+            <span className="font-bold text-foreground">E-mail de atendimento</span>
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
               className="inline-flex min-h-12 items-center gap-2.5 break-all font-bold text-(--sz-community-action-light) underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-(--sz-community-action-light) focus-visible:outline-offset-2"

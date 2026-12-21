@@ -9,23 +9,115 @@
       "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Passe pelas três parcelas e compare o custo final.",
+                "hints": [
+                  "A primeira linha acumula os pagamentos.",
+                  "Compare os dois números finais."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 11,
+                  "depois": "Quantas fichas a mais saem no plano parcelado?",
+                  "leituras": [
+                    "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.",
+                    "3 ou 6 ou 9."
+                  ],
+                  "figura": "bike",
+                  "consulta": "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["1ª", "2ª", "3ª"],
+                    "linhas": [["Pago até aqui", "3", "6", "9"], ["À vista", "6", "6", "6"]],
+                    "pergunta": "Quanto custam as parcelas juntas?",
+                    "opcoes": ["3 fichas", "6 fichas", "9 fichas"],
+                    "narracao": [
+                      "A bicicleta custa 6 fichas à vista ou 3 parcelas de 3. 1ª. Pago até aqui, 3. À vista, 6.",
+                      "2ª. Pago até aqui, 6. À vista, 6.",
+                      "3ª. Pago até aqui, 9. À vista, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas."
+                    ]
+                  },
+                  "respostas": ["3", "6", "9"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 11,
+                  "inicio": [2],
+                  "fim": 0,
+                  "ajuste": "Na segunda parcela ainda falta pagar a terceira.",
+                  "tente": "Nove é o total. Conte de seis até nove para achar a diferença.",
+                  "explanation": "Três parcelas de três dão nove. Neste plano, são três a mais que o preço à vista."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Vire o dia e compare o que cabe na cesta.",
+                "hints": [
+                  "Leia a linha de baixo.",
+                  "Pense em uma cesta com muitos produtos e serviços."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 12,
+                  "depois": "Só essa etiqueta prova que houve inflação em toda a cidade?",
+                  "leituras": [
+                    "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Quando as dez fichas compravam mais maçãs? Antes ou Hoje.",
+                    "Sim ou É preciso ver mais preços."
+                  ],
+                  "figura": "apple",
+                  "consulta": "Lia tem 10 fichas nos dois dias. São as mesmas maçãs.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Hoje"],
+                    "linhas": [["Cada maçã", "2", "5"], ["Pode levar", "5", "2"]],
+                    "pergunta": "Quando as dez fichas compravam mais maçãs?",
+                    "opcoes": ["Antes", "Hoje"],
+                    "narracao": [
+                      "Lia tem 10 fichas nos dois dias. São as mesmas maçãs. Antes. Cada maçã, 2. Pode levar, 5.",
+                      "Hoje. Cada maçã, 5. Pode levar, 2. Quando as dez fichas compravam mais maçãs? Antes ou Hoje."
+                    ]
+                  },
+                  "respostas": ["Sim", "É preciso ver mais preços"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 12,
+                  "inicio": [0],
+                  "fim": 1,
+                  "ajuste": "Um preço maior pode deixar menos maçãs na cesta.",
+                  "tente": "A maçã mostra o que aconteceu com uma fruta. E os outros preços?",
+                  "explanation": "Com dez fichas, a compra caiu de cinco para duas maçãs. Para acompanhar a inflação, observamos muitos preços ao longo do tempo."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +127,7 @@
       "title": "Uma parcela faz parte de um compromisso",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +141,7 @@
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +149,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Junte parcelas e veja o que a mesma quantia consegue comprar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

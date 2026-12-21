@@ -35,6 +35,7 @@ export type {
 
 // Tipos do editor embarcável (bloco `studio`) — type-only (erasado em runtime).
 import type { AnyBlockLevel, IDEMode, EditableStudioProject as Project } from '@sistemazero/studio'
+import type { MySubscriptionView as SubscriptionViewForFamily } from './subscription-card'
 
 // ── Sessão / usuário (claims do JWT do auth) ────────────────────────────────
 
@@ -206,6 +207,8 @@ export interface CatalogCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   hasAccess: boolean
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
@@ -221,7 +224,7 @@ export interface CatalogCourseView {
    */
   salesOfferRef?: string | null
   description?: string | null
-  /** Aulas publicadas; só no catálogo dos cursos para pais. */
+  /** Aulas publicadas: no catálogo dos cursos para pais e no do adulto (Mesa da família, lote 6). */
   lessonsCount?: number
   /** Criação do curso (ISO) — ordena o seletor por data; opcional p/ members antigo. */
   createdAt?: string
@@ -298,6 +301,13 @@ export interface CertificateView {
    * e o PDF sai sem a carga.
    */
   workloadHours?: number | null
+  /**
+   * Quem apresenta o curso e quantas aulas no ar ele tem hoje (Mesa da família, lote 4). Só na
+   * lista do próprio adulto; `null` = sem quem apresenta ou curso fora do catálogo. Opcionais: um
+   * members anterior não manda.
+   */
+  presenterName?: string | null
+  lessonCount?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
@@ -368,6 +378,8 @@ export interface MyCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -378,6 +390,12 @@ export interface MyCourseView {
   progress: CourseProgress
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
+  /** Primeira ida ao ar (ISO). Ausente = members antigo; nula = sem data. */
+  publishedAt?: string | null
+  /** Faixa do curso (nula = sem faixa). Ausente = members antigo. */
+  ageBand?: string | null
+  /** "Para todas as idades". Ausente = members antigo. */
+  allAges?: boolean
 }
 
 export interface LessonOutlineView {
@@ -479,6 +497,9 @@ export interface CourseDetailView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -508,6 +529,8 @@ export interface CourseContentPreviewView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   audience: 'kids' | 'adult'
   access: AccessView
   progress: null
@@ -526,6 +549,7 @@ export interface CourseCollectionPreviewEntry {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
   audience: 'kids' | 'adult'
   level: string
   track: string
@@ -742,6 +766,8 @@ export interface PintaBlock {
   chain?: string
   /** A vaga de arte que este desenho preenche (o jogo de um bloco de Estúdio o importa). */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026). Ver `core/src/learning/lesson-brief.ts`. */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 /**
  * Bloco MOLDA (29/11/2026): o Molda (modelagem 3D) embarcado na aula, espelho do bloco de Pinta.
@@ -1530,6 +1556,8 @@ export interface ChildStatsView {
 /** Preferência do report semanal dos pais (opt-out por CONTA). */
 export interface ParentReportPrefsView {
   disabled: boolean
+  /** Próximo envio do resumo (ISO); `null` desligado ou sem envio no ambiente. Ausente com members antigo. */
+  nextSendAt?: string | null
 }
 
 /**
@@ -1880,6 +1908,60 @@ export interface PaymentView {
   metadata: Record<string, unknown>
   createdAt: string
   paidAt: string | null
+  /** Tipo do pagamento no histórico (Mesa da família, lote 6). Opcional: payments antigo. */
+  kind?: PaymentKind
+  /** Só no histórico da família (`scope=family`): o primeiro nome de quem pagou. */
+  payerFirstName?: string | null
+  /** Só no histórico da família: a compra é de quem vê (visão completa). */
+  isMine?: boolean
+}
+
+/**
+ * Histórico da família (Mesa da família, lote 6, `scope=family`): a compra do OUTRO adulto só
+ * aparece quando é da família e vem nesta visão mínima, sem Pix, boleto, cartão, descrição nem
+ * metadata (o detalhe `GET /payments/my/:id` dela é 404 para quem não pagou).
+ */
+export interface FamilyPaymentSummaryView {
+  id: string
+  status: string
+  method: string
+  amountInCents: string
+  createdAt: string
+  paidAt: string | null
+  kind: PaymentKind
+  payerFirstName: string | null
+  offerId: string | null
+  isMine: false
+}
+/** A compra de quem vê, no histórico da família: a visão de sempre, com o tipo e o nome. */
+export type FamilyOwnPaymentView = PaymentView & {
+  kind: PaymentKind
+  payerFirstName: string | null
+  isMine: true
+}
+export type FamilyPaymentListItem = FamilyOwnPaymentView | FamilyPaymentSummaryView
+
+/** Filtro do histórico por tipo (`GET /payments/my?kind=`). */
+export const PAYMENT_KINDS = ['subscription', 'course', 'library', 'one_time'] as const
+export type PaymentKind = (typeof PAYMENT_KINDS)[number]
+
+/**
+ * A assinatura do pacote da família vista por qualquer adulto atual (Mesa da família, lote 6).
+ * `canManageCard`: trocar o cartão só quem paga e tem a cobrança da família.
+ */
+export type FamilySubscriptionItemView = Omit<SubscriptionViewForFamily, 'card'> & {
+  /** `null` quando quem paga não é adulto atual da família (saiu dela): sem cartão na tela. */
+  card: SubscriptionViewForFamily['card'] | null
+  /** `null` também quando quem paga não é adulto atual. */
+  payerFirstName: string | null
+  isMine: boolean
+  canManageCard: boolean
+}
+export interface FamilySubscriptionsView {
+  items: FamilySubscriptionItemView[]
+  adults: Array<{ firstName: string | null; isYou: boolean }>
+  principalFirstName: string | null
+  callerCanManageBilling: boolean
 }
 
 export interface Paginated<T> {
@@ -1960,6 +2042,11 @@ export interface HubChannelView {
   requiresApproval: boolean
   /** Há atividade depois da última visita (badge de novidade). */
   hasUnread: boolean
+  /**
+   * Quantos tópicos tiveram atividade depois da última visita a este canal (sem visita, os dos
+   * últimos 7 dias), até 99 (Mesa da família, lote 5). Ausente com o hub de antes.
+   */
+  unreadCount?: number
 }
 
 export type HubContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
@@ -2057,6 +2144,10 @@ export interface HubThreadView {
   playsCount?: number
   /** Desafio mensal (`m:YYYY-MM`) — a UI mostra o selo/prateleira do mês. */
   challengeKey?: string | null
+  /** Jogo com autoria da equipe verificada pelo Hub. */
+  isTeamGame?: true
+  /** Só jogar e criar versão. A conversa pertence a outro público. */
+  gameOnly?: true
   /**
    * Metadado do projeto publicado ({pro, extensions[]}, snapshot no publish) — alimenta
    * o selo "remix a partir do nível X" no card do Mural. ESTRUTURAL (sobrevive à redação
@@ -2162,6 +2253,11 @@ export interface HubCommentView {
   replyToId: string | null
   createdAt: string
   editedAt: string | null
+  /**
+   * Mesa da família, lote 5: a resposta foi apagada pelo autor (só vem com `apagadas=1`, quando
+   * ainda tem resposta). Corpo vazio; a tela mostra "Resposta apagada".
+   */
+  deleted?: true
 }
 
 /** Página por cursor opaco (tópicos/comentários). */
@@ -2171,6 +2267,13 @@ export interface HubPage<T> {
   nextCursor: string | null
   hasMore: boolean
 }
+
+/**
+ * A página de tópicos de um canal. `challengeTotal` (Mesa da família, lote 5) só vem quando a
+ * consulta traz `challenge` (Tema do mês): o total de jogos do tema no canal, não só a página.
+ * Ausente com o hub de antes.
+ */
+export type HubThreadPage = HubPage<HubThreadView> & { challengeTotal?: number }
 
 /**
  * Ordens ALTERNATIVAS da listagem de tópicos (filtros do Mural, 09/2026): `recent` =

@@ -44,7 +44,7 @@ describe('a sala ao vivo da comunidade adulta', () => {
 
   test('as rotas da sala existem: oficinas, sala, BFF, prévia e fundos da câmera', () => {
     for (const file of [
-      'src/app/(app)/oficinas/page.tsx',
+      'src/app/(app)/aprender/oficinas/page.tsx',
       'src/app/(app)/oficinas/aulas/[id]/page.tsx',
       'src/app/api/live/[...path]/route.ts',
       'src/app/api/live/sessions/[id]/preview/route.ts',
@@ -55,11 +55,19 @@ describe('a sala ao vivo da comunidade adulta', () => {
     expect(proxy).toMatch(/protectedPrefixes:\s*\[[^\]]*'\/oficinas'/s)
   })
 
-  test('a página das oficinas usa a pele adulta (sem as classes do Kids)', () => {
+  test('a página das oficinas é a da Mesa da família (sem as classes do Kids, sala por <a>)', () => {
     const page = readFileSync(
-      join(import.meta.dir, '..', 'src/app/(app)/oficinas/page.tsx'),
+      join(import.meta.dir, '..', 'src/app/(app)/aprender/oficinas/page.tsx'),
       'utf8',
     )
-    expect(page).toContain('skin="adult"')
+    expect(page).toContain('<Oficinas ')
+    const component = readFileSync(
+      join(import.meta.dir, '..', 'src/components/familia/aprender/oficinas.tsx'),
+      'utf8',
+    )
+    expect(component).not.toMatch(/className="[^"]*\bkids-/)
+    // A sala libera câmera e microfone só na navegação COMPLETA: o link é <a>, nunca <Link>.
+    expect(component).toContain('<a href={salaHref(')
+    expect(component).not.toMatch(/<Link[^>]*salaHref/)
   })
 })

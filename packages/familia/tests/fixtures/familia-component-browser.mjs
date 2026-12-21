@@ -32,7 +32,12 @@ export async function runFamiliaComponentBrowser(options, verify) {
     requireStudio = createRequire(join(root, 'packages/studio/package.json')),
     { chromium } = requireStudio('playwright-core'),
     postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
-    cssPath = join(appRoot, 'src/app/globals.css'),
+    // `css: 'generated'`: o CSS de produção (`globals.generated.css`, com o tema da aula do Kids,
+    // que o `layout.tsx` importa). Por padrão, o `globals.css` (sem o tema da aula).
+    cssPath = join(
+      appRoot,
+      options.css === 'generated' ? 'src/app/globals.generated.css' : 'src/app/globals.css',
+    ),
     css = (
       await postcss([requireApp('@tailwindcss/postcss')({ base: appRoot })]).process(
         readFileSync(cssPath, 'utf8'),
@@ -41,10 +46,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     ).css,
     fonts = await loadKidsBrowserFonts(),
     temp = mkdtempSync(join(tmpdir(), 'sz-familia-component-')),
-    artifacts = resolve(root, '.cache/fase1-familias', options.artifacts),
+    // `cache`: a pasta das fotos em `.cache/` (a da frente; por padrão, a da fase 1 das famílias).
+    cache = resolve(root, '.cache', options.cache ?? 'fase1-familias'),
+    artifacts = resolve(cache, options.artifacts),
     errors = [],
     requests = []
-  assert.equal(dirname(artifacts), resolve(root, '.cache/fase1-familias'))
+  assert.equal(dirname(cache), resolve(root, '.cache'))
+  assert.equal(dirname(artifacts), cache)
   mkdirSync(artifacts, { recursive: true })
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page
@@ -128,11 +136,12 @@ export async function runFamiliaComponentBrowser(options, verify) {
           response.writeHead(200, { 'content-type': mime })
           return response.end(readFileSync(publicFile))
         }
-        // `data-sz-system="familia"`: como no <html> do `app/layout.tsx`. Sem ele os papéis do
-        // Família (`@sistemazero/ui/system-familia.css`) somem e os botões saem sem contorno.
+        // `data-sz-system="familia"` e `data-band="realizador"`: como no <html> do `app/layout.tsx`.
+        // Sem eles os papéis do Família (`@sistemazero/ui/system-familia.css`) e as regras do
+        // Realizador das folhas compartilhadas somem.
         response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' })
         response.end(
-          `<!doctype html><html lang="pt-BR" data-sz-system="familia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${options.sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
+          `<!doctype html><html lang="pt-BR" data-sz-system="familia" data-band="realizador"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${options.sessionId}"><link rel="stylesheet" href="/style.css"></head><body class="bg-background text-foreground"><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
         )
       } catch (cause) {
         errors.push(cause)
@@ -141,7 +150,10 @@ export async function runFamiliaComponentBrowser(options, verify) {
     })
     await new Promise((done) => server.listen(0, '127.0.0.1', done))
     const origin = `http://127.0.0.1:${server.address().port}`
-    browser = await chromium.launch({ headless: true })
+    browser = await chromium.launch({
+      headless: true,
+      executablePath: process.env.QA_CHROMIUM_PATH,
+    })
     const context = await browser.newContext({
       viewport: { width: 1024, height: 1000 },
       permissions: ['clipboard-read', 'clipboard-write'],

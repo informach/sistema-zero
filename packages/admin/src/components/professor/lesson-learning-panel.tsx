@@ -1,9 +1,10 @@
 'use client'
 
-import type {
-  LearningAnswers,
-  LessonLearningReport,
-  PublicInteractiveBlock,
+import {
+  faiscaGameAnswerKey,
+  type LearningAnswers,
+  type LessonLearningReport,
+  type PublicInteractiveBlock,
 } from '@sistemazero/core/learning'
 import {
   castText,
@@ -156,6 +157,20 @@ function answerLines(
       'A cena registra o que ela fez ali. A transferência se observa no projeto e nos critérios da parte.',
     ].filter(Boolean)
   }
+
+  if (activity?.type === 'faisca-game')
+    // O servidor confere cada momento; aqui só se diz o que ficou guardado de cada um.
+    return [
+      ...activity.momentos.map(
+        (momento, i) =>
+          `${momento.title}: ${
+            typeof answers[faiscaGameAnswerKey(i)] === 'string'
+              ? 'jogada guardada'
+              : 'ainda não mexeu'
+          }`,
+      ),
+      aprovada ? 'Os momentos passaram na conferência do servidor.' : '',
+    ].filter(Boolean)
 
   const lines: string[] = [...previsao]
   if (

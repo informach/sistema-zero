@@ -26,6 +26,11 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyPricingRepository } from '../../src/infrastructure/persistence/drizzle/family-pricing.repository'
+import {
+  activateFamilyStaging,
+  stagingEvidence,
+  stagingTerms,
+} from '../../src/infrastructure/persistence/drizzle/family-staging-activation'
 import { DrizzleOfferRepository } from '../../src/infrastructure/persistence/drizzle/offer.repository'
 import { DrizzleProductRepository } from '../../src/infrastructure/persistence/drizzle/product.repository'
 import {
@@ -1126,7 +1131,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     ).toContain('family_pricing_quote_order_uq')
   })
 
-  function httpApp(enabled = true) {
+  function httpApp(enabled = true, activateStaging?: (ids: string[]) => Promise<unknown>) {
     const logger = createLogger({ level: 'error' })
     return new Elysia()
       .onError({ as: 'global' }, ({ code, error, set }) => {
@@ -1136,6 +1141,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       })
       .use(
         familyPricingRoutes({
+          activateStaging,
           service: new FamilyPricingService(repository, () => now, enabled),
           internalToken: 'family-prices-test-token',
           invalidateOffer() {},
@@ -1453,6 +1459,114 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           .where(eq(familyPricingQuotes.id, selected.quoteId))
       )[0]?.claimedOrderId,
     ).toBeNull()
+  })
+
+  test('a ação exige operador autenticado e disponibilidade explícita do ambiente', async () => {
+    const route = '/catalog/admin/family-prices/activate-staging'
+    const headers = {
+      'x-internal-token': 'family-prices-test-token',
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      'x-auth-user-id': randomUUID(),
+    }
+    const body = {
+      scope: 'homologation',
+      revisionIds: Array.from({ length: 4 }, () => randomUUID()),
+    }
+    expect((await httpApp().handle(request(route, body, headers))).status).toBe(403)
+    let calls = 0
+    const app = httpApp(true, async (ids) => {
+      calls++
+      return { ids }
+    })
+    expect(
+      (
+        await app.handle(
+          request(route, body, { ...headers, 'x-auth-impersonator-id': randomUUID() }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (await app.handle(request(route, body, { ...headers, 'x-auth-user-role': 'customer' })))
+        .status,
+    ).toBe(403)
+    expect((await app.handle(request(route, body, headers))).status).toBe(200)
+    expect(calls).toBe(1)
+  })
+
+  async function prepareStaging(bad = false) {
+    const receipt = await repository.prepareCatalog(preparationCommand(), now)
+    const ids: string[] = []
+    for (const offer of receipt.offers) {
+      const revision = await repository.createDraft(
+        {
+          revisionId: randomUUID(),
+          offerId: offer.id,
+          expectedPreviousRevision: 0,
+          sourceCode: offer.code,
+          actorUserId: randomUUID(),
+          terms: stagingTerms,
+          guaranteeDays: 7,
+        },
+        now,
+      )
+      const register = (kind: 'pricing' | 'delivery_qualification') =>
+        repository.registerApproval(
+          {
+            approvalId: randomUUID(),
+            kind,
+            scope: 'homologation',
+            revisionIds: [revision.id],
+            actorUserId: randomUUID(),
+            ...stagingEvidence[kind],
+            ...(bad && ids.length === 3 ? { documentSha256: '0'.repeat(64) } : {}),
+          },
+          now,
+        )
+      await repository.publish(
+        {
+          operationId: randomUUID(),
+          revisionId: revision.id,
+          expectedHeadId: null,
+          actorUserId: randomUUID(),
+          pricingApprovalRecordRef: (await register('pricing')).id,
+          deliveryQualificationRecordRef: (await register('delivery_qualification')).id,
+        },
+        now,
+      )
+      ids.push(revision.id)
+    }
+    return { ids, receipt }
+  }
+  test('homologação atômica e idempotente cota base e uma criança extra nos dois prazos', async () => {
+    const { ids, receipt } = await prepareStaging()
+    const activate = (selected = ids) => activateFamilyStaging(current().db, selected, now)
+    await expect(activate(ids.slice(1))).rejects.toThrow(/homologação/)
+    const results = await Promise.all([activate(), activate()])
+    expect(results.map((r) => r.replay).sort()).toEqual([false, true])
+    for (const [period, total] of [
+      ['mensal', 34690],
+      ['12-meses', 372900],
+    ] as const) {
+      const items = receipt.offers
+        .filter((o) => o.code.endsWith(`-${period}-v2`))
+        .map((o) => ({ offerId: o.id, quantity: 1 }))
+      const quote = await repository.quote(
+        { quoteId: randomUUID(), checkoutContextId: randomUUID(), coverage: noCoverage, items },
+        now,
+      )
+      expect(quote.snapshot.saleTotalCents).toBe(total)
+      expect(quote.components).toHaveLength(2)
+      expect(quote.components.every((c) => c.terms.sha256 === stagingTerms.sha256)).toBe(true)
+    }
+  })
+  test('documento diferente em um aceite impede ativar o lote inteiro', async () => {
+    const { ids } = await prepareStaging(true)
+    await expect(activateFamilyStaging(current().db, ids, now)).rejects.toThrow(/homologação/)
+    expect((await current().db.select().from(offers)).every((o) => o.status === 'draft')).toBe(true)
+    expect((await current().db.select().from(products)).every((o) => o.status === 'draft')).toBe(
+      true,
+    )
   })
 
   function preparationCommand() {

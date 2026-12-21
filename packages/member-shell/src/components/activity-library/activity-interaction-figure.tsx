@@ -2,6 +2,7 @@
 
 import type { ActivityInteractionFigure } from '@sistemazero/core/activity-interactions'
 import { useId } from 'react'
+import { ExploradorFigura } from './explorador-simulado/figuras'
 
 const number = (value: number) => value.toLocaleString('pt-BR', { maximumFractionDigits: 4 })
 const lineStyles = ['', '8 5', '2 4']
@@ -15,7 +16,11 @@ export function ActivityInteractionFigureView({
   return (
     <figure className="space-y-4 rounded-3xl border-2 border-border bg-card p-4 sm:p-5">
       <figcaption className="sz-display text-xl font-semibold">{figure.title}</figcaption>
-      {figure.kind === 'illustration' ? (
+      {figure.kind === 'explorador' ? (
+        <div className="mx-auto aspect-[520/300] w-full max-w-2xl">
+          <ExploradorFigura figure={figure} />
+        </div>
+      ) : figure.kind === 'illustration' ? (
         <Illustration figure={figure} id={id} />
       ) : figure.kind === 'graph' ? (
         <Graph figure={figure} id={id} />

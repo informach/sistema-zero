@@ -1,449 +1,605 @@
 'use client'
 
 import type { BandNames } from '@sistemazero/core/band-authoring'
-import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
+import { parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import {
-  BellRing,
-  Clock,
-  Flame,
-  Gamepad2,
-  HeartHandshake,
-  MessageCircle,
-  MessagesSquare,
-  Mic,
-  Trophy,
-} from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { MessageCircle, RotateCcw, ShieldCheck, Sparkles, Video } from 'lucide-react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
+import { LinhaDaChave, NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import {
+  Carregando,
+  FalhaParcial,
+  SalvoComDesfazer,
+  useSalvoComDesfazer,
+} from '@/components/familia/estados'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
-import { ChildConsents } from './child-consents'
+import { cn } from '@/lib/cn'
+import type { ControlesDaCrianca } from '@/lib/crianca-data'
+import {
+  botaoDoLimite,
+  LIMITE_BOTOES,
+  LIMITE_OUTROS,
+  limiteRotulo,
+  mediaDosDiasDeUso,
+} from '@/lib/crianca-tempo'
+import { FALHOU, lido, type Read } from '@/lib/home-data'
+
+/** A leitura das chaves: `ausente` quando o perfil ainda não tem chaves (tentar de novo não resolve). */
+export type LeituraDasChaves = Read<ControlesDaCrianca> | { state: 'ausente' }
 
 /**
- * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só
- * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram. Lote 2: a conversa com o
- * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham. Lote 4:
- * o tempo de uso (os últimos 7 dias), o limite por dia e o aviso antes de o tempo acabar. Lote 12:
- * aparecer no ranking (o geral e a liga da semana). Lote 17: participar do Clube dos Criadores
- * (desligada, o hub fecha o Clube inteiro para esta criança, regra adotada 71).
+ * A aba Limites e aparelhos da página da criança (Mesa da família, lote 3, 16/12/2026; prancha
+ * CriancaLimites). À esquerda, o tempo por dia (os botões, "Outro", o aviso antes e o "Limite
+ * salvo" com "Desfazer"), os aparelhos e o Arquipélago (`aparelhos`/`arquipelago`, montados pela
+ * página); à direita, as chaves em três cartões e "X sabe que você acompanha". As chaves valem só
+ * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram.
+ *
+ * Com `inicial`, a leitura veio do servidor; sem ele (as provas de componente), a tela lê sozinha.
  */
 export function ChildLimits({
   profileId,
   name,
   readUsage = true,
   multiplayerControls = false,
+  inicial,
+  aparelhos,
+  arquipelago,
 }: {
   profileId: string
   name: string
+  /** Quem vê pode acompanhar o tempo de uso (`read_progress`). */
   readUsage?: boolean
   /** Multiplayer aberto para as famílias (Etapa 5.2): mostra as chaves de jogar com outras pessoas. */
   multiplayerControls?: boolean
+  inicial?: { controles: LeituraDasChaves; uso: Read<ChildUsageView> | null }
+  /** O cartão dos aparelhos (coluna da esquerda, depois do tempo). */
+  aparelhos?: ReactNode
+  /** O cartão "No Arquipélago" (coluna da esquerda, no fim). */
+  arquipelago?: ReactNode
 }) {
+  const chaves = useChaves(profileId, name, readUsage, inicial)
+  const { leitura } = chaves
   return (
-    <div className="flex flex-col gap-4">
-      <ChildControlSettings
-        key={`controls:${profileId}:${readUsage}`}
-        profileId={profileId}
-        name={name}
-        readUsage={readUsage}
-        multiplayerControls={multiplayerControls}
-      />
-      <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
+    <div className="flex flex-col gap-5">
+      <p className="flex items-start gap-2.5">
+        <RotateCcw className="mt-1 size-5 shrink-0 text-(--ok)" aria-hidden />
+        <span>
+          <b>Tudo aqui volta atrás com um toque.</b>{' '}
+          <span className="text-muted-foreground">Cada mudança vale na hora.</span>
+        </span>
+      </p>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          {leitura.state === 'ok' ? (
+            <TempoPorDia chaves={chaves} name={name} />
+          ) : (
+            <section
+              aria-labelledby="limites-tempo"
+              className="sz-card flex min-w-0 flex-col gap-3 p-5 max-md:p-4"
+            >
+              <h2 id="limites-tempo" className="sz-h2">
+                Tempo e chaves
+              </h2>
+              {leitura.state === 'lendo' ? (
+                <Carregando forma="linhas" linhas={3} rotulo="Abrindo os limites…" />
+              ) : leitura.state === 'ausente' ? (
+                <p className="text-muted-foreground text-[0.85rem]">
+                  Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o
+                  Atendimento em Ajuda.
+                </p>
+              ) : (
+                <NaoDeuParaLer
+                  parte="os limites"
+                  onRetry={chaves.lerDeNovo}
+                  retrying={chaves.relendo}
+                >
+                  Os limites salvos continuam valendo.
+                </NaoDeuParaLer>
+              )}
+            </section>
+          )}
+          {aparelhos}
+          {arquipelago}
+        </div>
+        {leitura.state === 'ok' ? (
+          <div className="flex min-w-0 flex-col gap-5">
+            <ChavesDaCrianca chaves={chaves} name={name} multiplayer={multiplayerControls} />
+            <div className="flex items-start gap-3.5 rounded-[20px] bg-(--ok-suave) p-5 max-md:p-4">
+              <ShieldCheck className="size-7 shrink-0 text-(--ok)" aria-hidden />
+              <p className="text-[0.85rem]">
+                <b>{name} sabe que você acompanha.</b> No Início do Kids aparece um aviso de que
+                você vê o que {name} faz e quanto tempo usa.
+              </p>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </div>
   )
 }
 
-function ChildControlSettings({
-  profileId,
-  name,
-  readUsage,
-  multiplayerControls,
-}: {
-  profileId: string
-  name: string
-  readUsage: boolean
-  multiplayerControls: boolean
-}) {
-  const names = useBandNames()
-  const [controls, setControls] = useState<ParentControls | null>(null)
-  /**
-   * Trilhas por faixa (G1): o padrão do ranking pela faixa da IDADE do filho (desligado na Faísca e
-   * sem data de nascimento; a turma da escola não liga, 07/12/2026), que vale enquanto a chave não tem
-   * escolha dos pais (`controls.ranking` nulo). O members manda pronto.
-   */
-  const [rankingDefault, setRankingDefault] = useState(false)
-  /**
-   * Proteção do menor (07/12/2026): o Zappy está hoje nas ferramentas do filho? O members manda
-   * pronto (a faixa com a régua da idade, sem dizer a faixa da idade); `null` = não veio ou não deu
-   * para ler, e a tela não afirma nada.
-   */
-  const [zappyInTools, setZappyInTools] = useState<boolean | null>(null)
-  const zappyNote = zappyArrives(zappyInTools, names)
-  /**
-   * Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola; a vaga que não deu
-   * para ler chega como `seatUnavailable` e diz que não deu para conferir a regra).
-   */
-  const [school, setSchool] = useState<ParentChildSchoolView | null>(null)
-  /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
-  const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
-  const [saving, setSaving] = useState<keyof ParentControls | null>(null)
-  /** O tempo de uso: `null` = lendo; `false` = não deu para ler (as chaves continuam). */
-  const [usage, setUsage] = useState<ChildUsageView | null | false>(null)
+type Chaves = ReturnType<typeof useChaves>
 
+/** A leitura das chaves e do tempo de uso, a gravação de uma chave por vez e o "Desfazer". */
+function useChaves(
+  profileId: string,
+  name: string,
+  readUsage: boolean,
+  inicial: { controles: LeituraDasChaves; uso: Read<ChildUsageView> | null } | undefined,
+) {
+  const [leitura, setLeitura] = useState<LeituraDasChaves | { state: 'lendo' }>(
+    inicial?.controles ?? { state: 'lendo' },
+  )
+  const [uso, setUso] = useState<Read<ChildUsageView> | { state: 'lendo' } | null>(
+    inicial ? inicial.uso : readUsage ? { state: 'lendo' } : null,
+  )
+  const [relendo, setRelendo] = useState(false)
+  const [saving, setSaving] = useState<keyof ParentControls | null>(null)
+  /**
+   * O "Salvo, com Desfazer" (prancha Estados): "Limite de Theo salvo: 1 h 30 por dia." e cada
+   * chave que mudou, com 8 s para desfazer pela mesma rota.
+   */
+  const aviso = useSalvoComDesfazer()
+  const base = `/api/familia/children/${encodeURIComponent(profileId)}`
+
+  async function lerChaves(): Promise<LeituraDasChaves> {
+    try {
+      const res = await fetch(`${base}/controls`)
+      if (res.status === 404) return { state: 'ausente' }
+      if (!res.ok) return FALHOU
+      const body = (await res.json()) as {
+        controls: ParentControls
+        rankingDefault?: boolean
+        zappyInTools?: boolean | null
+        school?: unknown
+      }
+      return lido({
+        controls: body.controls,
+        rankingDefault: body.rankingDefault === true,
+        zappyInTools: typeof body.zappyInTools === 'boolean' ? body.zappyInTools : null,
+        school: parseParentChildSchool(body.school),
+      })
+    } catch {
+      return FALHOU
+    }
+  }
+  async function lerUso(): Promise<Read<ChildUsageView>> {
+    try {
+      const res = await fetch(`${base}/usage`)
+      if (!res.ok) return FALHOU
+      const body = (await res.json()) as { usage?: ChildUsageView }
+      return body.usage ? lido(body.usage) : FALHOU
+    } catch {
+      return FALHOU
+    }
+  }
+
+  // Sem a leitura do servidor, a tela lê sozinha ao abrir. O tempo é uma leitura à parte: se
+  // falhar, só a frase do tempo some.
+  const lerAoAbrir = useRef(!inicial)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: lê uma vez ao abrir, sem a leitura do servidor.
   useEffect(() => {
+    if (!lerAoAbrir.current) return
     let alive = true
-    fetch(`/api/familia/children/${encodeURIComponent(profileId)}/controls`)
-      .then(async (res) => {
-        if (!alive) return
-        if (res.status === 404) return setFailed('missing')
-        if (!res.ok) throw new Error(`limites ${res.status}`)
-        const body = (await res.json()) as {
-          controls: ParentControls
-          rankingDefault?: boolean
-          zappyInTools?: boolean | null
-          school?: unknown
-        }
-        setSchool(parseParentChildSchool(body.school))
-        setRankingDefault(body.rankingDefault === true)
-        setZappyInTools(typeof body.zappyInTools === 'boolean' ? body.zappyInTools : null)
-        setControls(body.controls)
-      })
-      .catch(() => {
-        if (alive) setFailed('transient')
-      })
-    // O tempo de uso é uma leitura à parte: se falhar, só a frase do tempo some.
+    void lerChaves().then((lida) => {
+      if (alive) setLeitura(lida)
+    })
     if (readUsage)
-      fetch(`/api/familia/children/${encodeURIComponent(profileId)}/usage`)
-        .then(async (res) => {
-          if (!res.ok) throw new Error(`tempo ${res.status}`)
-          const body = (await res.json()) as { usage?: ChildUsageView }
-          if (alive) setUsage(body.usage ?? false)
-        })
-        .catch(() => {
-          if (alive) setUsage(false)
-        })
+      void lerUso().then((lida) => {
+        if (alive) setUso(lida)
+      })
     return () => {
       alive = false
     }
-  }, [profileId, readUsage])
+  }, [])
+
+  async function lerDeNovo() {
+    setRelendo(true)
+    const [chaves, tempo] = await Promise.all([
+      lerChaves(),
+      uso?.state === 'falhou' ? lerUso() : Promise.resolve(null),
+    ])
+    setLeitura(chaves)
+    if (tempo) setUso(tempo)
+    setRelendo(false)
+  }
 
   // Uma gravação por vez: enquanto uma chave grava, as outras esperam. Com duas no ar, a que
   // falhasse voltaria a foto de antes por cima da outra, e a tela mostraria o que não foi salvo.
-  async function save(patch: ParentControlsPatch, key: keyof ParentControls) {
-    if (!controls || saving) return
-    const before = controls
-    setControls({ ...controls, ...patch })
+  async function salvar(patch: ParentControlsPatch, key: keyof ParentControls) {
+    if (leitura.state !== 'ok' || saving) return false
+    const antes = leitura.value
+    setLeitura(lido({ ...antes, controls: { ...antes.controls, ...patch } }))
     setSaving(key)
     try {
-      const res = await fetch(`/api/familia/children/${encodeURIComponent(profileId)}/controls`, {
+      const res = await fetch(`${base}/controls`, {
         method: 'PUT',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(patch),
       })
       if (!res.ok) throw new Error('save failed')
       const body = (await res.json()) as { controls: ParentControls; rankingDefault?: boolean }
-      setRankingDefault(body.rankingDefault === true)
-      setControls(body.controls)
+      setLeitura(
+        lido({ ...antes, controls: body.controls, rankingDefault: body.rankingDefault === true }),
+      )
+      return true
     } catch {
-      setControls(before)
+      setLeitura(lido(antes))
       toast.error('Não foi possível salvar. Tente de novo.')
+      return false
     } finally {
       setSaving(null)
     }
   }
 
-  // Autorizações são um componente irmão independente, inclusive durante esta leitura.
-  if (failed === 'missing')
-    return (
-      <div className="flex flex-col gap-4">
-        <p className="sz-card p-5 text-muted-foreground text-sm">
-          Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o Atendimento
-          em Ajuda.
-        </p>
-      </div>
-    )
-  if (failed)
-    return (
-      <div className="flex flex-col gap-4">
-        <p className="sz-card p-5 text-muted-foreground text-sm">
-          Não foi possível abrir os limites agora. Tente de novo daqui a pouco.
-        </p>
-      </div>
-    )
-  if (controls === null)
-    return (
-      <p className="sz-card p-5 text-muted-foreground text-sm" aria-busy="true">
-        Abrindo os limites…
-      </p>
-    )
-  const limitOptions = LIMIT_OPTIONS.includes(controls.dailyLimitMinutes ?? 0)
-    ? LIMIT_OPTIONS
-    : [...LIMIT_OPTIONS, controls.dailyLimitMinutes ?? 0].filter(Boolean).sort((a, b) => a - b)
+  // O "Desfazer" chega depois de outras gravações: chama sempre a gravação de agora (a leitura e a
+  // trava de uma gravação por vez atuais), não a do momento em que o aviso apareceu.
+  const salvarAgora = useRef(salvar)
+  salvarAgora.current = salvar
+
+  async function salvarLimite(minutos: number | null) {
+    if (leitura.state !== 'ok') return
+    const antes = leitura.value.controls.dailyLimitMinutes
+    if (antes === minutos) return
+    if (await salvar({ dailyLimitMinutes: minutos }, 'dailyLimitMinutes'))
+      aviso.mostrar({
+        onde: 'tempo',
+        mensagem: `Limite de ${name} salvo: ${minutos === null ? 'sem limite por dia' : `${limiteRotulo(minutos)} por dia`}.`,
+        desfazer: () => salvarAgora.current({ dailyLimitMinutes: antes }, 'dailyLimitMinutes'),
+      })
+  }
+
+  /** Uma chave que grava ao tocar, com o aviso no cartão dela (`onde`) e o Desfazer. */
+  async function mudarChave(
+    key: Exclude<keyof ParentControls, 'dailyLimitMinutes'>,
+    on: boolean,
+    mensagem: string,
+    onde: string,
+  ) {
+    if (await salvar({ [key]: on }, key))
+      aviso.mostrar({
+        onde,
+        mensagem,
+        desfazer: () => salvarAgora.current({ [key]: !on }, key),
+      })
+  }
+
+  return { leitura, uso, relendo, saving, aviso, salvar, salvarLimite, mudarChave, lerDeNovo }
+}
+
+/** "Tempo por dia" (prancha CriancaLimites): os botões do limite, "Outro", o aviso e o "salvo". */
+function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
+  const { leitura, uso, saving } = chaves
+  const outroId = useId()
+  const [outroAberto, setOutroAberto] = useState(false)
+  if (leitura.state !== 'ok') return null
+  const { controls } = leitura.value
+  const atual = botaoDoLimite(controls.dailyLimitMinutes)
+  const mostraOutro = outroAberto || atual === 'outro'
+  const ocupado = saving !== null
+  const media = uso?.state === 'ok' ? mediaDosDiasDeUso(uso.value) : null
   return (
-    <div className="flex flex-col gap-4">
-      <section aria-labelledby="limites-tempo" className="flex flex-col gap-3">
-        <h2 id="limites-tempo" className="sz-display font-extrabold text-lg">
-          Tempo de uso
+    <section
+      aria-labelledby="limites-tempo"
+      className="sz-card flex min-w-0 flex-col gap-3.5 p-5 max-md:p-4"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 id="limites-tempo" className="sz-h2">
+          Tempo por dia
         </h2>
-        {readUsage ? <UsageSummary usage={usage} name={name} /> : null}
-        <label className="sz-card flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
-          <span className="flex items-center gap-2 font-extrabold">
-            <Clock className="size-4" aria-hidden="true" /> Limite por dia
+        {uso?.state === 'ok' ? (
+          <span className="text-[0.85rem] text-muted-foreground">
+            {`Hoje ${formatUsageDuration(uso.value.todaySeconds)}`}
+            {media ? ` · ${media}` : ''}
           </span>
+        ) : null}
+      </div>
+      {uso?.state === 'falhou' ? (
+        // Falha não é "sem limite" (prancha Estados): o limite salvo continua valendo.
+        <FalhaParcial
+          parte="o tempo de hoje"
+          onTentar={() => void chaves.lerDeNovo()}
+          tentando={chaves.relendo}
+        >
+          O limite continua valendo.
+        </FalhaParcial>
+      ) : null}
+      <div role="group" aria-label="Limite por dia" className="flex flex-wrap gap-2">
+        {LIMITE_BOTOES.map((minutos) => {
+          const on = atual === minutos && !outroAberto
+          return (
+            <button
+              key={minutos ?? 'sem'}
+              type="button"
+              aria-pressed={on}
+              disabled={ocupado}
+              onClick={() => {
+                setOutroAberto(false)
+                void chaves.salvarLimite(minutos)
+              }}
+              className={cn(BOTAO_DO_LIMITE, on && BOTAO_LIGADO)}
+            >
+              {limiteRotulo(minutos)}
+            </button>
+          )
+        })}
+        <button
+          type="button"
+          aria-pressed={mostraOutro}
+          aria-expanded={mostraOutro}
+          aria-controls={outroId}
+          disabled={ocupado}
+          onClick={() => setOutroAberto(true)}
+          className={cn(BOTAO_DO_LIMITE, mostraOutro && BOTAO_LIGADO)}
+        >
+          Outro
+        </button>
+      </div>
+      {mostraOutro ? (
+        <label id={outroId} className="flex flex-wrap items-center gap-3 text-[0.9rem]">
+          <span className="font-bold">Outro limite por dia</span>
           <select
-            value={controls.dailyLimitMinutes ?? ''}
-            disabled={saving !== null}
-            onChange={(event) =>
-              void save(
-                {
-                  dailyLimitMinutes: event.target.value === '' ? null : Number(event.target.value),
-                },
-                'dailyLimitMinutes',
-              )
-            }
-            className="h-11 rounded-xl border-2 border-input bg-card px-3 font-semibold disabled:opacity-60"
+            value={atual === 'outro' ? (controls.dailyLimitMinutes ?? '') : ''}
+            disabled={ocupado}
+            onChange={(event) => {
+              if (event.target.value === '') return
+              void chaves.salvarLimite(Number(event.target.value)).then(() => setOutroAberto(false))
+            }}
+            className="h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-bold disabled:opacity-60"
           >
-            <option value="">Sem limite</option>
-            {limitOptions.map((minutes) => (
-              <option key={minutes} value={minutes}>
-                {formatUsageDuration(minutes * 60)}
+            <option value="">Escolha</option>
+            {LIMITE_OUTROS.map((minutos) => (
+              <option key={minutos} value={minutos}>
+                {limiteRotulo(minutos)}
               </option>
             ))}
           </select>
         </label>
-        <LimitSwitch
-          icon={<BellRing className="size-4" aria-hidden="true" />}
-          label={`Avisar ${name} 5 minutos antes de o tempo acabar`}
-          hint="Quando o tempo acaba, o trabalho é salvo e a tela fecha até o dia seguinte."
-          on={controls.limitWarning}
-          busy={saving !== null}
-          onChange={(on) => void save({ limitWarning: on }, 'limitWarning')}
-        />
-      </section>
-
-      <section aria-labelledby="limites-zappy" className="flex flex-col gap-3">
-        <h2 id="limites-zappy" className="sz-display font-extrabold text-lg">
-          Conversa com o Zappy
-        </h2>
-        <LimitSwitch
-          icon={<MessageCircle className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} conversar com o Zappy`}
-          hint="Vale para a ajuda do Zappy no Estúdio, para o Pensa e para a descrição do jogo escrita com ajuda do Zappy. As falas do Zappy dentro das aulas não dependem desta chave."
-          on={controls.aiChat}
-          busy={saving !== null}
-          onChange={(on) => void save({ aiChat: on }, 'aiChat')}
-        />
-        {zappyNote ? <p className="text-muted-foreground text-sm">{zappyNote}</p> : null}
-        {/* Lote F: a regra da escola. A escola só desliga; a chave dos pais continua valendo para
-            desligar também, nunca para ligar o que a escola desligou. */}
-        {school ? (
-          <div className="sz-card flex flex-col gap-2 p-5">
-            <SchoolZappyState school={school} name={name} />
-            {schoolTurnsZappyOff(school) && !schoolZappyUnconfirmed(school) ? (
-              <p className="text-muted-foreground text-xs">
-                Você pode desligar mais coisas, nunca ligar o que a escola desligou.
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-      </section>
-
-      <section aria-labelledby="limites-sequencia" className="flex flex-col gap-3">
-        <h2 id="limites-sequencia" className="sz-display font-extrabold text-lg">
-          Dias seguidos
-        </h2>
-        <LimitSwitch
-          icon={<Flame className="size-4" aria-hidden="true" />}
-          label={`Mostrar a sequência de dias para ${name}`}
-          hint="Falhar um dia não tira nada: a contagem recomeça, e XP, moedas e conquistas ficam. Não há aviso de perda. Desligada, a sequência some da tela e volta quando você ligar de novo."
-          on={controls.streak}
-          busy={saving !== null}
-          onChange={(on) => void save({ streak: on }, 'streak')}
-        />
-      </section>
-
-      <section aria-labelledby="limites-ranking" className="flex flex-col gap-3">
-        <h2 id="limites-ranking" className="sz-display font-extrabold text-lg">
-          Ranking
-        </h2>
-        <LimitSwitch
-          icon={<Trophy className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} aparecer no ranking`}
-          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão pela idade: desligada até os 6 anos e ligada a partir dos 7, mesmo que a turma da escola seja de outra faixa (sem a data de nascimento, fica desligada).`}
-          on={controls.ranking ?? rankingDefault}
-          busy={saving !== null}
-          onChange={(on) => void save({ ranking: on }, 'ranking')}
-        />
-      </section>
-
-      <section aria-labelledby="limites-clube" className="flex flex-col gap-3">
-        <h2 id="limites-clube" className="sz-display font-extrabold text-lg">
-          Clube dos Criadores
-        </h2>
-        <LimitSwitch
-          icon={<MessagesSquare className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} participar do Clube dos Criadores`}
-          hint={`Desligada, ${name} não vê o Clube nem escreve nele. O que ${name} já escreveu continua lá.`}
-          on={controls.clube}
-          busy={saving !== null}
-          onChange={(on) => void save({ clube: on }, 'clube')}
-        />
-      </section>
-
-      <section aria-labelledby="limites-oficinas" className="flex flex-col gap-3">
-        <h2 id="limites-oficinas" className="sz-display font-extrabold text-lg">
-          Oficinas ao vivo
-        </h2>
-        <LimitSwitch
-          icon={<Mic className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} falar no microfone nas oficinas`}
-          hint={`Desligada, o microfone de ${name} fica trancado na sala e a professora não consegue liberar nem dar a vez de falar. ${name} continua vendo, ouvindo e criando.`}
-          on={controls.liveVoice}
-          busy={saving !== null}
-          onChange={(on) => void save({ liveVoice: on }, 'liveVoice')}
-        />
-        <LimitSwitch
-          icon={<MessageCircle className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} escrever no chat das oficinas`}
-          hint={`Desligada, ${name} lê o chat da turma, mas não envia mensagens. Vale na hora, sem precisar sair da sala.`}
-          on={controls.liveChat}
-          busy={saving !== null}
-          onChange={(on) => void save({ liveChat: on }, 'liveChat')}
-        />
-      </section>
-
-      <section aria-labelledby="limites-falas" className="flex flex-col gap-3">
-        <h2 id="limites-falas" className="sz-display font-extrabold text-lg">
-          Falas gravadas
-        </h2>
-        <LimitSwitch
-          icon={<Mic className="size-4" aria-hidden="true" />}
-          label={`Deixar ${name} gravar a própria voz nos projetos`}
-          hint={`Na Cena Viva, ${name} pode gravar falas para os personagens. As gravações ficam só no projeto de ${name}. Começa desligada.`}
-          on={controls.recordedVoices}
-          busy={saving !== null}
-          onChange={(on) => void save({ recordedVoices: on }, 'recordedVoices')}
-        />
-      </section>
-
-      {multiplayerControls ? (
-        <section aria-labelledby="limites-multiplayer" className="flex flex-col gap-3">
-          <h2 id="limites-multiplayer" className="sz-display font-extrabold text-lg">
-            Jogar com outras pessoas
-          </h2>
-          <LimitSwitch
-            icon={<Gamepad2 className="size-4" aria-hidden="true" />}
-            label={`Deixar ${name} entrar nas salas de jogo de outras pessoas`}
-            hint={`${name} só entra com convite e conversa só com reações prontas, sem chat, voz ou câmera. Desligar tira ${name} da partida em até 5 minutos. Começa desligada.`}
-            on={controls.multiplayerParticipate}
-            busy={saving !== null}
-            onChange={(on) => void save({ multiplayerParticipate: on }, 'multiplayerParticipate')}
-          />
-          <LimitSwitch
-            icon={<Gamepad2 className="size-4" aria-hidden="true" />}
-            label={`Deixar ${name} abrir salas com os jogos que criou`}
-            hint={`Até 4 pessoas jogam juntas o jogo de ${name}. Desligar fecha as salas abertas em até 5 minutos. Começa desligada.`}
-            on={controls.multiplayerHost}
-            busy={saving !== null}
-            onChange={(on) => void save({ multiplayerHost: on }, 'multiplayerHost')}
-          />
-        </section>
       ) : null}
-
-      <div className="sz-card flex items-start gap-3 p-5 text-sm">
-        <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-        <p className="min-w-0">
-          <span className="block font-extrabold">{name} sabe que você acompanha</span>
-          <span className="mt-1 block text-muted-foreground">
-            {`No Início da área da criança aparece um aviso de que você vê o que ${name} faz aqui e quanto tempo usa.`}
-          </span>
-        </p>
-      </div>
-    </div>
+      <LinhaDaChave
+        titulo={`Avisar ${name} 5 minutos antes`}
+        label={`Avisar ${name} 5 minutos antes de o tempo acabar`}
+        frase={
+          controls.limitWarning
+            ? `Ligado: aparece um aviso para ${name} salvar o que está fazendo.`
+            : `Desligado: ${name} não recebe aviso antes de o tempo acabar.`
+        }
+        on={controls.limitWarning}
+        disabled={ocupado}
+        onChange={(on) =>
+          void chaves.mudarChave(
+            'limitWarning',
+            on,
+            on
+              ? `${name} recebe o aviso 5 minutos antes.`
+              : `${name} não recebe mais o aviso antes de o tempo acabar.`,
+            'tempo',
+          )
+        }
+      />
+      <p className="text-[0.85rem] text-muted-foreground">
+        Quando o tempo acaba, o Kids salva o trabalho e fecha até o dia seguinte.
+      </p>
+      <SalvoComDesfazer controle={chaves.aviso} onde="tempo" />
+    </section>
   )
 }
 
-/** As escolhas do limite por dia (todas na régua do core: de 15 em 15 minutos, até 12 horas). */
-const LIMIT_OPTIONS = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480, 600, 720]
+const BOTAO_DO_LIMITE =
+  'inline-flex min-h-11 items-center rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-4 font-extrabold text-[0.9rem] disabled:cursor-wait disabled:opacity-60'
+const BOTAO_LIGADO = 'border-(--parte) bg-(--parte) text-(--pen-cartao)'
 
-/** "Nos últimos 7 dias, Gabriel usou 4 h 10 min, em 5 dias." */
-function UsageSummary({ usage, name }: { usage: ChildUsageView | null | false; name: string }) {
-  if (usage === null)
-    return (
-      <p className="text-muted-foreground text-sm" aria-busy="true">
-        Lendo o tempo de uso…
-      </p>
-    )
-  if (usage === false)
-    return (
-      <p className="text-muted-foreground text-sm">
-        Não foi possível ler o tempo de uso agora. O limite continua valendo.
-      </p>
-    )
-  if (usage.weekSeconds < 60)
-    return (
-      <p className="text-sm">{`Nos últimos 7 dias, ${name} ainda não usou a área da criança.`}</p>
-    )
-  return (
-    <p className="text-sm">
-      {`Nos últimos 7 dias, ${name} usou `}
-      <strong>{formatUsageDuration(usage.weekSeconds)}</strong>
-      {usage.activeDays > 0
-        ? `, em ${usage.activeDays} ${usage.activeDays === 1 ? 'dia' : 'dias'}`
-        : ''}
-      {'. Hoje: '}
-      <strong>{formatUsageDuration(usage.todaySeconds)}</strong>.
-    </p>
-  )
-}
-
-function LimitSwitch({
-  icon,
-  label,
-  hint,
-  on,
-  busy,
-  onChange,
+/** As chaves em três cartões: Conversas e participação, Oficinas ao vivo e Criar e jogar. */
+function ChavesDaCrianca({
+  chaves,
+  name,
+  multiplayer,
 }: {
-  icon: ReactNode
-  label: string
-  hint: string
-  on: boolean
-  busy: boolean
-  onChange: (on: boolean) => void
+  chaves: Chaves
+  name: string
+  multiplayer: boolean
 }) {
+  const names = useBandNames()
+  if (chaves.leitura.state !== 'ok') return null
+  const { controls, rankingDefault, zappyInTools, school } = chaves.leitura.value
+  const ocupado = chaves.saving !== null
+  const zappyNote = zappyArrives(zappyInTools, names)
+  const ranking = controls.ranking ?? rankingDefault
+  const chave = (
+    key: Exclude<keyof ParentControls, 'dailyLimitMinutes' | 'ranking'>,
+    titulo: string,
+    label: string,
+    ligado: string,
+    desligado: string,
+    first = false,
+  ) => (
+    <LinhaDaChave
+      first={first}
+      titulo={titulo}
+      label={label}
+      frase={controls[key] ? ligado : desligado}
+      on={controls[key] === true}
+      disabled={ocupado}
+      onChange={(on) =>
+        void chaves.mudarChave(
+          key,
+          on,
+          `${titulo}: ${on ? 'ligado' : 'desligado'}.`,
+          CARTAO_DA_CHAVE[key] ?? 'limites-conversas',
+        )
+      }
+    />
+  )
   return (
-    <label className="sz-card flex cursor-pointer items-start justify-between gap-4 p-5 text-sm">
-      <span className="min-w-0">
-        <span className="flex items-center gap-2 font-extrabold">
-          {icon} {label}
+    <>
+      <CartaoDasChaves
+        id="limites-conversas"
+        aviso={chaves.aviso}
+        titulo="Conversas e participação"
+        parte="comunidade"
+      >
+        {chave(
+          'aiChat',
+          'Conversar com o Zappy',
+          `Deixar ${name} conversar com o Zappy`,
+          `Ligado: ${name} pode pedir ajuda ao Zappy no Estúdio e no Pensa.`,
+          `Desligado: ${name} não conversa com o Zappy no Estúdio nem no Pensa.`,
+          true,
+        )}
+        <div className="-mt-1.5 flex flex-col gap-2 pb-3 text-[0.85rem] text-muted-foreground">
+          <p>As falas do Zappy dentro das aulas não dependem desta chave.</p>
+          {zappyNote ? <p>{zappyNote}</p> : null}
+          {/* Lote F: a regra da escola. A escola só desliga; a chave da família continua valendo
+              para desligar também, nunca para ligar o que a escola desligou. */}
+          {school ? (
+            <div className="flex flex-col gap-2 rounded-[14px] bg-(--chao-2) p-3 text-foreground">
+              <SchoolZappyState school={school} name={name} />
+              {schoolTurnsZappyOff(school) && !schoolZappyUnconfirmed(school) ? (
+                <p className="text-muted-foreground">
+                  Você pode desligar mais coisas, nunca ligar o que a escola desligou.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        {chave(
+          'streak',
+          'Ver a sequência de dias',
+          `Deixar ${name} ver a sequência de dias`,
+          `Ligado: ${name} vê quantos dias seguidos estudou. Falhar um dia não tira nada.`,
+          `Desligado: ${name} não vê quantos dias seguidos estudou.`,
+        )}
+        <LinhaDaChave
+          titulo="Aparecer no ranking"
+          label={`Deixar ${name} aparecer no ranking`}
+          frase={`${
+            ranking
+              ? `Ligado: o apelido de ${name} aparece no ranking do mês e na liga da semana da faixa.`
+              : `Desligado: ${name} sai da lista das outras crianças, e o XP continua contando.`
+          }${
+            controls.ranking === null
+              ? ' Enquanto você não escolher, vale o padrão pela idade: desligada até os 6 anos e ligada a partir dos 7.'
+              : ''
+          }`}
+          on={ranking}
+          disabled={ocupado}
+          onChange={(on) =>
+            void chaves.mudarChave(
+              'ranking',
+              on,
+              on ? `${name} aparece no ranking.` : `${name} não aparece mais no ranking.`,
+              'limites-conversas',
+            )
+          }
+        />
+        {chave(
+          'clube',
+          'Clube dos Criadores',
+          `Deixar ${name} participar do Clube dos Criadores`,
+          `Ligado: ${name} lê e reage às criações de outras crianças.`,
+          `Desligado: ${name} não vê o Clube nem escreve nele. O que já escreveu continua lá.`,
+        )}
+      </CartaoDasChaves>
+      <CartaoDasChaves
+        id="limites-oficinas"
+        aviso={chaves.aviso}
+        titulo="Oficinas ao vivo"
+        parte="aprender"
+      >
+        {chave(
+          'liveVoice',
+          'Falar no microfone',
+          `Deixar ${name} falar no microfone nas oficinas`,
+          `Ligado: a professora pode dar a vez de falar a ${name}.`,
+          `Desligado: o microfone de ${name} fica trancado na sala.`,
+          true,
+        )}
+        {chave(
+          'liveChat',
+          'Escrever no chat',
+          `Deixar ${name} escrever no chat das oficinas`,
+          `Ligado: ${name} pode escrever para a turma.`,
+          `Desligado: ${name} lê o chat da turma, mas não envia mensagens.`,
+        )}
+      </CartaoDasChaves>
+      <CartaoDasChaves id="limites-criar" aviso={chaves.aviso} titulo="Criar e jogar" parte="criar">
+        {chave(
+          'recordedVoices',
+          'Gravar a própria voz nos projetos',
+          `Deixar ${name} gravar a própria voz nos projetos`,
+          `Ligado: as falas ficam só no projeto de ${name}.`,
+          `Desligado: ${name} não grava falas para os personagens.`,
+          true,
+        )}
+        {multiplayer ? (
+          <>
+            {chave(
+              'multiplayerParticipate',
+              'Entrar em salas de jogo de outras pessoas',
+              `Deixar ${name} entrar em salas de jogo de outras pessoas`,
+              'Ligado: só com convite, e a conversa é só com reações prontas.',
+              'Desligado.',
+            )}
+            {chave(
+              'multiplayerHost',
+              'Abrir salas com os jogos que criou',
+              `Deixar ${name} abrir salas com os jogos que criou`,
+              'Ligado: até 4 pessoas por sala.',
+              'Desligado. Ligado, até 4 pessoas por sala.',
+            )}
+          </>
+        ) : null}
+      </CartaoDasChaves>
+    </>
+  )
+}
+
+/** O cartão de cada chave: o aviso "salvo, com Desfazer" aparece no cartão que mudou. */
+const CARTAO_DA_CHAVE: Partial<Record<keyof ParentControls, string>> = {
+  liveVoice: 'limites-oficinas',
+  liveChat: 'limites-oficinas',
+  recordedVoices: 'limites-criar',
+  multiplayerParticipate: 'limites-criar',
+  multiplayerHost: 'limites-criar',
+}
+
+const ICONE_DA_PARTE = { comunidade: MessageCircle, aprender: Video, criar: Sparkles } as const
+
+function CartaoDasChaves({
+  id,
+  titulo,
+  parte,
+  aviso,
+  children,
+}: {
+  id: string
+  titulo: string
+  parte: keyof typeof ICONE_DA_PARTE
+  aviso: Chaves['aviso']
+  children: ReactNode
+}) {
+  const Icone = ICONE_DA_PARTE[parte]
+  return (
+    <section
+      aria-labelledby={id}
+      className="sz-card flex min-w-0 flex-col px-5 pt-5 pb-1.5 max-md:px-4"
+    >
+      <div className="mb-1 flex items-center gap-2.5">
+        <span className={cn('sz-ico', `sz-parte-${parte}`)}>
+          <Icone aria-hidden />
         </span>
-        <span className="mt-1 block text-muted-foreground">{hint}</span>
-      </span>
-      <span className="relative mt-0.5 inline-flex shrink-0">
-        <input
-          type="checkbox"
-          role="switch"
-          aria-checked={on}
-          checked={on}
-          disabled={busy}
-          onChange={(event) => onChange(event.target.checked)}
-          className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0"
-        />
-        <span
-          aria-hidden="true"
-          className="h-7 w-12 rounded-full bg-muted transition-colors peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-2 peer-disabled:opacity-60"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute top-1 left-1 size-5 rounded-full bg-card shadow transition-transform peer-checked:translate-x-5"
-        />
-      </span>
-    </label>
+        <h2 id={id} className="sz-h3">
+          {titulo}
+        </h2>
+      </div>
+      {children}
+      <SalvoComDesfazer controle={aviso} onde={id} className="mb-3.5" />
+    </section>
   )
 }
 

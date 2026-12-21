@@ -41,7 +41,7 @@ export function CommunityAgreementPanel({
         <p role="status" className="m-0 text-sm">
           Não foi possível conferir seu aceite agora. Você pode continuar lendo e denunciar.
         </p>
-        <button type="button" className="sz-btn-quiet sz-btn-sm" onClick={onRetry}>
+        <button type="button" className="sz-btn-quiet self-start" onClick={onRetry}>
           Tentar novamente
         </button>
       </div>
@@ -64,7 +64,7 @@ export function CommunityAgreementPanel({
       </label>
       <button
         type="button"
-        className="sz-btn sz-btn-sm"
+        className="sz-btn self-start"
         disabled={!checked || phase === 'accepting'}
         onClick={onAccept}
       >

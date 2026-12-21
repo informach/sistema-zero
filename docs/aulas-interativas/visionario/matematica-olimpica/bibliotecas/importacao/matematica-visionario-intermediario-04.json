@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-visionario-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-visionario-intermediario",
     "title": "Matemática · Visionário · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "35 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 03",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 17 · Pistas e garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 04",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 17 · Pistas e garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.gavetas.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 05",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 17 · Pistas e garantias. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -473,7 +473,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 06",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -496,7 +496,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 8 · Sistemas lineares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -626,7 +626,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 07",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -649,7 +649,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 8 · Sistemas lineares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 08",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 8 · Sistemas lineares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -932,7 +932,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.equacao.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 09",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -955,7 +955,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 8 · Sistemas lineares. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1085,7 +1085,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 10",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -1108,7 +1108,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 7 · Potências e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1238,7 +1238,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 11",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -1261,7 +1261,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 7 · Potências e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1391,7 +1391,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 12",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -1414,7 +1414,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 7 · Potências e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1544,7 +1544,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.potencias.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 13",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -1567,7 +1567,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 7 · Potências e raízes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1697,7 +1697,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.angulos.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 14",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -1720,7 +1720,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 27 · Polígonos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1853,7 +1853,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.angulos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 15",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -1876,7 +1876,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 27 · Polígonos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2009,7 +2009,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.angulos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 16",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -2032,7 +2032,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 27 · Polígonos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2165,7 +2165,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.angulos.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 17",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -2188,7 +2188,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 27 · Polígonos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2321,7 +2321,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.pitagoras.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 18",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2344,7 +2344,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2474,7 +2474,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.pitagoras.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 19",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2497,7 +2497,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2627,7 +2627,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.pitagoras.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 20",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2650,7 +2650,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2780,7 +2780,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.pitagoras.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 21",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2803,7 +2803,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2933,7 +2933,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.circulo.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 22",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -2956,7 +2956,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 28 · Arcos e tangentes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3086,7 +3086,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.circulo.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 23",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -3109,7 +3109,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 28 · Arcos e tangentes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3239,7 +3239,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.circulo.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 24",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -3262,7 +3262,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 28 · Arcos e tangentes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3392,7 +3392,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.circulo.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 25",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -3415,7 +3415,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 28 · Arcos e tangentes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3545,7 +3545,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.semelhanca.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 26",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -3568,7 +3568,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3698,7 +3698,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.semelhanca.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 27",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -3721,7 +3721,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3851,7 +3851,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.semelhanca.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 28",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -3874,7 +3874,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4004,7 +4004,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.semelhanca.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 29",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -4027,7 +4027,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4157,7 +4157,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.funcao.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 30",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4180,7 +4180,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 10 · Retas e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4310,7 +4310,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.funcao.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 31",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4333,7 +4333,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 10 · Retas e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4463,7 +4463,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.funcao.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 32",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4486,7 +4486,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 10 · Retas e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4616,7 +4616,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.funcao.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 33",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4639,7 +4639,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 10 · Retas e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4769,7 +4769,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.polinomio.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 34",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -4792,7 +4792,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 12 · Raízes e restos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4922,7 +4922,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.polinomio.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 35",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -4945,7 +4945,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 12 · Raízes e restos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5075,7 +5075,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.polinomio.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 36",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5098,7 +5098,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 12 · Raízes e restos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5228,7 +5228,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.polinomio.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 37",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5251,7 +5251,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 12 · Raízes e restos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

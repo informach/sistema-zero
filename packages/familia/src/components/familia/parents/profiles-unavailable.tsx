@@ -1,9 +1,10 @@
 'use client'
 
-import { comunidadeContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
 import { RefreshCw } from 'lucide-react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { FAMILY_CHILD_HREF, FAMILY_PLANS_HREF } from '@/app/(app)/minha-familia/parent-routes'
 
 /** O cartão de recado de "Minha família", dentro da moldura do app (menu, Conta e Ajuda à mão). */
 function FamilyNotice({
@@ -63,32 +64,26 @@ export function ProfilesUnavailable({
   )
 }
 
-/** Conta válida, mas o acesso atual não libera nenhum perfil de criança. */
-export function ProfilesNotIncluded() {
-  const router = useRouter()
+/** A tela antiga consulta apenas o limite individual. As vagas da família têm outra fonte. */
+export function FamilyProfileAccess() {
   return (
     <FamilyNotice
-      title="Nenhum perfil de criança liberado ainda"
+      title="Adicionar uma criança"
       actions={
         <>
-          <a
-            href={comunidadeContinuarUrl('perfis-nao-incluidos')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sz-btn"
+          <Link
+            href={FAMILY_CHILD_HREF}
+            className="sz-btn max-w-full whitespace-normal py-2.5 wrap-anywhere"
           >
-            Conhecer a Comunidade dos Criadores
-          </a>
-          <button type="button" className="sz-btn-outline" onClick={() => router.refresh()}>
-            <RefreshCw className="size-4" aria-hidden="true" /> Já comprei
-          </button>
+            Ver vagas da família
+          </Link>
+          <Link href={FAMILY_PLANS_HREF} className="sz-btn-outline">
+            Consultar planos
+          </Link>
         </>
       }
     >
-      <p>
-        O seu acesso atual ainda não libera perfis para as crianças. Se você acabou de comprar,
-        toque em "Já comprei".
-      </p>
+      <p>Confira os acessos disponíveis para sua família e escolha qual usar no cadastro.</p>
     </FamilyNotice>
   )
 }

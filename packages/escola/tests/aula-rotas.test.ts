@@ -34,7 +34,10 @@ const LESSON_ROOTS = [
   'v1/classic-shell',
 ]
 /** Fora do Escola: o que o player da aula não chama no Escola (ver o comentário acima). */
+const TRANSCRIPTS = 'api/members/courses/[slug]/lessons/[lessonId]/transcripts/route.ts'
 const LEFT_OUT = [
+  // A leitura da Mesa da família é da área adulta. O player da formação não a chama.
+  TRANSCRIPTS,
   // Publicar no Mural, o jogo publicado e as limpezas S2S da publicação e da moderação.
   'api/studio/publication/route.ts',
   'api/studio/publish/route.ts',
@@ -86,6 +89,13 @@ const familia = LESSON_ROOTS.flatMap((root) => routes(root, FAMILIA)).sort()
 const escola = LESSON_ROOTS.flatMap((root) => routes(root, APP)).sort()
 
 describe('A4: as rotas da aula no Escola', () => {
+  test('a transcrição da Mesa usa o leitor do Família e não abre uma rota no Escola', () => {
+    expect(readFileSync(join(FAMILIA, TRANSCRIPTS), 'utf8')).toContain(
+      'export const { GET } = shell.routes.lessonTranscripts',
+    )
+    expect(existsSync(join(APP, TRANSCRIPTS))).toBe(false)
+  })
+
   test('cada rota de aula do Família existe no Escola com o mesmo atalho, menos as de fora', () => {
     expect(familia.length).toBeGreaterThan(60)
     // Cada rota de fora existe no Família (a lista não envelhece em silêncio).

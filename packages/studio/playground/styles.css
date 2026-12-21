@@ -11,6 +11,7 @@
 /* Chrome compartilhado das ferramentas (tokens --sz-tool-* + receitas do cabeçalho da lista e
    do botão do menu): o kids importa; a ProjectList depende dele desde 07/09/2026. */
 @import "../../ui/src/styles/tool-chrome.css";
+@import "../../ui/src/styles/faixa-faisca.css";
 @import "../src/styles/studio.css";
 
 @source "../src";

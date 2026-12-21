@@ -615,6 +615,9 @@ describe('rota POST /payments/my/subscriptions/:id/pause', () => {
           'x-internal-token': TOKEN,
           'x-auth-user-email': EMAIL,
           'x-auth-user-id': ACTOR,
+          // Mesa da família, lote 6: pausar pede login recente (15 min).
+          'x-auth-regular-session-id': '44444444-4444-4444-8444-444444444444',
+          'x-auth-session-auth-time': String(Math.floor(Date.now() / 1000) - 60),
           'content-type': 'application/json',
           ...extra,
         },

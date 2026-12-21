@@ -9,23 +9,140 @@
       "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Converta prazo e taxa para a mesma unidade.",
+                "hints": [
+                  "No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
+                  "O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
+                  "Identifique a condição necessária para preservar um acréscimo constante."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Quando essa projeção deixa de valer?",
+                  "titulo": "Taxa proporcional",
+                  "consulta": "Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 896", "R$ 96", "1,5%", "R$ 144"],
+                    "alvos": ["Taxa mensal simples", "Juros em 8 meses", "Montante"]
+                  },
+                  "respostas": [
+                    "Quando escrevemos a taxa como decimal.",
+                    "Quando o contrato incorpora juros à base a cada mês.",
+                    "Quando o prazo é contado em meses."
+                  ],
+                  "leituras": [
+                    "Um contrato didático cobra juros simples de 18% ao ano sobre R$ 800 por oito meses. Sem outros custos. Use um ano de doze meses. Destinos. Taxa mensal simples, Juros em 8 meses, Montante. Peças. R$ 896, R$ 96, 1,5%, R$ 144.",
+                    "Opção 1. Quando escrevemos a taxa como decimal. Opção 2. Quando o contrato incorpora juros à base a cada mês. Opção 3. Quando o prazo é contado em meses."
+                  ],
+                  "previsao": {
+                    "pergunta": "Os juros ultrapassam R$ 100?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se o prazo for prorrogado para onze meses com a mesma regra, qual será o montante?",
+                    "unidade": "R$",
+                    "modelo": "Montante simples = capital × (1 + taxa mensal decimal × meses)."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 93200,
+                  "variacao": "Confira a conta. O acréscimo mensal é R$ 12. Some onze acréscimos ao capital.",
+                  "ajuste": "Confira o quadro. No regime simples, divida a taxa anual por doze. A base continua em R$ 800.",
+                  "tente": "Identifique a condição necessária para preservar um acréscimo constante.",
+                  "explanation": "R$ 800 a 1,5% simples por mês geram R$ 96 em oito meses e R$ 132 em onze. Com capitalização, a base seria atualizada a cada mês."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preencha a planilha até o segundo período.",
+                "hints": [
+                  "A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
+                  "Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
+                  "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "Que fórmula pode ser copiada em todas as linhas de B?",
+                  "titulo": "Planilha de crescimento",
+                  "consulta": "Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 660", "R$ 630", "R$ 661,50", "R$ 690"],
+                    "alvos": [
+                      "Fim do período 1, ambas",
+                      "Fim do período 2, A",
+                      "Fim do período 2, B"
+                    ]
+                  },
+                  "respostas": [
+                    "Saldo anterior × 1,05.",
+                    "Saldo anterior + R$ 30.",
+                    "Capital inicial × 0,05."
+                  ],
+                  "leituras": [
+                    "Duas simulações começam em R$ 600 a 5% por período. A usa juros simples e B, compostos. Não há aportes nem custos. Destinos. Fim do período 1, ambas, Fim do período 2, A, Fim do período 2, B. Peças. R$ 660, R$ 630, R$ 661,50, R$ 690.",
+                    "Opção 1. Saldo anterior × 1,05. Opção 2. Saldo anterior + R$ 30. Opção 3. Capital inicial × 0,05."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em qual período B começa a superar A?",
+                    "opcoes": ["Primeiro", "Segundo", "Terceiro"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se B continuar por mais um período, qual será o saldo? Arredonde para centavos apenas no fim.",
+                    "unidade": "R$",
+                    "modelo": "Saldo seguinte = saldo anterior × (1 + taxa decimal)."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 69458,
+                  "variacao": "Confira a conta. Use R$ 661,50 como base. Se a terceira casa for 5, aumente um centavo.",
+                  "ajuste": "Confira o quadro. A soma R$ 30 a cada linha. B multiplica o saldo anterior por 1,05.",
+                  "tente": "Uma fórmula de saldo precisa incluir o saldo anterior e seu rendimento.",
+                  "explanation": "R$ 661,50 vezes 1,05 dão 694,575 reais. Arredondando para centavos, o saldo é R$ 694,58. O crescimento simples chegaria a R$ 690. A diferença vem dos juros incorporados."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +152,7 @@
       "title": "O valor inicial como referência",
       "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +166,7 @@
       "title": "Quando os juros entram na base",
       "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +174,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher entre modelo linear e exponencial e compatibilizar taxas e períodos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

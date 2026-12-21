@@ -1,6 +1,6 @@
 # Compromissos e preços
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Uma parcela faz parte de um compromisso
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a06-p01`
 
-**Na tela:** No "Uma parcela pequena pode caber no mês e ainda formar uma compra cara", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Crédito antecipa um recurso que precisa ser devolvido", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A comparação precisa usar alternativas possíveis: preço, entrada, datas, número de parcelas e custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não existe uma resposta universal de que qualquer dívida seja boa ou ruim", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos somar o compromisso", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Qual é o custo da compra parcelada", desenhe o calendário e separe a tarifa do valor financiado. No "As saídas somam oitocentos e sessenta reais", compare os fluxos lado a lado e identifique as datas de desembolso. No "O que a primeira parcela paga", divida a primeira parcela em juros e amortização e reduza o saldo devedor apenas pela amortização.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma parcela pequena pode caber no mês e ainda formar uma compra cara. Se o preço à vista é trezentos reais e a proposta são seis parcelas de sessenta, o total é trezentos e sessenta. A diferença é sessenta reais. Esse cálculo mostra o custo adicional total, mas não informa sozinho a taxa mensal do financiamento.
+[curious] Qual é o custo da compra parcelada? Coloque na data de hoje a entrada de cento e sessenta reais e a tarifa de vinte. Distribua quatro parcelas de cento e setenta pelos próximos quatro meses.
 
-[engaging, conversational voice] Crédito antecipa um recurso que precisa ser devolvido. A devolução do principal é chamada amortização. Juros remuneram o uso do dinheiro. Tarifas, seguros e outros encargos podem aumentar o custo. Em contratos reais, o custo efetivo total, ou CET, ajuda a comparar o conjunto dos encargos.
+[engaging, conversational voice] As saídas somam oitocentos e sessenta reais. São sessenta a mais que o preço à vista. Essa diferença nominal não informa sozinha a taxa mensal. O custo efetivo total, ou CET, considera as datas e os encargos da operação.
 
-[engaging, conversational voice] Para comparar as propostas, vamos conferir o preço, a entrada, as datas, o número de parcelas e o custo completo. Também precisamos saber se o compromisso cabe no orçamento sem comprometer despesas essenciais. O menor custo total e a menor parcela são critérios diferentes.
-
-[engaging, conversational voice] Para entender uma dívida, vamos olhar o motivo, o custo e o prazo. Finalidade, condições e capacidade de pagamento importam. Na prova, vamos fazer a conta com as condições que o enunciado informa. E promessa de ganho rápido, aposta ou compra por pressão não deve ser tratada como plano seguro para pagar uma obrigação.
-
-[engaging, conversational voice] Vamos somar o compromisso. Um preço à vista é 1000 reais. Outra proposta tem quatro parcelas de 255. O total parcelado é 1020; a diferença nominal é vinte reais. Isso não significa taxa mensal de cinco reais nem de cinco por cento: a taxa depende do fluxo e dos valores financiados.
+[engaging, conversational voice] O que a primeira parcela paga? Calcule juros sobre os seiscentos e quarenta financiados. Retire esses juros da parcela para encontrar a amortização, a parte que reduz a dívida, supondo que não haja outros encargos nessa parcela.
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a06-p02`
 
-**Na tela:** No "Ter mais reais e comprar mais coisas não são sempre a mesma situação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Inflação é o aumento do nível geral de preços num período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Para comparar rendimento e inflação, precisamos do mesmo período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o dinheiro e os preços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O transporte ficou mais barato e a alimentação encareceu", abra uma cesta de quinhentos reais com trezentos para alimentação e duzentos para transporte. No "A alimentação sobe dez por cento", mostre as duas variações em reais e divida o aumento líquido pelo valor de partida. No "Os pesos fazem diferença", contraste as duas composições e identifique o exercício como simulação, sem atribuir o resultado ao IPCA.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Ter mais reais e comprar mais coisas não são sempre a mesma situação. Se uma cesta custava cem reais e passa a cento e dez, agora precisamos de dez reais a mais para comprar essa mesma cesta. O poder de compra de cem reais em relação à cesta diminuiu.
+[curious] O transporte ficou mais barato e a alimentação encareceu. Como saber se a cesta inteira ficou mais cara? Fixe as quantidades e separe os gastos iniciais por categoria.
 
-[engaging, conversational voice] Inflação é o aumento do nível geral de preços num período. Um único produto subir não basta para medir a inflação de toda a economia. Índices acompanham conjuntos de produtos e serviços, com pesos e métodos definidos. O IPCA é calculado pelo IBGE; o IGP-M, pela Fundação Getulio Vargas. Eles não medem exatamente a mesma cesta.
+[engaging, conversational voice] A alimentação sobe dez por cento. São trinta reais a mais. O transporte cai cinco por cento, economizando dez reais. A cesta passa a custar quinhentos e vinte reais, alta de quatro por cento.
 
-[engaging, conversational voice] Uma família pode perceber aumentos diferentes dos do índice porque seu consumo tem outra composição. Na prova, use o índice e o período informados. Não troque uma taxa mensal por uma anual nem suponha que o preço de todos os itens muda igualmente.
-
-[engaging, conversational voice] Para comparar rendimento e inflação, precisamos do mesmo período. Se um investimento cresce dez por cento e os preços sobem dez por cento, o poder de compra bruto fica aproximadamente preservado nesse modelo, antes de custos. O saldo pode crescer e ainda comprar menos. Por isso, precisamos comparar o rendimento com a inflação.
-
-[engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.
+[engaging, conversational voice] Os pesos fazem diferença. O IPCA, calculado pelo IBGE, acompanha preços ao consumidor com uma cesta e uma população de referência. O índice geral não descreve exatamente cada família. Repita a nossa conta com pesos iguais.
 ```

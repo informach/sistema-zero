@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { liveEnrollmentEvidence } from '../src/live'
+import { liveEnrollmentEvidence, liveSessionAttendance } from '../src/live'
 
 const occurrence = (state: 'scheduled' | 'live' | 'ended', admission?: 'admitted' | 'waiting') => ({
   id: `o-${state}`,
@@ -47,4 +47,29 @@ test('esteve no encontro só admitida; partes conduzidas só depois de entrar', 
       occurrence('ended', 'admitted'),
     ]),
   ).toEqual([])
+})
+
+test('"Você esteve": a presença de uma pessoa no encontro, null enquanto não se sabe', () => {
+  const at = (
+    state: 'scheduled' | 'lobby' | 'live' | 'ended' | 'cancelled',
+    admission?: 'admitted' | 'waiting' | 'removed',
+    sessionId = 's1',
+  ) => ({
+    sessionId,
+    state,
+    participants: admission ? [{ learnerId: 'ana', admission } as never] : [],
+  })
+  expect(liveSessionAttendance('ana', 's1', [at('ended', 'admitted')])).toBe(true)
+  expect(liveSessionAttendance('ana', 's1', [at('live', 'admitted')])).toBe(true)
+  expect(liveSessionAttendance('ana', 's1', [at('ended', 'waiting')])).toBe(false)
+  expect(liveSessionAttendance('ana', 's1', [at('ended')])).toBe(false)
+  // Outra pessoa admitida não conta; o encontro que não terminou ainda não diz.
+  expect(liveSessionAttendance('bia', 's1', [at('ended', 'admitted')])).toBe(false)
+  expect(liveSessionAttendance('ana', 's1', [at('scheduled')])).toBeNull()
+  expect(liveSessionAttendance('ana', 's1', [at('lobby', 'admitted')])).toBeNull()
+  expect(liveSessionAttendance('ana', 's1', [at('live')])).toBeNull()
+  expect(liveSessionAttendance('ana', 's1', [at('cancelled')])).toBeNull()
+  // Remarcado: a ocorrência cancelada e a nova; vale a em que esteve. Outro encontro não conta.
+  expect(liveSessionAttendance('ana', 's1', [at('cancelled'), at('ended', 'admitted')])).toBe(true)
+  expect(liveSessionAttendance('ana', 's1', [at('ended', 'admitted', 's2')])).toBeNull()
 })

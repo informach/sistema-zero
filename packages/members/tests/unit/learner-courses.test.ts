@@ -7,12 +7,15 @@ import { LearnerCoursesService } from '../../src/application/learning/learner-co
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from '../../src/application/learning/learning-course-authorization'
 import { LearningOwnIdentityService } from '../../src/application/learning/learning-own-identity.service'
+import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 
-function setup() {
+function setup(
+  parentSchool?: import('../../src/application/access/parent-school').ParentSchoolAccess,
+) {
   const base = Date.parse('2027-01-10T12:00:00Z'),
     creator = randomUUID(),
     authorizer = randomUUID(),
@@ -43,6 +46,7 @@ function setup() {
     expireInFacts: false,
     teamAccess: false,
   }
+  const manual: GrantEvidence[] = []
   const clock = () => new Date(state.now)
   const course = (slug: string): Course => ({
     id: randomUUID(),
@@ -158,6 +162,15 @@ function setup() {
       },
     },
     recorded = new LearnerLegacyRecordedAccessService({
+      positive: {
+        inventory: { profileEvidence: async () => manual },
+        rights: { evidence: async () => manual },
+        decisions: {
+          decide: async () => {
+            throw Error('Decisão de aula fora da coleção')
+          },
+        },
+      },
       clock,
       courses: catalogue,
       entitlements: {
@@ -207,6 +220,7 @@ function setup() {
     })
   let factsContext: LearningStorageContext | null = null
   const service = new LearnerCoursesService({
+    parentSchool,
     clock,
     own,
     recorded,
@@ -249,6 +263,7 @@ function setup() {
     profileId,
     sessionId,
     grants,
+    manual,
     courses,
     grant,
     request,
@@ -402,4 +417,68 @@ test('lote FC1: a coleção da criança confere o registro do perfil na conta cr
   const view = await f.service.list(f.request, 'kids')
   expect(view.viewMode).toBe('study')
   for (const course of view.courses) expect('curriculum' in course).toBe(false)
+})
+
+test('coleção antiga soma licença pessoal e matrícula paga sem expor o curso dos pais ou duplicar a compra', async () => {
+  const f = setup()
+  const [paid, extra] = f.courses
+  if (!paid || !extra) throw Error()
+  const parents = { ...extra, id: randomUUID(), slug: 'adultos', learner: 'parents' as const }
+  f.courses.push(parents)
+  f.grants.pop()
+  for (const course of [extra, parents, paid]) {
+    const source = { kind: 'manual' as const, id: randomUUID(), version: 1 }
+    f.manual.push({
+      grant: {
+        id: randomUUID(),
+        source,
+        resource: { kind: 'course', courseId: course.id },
+        beneficiary: { kind: 'profile', profileId: f.profileId },
+        actions: ['read'],
+        startsAt: new Date(f.base - 5000).toISOString(),
+        endsAt: new Date(f.base + 10_000).toISOString(),
+        status: 'active',
+        policyVersion: 'manual-v1',
+      },
+      source: { ...source, state: 'confirmed' },
+      allocation: null,
+    })
+  }
+  const list = () => f.service.list(f.request, 'kids')
+  const { courses } = await list()
+  expect(courses.map((c) => c.courseSlug)).toEqual([paid.slug, extra.slug])
+  expect(courses[0]).not.toMatchObject({ accessReason: 'profile-license' })
+  expect(courses[1]).toMatchObject({ accessReason: 'profile-license' })
+  expect(f.state.entitlementCalls).toEqual([f.owner, f.owner])
+  f.manual.splice(0)
+  expect((await list()).courses.map((c) => c.courseSlug)).toEqual([paid.slug])
+})
+
+test('Escola de Pais soma cursos publicados durante o plano e mantém a compra avulsa quando acaba', async () => {
+  let signed = true
+  const f = setup(async () =>
+    signed ? { endsAt: f.base + 86400000, validUntil: f.base + 1000 } : null,
+  )
+  const accountId = randomUUID()
+  for (const course of f.courses) course.learner = 'parents'
+  const first = f.courses[0]
+  if (!first) throw Error('Curso ausente.')
+  f.grants.push(f.grant(accountId, first))
+  const request: LearningCourseRequest = {
+    actor: {
+      accountId,
+      userId: accountId,
+      regularSessionId: f.sessionId,
+      sessionExpiresAt: new Date(f.base + 3600000).toISOString(),
+      privileged: false,
+    },
+    storage: { resolve: async () => ({ kind: 'adult_account', accountId }) },
+  }
+  const list = async () =>
+    (await f.service.list(request, 'kids', 'parents')).courses.map((c) => c.courseSlug)
+  expect(await list()).toHaveLength(2)
+  f.courses.push({ ...first, id: randomUUID(), slug: 'curso-publicado-depois' })
+  expect(await list()).toHaveLength(3)
+  signed = false
+  expect(await list()).toEqual([first.slug])
 })

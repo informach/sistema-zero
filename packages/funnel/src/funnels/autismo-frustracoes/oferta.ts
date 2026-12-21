@@ -26,7 +26,9 @@ export function cursoAutismoVenda(
   const P = CURSO_PAIS_AUTISMO_PRESENTE
   // "1 ano"/"1 mês" pedem "contado"; "6 meses", "contados".
   const contado = prazo && /^1 /.test(prazo) ? 'contado' : 'contados'
-  const naConta = prazo ? `o curso fica na sua conta por ${prazo}` : 'o curso fica na sua conta'
+  const naConta = prazo
+    ? `o curso fica na sua conta por ${prazo}`
+    : 'a compra avulsa garante acesso permanente ao curso'
   return {
     ...P,
     seoTitle: `${CURSO_PAIS_AUTISMO_TITULO}: curso para pais | Sistema Zero`,
@@ -55,13 +57,13 @@ export function cursoAutismoVenda(
               ...item,
               resposta: prazo
                 ? `Por ${prazo}, ${contado} da aprovação do pagamento. Nesse tempo, você pode rever as aulas e consultar a apostila sempre que quiser.`
-                : item.resposta,
+                : 'A compra avulsa dá acesso permanente. Com o plano mensal ou anual, o catálogo fica disponível enquanto a assinatura estiver ativa.',
             }
           if (item.pergunta === 'Já tenho conta no Sistema Zero. Preciso de outra?')
             return {
               ...item,
               resposta:
-                'Use na compra o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na prateleira Para pais.',
+                'Use na compra o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na Escola de Pais.',
             }
           return item
         }),
@@ -69,7 +71,7 @@ export function cursoAutismoVenda(
         {
           pergunta: 'Assino a Comunidade dos Criadores. Preciso comprar o curso?',
           resposta:
-            'Não. A assinatura da Comunidade dos Criadores inclui os cursos para pais. Entre no Sistema Zero Família e abra o curso em Aprender, na prateleira Para pais.',
+            'Não. A assinatura da Comunidade dos Criadores inclui os cursos para pais. Entre no Sistema Zero Família e abra o curso em Aprender, na Escola de Pais.',
         },
       ],
     },
@@ -79,7 +81,7 @@ export function cursoAutismoVenda(
         item.titulo === 'No Sistema Zero Família'
           ? {
               ...item,
-              texto: `O curso fica no Sistema Zero Família${prazo ? ` por ${prazo}` : ''}, em Aprender, na prateleira Para pais, e termina com o certificado.`,
+              texto: `O curso fica no Sistema Zero Família${prazo ? ` por ${prazo}` : ''}, em Aprender, na Escola de Pais, e termina com o certificado.`,
             }
           : item,
       ),

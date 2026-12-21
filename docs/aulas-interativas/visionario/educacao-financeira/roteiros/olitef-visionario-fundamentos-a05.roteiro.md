@@ -1,6 +1,6 @@
 # O tempo e os juros
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. O valor inicial como referência
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a05-p01`
 
-**Na tela:** No "Juros são uma remuneração pelo uso do dinheiro ao longo do tempo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No regime simples, a base de cálculo é sempre o capital inicial", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A expressão é juros iguais a capital vezes taxa vezes número de períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos acompanhar os períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A taxa é anual e o prazo vem em meses", sublinhe a unidade da taxa e a do prazo em um contrato de exemplo. No "No regime simples, a base permanece fixa", desdobre um ano em doze meses e mostre a parcela de juros sobre o capital inicial. No "Oito meses geram noventa e seis reais de juros", marque capital e montante em alturas distintas e estenda a reta com o mesmo acréscimo mensal.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Juros são uma remuneração pelo uso do dinheiro ao longo do tempo. Quem toma um empréstimo pode pagá-los; quem empresta ou investe pode recebê-los. O valor inicial recebe o nome de capital. O montante é o capital somado aos juros acumulados.
+[curious] A taxa é anual e o prazo vem em meses. Antes de calcular juros, alinhe as unidades e identifique o regime. Os juros remuneram o uso de recursos ao longo do tempo.
 
-[engaging, conversational voice] No regime simples, a base de cálculo é sempre o capital inicial. Vamos usar uma simulação com cem reais a dez por cento por mês. Os juros são dez reais em cada mês. Ao fim do primeiro mês, cento e dez. Ao fim do segundo, cento e vinte. Ao fim do terceiro, cento e trinta. O acréscimo é constante.
+[engaging, conversational voice] No regime simples, a base permanece fixa. Dezoito por cento ao ano correspondem a um e meio por cento por mês. Sobre oitocentos reais, isso gera doze reais a cada mês.
 
-[engaging, conversational voice] A expressão é juros iguais a capital vezes taxa vezes número de períodos. Para obter o montante, somamos o capital. Uma taxa de dez por cento entra na multiplicação como zero vírgula dez. Taxa mensal pede prazo em meses; taxa anual pede prazo em anos, salvo conversão ensinada.
-
-[engaging, conversational voice] Nesta simulação não há depósitos adicionais, pagamentos intermediários, impostos ou tarifas. Se qualquer um deles aparecer, precisamos acompanhar os movimentos. Não basta aplicar uma fórmula e ignorar o que entrou ou saiu. O exemplo serve para entender a regra, não para indicar uma taxa oferecida no mercado.
-
-[engaging, conversational voice] Vamos acompanhar os períodos. Uma aplicação hipotética de 1000 reais rende dez por cento por período em regime simples. Cada período acrescenta 100. Em dois períodos, o total é 1200. O segundo acréscimo não usa um capital novo: a referência continua sendo 1000.
+[engaging, conversational voice] Oito meses geram noventa e seis reais de juros. O montante inclui também os oitocentos do começo. Represente isso numa reta e prolongue o prazo. Essa mesma reta serviria se cada juro passasse a render?
 ```
 
 ## Parte 2. Quando os juros entram na base
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a05-p02`
 
-**Na tela:** No "Nos juros compostos, o saldo de um período passa a ser a base do período seguinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O efeito também pode aumentar dívidas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o que muda em cada período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Comece duas colunas com seiscentos reais", monte uma planilha com período zero e período um, ainda com valores coincidentes. No "Observe a fórmula seguinte", revele as referências de cada célula e a diferença entre seiscentos e sessenta e seiscentos e sessenta e um reais e cinquenta centavos. No "Copie as fórmulas por mais uma linha", arraste as duas fórmulas e diferencie o valor armazenado do valor exibido.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Nos juros compostos, o saldo de um período passa a ser a base do período seguinte. Numa simulação de cem reais a dez por cento ao mês, sem retiradas, o primeiro mês termina com cento e dez. No segundo, dez por cento são calculados sobre cento e dez: onze reais. O saldo passa a cento e vinte e um.
+[curious] Comece duas colunas com seiscentos reais. A cinco por cento por período, ambas chegam a seiscentos e trinta na primeira linha. Como descobrir se o modelo é simples ou composto?
 
-[engaging, conversational voice] Compare com os juros simples: usando o mesmo capital, taxa e dois períodos, o montante simples seria cento e vinte. A diferença de um real aparece porque, no composto, o juro do primeiro período também recebeu juro.
+[engaging, conversational voice] Observe a fórmula seguinte. Na primeira coluna acrescente sempre trinta reais. Na segunda multiplique o saldo anterior por um vírgula zero cinco. Na segunda linha, os juros incorporados já produzem mais um real e cinquenta centavos.
 
-[engaging, conversational voice] Podemos registrar mês a mês ou escrever montante igual a capital multiplicado pelo fator um mais a taxa, elevado ao número de períodos. A potência representa a repetição da multiplicação. Antes da fórmula, confira se entende qual número é atualizado.
-
-[engaging, conversational voice] O efeito também pode aumentar dívidas. Não é uma promessa de enriquecimento: depende da taxa, do tempo, das condições e dos riscos. E guardar dez reais novos a cada mês é um aporte, não um juro. Quando há aportes, cada depósito começa a render em sua própria data. Uma tabela de movimentos evita atribuir o mesmo tempo de rendimento a todos.
-
-[engaging, conversational voice] Se o saldo final é duzentos e quarenta e dois após dois períodos de dez por cento, o capital é duzentos e quarenta e dois dividido por um vírgula vinte e um: duzentos. O caminho inverso usa a mesma regra, não uma subtração arbitrária.
-
-[engaging, conversational voice] Confira o que muda em cada período. Com os mesmos 1000 reais e dez por cento por período, o primeiro saldo é 1100. O segundo é 1210. O acréscimo do segundo período é 110. Para explicar a diferença, apontamos o saldo que serviu de base em cada linha, em vez de apenas repetir o nome do regime.
+[engaging, conversational voice] Copie as fórmulas por mais uma linha. Uma sequência soma uma constante. A outra cresce por um fator constante, de forma exponencial. Preserve as casas decimais e arredonde para centavos só no final.
 ```

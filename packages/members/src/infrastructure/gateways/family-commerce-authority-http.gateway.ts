@@ -5,7 +5,10 @@ import {
   FamilyCommerceAuthorityResultSchema,
 } from '@sistemazero/core/family-identity'
 import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
-import type { FamilyCommerceAuthorityReader } from '../../domain/ports/family-commerce-authority.port'
+import type {
+  AdultCommunityAuthority,
+  FamilyCommerceAuthorityReader,
+} from '../../domain/ports/family-commerce-authority.port'
 
 /** Auth privado; não entrega identidade de navegador nem guarda credenciais no resultado. */
 export function createFamilyCommerceAuthorityHttpGateway(options: {
@@ -13,7 +16,7 @@ export function createFamilyCommerceAuthorityHttpGateway(options: {
   internalToken: string
   clock: () => Date
   fetchImpl?: (input: string | URL, init?: RequestInit) => Promise<Response>
-}): FamilyCommerceAuthorityReader {
+}): FamilyCommerceAuthorityReader & AdultCommunityAuthority {
   const read = async (input: FamilyCommerceAuthorityRequest) => {
     const request = FamilyCommerceAuthorityRequestSchema.parse(input),
       startedAt = options.clock()
@@ -35,7 +38,9 @@ export function createFamilyCommerceAuthorityHttpGateway(options: {
       if (response.status !== 200) throw new Error('Autoridade indisponível.')
       const result = FamilyCommerceAuthorityResultSchema.parse(await response.json())
       if (
-        (result.op !== 'checkout_scope' && result.op !== 'selection_scope') ||
+        (result.op !== 'adult_community_scope' &&
+          result.op !== 'checkout_scope' &&
+          result.op !== 'selection_scope') ||
         !isCurrentFamilyCommerceProof(result, startedAt, options.clock()) ||
         result.accountId !== ('accountId' in request ? request.accountId : undefined)
       )
@@ -46,6 +51,11 @@ export function createFamilyCommerceAuthorityHttpGateway(options: {
     }
   }
   return {
+    async adultCommunityScope(accountId) {
+      const value = await read({ op: 'adult_community_scope', accountId })
+      if (value.op !== 'adult_community_scope') throw new ParentAuthorityUnavailableError()
+      return value
+    },
     async checkoutScope(accountId, familyId) {
       const value = await read({
         op: 'checkout_scope',

@@ -16,7 +16,7 @@ import {
   cohortRecordHasCurrentLifecycle,
 } from '../../../domain/gamification/current-cohort'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
-import { weeklyPeriodKey } from '../../../domain/gamification/missions'
+import { monthBoundsUtc, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { QualifiedCohortRead } from '../../../domain/ports/gamification-cohort.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
@@ -83,6 +83,33 @@ export async function captureGamificationCohortOn(
     let rows: PhysicalRow[]
     if (scope.kind === 'ranking') {
       const { xpAfterSnapshot, snapshotXp } = rankingXpSourceOn(tx, scope.audience, xpSnapshot)
+      const month = monthBoundsUtc(scope.monthKey)
+      const viewer = window.viewer.identity
+      // A população é a do mês e do snapshot do cursor. Nenhum XP de outro mês
+      // entra na seleção, mesmo quando o saldo vitalício do perfil é positivo.
+      const scored = sql`exists (
+        select 1 from members.xp_events e
+        where e.user_id=${gamificationProfiles.userId} and e.audience=${scope.audience}
+          and e.created_at>=${month.from.toISOString()}::timestamptz
+          and e.created_at<${month.to.toISOString()}::timestamptz
+          and pg_visible_in_snapshot(e.transaction_id,${xpSnapshot}::pg_snapshot)
+        having sum(e.amount)>0)`
+      // Uma linha histórica de outro perfil ainda sem classificação não é
+      // participante. A origem, a geração e o vínculo canônico são requisitos
+      // de entrada. Abaixo, os recibos e a integridade das três provas continuam
+      // obrigatórios. O próprio perfil nunca pode escapar da conferência.
+      const classifiedPeer =
+        viewer.kind === 'learner_profile'
+          ? sql`(
+        ${gamificationProfiles.userId}=${viewer.profileId}::uuid or (
+          exists (select 1 from members.subject_domain_origins d where d.subject_kind='learner_profile'
+            and d.subject_id=${gamificationProfiles.userId} and d.domain='gamification')
+          and exists (select 1 from members.creation_subject_generations g
+            where g.subject_kind='learner_profile' and g.subject_id=${gamificationProfiles.userId})
+          and exists (select 1 from members.canonical_learner_profiles p
+            where p.profile_id=${gamificationProfiles.userId} and p.deleted_at is null)
+        ))`
+          : undefined
       const query = tx
         .select({
           userId: gamificationProfiles.userId,
@@ -101,6 +128,8 @@ export async function captureGamificationCohortOn(
             eq(gamificationProfiles.audience, scope.audience),
             eq(gamificationProfiles.privileged, false),
             gt(snapshotXp, 0),
+            scored,
+            classifiedPeer,
             scope.audience === 'kids'
               ? sql`${gamificationProfiles.userId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking}=false)`
               : undefined,
@@ -320,22 +349,30 @@ export async function withQualifiedGamificationCohortOn<T>(
   }
   const allocated = new Set<string>()
   if (original.scope.audience === 'kids') {
-    const targets = [
-      ...new Set([
-        ...evidence.records.flatMap((record) =>
-          recordIsCurrent(record) &&
-          record.result.state === 'observed' &&
-          record.result.financialOrigin.state === 'known' &&
-          record.result.financialOrigin.accountId === null &&
-          record.target.identity.kind === 'learner_profile'
-            ? [record.target.identity.profileId]
-            : [],
-        ),
-        ...(viewer.identity.kind === 'learner_profile' && viewer.financialOrigin.accountId === null
-          ? [viewer.identity.profileId]
-          : []),
-      ]),
-    ]
+    // Uma conta antiga pode coexistir com uma vaga do pacote novo. Para esses
+    // perfis a compra precisa pertencer à família atual e estar alocada ao perfil.
+    const targetsByFamily = new Map<string, string | null>()
+    for (const record of evidence.records) {
+      if (
+        !recordIsCurrent(record) ||
+        record.result.state !== 'observed' ||
+        record.target.identity.kind !== 'learner_profile'
+      )
+        continue
+      const origin = record.result.financialOrigin
+      if (origin.state !== 'known') continue
+      const id = record.target.identity.profileId
+      if (origin.accountId === null) targetsByFamily.set(id, null)
+      else if (origin.kind === 'family_legacy' && !eligible.has(origin.accountId))
+        targetsByFamily.set(id, origin.familyId)
+    }
+    if (viewer.identity.kind === 'learner_profile') {
+      const { accountId, familyId } = viewer.financialOrigin
+      if (accountId === null) targetsByFamily.set(viewer.identity.profileId, null)
+      else if (familyId && !eligible.has(accountId))
+        targetsByFamily.set(viewer.identity.profileId, familyId)
+    }
+    const targets = [...targetsByFamily.keys()]
     for (let start = 0; start < targets.length; start += 200) {
       const grants = await readProfileGrantEvidenceBatchOn(
         tx,
@@ -349,12 +386,17 @@ export async function withQualifiedGamificationCohortOn<T>(
           resource: { kind: 'digital_catalog' as const, audience: 'family' as const },
           action: 'read' as const,
         }
+        const familyId = targetsByFamily.get(id)
+        if (familyId === undefined) return window.fail()
         const coverage = licenseCoverage(
           selection,
-          inventory.filter(
-            (item) =>
-              ['purchase', 'scholarship', 'manual'].includes(item.grant.source.kind) &&
-              item.grant.beneficiary.kind !== 'institution',
+          inventory.filter((item) =>
+            familyId === null
+              ? ['purchase', 'scholarship', 'manual'].includes(item.grant.source.kind) &&
+                item.grant.beneficiary.kind !== 'institution'
+              : item.grant.source.kind === 'purchase' &&
+                item.grant.beneficiary.kind === 'family' &&
+                item.grant.beneficiary.familyId === familyId,
           ),
           new Date(window.assertCurrent()),
         )

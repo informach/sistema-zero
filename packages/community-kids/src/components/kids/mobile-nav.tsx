@@ -30,6 +30,7 @@ import {
 } from './nav'
 import { RecadosBell } from './recados-bell'
 import { StreakWidget } from './streak-widget'
+import { useNavigationFocus } from './use-navigation-focus'
 import { UserMenu } from './user-menu'
 
 /**
@@ -57,11 +58,17 @@ export function MobileTopbar({
   presentationBand?: AgeBand | null
 }) {
   const pathname = usePathname()
+  const { galleryNav } = useNavigationFocus()
   return (
     <LessonMobileTopbar
-      until={bandTabletBar(presentationBand, pathname) ? 'lg' : 'md'}
+      until={bandTabletBar(presentationBand, pathname, galleryNav) ? 'lg' : 'md'}
       brand={
-        <Link href="/" aria-label="Início" className="flex shrink-0 items-center" prefetch={false}>
+        <Link
+          href="/"
+          aria-label="Início"
+          className="flex min-w-0 flex-1 items-center"
+          prefetch={false}
+        >
           <KidsLogo fundo="escuro" />
         </Link>
       }
@@ -192,7 +199,8 @@ export function MobileTabbar({
   // `useModalA11y` continuaria com o foco preso e a rolagem travada, e a criança ficaria
   // com a página morta sem ver o que a prendeu. Não é caso de laboratório: tablet de
   // 768x1024 cruza esse limiar só de girar.
-  const tabletBar = bandTabletBar(presentationBand, pathname)
+  const { galleryNav } = useNavigationFocus()
+  const tabletBar = bandTabletBar(presentationBand, pathname, galleryNav)
   useEffect(() => {
     const mq = window.matchMedia(tabletBar ? '(min-width: 1024px)' : '(min-width: 768px)')
     const fechar = () => {

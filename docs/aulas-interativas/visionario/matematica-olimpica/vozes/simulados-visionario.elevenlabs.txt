@@ -1,0 +1,645 @@
+[warm, playful voice] Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.
+
+[warm, clear voice] Na figura: Um vídeo de 2 minutos com 150 MB, e 40 horas de vídeo em GB a descobrir; 1 GB vale 1000 MB.
+
+[warm, clear voice, reading options slowly] A, 360 GB. B, 6 GB. C, 180 GB. D, 3 GB. E, 180 000 GB.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 10 GB; 10 a 1000 GB; mais de 1000 GB.
+
+[warm, playful voice] Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?
+
+[warm, clear voice] Na figura: Dois planos: A soma 300 usuários por mês; B cresce 20% ao mês sobre o total. Hoje são 1000 usuários.
+
+[warm, clear voice, reading options slowly] A, 1728. B, 1600. C, 1440. D, 1900. E, 2074.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1500; 1500 a 2000; mais de 2000.
+
+[warm, playful voice] Cinco pessoas ganham 2, 2, 3, 3 e 20 mil reais. Quanto a média passa da mediana?
+
+[warm, clear voice] Na figura: Cinco colunas de salários: 2, 2, 3, 3 e 20 mil reais; a última é muito mais alta.
+
+[warm, clear voice, reading options slowly] A, nada: são iguais. B, 4 mil reais. C, 6 mil reais. D, 3 mil reais. E, 17 mil reais.
+
+[warm, clear voice] Antes da conta: quanto deve dar? a média é menor; são iguais; a média é maior.
+
+[warm, playful voice] Numa turma, 60% fazem esporte. Destes, 50% tocam um instrumento; dos outros, 25%. Sorteando um aluno, qual é a chance de ele tocar?
+
+[warm, clear voice] Na figura: Uma barra dividida em 60% que fazem esporte e 40% que não fazem; metade dos primeiros e um quarto dos outros tocam instrumento.
+
+[warm, clear voice, reading options slowly] A, 75%. B, 40%. C, 37,5%. D, 30%. E, 50%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 25%; 25% a 50%; mais de 50%.
+
+[warm, playful voice] Um terreno triangular tem dois lados de 10 m e 12 m, que formam um ângulo de 30°. Qual é a área do terreno?
+
+[warm, clear voice] Na figura: Um triângulo com lados de 10 e 12 metros e um ângulo de 30 graus entre eles.
+
+[warm, clear voice, reading options slowly] A, 60 m². B, 120 m². C, cerca de 52 m². D, 11 m². E, 30 m².
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 50 m²; 50 a 100 m²; mais de 100 m².
+
+[warm, playful voice] Uma senha tem 4 dígitos diferentes, de 0 a 9, e termina em número par. Quantas senhas assim existem?
+
+[warm, clear voice] Na figura: Quatro casas para dígitos de 0 a 9 sem repetir; a última precisa ser par.
+
+[warm, clear voice, reading options slowly] A, 5040. B, 2520. C, 5000. D, 2296. E, 504.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1000; 1000 a 4000; mais de 4000.
+
+[warm, playful voice] Uma arquibancada tem 20 filas. A 1ª tem 12 lugares e cada fila tem 3 lugares a mais que a anterior. Quantos lugares há ao todo?
+
+[warm, clear voice] Na figura: Filas que crescem: 12 lugares na 1ª, depois 15, 18 e assim por diante, em 20 filas.
+
+[warm, clear voice, reading options slowly] A, 69. B, 1620. C, 840. D, 810. E, 1380.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 500; 500 a 1000; mais de 1000.
+
+[warm, playful voice] Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?
+
+[warm, clear voice] Na figura: Uma reta com os níveis de 1 a 9; os níveis 4 e 7 estão marcados. Cada nível a mais é 10 vezes mais energia.
+
+[warm, clear voice, reading options slowly] A, 1000. B, 3. C, 30. D, 1,75. E, 10 000.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 10; 10 a 100; mais de 100.
+
+[warm, playful voice] Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?
+
+[warm, clear voice] Na figura: Um muro em cima e uma cerca em três lados de um retângulo; os dois lados perpendiculares ao muro medem x.
+
+[warm, clear voice, reading options slowly] A, 100 m². B, cerca de 178 m². C, 200 m². D, 400 m². E, 192 m².
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 150 m²; 150 a 300 m²; mais de 300 m².
+
+[warm, playful voice] Uma escola tem 400 alunos. Qual é o maior número que se pode garantir de alunos fazendo aniversário num mesmo mês?
+
+[warm, clear voice] Na figura: Os doze meses do ano e 400 alunos.
+
+[warm, clear voice, reading options slowly] A, 33. B, 35. C, 2. D, 12. E, 34.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 10; 10 a 50; mais de 50.
+
+[warm, playful voice] Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?
+
+[warm, clear voice] Na figura: Camiseta a 30 reais, boné a 20 reais; 45 peças vendidas e 1150 reais no dia.
+
+[warm, clear voice, reading options slowly] A, 25. B, 22,5. C, 57,5. D, 35. E, 20.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos da metade; metade; mais da metade.
+
+[warm, playful voice] Uma taça em forma de cone tem a mesma base e a mesma altura de um copo cilíndrico de 300 mL. Quantas taças cheias enchem o copo?
+
+[warm, clear voice] Na figura: Uma taça em cone e um copo em cilindro, com a mesma base e a mesma altura; o copo tem 300 mL.
+
+[warm, clear voice, reading options slowly] A, 3. B, 1. C, 2. D, 9. E, 100.
+
+[warm, clear voice] Antes da conta: quanto deve dar? 1 ou 2; 3 a 5; mais de 5.
+
+[warm, playful voice] Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?
+
+[warm, clear voice] Na figura: Um tabuleiro de xadrez 8 por 8 sem dois cantos opostos, e um dominó que cobre duas casas vizinhas.
+
+[warm, clear voice, reading options slowly] A, Sim: são 62 casas, 31 dominós. B, Não: 62 não é múltiplo de 4. C, Não: sobram 32 casas de uma cor e 30 da outra. D, Sim, se os dominós puderem girar. E, Não: 62 é ímpar.
+
+[warm, playful voice] Regra: “se tem convite, então tem senha”. Ana tem senha, Bia não tem convite, Caio não tem senha e Davi tem convite. Quem com certeza tem os dois?
+
+[warm, clear voice] Na figura: A regra “se tem convite, então tem senha” e quatro cartões: Ana tem senha, Bia sem convite, Caio sem senha, Davi tem convite.
+
+[warm, clear voice, reading options slowly] A, Ana e Davi. B, Só a Ana. C, Ninguém. D, Só o Davi. E, Todos, menos o Caio.
+
+[warm, playful voice] Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?
+
+[warm, clear voice] Na figura: Colunas de uma dívida que começa em 1000 reais e cresce 10% ao mês: 1100, 1210, 1331 e assim por diante.
+
+[warm, clear voice, reading options slowly] A, 10. B, 8. C, 7. D, 20. E, 9.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 6; 6 a 12; mais de 12.
+
+[warm, playful voice] Os números 2 e 3 são raízes do polinômio x³ − 6x² + ax + b. Qual é a terceira raiz?
+
+[warm, clear voice] Na figura: O polinômio x ao cubo menos 6 x ao quadrado mais a x mais b, com as raízes 2 e 3 e a terceira a descobrir.
+
+[warm, clear voice, reading options slowly] A, −1. B, 6. C, 5. D, 1. E, −5.
+
+[warm, clear voice] Antes da conta: quanto deve dar? negativa; entre 0 e 5; maior que 5.
+
+[warm, playful voice] Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?
+
+[warm, clear voice] Na figura: Um hexágono regular com os seis vértices marcados.
+
+[warm, clear voice, reading options slowly] A, 1/3. B, 2/5. C, 1/5. D, 3/5. E, 1/6.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1/4; 1/4 a 1/2; mais de 1/2.
+
+[warm, playful voice] Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?
+
+[warm, clear voice] Na figura: Uma malha de 5 por 5 quadradinhos, com dois quadrados maiores destacados.
+
+[warm, clear voice, reading options slowly] A, 25. B, 30. C, 15. D, 225. E, 55.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 30; 30 a 100; mais de 100.
+
+[warm, playful voice] Bruno afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?
+
+[warm, clear voice] Na figura: A frase de Bruno e três testes: n igual a 1, 2 e 3 dão 43, 47 e 53, todos primos.
+
+[warm, clear voice, reading options slowly] A, 40. B, 10. C, 20. D, 30. E, 39.
+
+[warm, playful voice] A altura de uma cadeira de roda-gigante é h(t) = 12 + 10 · sen(πt/15), com t em minutos. Quanto tempo dura uma volta?
+
+[warm, clear voice] Na figura: Uma roda-gigante e a fórmula h de t igual a 12 mais 10 vezes seno de pi t sobre 15, com t em minutos.
+
+[warm, clear voice, reading options slowly] A, 15 minutos. B, 10 minutos. C, 30 minutos. D, 12 minutos. E, cerca de 0,21 minuto.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 20 min; 20 a 60 min; mais de 60 min.
+
+[warm, playful voice] Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.
+
+[warm, clear voice] Na figura: Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.
+
+[warm, clear voice] Item a. No plano B, quanto é a dívida no mês 2?
+
+[warm, clear voice] Item b. Em que mês a dívida do plano B passa a ser maior que a do plano A?
+
+[warm, clear voice] Item c. Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?
+
+[warm, clear voice] No item c, responda em três partes: O que eu afirmo; Um caso que a contraria; Onde ela acerta.
+
+[warm, playful voice] Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.
+
+[warm, clear voice] Na figura: Uma grade de ruas com 4 quarteirões na largura e 3 na altura. A fica no canto de baixo, à esquerda; B, no canto de cima, à direita. O cruzamento P, a 2 quarteirões à direita de A e 1 acima, tem um X: está fechado. Ao lado, setas para a direita e para cima.
+
+[warm, clear voice] Item a. Se P estivesse aberto, quantos caminhos haveria de A a B?
+
+[warm, clear voice] Item b. Com P fechado, quantos caminhos há de A a B?
+
+[warm, clear voice] Item c. Numa grade de m por n quarteirões, quantos caminhos há de A a B? Explique por quê.
+
+[warm, clear voice] No item c, responda em três partes: A minha conta; Por que ela vale; Como conferi.
+
+[warm, playful voice] Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.
+
+[warm, clear voice] Na figura: À esquerda, quatro quadrados se encontram num canto, marcado com um ponto. No meio, um hexágono regular solto, com um ângulo marcado com um ponto de interrogação. À direita, um pentágono regular solto, também com um ângulo marcado com um ponto de interrogação.
+
+[warm, clear voice] Item a. Quanto mede cada ângulo interno de um hexágono regular?
+
+[warm, clear voice] Item b. Noutro piso, cada canto junta um quadrado e dois polígonos regulares iguais. Quantos lados tem cada um?
+
+[warm, clear voice] Item c. Por que não dá para cobrir um piso só com pentágonos regulares?
+
+[warm, clear voice] No item c, responda em três partes: O que eu afirmo; Por quê; Como conferi.
+
+[warm, playful voice] Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.
+
+[warm, clear voice] Na figura: Dois gráficos de pontos, cada um com as notas de 0 a 10, e um ponto por aluno. Turma A: duas notas 6, quatro notas 7 e duas notas 8. Turma B: três notas 3, três notas 9 e duas notas 10.
+
+[warm, clear voice] Item a. Qual é a média das notas da turma B?
+
+[warm, clear voice] Item b. Na turma B, em média, a quantos pontos cada nota fica da média da turma?
+
+[warm, clear voice] Item c. A média basta para comparar as duas turmas? Explique o que ela mostra e o que esconde.
+
+[warm, clear voice] No item c, responda em três partes: O que a média mostra; O que ela esconde; O que eu usaria junto.
+
+[warm, playful voice] Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.
+
+[warm, clear voice] Na figura: Colunas das visualizações nos dias 0, 1 e 2: 100, 200 e 400. A coluna do dia 3 está em branco, tracejada, com um ponto de interrogação. Embaixo, a legenda: pelo modelo, cada dia dobra.
+
+[warm, clear voice] Item a. Pelo modelo, quantas visualizações o vídeo terá no dia 3?
+
+[warm, clear voice] Item b. Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?
+
+[warm, clear voice] Item c. Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.
+
+[warm, clear voice] No item c, responda em três partes: O que o modelo prevê; Por que deixa de valer; O que eu mudaria.
+
+[warm, playful voice] Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.
+
+[warm, clear voice] Na figura: Em cima, 5 moedas em fila, todas em cara (azuis). Uma chave marca 3 moedas seguidas, da 2ª à 4ª: uma jogada. Embaixo, a mesma fila depois dessa jogada: a 1ª e a 5ª em cara, da 2ª à 4ª em coroa (brancas). Uma legenda mostra a cara azul e a coroa branca.
+
+[warm, clear voice] Item a. Com 5 moedas, depois de 2 jogadas, qual é o maior número possível de coroas?
+
+[warm, clear voice] Item b. Com 6 moedas, jogando à vontade, quantas filas diferentes de caras e coroas dá para obter, contando a do começo?
+
+[warm, clear voice] Item c. Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.
+
+[warm, clear voice] No item c, responda em três partes: O contraexemplo; O que não muda; A minha conjectura.
+
+[warm, playful voice] Uma ciclista pedala a 18 km/h, sempre na mesma velocidade. Quantos metros ela percorre em 1 minuto?
+
+[warm, clear voice] Na figura: Uma ciclista com o velocímetro marcando 18 km/h e um relógio marcando 1 minuto. A distância em metros está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 5 m. B, 1 080 m. C, 300 m. D, 0,3 m. E, 18 000 m.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 50 m; de 50 a 1 000 m; mais de 1 000 m.
+
+[warm, playful voice] Numa planilha, a coluna B calcula P(x) = x² + 4x − 1, com x na coluna A. Que valor aparece em B quando A tem −3?
+
+[warm, clear voice] Na figura: Uma planilha com a coluna A, do x, e a coluna B, de P(x) = x² + 4x − 1. Na linha 2, a coluna A tem −3 e a coluna B está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, −4. B, −22. C, 20. D, −19. E, 2.
+
+[warm, clear voice] Antes da conta: quanto deve dar? negativo; de 0 a 10; mais de 10.
+
+[warm, playful voice] A taxa de aprovação de uma escola passou de 40% para 50%. Em quantos por cento a taxa aumentou?
+
+[warm, clear voice] Na figura: Duas barras: a taxa de aprovação de antes, 40%, e a de depois, 50%. O aumento em por cento está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 10%. B, 20%. C, 125%. D, 25%. E, 0,25%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 15%; de 15% a 50%; mais de 50%.
+
+[warm, playful voice] Um patinete de aluguel cobra R$ 4 para desbloquear e R$ 0,50 por minuto. Com R$ 19, quantos minutos, no máximo, dá para andar?
+
+[warm, clear voice] Na figura: Um patinete e a placa de preços: desbloqueio R$ 4 e cada minuto R$ 0,50. Ao lado, R$ 19 e a pergunta de quantos minutos.
+
+[warm, clear voice, reading options slowly] A, 38 min. B, 30 min. C, 46 min. D, 15 min. E, 7,5 min.
+
+[warm, playful voice] Um prêmio de R$ 9 000 é dividido entre três jogadores. Ana recebe o dobro de Bia, e Caio recebe R$ 600 a mais que Bia. Quanto recebe Bia?
+
+[warm, clear voice] Na figura: Três barras: Bia com uma parte, Ana com duas partes iguais à de Bia e Caio com uma parte e mais R$ 600. As três juntas dão R$ 9 000.
+
+[warm, clear voice, reading options slowly] A, R$ 2 250. B, R$ 3 000. C, R$ 2 400. D, R$ 4 200. E, R$ 2 100.
+
+[warm, playful voice] A média de Lia em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?
+
+[warm, clear voice] Na figura: Quatro provas com a média 7 marcada embaixo e uma quinta prova com um ponto de interrogação. Embaixo, a média que se quer: 7,4.
+
+[warm, clear voice, reading options slowly] A, 7,8. B, 9. C, 8,6. D, 37. E, 1,6.
+
+[warm, clear voice] Antes da conta: quanto deve dar? até 7,4; de 7,5 a 8,5; mais de 8,5.
+
+[warm, playful voice] Numa progressão aritmética, o 3º termo é 17 e o 8º termo é 42. Qual é o 20º termo?
+
+[warm, clear voice] Na figura: Uma fila de casas numeradas de 1 a 8: a 3ª tem 17 e a 8ª tem 42; as outras estão vazias. Depois, reticências e a casa 20, com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 105. B, 97. C, 142. D, 102. E, 100.
+
+[warm, playful voice] Sorteia-se um número inteiro de 1 a 50. Qual é a chance de ele ser múltiplo de 3 ou de 5?
+
+[warm, clear voice] Na figura: Uma tabela com os números de 1 a 50, em 5 linhas de 10, sem nenhum destacado. A pergunta: múltiplo de 3 ou de 5?
+
+[warm, clear voice, reading options slowly] A, 46%. B, 52%. C, 6%. D, 32%. E, 54%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 25%; de 25% a 50%; mais de 50%.
+
+[warm, playful voice] Cada ângulo interno de um polígono regular mede 150°. Quantos lados tem esse polígono?
+
+[warm, clear voice] Na figura: Três lados seguidos de um polígono regular, com o ângulo interno de 150° marcado entre dois deles. O resto do polígono está tracejado e apagado.
+
+[warm, clear voice, reading options slowly] A, 6. B, 30. C, 5. D, 2,4. E, 12.
+
+[warm, playful voice] A luz percorre 3 × 10⁸ m por segundo. O Sol está a 1,5 × 10¹¹ m da Terra. Quanto tempo a luz do Sol leva para chegar aqui?
+
+[warm, clear voice] Na figura: O Sol à esquerda e a Terra à direita, fora de escala, com a distância de 1,5 × 10¹¹ m entre eles. Embaixo, a velocidade da luz, 3 × 10⁸ m/s, e o tempo com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 8,3 s. B, 5 000 s. C, 500 s. D, 2 × 10⁻³ s. E, 4,5 × 10¹⁹ s.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1 minuto; de 1 minuto a 1 hora; mais de 1 hora.
+
+[warm, playful voice] Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. Por quanto foi multiplicada a área da foto?
+
+[warm, clear voice] Na figura: Uma foto pequena de 10 cm por 15 cm e, ao lado, a ampliada, com o lado de 25 cm marcado e o outro lado com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 6,25. B, 2,5. C, 5. D, 15,625. E, 0,16.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 3 vezes; de 3 a 10 vezes; mais de 10 vezes.
+
+[warm, playful voice] Uma rampa reta vence 1,5 m de altura e faz 30° com o chão. Qual é o comprimento da rampa? Use sen 30° = 0,5 e cos 30° ≈ 0,87.
+
+[warm, clear voice] Na figura: Um triângulo retângulo: o chão embaixo, a altura de 1,5 m à direita e a rampa inclinada, com o ângulo de 30° junto ao chão. O comprimento da rampa está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 0,75 m. B, cerca de 2,6 m. C, 45 m. D, cerca de 1,7 m. E, 3 m.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1,5 m; de 1,5 a 4 m; mais de 4 m.
+
+[warm, playful voice] Uma bola cai de 256 cm de altura. Em cada quique, ela sobe 3/4 da altura anterior. Que altura ela atinge no 4º quique?
+
+[warm, clear voice] Na figura: Uma bola que cai de 256 cm e quica quatro vezes, cada vez mais baixo, fora de escala. A regra: cada quique sobe 3/4 da altura anterior. A altura do 4º quique está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 108 cm. B, 0 cm. C, 81 cm. D, 192 cm. E, cerca de 61 cm.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 50 cm; de 50 a 150 cm; mais de 150 cm.
+
+[warm, playful voice] Uma pizza de 30 cm de diâmetro custa o mesmo que duas de 20 cm. Quanto de pizza a grande tem a mais que as duas pequenas juntas?
+
+[warm, clear voice] Na figura: Uma pizza grande com o diâmetro de 30 cm marcado e, ao lado, duas pizzas pequenas com o diâmetro de 20 cm. Entre elas, um sinal de igual no preço.
+
+[warm, clear voice, reading options slowly] A, 100π cm². B, nada: as pequenas têm mais. C, 125π cm². D, 25π cm². E, 25 cm².
+
+[warm, clear voice] Antes da conta: quanto deve dar? nada: as pequenas têm mais; até 100 cm² a mais; mais de 100 cm² a mais.
+
+[warm, playful voice] As retas y = 2x + 1 e y = −x + 10 se cruzam num ponto. Quais são as coordenadas desse ponto?
+
+[warm, clear voice] Na figura: Os eixos x e y, sem escala, e duas retas: y = 2x + 1, que sobe, e y = −x + 10, que desce. O ponto onde se cruzam está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, (7, 3). B, (3, 7). C, (9, 19). D, (0, 10). E, (11/3, 25/3).
+
+[warm, playful voice] No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?
+
+[warm, clear voice] Na figura: Um cofre do jogo com 2 000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 20 moedas. B, nada: rendem igual. C, 662 moedas. D, 2 662 moedas. E, 62 moedas.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 moedas; de 100 a 1 000 moedas; mais de 1 000 moedas.
+
+[warm, playful voice] Uma caixa tem 3 bolas azuis e 2 vermelhas. Tira-se uma, ela volta para a caixa, e tira-se outra. Qual é a chance de saírem cores diferentes?
+
+[warm, clear voice] Na figura: Uma caixa com 3 bolas azuis e 2 vermelhas. Uma seta mostra a bola tirada voltando para a caixa antes da segunda retirada.
+
+[warm, clear voice, reading options slowly] A, 6/25. B, 1/2. C, 12/25. D, 13/25. E, 3/5.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 30%; de 30% a 49%; 50% ou mais.
+
+[warm, playful voice] Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 20t − 5t², com t em segundos. Quanto tempo ela fica no ar?
+
+[warm, clear voice] Na figura: A trajetória da bola, que sobe e desce até o chão, sem escala e sem o ponto mais alto marcado. Ao lado, h(t) = 20t − 5t², com t em segundos e h em metros.
+
+[warm, clear voice, reading options slowly] A, 4 s. B, 2 s. C, 20 s. D, 0,25 s. E, 15 s.
+
+[warm, playful voice] Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?
+
+[warm, clear voice] Na figura: Uma placa com a colônia: começa com 1 000 bactérias, dobra a cada 20 minutos e deve chegar a 64 000. O tempo está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 6 min. B, 1 h 40 min. C, 21 h. D, 2 h. E, 36 min.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1 hora; de 1 a 5 horas; mais de 5 horas.
+
+[warm, playful voice] Num grupo de 8 pessoas, forma-se uma comissão de 3. Ana e Beto não podem ficar juntos na comissão. Quantas comissões são possíveis?
+
+[warm, clear voice] Na figura: Oito pessoas em roda, com os nomes. Ana e Beto estão ligados por um traço vermelho cortado: não podem ficar juntos. Embaixo, a comissão de 3.
+
+[warm, clear voice, reading options slowly] A, 56. B, 50. C, 55. D, 20. E, 300.
+
+[warm, playful voice] Um baralho tem 52 cartas, 13 de cada naipe. Sem olhar, quantas cartas é preciso tirar para garantir 4 cartas do mesmo naipe?
+
+[warm, clear voice] Na figura: Quatro montes de cartas viradas para baixo, um por naipe: espadas, copas, ouros e paus, com 13 cartas cada. A pergunta: quantas tirar para garantir 4 do mesmo naipe?
+
+[warm, clear voice, reading options slowly] A, 16. B, 12. C, 43. D, 13. E, 5.
+
+[warm, playful voice] Lia diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?
+
+[warm, clear voice] Na figura: Lia e um balão com a frase: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?
+
+[warm, clear voice, reading options slowly] A, √2 e √3. B, √2 e −√2. C, √2 e √8. D, √4 e √9. E, nenhum: a frase vale sempre.
+
+[warm, playful voice] As vendas subiram de 100 mil para 150 mil. No infográfico, o lado do quadrado que representa as vendas também cresceu 50%. Quanto cresceu a área do quadrado?
+
+[warm, clear voice] Na figura: Dois quadrados: o de 100 mil e o de 150 mil, com o lado 50% maior. O crescimento da área está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 50%. B, 225%. C, 25%. D, 237,5%. E, 125%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 75%; de 75% a 200%; mais de 200%.
+
+[warm, playful voice] Um cubo 5 × 5 × 5, montado com cubinhos, tem as faces de fora pintadas e depois é desmontado. Quantos cubinhos têm exatamente duas faces pintadas?
+
+[warm, clear voice] Na figura: Um cubo 5 × 5 × 5 feito de cubinhos, com as três faces visíveis pintadas e a malha dos cubinhos desenhada.
+
+[warm, clear voice, reading options slowly] A, 36. B, 60. C, 54. D, 8. E, 48.
+
+[warm, playful voice] Uma vela em cilindro, de raio 3 cm e altura 12 cm, é derretida para fazer cones de raio 3 cm e altura 4 cm. Quantos cones saem, sem sobra?
+
+[warm, clear voice] Na figura: Uma vela em cilindro, com raio 3 cm e altura 12 cm, e uma vela em cone, com raio 3 cm e altura 4 cm. A quantidade de cones está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 3. B, 6. C, 9. D, 27. E, 108.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 5; de 5 a 15; mais de 15.
+
+[warm, playful voice] Um vaso quebrou, e foi um só destes três. Ana: “Foi o Caio.” Bia: “Não fui eu.” Caio: “A Ana mente.” Só um diz a verdade. Quem quebrou?
+
+[warm, clear voice] Na figura: Ana, Bia e Caio, cada um com um balão: Ana diz “Foi o Caio.”, Bia diz “Não fui eu.” e Caio diz “A Ana mente.”. Embaixo: só um diz a verdade.
+
+[warm, clear voice, reading options slowly] A, Caio. B, Ana. C, não dá para saber. D, Ana ou Caio. E, Bia.
+
+[warm, playful voice] No plano cartesiano, os pontos A(0, 0), B(6, 2) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?
+
+[warm, clear voice] Na figura: Um plano quadriculado com os pontos A em (0, 0), B em (6, 2) e C em (2, 6), ligados formando um triângulo.
+
+[warm, clear voice, reading options slowly] A, 16. B, 20. C, 32. D, 36. E, 24.
+
+[warm, playful voice] No quadro estão os números de 1 a 10. A cada passo, apagam-se dois deles, a e b, e escreve-se a + b − 1. Que número sobra no fim?
+
+[warm, clear voice] Na figura: Um quadro com os números de 1 a 10 e a regra: apaga a e b e escreve a + b − 1. O número que sobra está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 55. B, depende da ordem. C, 46. D, 45. E, 64.
+
+[warm, playful voice] Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais no preço faz vender 10 ingressos a menos. Que preço dá a maior receita?
+
+[warm, clear voice] Na figura: Um ingresso de cinema de R$ 20 e 300 ingressos vendidos. Uma seta: cada R$ 1 a mais, 10 ingressos a menos. O preço da maior receita está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, R$ 20. B, R$ 25. C, R$ 30. D, R$ 50. E, R$ 6 250.
+
+[warm, playful voice] Uma escada tem 8 degraus. A cada passo, sobe-se 1 ou 2 degraus. De quantos jeitos diferentes dá para subir a escada toda?
+
+[warm, clear voice] Na figura: Uma escada de 8 degraus, numerados de 1 a 8, com uma pessoa embaixo. A regra: 1 ou 2 degraus por passo.
+
+[warm, clear voice, reading options slowly] A, 21. B, 256. C, 5. D, 34. E, 55.
+
+[warm, playful voice] As notas 5, 7, 7 e 9 têm média 7 e desvio padrão de cerca de 1,4. Somando 1 ponto a cada nota, como ficam média e desvio?
+
+[warm, clear voice] Na figura: Uma reta de 4 a 10 com as notas 5, 7, 7 e 9 marcadas por bolinhas, duas delas no 7. Ao lado, a mudança: mais 1 ponto em cada nota.
+
+[warm, clear voice, reading options slowly] A, média 8; desvio cerca de 2,4. B, média 7; desvio cerca de 1,4. C, média 8; desvio cerca de 1,4. D, média 11; desvio cerca de 1,4. E, média 8; desvio 0.
+
+[warm, clear voice] Antes da conta: quanto deve dar? o desvio diminui; o desvio fica igual; o desvio aumenta.
+
+[warm, playful voice] Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?
+
+[warm, clear voice] Na figura: À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 10%. B, 5%. C, cerca de 4,8%. D, 110%. E, 0%: não há juros.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 6%; 6% a 20%; mais de 20%.
+
+[warm, playful voice] O ponteiro dos minutos de um relógio mede 10 cm. Às 12h10, quantos centímetros a ponta está acima da altura do centro?
+
+[warm, clear voice] Na figura: Um relógio às 12h10, com o ponteiro dos minutos de 10 cm apontando para o 2. Uma linha tracejada passa pelo centro, na horizontal, e a altura da ponta acima dela está marcada com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, cerca de 8,7 cm. B, cerca de 3,3 cm. C, 10 cm. D, cerca de 9,8 cm. E, 5 cm.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 4 cm; 4 a 7 cm; mais de 7 cm.
+
+[warm, playful voice] O gráfico de y = f(x) passa pelo ponto (2, 5). Por qual ponto passa, com certeza, o gráfico de y = f(x − 3) + 1?
+
+[warm, clear voice] Na figura: Os eixos x e y e uma curva que passa pelo ponto (2, 5), marcado. Ao lado: y = f(x − 3) + 1 passa por qual ponto?
+
+[warm, clear voice, reading options slowly] A, (−1, 6). B, (5, 6). C, (5, 4). D, Nenhum: não se conhece f(−1). E, (2, 6).
+
+[warm, playful voice] O número 2 é raiz do polinômio x³ − 3x² + kx − 2. Quanto vale k?
+
+[warm, clear voice] Na figura: Um quadro com o polinômio x³ − 3x² + kx − 2 e a informação: x = 2 é raiz. Embaixo, k com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 6. B, −11. C, 2. D, 3. E, −3.
+
+[warm, playful voice] Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes seguidas (se fosse possível), que espessura teria a pilha?
+
+[warm, clear voice] Na figura: Uma folha de 0,1 mm, a mesma dobrada uma vez (2 camadas) e duas vezes (4 camadas), fora de escala. Depois de 10 dobras, a espessura com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, cerca de 2 mm. B, cerca de 10 cm. C, cerca de 5 cm. D, cerca de 1 m. E, cerca de 1 mm.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1 cm; 1 cm a 1 m; mais de 1 m.
+
+[warm, playful voice] Quantos números de três algarismos têm todos os algarismos ímpares?
+
+[warm, clear voice] Na figura: Três casas vazias para a centena, a dezena e a unidade. Embaixo, os algarismos ímpares: 1, 3, 5, 7 e 9.
+
+[warm, clear voice, reading options slowly] A, 60. B, 15. C, 450. D, 243. E, 125.
+
+[warm, playful voice] Quantos segmentos que ligam dois vértices de um cubo passam pelo interior dele?
+
+[warm, clear voice] Na figura: Um cubo com os 8 vértices marcados por bolinhas, as arestas escondidas tracejadas. Ao lado: quantos segmentos passam por dentro?
+
+[warm, clear voice, reading options slowly] A, 4. B, 12. C, 8. D, 16. E, 28.
+
+[warm, playful voice] Lançam-se dois dados comuns e multiplicam-se os números que saem. Qual é a chance de o produto ser par?
+
+[warm, clear voice] Na figura: Dois dados comuns, ainda rolando, com o sinal de vezes entre eles. Ao lado: o produto é par?
+
+[warm, clear voice, reading options slowly] A, 1/2. B, 1/4. C, 3/4. D, 5/7. E, 1: é certeza.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1/2; cerca de 1/2; mais de 1/2.
+
+[warm, playful voice] O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?
+
+[warm, clear voice] Na figura: O número 2⁵⁰ escrito com casas vazias, sem dizer quantas, e o dado: log 2 ≈ 0,301.
+
+[warm, clear voice, reading options slowly] A, 15. B, 50. C, 3. D, 16. E, 17.
+
+[warm, clear voice] Antes da conta: quanto deve dar? até 10; 11 a 20; mais de 20.
+
+[warm, playful voice] A conta de água cobra R$ 4 por m³ até 10 m³ e R$ 7 por m³ no que passar de 10 m³. Quanto paga quem gasta 16 m³?
+
+[warm, clear voice] Na figura: Uma régua de consumo de 0 a 20 m³: até 10 m³, R$ 4 por m³; acima de 10 m³, R$ 7 por m³. Uma seta marca 16 m³, com o valor a pagar em interrogação.
+
+[warm, clear voice, reading options slowly] A, R$ 82. B, R$ 112. C, R$ 64. D, R$ 42. E, R$ 89.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de R$ 64; entre R$ 64 e R$ 112; mais de R$ 112.
+
+[warm, playful voice] Maçã e pera custam juntas R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Quanto custa a banana?
+
+[warm, clear voice] Na figura: Três etiquetas: maçã e pera, R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Embaixo, a banana sozinha com o preço em interrogação.
+
+[warm, clear voice, reading options slowly] A, R$ 23. B, R$ 8,50. C, R$ 33. D, R$ 10. E, R$ 3.
+
+[warm, playful voice] Um remédio perde 20% da quantidade no corpo a cada hora. Que porcentagem da dose ainda resta depois de 3 horas?
+
+[warm, clear voice] Na figura: Uma coluna cheia com a dose inteira, 100%, na hora 0. Uma seta diz: perde 20% a cada hora. Na hora 3, uma coluna tracejada com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 40%. B, 51,2%. C, 48,8%. D, 64%. E, 0,8%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 45%; 45% a 60%; mais de 60%.
+
+[warm, playful voice] Uma pilha de cartões quadrados de 6 cm de lado foi empurrada e ficou inclinada: tem 4 cm de altura e lateral de 5 cm. Qual é o volume?
+
+[warm, clear voice] Na figura: Uma pilha de cartões quadrados empurrada para o lado, vista de frente: o lado do cartão é 6 cm, a lateral inclinada mede 5 cm e a altura, na vertical tracejada, 4 cm.
+
+[warm, clear voice, reading options slowly] A, 180 cm³. B, 48 cm³. C, 216 cm³. D, 120 cm³. E, 144 cm³.
+
+[warm, playful voice] De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?
+
+[warm, clear voice] Na figura: Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, cerca de 9,4 km. B, 13 km. C, 7 km. D, cerca de 11,4 km. E, 6,5 km.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 5 km; 5 a 8 km; mais de 8 km.
+
+[warm, playful voice] A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?
+
+[warm, clear voice] Na figura: Uma maquete pequena de 3 kg ao lado do contorno de um prédio grande, fora de escala, com a escala 1 : 100 e a massa do prédio em interrogação.
+
+[warm, clear voice, reading options slowly] A, 3 000 t. B, 0,3 t. C, 30 t. D, 300 t. E, 3 000 000 t.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 t; 100 a 10 000 t; mais de 10 000 t.
+
+[warm, playful voice] Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?
+
+[warm, clear voice] Na figura: Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.
+
+[warm, clear voice, reading options slowly] A, 1680. B, 56. C, 32. D, 70. E, 35.
+
+[warm, playful voice] Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?
+
+[warm, clear voice] Na figura: Duas fileiras de figurinhas, sem o total: em grupos de 3 sobram 2; em grupos de 5 sobram 4. Embaixo, grupos de 15 com as que sobram em interrogação.
+
+[warm, clear voice, reading options slowly] A, 6. B, 8. C, 2. D, 29. E, 14.
+
+[warm, playful voice] Uma urna tem 3 bolas vermelhas e 2 azuis. Tiram-se duas, uma depois da outra, sem repor. A segunda é vermelha. Qual a chance de a primeira ter sido vermelha?
+
+[warm, clear voice] Na figura: Uma urna com 3 bolas vermelhas e 2 azuis. Ao lado, duas casas: a 1ª retirada com um ponto de interrogação e a 2ª, vermelha.
+
+[warm, clear voice, reading options slowly] A, 3/5. B, 1/2. C, 3/10. D, 3/4. E, 9/25.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 0,45; 0,45 a 0,55; mais de 0,55.
+
+[warm, playful voice] Um ponto de uma roda-d’água tem altura h(t) = 3 + 2 · sen(πt/6) metros, t em minutos. Por quanto tempo, em cada volta, fica acima de 4 m?
+
+[warm, clear voice] Na figura: Uma roda-d’água com um ponto marcado na borda e a altura h(t) = 3 + 2 · sen(πt/6), em metros. Uma linha tracejada marca a altura de 4 m.
+
+[warm, clear voice, reading options slowly] A, 6 minutos. B, 3 minutos. C, 4 minutos. D, 2 minutos. E, 5 minutos.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1/4 da volta; 1/4 a 1/2 da volta; metade da volta ou mais.
+
+[warm, playful voice] Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?
+
+[warm, clear voice] Na figura: Dois quadros. No site de jogos, quem quis responder: 8 mil de 10 mil jogam mais de 2 horas por dia. Na escola, 200 alunos sorteados: 30 jogam. Embaixo, a estimativa para a escola em interrogação.
+
+[warm, clear voice, reading options slowly] A, 80%. B, cerca de 79%. C, 47,5%. D, 30%. E, 15%.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 25%; 25% a 60%; mais de 60%.
+
+[warm, playful voice] Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?
+
+[warm, clear voice] Na figura: Eixos x, y e z em perspectiva, o ponto de partida (1, 2, 3) e o de chegada (4, 6, 15), ligados por uma reta tracejada com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 5 m. B, 13 m. C, 19 m. D, 12 m. E, cerca de 20,3 m.
+
+[warm, playful voice] Um bebê mediu 50 cm ao nascer e 75 cm com 1 ano. Modelo A: +25 cm/ano. Modelo B: ×1,5 por ano. O que cada um prevê aos 20 anos?
+
+[warm, clear voice] Na figura: Um gráfico de altura por idade com dois pontos: 50 cm ao nascer e 75 cm com 1 ano. Saem deles duas curvas, a do modelo A (+25 cm por ano) e a do B (×1,5 por ano); aos 20 anos, um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, A: 5,5 m; B: cerca de 1,7 km. Nenhum serve. B, A: 5,5 m; B: 15 m. Nenhum serve. C, A: 5,5 m; B: cerca de 1,7 km. Só o A serve. D, A: 5 m; B: cerca de 1,7 km. Nenhum serve. E, Nenhum: aos 20 anos, cerca de 1,75 m.
+
+[warm, clear voice] Antes da conta: quanto deve dar? B aos 20: menos de 10 m; B aos 20: de 10 m a 1 km; B aos 20: mais de 1 km.
+
+[warm, playful voice] Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?
+
+[warm, clear voice] Na figura: Três pinos e uma torre de discos no primeiro, do maior embaixo ao menor em cima. Ao lado, a regra: a₁ = 1 e aₙ₊₁ = 2aₙ + 1; para 10 discos, um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 1024. B, 19. C, 1023. D, 511. E, 2047.
+
+[warm, playful voice] Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?
+
+[warm, clear voice] Na figura: Três grupos de camaleões: 2 vermelhos, 3 verdes e 4 azuis. Embaixo, a regra: quando dois de cores diferentes se encontram, os dois viram a terceira cor.
+
+[warm, clear voice, reading options slowly] A, Sim: todos azuis, que já são a maioria. B, Sim, depois de encontros suficientes. C, Não: o total, 9, nunca muda. D, Não: as diferenças entre as cores mudam de 3 em 3 e nenhuma é múltipla de 3. E, Não: os azuis só podem aumentar.
+
+[warm, playful voice] De quantos jeitos se podem repartir 6 figurinhas iguais entre 3 irmãos, se alguém pode ficar sem nenhuma?
+
+[warm, clear voice] Na figura: Seis figurinhas iguais numa fileira e três irmãos embaixo, cada um com uma caixa vazia. Ao lado: de quantos jeitos?
+
+[warm, clear voice, reading options slowly] A, 729. B, 10. C, 7. D, 21. E, 28.
+
+[warm, playful voice] Um polinômio P tem P(1) = 3 e P(2) = 5. Qual é o resto da divisão de P(x) por (x − 1)(x − 2)?
+
+[warm, clear voice] Na figura: Um quadro com P(1) = 3 e P(2) = 5 e a divisão de P(x) por (x − 1)(x − 2), com o resto em interrogação.
+
+[warm, clear voice, reading options slowly] A, 15. B, 2x + 1. C, x + 2. D, 3. E, 8.
+
+[warm, playful voice] Um piso grande usa octógonos regulares e quadrados; em cada vértice há dois octógonos e um quadrado. Se há 100 octógonos, há cerca de quantos quadrados?
+
+[warm, clear voice] Na figura: Um vértice do piso em que se encontram dois octógonos regulares e um quadrado, sem sobrar espaço. Ao lado: com 100 octógonos, quantos quadrados?
+
+[warm, clear voice, reading options slowly] A, 100. B, 200. C, 400. D, 25. E, 800.
+
+[warm, playful voice] A dista 3 m de um rio reto; B, do mesmo lado, a 5 m, 6 m adiante. Qual o menor caminho de A ao rio e daí a B?
+
+[warm, clear voice] Na figura: Uma margem reta de rio embaixo. A está a 3 m dela; B, do mesmo lado, a 5 m, e 6 m adiante de A na direção da margem. O ponto em que se toca o rio não está marcado.
+
+[warm, clear voice, reading options slowly] A, cerca de 10,8 m. B, cerca de 6,3 m. C, 10 m. D, 14 m. E, cerca de 10,1 m.
+
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 8 m; 8 a 12 m; mais de 12 m.
+
+[warm, playful voice] Numa festa com 9 pessoas, cada uma diz quantas mãos apertou. Pode cada uma ter apertado exatamente 3 mãos?
+
+[warm, clear voice] Na figura: Nove pessoas em roda, sem nenhum aperto de mão desenhado, e a pergunta: cada uma pode ter apertado 3 mãos?
+
+[warm, clear voice, reading options slowly] A, Sim: são 27 apertos de mão. B, Sim: três grupos de 3 em que todos se cumprimentam. C, Sim: em roda, cada um aperta as mãos dos dois vizinhos e da pessoa em frente. D, Não: a soma, 27, teria de ser o dobro do número de apertos. E, Não: com 9 pessoas, ninguém consegue apertar 3 mãos.

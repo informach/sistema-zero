@@ -6,6 +6,10 @@ mock.module('server-only', () => ({}))
 const realNavigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...realNavigation,
+  // O Aprender monta a tela real (os filtros e a busca leem o endereço).
+  useRouter: () => ({ replace() {}, push() {}, refresh() {}, prefetch() {} }),
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => '/aprender',
   redirect(path: string) {
     throw new Error(`redirect:${path}`)
   },
@@ -47,9 +51,6 @@ mock.module('@/server/members', () => ({
   // A venda avulsa do curso para pais (sem `salesOfferRef` nestes cenários).
   getSaleOfferReadonly: async () => null,
 }))
-mock.module('@/components/familia/learn/learn-catalog', () => ({
-  LearnCatalog: () => <div>Catálogo disponível</div>,
-}))
 mock.module('@/server/creative-tools', () => ({
   getCreativeToolsState: async () => {
     throw new Error('sem ferramenta neste cenário')
@@ -61,6 +62,8 @@ mock.module('@/server/family-course-credits-routes', () => ({
 mock.module('@/server/shell-context', () => ({
   shell: {
     hub: { getSpaceReadonly: async () => null },
+    // Os adultos da família (o nome do outro adulto no Pacote); sem leitura, a frase genérica.
+    payments: { listFamilySubscriptions: async () => ({ status: 503, body: null }) },
     // Trilhas por faixa (U2): as trilhas e as faixas de Aprender; sem leitura, só elas somem.
     members: { bandTracksReadonly: async () => null, ageBandsReadonly: async () => null },
   },
@@ -73,7 +76,7 @@ const pacote = (await import('../../src/app/(app)/pacote/page')).default
 test('catálogo adulto vazio e fonte parental fora não anuncia catálogo vazio', async () => {
   parentStatus = 503
   const html = renderToStaticMarkup(await aprender())
-  expect(html).toContain('Cursos para pais indisponíveis agora.')
+  expect(html).toContain('Não deu para ler os cursos para responsáveis agora.')
   expect(html).not.toContain('Nenhum curso publicado ainda.')
 })
 test('vazio só é mostrado com as duas fontes disponíveis', async () => {
@@ -97,9 +100,9 @@ test('parental disponível continua visível quando o catálogo adulto falha', a
   parentStatus = 200
   parentHasCourse = true
   const html = renderToStaticMarkup(await aprender())
-  expect(html).toContain('Catálogo indisponível agora.')
-  expect(html).toContain('Catálogo disponível')
-  expect(html).not.toContain('Cursos para pais indisponíveis agora.')
+  expect(html).toContain('Não deu para ler o catálogo de cursos agora.')
+  expect(html).toContain('Curso disponível para pais')
+  expect(html).not.toContain('Não deu para ler os cursos para responsáveis agora.')
   expect(html).not.toContain('Nenhum curso publicado ainda.')
 })
 

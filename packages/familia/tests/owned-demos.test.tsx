@@ -61,12 +61,12 @@ test('own works reach the21st item by a precise cursor independently of the lice
   await screen.findByText('Meu experimento 2')
   fireEvent.click(screen.getByRole('button', { name: 'Ver mais experimentos' }))
   await screen.findByText('Meu experimento 1')
-  expect(screen.getAllByRole('link', { name: 'Abrir meu experimento' })).toHaveLength(21)
+  expect(screen.getAllByRole('link', { name: /^Abrir o experimento / })).toHaveLength(21)
   expect(paths).toEqual(
     Array(2).fill(`/api/familia/children/${child.id}/bibliotecas/demonstracoes`),
   )
   const href = screen
-    .getAllByRole('link', { name: 'Abrir meu experimento' })
+    .getAllByRole('link', { name: /^Abrir o experimento / })
     .at(-1)!
     .getAttribute('href')!
   expect(new URL(href, 'http://familia.test').searchParams.get('revisao')).toBe(item(1).revisionId)
@@ -83,7 +83,7 @@ test('a failed continuation retains20 works and retries the same continuation ra
   render(<OwnedDemos viewerId={viewer} child={child} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Ver mais experimentos' }))
   await screen.findByText('Não deu para falar com a plataforma agora. Tente de novo.')
-  expect(screen.getAllByRole('link', { name: 'Abrir meu experimento' })).toHaveLength(20)
+  expect(screen.getAllByRole('link', { name: /^Abrir o experimento / })).toHaveLength(20)
   fireEvent.click(screen.getByRole('button', { name: 'Tentar carregar os experimentos de novo' }))
   await screen.findByText('Meu experimento 1')
   expect(continuations).toBe(2)

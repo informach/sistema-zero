@@ -1,6 +1,6 @@
 # Guardar e poder usar
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Guardar para depois
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p01`
 
-**Na tela:** No "A caixa tem duas fichas guardadas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Guardar permite deixar um recurso para depois", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Você pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Espie dentro da caixa de Debinha", contar duas, fechar e aguardar em silêncio. No "Abrimos a caixa", reabrir com as duas originais. Mover uma terceira da mão de Debinha até a caixa. No "De onde veio a terceira ficha? Aponte o lugar onde ela estava antes", pausar, depois repetir o trajeto em destaque sem duplicar a ficha.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A caixa tem duas fichas guardadas. Debinha coloca mais uma. Agora podemos ver três. De onde veio a ficha nova? Da mão de Debinha, que a colocou na caixa.
+[curious] Espie dentro da caixa de Debinha. Há duas fichas lá dentro. Vamos fechar a tampa e esperar um pouquinho. Será que apareceu outra ficha?
 
-[engaging, conversational voice] Guardar permite deixar um recurso para depois. A caixa não fabrica fichas sozinha. Se ninguém colocar nem retirar nada nesta história, a quantidade continua igual.
+[engaging, conversational voice] Abrimos a caixa. Ainda são duas! Agora olhe a mão de Debinha. Ela trouxe uma ficha. Siga essa ficha até a caixa. Pronto, agora são três.
 
-[engaging, conversational voice] Você pode mostrar as duas que já estavam e a que chegou depois? Esse desenho ajuda a separar guardar de ganhar uma ficha nova. Podemos aprender com fichas de brincadeira; não é preciso ter dinheiro próprio.
+[engaging, conversational voice] De onde veio a terceira ficha? Aponte o lugar onde ela estava antes. Isso, veio da mão de Debinha. A caixa guardou as fichas para depois. Ela não fabricou nenhuma.
 ```
 
 ## Parte 2. Quando vou precisar?
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-faisca-fundamentos-a04-p02`
 
-**Na tela:** No "Debinha vai precisar de uma ficha amanhã", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Qual deixa Debinha usar a ficha a tempo? A que abre hoje", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Agora mude a história: Debinha só precisa depois de todas essas rodadas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Debinha vai precisar de uma ficha amanhã", mostrar a mesma quantidade nas duas caixas. Marcar amanhã com um sol. No "A primeira já abre hoje", abrir o primeiro cadeado. Mostrar um sol e manter fechado o segundo. No "Agora vamos esperar três dias", marcar três dias sucessivos e manter os dois cadeados abertos. Não retirar fichas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Debinha vai precisar de uma ficha amanhã. Aqui há duas caixas com combinados diferentes. Uma abre hoje. A outra só abre depois de muitas rodadas.
+[curious] Debinha vai precisar de uma ficha amanhã. Veja estas duas caixas. Cada uma tem uma ficha, mas os cadeados abrem em dias diferentes.
 
-[engaging, conversational voice] Qual deixa Debinha usar a ficha a tempo? A que abre hoje. Um desenho bonito na tampa não faz a outra abrir antes. Precisamos comparar quando ela pode abrir e quando a ficha será necessária.
+[engaging, conversational voice] A primeira já abre hoje. A outra só abre daqui a três dias. Qual deixa Debinha pegar uma ficha a tempo? A primeira! Amanhã a outra ainda estará fechada.
 
-[engaging, conversational voice] Agora mude a história: Debinha só precisa depois de todas essas rodadas. A segunda caixa já pode entrar na comparação. Ainda precisamos conhecer os outros combinados. Mudar a necessidade pode mudar o que vamos analisar.
+[engaging, conversational voice] Agora vamos esperar três dias. Um, dois, três! Veja o segundo cadeado. Ele abriu também. Se Debinha só precisar da ficha agora, ela pode pegar de qualquer uma das duas caixas.
 ```

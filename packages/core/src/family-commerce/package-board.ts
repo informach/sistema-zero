@@ -56,6 +56,16 @@ export function familyPackagePrice(cents: number): string {
 }
 
 /**
+ * A anual dividida em 12 meses, arredondada para baixo no centavo (Mesa da família, lote 6,
+ * 16/12/2026: a prancha do Pacote mostra "R$ 265,83 por mês"). Só para mostrar: a cobrança da
+ * anual continua sendo o valor cheio de `annualCents`.
+ */
+export const FAMILY_PACKAGE_ANNUAL_MONTHLY_CENTS = Math.floor(FAMILY_PACKAGE_BOARD.annualCents / 12)
+/** Quanto a anual sai mais barata que 12 mensalidades ("R$ 374 a menos no ano"). */
+export const FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS =
+  FAMILY_PACKAGE_BOARD.monthlyCents * 12 - FAMILY_PACKAGE_BOARD.annualCents
+
+/**
  * O quadro do pacote por extenso: o MESMO objeto nas duas portas do funil e no cadeado do app
  * Família ("O cadeado que mostra valor": "Para o comprador avulso, o cadeado apresenta o pacote e o
  * crédito elegível"). Só fatos de `FAMILY_PACKAGE_BOARD` e regras da proposta; nada de promessa do
@@ -84,12 +94,45 @@ export const FAMILY_PACKAGE_BOARD_TEXT = Object.freeze({
     }),
   ]),
   quem: `${FAMILY_PACKAGE_BOARD.adults} adultos responsáveis e ${FAMILY_PACKAGE_BOARD.children} crianças, cada pessoa com a própria conta.`,
+  /** Lote 6: quem cabe, curto, para o destaque do Pacote ("2 adultos e 2 crianças"). */
+  capacidade: `${FAMILY_PACKAGE_BOARD.adults} adultos e ${FAMILY_PACKAGE_BOARD.children} crianças`,
+  /** Lote 6: a anual em 12 vezes, só para comparar ("R$ 265,83 por mês"). */
+  anualPorMes: `${familyPackagePrice(FAMILY_PACKAGE_ANNUAL_MONTHLY_CENTS)} por mês`,
+  /** Lote 6: a economia da anual sobre 12 mensalidades ("R$ 374 a menos no ano"). */
+  economiaNoAno: `${familyPackagePrice(FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS)} a menos no ano`,
   inclui: Object.freeze([
     'Todo o catálogo digital publicado e o que sair durante a assinatura: cursos, bibliotecas de atividades e experiências.',
-    'Cursos para os pais em trilhas, com dúvidas dentro de cada aula.',
+    'Escola de Pais completa durante a assinatura, com espaço para dúvidas nas aulas.',
     'Comunidade entre famílias.',
     'Criação de jogos para adultos e crianças, com Estúdio, Pinta, Molda e Pensa.',
   ]),
+  /**
+   * Lote 6 (Mesa da família, prancha `Pacote`): o que o pacote inclui, em título e detalhe, para as
+   * telas do app Família (o cadeado do Pacote). Os mesmos fatos de `inclui`, que o funil lê e não
+   * muda, ditos sem "pais" (as telas do Família falam com "você") e com quem cabe no fim.
+   */
+  itensDoPacote: Object.freeze([
+    Object.freeze({
+      titulo: 'Todo o catálogo digital',
+      detalhe: 'Cursos e trilhas para a família, incluindo os lançamentos durante a assinatura',
+    }),
+    Object.freeze({
+      titulo: 'Bibliotecas de atividades',
+      detalhe: 'Com guias para acompanhar a criança',
+    }),
+    Object.freeze({
+      titulo: 'Comunidade',
+      detalhe: 'Conversas com outras famílias e o Mural dos Criadores',
+    }),
+    Object.freeze({
+      titulo: 'As quatro ferramentas',
+      detalhe: 'Pensa, Pinta, Molda e Estúdio, para você e para as crianças',
+    }),
+    Object.freeze({
+      titulo: `${FAMILY_PACKAGE_BOARD.adults} adultos e ${FAMILY_PACKAGE_BOARD.children} crianças`,
+      detalhe: 'Cada pessoa com a própria conta e o próprio progresso',
+    }),
+  ]) as readonly Readonly<{ titulo: string; detalhe: string }>[],
   extras: `Mais crianças: até ${FAMILY_PACKAGE_BOARD.extraChildren.max} extras, cada uma por ${familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.monthlyCents)} por mês ou ${familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.annualCents)} por 12 meses, terminando junto com o pacote.`,
   aParte: 'Oficinas ao vivo e presenciais são vendidas à parte, por vaga.',
   credito:

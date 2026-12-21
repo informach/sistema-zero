@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Na reta (x,y,z) é igual a (0,0,0) mais t(1,2,3), qual t produz um ponto no plano x mais y mais z é igual a 36? Pause para preparar sua ideia. Depois continue para conferir. t mais 2t mais 3t é igual a 36; t é igual a 6. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** t+2t+3t=36; t=6.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Sólidos com vistas ortogonais e coordenadas; resolver a interseção por substituição antes da conferência visual.
+Na reta (x,y,z) = (t,2t,3t), qual t produz um ponto com x + y + z = 24?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Substitua as três coordenadas na condição do plano.
+
+**Resposta e devolutiva.** 4. A soma vira 6t. Portanto 6t = 24 e t = 4.
+
+### Aplique em outro caso
+
+O ponto (2,4,6) da reta anterior pertence ao plano x + y + z = 15?
+
+**Apoio.** Some os componentes e confronte a condição necessária.
+
+**Resposta e devolutiva.** Não, a soma é 12. 2 + 4 + 6 = 12. Pertencer à reta não basta para satisfazer a equação do plano.

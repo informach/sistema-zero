@@ -1,6 +1,6 @@
 # Do concreto à representação / Adaptar a faixa sem reduzir o conceito
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Do concreto à representação
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Qual mudança distingue uma tarefa avançada de uma básica? Mais relações, transferência ou análise de condições previamente ensinadas, dentro da faixa.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+A turma usa fichas para representar R$ 30 de saldo e duas saídas. Qual etapa liga a ação ao registro?
+
+**Apoio.** Após mover as fichas, o grupo precisa representar os três movimentos e o resultado.
+
+**Resposta e devolutiva.** Ligar cada movimento a uma linha de extrato com valor e sinal. Relacionar ação e sinal prepara a leitura de um extrato com números diferentes.
+
+### Aplique em outro caso
+
+Você quer abordar custo de oportunidade com uma faixa que ainda não calcula porcentagem. Qual adaptação preserva a ideia?
+
+**Apoio.** É possível comparar duas escolhas mutuamente excludentes usando quantias inteiras.
+
+**Resposta e devolutiva.** Usar fichas limitadas e pedir que nomeiem o que deixam de fazer em cada opção. O conceito está em explicitar a alternativa deixada de lado. Fichas tornam o limite manipulável.

@@ -1,7 +1,12 @@
 import type { FreeToolSelection } from '@sistemazero/core/creations/free-tool-access'
+import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import { FreeToolAccessUnavailableError } from '../../../domain/creations/authorized-free-tool-context'
 import { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
+import type {
+  AdultCommunityAuthority,
+  AdultCommunityScope,
+} from '../../../domain/ports/family-commerce-authority.port'
 import type {
   FreeToolAccessFacts,
   FreeToolAccessReader,
@@ -20,15 +25,17 @@ export class DrizzleFreeToolAccessReader implements FreeToolAccessReader, FreeTo
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
+    private readonly families?: AdultCommunityAuthority,
   ) {}
   private async run<T>(
     context: CurrentLearningActorContext,
     window: FreeToolAccessReadWindow,
     work: (tx: Tx, budget: () => Promise<void>, creation: LearningCreationContext) => Promise<T>,
+    scope?: AdultCommunityScope,
   ): Promise<T> {
     try {
       window.assertCurrent()
-      const creation = LearningCreationContext.capture(context, this.clock)
+      const creation = LearningCreationContext.capture(context, this.clock, scope)
       creation.restrictUntil(window.validUntil)
       return await withLearningStorageRead(
         this.db,
@@ -59,20 +66,48 @@ export class DrizzleFreeToolAccessReader implements FreeToolAccessReader, FreeTo
       window.assertCurrent()
     })
   }
-  read(
+  async read(
     context: CurrentLearningActorContext,
     selection: FreeToolSelection,
     window: FreeToolAccessReadWindow,
   ): Promise<FreeToolAccessFacts> {
-    return this.run(context, window, async (tx, budget, creation) => {
-      return readFreeToolAccessFactsOn(
-        tx,
-        creation,
-        selection,
+    const read = (scope?: AdultCommunityScope) =>
+      this.run(
+        context,
         window,
-        budget,
-        readActiveEntitlements,
+        async (tx, budget, creation) => {
+          return readFreeToolAccessFactsOn(
+            tx,
+            creation,
+            selection,
+            window,
+            budget,
+            'read',
+            readActiveEntitlements,
+          )
+        },
+        scope,
       )
+    const facts = await read()
+    // Só consulta a família depois de fechar a leitura da licença individual.
+    if (
+      facts.licenseOwned ||
+      context.kind !== 'adult_account' ||
+      selection.catalogAudience !== 'adult' ||
+      !this.families
+    )
+      return facts
+    const start = new Date(window.assertCurrent())
+    const proof = await this.families.adultCommunityScope(context.identity.accountId).catch(() => {
+      throw new FreeToolAccessUnavailableError()
     })
+    if (
+      proof.accountId !== context.identity.accountId ||
+      !isCurrentFamilyCommerceProof(proof, start, new Date(window.assertCurrent()))
+    )
+      throw new FreeToolAccessUnavailableError()
+    if (!proof.familyIds.length) return facts
+    const qualified = await read(proof)
+    return qualified.licenseOwned ? { ...qualified, adultScope: proof } : qualified
   }
 }

@@ -127,6 +127,18 @@ export function supportRoutingRoutes(deps: SupportRoutingRoutesDeps) {
           ),
         },
       )
+      // Mesa da família, lote 6: cancelar o pedido já entregue, antes da resposta da equipe.
+      .post(
+        '/members/parents/children/:profileId/conversations/:conversationId/withdraw',
+        ({ headers, params, body }) =>
+          deps.guardianHelp.withdraw(
+            resolveParentActor(headers),
+            params.profileId,
+            params.conversationId,
+            body,
+          ),
+        { params: t.Object({ profileId: Uuid, conversationId: Uuid }), body: Body },
+      )
       .get(
         '/members/parents/children/:profileId/help-requests',
         ({ headers, params }) =>

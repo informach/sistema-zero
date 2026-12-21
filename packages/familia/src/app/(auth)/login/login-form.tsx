@@ -1,5 +1,6 @@
 'use client'
 
+import { LockKeyhole, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
@@ -20,7 +21,6 @@ import {
   SubmitButton,
   TextButton,
 } from '@/components/community/auth/auth-fields'
-import { AuthHeading, AuthHelpLink } from '@/components/community/auth-split-shell'
 import { cn } from '@/lib/cn'
 import { afterLoginHref, safeLoginNext, signupHref } from '@/lib/login-next'
 
@@ -29,7 +29,7 @@ const SERVER_MESSAGES: Record<string, ReactNode> = {
   INVALID_CREDENTIALS: (
     <>
       <strong>E-mail ou senha incorretos.</strong> Confira as letras maiúsculas e tente de novo, ou
-      use “Esqueci minha senha”.
+      use “Esqueci a senha”.
     </>
   ),
   INVALID_OTP: (
@@ -46,7 +46,7 @@ const SERVER_MESSAGES: Record<string, ReactNode> = {
   PASSWORD_NOT_SET: (
     <>
       <strong>Você ainda não criou a sua senha.</strong> Contas da equipe precisam de senha: use
-      “Esqueci minha senha” para criar a sua pelo código do e-mail.
+      “Esqueci a senha” para criar a sua pelo código do e-mail.
     </>
   ),
   TOO_MANY_ATTEMPTS: 'Muitas tentativas seguidas. Espere um minuto e tente de novo.',
@@ -83,17 +83,17 @@ export function LoginForm({
   const [loading, setLoading] = useState(false)
   const [resentAt, setResentAt] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
-  // "Usar outro e-mail" desmonta o botão que tinha o foco: ele volta para o campo do e-mail; o
-  // código enviado leva o foco para o campo do código.
+  // "Primeiro acesso" e "Usar outro e-mail" saem da tela ao clicar. O foco vai para o campo
+  // do e-mail. Depois do envio, vai para o código.
   const emailInput = useRef<HTMLInputElement>(null)
   const codeInput = useRef<HTMLDivElement>(null)
   const focusAfter = useRef<'email' | 'code' | null>(null)
   useEffect(() => {
     const target = focusAfter.current
     focusAfter.current = null
-    if (target === 'email' && !codeSent) emailInput.current?.focus()
+    if (target === 'email' && mode === 'otp' && !codeSent) emailInput.current?.focus()
     if (target === 'code' && codeSent) codeInput.current?.querySelector('input')?.focus()
-  }, [codeSent])
+  }, [codeSent, mode])
 
   function goHome() {
     // Navegação de DOCUMENTO de propósito: o login muda cookies HttpOnly e o par
@@ -195,25 +195,36 @@ export function LoginForm({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <AuthHeading title="Entrar" lead="Use o e-mail da sua compra." />
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <div className="flex flex-col gap-1.5">
+        <h1 className="sz-h1-sm text-[clamp(1.3rem,7vw,1.45rem)] sm:text-[1.7rem]">
+          {codeSent ? 'Confira seu e-mail' : 'Bom ver você de novo'}
+        </h1>
+        {!codeSent ? (
+          <p className="text-[0.95rem] text-muted-foreground">
+            Entre com o seu e-mail. Cada adulto tem a própria conta.
+          </p>
+        ) : null}
+      </div>
 
       {notice}
 
       <div
         role="group"
         aria-label="Como você quer entrar"
-        className="grid grid-cols-2 gap-1.5 rounded-[0.8rem] bg-muted p-1.5"
+        className="sz-flat grid grid-cols-[1fr_1.5fr] gap-1 p-1 min-[360px]:grid-cols-[1fr_1.3fr] sm:grid-cols-2"
       >
         <ModeButton
           pressed={mode === 'password'}
           disabled={loading}
           onClick={() => switchMode('password')}
         >
+          <LockKeyhole aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
           Com senha
         </ModeButton>
         <ModeButton pressed={mode === 'otp'} disabled={loading} onClick={() => switchMode('otp')}>
-          Com código no e-mail
+          <Mail aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
+          Com código por e-mail
         </ModeButton>
       </div>
 
@@ -224,7 +235,7 @@ export function LoginForm({
             e.preventDefault()
             await submitPassword()
           }}
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-4"
         >
           <Field id="email" label="E-mail" error={errors.email}>
             <input
@@ -244,8 +255,11 @@ export function LoginForm({
             label="Senha"
             error={errors.password}
             action={
-              <Link href="/esqueci-senha" className="sz-link inline-flex min-h-11 items-center">
-                Esqueci minha senha
+              <Link
+                href="/esqueci-senha"
+                className="sz-link -my-3 inline-flex min-h-11 items-center text-xs"
+              >
+                Esqueci a senha
               </Link>
             }
           >
@@ -270,7 +284,7 @@ export function LoginForm({
             e.preventDefault()
             await (codeSent ? verifyCode() : sendCode())
           }}
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-4"
         >
           <Field id="email" label="E-mail" error={errors.email}>
             <input
@@ -290,8 +304,7 @@ export function LoginForm({
           {codeSent ? (
             <>
               <AuthAlert tone="ok" live={false}>
-                Se houver uma conta com este e-mail, enviamos um código de 6 números. Confira também
-                a caixa de spam.
+                Se a conta existir, enviamos um código de 6 números. Confira também o spam.
                 {resentAt ? (
                   <strong className="mt-1 block">Código reenviado às {resentAt}.</strong>
                 ) : null}
@@ -308,11 +321,16 @@ export function LoginForm({
                 </Field>
               </div>
             </>
-          ) : null}
+          ) : (
+            <p className="text-muted-foreground text-xs">
+              Vamos enviar um código de 6 números por e-mail. Se quiser, crie uma senha depois no
+              seu perfil.
+            </p>
+          )}
           {serverError ? <AuthAlert tone="error">{serverError}</AuthAlert> : null}
           <SubmitButton loading={loading}>{codeSent ? 'Entrar' : 'Enviar código'}</SubmitButton>
           {codeSent ? (
-            <div className="flex flex-wrap justify-center gap-x-7 gap-y-1">
+            <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 text-xs">
               <TextButton onClick={() => sendCode(true)} disabled={loading}>
                 Reenviar código
               </TextButton>
@@ -324,23 +342,40 @@ export function LoginForm({
         </form>
       )}
 
-      {next ? (
-        <p className="text-center">
-          Ainda não tem conta?{' '}
-          <Link href={signupHref(next)} className="sz-link font-bold">
+      {/* As três linhas de ajuda à vista (prancha `Login`), com alvos de 44 px. "Criar a conta"
+          aparece sempre: o `/criar-conta` funciona sem `next` (lote 7). */}
+      <div className="flex flex-col border-border border-t pt-2 text-muted-foreground text-xs sm:text-[0.9rem]">
+        {mode === 'password' ? (
+          <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+            Comprou agora?
+            <button
+              type="button"
+              disabled={loading}
+              aria-label="Primeiro acesso com código por e-mail"
+              className="sz-link min-h-11"
+              onClick={() => {
+                focusAfter.current = 'email'
+                switchMode('otp')
+              }}
+            >
+              Primeiro acesso
+            </button>
+          </p>
+        ) : null}
+        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+          Não consegue entrar?
+          <Link href="/ajuda/entrar" className="sz-link inline-flex min-h-11 items-center">
+            Veja a ajuda para entrar
+          </Link>
+        </p>
+        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+          Ainda não tem conta?
+          <Link href={signupHref(next)} className="sz-link inline-flex min-h-11 items-center">
             Criar a conta
           </Link>
         </p>
-      ) : null}
-
-      <AuthAlert tone="info" live={false}>
-        <strong>Primeiro acesso.</strong> Entre com o código no e-mail da compra. A senha é
-        opcional: se quiser, crie uma depois no seu perfil.
-      </AuthAlert>
-
+      </div>
       <LiveMessage message={announcement} />
-
-      <AuthHelpLink>Não consegue entrar? Veja a ajuda para entrar</AuthHelpLink>
     </div>
   )
 }
@@ -363,10 +398,10 @@ function ModeButton({
       aria-disabled={disabled || undefined}
       onClick={onClick}
       className={cn(
-        'min-h-14 rounded-[0.6rem] px-2 font-bold leading-tight focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
+        'inline-flex min-h-10 items-center justify-center gap-2 rounded-[0.6rem] border-2 px-1 py-1.5 font-extrabold text-xs leading-tight focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
         pressed
-          ? 'bg-card text-foreground shadow-[0_2px_0_var(--degrau-claro)]'
-          : 'bg-transparent text-muted-foreground hover:text-foreground',
+          ? 'border-primary bg-card text-(--acao-texto) shadow-(--sombra-cartao)'
+          : 'border-transparent text-muted-foreground hover:bg-white/60 hover:text-foreground',
       )}
     >
       {children}

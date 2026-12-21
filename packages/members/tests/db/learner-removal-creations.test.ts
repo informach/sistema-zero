@@ -7,6 +7,7 @@ import {
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleCreationExportRepository } from '../../src/infrastructure/persistence/drizzle/creation-export.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { DrizzleRealizadorPlacementsRepository } from '../../src/infrastructure/persistence/drizzle/realizador-summary.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -71,7 +72,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
   test('perfil sem linha canônica: cercado, as criações saem e a retirada fica agendada', async () => {
     const { account, profile } = await seed()
     const operationId = randomUUID()
+    const placements = new DrizzleRealizadorPlacementsRepository(database.connection.db)
+    const choice = { objective: null, suggested: null, chosen: 'base' } as const
+    await placements.write(profile, choice, at)
     const receipt = await purge(account, profile, operationId)
+    expect(receipt.deleted.realizador_placements).toBe(1)
+    expect(await placements.read(profile)).toBeNull()
+    await expect(placements.write(profile, choice, at)).rejects.toThrow()
+    expect(await placements.read(profile)).toBeNull()
 
     expect(receipt.deleted.pedagogical_creation_events).toBe(1)
     const [event] =

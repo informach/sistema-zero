@@ -48,17 +48,13 @@ const PedidoBody = t.Object(
   },
   { additionalProperties: false },
 )
+// O recado curto vale nas duas decisões (no aprovar desde 16/12/2026); o core confere o resto.
+const Recado = t.Optional(
+  t.Union([t.String({ minLength: 1, maxLength: PEDIDO_MURAL_RECADO_MAX }), t.Null()]),
+)
 const DecisaoBody = t.Union([
-  t.Object({ decisao: t.Literal('aprovar') }, { additionalProperties: false }),
-  t.Object(
-    {
-      decisao: t.Literal('recusar'),
-      recado: t.Optional(
-        t.Union([t.String({ minLength: 1, maxLength: PEDIDO_MURAL_RECADO_MAX }), t.Null()]),
-      ),
-    },
-    { additionalProperties: false },
-  ),
+  t.Object({ decisao: t.Literal('aprovar'), recado: Recado }, { additionalProperties: false }),
+  t.Object({ decisao: t.Literal('recusar'), recado: Recado }, { additionalProperties: false }),
 ])
 const semFiltros = (request: Request) => {
   if (new URL(request.url).searchParams.size > 0)
@@ -118,9 +114,15 @@ export function muralPedidosRoutes(deps: {
     )
     .get(
       '/members/parents/children/:profileId/mural-pedidos',
-      ({ headers, params, request }) => {
+      async ({ headers, params, request }) => {
         semFiltros(request)
-        return responsavel().listar(resolveParentActor(headers), params.profileId)
+        const view = await responsavel().listar(resolveParentActor(headers), params.profileId)
+        // A interface anterior valida a lista e cada item com um contrato estrito.
+        if (headers['x-family-view-version'] === '2') return view
+        return {
+          profileId: view.profileId,
+          pedidos: view.pedidos.map(({ projetoId: _projetoId, ...pedido }) => pedido),
+        }
       },
       { params: t.Object({ profileId: t.String({ format: 'uuid' }) }) },
     )

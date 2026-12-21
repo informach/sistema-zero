@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-6",
+  "title": "Onde a conexão faz falta",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caminho da consulta\n\nReconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um balcão pode continuar?\n\nReconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do pedido até a agenda remota.",
+                "hints": [
+                  "A consulta sai do aparelho.",
+                  "O roteador liga a rede local ao provedor."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "historia": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção.",
+                  "titulo": "O caminho da consulta",
+                  "quadro": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "planos": [[2, 3, 0, 1]],
+                  "ajuste": "Quem faz o pedido é a pessoa usando o navegador.",
+                  "tente": "Confira o que liga a rede local à internet.",
+                  "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preserve o pedido durante a queda sem confirmar uma vaga incerta.",
+                "hints": [
+                  "Um segundo aparelho pode depender do mesmo serviço.",
+                  "Separe receber uma solicitação de garantir a vaga."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "historia": "Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado.",
+                  "titulo": "Um balcão pode continuar?",
+                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.",
+                  "grupos": [
+                    {
+                      "nome": "Durante a queda",
+                      "opcoes": ["Outro terminal no mesmo serviço", "Registrar pendência local"]
+                    },
+                    {
+                      "nome": "Confirmar",
+                      "opcoes": ["Depois de sincronizar", "Pelo saldo antigo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "planos": [[1, 0]],
+                  "ajuste": "O outro terminal também depende do serviço indisponível.",
+                  "tente": "A cópia antiga pode indicar uma vaga já ocupada.",
+                  "explanation": "O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caminho da consulta",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um balcão pode continuar?",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

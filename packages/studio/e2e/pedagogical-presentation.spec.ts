@@ -3,17 +3,36 @@ import { AGE_BANDS } from '@sistemazero/core/age-bands'
 
 test.use({ viewport: { width: 1280, height: 900 } })
 
+// A galeria do playground também segue a faixa. Conferir o nome acessível em cada uma.
+const startByBand = {
+  faisca: 'Criar um jogo',
+  explorador: 'Novo jogo',
+  construtor: 'Novo projeto',
+  inventor: 'Novo projeto',
+  arquiteto: '+ Novo projeto',
+  visionario: '+ Novo projeto',
+  realizador: '+ Novo projeto',
+} satisfies Record<(typeof AGE_BANDS)[number], string>
+
 for (const band of AGE_BANDS) {
   test(`${band}: cria, edita e retoma com a apresentação automática`, async ({ page }, info) => {
     const errors: string[] = []
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
-    // No playground a faixa vale só para o editor: a lista é a de sempre, com o "+ Novo projeto".
-    await page.getByRole('button', { name: '+ Novo projeto', exact: true }).click()
-    await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
-    await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+    await page.getByRole('button', { name: startByBand[band], exact: true }).click()
+    const criaNoPalco = band === 'faisca' || band === 'explorador'
+    if (criaNoPalco) {
+      // Nas duas faixas, a criança escolhe o palco e o Estúdio dá o nome inicial.
+      await page
+        .getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+        .getByRole('button', { name: /^No palco\b/ })
+        .click()
+    } else {
+      await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
+      await page.getByRole('button', { name: 'Criar e abrir', exact: true }).click()
+    }
     await page.locator('.blocklySvg').first().waitFor()
-    if (!['faisca', 'explorador'].includes(band))
+    if (!criaNoPalco)
       await expect(
         page.locator('.blocklyToolboxCategory').filter({ hasText: 'Programação' }),
       ).toBeVisible()
@@ -37,7 +56,7 @@ for (const band of AGE_BANDS) {
     await page.getByRole('button', { name: 'Desfazer', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Refazer', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Refazer', exact: true }).click()
-    if (['faisca', 'explorador'].includes(band)) {
+    if (criaNoPalco) {
       // Cena Viva (C4): o projeto novo destas faixas se controla pelo palco; a barra de cima não
       // repete Rodar nem Parar.
       await expect(page.getByRole('button', { name: 'Parar', exact: true })).toHaveCount(0)

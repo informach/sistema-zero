@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-11",
+  "title": "Um carrinho na oficina",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Entrega de ferramentas\n\nProgramar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma caixa mudou de lugar\n\nProgramar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque a posição do carrinho depois de cada comando. Em qual linha ele pode passar pela coluna do meio?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue à bancada em três movimentos sem atravessar o bloqueio.",
+                "hints": [
+                  "Procure uma casa livre ao lado da saída.",
+                  "Depois de subir, percorra a fileira até a bancada."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "trajeto",
+                  "historia": "Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva.",
+                  "titulo": "Entrega de ferramentas",
+                  "quadro": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada.",
+                  "grupos": [
+                    {
+                      "nome": "Movimento 1",
+                      "opcoes": ["Subir", "Direita"]
+                    },
+                    {
+                      "nome": "Movimento 2",
+                      "opcoes": ["Subir", "Direita"]
+                    },
+                    {
+                      "nome": "Movimento 3",
+                      "opcoes": ["Subir", "Direita"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "trajeto",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "A casa à direita da saída está bloqueada.",
+                  "tente": "A linha de cima tem um caminho livre até a bancada.",
+                  "explanation": "O carrinho contornou a caixa e chegou à bancada sem atravessar o bloqueio."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O sensor consulta a próxima casa antes do movimento. Escolha o que fazer quando o caminho está livre e quando aparece uma caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance nas duas casas livres e evite a colisão na terceira.",
+                "hints": [
+                  "Comece verificando a ação para uma casa livre.",
+                  "Há duas opções que impedem o avanço diante da caixa."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sensor",
+                  "historia": "No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão.",
+                  "titulo": "Uma caixa mudou de lugar",
+                  "quadro": "Pista reta • livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.",
+                  "grupos": [
+                    {
+                      "nome": "Casa livre",
+                      "opcoes": ["Parar", "Avançar"]
+                    },
+                    {
+                      "nome": "Obstáculo",
+                      "opcoes": ["Continuar", "Parar e esperar", "Parar e avisar"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sensor",
+                  "planos": [[1, 1], [1, 2]],
+                  "ajuste": "A pista começa livre. Use as duas casas disponíveis.",
+                  "tente": "Se a caixa aparecer, não avance. Decida se quer emitir o aviso.",
+                  "explanation": "O carrinho parou na posição dois. O alerta é opcional e o sensor protegeu o percurso."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Entrega de ferramentas",
+      "objective": "Programar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma caixa mudou de lugar",
+      "objective": "Programar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

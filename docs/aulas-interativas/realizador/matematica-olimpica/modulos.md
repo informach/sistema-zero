@@ -6,7 +6,7 @@
 
 **Descrição longa:** Nível definido pela equivalência escolar e pelas condições do regulamento vigente. Interpretar, selecionar um método, justificar e reconhecer limites da resposta, sem usar rapidez como medida de capacidade. Todo o conteúdo necessário é ensinado nos vídeos; a apostila é apoio opcional.
 
-**Para quem:** Realizador, 18–24 anos.
+**Para quem:** Realizador, 18 anos ou mais (adultos e EJA).
 
 ## Módulo 1 · Contar, comparar e transformar quantidades
 

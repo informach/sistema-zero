@@ -4,6 +4,8 @@ export interface ProfileAdmissionJob {
   accountUserId: string
   leaseId: string
   attempts: number
+  /** Criação do perfil pela conta, com a precisão do Auth. */
+  authCreatedAtUTC6?: string
   /**
    * C3: o perfil que a família assumiu da escola (`take_provisional`). A origem da matrícula
    * original e o nascimento do perfil, lidos no claim; a admissão vai pela rota institucional do

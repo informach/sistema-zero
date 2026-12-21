@@ -9,23 +9,136 @@
       "plannedVideo": "Título: Ganhar reais e ganhar poder de compra\n\nCalcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a13-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Comparar valores em datas diferentes\n\nOrganizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a13-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule o fator líquido e divida pelo fator de preços.",
+                "hints": [
+                  "Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.",
+                  "Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.",
+                  "Pense no número de cestas que o novo saldo consegue comprar."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "Por que subtrair 8 de 10 não produz a taxa exata?",
+                  "titulo": "O que sobra em poder de compra",
+                  "consulta": "R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["10%", "4,17%", "R$ 880", "4,4%"],
+                    "alvos": ["Saldo líquido", "Retorno nominal líquido", "Retorno real aproximado"]
+                  },
+                  "respostas": [
+                    "O imposto foi descontado duas vezes.",
+                    "A divisão ajusta a base pelo novo nível de preços.",
+                    "A taxa real usa sempre o saldo bruto."
+                  ],
+                  "leituras": [
+                    "R$ 800 viram R$ 904 brutos em um ano. Custos e impostos somam R$ 24. O índice de preços sobe 5,6% no mesmo ano. Sem outros fluxos. Destinos. Saldo líquido, Retorno nominal líquido, Retorno real aproximado. Peças. 10%, 4,17%, R$ 880, 4,4%.",
+                    "Opção 1. O imposto foi descontado duas vezes. Opção 2. A divisão ajusta a base pelo novo nível de preços. Opção 3. A taxa real usa sempre o saldo bruto."
+                  ],
+                  "previsao": {
+                    "pergunta": "O retorno líquido real passa de 4%?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a alta de preços for de 8% no mesmo ano? Dê o retorno real líquido em % com duas casas decimais.",
+                    "unidade": "%",
+                    "modelo": "Retorno real = (fator líquido ÷ fator de preços − 1) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 185,
+                  "variacao": "Confira a conta. Calcule 1,10 dividido por 1,08. Retire uma unidade e multiplique por cem.",
+                  "ajuste": "Confira o quadro. Use R$ 880 sobre R$ 800, divida por 1,056 e retire 1.",
+                  "tente": "Pense no número de cestas que o novo saldo consegue comprar.",
+                  "explanation": "O retorno nominal líquido é 10%. Com preços 5,6% maiores, o real fica perto de 4,17%. Com 8% de alta, cai para 1,85%. A diferença simples de taxas é só uma aproximação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Desconte cada pagamento pelo prazo correto.",
+                "hints": [
+                  "Divida R$ 330 por 1,10 e R$ 363 por 1,21.",
+                  "A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.",
+                  "Para comparar fluxos, escolha a mesma data focal."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Por que não comparar diretamente a soma futura com R$ 600?",
+                  "titulo": "Dois pagamentos futuros",
+                  "consulta": "Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 300", "1,21", "R$ 600", "R$ 330"],
+                    "alvos": ["Fator de 2 anos", "Valor de cada parcela hoje", "Soma hoje"]
+                  },
+                  "respostas": [
+                    "Os pagamentos estão em datas diferentes e a taxa remunera o tempo.",
+                    "O segundo pagamento ocorre hoje.",
+                    "A taxa deve ser somada aos dois pagamentos futuros."
+                  ],
+                  "leituras": [
+                    "Compare receber R$ 600 hoje ou R$ 330 ao fim do ano 1 e R$ 363 ao fim do ano 2. Taxa de comparação de 10% ao ano com capitalização composta. Sem custos ou risco. Destinos. Fator de 2 anos, Valor de cada parcela hoje, Soma hoje. Peças. R$ 300, 1,21, R$ 600, R$ 330.",
+                    "Opção 1. Os pagamentos estão em datas diferentes e a taxa remunera o tempo. Opção 2. O segundo pagamento ocorre hoje. Opção 3. A taxa deve ser somada aos dois pagamentos futuros."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual proposta vale mais hoje?",
+                    "opcoes": ["Hoje", "Depois", "Empate"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a segunda parcela subisse para R$ 399,30, qual seria a soma das parcelas em valor presente?",
+                    "unidade": "R$",
+                    "modelo": "Valor presente = fluxo 1 ÷ 1,10 + fluxo 2 ÷ 1,21."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[1, 0, 2]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 63000,
+                  "variacao": "Confira a conta. A primeira parcela continua valendo R$ 300 hoje. Desconte a segunda por dois períodos.",
+                  "ajuste": "Confira o quadro. Divida R$ 330 por 1,10 e R$ 363 por 1,21.",
+                  "tente": "Para comparar fluxos, escolha a mesma data focal.",
+                  "explanation": "No início, cada parcela vale R$ 300 hoje. A segunda passa a valer R$ 330 no novo cenário. O valor presente total sobe para R$ 630. Outra taxa pode alterar a comparação."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +148,7 @@
       "title": "Ganhar reais e ganhar poder de compra",
       "objective": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +162,7 @@
       "title": "Comparar valores em datas diferentes",
       "objective": "Organizar fluxos em linha do tempo e aplicar uma regra consistente para comparar datas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +170,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular retorno real depois de custos e trazer vários fluxos a uma data comum.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

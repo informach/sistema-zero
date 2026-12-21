@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-visionario-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-visionario-avancado",
     "title": "Matemática · Visionário · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.operacoes.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 86",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 2 · Divisão e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -170,7 +170,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.operacoes.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 87",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -193,7 +193,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 2 · Divisão e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -326,7 +326,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.medidas-unidades.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 88",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -349,7 +349,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 4 · Trocas e partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -482,7 +482,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.calendario.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 89",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -505,7 +505,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 4 · Trocas e partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -638,7 +638,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.extremos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 90",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -661,7 +661,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 24 · Escalas e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -794,7 +794,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.trocas-posicionais.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 91",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -817,7 +817,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 1 · Códigos e bases. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -950,7 +950,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.multiplicar-decompor.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 92",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -973,7 +973,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 4 · Trocas e partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1106,7 +1106,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.divisao-euclidiana.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 93",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -1129,7 +1129,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 2 · Divisão e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1262,7 +1262,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.quadrados-magicos.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 94",
         "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
@@ -1285,7 +1285,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 4 · Trocas e partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1418,7 +1418,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.visionario.oficina-pecas.advanced",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Oficina de peças · Avançado",
         "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
@@ -1457,7 +1457,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Visionário · 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

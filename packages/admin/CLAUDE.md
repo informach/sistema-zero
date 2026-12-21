@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/admin
 
+## "Para quem cria" e o trabalho da faixa nas entregas (18/12/2026, Visionário)
+
+Plano "Pinta e Molda do Visionário", seções 5 e 6 (decisões dela: campos novos no Admin agora; a
+leitura do trabalho junto).
+- **Formulário dos blocos do Pinta e do Molda** (`lib/lesson-block-form.ts`): `briefPublico`,
+  `briefCriterios` (texto, um critério por linha) e `briefPedirTeste`. `briefFromForm` grava pelo
+  `lessonBriefFromForm` do core (nada preenchido = o bloco sai SEM a chave `brief`);
+  `briefFormFromContent` lê de volta (o Pinta na hidratação do `lesson-editor-client.tsx`, o Molda
+  pelo `moldaFormFromContent`). `briefFormIssue` recusa antes de salvar o que o core cortaria em
+  silêncio (mais de 6 critérios, critério ou público acima de 120, critério repetido) e termina no
+  `lessonBriefIssue`. Na galeria do Pinta o campo não vai (ela não abre o editor). Tela:
+  `components/editor/lesson-brief-fields.tsx` (seção "Para quem cria": Público, Critérios com 6
+  linhas e "Pedir teste com pessoas"). O objetivo da Proposta é o título da parte (sem campo).
+  ⚠️ **Deploy:** os esquemas do members são estritos; o members com o leitor do `brief` sobe ANTES
+  de o Admin gravar o campo (na staging sobe tudo junto). O manifesto da aula não leva o `brief`
+  (os blocos do Pinta e do Molda viajam como referência).
+- **Trabalho da faixa na entrega** (`components/professor/faixa-work-panel.tsx`, só leitura, Card
+  do admin): as seções do `faixaWorkSummary` do core (Proposta, critérios com estado, testes com
+  pessoas, decisões, créditos com licença e "o que mudei", limites, marcos). Vale para o Arquiteto e
+  o Visionário; sem trabalho, não aparece. Montado no `MoldaSubmissionCard` (com o documento
+  entregue, também quando o resumo do modelo não abre) e no `PintaSubmissionDocument` (com o
+  `root` já lido pelo `loadPintaReviewDocumentURL`).
+- Testes: `tests/lesson-brief-form.test.tsx`, `tests/faixa-work-panel.test.tsx` (Molda) e
+  `tests/pinta-submission-faixa-work.test.ts` (Pinta, processo à parte com dublês do editor).
+
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
+
+- Formulário do curso (`cursos/course-form-dialog.tsx`), logo depois da capa e só nos cursos que
+  o adulto lê (público adulto ou curso para pais): "Quem apresenta" (`#presenterName`, até 80,
+  `MAX_COURSE_PRESENTER_NAME_LENGTH` do core) e "Foto de quem apresenta" (`ImageUploader`
+  `scope="course"` com URL manual, `#presenterPhoto`, como a capa). O PATCH leva `presenterName` e
+  `presenterPhotoUrl` (vazio = `null`, apaga); no curso da criança os campos não aparecem e não vão
+  no corpo (o Members guarda o que tinha). `CourseView.presenterName?`/`presenterPhotoUrl?`.
+- Teste: `tests/course-presenter.test.tsx`.
+
 ## Dificuldade dentro da faixa (09/12/2026)
 
 - `PedagogicalClassificationsEditor` é compartilhado pela ficha da atividade e pela aba Faixa e
@@ -243,6 +278,14 @@ que mudou de id numa revisão antiga aparece como "Etapa de outra versão". Sem 
 Fatias de tempo não são visitas; não calcular média por passagem ou criança. A fase é
 observada na coleta do player, sem inferir eficácia.
 Teste: `tests/activity-measurements-panel.test.tsx`.
+
+`AssessmentResultsPanel` (`app/admin/bibliotecas/assessment-results-panel.tsx`, card "Resultado do
+simulado"), logo abaixo da medição quando há revisão publicada e alguma variante do rascunho é
+`interactionPolicy.mode = 'assessment'`: lê `GET /api/activity-library/activities/:activityId/
+assessment-results` (`getActivityAssessmentResults`) e mostra, por revisão (seletor quando há mais
+de uma; a mais nova por padrão), entregas, média de acertos, tempo médio por trecho e, por questão,
+acerto, branco, erro típico, tempo médio e quantos pediram a leitura. Agregado do Members, sem
+perfil. Teste: `tests/activity-assessment-results-panel.test.tsx`.
 
 ## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
 
@@ -2816,6 +2859,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 ## Como fazer: a biblioteca de ajuda do Kids (26/09/2026)
+
+**Tipo do tutorial (16/12/2026, Mesa da família, lote 6):** o editor tem o campo "Tipo" (Passo a
+passo ou Pergunta, `#t-kind`), que grava `draft.kind`; o padrão (`passo_a_passo`) fica fora do
+documento, então o tutorial de antes não muda ao abrir. O import aceita a chave `kind`
+(`CHAVES_DRAFT`). ⚠️ Ordem de deploy: members antes do admin (o `HelpDocumentSchema` do members é
+fechado). Trava: os dois últimos casos de `tests/help-editor-client.test.tsx`.
 
 Item **Como fazer** no grupo Configuração (`LifeBuoy`) → `/admin/como-fazer`
 (`como-fazer-client.tsx`: abas **Tutoriais** (lista com filtros e "Novo tutorial"), **Coleções**

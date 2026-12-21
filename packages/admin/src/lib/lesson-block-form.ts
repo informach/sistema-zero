@@ -7,6 +7,10 @@ import {
   type ConhecaTema,
   conhecaBlockIssue,
   type InteractiveBlock,
+  LESSON_BRIEF_LIMITS,
+  type LessonBrief,
+  lessonBriefFromForm,
+  lessonBriefIssue,
   MOLDA_LESSON_MAX_TRIANGLES,
   type MoldaLessonTemplateId,
   type MoldaLessonToolTier,
@@ -192,6 +196,14 @@ export interface BlockForm {
   moldaMaxTriangles: string
   /** Molda: a vaga de arte que o modelo preenche (vazia = o modelo não entra em jogo). */
   moldaArtSlotName: string
+  /**
+   * "Para quem cria" (a Proposta da parte, Visionário, 18/12/2026), nos blocos do Pinta e do Molda:
+   * o público, os critérios (um por linha) e o pedido de teste com pessoas. Sem nada = o bloco sai
+   * sem a chave `brief`. O objetivo da Proposta é o título da parte (não há campo para ele).
+   */
+  briefPublico: string
+  briefCriterios: string
+  briefPedirTeste: boolean
   /** Materiais complementares: o nome do bloco e a lista ordenada de itens. */
   materials: MaterialsValue
   /** Exibe o primeiro PDF em um leitor ao lado do vídeo quando couber. */
@@ -273,6 +285,9 @@ export const EMPTY_BLOCK: BlockForm = {
   moldaToolTier: '',
   moldaMaxTriangles: '',
   moldaArtSlotName: '',
+  briefPublico: '',
+  briefCriterios: '',
+  briefPedirTeste: false,
   materials: EMPTY_MATERIALS,
   materialsBookPreview: false,
 }
@@ -314,6 +329,47 @@ export function validateQuiz(quiz: LessonFormSnapshot<QuizValue>): string | null
     if (q.correctChoiceIds.length === 0) return `Pergunta ${n}: marque ao menos 1 opção correta.`
   }
   return null
+}
+
+type BriefFormFields = Pick<BlockForm, 'briefPublico' | 'briefCriterios' | 'briefPedirTeste'>
+
+/** O `brief` que o bloco grava (`undefined` = sem a chave), pela régua do core. */
+export function briefFromForm(f: BriefFormFields): LessonBrief | undefined {
+  return lessonBriefFromForm({
+    publico: f.briefPublico,
+    criterios: f.briefCriterios,
+    pedirTeste: f.briefPedirTeste,
+  })
+}
+
+/** Os campos "Para quem cria" a partir do `brief` salvo (o inverso do `briefFromForm`). */
+export function briefFormFromContent(brief: LessonBrief | undefined): BriefFormFields {
+  return {
+    briefPublico: brief?.publico ?? '',
+    briefCriterios: (brief?.criterios ?? []).join('\n'),
+    briefPedirTeste: brief?.pedirTeste === true,
+  }
+}
+
+/**
+ * O que está fora da régua em "Para quem cria", ou `null`. O `lessonBriefFromForm` corta e junta em
+ * silêncio; aqui a autora fica sabendo antes de perder um critério.
+ */
+export function briefFormIssue(f: BriefFormFields): string | null {
+  if (f.briefPublico.replace(/\s+/g, ' ').trim().length > LESSON_BRIEF_LIMITS.publico)
+    return `O público tem até ${LESSON_BRIEF_LIMITS.publico} caracteres.`
+  const linhas = f.briefCriterios
+    .split('\n')
+    .map((linha) => linha.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+  if (linhas.length > LESSON_BRIEF_LIMITS.criterios)
+    return `São até ${LESSON_BRIEF_LIMITS.criterios} critérios, um por linha.`
+  if (linhas.some((linha) => linha.length > LESSON_BRIEF_LIMITS.criterio))
+    return `Cada critério tem até ${LESSON_BRIEF_LIMITS.criterio} caracteres.`
+  if (new Set(linhas.map((linha) => linha.toLocaleLowerCase('pt-BR'))).size < linhas.length)
+    return 'Os critérios não podem se repetir.'
+  // A última rede: a mesma régua que o members aplica ao salvar.
+  return lessonBriefIssue(briefFromForm(f))
 }
 
 const num = (s: string): number | undefined => (s.trim() ? Number(s) : undefined)
@@ -503,7 +559,7 @@ export function buildContent(
         ...(signatures.length > 0 ? { signatures } : {}),
       }
     }
-    case 'pinta':
+    case 'pinta': {
       if (f.galleryEnabled)
         return {
           kind: 'pinta',
@@ -511,6 +567,7 @@ export function buildContent(
           initialAsset: null,
           gallery: { minItems: f.galleryMin, maxItems: f.galleryMax },
         }
+      const brief = briefFromForm(f)
       return {
         kind: 'pinta',
         purpose: f.toolPurpose,
@@ -534,7 +591,10 @@ export function buildContent(
               },
             }
           : {}),
+        // A Proposta da parte (Visionário): sem nada preenchido, o bloco sai sem a chave.
+        ...(brief ? { brief } : {}),
       }
+    }
     case 'pensa':
       return { kind: 'pensa', initialBoard: f.pensaInitialBoard, purpose: f.toolPurpose }
     case 'molda':
@@ -566,6 +626,9 @@ type MoldaFormFields = Pick<
   | 'moldaToolTier'
   | 'moldaMaxTriangles'
   | 'moldaArtSlotName'
+  | 'briefPublico'
+  | 'briefCriterios'
+  | 'briefPedirTeste'
 >
 
 /**
@@ -574,6 +637,7 @@ type MoldaFormFields = Pick<
  */
 function buildMoldaContent(f: MoldaFormFields): MoldaBlock {
   const maxTriangles = f.moldaMaxTriangles.trim() ? Number(f.moldaMaxTriangles.trim()) : undefined
+  const brief = briefFromForm(f)
   return {
     kind: 'molda',
     start:
@@ -586,6 +650,8 @@ function buildMoldaContent(f: MoldaFormFields): MoldaBlock {
     ...(f.toolPurpose !== 'experiment' && isArtSlotName(f.moldaArtSlotName)
       ? { artSlot: { name: f.moldaArtSlotName } }
       : {}),
+    // A Proposta da parte (Visionário): sem nada preenchido, o bloco sai sem a chave.
+    ...(brief ? { brief } : {}),
   }
 }
 
@@ -601,6 +667,7 @@ export function moldaFormFromContent(c: MoldaBlock): MoldaFormFields {
     moldaToolTier: c.allowTools ?? '',
     moldaMaxTriangles: c.maxTriangles !== undefined ? String(c.maxTriangles) : '',
     moldaArtSlotName: c.artSlot?.name ?? '',
+    ...briefFormFromContent(c.brief),
   }
 }
 
@@ -642,6 +709,11 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
       return studioArtSlotsFormIssue(f.studioArtSlots)
     }
     case 'pinta': {
+      // "Para quem cria" vale nos dois modos (só a galeria não abre o editor e não leva o campo).
+      if (!f.galleryEnabled) {
+        const briefIssue = briefFormIssue(f)
+        if (briefIssue) return briefIssue
+      }
       // No modo exploração os campos da vaga somem e ela não vai ao payload: nada a conferir.
       if (f.toolPurpose === 'experiment') return null
       if (f.pintaArtSlotReplaces && !f.pintaArtSlotName)
@@ -675,6 +747,8 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
         !isArtSlotName(f.moldaArtSlotName)
       )
         return 'O nome da vaga do modelo usa só letras minúsculas, números e hífen.'
+      const briefIssue = briefFormIssue(f)
+      if (briefIssue) return briefIssue
       // A última rede: a mesma régua que o members aplica ao salvar.
       return moldaLessonBlockIssue(buildMoldaContent(f))
     }

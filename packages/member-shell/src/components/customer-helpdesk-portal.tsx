@@ -18,7 +18,9 @@ import {
   type CustomerTicketDetail,
   type CustomerTicketMessageView,
   type CustomerTicketPage,
+  type CustomerTicketQueue,
   type CustomerTicketView,
+  customerTicketQueueTarget,
   TICKET_PURPOSE_LABELS,
   TICKET_PURPOSES,
   type TicketPurpose,
@@ -95,6 +97,9 @@ export function CustomerHelpdeskPortal({
   parentAreaHref,
   headingLevel = 'h1',
   initialPurpose = 'support',
+  initialQueue,
+  initialTicketId,
+  onClose,
 }: {
   initialPage?: CustomerTicketPage
   initialLoadFailed?: boolean
@@ -104,8 +109,25 @@ export function CustomerHelpdeskPortal({
   headingLevel?: 'h1' | 'h2'
   /** P1-14: canal já escolhido por um atalho (ex.: "Denúncia ou segurança" na Ajuda dos pais). */
   initialPurpose?: TicketPurpose
+  /**
+   * Lote 6 (Família, 16/12/2026): fila escolhida num cartão "Falar com a equipe". Abre o
+   * formulário com Canal e Categoria já marcados (`customerTicketQueueTarget`); vence o
+   * `initialPurpose`. Ausente (o Kids), nada muda.
+   */
+  initialQueue?: CustomerTicketQueue
+  /**
+   * Lote 6 (Família): o chamado clicado na tabela "Seus chamados" da Ajuda já abre a conversa
+   * dele. Ausente (o Kids), nada muda.
+   */
+  initialTicketId?: string
+  /**
+   * Lote 6 (Família): a Ajuda tem a própria lista de chamados; "Voltar" e "Cancelar" devolvem a
+   * ela em vez de abrir a lista do portal. Ausente (o Kids), nada muda.
+   */
+  onClose?: () => void
 }) {
   const Heading = headingLevel
+  const queueTarget = initialQueue ? customerTicketQueueTarget(initialQueue) : null
   const [page, setPage] = useState(initialPage)
   const [mode, setMode] = useState<'list' | 'new' | 'detail'>('list')
   const [detail, setDetail] = useState<CustomerTicketDetail | null>(null)
@@ -119,12 +141,16 @@ export function CustomerHelpdeskPortal({
   const [gateExpired, setGateExpired] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [subject, setSubject] = useState('')
-  const [category, setCategory] = useState<CustomerTicketCategory | ''>('')
-  const [purpose, setPurpose] = useState<TicketPurpose>(initialPurpose)
-  // Atalho de canal abre direto o formulário do chamado novo.
+  const [category, setCategory] = useState<CustomerTicketCategory | ''>(
+    queueTarget?.purpose === 'support' ? (queueTarget.category ?? '') : '',
+  )
+  const [purpose, setPurpose] = useState<TicketPurpose>(queueTarget?.purpose ?? initialPurpose)
+  // Atalho de canal (ou de fila) abre direto o formulário do chamado novo; o chamado escolhido
+  // fora do portal (`initialTicketId`) abre a conversa dele.
   // biome-ignore lint/correctness/useExhaustiveDependencies: só na montagem.
   useEffect(() => {
-    if (initialPurpose !== 'support') setMode('new')
+    if (initialTicketId) void openTicket(initialTicketId)
+    else if (queueTarget || initialPurpose !== 'support') setMode('new')
   }, [])
   const [firstMessage, setFirstMessage] = useState('')
   const [reply, setReply] = useState('')
@@ -329,6 +355,10 @@ export function CustomerHelpdeskPortal({
   }
 
   function showList() {
+    if (onClose) {
+      onClose()
+      return
+    }
     setMode('list')
     setDetail(null)
     clearFeedback()

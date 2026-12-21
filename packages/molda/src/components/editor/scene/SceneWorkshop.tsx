@@ -1,7 +1,10 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { EditorFrameFooter } from '@sistemazero/ui/editor-frame'
 import { type CSSProperties, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
+import { FAMILIA_FRAME_COPY } from '../../../core/familiaFrameCopy'
 import { NATIVE_IMPORT_COPY } from '../../../core/nativeImportCopy'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
 import { triggerDownload } from '../../../export/download'
@@ -32,6 +35,7 @@ import type { EditorStore } from '../../../state/editorStore'
 import type { SceneRecoveryController } from '../../../state/sceneRecoveryController'
 import type { SceneStorageObserver } from '../../../state/sceneStorageObserver'
 import type { SceneViewportFactory, SceneViewportPort } from '../../../viewport/sceneViewportTypes'
+import { useMoldaHostChrome } from '../../hostChrome'
 import { RequiresTool, useMoldaToolAccess } from '../../toolAccess'
 import { Button } from '../../ui/Button'
 import { Dialog, isMoldaDialogOpen } from '../../ui/Dialog'
@@ -63,6 +67,7 @@ import { ScenePaletteLibrary } from './ScenePaletteLibrary'
 import { SceneRigPanel } from './SceneRigPanel'
 import { SceneSaveProtection } from './SceneSaveProtection'
 import { SceneSelectionModes } from './SceneSelectionModes'
+import { SceneShapeIcon } from './SceneShapeIcon'
 import { SceneSolidCutBar } from './SceneSolidCutBar'
 import { SceneStorageNotice } from './SceneStorageNotice'
 import { SceneTile } from './SceneTile'
@@ -110,8 +115,13 @@ export function SceneWorkshop({
   canResyncToStudio?: (id: string) => Promise<boolean>
 }) {
   // Faísca (proposta visual de 11/12/2026): só o Modelar; pintar faces e animar ficam para depois.
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  const band = useCreatorPresentation()?.band
+  const faisca = band === 'faisca'
   const workshop = useSceneWorkshop(editor)
+  // A moldura do Família (17/12/2026): só na oficina que tem para onde sair (o bloco de aula,
+  // sem `onExit`, segue com a barra dele mesmo que um host mande a moldura).
+  const hostFrame = useMoldaHostChrome()?.frame ?? null
+  const frame = onExit ? hostFrame : null
   const sheetView = useScenePaintSheetView()
   const sheetOpen = workshop.area === 'sheet' || workshop.area === 'uv'
   const sheetStyle: CSSProperties & { '--mld-sheet-width': string } = {
@@ -131,6 +141,7 @@ export function SceneWorkshop({
     onFailure: (message) => setWorkshopMessage(message ?? COPY.editor.studioSyncFailed),
   })
   const { mode, changeMode } = workshop
+  const simpleLayout = mode === 'model' ? creatorBandLayout(band) : null
   const { can } = useMoldaToolAccess()
   const editingComponents =
     mode === 'model' &&
@@ -432,6 +443,21 @@ export function SceneWorkshop({
       open(true)
     })
   }
+  /**
+   * "Ver modelo" (a ação principal da moldura do Família): o modelo inteiro, limpo. Liga o
+   * "Olhar" que o palco já tem (sem alças nem ferramenta de editar; o mesmo estado do botão da
+   * vista), mostra todas as peças e enquadra o modelo todo, como o "Enquadrar". Não muda nada da
+   * criação: escolha, desfazer e arquivo ficam como estavam. O mesmo botão volta a editar (como
+   * o Esc ou uma ferramenta, que já desligavam o "Olhar").
+   */
+  function showModel() {
+    // O mesmo que o "Olhar" do palco faz antes de ligar (solta o pincel de forças e o gesto).
+    workshop.skinPaint.cancel()
+    exportViewport?.cancelGesture()
+    workshop.setIsolation(null)
+    workshop.setLooking(true)
+    exportViewport?.frame(false)
+  }
   // Slots estáveis para ferramentas, câmera e instrução contextual.
   const slots: SceneCanvasSlots = {
     ...(mode === 'paint' ? {} : { tools: toolsSlot, areaTools: areaToolsSlot }),
@@ -452,8 +478,20 @@ export function SceneWorkshop({
       {COPY.editor.model.isolation.toggle}
     </Button>
   )
+  const paletteLibrary = (
+    <RequiresTool family="model.finish">
+      <div className="mx-1 mb-3 rounded-xl border border-mld-border bg-mld-surface p-3">
+        <ScenePaletteLibrary
+          palette={document}
+          busy={workshop.paint.drawing || workshop.paint.busy}
+          apply={(next) => workshop.run((source) => setScenePalette(source, next))}
+        />
+      </div>
+    </RequiresTool>
+  )
   return (
     <section
+      data-mld-montar={simpleLayout ?? undefined}
       data-molda-theme={theme}
       aria-label={copy.title}
       onClickCapture={(event) => {
@@ -671,11 +709,21 @@ export function SceneWorkshop({
       className="mld-workshop flex min-h-0 flex-1 flex-col overflow-hidden bg-mld-bg text-mld-text"
     >
       <SceneWorkshopBar
+        frame={frame}
         requestTransition={workshop.requestTransition}
         help={<SceneFirstSteps key={document.id} compact inline context={mode} />}
         editor={editor}
         name={document.name}
-        tabs={faisca ? undefined : <SceneModeTabs mode={mode} onChange={changeMode} />}
+        tabs={
+          faisca ? (
+            <span className="mld-montar-title mld-display">
+              <SceneShapeIcon kind="box" />
+              Molda
+            </span>
+          ) : (
+            <SceneModeTabs mode={mode} onChange={changeMode} />
+          )
+        }
         onExit={onExit}
         beforeExit={() => studioSync.prepareExit(editor.getState().savedAsset)}
         backup={backup}
@@ -845,9 +893,10 @@ export function SceneWorkshop({
               <div className="mld-stage-viewport" data-mode={mode}>
                 {/* As ferramentas de OLHAR flutuam no alto do palco em dois cartões brancos. */}
                 <div className="mld-stage-toolbar">
-                  {mode === 'model' && !workshop.rigDraft && can('model.components') && (
-                    <SceneSelectionModes workshop={workshop} />
-                  )}
+                  {mode === 'model' &&
+                    !simpleLayout &&
+                    !workshop.rigDraft &&
+                    can('model.components') && <SceneSelectionModes workshop={workshop} />}
                   {mode === 'animation' && (
                     <label
                       className="mld-float mld-previous-pose mld-auto-key"
@@ -875,10 +924,13 @@ export function SceneWorkshop({
                       Ver todas as peças
                     </button>
                   )}
-                  <div className="mld-float ml-auto">
-                    <div ref={setViewSlot} className="contents" />
-                    <div ref={setTogglesSlot} className="contents" />
-                  </div>
+                  {/* Na moldura do Família a vista mora no rodapé (o palco continua dono). */}
+                  {!frame && (
+                    <div className="mld-float ml-auto">
+                      <div ref={setViewSlot} className="contents" />
+                      <div ref={setTogglesSlot} className="contents" />
+                    </div>
+                  )}
                 </div>
                 <SceneCanvas
                   measurementStep={workshop.measurementStep}
@@ -1170,6 +1222,7 @@ export function SceneWorkshop({
               />
             ) : (
               <SceneInspectorSections
+                activeTool={workshop.tool}
                 mode={mode}
                 overview={
                   mode === 'animation' ? (
@@ -1268,20 +1321,13 @@ export function SceneWorkshop({
                   </div>
                 ) : (
                   <>
-                    <RequiresTool family="model.finish">
-                      <div className="mx-1 mb-3 rounded-xl border border-mld-border bg-mld-surface p-3">
-                        <ScenePaletteLibrary
-                          palette={document}
-                          busy={workshop.paint.drawing || workshop.paint.busy}
-                          apply={(next) => workshop.run((source) => setScenePalette(source, next))}
-                        />
-                      </div>
-                    </RequiresTool>
+                    {!simpleLayout && paletteLibrary}
                     <SceneNodeProperties
                       workshop={workshop}
                       booleanTools={booleanTools}
                       viewport={exportViewport}
                     />
+                    {simpleLayout && paletteLibrary}
                   </>
                 )}
               </SceneInspectorSections>
@@ -1289,6 +1335,22 @@ export function SceneWorkshop({
           </WorkspaceInspector>
         </div>
       </div>
+      {frame && (
+        <EditorFrameFooter
+          frame={frame}
+          onAction={workshop.looking ? () => workshop.setLooking(false) : showModel}
+          actionLabel={workshop.looking ? FAMILIA_FRAME_COPY.backToEditing : undefined}
+          actionIcon={workshop.looking ? 'pencil' : undefined}
+          actionDisabled={!exportViewport}
+        >
+          {/* As vistas de sempre (Olhar, Vista, grade, raio-X, Enquadrar e os ajustes do palco),
+              pelos MESMOS portais: o palco segue dono do estado delas. */}
+          <fieldset aria-label={COPY.editor.model.viewControls} className="mld-frame-view">
+            <div ref={setViewSlot} className="contents" />
+            <div ref={setTogglesSlot} className="contents" />
+          </fieldset>
+        </EditorFrameFooter>
+      )}
       <Dialog
         open={exportOpen}
         title={copy.glbExport.title}

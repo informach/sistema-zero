@@ -73,3 +73,7 @@ Em produção, bibliotecas exigem revisão de outra pessoa real antes da publica
 ## Limites pedagógicos e documentais
 
 A estrutura oficial de Anos Iniciais está distinguida do detalhamento adaptado. As questões oficiais sem enunciado disponível não foram reconstruídas a partir do gabarito. O material fornecido em inglês foi estudado com adaptação ao Brasil; contas incorretas e generalizações sem base foram rejeitadas no estudo das fontes. Classificação editorial por faixa e tema não significa teste com estudantes. O objetivo é a preparação ampla, com retomadas; não há promessa de pontuação em uma prova futura.
+
+## Correção posterior à conferência administrativa
+
+O relato de bloqueio no Kids revelou que a revisão administrativa não comprovava o acesso do aluno. A [conferência de acesso](ACESSO-PELO-ALUNO.md) documenta a causa, a liberação do catálogo dos perfis administrativos de teste, os avisos de preparação das aulas e a abertura real dos players financeiro e de matemática. Os vídeos continuam aguardando produção.

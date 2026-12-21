@@ -290,6 +290,57 @@ describe('o serviço da faixa', () => {
     expect(lidos).toHaveLength(2)
   })
 
+  test.each([
+    'trilhas',
+    'contexto',
+  ])('a sessão reconsulta uma faixa ausente após a admissão em %s', async (primeira) => {
+    const snapshots = new MemorySnapshots()
+    let admitted = false
+    let now = AT
+    let calls = 0
+    const service = new LearnerBandService({
+      snapshots,
+      ages: {
+        async read(ids) {
+          calls++
+          return {
+            today: TODAY,
+            bands: ids.map((profileId) => ({
+              profileId,
+              band: admitted ? ('realizador' as const) : null,
+            })),
+          }
+        },
+      },
+      classes: { read: async (ids) => SEM_ESCOLA(ids) },
+      logger: { warn: () => {} },
+      clock: () => now,
+    })
+    const identity = {
+      kind: 'learner_profile' as const,
+      profileId: ANA,
+      creatorAccountSnapshotId: BIA,
+    }
+    expect((await service.ofProfiles([ANA])).get(ANA)?.band).toBeNull()
+    admitted = true
+    now = new Date(AT.getTime() + 1000)
+    expect((await service.readingOf(identity)).ageBand).toBeNull()
+    expect(calls).toBe(1)
+    now = new Date(AT.getTime() + 5000)
+    // Nem a leitura em lote nem a apresentação atualizam o retrato. A trilha pode abrir primeiro.
+    expect((await service.ofProfiles([ANA])).get(ANA)?.band).toBeNull()
+    expect((await service.presentationOf(identity)).band).toBeNull()
+    expect(calls).toBe(1)
+    if (primeira === 'trilhas') expect((await service.profileView(ANA)).band).toBe('realizador')
+    else expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect((await service.profileView(ANA)).band).toBe('realizador')
+    expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect((await service.readings([ANA])).get(ANA)?.view.source).toBe('age')
+    now = new Date(AT.getTime() + 60000)
+    expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect(calls).toBe(2)
+  })
+
   test('uma fonte fora: vale o retrato guardado (stale) e nada é gravado', async () => {
     const { service, snapshots, avisos } = montar({ escola: false })
     expect((await service.ofProfiles([ANA])).get(ANA)).toEqual({

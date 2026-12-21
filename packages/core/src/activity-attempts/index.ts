@@ -1,11 +1,13 @@
 import { z } from 'zod'
 import {
   ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+  ActivityInteractionMarksSchema,
   ActivityInteractionReviewSchema,
   ActivityInteractionStateSchema,
   ActivityInteractionSupportSchema,
 } from '../activity-interactions'
 import {
+  ActivityAssessmentReviewSchema,
   type ActivityPublicationContent,
   ActivityToolSchema,
   LearnerActivityContentSchema,
@@ -30,6 +32,9 @@ import { ACTIVITY_CATALOGUE_PAGE_LIMIT, ActivityCatalogueQuerySchema } from './c
 export const ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v1'
 export const INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v2'
 export const FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v3'
+
+// Janela de retomada da página inicial. O mapa completo usa o progresso por biblioteca.
+export const RECENT_ACTIVITY_ATTEMPTS_LIMIT = 50
 
 export const ACTIVITY_ATTEMPT_STATES = [
   'created',
@@ -219,6 +224,7 @@ export const ActivityInteractionViewSchema = z
     result: z.enum(['saved', 'passed', 'not_yet', 'recorded', 'pending']),
     submitted: z.boolean().optional(),
     review: ActivityInteractionReviewSchema.optional(),
+    marks: ActivityInteractionMarksSchema.optional(),
     feedback: z.string().max(4_000),
     summary: z.string().max(4_000),
     withSupport: z.boolean(),
@@ -545,6 +551,8 @@ export type AttemptInteractionFact = Readonly<{
   stepId: string
   result: 'saved' | 'passed' | 'not_yet' | 'recorded' | 'pending'
   submitted?: boolean
+  /** A evidência da entrega distingue pular a explicação de não a ter registrado ainda. */
+  blankJustification?: boolean
   withSupport: boolean
 }>
 export type AttemptCompletionFacts = Readonly<{
@@ -604,7 +612,11 @@ export function decideAttemptCompletion(
         (requirement.acceptance === 'submitted'
           ? latest.submitted === true && latest.result !== 'saved'
           : requirement.acceptance === 'recorded'
-            ? latest.submitted === true && latest.result === 'recorded'
+            ? latest.submitted === true &&
+              (latest.result === 'recorded' ||
+                (policy.interactionMode === 'assessment' &&
+                  latest.blankJustification === true &&
+                  latest.result === 'not_yet'))
             : latest.result === 'passed')
       if (!accepted) miss()
       else if (latest?.withSupport) withSupport = true
@@ -712,6 +724,8 @@ export const ActivityPlayerViewSchema = z
     steps: z.array(AttemptStepProgressSchema).readonly(),
     checks: z.array(AttemptCheckViewSchema).readonly(),
     interactions: z.array(ActivityInteractionViewSchema).max(64).readonly().optional(),
+    /** Só em prova (modo avaliação) já encerrada: a certa e o caminho de cada questão. */
+    assessmentReview: ActivityAssessmentReviewSchema.optional(),
     missing: z.array(MissingRequirementSchema).readonly(),
     context: LearningContextSchema,
   })

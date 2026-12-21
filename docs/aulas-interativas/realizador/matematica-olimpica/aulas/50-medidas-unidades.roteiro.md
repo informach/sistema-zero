@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Pause para preparar sua ideia. Depois continue para conferir. O limite é 6000 g; subtraindo a massa presente, sobram 350 g. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Régua, balança e recipientes com unidade identificada; prever antes de medir.
+Uma caixa suporta 6 kg e contém 5.650 g. Quantos gramas pode receber?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use gramas nos dois lados da comparação.
+
+**Resposta e devolutiva.** 350 g. 6 kg são 6.000 g. A diferença é 350 g.
+
+### Aplique em outro caso
+
+Você tem 1,5 L de água e copos de 300 mL. Quantos copos completos pode encher?
+
+**Apoio.** Converta o volume disponível antes de dividir.
+
+**Resposta e devolutiva.** 5. 1,5 L são 1.500 mL. Dividir por 300 dá 5 copos.

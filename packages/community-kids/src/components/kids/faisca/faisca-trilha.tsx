@@ -19,6 +19,7 @@ import { TrackChest } from '../band-tracks/track-chest'
 import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 import type { TrailArtSide } from '../trail-layout'
 import { TrailUnitBody } from '../trail-unit-body'
+import { FaiscaVazio } from './faisca-estados'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
 
 /**
@@ -30,8 +31,11 @@ const LARGURA = 640
 const LINHA = 260
 /** No Explorador, no Construtor e no Inventor as etapas são um passo menores. */
 const LINHA_EX = 228
-/** Espaço a mais em cima quando a primeira parada é a etapa de agora (o balão "Começar"). */
-const BALAO = 48
+/**
+ * Espaço a mais em cima quando a primeira parada é a etapa de agora (o balão "Começar"). O balão
+ * fica tão longe do anel quanto o nome da etapa fica de lado (pedido de 14/12/2026).
+ */
+const BALAO = 68
 /** Direita, esquerda, esquerda, direita… (entre dois nós do mesmo lado, uma barriga para fora). */
 const LADOS = [1, -1, -1, 1] as const
 /** O afastamento dos nós do centro: proporcional à largura, sem passar da borda no celular. */
@@ -48,35 +52,123 @@ export function amplitudeDoCaminho(largura: number): number {
   return Math.min(AMPLITUDE.maximo, Math.max(AMPLITUDE.minimo, largura * AMPLITUDE.fracao))
 }
 
+type Ponto = { x: number; y: number }
+/** Um trecho do caminho: uma cúbica de `de` a `ate`, com os dois pontos de controle. */
+type TrechoDoCaminho = { de: Ponto; c1: Ponto; c2: Ponto; ate: Ponto; arco: boolean }
+
+/** O espaço entre os pontinhos brancos da faixa (o `strokeDasharray="0 15"`). */
+const PASSO_DOS_PONTOS = 15
+
 /**
- * O traçado do caminho entre os nós, passando pelo centro de cada um (o círculo cobre o trecho por
- * baixo): de um lado para o outro, um "S" suave; entre dois nós do mesmo lado, um arco único para
- * fora (como os nós 2 e 3 da referência), com o ponto mais de fora a meio caminho entre o nó e a
- * borda. Cada trecho é uma cúbica cujo polígono de controle muda de direção na horizontal no máximo
- * uma vez, então a faixa nunca faz "ondinha" entre dois nós.
+ * A geometria do caminho (referência "trilha simétrica", 15/12/2026), calculada a partir dos centros
+ * dos nós: entre lados opostos, uma diagonal reta; entre dois nós do mesmo lado, um único arco
+ * cúbico para fora. Com A = amplitude, M = centro − A (do nó até a borda) e f = min(0,45, M / 3A),
+ * a diagonal leva as alças em P + f(Q − P) e Q − f(Q − P) (na própria reta) e o arco em
+ * (X, P.y + fH) e (X, Q.y − fH), com X = P.x ± 2Af para fora. Como os passos verticais são iguais,
+ * as duas alças de cada união ficam na mesma reta, opostas e do mesmo tamanho: o arco chega e sai na
+ * direção da diagonal, sem quina nem "S". O arco é simétrico, então o ponto mais de fora fica na
+ * metade da altura entre os dois nós (com f sem o teto, a meio caminho entre o nó e a borda), e a
+ * diagonal seguinte é o reflexo exato da anterior nessa horizontal. Sem amplitude, uma reta vertical.
  */
+export function trechosDoCaminho(
+  pontos: readonly Ponto[],
+  centro: number,
+  amplitude: number,
+): TrechoDoCaminho[] {
+  const margem = Math.max(0, centro - amplitude)
+  const f = amplitude > 0 ? Math.min(0.45, margem / (3 * amplitude)) : 0
+  const trechos: TrechoDoCaminho[] = []
+  for (let index = 1; index < pontos.length; index++) {
+    const p = pontos[index - 1]
+    const q = pontos[index]
+    if (!p || !q) continue
+    const altura = q.y - p.y
+    const largura = q.x - p.x
+    const mesmoLado = amplitude > 0 && Math.sign(p.x - centro) === Math.sign(q.x - centro)
+    if (mesmoLado) {
+      const x = p.x + (Math.sign(p.x - centro) || 1) * 2 * amplitude * f
+      trechos.push({
+        de: p,
+        c1: { x, y: p.y + f * altura },
+        c2: { x, y: q.y - f * altura },
+        ate: q,
+        arco: true,
+      })
+    } else {
+      // Sem amplitude as alças ficam a um terço: a reta vertical, com as alças editáveis.
+      const g = amplitude > 0 ? f : 1 / 3
+      trechos.push({
+        de: p,
+        c1: { x: p.x + g * largura, y: p.y + g * altura },
+        c2: { x: q.x - g * largura, y: q.y - g * altura },
+        ate: q,
+        arco: false,
+      })
+    }
+  }
+  return trechos
+}
+
+/** O traçado SVG do caminho, passando pelo centro de cada nó (o círculo cobre o trecho por baixo). */
 export function curvaDoCaminho(
-  pontos: readonly { x: number; y: number }[],
+  pontos: readonly Ponto[],
   centro: number,
   amplitude: number,
 ): string {
-  // Do nó até a borda do caminho, do lado de fora.
-  const margem = Math.max(0, centro - amplitude)
-  return pontos
-    .map((p, index) => {
-      if (index === 0) return `M${p.x} ${p.y}`
-      const antes = pontos[index - 1] ?? p
-      const altura = p.y - antes.y
-      if (Math.abs(antes.x - p.x) < 1) {
-        // Os dois pontos de controle na mesma vertical, para fora: o arco sai 3/4 do deslocamento
-        // deles, ou seja, a metade da margem.
-        const fora = Math.sign(p.x - centro) || 1
-        const cx = p.x + fora * ((margem / 2) * (4 / 3))
-        return `C${cx} ${antes.y + altura * 0.3}, ${cx} ${p.y - altura * 0.3}, ${p.x} ${p.y}`
-      }
-      return `C${antes.x} ${antes.y + altura * 0.5}, ${p.x} ${p.y - altura * 0.5}, ${p.x} ${p.y}`
-    })
-    .join(' ')
+  const primeiro = pontos[0]
+  if (!primeiro) return ''
+  return [
+    `M${primeiro.x} ${primeiro.y}`,
+    ...trechosDoCaminho(pontos, centro, amplitude).map(
+      ({ c1, c2, ate }) => `C${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${ate.x} ${ate.y}`,
+    ),
+  ].join(' ')
+}
+
+function pontoDaCubica({ de, c1, c2, ate }: TrechoDoCaminho, t: number): Ponto {
+  const u = 1 - t
+  const a = u * u * u
+  const b = 3 * u * u * t
+  const c = 3 * u * t * t
+  const d = t * t * t
+  return {
+    x: a * de.x + b * c1.x + c * c2.x + d * ate.x,
+    y: a * de.y + b * c1.y + c * c2.y + d * ate.y,
+  }
+}
+
+/** O comprimento da cúbica de t = 0 até `ate` (a reta é exata; o arco, por 256 cordas). */
+function comprimento(trecho: TrechoDoCaminho, ate = 1): number {
+  if (!trecho.arco) {
+    const fim = pontoDaCubica(trecho, ate)
+    return Math.hypot(fim.x - trecho.de.x, fim.y - trecho.de.y)
+  }
+  const passos = 256
+  let total = 0
+  let antes = trecho.de
+  for (let i = 1; i <= passos; i++) {
+    const agora = pontoDaCubica(trecho, (ate * i) / passos)
+    total += Math.hypot(agora.x - antes.x, agora.y - antes.y)
+    antes = agora
+  }
+  return total
+}
+
+/**
+ * A distância, ao longo do caminho, do primeiro nó até o meio do primeiro arco (o ponto mais de fora
+ * dele). Sem arco, zero.
+ */
+export function distanciaAteOMeioDoArco(
+  pontos: readonly Ponto[],
+  centro: number,
+  amplitude: number,
+): number {
+  let distancia = 0
+  for (const trecho of trechosDoCaminho(pontos, centro, amplitude)) {
+    if (trecho.arco) return distancia + comprimento(trecho, 0.5)
+    distancia += comprimento(trecho)
+  }
+  return 0
 }
 
 /**
@@ -207,9 +299,14 @@ export function FaiscaTrilha({
       >
         <div className="min-w-0">
           {!track.items.length ? (
-            <p className="kids-carta p-6 font-bold text-lg">
-              Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
-            </p>
+            compacta ? (
+              <p className="kids-carta p-6 font-bold text-lg">
+                Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
+              </p>
+            ) : (
+              // Estados da Faísca (16/12/2026): o vazio com o Zappy, o Ouvir e "Chamar um adulto".
+              <FaiscaVazio frase="Esta trilha ainda está vazia." adulto />
+            )
           ) : view === 'path' ? (
             <Caminho
               track={track}
@@ -466,6 +563,8 @@ function Trecho({
       }))
     : []
   const curva = curvaDoCaminho(pontos, largura / 2, amplitude)
+  // Um pontinho no meio do primeiro arco: recalculado com os pontos, a cada largura medida.
+  const meioDoArco = distanciaAteOMeioDoArco(pontos, largura / 2, amplitude)
   // Do centro do nó até a borda do lado do nome (o nome fica do lado do centro do caminho).
   const espaco = largura ? largura / 2 + amplitude : undefined
   return (
@@ -487,7 +586,8 @@ function Trecho({
             d={curva}
             stroke="#fff"
             strokeWidth={5}
-            strokeDasharray="0 15"
+            strokeDasharray={`0 ${PASSO_DOS_PONTOS}`}
+            strokeDashoffset={-(meioDoArco % PASSO_DOS_PONTOS)}
             fill="none"
             strokeLinecap="round"
           />
@@ -544,6 +644,7 @@ function Trecho({
                   }}
                   chest={parada.unidade.chest}
                   readOnly={readOnly}
+                  faisca
                   no={{
                     tamanho,
                     nomeAEsquerda: lado > 0,
@@ -645,7 +746,7 @@ function Etapa({
         className="relative grid size-36 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_9px_0_var(--sz-action-step)]"
       >
         <Play className="size-16" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+        <span className="absolute bottom-[calc(100%+2.5rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[1.1rem] bg-white px-6 py-3 font-black text-(--sz-action) text-2xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
         </span>
       </span>
@@ -779,7 +880,7 @@ function EtapaCompacta({
         className="relative grid size-28 place-items-center rounded-full bg-(--sz-action) text-white shadow-[0_8px_0_var(--sz-action-step)]"
       >
         <Play className="size-12" fill="currentColor" aria-hidden />
-        <span className="absolute bottom-[calc(100%+1.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
+        <span className="absolute bottom-[calc(100%+2.25rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-2xl bg-white px-5 py-2 font-black text-(--sz-action) text-xl shadow-[0_0_0_2px_var(--sz-line),0_5px_0_2px_var(--sz-card-step)]">
           {status.action}
         </span>
       </span>
@@ -1032,6 +1133,7 @@ function Lista({
                 }}
                 chest={unidade.chest}
                 readOnly={readOnly}
+                faisca
               />
             </div>
           </section>

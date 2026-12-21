@@ -1134,6 +1134,38 @@ test('Minha lista (Família 1.8): leitura e PUT/DELETE do aluno, literal `saved`
   expect(list?.transforms).toEqual(rating?.transforms)
 })
 
+test('onde parei e ideia para casa (Mesa da família, lote 4): lista e marcar com o perfil do próximo passo', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const step = registry.resolve('PUT', '/members/courses/meu-curso/next-step', 'v1')?.route
+  expect(step?.id).toBe('members-course-next-step-put')
+  const list = registry.resolve('GET', '/members/courses/next-steps', 'v1')?.route
+  const mark = registry.resolve('PATCH', '/members/courses/meu-curso/next-step/idea', 'v1')?.route
+  expect(list?.id).toBe('members-course-next-steps-list')
+  expect(mark?.id).toBe('members-course-next-step-idea-patch')
+  for (const route of [list, mark]) {
+    expect(route).toMatchObject({
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(route?.transforms).toEqual(step?.transforms)
+  }
+  expect(mark?.maxBodyBytes).toBe(1024)
+  // O detalhe do curso segue no `:slug`; só os métodos declarados existem.
+  expect(registry.resolve('GET', '/members/courses/meu-curso', 'v1')?.route.id).toBe(
+    'members-course-detail',
+  )
+  expect(registry.resolve('POST', '/members/courses/next-steps', 'v1')).toBeUndefined()
+  expect(registry.resolve('GET', '/members/courses/meu-curso/next-step/idea', 'v1')).toBeUndefined()
+  expect(
+    registry.resolve('DELETE', '/members/courses/meu-curso/next-step/idea', 'v1'),
+  ).toBeUndefined()
+})
+
 test('lote V3b: a conferência prévia da purga é GET só do superadmin e não colide com a purga', () => {
   const registry = new RouteRegistry(
     realConfig.routes.map((route) => routeConfigSchema.parse(route)),

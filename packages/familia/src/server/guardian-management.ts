@@ -1,10 +1,17 @@
 import 'server-only'
 import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
+import { createParentCreationsRoutes } from '@sistemazero/member-shell/routes/guardian-creations'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
+import { createParentStudioGamesRoutes } from '@sistemazero/member-shell/routes/guardian-studio-games'
 import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
-import { createParentConsentRoutes } from '@sistemazero/member-shell/routes/parent-consents'
+import {
+  createParentConsentChangesRoute,
+  createParentConsentOverviewRoute,
+  createParentConsentRoutes,
+  createParentSupportViewsRoute,
+} from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
 import { createParentGamesRoutes } from '@sistemazero/member-shell/routes/parent-games'
@@ -31,6 +38,21 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
 })
 /** Autorizações por propósito: o Auth confere a guarda atual e o login recente do responsável. */
 export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
+/** O que mudou de versão depois que a pessoa permitiu (Realizador, 12/12/2026). */
+export const familyConsentChanges = createParentConsentChangesRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Tudo o que a criança pode fazer: plataforma, oficinas e escola (Mesa da família, lote 3). */
+export const familyConsentOverview = createParentConsentOverviewRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** As últimas entradas da equipe na área da criança (Mesa da família, lote 6). */
+export const familySupportViews = createParentSupportViewsRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
 /** Cadastro canônico: só o responsável principal, sessão atual, login recente e versões (CAS). */
 export const familyProfileDetails = createParentProfileDetailsRoutes(
   shell.session,
@@ -69,6 +91,14 @@ export const parentLessonDrawings = createParentLessonDrawingsRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )
+/**
+ * A aba Criações (16/12/2026): as criações do Pinta e do Molda da criança, a baixa por link curto e
+ * os arquivos que o responsável manda para ela.
+ */
+export const parentCreations = createParentCreationsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
 /** Os pedidos do Mural do Explorador: o responsável vê os que esperam e aprova ou recusa. */
 export const parentMuralPedidos = createParentMuralPedidosRoutes(
   shell.session,
@@ -77,4 +107,28 @@ export const parentMuralPedidos = createParentMuralPedidosRoutes(
 export const parentAgeDeclaration = createParentAgeDeclarationRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
+)
+
+// Os jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026): os tirados que ainda voltam,
+// trazer de volta e o nome novo que espera a criança abrir o Estúdio.
+export const parentStudioGames = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+// Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): as mesmas regras dos jogos.
+export const parentPintaDrawings = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'pinta',
+)
+// Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): as mesmas regras.
+export const parentMoldaModels = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'molda',
+)
+export const parentPensaIdeas = createParentStudioGamesRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+  'pensa',
 )

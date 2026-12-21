@@ -81,6 +81,92 @@ describe.skipIf(!url)('Pensa livre: SQL privado, revisões e concorrência', () 
     })
     expect((await repo.list(context())).find((board) => board.id === vazio)?.thumb).toBeNull()
   })
+  test('Pensa Faísca: salvar guarda o resumo (lugares e figura) e a lista o devolve', async () => {
+    const lugares = ['quem', 'onde', 'primeiro', 'depois', 'final']
+    const grupos = lugares.map((lugar, index) => ({
+      ...pensaBoardNode('group', 40 + index * 200, 40),
+      text: lugar,
+      labels: [`faisca:${lugar}`],
+    }))
+    const quem = {
+      ...pensaBoardNode('text', 60, 80),
+      text: 'O sapo',
+      labels: ['figura:sapo'],
+      groupId: grupos[0]?.id ?? null,
+    }
+    const id = crypto.randomUUID()
+    const first = await repo.save(context(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: { ...emptyPensaBoard(), nodes: grupos },
+    })
+    const lista = async (board: string) =>
+      (await repo.list(context())).find((item) => item.id === board)?.faisca
+    expect(await lista(id)).toEqual({ filled: [], quem: null, onde: null })
+    await repo.save(context(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: first.board.revision,
+      document: { ...emptyPensaBoard(), nodes: [...grupos, quem] },
+    })
+    expect(await lista(id)).toEqual({ filled: ['quem'], quem: 'sapo', onde: null })
+    const livre = crypto.randomUUID()
+    await repo.save(context(), livre, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: { ...emptyPensaBoard(), nodes: [pensaBoardNode('text')] },
+    })
+    expect(await lista(livre)).toBeNull()
+  })
+  test('Pensa do Família: a lista traz o resumo do plano e quantos cartões o quadro tem', async () => {
+    const at = '2026-12-17T12:00:00.000Z'
+    const ideia = {
+      ...pensaBoardNode('text'),
+      text: 'Uma corrida até o mar',
+      slot: 'ideia' as const,
+    }
+    const missao = (text: string, doneAt: string | null, later = false) => ({
+      id: crypto.randomUUID(),
+      text,
+      from: [ideia.id],
+      later,
+      doneAt,
+    })
+    const id = crypto.randomUUID()
+    await repo.save(context(), id, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: {
+        ...emptyPensaBoard(),
+        nodes: [ideia, pensaBoardNode('text')],
+        plan: {
+          createdAt: at,
+          source: 'manual',
+          sourceNodeIds: [ideia.id],
+          time: null,
+          device: null,
+          missions: [
+            missao('Desenhar o barco', at),
+            missao('Fazer o mar', null),
+            missao('Música', null, true),
+          ],
+          log: [],
+        },
+      },
+    })
+    const sem = crypto.randomUUID()
+    await repo.save(context(), sem, {
+      requestId: crypto.randomUUID(),
+      baseRevision: 0,
+      document: emptyPensaBoard(),
+    })
+    const items = await repo.list(context())
+    const comPlano = items.find((item) => item.id === id)
+    expect(comPlano?.plan).toEqual({ done: 1, total: 2, next: 'Fazer o mar' })
+    expect(comPlano?.cards).toBe(2)
+    const semPlano = items.find((item) => item.id === sem)
+    expect(semPlano?.plan).toBeNull()
+    expect(semPlano?.cards).toBe(0)
+  })
   test('dúvidas em aberto: o jsonpath traz só as Dúvidas do dono, sem as resolvidas', async () => {
     const id = crypto.randomUUID(),
       outro = crypto.randomUUID()

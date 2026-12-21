@@ -193,6 +193,17 @@ describe('regras puras do BFF Kids', () => {
       expect(kidsMayUseBff(child, path, 'GET', 'ana')).toBe(false)
   })
 
+  test('certificados e recados da criança mantêm só o caminho ao entrar', () => {
+    for (const path of [
+      '/certificados',
+      '/recados',
+      '/recados/11111111-aaaa-4111-8111-111111111111',
+    ])
+      expect(safeStudyDestination(`${path}?token=descartar`)).toBe(path)
+    for (const path of ['/certificados/extra', '/recados/abc', '/pais/recados'])
+      expect(safeStudyDestination(path)).toBe('/')
+  })
+
   test('destino do aluno é resolvido antes de conferir', () => {
     expect(safeStudyDestination('/cursos/aventura/aulas/1?parte=2#x')).toBe(
       '/cursos/aventura/aulas/1?parte=2#x',

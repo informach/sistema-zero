@@ -45,6 +45,12 @@
  * gravação que não é nossa = corte: não sobe. A versão da nuvem volta no mesmo id e a daqui
  * fica como `-copia` (`resolveLostFormat`). Baixar o carimbo por aqui (a criança apagou o último
  * objeto com forma) é gravação nossa e sobe normalmente.
+ *
+ * Construtor (17/12/2026): no passo B (`CONSTRUTOR_FORMATO.grava`) o personagem e o cenário
+ * vetoriais passam a declarar `PINTA_VECTOR_WRITE_FORMAT_VERSION` (`pintaWriteFormatVersion`), e
+ * esta memória passa a valer para eles sozinha (`hasFormat`): o carimbo `PINTA_VECTOR_SCHEMA` (1)
+ * marca camadas com nome ou versões, e uma cópia local que os perdeu numa aba antiga não sobe.
+ * No passo A eles continuam declarando 1 e ficam fora da memória, como sempre.
  */
 
 import {
@@ -529,6 +535,18 @@ export function createCloudMirroredPintaPersistence(
         )
         return
       }
+    }
+    // Na primeira leitura ainda não há edições locais. Uma falha no inventário ou
+    // no backfill também precisa de nova tentativa, sem criar uma gravação fictícia.
+    if (!ids.size && error instanceof PintaCausalRequestError) {
+      if (error.reason === PINTA_CAUSAL_SOURCE_MIGRATING) {
+        const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
+        causalPausedUntil = Date.now() + wait
+        scheduleCausalRetry(wait)
+      } else {
+        retryCausalTransient(error, 'gallery')
+      }
+      return
     }
     if (!ids.size) {
       causalRetryUnit = null
@@ -2060,6 +2078,12 @@ export function createCloudMirroredPintaPersistence(
     localAssets: PintaWorkshopAsset[] | (() => Promise<PintaWorkshopAsset[]>),
   ): void {
     if (!cloud.supported || reconcileInFlight || causalSession.signal.aborted) return
+    // Reabrir a galeria também respeita a espera da fonte.
+    const remaining = causalPausedUntil - Date.now()
+    if (remaining > 0) {
+      scheduleCausalRetry(remaining)
+      return
+    }
     // The focal index can return before the full inventory is decoded. Announce
     // and own that pending read now, so deep links wait and repeat loads join it.
     emit({ type: 'sync-start' })

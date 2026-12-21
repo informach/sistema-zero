@@ -29,6 +29,172 @@
       "plannedVideo": "Título: Escrever uma prova\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13. (5, 7) dá.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 1,
+                  "montes": [3, 9],
+                  "alvo": [5, 8],
+                  "jogadas": 3,
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Toda dupla que soma 12 pode ser alcançada de (3, 9).",
+                    "casos": ["(5, 8)", "(5, 7)", "(2, 10)"],
+                    "pergunta": "Além da soma 12, o que a dupla precisa ter?",
+                    "condicoes": [
+                      "O número a entre 3 e 12.",
+                      "Os dois números positivos.",
+                      "Os dois números pares."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
+                        }
+                      ],
+                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
+                    },
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                        }
+                      ],
+                      "outro": "Confira: some 5 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "5 + 8 = 13, e não 12: este caso nem testa a afirmação.",
+                      "(3, 9), (4, 8), (5, 7): chegou em 2 jogadas. Este caso só confirma.",
+                      "Soma 12, mas a teria de descer de 3 para 2, e a só sobe. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                      "(2, 10) tem os dois positivos, e a teria de descer de 3 para 2.",
+                      "2 e 10 são pares, e não dá: a nunca desce de 3."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um monte de 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 12.",
+                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 2,
+                  "montes": [5],
+                  "alvo": [12],
+                  "jogadas": 4,
+                  "lacunas": [1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Agora um monte de 5 e jogadas de +2 ou −2. Dá para chegar a 12?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "sobraNoDesenho": true,
+                  "fronteira": {
+                    "afirmacao": "Se não chegou ao alvo em 10 jogadas, nunca vai chegar.",
+                    "casos": ["Alvo 9", "Alvo 31", "Alvo 12"],
+                    "pergunta": "Quando \"não chegou\" prova \"nunca chega\"?",
+                    "condicoes": [
+                      "Depois de testar 20 jogadas.",
+                      "Quando o alvo é maior que 5.",
+                      "Quando o alvo é par: o jogo só tem ímpares."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Os 2 que entram formam um par novo: a sobra não muda."
+                        }
+                      ],
+                      "outro": "A jogada mexe só em pares: a sobra continua a de antes."
+                    }
+                  ],
+                  "explanation": "Isso! Todo número do jogo é ímpar, e 12 é par: não dá.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "5, 7, 9: chegou em 2 jogadas. Este caso nem testa a afirmação.",
+                      "Em 10 jogadas, no máximo 25. Com 13 jogadas de +2: 5 + 26 = 31. A afirmação cai!",
+                      "Não chega mesmo: 12 é par, e o jogo só tem ímpares. Só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "O alvo 51 pede 23 jogadas de +2: 20 testes ainda não chegam lá.",
+                      "31 é maior que 5 e o jogo chega lá, com 13 jogadas de +2.",
+                      "Isso! Todo número do jogo é ímpar, e 12 é par: não dá."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-23-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 23-argumentacao-em.roteiro.md, Parte 7."
     }
@@ -116,6 +282,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-23-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { json, jsonError } from '../../lib/http'
 import {
+  FamilyExtraRefusedError,
   FamilyOrderConflictError,
   FamilyOrderInventoryUnavailableError,
   FamilyOrderNotFoundError,
@@ -19,6 +20,7 @@ export function familyOrderErrorResponse(error: unknown): Response | null {
       422,
       'FAMILY_ORDER_INVALID',
     )
+  if (error instanceof FamilyExtraRefusedError) return jsonError(error.message, 409, error.reason)
   if (error instanceof FamilyOrderConflictError)
     return jsonError(error.message, 409, 'FAMILY_ORDER_CONFLICT')
   if (error instanceof FamilyOrderNotFoundError)

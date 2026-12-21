@@ -61,22 +61,19 @@ export function PlatformRenovationNotice({
       >
         <div className="flex flex-col gap-4 text-base leading-relaxed">
           <KidsMascot expression="happy" className="mx-auto size-20" />
-          <p>Ouvimos vocês e estamos melhorando a plataforma!</p>
+          <p>Abra Aprender e escolha uma trilha para ver as aulas e as atividades.</p>
           <p>
-            Vamos regravar todos os cursos e trocar as aulas aos poucos. Alguns vídeos ainda mostram
-            a versão antiga, mas você pode continuar o seu curso.
+            Em Criar, você encontra as ferramentas disponíveis no seu perfil. Alguns vídeos ainda
+            mostram a versão antiga.
           </p>
-          <p>
-            Na área <strong>Como fazer</strong>, vamos colocar tutoriais para ajudar você a usar as
-            novidades.
-          </p>
+          <p>Precisa de uma dica? Abra a ajuda para ver por onde começar.</p>
           <Link
             href="/como-fazer"
             prefetch={false}
             onClick={close}
             className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4"
           >
-            Conhecer o Como fazer
+            Abrir a ajuda
           </Link>
         </div>
       </Dialog>

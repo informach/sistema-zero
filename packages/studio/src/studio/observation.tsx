@@ -10,6 +10,8 @@ export interface StudioExecutionPolicy extends PrivateRegionalProjectReadOptions
   shellUrl?: string
   requireIsolatedPreview: boolean
   muted: boolean
+  /** O host não fixou o som (`projectMuted` ausente): a barra da Faísca pode ter o botão de som. */
+  soundControl?: boolean
   /** Host-confirmed live-room writer generation. Never supplied by learner source. */
   writerEpoch?: number | null
 }

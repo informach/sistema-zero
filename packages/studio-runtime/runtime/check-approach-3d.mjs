@@ -141,8 +141,12 @@ export async function approachObject3d(page, step, readMany) {
     .catch(() => null)
   const route = planApproach3d(actor, target, step.walkable, avoid),
     deadline = Date.now() + step.timeoutMs
+  const hasContact = (x, z, tx, tz) =>
+    actor.hw + target.hw - Math.abs(x - tx) >= CONTACT_DEPTH &&
+    actor.hd + target.hd - Math.abs(z - tz) >= CONTACT_DEPTH
   let held = null
   let previousPulse = null
+  let cruiseMotion = null
   let observedMovement = false
   const navigationBlocked = async () => {
     const frame = await numbers([framePath])
@@ -158,6 +162,7 @@ export async function approachObject3d(page, step, readMany) {
     }
   }
   const cruise = async (key, alongX, target, start) => {
+    cruiseMotion = null
     const sign = Math.sign(target - start)
     await release()
     held = key
@@ -187,22 +192,32 @@ export async function approachObject3d(page, step, readMany) {
     }
     await release()
     previousPulse = null
+    if (speed > 0.0001) cruiseMotion = { key, speed }
   }
   try {
-    for (const goal of route.slice(1)) {
+    const goals = route.slice(1)
+    for (const [index, goal] of goals.entries()) {
+      const finalLeg = index === goals.length - 1
       let reached = false,
         lastDistance = Infinity,
         stalled = 0
       while (Date.now() < deadline) {
-        const [x, z] = await numbers([
+        const [x, z, tx, tz] = await numbers([
           `${step.actorPath}.position.x`,
           `${step.actorPath}.position.z`,
+          ...(finalLeg ? [`${step.targetPath}.position.x`, `${step.targetPath}.position.z`] : []),
         ])
         if (x !== actor.x || z !== actor.z) observedMovement = true
         const dx = goal.x - x,
           dz = goal.z - z,
           distance = Math.abs(dx) + Math.abs(dz)
-        if (Math.abs(dx) < 0.22 && Math.abs(dz) < 0.22) {
+        // A última coordenada é só um destino do planejador: o contato físico já
+        // cumpre a aproximação. Exigir precisão extra ali provoca oscilações com
+        // leituras lentas. Nos desvios, mantenha a tolerância para respeitar a rota.
+        if (
+          (finalLeg && hasContact(x, z, tx, tz)) ||
+          (Math.abs(dx) < 0.22 && Math.abs(dz) < 0.22)
+        ) {
           reached = true
           break
         }
@@ -238,16 +253,24 @@ export async function approachObject3d(page, step, readMany) {
         // time observing than walking: a long straight leg (the Ilha's 11 units to the
         // lighthouse) ran out of time on a correct game. Half the remaining distance
         // still bounds the overshoot.
-        const speed =
-          previousPulse?.key === next
-            ? Math.abs(coordinate - previousPulse.coordinate) / previousPulse.duration
+        const previous = previousPulse?.key === next ? previousPulse : null
+        const displacement = previous ? Math.abs(coordinate - previous.coordinate) : 0
+        const speed = previous
+          ? displacement / previous.duration
+          : cruiseMotion?.key === next
+            ? cruiseMotion.speed
             : 0
         const duration =
-          speed > 0.0001
-            ? Math.max(16, Math.min(600, Math.floor((remaining * 0.5) / speed)))
-            : remaining > 0.6
-              ? 80
-              : 16
+          // If a short tap fell entirely between frames, another identical tap
+          // proves nothing. Increase only that pulse, within the same 600 ms
+          // ceiling and route deadline, until the observed position responds.
+          previous && displacement < 0.002
+            ? Math.min(600, Math.max(80, previous.duration * 2))
+            : speed > 0.0001
+              ? Math.max(16, Math.min(600, Math.floor((remaining * 0.5) / speed)))
+              : remaining > 0.6
+                ? 80
+                : 16
         if (held !== next) {
           await release()
           held = next
@@ -286,7 +309,7 @@ export async function approachObject3d(page, step, readMany) {
       ])
       const depthX = actor.hw + target.hw - Math.abs(x - tx),
         depthZ = actor.hd + target.hd - Math.abs(z - tz)
-      if (depthX >= CONTACT_DEPTH && depthZ >= CONTACT_DEPTH) return
+      if (hasContact(x, z, tx, tz)) return
       const alongX = depthX < depthZ
       const key = alongX ? (tx > x ? 'ArrowRight' : 'ArrowLeft') : tz > z ? 'ArrowDown' : 'ArrowUp'
       await release()

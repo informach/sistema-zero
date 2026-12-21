@@ -173,7 +173,16 @@ test('a equipe ouve; o adulto comum e a sessão vazia não', async () => {
   const adulto: SessionUser = { ...equipe, role: 'student' }
   expect((await setup({ user: adulto }).pedir(['Oi!'])).status).toBe(403)
   expect((await setup({ user: null }).pedir(['Oi!'])).status).toBe(401)
-  expect((await setup({ audience: 'adult' }).pedir(['Oi!'])).status).toBe(404)
+  expect((await setup({ audience: 'adult' }).pedir(['Oi!'])).status).toBe(403)
+  expect((await setup({ audience: 'adult', user: adulto }).pedir(['Oi!'])).status).toBe(200)
+  expect(
+    (
+      await setup({
+        audience: 'adult',
+        user: { ...adulto, activeProfile: CRIANCA.activeProfile },
+      }).pedir(['Oi!'])
+    ).status,
+  ).toBe(403)
 })
 
 test('semNomeDaCrianca: tira o nome com a vírgula e devolve igual o texto sem nome', () => {
@@ -181,4 +190,28 @@ test('semNomeDaCrianca: tira o nome com a vírgula e devolve igual o texto sem n
   expect(semNomeDaCrianca('Muito bem, Lia Souza.', ['Lia', 'Lia Souza'])).toBe('Muito bem.')
   expect(semNomeDaCrianca('A Liana chegou.', ['Lia'])).toBe('A Liana chegou.')
   expect(semNomeDaCrianca('Vamos criar?', ['Lia'])).toBe('Vamos criar?')
+})
+
+test('em staging um 401 do provedor pausa só a síntese, preserva o cache e permite nova tentativa', async () => {
+  const anterior = process.env.RAILWAY_ENVIRONMENT_NAME
+  const tempo = spyOn(Date, 'now')
+  const log = spyOn(console, 'error').mockImplementation(() => {})
+  try {
+    process.env.RAILWAY_ENVIRONMENT_NAME = 'staging'
+    const f = setup({ existentes: [KEY_DO_ADMIN] })
+    f.sintetizar.mockRejectedValueOnce(new Error('VOICE_PROVIDER_401'))
+    expect((await f.pedir(['Uma frase.'])).body.audios).toEqual([null])
+    expect(
+      (await f.pedir(['Outra frase.', 'Oi! Vamos criar um jogo com a tecla X?'])).body.audios,
+    ).toEqual([null, `${PUBLICO}/${KEY_DO_ADMIN}`])
+    expect(f.sintetizar).toHaveBeenCalledTimes(1)
+    tempo.mockReturnValue(Date.now() + 61_000)
+    expect((await f.pedir(['Outra frase.'])).body.audios[0]).toBeString()
+    expect(f.sintetizar).toHaveBeenCalledTimes(2)
+  } finally {
+    tempo.mockRestore()
+    log.mockRestore()
+    if (anterior === undefined) delete process.env.RAILWAY_ENVIRONMENT_NAME
+    else process.env.RAILWAY_ENVIRONMENT_NAME = anterior
+  }
 })

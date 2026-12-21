@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-construtor-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-construtor-basico",
     "title": "Matemática · Construtor · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco ilhas. Em cada jogo, explore duas rodadas e resolva um cartão de desafio. Volte ao mapa para acompanhar suas estrelas.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.calendario.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 88",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 23 · De segunda a segunda. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.calendario.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 89",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 23 · De segunda a segunda. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.extremos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 90",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 24 · A maior senha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -473,7 +473,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.extremos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 91",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -496,7 +496,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 24 · A maior senha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -626,7 +626,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.extremos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 92",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -649,7 +649,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 24 · A maior senha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.extremos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 93",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 24 · A maior senha. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -932,7 +932,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.poligonos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 94",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -955,7 +955,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 25 · O leque de triângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1085,7 +1085,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.poligonos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 95",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -1108,7 +1108,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 25 · O leque de triângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1238,7 +1238,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.poligonos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 96",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -1261,7 +1261,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 25 · O leque de triângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1391,7 +1391,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.poligonos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 97",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -1414,7 +1414,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 25 · O leque de triângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1544,7 +1544,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.gavetas.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 98",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -1567,7 +1567,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · A última peça. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1697,7 +1697,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.gavetas.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 99",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -1720,7 +1720,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · A última peça. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1850,7 +1850,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.gavetas.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 100",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -1873,7 +1873,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · A última peça. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2003,7 +2003,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.gavetas.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 101",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -2026,7 +2026,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · A última peça. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2156,7 +2156,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.oficina-pecas.basic",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Oficina de peças · Básico",
         "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
@@ -2195,7 +2195,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 6 · O bloco escondido, 7 · Gira e confere. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

@@ -2,6 +2,8 @@ import type {
   ConsentDecision,
   ConsentSelection,
   CurrentConsentState,
+  ParentConsentChanges,
+  ParentConsentOverview,
   ParentConsentReview,
   RecordConsentCommand,
 } from '@sistemazero/core/consents'
@@ -30,6 +32,10 @@ export interface ConsentRepository {
     command: RecordConsentCommand,
   ): Promise<ConsentDecision>
   current(selection: ConsentSelection): Promise<CurrentConsentState>
+  /** As autorizações que mudaram depois que esta pessoa permitiu (Realizador, 12/12/2026). */
+  changes(actor: ParentProfileActor, profileId: string): Promise<ParentConsentChanges>
+  /** Tudo o que a criança pode fazer, em todas as aplicações (Mesa da família, lote 3). */
+  overview(actor: ParentProfileActor, profileId: string): Promise<ParentConsentOverview>
 }
 
 export type { CurrentConsentState } from '@sistemazero/core/consents'

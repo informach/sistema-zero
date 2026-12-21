@@ -1,6 +1,6 @@
 # Entender a economia
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. A taxa de referência e o Copom
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p01`
 
-**Na tela:** No "Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Isso é diferente do preço que aparece na loja", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja uma notícia fictícia", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Chegou uma notícia inventada para a nossa Vila", abrir um jornal com selo de exemplo e ligar Copom a Banco Central. Exibir a palavra juros. No "Antes a meta era dez por cento ao ano", avançar o ponteiro de dez para onze e doze com a unidade ao ano sempre visível. No "E o pão da padaria? O preço continua em dois reais hoje", alinhar as linhas de meta e preço. Deixar a etiqueta do pão parada enquanto o ponteiro se move.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Algumas decisões sobre dinheiro usam uma taxa de referência chamada Selic. Ela ajuda a orientar os juros da economia. Quem decide sua meta é um grupo do Banco Central chamado Copom.
+[curious] Chegou uma notícia inventada para a nossa Vila. O Copom, um grupo do Banco Central, mudou a meta da Selic. A Selic é uma referência de juros para a economia.
 
-[engaging, conversational voice] Isso é diferente do preço que aparece na loja. Se um cartaz diz Selic de dez por cento ao ano, ele está falando de uma referência de juros, não de um desconto de dez reais. Nas nossas imagens, vamos separar três cartões: juros, preços e produção. Cada um conta uma parte diferente da história da economia.
+[engaging, conversational voice] Antes a meta era dez por cento ao ano. Agora aparece doze por cento ao ano. No desenho andamos duas marcas. Essa diferença recebe o nome de dois pontos percentuais.
 
-[engaging, conversational voice] Veja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.
+[engaging, conversational voice] E o pão da padaria? O preço continua em dois reais hoje. A Selic pode influenciar os juros e a economia ao longo do tempo. A notícia não manda trocar a etiqueta na mesma hora.
 ```
 
 ## Parte 2. Produção não conta toda a história
@@ -26,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a07-p02`
 
-**Na tela:** No "Numa cidade, pessoas fazem produtos e prestam serviços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Produtos e serviços entram na compreensão do PIB", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos observar a cidade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Hoje a Vila acordou cedo", mostrar as três cenas e pausar na bola antes de voltar uma página do calendário. No "O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período", levar pão e serviço ao quadro de hoje. Manter a bola na página anterior sem somar seu preço outra vez. No "Imagine que a produção da Vila cresceu", mostrar produção total maior e casas diferentes com interrogações. Evitar distribuir o aumento igualmente na animação.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Numa cidade, pessoas fazem produtos e prestam serviços. Uma pessoa produz pão. Outra conserta bicicletas. Outra oferece um serviço de transporte. A economia reúne muitos tipos de produção.
+[curious] Hoje a Vila acordou cedo. A padaria fez pão, a oficina consertou uma bicicleta e Léo revendeu uma bola usada. Qual desses objetos já estava pronto ontem?
 
-[engaging, conversational voice] Existe uma medida chamada PIB que ajuda a acompanhar o valor dessa produção num período. Ela não mostra sozinha se todas as pessoas vivem bem. Na nossa cidade desenhada, pode haver mais produção e ainda existirem pessoas precisando de apoio. Vamos separar duas perguntas: quanto foi produzido e como as pessoas estão vivendo.
+[engaging, conversational voice] O PIB mede o valor dos bens e serviços finais produzidos num lugar durante um período. O pão novo conta. O conserto também conta. A bola em si já foi produzida antes. Revender a bola não produz outra.
 
-[engaging, conversational voice] Produtos e serviços entram na compreensão do PIB. Ele considera produção final num período, não toda a riqueza que já existe. Para saber sobre distribuição da renda e bem-estar, precisamos de outras informações.
-
-[engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.
+[engaging, conversational voice] Imagine que a produção da Vila cresceu. Dá para saber se cada família recebeu mais? Precisamos de outras pistas para descobrir como a renda foi dividida e como as pessoas vivem.
 ```

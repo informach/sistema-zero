@@ -1,6 +1,6 @@
 # Emissores e proteções
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Quem recebe o empréstimo?
 
@@ -8,18 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p01`
 
-**Na tela:** No "Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "CDB é um nome de título em que o banco é o devedor", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "CDB: banco", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos identificar os papéis", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Lia quer descobrir quem combinou devolver o dinheiro", ligar CDB a banco e RDC a cooperativa. Na legenda, distinguir RDC de RDB, recibo de depósito bancário. No "Uma empresa também pode pedir dinheiro emprestado", deixar a dívida junto ao contrato e mostrar a participação como uma peça da empresa. Pausar antes de retomar a debênture. No "Veja mais dois nomes no quadro", aproximar os desenhos de casa e lavoura apenas como referências dos setores. Voltar à pergunta sobre quem deve.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma pessoa empresta fichas a um banco numa história e recebe um combinado de devolução. Esse papel é diferente de possuir um pedaço de uma empresa. No empréstimo, queremos saber quem deve pagar e qual é o combinado.
+[curious] Lia quer descobrir quem combinou devolver o dinheiro. No desenho do CDB, uma pessoa empresta ao banco. No RDC, a uma cooperativa de crédito. Siga cada seta até quem recebeu o empréstimo.
 
-[engaging, conversational voice] CDB é um nome de título em que o banco é o devedor. Debênture é um título de dívida de empresa. Por enquanto, vamos ligar os dois cartões ao desenho de quem recebeu o empréstimo. Podemos falar e apontar; decorar todas as letras não será a primeira exigência.
+[engaging, conversational voice] Uma empresa também pode pedir dinheiro emprestado. Um dos papéis que ela pode emitir se chama debênture. Já uma ação representa uma parte da empresa. Em qual desses dois cartões existe um compromisso de devolver um empréstimo?
 
-[engaging, conversational voice] CDB: banco. RDC: cooperativa de crédito. Debênture: empresa emissora. Ação: participação societária. LCI e LCA são títulos de instituições financeiras ligados, respectivamente, ao setor imobiliário e ao agronegócio. O nome do setor não transforma esses títulos em uma casa ou uma fazenda. RDB e RDC são siglas de produtos diferentes.
-
-[engaging, conversational voice] Vamos identificar os papéis. No primeiro cartão, o devedor é um banco: CDB. No segundo, a empresa capta um empréstimo por debênture. No terceiro, alguém compra participação em ações. Relacione compromisso de devolução aos dois primeiros e participação societária ao terceiro.
+[engaging, conversational voice] Veja mais dois nomes no quadro. A LCI tem ligação com crédito para imóveis. A LCA, com o agronegócio. São títulos de instituições financeiras. Quem tem esses papéis não comprou uma casa ou uma fazenda.
 ```
 
 ## Parte 2. Proteção tem cobertura e limite
@@ -28,16 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a11-p02`
 
-**Na tela:** No "Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "FGC protege produtos elegíveis de instituições associadas, dentro de limites", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe as condições da proteção", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Na vitrine de um banco aparecem vários cartões", mostrar os cartões na mesma vitrine sem escudos. Pausar e abrir as regras. No "O Fundo Garantidor de Créditos é conhecido como FGC", conferir instituição, produto e limites antes de posicionar o escudo do exemplo. Abrir outra moldura para a cooperativa. No "Ações, fundos de investimento e debêntures ficam fora da cobertura do FGC", deixar os três cartões fora do escudo. Voltar à lista de condições sem cobrar memorização de limites.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Alguns depósitos e títulos têm uma proteção específica se a instituição enfrentar uma situação prevista nas regras. Essa proteção tem nome e condições. Ela não cobre tudo que existe num aplicativo de banco.
+[curious] Na vitrine de um banco aparecem vários cartões. Um deles é um CDB e outro é uma ação. Será que a mesma proteção vale para os dois só porque estão juntos?
 
-[engaging, conversational voice] Vamos usar cartões: o produto, quem deve pagar e a proteção que pode existir. Mesmo com proteção, pode haver regras sobre quando o dinheiro ficará disponível. Por isso a gente não diz que nunca pode acontecer problema. A primeira descoberta é que uma palavra no anúncio não substitui a leitura do combinado.
+[engaging, conversational voice] O Fundo Garantidor de Créditos é conhecido como FGC. Ele protege certos produtos, como um CDB que siga as condições, em instituições associadas e dentro de limites. Para cooperativas existe o FGCoop, com regras próprias.
 
-[engaging, conversational voice] FGC protege produtos elegíveis de instituições associadas, dentro de limites. FGCoop tem regras próprias para cooperativas. Isso não transforma ações, fundos ou debêntures em investimentos cobertos pelo FGC.
-
-[engaging, conversational voice] Olhe as condições da proteção. Uma vitrine de banco mostra produtos diferentes. Nem todos têm a mesma proteção. Na história, a personagem pergunta qual produto está coberto e quais são as condições. A descoberta é saber fazer essa pergunta; não é memorizar um valor de cobertura.
+[engaging, conversational voice] Ações, fundos de investimento e debêntures ficam fora da cobertura do FGC. Se o preço de uma ação cair, o fundo garantidor não devolve essa diferença. Que informações você pediria antes de confiar num escudo desenhado num anúncio?
 ```

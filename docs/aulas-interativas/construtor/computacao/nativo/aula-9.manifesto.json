@@ -1,0 +1,185 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-9",
+  "title": "Ateliê da expedição",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Convite ilustrado\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma história em duas telas\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um cartaz combina o que se vê e o que se lê.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie seu cartaz. Escolha ilustração, mensagem e fundo.",
+                "hints": [
+                  "Comece pela figura que chama sua atenção.",
+                  "Compare a mesma mensagem em dois fundos."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "historia": "Vamos convidar a turma para conhecer a reserva. No editor, combine um símbolo, uma mensagem e uma cor de fundo. Veja a prévia a cada escolha. Leia o cartaz em voz alta. Ele conta o que você quer dizer? Experimente outra versão antes de guardar.",
+                  "titulo": "Convite ilustrado",
+                  "quadro": "Todos os temas são da reserva. Não use nomes nem fotos pessoais.",
+                  "grupos": [
+                    {
+                      "nome": "Ilustração",
+                      "opcoes": ["Ave", "Folha", "Sol"]
+                    },
+                    {
+                      "nome": "Mensagem",
+                      "opcoes": ["Visite a reserva", "Cuide da mata", "Observe em silêncio"]
+                    },
+                    {
+                      "nome": "Fundo",
+                      "opcoes": ["Céu", "Areia", "Hortelã"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cartaz",
+                  "planos": [
+                    [0, 0, 0],
+                    [0, 0, 1],
+                    [0, 0, 2],
+                    [0, 1, 0],
+                    [0, 1, 1],
+                    [0, 1, 2],
+                    [0, 2, 0],
+                    [0, 2, 1],
+                    [0, 2, 2],
+                    [1, 0, 0],
+                    [1, 0, 1],
+                    [1, 0, 2],
+                    [1, 1, 0],
+                    [1, 1, 1],
+                    [1, 1, 2],
+                    [1, 2, 0],
+                    [1, 2, 1],
+                    [1, 2, 2],
+                    [2, 0, 0],
+                    [2, 0, 1],
+                    [2, 0, 2],
+                    [2, 1, 0],
+                    [2, 1, 1],
+                    [2, 1, 2],
+                    [2, 2, 0],
+                    [2, 2, 1],
+                    [2, 2, 2]
+                  ],
+                  "ajuste": "Escolha um símbolo.",
+                  "tente": "Complete o cartaz com mensagem e cor.",
+                  "explanation": "Você combinou ilustração, texto e cor. Mostre como uma troca mudaria o convite."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A ordem das telas muda a história de quem assiste.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie e apresente duas telas sobre a reserva.",
+                "hints": [
+                  "Que descoberta vai abrir a história?",
+                  "Pense no que os visitantes podem fazer na reserva."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "telas",
+                  "historia": "Na apresentação, quem assiste vê uma tela de cada vez. Primeira tela, apresente a descoberta. Segunda tela, indique como cuidar da mata. Escolha uma abertura e um convite para agir. Use os controles de apresentação para conferir o ritmo da sua história.",
+                  "titulo": "Uma história em duas telas",
+                  "quadro": "Comece com uma descoberta. Termine com uma ação.",
+                  "grupos": [
+                    {
+                      "nome": "Descoberta",
+                      "opcoes": ["Há aves no lago", "A mata guarda nascentes"]
+                    },
+                    {
+                      "nome": "Convite",
+                      "opcoes": ["Faça menos barulho", "Leve o lixo de volta"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "telas",
+                  "planos": [[0, 0], [0, 1], [1, 0], [1, 1]],
+                  "ajuste": "Escolha uma abertura.",
+                  "tente": "Inclua uma ação para quem vai assistir.",
+                  "explanation": "Você fez uma apresentação com começo e convite para agir. Compare com o cartaz de uma tela."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Convite ilustrado",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma história em duas telas",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

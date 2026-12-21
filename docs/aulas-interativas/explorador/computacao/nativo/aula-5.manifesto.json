@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-5",
+  "title": "Verdadeiro ou falso?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um visitante na caixa\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Fora da caixa\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Quando dizemos “não”, a frase passa a dizer o contrário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O robô está na caixa. É verdade?",
+                "hints": [
+                  "Procure as bordas da caixa em volta do robô.",
+                  "O robô ficou no mesmo lugar. A frase mudou."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "dentro",
+                  "historia": "O robozinho entrou na caixa de peças. Vou dizer uma frase. O robô está na caixa. Olhe bem e compare com o que vê. Agora acrescente uma palavra pequena, não. A cena ficou igual. Será que a resposta continua a mesma?",
+                  "titulo": "Um visitante na caixa",
+                  "depois": "E agora? O robô NÃO está na caixa."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "dentro",
+                  "planos": [[0, 1]],
+                  "ajuste": "Veja o robô dentro da caixa. Confira a primeira frase.",
+                  "tente": "Ele continua dentro. A frase com não diz o contrário.",
+                  "explanation": "A primeira frase era verdadeira. Com o não, ficou falsa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Agora o robô está ao lado da caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O robô está na caixa. É verdade?",
+                "hints": [
+                  "Olhe o espaço vazio na caixa.",
+                  "A palavra não inverte a primeira frase."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "fora",
+                  "historia": "Tiramos o robô para testar uma peça. Ele ficou ao lado da caixa. Vamos repetir as mesmas frases da primeira cena. A frase é igual, mas o robô mudou de lugar. Será que as respostas mudam também?",
+                  "titulo": "Fora da caixa",
+                  "depois": "E agora? O robô NÃO está na caixa."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "fora",
+                  "planos": [[1, 0]],
+                  "ajuste": "A caixa está vazia. O robô está do lado de fora.",
+                  "tente": "O robô está fora. A frase com não combina com a cena.",
+                  "explanation": "A cena mudou. Agora a frase com não é verdadeira."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um visitante na caixa",
+      "objective": "Conferir uma frase e sua negação em uma cena concreta.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Fora da caixa",
+      "objective": "Conferir uma frase e sua negação em uma cena concreta.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Conferir uma frase e sua negação em uma cena concreta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

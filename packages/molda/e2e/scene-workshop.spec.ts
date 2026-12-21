@@ -2,7 +2,7 @@
  * A oficina da geração seguinte DENTRO do app, em navegador real: criar pelo fluxo de
  * sempre, promover ao abrir, modelar, voltar com miniatura e sobreviver ao recarregar.
  *
- * A mesma oficina abre por padrão em todos os hosts.
+ * As faixas infantis abrem a oficina pedagógica. A oficina completa mantém as alças de edição.
  */
 import { readFile, writeFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
@@ -135,6 +135,56 @@ test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar tra
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeVisible()
   expect(pageErrors).toEqual([])
 })
+
+for (const [band, start, width] of [
+  ['faisca', 'Montar', 320],
+  ['explorador', 'Novo modelo', 390],
+] as const) {
+  test(`${band}: mesa e ações da peça continuam acessíveis no celular`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 844 })
+    await page.goto(`/?faixa=${band}`)
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    await button(start).click()
+    if (band === 'explorador') await button('Criar modelo').click()
+    await button('Bola').click()
+    const stage = page.locator('.mld-fx-stage__canvas').first()
+    await expect(stage).toBeVisible()
+    expect(await stage.evaluate((el) => el.clientWidth)).toBeGreaterThan(width * 0.8)
+    await button(band === 'faisca' ? 'Subir' : 'Para a direita').click()
+    await button('Desfazer').click()
+    await expect(button('Desfazer')).toBeEnabled()
+  })
+}
+
+for (const width of [320, 390]) {
+  test(`oficina completa em ${width}px: o zoom não cobre as alças da terceira peça no celular`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 844 })
+    await page.goto('/')
+    await createModel(page, 'teste-alcas')
+    await page.getByRole('button', { name: 'Bola', exact: true }).click()
+    await page.getByRole('button', { name: 'Torus', exact: true }).click()
+    await page.getByRole('button', { name: 'Mover', exact: true }).click()
+    const zoom = page.getByRole('button', { name: 'Aproximar', exact: true })
+    await expect(zoom).toBeVisible()
+    await zoom.click({ trial: true })
+    const tips = page.locator('.mld-axis-hit-tip:visible')
+    await expect(tips).toHaveCount(3)
+    for (const tip of await tips.all()) {
+      await tip.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() =>
+          tip.evaluate((el) => {
+            const rect = el.getBoundingClientRect()
+            const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+            return hit !== null && hit.closest('g') === el.closest('g')
+          }),
+        )
+        .toBe(true)
+    }
+  })
+}
 
 test('modelar e desfazer valem um passo cada, com o palco 3D vivo', async ({ page }) => {
   const pageErrors: string[] = []

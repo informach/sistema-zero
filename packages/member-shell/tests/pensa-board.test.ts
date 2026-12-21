@@ -149,3 +149,163 @@ test('as dúvidas em aberto passam pelo BFF só no GET e no caminho exato', asyn
   expect(put.status).toBe(404)
   expect(f.paths).toEqual(['/open-questions'])
 })
+
+/** O Pensa do Família: "Sugerir as missões a partir dos cartões" (17/12/2026). */
+function missionsFixture(revision = 2) {
+  const ideia = { id: crypto.randomUUID(), text: 'Tartaruga até o mar, fale com meu@email.com' }
+  const desafio = { id: crypto.randomUUID(), text: 'Caranguejos atravessam a praia' }
+  const fora = { id: crypto.randomUUID(), text: 'Texto que não foi escolhido' }
+  const node = (item: { id: string; text: string }, slot: string) => ({
+    id: item.id,
+    kind: 'text',
+    x: 40,
+    y: 40,
+    text: item.text,
+    strokes: [],
+    image: null,
+    groupId: null,
+    labels: ['segredo da etiqueta'],
+    reference: null,
+    role: 'idea',
+    slot,
+  })
+  const paths: string[] = []
+  let spent = 0,
+    allowed = true,
+    received = '',
+    fail = false
+  const members: Members = {
+    async pensaBoardRequest(path) {
+      paths.push(path)
+      if (path.endsWith('/help-context'))
+        return { status: 200, body: { text: ideia.text, role: 'idea', labels: [] } }
+      return {
+        status: 200,
+        body: {
+          id,
+          revision,
+          updatedAt: '2026-12-17T12:00:00.000Z',
+          document: {
+            ...emptyPensaBoard(),
+            nodes: [node(ideia, 'ideia'), node(desafio, 'desafio'), node(fora, 'anotacao')],
+          },
+        },
+      }
+    },
+    async aiUsageConsume() {
+      spent++
+      return { status: 200, body: { allowed, usedDay: 1, usedMonth: 1 } }
+    },
+  }
+  const complete: NonNullable<Parameters<typeof pensaBoardRoute>[3]> = async (input) => {
+    received = input.user
+    if (fail) throw new Error('fora do ar')
+    return input.schema.parse({
+      missions: [
+        { text: 'Fazer a tartaruga andar', from: ['c1'], later: false },
+        { text: 'Pôr os caranguejos', from: ['c2', 'c9'], later: false },
+        { text: 'Música da praia', from: [], later: true },
+      ],
+    })
+  }
+  const body = {
+    requestId: crypto.randomUUID(),
+    revision: 2,
+    nodeIds: [ideia.id, desafio.id],
+    time: '20min',
+    device: 'celular',
+  }
+  return {
+    members,
+    complete,
+    body,
+    ideia,
+    desafio,
+    paths,
+    spent: () => spent,
+    received: () => received,
+    limit: () => {
+      allowed = false
+    },
+    failProvider: () => {
+      fail = true
+    },
+  }
+}
+test('as missões usam só os textos escolhidos e devolvem os ids dos cartões', async () => {
+  const f = missionsFixture()
+  const res = await pensaBoardRoute(
+    request(f.body),
+    ['boards', id, 'missions'],
+    f.members,
+    f.complete,
+  )
+  expect(res.status).toBe(200)
+  expect(await res.json()).toEqual({
+    missions: [
+      { text: 'Fazer a tartaruga andar', from: [f.ideia.id], later: false },
+      { text: 'Pôr os caranguejos', from: [f.desafio.id], later: false },
+      { text: 'Música da praia', from: [], later: true },
+    ],
+  })
+  expect(f.paths).toEqual([`/${id}/help-context`, `/${id}`])
+  expect(f.received()).not.toContain('meu@email.com')
+  expect(f.received()).not.toContain('não foi escolhido')
+  expect(f.received()).not.toContain('segredo da etiqueta')
+  expect(f.received()).not.toContain(f.ideia.id)
+  expect(f.spent()).toBe(1)
+})
+test('a revisão mudada recusa antes de gastar créditos', async () => {
+  const f = missionsFixture(3)
+  const res = await pensaBoardRoute(
+    request(f.body),
+    ['boards', id, 'missions'],
+    f.members,
+    f.complete,
+  )
+  expect(res.status).toBe(409)
+  expect((await res.json()).error.creditsUsed).toBe(false)
+  expect(f.spent()).toBe(0)
+})
+test('sem créditos não chama o provedor e diz que nada foi usado', async () => {
+  const f = missionsFixture()
+  f.limit()
+  const res = await pensaBoardRoute(
+    request(f.body),
+    ['boards', id, 'missions'],
+    f.members,
+    f.complete,
+  )
+  expect(res.status).toBe(429)
+  expect((await res.json()).error).toMatchObject({
+    code: 'CREDITS_UNAVAILABLE',
+    creditsUsed: false,
+  })
+  expect(f.received()).toBe('')
+})
+test('a falha depois do consumo não promete que os créditos ficaram', async () => {
+  const f = missionsFixture()
+  f.failProvider()
+  const res = await pensaBoardRoute(
+    request(f.body),
+    ['boards', id, 'missions'],
+    f.members,
+    f.complete,
+  )
+  expect(res.status).toBe(503)
+  expect((await res.json()).error).toEqual({
+    message: 'Não deu para montar a sugestão agora.',
+    creditsUsed: true,
+  })
+})
+test('pedido com cartão repetido é recusado sem ir ao Members', async () => {
+  const f = missionsFixture()
+  const res = await pensaBoardRoute(
+    request({ ...f.body, nodeIds: [f.ideia.id, f.ideia.id] }),
+    ['boards', id, 'missions'],
+    f.members,
+    f.complete,
+  )
+  expect(res.status).toBe(400)
+  expect(f.paths).toEqual([])
+})

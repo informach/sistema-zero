@@ -1,9 +1,10 @@
+/** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
   useCreatorPresentation,
 } from '@sistemazero/ui/creator-presentation'
-/** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
 import type { JSX, Ref } from 'react'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
@@ -54,6 +55,18 @@ interface LessonOptions {
   features?: PintaLessonFeatures
   theme?: 'light' | 'dark'
   handleRef?: Ref<PintaHandle | null>
+  /**
+   * O envio do bloco (`FAIXA_NA_AULA`, 17/12/2026): o "Pronto!" da tela da faixa chama isto.
+   * `true` = enviado (a tela mostra a festa); `false` = não foi (o bloco mostra o porquê).
+   */
+  onFinish?: () => Promise<boolean>
+  /** O Ouvir da plataforma (a voz do Zappy, só no Kids) para a tela da faixa. */
+  renderPlatformListen?: PintaHostAdapter['renderPlatformListen']
+  /**
+   * A Proposta da parte (Visionário, 18/12/2026): objetivo (título da parte), público, critérios e
+   * se a parte pede teste com pessoas. A tela do Visionário a mostra só para ler.
+   */
+  lessonBrief?: LessonBriefView
 }
 export type PintaLessonProps = LessonOptions &
   (
@@ -161,6 +174,9 @@ function LessonEditor({
   features,
   theme = 'light',
   handleRef,
+  onFinish,
+  renderPlatformListen,
+  lessonBrief,
 }: LessonOptions & { initial: InitialDocument }): JSX.Element {
   const presentation = useCreatorPresentation()
   const [boot] = useState(() => {
@@ -341,8 +357,13 @@ function LessonEditor({
   )
 
   const adapter = useMemo<PintaHostAdapter>(
-    () => ({ theme, ...(onChange ? { onChange } : {}), ...(allowTools ? { allowTools } : {}) }),
-    [theme, onChange, allowTools],
+    () => ({
+      theme,
+      ...(onChange ? { onChange } : {}),
+      ...(allowTools ? { allowTools } : {}),
+      ...(renderPlatformListen ? { renderPlatformListen } : {}),
+    }),
+    [theme, onChange, allowTools, renderPlatformListen],
   )
   const allowResize = features?.resize ?? false
   const allowExport = features?.export ?? false
@@ -359,7 +380,13 @@ function LessonEditor({
       initialIntentVersion: 0,
       requestInitialIntent: () => {},
       takeInitialAssetId: () => null,
-      lesson: { allowResize, allowExport, ...(initial.native ? { nativeDocument: true } : {}) },
+      lesson: {
+        allowResize,
+        allowExport,
+        ...(initial.native ? { nativeDocument: true } : {}),
+        ...(onFinish ? { onFinish } : {}),
+        ...(lessonBrief ? { proposta: lessonBrief } : {}),
+      },
       ...(onDocumentChange ? { onDocumentChange } : {}),
       onEditorReady(editor) {
         editorRef.current = editor
@@ -370,7 +397,16 @@ function LessonEditor({
         editorRef.current = editor ? liveEditor(editor) : null
       },
     }),
-    [adapter, boot, initial.native, allowResize, allowExport, onDocumentChange],
+    [
+      adapter,
+      boot,
+      initial.native,
+      allowResize,
+      allowExport,
+      onDocumentChange,
+      onFinish,
+      lessonBrief,
+    ],
   )
   if (status === 'error') return <Message theme={theme} error={COPY.gallery.lessonLoadError} />
   return (

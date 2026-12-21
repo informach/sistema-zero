@@ -26,6 +26,7 @@ export function customerTicketsRoutes(deps: CustomerTicketsRoutesDeps) {
         const requester = resolveCustomer(headers)
         return deps.tickets.list(requester, {
           status: query.status,
+          queue: query.queue,
           limit: query.limit ?? 20,
           cursor: query.cursor,
         })

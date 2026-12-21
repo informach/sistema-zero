@@ -256,8 +256,11 @@ async function applyInteraction(
  *   lenta (o Windows do CI, sem placa de vídeo), reduz sombra e efeitos e avisa a criança. No
  *   diagnóstico de entrada de 21/11/2026 (rodada 44910663160), 1 das 4 falhas do Windows era ele.
  */
+function isReadPixelsNotice(text: string): boolean {
+  return text.includes('GL Driver Message') && text.includes('ReadPixels')
+}
 function isExpectedNotice(text: string): boolean {
-  if (text.includes('GL Driver Message') && text.includes('ReadPixels')) return true
+  if (isReadPixelsNotice(text)) return true
   return text.startsWith('SZGameKit3D: modo leve ligado:')
 }
 
@@ -476,15 +479,7 @@ test.describe(`KitGallery — os ${EXAMPLE_QA_CONTRACTS.length} cartões no Chro
 test('game-3d-advanced: GLB animado e HDR percorrem o preview real e toleram teardown', async ({
   page,
 }) => {
-  const diagnostics: string[] = []
-  page.on('pageerror', (error) => diagnostics.push(`pageerror: ${error.message}`))
-  page.on('console', (message) => {
-    if (message.type() !== 'warning' && message.type() !== 'error') return
-    const text = message.text()
-    if (isExpectedNotice(text)) return
-    diagnostics.push(`${message.type()}: ${text}`)
-  })
-
+  const diagnostics = collect3DDiagnostics(page)
   const now = Date.now()
   const project: Project = {
     id: 'e2e-game-3d-assets',
@@ -534,125 +529,110 @@ SZGameKit3D.start();
   const srcdoc = await renderProjectToPreviewDocAsync(project)
 
   await page.goto('/')
-  await page.evaluate(
-    ([documentSource, allow]) => {
-      document.body.replaceChildren()
-      const iframe = document.createElement('iframe')
-      iframe.id = 'asset-preview'
-      iframe.setAttribute('sandbox', 'allow-scripts allow-pointer-lock')
-      iframe.allow = allow
-      iframe.style.width = '800px'
-      iframe.style.height = '500px'
-      iframe.srcdoc = documentSource
-      document.body.appendChild(iframe)
-    },
-    [srcdoc, GAME_FRAME_FOCUS_ALLOW] as const,
-  )
-
-  const preview = page.frameLocator('#asset-preview')
+  const preview = await mountAssetPreview(page, srcdoc)
   const canvas = preview.locator('canvas').first()
   await expect(canvas).toBeVisible({ timeout: 20_000 })
   await preview.locator('button:visible').first().click({ force: true })
 
-  await expect
-    .poll(
-      () =>
-        preview.locator('body').evaluate(() => {
-          const host = window as unknown as {
-            __SZGAME_ASSETS_3D?: Record<string, unknown>
-            __assetEntity?: {
-              _action?: { getClip(): { name: string } }
-              _clips?: Array<{ name: string }>
-              mesh?: { traverse(fn: (node: { name?: string }) => void): void }
+  // O modelo e o céu são recursos independentes da mesma prévia.
+  await Promise.all([
+    expect
+      .poll(
+        () =>
+          preview.locator('body').evaluate(() => {
+            const host = window as unknown as {
+              __SZGAME_ASSETS_3D?: Record<string, unknown>
+              __assetEntity?: {
+                _action?: { getClip(): { name: string } }
+                _clips?: Array<{ name: string }>
+                mesh?: { traverse(fn: (node: { name?: string }) => void): void }
+              }
+              SZGameKit3D?: { state(): string }
             }
-            SZGameKit3D?: { state(): string }
-          }
-          let hasModelNode = false
-          host.__assetEntity?.mesh?.traverse((node) => {
-            if (node.name === 'ModeloBrowser') hasModelNode = true
-          })
-          return {
-            state: host.SZGameKit3D?.state() ?? '',
-            assetKinds: Object.keys(host.__SZGAME_ASSETS_3D ?? {}).sort(),
-            hasModelNode,
-            clips: (host.__assetEntity?._clips ?? []).map((clip) => clip.name),
-            action: host.__assetEntity?._action?.getClip().name ?? '',
-          }
-        }),
-      { timeout: 20_000 },
-    )
-    .toEqual({
-      state: 'jogando',
-      assetKinds: ['ceu-hdr', 'heroi-glb'],
-      hasModelNode: true,
-      clips: ['andar'],
-      action: 'andar',
-    })
+            let hasModelNode = false
+            host.__assetEntity?.mesh?.traverse((node) => {
+              if (node.name === 'ModeloBrowser') hasModelNode = true
+            })
+            return {
+              state: host.SZGameKit3D?.state() ?? '',
+              assetKinds: Object.keys(host.__SZGAME_ASSETS_3D ?? {}).sort(),
+              hasModelNode,
+              clips: (host.__assetEntity?._clips ?? []).map((clip) => clip.name),
+              action: host.__assetEntity?._action?.getClip().name ?? '',
+            }
+          }),
+        { timeout: 20_000 },
+      )
+      .toEqual({
+        state: 'jogando',
+        assetKinds: ['ceu-hdr', 'heroi-glb'],
+        hasModelNode: true,
+        clips: ['andar'],
+        action: 'andar',
+      }),
+    expect
+      .poll(
+        () =>
+          canvas.evaluate(async (element) => {
+            const target = element as HTMLCanvasElement
+            await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+            const gl = target.getContext('webgl2') ?? target.getContext('webgl')
+            if (!gl || gl.drawingBufferWidth < 2 || gl.drawingBufferHeight < 2) {
+              return { redDominant: false, opaque: false }
+            }
+            const pixel = new Uint8Array(4)
+            gl.readPixels(1, gl.drawingBufferHeight - 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+            return { redDominant: pixel[0]! > pixel[2]! + 20, opaque: pixel[3]! > 0 }
+          }),
+        { timeout: 20_000 },
+      )
+      .toEqual({ redDominant: true, opaque: true }),
+  ])
 
-  await expect
-    .poll(
-      () =>
-        canvas.evaluate(async (element) => {
-          const target = element as HTMLCanvasElement
-          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-          const gl = target.getContext('webgl2') ?? target.getContext('webgl')
-          if (!gl || gl.drawingBufferWidth < 2 || gl.drawingBufferHeight < 2) {
-            return { redDominant: false, opaque: false }
-          }
-          const pixel = new Uint8Array(4)
-          gl.readPixels(1, gl.drawingBufferHeight - 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
-          return { redDominant: pixel[0]! > pixel[2]! + 20, opaque: pixel[3]! > 0 }
-        }),
-      { timeout: 20_000 },
-    )
-    .toEqual({ redDominant: true, opaque: true })
-
-  await preview.locator('body').evaluate(() => {
+  // Observe a captura real no próprio quadro. A volta à órbita só pode
+  // ocorrer depois que o clique capturou o ponteiro neste canvas.
+  await canvas.evaluate((element) => {
     const host = window as unknown as {
       __assetEntity?: unknown
-      SZGameKit3D?: { cameraFps(target: unknown, eyeHeight: number): void }
+      SZGameKit3D?: {
+        cameraFps(target: unknown, eyeHeight: number): void
+        cameraOrbit(distance: number): void
+      }
     }
-    if (!host.__assetEntity || !host.SZGameKit3D) throw new Error('runtime 3D indisponível')
-    host.SZGameKit3D.cameraFps(host.__assetEntity, 1.4)
+    const kit = host.SZGameKit3D
+    if (!host.__assetEntity || !kit) throw new Error('runtime 3D indisponível')
+    kit.cameraFps(host.__assetEntity, 1.4)
+    const onLock = () => {
+      if (document.pointerLockElement !== element) return
+      document.removeEventListener('pointerlockchange', onLock)
+      element.setAttribute('data-e2e-pointer-captured', 'true')
+      kit.cameraOrbit(8)
+    }
+    document.addEventListener('pointerlockchange', onLock)
   })
   await canvas.click({ position: { x: 20, y: 20 } })
   await expect
-    .poll(() => canvas.evaluate((element) => document.pointerLockElement === element))
-    .toBe(true)
+    .poll(() =>
+      canvas.evaluate((element) => ({
+        captured: element.hasAttribute('data-e2e-pointer-captured'),
+        released: document.pointerLockElement === null,
+      })),
+    )
+    .toEqual({ captured: true, released: true })
 
-  await preview.locator('body').evaluate(() => {
-    const host = window as unknown as { SZGameKit3D?: { cameraOrbit(distance: number): void } }
-    host.SZGameKit3D?.cameraOrbit(8)
-  })
-  await expect.poll(() => canvas.evaluate(() => document.pointerLockElement === null)).toBe(true)
+  await expectTeardownWhileLoading(page)
 
-  // Segunda instância: remove o iframe assim que o canvas nasce, enquanto os
-  // addons/assets ainda podem estar concluindo. O navegador real não deve emitir
-  // pageerror nem deixar o runtime tardio religar um loop fora do documento.
-  await page.evaluate(
-    ([documentSource, allow]) => {
-      const iframe = document.createElement('iframe')
-      iframe.id = 'pending-assets-preview'
-      iframe.setAttribute('sandbox', 'allow-scripts allow-pointer-lock')
-      iframe.allow = allow
-      iframe.srcdoc = documentSource
-      document.body.appendChild(iframe)
-    },
-    [srcdoc, GAME_FRAME_FOCUS_ALLOW] as const,
-  )
-  await expect(page.frameLocator('#pending-assets-preview').locator('canvas')).toBeAttached({
-    timeout: 20_000,
-  })
-  await page.locator('#pending-assets-preview').evaluate((iframe) => iframe.remove())
-  await page.waitForTimeout(300)
+  await checkAssets(diagnostics)
+})
 
+async function checkAssets(diagnostics: string[]) {
   await test.info().attach('raw-3d-asset-diagnostics', {
     body: JSON.stringify(diagnostics, null, 2),
     contentType: 'application/json',
   })
   const unexpected = unexpected3DAssetDiagnostics(diagnostics)
   expect(unexpected, unexpected.join('\n')).toEqual([])
-})
+}
 
 /**
  * Review 3D (lote 15): o MESMO caminho de GLB animado + HDR do Avançado, agora no Jogo 3D e no
@@ -666,7 +646,7 @@ function collect3DDiagnostics(page: Page): string[] {
   page.on('console', (message) => {
     if (message.type() !== 'warning' && message.type() !== 'error') return
     const text = message.text()
-    if (isExpectedNotice(text)) return
+    if (message.type() === 'warning' && isReadPixelsNotice(text)) return
     diagnostics.push(`${message.type()}: ${text}`)
   })
   return diagnostics
@@ -713,11 +693,12 @@ function moldaAssetsProject(
   }
 }
 
-async function mountAssetPreview(page: Page, srcdoc: string, id: string): Promise<FrameLocator> {
+async function mountAssetPreview(page: Page, srcdoc: string): Promise<FrameLocator> {
   await page.evaluate(
-    ([documentSource, frameId, allow]) => {
+    ([documentSource, allow]) => {
+      document.body.replaceChildren()
       const iframe = document.createElement('iframe')
-      iframe.id = frameId
+      iframe.id = 'asset-preview'
       iframe.setAttribute('sandbox', 'allow-scripts allow-pointer-lock')
       iframe.allow = allow
       iframe.style.width = '800px'
@@ -725,9 +706,9 @@ async function mountAssetPreview(page: Page, srcdoc: string, id: string): Promis
       iframe.srcdoc = documentSource
       document.body.appendChild(iframe)
     },
-    [srcdoc, id, GAME_FRAME_FOCUS_ALLOW] as const,
+    [srcdoc, GAME_FRAME_FOCUS_ALLOW] as const,
   )
-  return page.frameLocator(`#${id}`)
+  return page.frameLocator('#asset-preview')
 }
 
 /** Linha de cima do desenho: quantas de três amostras saem com o vermelho do céu HDR. */
@@ -753,12 +734,25 @@ async function redSkySamples(preview: FrameLocator): Promise<number> {
 }
 
 /** Segunda instância removida assim que o canvas nasce: o carregamento tardio não pode quebrar. */
-async function expectTeardownWhileLoading(page: Page, srcdoc: string) {
-  await mountAssetPreview(page, srcdoc, 'pending-molda-preview')
-  await expect(page.frameLocator('#pending-molda-preview').locator('canvas')).toBeAttached({
+async function expectTeardownWhileLoading(page: Page) {
+  // O srcdoc contém o motor e as mídias. Clonar no navegador cria outro contexto
+  // sem retransmitir o documento inteiro pelo protocolo enquanto o primeiro renderiza.
+  await page.evaluate(() => {
+    const original = document.getElementById('asset-preview')
+    if (!(original instanceof HTMLIFrameElement)) throw new Error('Prévia 3D ausente')
+    const pending = original.cloneNode(false) as HTMLIFrameElement
+    pending.id = 'pending-assets-preview'
+    document.body.appendChild(pending)
+  })
+  await expect(page.frameLocator('#pending-assets-preview').locator('canvas')).toBeAttached({
     timeout: 20_000,
   })
-  await page.locator('#pending-molda-preview').evaluate((iframe) => iframe.remove())
+  await page.evaluate(() => {
+    const iframe = document.getElementById('pending-assets-preview')
+    if (!iframe) throw new Error('A segunda prévia sumiu antes do descarte')
+    iframe.remove()
+  })
+  await expect(page.locator('#pending-assets-preview')).toHaveCount(0)
   await page.waitForTimeout(300)
 }
 
@@ -776,8 +770,7 @@ window.__heroi = heroi;`,
   const srcdoc = await renderProjectToPreviewDocAsync(project)
 
   await page.goto('/')
-  await page.evaluate(() => document.body.replaceChildren())
-  const preview = await mountAssetPreview(page, srcdoc, 'molda-preview')
+  const preview = await mountAssetPreview(page, srcdoc)
   const canvas = preview.locator('canvas').first()
   await expect(canvas).toBeVisible({ timeout: 20_000 })
 
@@ -815,8 +808,8 @@ window.__heroi = heroi;`,
 
   await expect.poll(() => redSkySamples(preview), { timeout: 20_000 }).toBeGreaterThanOrEqual(2)
 
-  await expectTeardownWhileLoading(page, srcdoc)
-  expect(diagnostics, diagnostics.join('\n')).toEqual([])
+  await expectTeardownWhileLoading(page)
+  await checkAssets(diagnostics)
 })
 
 test('world-3d: personagem e "Pôr o modelo" do Molda com o céu HDR percorrem o preview real', async ({
@@ -842,8 +835,7 @@ SZWorld3D.start();
   const srcdoc = await renderProjectToPreviewDocAsync(project)
 
   await page.goto('/')
-  await page.evaluate(() => document.body.replaceChildren())
-  const preview = await mountAssetPreview(page, srcdoc, 'molda-preview')
+  const preview = await mountAssetPreview(page, srcdoc)
   const canvas = preview.locator('canvas').first()
   await expect(canvas).toBeVisible({ timeout: 20_000 })
   const startButton = preview.locator('button:visible').first()
@@ -882,8 +874,8 @@ SZWorld3D.start();
   await expect.poll(playerZ, { timeout: 10_000 }).toBeGreaterThan(z0 + 0.5)
   await page.keyboard.up('w')
 
-  await expectTeardownWhileLoading(page, srcdoc)
-  expect(diagnostics, diagnostics.join('\n')).toEqual([])
+  await expectTeardownWhileLoading(page)
+  await checkAssets(diagnostics)
 })
 
 const GAME_TWO_D_DPR_SAMPLES = ['game-2d:Sala com paredes', 'game-2d:Equilibrista', 'game-2d:Balão']

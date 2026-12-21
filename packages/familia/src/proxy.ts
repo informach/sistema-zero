@@ -1,5 +1,6 @@
 import { createMemberProxy } from '@sistemazero/member-shell/server/proxy'
 import { ACCESS_COOKIE, PALETTE_COOKIE, REFRESH_COOKIE } from '@/lib/cookies'
+import { safeLoginNext } from '@/lib/login-next'
 
 /**
  * Gate de borda da área do aluno (convenção `proxy` do Next 16) — a LÓGICA vive
@@ -23,6 +24,7 @@ export const proxy = createMemberProxy({
     '/arquipelago',
     '/conta',
     '/comunidade',
+    '/recados',
     '/ajuda',
     '/progresso',
     '/ranking',
@@ -41,11 +43,8 @@ export const proxy = createMemberProxy({
   isRootProtected: true,
   // A ajuda de quem não consegue entrar mora debaixo do `/ajuda` logado e é pública.
   publicPaths: ['/ajuda/entrar'],
-  // A entrada das portas do funil volta depois do login (o `next` é conferido em `lib/login-next`).
-  // A Minha família (e as subrotas, entre elas o aceite do convite de outro responsável, #32)
-  // também volta: é para onde a "Área dos pais" do Kids leva, em aba nova (07/12/2026). Subrota
-  // fora da lista do `login-next` cai no Início.
-  loginReturnPaths: ['/conta/assinar', '/minha-familia'],
+  // A mesma lista fechada na borda e no login, inclusive nos links antigos do Kids.
+  loginNext: safeLoginNext,
 })
 
 export const config = {
@@ -54,8 +53,11 @@ export const config = {
   // rotas têm guard próprio (sessão estrita + a MESMA checagem anti-CSRF dentro
   // do `requireUploadSession`). `api/certificates` (validação PÚBLICA por QR, sem
   // login) também fica de fora — sem gate de sessão. O cliente do Arquipélago
-  // é público e serve módulos grandes sem passar pelo proxy.
+  // é público e serve módulos grandes sem passar pelo proxy. Os envios da aba Criações
+  // (`api/familia/children/<id>/creations/<ferramenta>/drops`, 16/12/2026) também ficam de fora: o
+  // corpo é o arquivo inteiro (até 64 MB) e o proxy só bufferiza 10 MB; a rota confere a sessão do
+  // documento e a mesma origem dentro dela (`createParentCreationsRoutes`).
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|api/me/avatar|api/members/avatar/snapshot|api/studio/play|api/studio/publish|api/studio/cleanup|api/studio/reservation-cleanup|api/internal/studio-play|api/internal/studio-publication-cleanup|api/internal/studio-builder/execute|api/hub/uploads/image|api/certificates|api/arquipelago/cliente).*)',
+    '/((?!_next/static|_next/image|favicon.ico|api/me/avatar|api/members/avatar/snapshot|api/studio/play|api/studio/publish|api/studio/cleanup|api/studio/reservation-cleanup|api/internal/studio-play|api/internal/studio-publication-cleanup|api/internal/studio-builder/execute|api/hub/uploads/image|api/certificates|api/arquipelago/cliente|api/familia/children/[^/]+/creations/[^/]+/drops).*)',
   ],
 }

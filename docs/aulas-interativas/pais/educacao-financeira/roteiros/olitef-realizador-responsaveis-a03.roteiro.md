@@ -1,6 +1,6 @@
 # Conversar sobre economia e investimentos / Telas, anúncios e pedidos de ajuda
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Conversar sobre economia e investimentos
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: Um preço atraente dispensa conferir entrega e condições? Não. Preço, custo completo, finalidade e condições precisam ser analisados juntos.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Uma criança ouve que uma aplicação pode render mais e pergunta se isso é certo. Qual conversa ajuda?
+
+**Apoio.** Há um cartão de exemplo com prazo, regra de pagamento e risco.
+
+**Resposta e devolutiva.** Ler o que está combinado e imaginar o que poderia mudar até a data. A situação fictícia permite separar regra, expectativa e risco sem pressionar a decisão.
+
+### Aplique em outro caso
+
+Uma tela de jogo diz que é preciso pagar para liberar um prêmio. Como combinar um pedido de ajuda?
+
+**Apoio.** O jovem pode pausar e mostrar a tela sem informar dados pessoais.
+
+**Resposta e devolutiva.** Combinar que ele pausa e procura um adulto de confiança. Uma combinação anterior torna mais fácil interromper a pressão e verificar a oferta.

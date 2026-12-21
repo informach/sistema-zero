@@ -95,7 +95,7 @@ const pages = [
   },
   {
     name: 'progresso',
-    run: async () => (await import('../../src/app/(app)/progresso/page')).default(),
+    run: async () => (await import('../../src/app/(app)/aprender/percurso/page')).default(),
   },
 ]
 for (const page of pages)

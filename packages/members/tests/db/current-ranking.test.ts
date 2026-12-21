@@ -20,11 +20,13 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleCurrentRankingRepository } from '../../src/infrastructure/persistence/drizzle/current-ranking.repository'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { DrizzleRankingSelfOnlyReader } from '../../src/infrastructure/persistence/drizzle/ranking-self-only.reader'
 import {
   adultProfiles,
   avatarConfigs,
   gamificationProfiles,
   leagueMembership,
+  learningPreferences,
   parentControls,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -168,6 +170,7 @@ async function fixture() {
     identities: async (ids) =>
       new Map(ids.flatMap((id) => (names.has(id) ? [[id, names.get(id)!] as const] : []))),
     cursors: new EncryptedRankingCursorCodec('sql-current-cohort'),
+    selfOnly: new DrizzleRankingSelfOnlyReader(db),
     clock,
   })
   async function child(band: AgeBand, xp = 10, allocated = false) {
@@ -591,6 +594,40 @@ sqlTest(
       .update(adultProfiles)
       .set({ publicEnabled: true })
       .where(eq(adultProfiles.userId, peer.id))
+    // Perfil público sem a escolha do ranking: o adulto não aparece (padrão de 16/12/2026).
+    const unchosen = await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })
+    expect(unchosen.items[0]?.firstName).toBeNull()
+    expect(unchosen.items[0]?.photoUrl).toBeNull()
+    expect(unchosen.items[0]?.profileId).toBeUndefined()
+    expect(unchosen.me?.photoUrl).toContain(me.id)
+    const choose = (leagueSelfOnly: boolean) =>
+      f.db
+        .insert(learningPreferences)
+        .values({
+          subjectKind: 'adult_account',
+          subjectId: peer.id,
+          creatorToolPreferences: {
+            version: 1,
+            tools: {},
+            platform: { version: 1, leagueSelfOnly },
+          },
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: [learningPreferences.subjectKind, learningPreferences.subjectId],
+          set: {
+            creatorToolPreferences: {
+              version: 1,
+              tools: {},
+              platform: { version: 1, leagueSelfOnly },
+            },
+          },
+        })
+    await choose(true)
+    expect(
+      (await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })).items[0]?.firstName,
+    ).toBeNull()
+    await choose(false)
     const shown = await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })
     expect(shown.items[0]?.photoUrl).toContain(peer.id)
     expect(shown.items[0]?.firstName).toBe('Apelido público')
@@ -689,4 +726,130 @@ sqlTest(
     expect(await errorCode(f.service.league(me.actor, 'kids'))).toBe('CURRENT_COHORT_UNAVAILABLE')
   },
   120000,
+)
+
+sqlTest(
+  'ranking mensal só inclui XP conferido do mês e preserva o histórico de outra criança',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    const pendingChild = await f.child('realizador', 0)
+    const pending = pendingChild.id
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const page = await ranking()
+    expect(page.total).toBe(2)
+    expect(page.me?.position).toBe(2)
+    expect(page.items.map((row) => row.xp)).toEqual([70, 35])
+    f.bands.set(pending, 'realizador')
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: pending,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    // Um evento solto, sem perfil de pontuação, não entra nem pelo ID da sessão.
+    expect(
+      (await f.service.monthly(pendingChild.actor, { audience: 'kids', limit: 20 })).me,
+    ).toBeNull()
+    const orphanId = randomUUID()
+    await f.db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: orphanId,
+      accountId: randomUUID(),
+      audience: 'kids',
+      xp: 400,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: orphanId,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    f.bands.set(orphanId, 'realizador')
+    expect((await ranking()).total).toBe(2)
+    const previous = await f.child('realizador', 900)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T02:59:59Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(2)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T03:00:00Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(3)
+    const [orphan] = await f.db
+      .select()
+      .from(gamificationProfiles)
+      .where(eq(gamificationProfiles.userId, orphanId))
+    expect(orphan?.xp).toBe(400)
+    f.bands.set(orphanId, null)
+    const peerPage = await f.service.monthly(peer.actor, { audience: 'kids', limit: 20 })
+    expect(peerPage.me?.position).toBe(2)
+  },
+  60000,
+)
+
+sqlTest(
+  'compra alocada da família atual vale no ranking mesmo com pagador antigo e sem matrícula',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    await f.db.execute(
+      sql`delete from members.entitlements where user_id in (${me.creator}::uuid,${peer.creator}::uuid)`,
+    )
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const grant = async (familyId: string, profileId: string) => {
+      const rights = new DrizzleAccessRightsRepository(f.db),
+        source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+        beneficiary = { kind: 'family' as const, familyId },
+        allocationId = randomUUID()
+      await rights.applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary,
+          profileCapacity: 1,
+          state: 'confirmed',
+          grants: [
+            {
+              id: randomUUID(),
+              source,
+              beneficiary,
+              resource: { kind: 'digital_catalog', audience: 'family' },
+              actions: ['read'],
+              startsAt: now.toISOString(),
+              endsAt: null,
+              status: 'active',
+              policyVersion: 'test-v1',
+            },
+          ],
+        },
+        now,
+      )
+      await rights.allocate({ operationId: randomUUID(), allocationId, source, profileId }, now)
+      return () =>
+        rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, now)
+    }
+    await grant(randomUUID(), me.id)
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+    const release = await grant(me.source.financialOrigin.familyId!, me.id)
+    expect((await ranking()).total).toBe(1)
+    await grant(peer.source.financialOrigin.familyId!, peer.id)
+    expect((await ranking()).me?.position).toBe(2)
+    await release()
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+  },
+  60000,
 )

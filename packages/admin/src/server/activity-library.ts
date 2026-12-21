@@ -399,6 +399,14 @@ export const listActivityRevisions = (activityId: string) =>
 export const getActivityMeasurements = (activityId: string) =>
   readById(activityId, ACTIVITY_MISSING, (id) => `${BASE}/library-activities/${id}/measurements`)
 
+/** Resultado agregado do simulado (sem perfil nem tentativa): só leitura da equipe. */
+export const getActivityAssessmentResults = (activityId: string) =>
+  readById(
+    activityId,
+    ACTIVITY_MISSING,
+    (id) => `${BASE}/library-activities/${id}/assessment-results`,
+  )
+
 export const withdrawActivityRevision = (revisionId: string, body: unknown) =>
   withPathId(
     revisionId,

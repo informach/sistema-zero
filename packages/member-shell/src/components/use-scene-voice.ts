@@ -57,7 +57,7 @@ const SILENCIO =
  * ⚠️ `temVoz` nasce FALSO também no cliente e só liga depois de montar: ler `speechSynthesis` no
  * render daria um botão no cliente que o servidor não desenhou (erro de hidratação).
  */
-export function useSceneVoice() {
+export function useSceneVoice(onPart?: (index: number) => void) {
   /**
    * ⚠️⚠️ `temVoz`: a API existe E a lista de vozes não diz que falta o português. É a ÚNICA pergunta que
    * o hook responde (full review de 16/09/2026): havia também `disponivel` ("existe a API"), e com vozes
@@ -144,49 +144,58 @@ export function useSceneVoice() {
     setFalando(false)
   }, [pararAudio])
   /** A voz do NAVEGADOR lê a lista inteira. É o caminho de sempre, e a rede de segurança do outro. */
-  const sintetizar = useCallback((textos: readonly string[]) => {
-    try {
-      const synth = window.speechSynthesis
-      const texto = textos.map(textoFalado).filter(Boolean).join(' ')
-      if (!synth || !texto) return false
-      const vozes = synth.getVoices()
-      const voz = vozes.find((v) => v.lang?.toLowerCase().startsWith('pt'))
-      if (vozes.length > 0 && !voz) return false
-      synth.cancel()
-      // ⚠️ Uma fala por FRASE: o Chrome corta uma fala longa (~15 s) sem disparar evento nenhum, e
-      // com a pergunta do palpite e as opções o texto passa disso.
-      const falas = texto
-        .split(/(?<=[.!?…])\s+/)
-        .filter(Boolean)
-        .map((frase) => {
-          const fala = new window.SpeechSynthesisUtterance(frase)
-          fala.lang = 'pt-BR'
-          if (voz) fala.voice = voz
-          return fala
+  const sintetizar = useCallback(
+    (textos: readonly string[]) => {
+      try {
+        const synth = window.speechSynthesis
+        const partes = textos.map(textoFalado).filter(Boolean)
+        if (!synth || !partes.length) return false
+        const vozes = synth.getVoices()
+        const voz = vozes.find((v) => v.lang?.toLowerCase().startsWith('pt'))
+        if (vozes.length > 0 && !voz) return false
+        synth.cancel()
+        // ⚠️ Uma fala por FRASE: o Chrome corta uma fala longa (~15 s) sem disparar evento nenhum, e
+        // com a pergunta do palpite e as opções o texto passa disso.
+        const falas = (onPart ? partes : [partes.join(' ')]).flatMap((texto, index) =>
+          texto
+            .split(/(?<=[.!?…])\s+/)
+            .filter(Boolean)
+            .map((frase) => {
+              const fala = new window.SpeechSynthesisUtterance(frase)
+              fala.lang = 'pt-BR'
+              if (onPart)
+                fala.onstart = () => {
+                  if (atual.current === falas) onPart(index)
+                }
+              if (voz) fala.voice = voz
+              return fala
+            }),
+        )
+        const terminou = (ultima: boolean) => () => {
+          if (atual.current !== falas || !ultima) return
+          atual.current = null
+          dono.current = false
+          setFalando(false)
+        }
+        falas.forEach((fala, i) => {
+          fala.onend = terminou(i === falas.length - 1)
+          // Um erro no meio encerra a leitura toda: o resto da fila foi junto.
+          fala.onerror = terminou(true)
         })
-      const terminou = (ultima: boolean) => () => {
-        if (atual.current !== falas || !ultima) return
+        atual.current = falas
+        dono.current = true
+        setFalando(true)
+        for (const fala of falas) synth.speak(fala)
+        return true
+      } catch {
         atual.current = null
         dono.current = false
         setFalando(false)
+        return false
       }
-      falas.forEach((fala, i) => {
-        fala.onend = terminou(i === falas.length - 1)
-        // Um erro no meio encerra a leitura toda: o resto da fila foi junto.
-        fala.onerror = terminou(true)
-      })
-      atual.current = falas
-      dono.current = true
-      setFalando(true)
-      for (const fala of falas) synth.speak(fala)
-      return true
-    } catch {
-      atual.current = null
-      dono.current = false
-      setFalando(false)
-      return false
-    }
-  }, [])
+    },
+    [onPart],
+  )
   /**
    * A voz do ZAPPY: toca a fila de MP3, um trecho por vez.
    *
@@ -215,6 +224,7 @@ export function useSceneVoice() {
           interromper()
           return
         }
+        onPart?.(i)
         el.src = url
         // ⚠ O `play()` devolve promessa: sem o `catch` o erro vira "unhandled rejection" no console
         // a cada "Parar" (o `pause()` rejeita o play em andamento).
@@ -234,7 +244,7 @@ export function useSceneVoice() {
       setFalando(true)
       proximo()
     },
-    [pararAudio],
+    [pararAudio, onPart],
   )
   /**
    * Fala a lista de trechos: o Zappy quando o dicionário cobre TODOS, o navegador quando não.

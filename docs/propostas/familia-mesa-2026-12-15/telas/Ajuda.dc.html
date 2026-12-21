@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ajuda</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.res{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.res:hover{text-decoration:none;border-color:var(--ink-3)}
+.col8{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);min-height:96px}
+.col8:hover{text-decoration:none;border-color:var(--ink-3)}
+.fila{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);font-weight:600}
+.fila:hover{text-decoration:none;border-color:var(--navy)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a class="on" href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div style="background:var(--navy);border-radius:22px;padding:32px 34px;display:flex;flex-direction:column;gap:18px">
+      <div class="col" style="gap:6px"><span class="kicker" style="color:var(--navy-mute)">Ajuda</span><h1 style="color:#fff">Em que a gente pode ajudar</h1><p style="color:var(--navy-ink)">Procure pelo que você quer fazer. Os resultados aparecem enquanto você escreve.</p></div>
+      <div class="row" style="background:#fff;border-radius:16px;padding:0 16px;min-height:60px;gap:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;color:var(--ink-2);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="q" style="position:absolute;left:-9999px">Buscar na ajuda</label><input id="q" value="limite de tempo" style="border:0;outline:0;font:700 19px Nunito,sans-serif;color:var(--ink);flex:1;min-width:0;background:transparent"><span class="xs muted">3 resultados</span></div>
+      <div class="col" style="gap:8px"><a class="res" href="#"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="col" style="gap:0"><b>Definir o limite de tempo por dia</b><span class="xs muted">Passo a passo · Primeiros passos</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a><a class="res" href="#"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="col" style="gap:0"><b>O que acontece quando o tempo acaba</b><span class="xs muted">Passo a passo · Conta e acesso</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a><a class="res" href="#"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="col" style="gap:0"><b>Posso dar mais tempo só hoje?</b><span class="xs muted">Pergunta · Conta e acesso</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    </div>
+
+    <section class="col" style="gap:14px" aria-labelledby="h-pp">
+      <div class="row" style="justify-content:space-between"><h2 id="h-pp">Passo a passo em destaque</h2><a href="#">Ver todos</a></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px"><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--navy)"></span><b>Primeiros passos</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--aprender)"></span><b>Aulas e cursos</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--construtor)"></span><b>Estúdio</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--inventor)"></span><b>Pinta</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:#B45F00"></span><b>Pensa</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--explorador)"></span><b>Molda</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--comunidade)"></span><b>Comunidade e oficinas</b><span class="xs muted">Passo a passo</span></a><a class="col8" href="#"><span style="width:10px;height:10px;border-radius:50%;background:var(--familia)"></span><b>Conta e acesso</b><span class="xs muted">Passo a passo</span></a></div>
+    </section>
+
+    <div class="flat row" style="gap:14px;background:var(--aprender-50);padding:18px 20px">
+      <span class="ico" style="background:var(--aprender);color:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
+      <p style="flex:1"><b>Dúvida sobre uma aula?</b> Use <b>Preciso de ajuda</b>, no pé da própria aula. A equipe já recebe a aula e o minuto do vídeo, e a resposta chega em Recados.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start">
+      <section class="card col" style="gap:14px" aria-labelledby="h-eq">
+        <h2 id="h-eq">Falar com a equipe</h2>
+        <p class="small muted">Escolha o assunto. Cada um vai para quem cuida dele.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <a class="fila" href="#"><span class="ico" style="background:var(--conta-50);color:var(--navy)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/></svg></span><b>Acesso, conta e compra</b><span class="xs muted">Entrar, cobrança, assinatura, aparelhos</span></a>
+          <a class="fila" href="#"><span class="ico" style="background:var(--comunidade-50);color:var(--comunidade)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><b>Denúncia na comunidade</b><span class="xs muted">Algo que fere os combinados</span></a>
+          <a class="fila" href="#"><span class="ico" style="background:var(--erro-50);color:var(--erro)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><b>Incidente técnico ou de dados</b><span class="xs muted">Algo quebrou ou um dado parece errado</span></a>
+        </div>
+        <h3 style="margin-top:8px">Seus chamados</h3>
+        <table class="tbl">
+          <thead><tr><th scope="col">Assunto</th><th scope="col">Tipo</th><th scope="col">Situação</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Não consigo autorizar o tablet do Theo</a></td><td class="small muted">Acesso, conta e compra</td><td><span class="tag t-at">Esperando você</span></td></tr>
+            <tr><td><a href="#">Cobrança de novembro</a></td><td class="small muted">Acesso, conta e compra</td><td><span class="tag t-ok">Resolvido</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="col" style="gap:16px">
+        <section class="card col" style="gap:10px;background:var(--conta-50);border-color:transparent;box-shadow:none" aria-labelledby="h-nm">
+          <span class="row" style="gap:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;color:var(--navy)"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/></svg><h3 id="h-nm" style="color:var(--navy)">Nada muda na sua conta sem você</h3></span>
+          <p class="small">A equipe olha e explica. Mudar um limite, um aparelho ou a assinatura continua sendo decisão sua.</p>
+        </section>
+        <section class="card col" style="gap:12px" aria-labelledby="h-sc">
+          <h3 id="h-sc">A equipe pode ver a tela das crianças?</h3>
+          <p class="small muted">Só se você ligar, criança por criança. A equipe só olha, por até 30 minutos a cada vez, e cada entrada fica registrada.</p>
+          <div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span class="row" style="gap:10px"><span class="av av-sm" style="background:var(--explorador)">T</span><b>Theo</b></span><span class="tag" style="background:var(--paper-2);color:var(--ink-2)">Desligado</span></div>
+          <div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span class="row" style="gap:10px"><span class="av av-sm" style="background:var(--inventor)">S</span><b>Sofia</b></span><span class="tag" style="background:var(--paper-2);color:var(--ink-2)">Desligado</span></div>
+          <a class="small" href="CriancaAutorizacoes.dc.html">Mudar em Autorizações</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Leia categorias, unidade e escala antes de comparar números. As medidas são 6, 8 e 13. Qual é a mediana? Pause para preparar sua ideia. Depois continue para conferir. Os valores estão em ordem; a mediana é o central. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-As medidas são 6, 8 e 13. Qual é a mediana?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Os valores estão em ordem; a mediana é o central.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela e gráfico ligados com alteração de uma observação; prever qual medida muda mais e conferir os cálculos.
+Quatro tempos de espera foram 2, 4, 6 e 20. Qual par traz média e mediana nessa ordem?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Calcule a média pelo total e a mediana pelas posições centrais.
+
+**Resposta e devolutiva.** 8 e 5. 32 ÷ 4 = 8. A mediana é (4 + 6)/2 = 5.
+
+### Aplique em outro caso
+
+Se o 20 do conjunto anterior passa a 40, o que acontece com as duas medidas?
+
+**Apoio.** Confira a ordem e o total separadamente.
+
+**Resposta e devolutiva.** A média sobe e a mediana fica 5. O total aumenta, mas as duas posições centrais continuam 4 e 6.

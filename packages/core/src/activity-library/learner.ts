@@ -1,5 +1,16 @@
 import { z } from 'zod'
 import {
+  type ActivityAlternatePath,
+  ActivityAlternatePathSchema,
+  type ActivityComparison,
+  ActivityComparisonSchema,
+  ActivityErrorKindSchema,
+  type ActivityEstimateBand,
+  ActivityEstimateBandSchema,
+  type ActivityInvestigate,
+  ActivityInvestigateSchema,
+  type ActivityVariation,
+  ActivityVariationSchema,
   LearnerActivityInteractionSchema,
   toLearnerActivityInteraction,
 } from '../activity-interactions'
@@ -43,6 +54,7 @@ export const LearnerActivityContentSchema = z
     variantTitle: variant.title,
     modality: ActivityModalitySchema.optional(),
     interactionPolicy: variant.interactionPolicy,
+    assessmentSubject: z.literal('computacao').optional(),
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
@@ -116,6 +128,10 @@ export function toLearnerActivityContent(
     variantTitle: selected.title,
     ...(selected.modality ? { modality: selected.modality } : {}),
     ...(selected.interactionPolicy ? { interactionPolicy: selected.interactionPolicy } : {}),
+    ...(selected.interactionPolicy?.mode === 'assessment' &&
+    content.record?.learningArea === 'computacao'
+      ? { assessmentSubject: 'computacao' as const }
+      : {}),
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
@@ -154,4 +170,154 @@ export function toLearnerActivityContent(
       }),
     ),
   })
+}
+
+/**
+ * A correção de uma prova JÁ ENCERRADA: por passo de escolha, a alternativa certa, o caminho
+ * ("como pensar") e a chave do assunto do passo. Só pode ser chamada para uma tentativa de
+ * avaliação completa; antes disso o gabarito não sai do servidor.
+ */
+export const ActivityAssessmentReviewSchema = z
+  .array(
+    z
+      .strictObject({
+        stepId: IdentityUuidSchema,
+        /** A alternativa certa (escolha); null na questão de número. */
+        answerId: z
+          .string()
+          .regex(/^[a-z][a-z0-9_-]{0,59}$/)
+          .nullable(),
+        /** A resposta certa escrita (numérica, "55 cm"); ausente na escolha. */
+        answerText: z.string().trim().min(1).max(160).optional(),
+        explanation: z.string().trim().min(1).max(4_000),
+        skillKey: z.string().trim().min(1).max(120).nullable(),
+        assessmentWeight: z.union([z.literal(3), z.literal(4), z.literal(5)]).optional(),
+        /** A questão explicada (justificativa): um jeito de resolver e a rubrica do adulto. */
+        sampleResponse: z.string().trim().min(1).max(4_000).optional(),
+        rubric: z.array(z.string().trim().min(1).max(1_600)).min(1).max(6).readonly().optional(),
+        /** Arquiteto: o porquê de cada errada (para "Por que as outras não") e o tipo do engano. */
+        feedbackByChoiceId: z
+          .record(z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/), z.string().trim().min(1).max(4_000))
+          .readonly()
+          .optional(),
+        errorKindByChoiceId: z
+          .record(z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/), ActivityErrorKindSchema)
+          .readonly()
+          .optional(),
+        /** Arquiteto: os erros típicos da questão de número, com o tipo do engano. */
+        misreads: z
+          .array(
+            z
+              .strictObject({
+                value: z.number().finite(),
+                feedback: z.string().trim().min(1).max(4_000),
+                kind: ActivityErrorKindSchema.optional(),
+              })
+              .readonly(),
+          )
+          .max(6)
+          .readonly()
+          .optional(),
+        alternatePath: ActivityAlternatePathSchema.optional(),
+        variation: ActivityVariationSchema.optional(),
+        comparison: ActivityComparisonSchema.optional(),
+        /** Visionário: a faixa da estimativa em que a certa está (as faixas são da questão). */
+        estimateBand: ActivityEstimateBandSchema.optional(),
+        /** Visionário: o valor para mexer na correção. */
+        investigate: ActivityInvestigateSchema.optional(),
+        /** Realizador: "Onde isso aparece". */
+        whereItAppears: z.string().trim().min(1).max(400).optional(),
+      })
+      .readonly(),
+  )
+  .max(64)
+  .readonly()
+export type ActivityAssessmentReview = z.infer<typeof ActivityAssessmentReviewSchema>
+
+export function toActivityAssessmentReview(
+  input: unknown,
+  variantId: string,
+): ActivityAssessmentReview {
+  const content = ActivityPublicationContentSchema.parse(input),
+    selectedId = IdentityUuidSchema.parse(variantId)
+  const selected = content.variants.find((item) => item.id === selectedId)
+  if (selected?.interactionPolicy?.mode !== 'assessment') return []
+  return ActivityAssessmentReviewSchema.parse(
+    selected.steps.flatMap<ActivityAssessmentReview[number]>((item) => {
+      if (item.workspace.kind !== 'interactive') return []
+      const interaction = item.workspace.interaction
+      const skillKey = item.learning?.skillKey ?? null
+      const extras = (solution: {
+        alternatePath?: ActivityAlternatePath
+        variation?: ActivityVariation
+        comparison?: ActivityComparison
+        estimateBand?: ActivityEstimateBand
+        investigate?: ActivityInvestigate
+        whereItAppears?: string
+      }) => ({
+        ...(solution.alternatePath ? { alternatePath: solution.alternatePath } : {}),
+        ...(solution.variation ? { variation: solution.variation } : {}),
+        ...(solution.comparison ? { comparison: solution.comparison } : {}),
+        ...(solution.estimateBand !== undefined ? { estimateBand: solution.estimateBand } : {}),
+        ...(solution.investigate ? { investigate: solution.investigate } : {}),
+        ...(solution.whereItAppears ? { whereItAppears: solution.whereItAppears } : {}),
+      })
+      if (interaction.kind === 'choice') {
+        const family = item.learning?.problemFamilyKey ?? ''
+        const weight = Number(
+          /^simulado-[a-z]+:educacao-financeira:[^:]+:peso-([345])$/.exec(family)?.[1],
+        )
+        return [
+          {
+            stepId: item.id,
+            ...(weight === 3 || weight === 4 || weight === 5 ? { assessmentWeight: weight } : {}),
+            answerId: interaction.solution.answerId,
+            explanation: interaction.solution.explanation,
+            skillKey,
+            ...(interaction.solution.errorKindByChoiceId
+              ? {
+                  feedbackByChoiceId: interaction.solution.feedbackByChoiceId,
+                  errorKindByChoiceId: interaction.solution.errorKindByChoiceId,
+                }
+              : {}),
+            ...extras(interaction.solution),
+          },
+        ]
+      }
+      if (interaction.kind === 'numeric') {
+        const value = interaction.solution.value.toLocaleString('pt-BR', {
+          maximumFractionDigits: 6,
+        })
+        const unit = interaction.config.unit?.symbol
+        return [
+          {
+            stepId: item.id,
+            answerId: null,
+            answerText: unit ? `${value} ${unit}` : value,
+            explanation: interaction.solution.explanation,
+            skillKey,
+            ...(interaction.solution.misreads.some((misread) => misread.kind)
+              ? { misreads: interaction.solution.misreads }
+              : {}),
+            ...extras(interaction.solution),
+          },
+        ]
+      }
+      if (interaction.kind === 'justification')
+        return [
+          {
+            stepId: item.id,
+            answerId: null,
+            explanation: interaction.solution.explanation,
+            skillKey,
+            ...(interaction.solution.sampleResponse
+              ? { sampleResponse: interaction.solution.sampleResponse }
+              : {}),
+            rubric: interaction.solution.rubric,
+            ...extras(interaction.solution),
+          },
+        ]
+      return []
+    }),
+  )
 }

@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { criarSalvamentoInicial, PERMISSOES_PADRAO } from '@sistemazero/arquipelago-contracts'
+import {
+  criarSalvamentoInicial,
+  PERMISSOES_PADRAO,
+  type PermissoesDaCrianca,
+} from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import {
   AcessoBloqueadoError,
@@ -11,10 +15,12 @@ import { ServicoDaFamilia } from '../../src/application/servico-da-familia'
 import { ServicoDasVisitasDeAmigos } from '../../src/application/servico-das-visitas-de-amigos'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
 import type { PoliticaDeAcesso } from '../../src/domain/acesso'
+import type { RepositorioDaFamilia } from '../../src/domain/familia.port'
 import type { Jogador, Responsavel } from '../../src/domain/jogador'
 import {
   CasaDeAmigoIndisponivelError,
   type RepositorioDasVisitasDeAmigos,
+  VisitasDeAmigosDesligadasError,
 } from '../../src/domain/visitas-de-amigos.port'
 import { exigirDireito } from '../../src/interfaces/http/direito'
 import { FamiliaEmMemoria } from '../fakes/familia'
@@ -96,7 +102,9 @@ describe('semana da família com o direito de cada perfil', () => {
       leituras: new LeiturasDosMembros(null),
       logger,
       agora: () => AGORA,
-      ...(cobertos === undefined ? {} : { direito: { daFamilia: async () => cobertos } }),
+      ...(cobertos === undefined
+        ? {}
+        : { direito: { daFamilia: async () => cobertos, daConta: async () => null } }),
     })
   }
 
@@ -161,11 +169,18 @@ describe('visitas de amigos com o direito do anfitrião', () => {
       perfis.filter((id) => (id === ANFITRIAO ? contaId === CONTA_ANFITRIA : contaId === CONTA)),
     salvamentos: async () => new Map<string, unknown>([[ANFITRIAO, criarSalvamentoInicial(AGORA)]]),
     lerPermissoes: async () => ({ ...PERMISSOES_PADRAO, visitasDeOutrasCriancas: true }),
+    lerPermissoesDasCriancas: async () => [] as PermissoesDaCrianca[],
   }
-  const servico = (fechadas: ReadonlySet<string>) =>
+  const servico = (
+    fechadas: ReadonlySet<string>,
+    f: Pick<
+      RepositorioDaFamilia,
+      'perfisDaConta' | 'salvamentos' | 'lerPermissoes' | 'lerPermissoesDasCriancas'
+    > = familia,
+  ) =>
     new ServicoDasVisitasDeAmigos({
       repo,
-      familia,
+      familia: f,
       politica,
       logger,
       agora: () => AGORA,
@@ -202,5 +217,26 @@ describe('visitas de amigos com o direito do anfitrião', () => {
     }
     expect(erro instanceof IrmaoNaoEncontradoError).toBe(true)
     expect((await servico(new Set()).gerarConvite(responsavel(), LIA)).perfilId).toBe(LIA)
+  })
+
+  test('por criança (16/12/2026): vale o não da que visita e o da que mora na casa', async () => {
+    const desligada = (perfilId: string) => ({
+      ...familia,
+      lerPermissoesDasCriancas: async (_conta: string, perfis?: readonly string[]) =>
+        [{ perfilId, ...PERMISSOES_PADRAO }].filter((c) => !perfis || perfis.includes(c.perfilId)),
+    })
+    // Quem mora desligou para si: a casa some, mesmo com a família dela ligada.
+    expect((await servico(new Set(), desligada(ANFITRIAO)).casas(visitante)).casas).toEqual([])
+    // Quem visita desligou para si: desligado para ela, e o convite dela não sai.
+    expect((await servico(new Set(), desligada(visitante.id)).casas(visitante)).situacao).toBe(
+      'desligado',
+    )
+    let erro: unknown = null
+    try {
+      await servico(new Set(), desligada(LIA)).gerarConvite(responsavel(), LIA)
+    } catch (e) {
+      erro = e
+    }
+    expect(erro instanceof VisitasDeAmigosDesligadasError).toBe(true)
   })
 })

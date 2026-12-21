@@ -49,7 +49,7 @@ function cenaTypes(contents: readonly unknown[]): string[] {
 describe('Cena Viva ampliada nos consumidores do Estúdio', () => {
   test('catálogo do servidor expõe os novos encaixes e escolhas fechadas do editor', () => {
     const entries = SERVER_BLOCK_CATALOG.filter((entry) => entry.extension === 'cena-viva')
-    expect(entries).toHaveLength(31)
+    expect(entries).toHaveLength(32)
     expect(entries.map((entry) => entry.type).sort()).toEqual(
       cenaVivaBlocks.map((block) => block.type).sort(),
     )

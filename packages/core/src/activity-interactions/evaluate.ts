@@ -1,3 +1,5 @@
+import { evaluateFaiscaGame } from '../activity-games/evaluate'
+import { isFaiscaGameAnswered } from '../activity-games/schemas'
 import { evaluateActivityLab } from '../activity-labs/evaluate'
 import { isActivityLabAnswered } from '../activity-labs/schemas'
 import { evaluateActivityPieces } from '../activity-pieces/evaluate'
@@ -35,6 +37,10 @@ export function evaluateActivityInteraction(
       summary: summary.slice(0, 1_200),
     })
 
+  if (definition.kind === 'faisca_game' && state.kind === 'faisca_game')
+    return ActivityInteractionEvaluationSchema.parse(
+      evaluateFaiscaGame(definition.config, definition.solution, state),
+    )
   if (definition.kind === 'lab' && state.kind === 'lab')
     return ActivityInteractionEvaluationSchema.parse(
       evaluateActivityLab(definition.config, definition.solution, state),
@@ -61,6 +67,7 @@ export function evaluateActivityInteraction(
   }
 
   if (definition.kind === 'numeric' && state.kind === 'numeric') {
+    if (state.blank) return result(false, 'Ficou em branco.', 'Ficou em branco.')
     const summary = state.answer.trim()
       ? `Resposta registrada: ${state.answer.trim()}.`
       : 'Ainda sem resposta numérica.'
@@ -86,7 +93,8 @@ export function evaluateActivityInteraction(
   }
 
   if (definition.kind === 'justification' && state.kind === 'justification') {
-    if (!state.answer.trim())
+    if (state.blank) return result(false, 'Ficou em branco.', 'Ficou em branco.')
+    if (!state.answer.trim() && !state.drawing && !state.voice)
       return result(
         false,
         'Conte como você pensou antes de registrar sua resposta.',
@@ -218,6 +226,8 @@ export function isActivityInteractionAnswered(
   } catch {
     return false
   }
+  if (definition.kind === 'faisca_game' && state.kind === 'faisca_game')
+    return isFaiscaGameAnswered(definition.config, state)
   if (definition.kind === 'lab' && state.kind === 'lab')
     return isActivityLabAnswered(definition.config, state)
   if (definition.kind === 'pieces' && state.kind === 'pieces')
@@ -232,9 +242,14 @@ export function isActivityInteractionAnswered(
       : state.answer !== ''
   if (definition.kind === 'choice' && state.kind === 'choice') return state.choiceId !== null
   if (definition.kind === 'numeric' && state.kind === 'numeric')
-    return readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
+    return (
+      state.blank === true ||
+      readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
+    )
   if (definition.kind === 'justification' && state.kind === 'justification')
-    return state.answer.trim().length > 0
+    return (
+      state.blank === true || state.answer.trim().length > 0 || !!state.drawing || !!state.voice
+    )
   return false
 }
 

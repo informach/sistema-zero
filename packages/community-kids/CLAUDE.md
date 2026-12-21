@@ -1,5 +1,326 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+> **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
+
+## O Simulado do Realizador no Kids (19/12/2026)
+
+- `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,
+  modo `assessment` e `lerSimulado` não nulo (a família não chega ao conteúdo). Ramos depois dos do
+  Visionário: `SimuladoDoRealizadorNaTentativa` (plano, `resumoDoSimulado`, "Depois:" com o resumo
+  e, só na intermediária, a questão aberta) e `SimuladoDoRealizadorNaFicha` (com "Não sabe por onde
+  começar? Faça a sondagem").
+- `components/kids/realizador/provas.ts`: o mapa único `percurso → slug + título da biblioteca`. O
+  catálogo da pessoa não traz o slug: `fichaDaProvaDoRealizador` acha a biblioteca pelo título e
+  abre a atividade única dela; sem ela, a sondagem leva a `/trilhas`.
+- Páginas: `/bibliotecas/tentativa/[attemptId]/resumo` (o resumo da pessoa, com os links),
+  `/simulados/realizador` (a sondagem; `/simulados` entrou no `protectedPrefixes`) e a PÚBLICA
+  `/resumo/[token]` (fora do `(app)`, como `/validar`: noindex, `no-referrer`, token conferido pelo
+  `ASSESSMENT_SHARE_TOKEN_PATTERN`, lookup por POST pelo servidor, o mesmo 404 para token ruim,
+  vencido ou desfeito; 5xx vira recado). `robots.ts` libera `/resumo/` para o noindex ser lido.
+- BFF: `tentativas/[attemptId]/resumo`, `tentativas/[attemptId]/links` (+ `[linkId]`) e
+  `realizador/sondagem`.
+- Treinar: `jogosDoRealizadorBasico()` + `construtor/matematica/catalogo-realizador.ts`; `mapa.tsx`
+  manda `jogo` no `realizador-basico`, e o `jogos.js` dele chama `resumeGame`.
+- Prévia: `/?simulado=realizador/exemplo`, `realizador/exemplo-olimpica` e as provas do gerador.
+- Testes: `tests/realizador-simulado.test.ts`, `tests/simulado-realizador-tela.test.tsx` +
+  `fixtures/simulado-realizador.fixture.tsx` e `tests/realizador-resumo-publico.test.ts`.
+
+## As marcas dos modelos do Molda e das ideias do Pensa (19/12/2026)
+
+Atalhos `api/criacoes/modelos-do-molda` e `api/criacoes/ideias-do-pensa` (GET, `.../tirados` POST e
+`.../[markId]/resolver` POST), sobre `createStudioGameMarksRoutes({..., tool})`. O
+`hiddenCreationIds` (`server/hidden-creations.ts`) lê as marcas das quatro ferramentas, então os
+modelos tirados também saem do Início, do Criar e do acervo pelo `listOwnCreationIndex`; as ideias
+tiradas saem pelo `boardRead` (`lib/home-data-read.ts`, que lê `/members/pensa-idea-marks` junto da
+lista dos quadros; falha = nada escondido).
+
+## As marcas dos desenhos do Pinta (19/12/2026)
+
+Atalhos `api/criacoes/desenhos-do-pinta` (GET), `.../tirados` (POST) e `.../[markId]/resolver`
+(POST), sobre `createStudioGameMarksRoutes({..., tool: 'pinta'})` do member-shell. O Pinta da
+criança recebe o adaptador pelo `pinta-client` (CLAUDE.md do pinta e do member-shell).
+
+## O Arquipélago no rodapé do menu (19/12/2026)
+
+Pedido dela: o link era um `<Link>` sem ícone nem estilo (e fazia navegação interna, quando o jogo
+pede a página inteira por causa do COEP). Agora o `app-sidebar.tsx` desenha o item `/arquipelago`
+do `NAV_ITEMS` com as mesmas peças dos outros destinos: `FaiscaNavLink` nas faixas com ladrilho,
+`NavLink` nas outras (tile do Arquiteto, traço do Visionário e do Realizador), sempre pelo
+`ArquipelagoNavLink`. Cor da parte: o azul-petróleo (`molda` na Faísca, `#0e7c86` no Arquiteto).
+Teste: `tests/sidebar-arquipelago.test.tsx`.
+
+## Os jogos tirados somem do Início, do Criar e do acervo (19/12/2026)
+
+O "Tirar daqui" da galeria do Estúdio da Faísca grava uma marca (`studio_game_marks`), mas o Início,
+as duas grades do Criar, o acervo (`/api/plataforma/acervo/[tool]`) e o Mural ("Mostrar uma
+criação") liam o índice da conta direto, e o jogo tirado continuava lá. Agora todos passam pelo
+`listOwnCreationIndex` (`server/own-creation-index.ts`), que lê as marcas uma vez por pedido
+(`server/hidden-creations.ts`, `hiddenCreationIds`; o Estúdio e, desde o lote 2 do mesmo dia, o
+Pinta (`/members/pinta-drawing-marks`); falha = nada escondido), pede a mais o número de tirados (`limitWithHidden`, teto 500) e os tira da página
+(`withoutHiddenCreations`, `lib/own-creation-index.ts`). A página não é cortada de volta ao
+`limit` (cortar perderia itens antes do cursor). Teste: `tests/own-creation-index-hidden.test.ts`.
+
+## O menu na galeria das ferramentas da Faísca (18/12/2026)
+
+Decisão dela (canvas "Galeria do Estúdio da Faísca"): na Faísca, a galeria do Estúdio, do Pinta, do
+Molda e do Pensa fica com o menu da faixa (e o tablet em pé com a barra de baixo), como o Criar; só o
+jogo aberto recolhe. Quem diz é o `galleryNav` do `useFocusMode` (member-shell): faixa `faisca` na
+raiz (`data-sz-faixa-plataforma`), rota de ferramenta e nenhum jogo aberto (`workspaceActive`).
+`bandTabletBar(band, pathname, galleryNav)`, `app-sidebar.tsx`, `mobile-nav.tsx` e o
+`MainContainer` (altura e reserva até o `lg` na galeria) leem o mesmo. As primitivas `fx-*` moram
+agora em `@sistemazero/ui/faixa-faisca.css` (o `globals.css` importa antes do `faisca.css`). Testes:
+o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/faisca-home.test.tsx`.
+
+## O Simulado do Visionário no Kids (18/12/2026)
+
+- `components/kids/visionario/simulado.ts`: `ehSimuladoDoVisionario(content)` = faixa
+  `visionario`, modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Arquiteto:
+  `SimuladoDoVisionarioNaTentativa` e `SimuladoDoVisionarioNaFicha` (`visionario/simulado-tela.tsx`,
+  a mesma tela cheia do Arquiteto, com `faixa="visionario"`, o plano pela rota e
+  `viewerId`/`gravarFala`).
+- `lib/simulado-treino.ts`: `jogosDoVisionarioBasico()` pelo catálogo leve
+  `construtor/matematica/catalogo-visionario.ts` (o nível `visionario-basico`), pelo mesmo
+  `jogosDoBasicoPorJogo` do Arquiteto. `mapa.tsx` manda `jogo` também no `visionario-basico`, e
+  `public/mat-construtor/visionario-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva`
+  (com o plano do dia) e `visionario/obmep-3-fase-1` etc. quando o `.v2.json` existir.
+- Testes: `tests/visionario-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
+  `tests/simulado-visionario-tela.test.tsx` + `fixtures/simulado-visionario.fixture.tsx` (plano do
+  dia, consulta, estimativa e motivo no apoio, item c com os rótulos e o Falar, resultado com o
+  nível, Investigue e Treinar no mapa, ficha; processo isolado).
+
+## O Simulado do Arquiteto no Kids (18/12/2026)
+
+- `components/kids/arquiteto/simulado.ts`: `ehSimuladoDoArquiteto(content)` = faixa `arquiteto`,
+  modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Inventor, nas mesmas
+  condições: `SimuladoDoArquitetoNaTentativa` e `SimuladoDoArquitetoNaFicha`
+  (`arquiteto/simulado-tela.tsx`, tela cheia como a do Inventor), com `viewerId`/`gravarFala` como
+  o Inventor e o plano por `planoDoSimulado({base: '/api/bibliotecas', attemptId})` (a rota
+  `tentativas/[attemptId]/plano`). Mesmo com `?rodada=1`, a tentativa nova abre no "Meu plano".
+- `lib/simulado-treino.ts`: `jogosDoArquitetoBasico()` pelo catálogo leve
+  `construtor/matematica/catalogo-arquiteto.ts` (ids e títulos de `arquiteto-basico.json`, o
+  reconhecimento do nível `arquiteto-basico`) devolve `jogo → /bibliotecas/<biblioteca>?jogo=NN`.
+  `mapa.tsx` manda `jogo` também no `arquiteto-basico`, e
+  `public/mat-construtor/arquiteto-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=arquiteto/exemplo` e `arquiteto/exemplo-canguru` (a prova pequena dos testes;
+  `arquiteto/obmep-2-fase-1` etc. quando o `.v2.json` existir); o plano fica na memória da página.
+- Testes: `tests/arquiteto-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
+  `tests/simulado-arquiteto-tela.test.tsx` + `fixtures/simulado-arquiteto.fixture.tsx` (plano pela
+  rota, método e riscada guardados, Falar com e sem a permissão, resultado com a chave, Treinar no
+  mapa, ficha; processo isolado).
+
+## O Simulado do Inventor no Kids (18/12/2026)
+
+- `components/kids/inventor/simulado.ts`: `ehSimuladoDoInventor(content)` = faixa `inventor`, modo
+  `assessment` e `lerSimulado` não nulo (escolha, número ou a questão em itens da 2ª fase). Ramos
+  logo depois dos do Construtor, nas mesmas condições: `SimuladoDoInventorNaTentativa` e
+  `SimuladoDoInventorNaFicha` (`inventor/simulado-tela.tsx`, tela cheia como a do Construtor). A
+  tentativa recebe `viewerId` (o `x-sz-viewer` da `midiaDaExplicacao`) e `gravarFala`
+  (`studioRecordedSpeechAllowed`, lido na `page.tsx` da tentativa com o `getGamificationReadonly`
+  do layout, em cache): sem a permissão, o item c fica com Escrever e Desenhar.
+- `lib/simulado-treino.ts`: `jogosDoInventorBasico()` acha a biblioteca do Básico do Inventor pelo
+  catálogo leve `construtor/matematica/catalogo-inventor.ts` (ids e títulos de `inventor.json`, o
+  mesmo reconhecimento do nível `inventor` de `tentativas.ts`, importado sob demanda) e devolve
+  `jogo → /bibliotecas/<biblioteca>?jogo=NN`. `mapa.tsx` manda `jogo` também no nível `inventor`, e
+  `public/mat-construtor/inventor/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=inventor/obmep-1-fase-1` (e `inventor/obmep-1-fase-2`, `inventor/canguru-e`,
+  `inventor/adaptado-canguru-b` quando o `.v2.json` existir) e `inventor/exemplo` (a prova pequena
+  dos testes); `&fala=1` liga o Falar; o desenho e a fala ficam no navegador.
+- Testes: `tests/inventor-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js` do Inventor)
+  e `tests/simulado-inventor-tela.test.tsx` + `fixtures/simulado-inventor.fixture.tsx` (tentativa
+  com o Falar e sem ele, Treinar no mapa do Básico do Inventor, ficha; processo isolado).
+
+## O Simulado do Explorador e o do Construtor no Kids (17/12/2026)
+
+- `components/kids/explorador/simulado.ts`: `ehSimuladoDoExplorador(content)` = faixa
+  `explorador`, modo `assessment` e todos os passos de escolha. Ramos em `attempt-player.tsx`
+  (`SimuladoNaTentativa`, nas mesmas condições da Vila) e em `activity-sheet.tsx` (`SimuladoNaFicha`:
+  a ficha é a abertura; Começar e Continuar vão com `?rodada=1`, que abre já na questão; prova
+  entregue mostra "Ver o resultado"). A tela é a `FaiscaTelaDeJogo` (sem o menu) no azul do canvas.
+- `components/kids/construtor/simulado.ts`: `ehSimuladoDoConstrutor(content)` = faixa
+  `construtor`, modo `assessment` e todos os passos de escolha ou de número. Ramos logo depois dos
+  do Explorador, nas mesmas condições: `SimuladoDoConstrutorNaTentativa` e
+  `SimuladoDoConstrutorNaFicha` (`construtor/simulado-tela.tsx`), o mesmo player com
+  `faixa="construtor"` numa tela cheia própria (sem o menu, `useTelaCheia` exportado da
+  `faisca-jogos`; a casca desenha o chão `#e9eef6` e a barra de borda a borda). As provas v1 de hoje
+  (só escolha, sem figura) também casam com o detector e abrem na casca nova.
+- `lib/simulado-treino.ts`: `jogosDoExploradorBasico()` lê `/api/bibliotecas` e acha a biblioteca
+  cujo acervo é SÓ de paradas do Explorador Básico (pelo título, como o mapa; as que dizem
+  "Explorador" no nome primeiro) e devolve `aula → /bibliotecas/atividade/<id>?revisao=…&biblioteca=…`
+  (a ficha do jogo). `jogosDoConstrutorBasico()` acha a biblioteca que o mapa do Construtor
+  reconhece como o Básico (acervo inteiro, até 10 páginas; `isConstructorBasicLibrary`;
+  desiste na primeira página com título de fora, pelo
+  `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
+  demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
+  "Treinar" some.
+- **`?jogo=NN` no mapa do Básico do Construtor**: a página da biblioteca lê o parâmetro
+  (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–25, o resto é nada) e passa por
+  `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe só no
+  nível `basico`; `public/mat-construtor/jogos.js` (o da raiz, o do Básico) chama
+  `resumeGame(jogo - 1)` depois do `menu()`. Os outros níveis ignoram.
+- Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
+  (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
+  `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
+  `construtor/mirim-2-fase-2`, `construtor/canguru-p`, `construtor/adaptado-canguru-e`, lidos de
+  `docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/<prova>.v2.json`
+  quando existir) e `construtor/exemplo` (a prova pequena dos testes, com escolha e número).
+- Testes: `tests/explorador-simulado.test.ts` (detector e busca), `tests/simulado-explorador-tela.test.tsx`
+  (tentativa e ficha, processo isolado), `tests/construtor-simulado.test.ts` (detector, `jogoPedido`,
+  a busca do Básico do Construtor, o `jogos.js` abrindo o jogo pedido) e
+  `tests/simulado-construtor-tela.test.tsx` + `fixtures/simulado-construtor.fixture.tsx` (tentativa,
+  Treinar levando ao mapa no jogo, ficha; processo isolado).
+
+## Os estados da Faísca, parte 2 (16/12/2026)
+
+Canvas "Estados da Faísca, parte 2: o que ficou para depois" (artifact 1sR1FXtdXRfF9J5FXZQVXv).
+Só a Faísca muda; as outras faixas seguem com o de sempre.
+- **Selo de salvar da aula** (`faisca/faisca-selo.tsx`, `FaiscaSelo`): entra pelo `Selo` do
+  `EstadosDaFaixaKids` (o `SeloDeSalvarDaFaixa` do member-shell). "Guardado" e "Guardado aqui" em
+  pílula grande; "Guardando" só depois de 1 s; "Não guardou agora" (com o que fica na tela, por
+  ferramenta, e "Tentar de novo") e "Esta tela precisa atualizar" (com "Nada se perde.") num cartão
+  com o Zappy e o Ouvir. Só os dois problemas são anunciados.
+- **Esqueletos** (`faisca/faisca-esqueleto.tsx`): `EsqueletoDaFaixa({pagina?, padrao})` nos
+  `loading.tsx` do `(app)`, do perfil, do mural, do curso e da aula (o antigo virou `XPadrao`). A
+  página sai do endereço (`paginaDoEndereco`) quando o `loading` serve a várias rotas. Título de
+  verdade, formas grandes da página e, aos 8 s, "Está demorando um pouco." com "Tentar de novo" e
+  "Chamar um adulto". Sem faixa (servidor, primeira pintura), o de sempre.
+- **Baú da trilha** (`TrackChest faisca`): a falha deixa o recado parado ao lado do baú ("O baú não
+  abriu / O prêmio continua lá dentro.", Ouvir e "Tentar de novo"), no lugar do toast.
+- **Telas indisponíveis:** `KidsAccessUnavailable` ganhou `ferramenta`/`faiscaTitulo` ("O Pensa não
+  abriu"); o Pensa, o Estúdio, o Pinta, o Molda e a ajuda (`help-unavailable`, Como fazer) passam.
+- **Bibliotecas e Para fazer:** os carregamentos e as falhas pequenas viram `FaiscaCarregandoPedaco`,
+  `FaiscaPedacoNaoVeio` e `FaiscaVerMais` (`faisca-estados.tsx`, frases `FAISCA_ATIVIDADES_*`).
+- **Recados** (`faisca/faisca-recados.tsx`): na Faísca, o retorno do pedido de ajuda é o cartão
+  `FaiscaRetornoDoPedido` (enviado com "Abrir o recado", guardado, cancelado, o relato, "Não foi
+  agora" com "Tentar de novo" que repete a MESMA operação), os pedidos guardados ganham o
+  `SeloDoPedido` e botões grandes, e a lista que não vem vira `FaiscaPedacoNaoVeio`.
+- **Passagem entre editores:** Pensa → Estúdio e "Meus desenhos" (CLAUDE.md do pensa), a faixa
+  "Minha ideia" que não vem e a importação do Pinta e do Molda no Estúdio (CLAUDE.md do studio).
+- ⚠️ O Ouvir dessas peças lê só frases fixas; nunca o texto do pedido nem nome de criação.
+- Testes: `tests/faisca-estados-parte-2.test.tsx` (selo e esqueletos), os casos da Faísca de
+  `support-routing.test.tsx` e de `track-chest.test.tsx`.
+
+## Os estados da Faísca: espera, falha e vazio (16/12/2026)
+
+- Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em
+  `components/kids/faisca/faisca-estados.tsx`: `FaiscaEspera` (a figura da ferramenta flutuando ou o
+  Zappy falando, "Abrindo o Pinta" com o Ouvir e três pontinhos; aparece depois de 0,4 s pelo CSS
+  `.fx-espera`; aos 8 s, "Está demorando um pouco." com "Tentar de novo" e "Chamar um adulto"),
+  `FaiscaNaoAbriu`, `FaiscaPedacoNaoVeio` (cartão com botão de verdade; sem `tentarDeNovo`, relê a
+  página) e `FaiscaVazio`. Frases por ferramenta em `FERRAMENTA_DO_ESTADO`. CSS no fim de `faisca.css`
+  (parado com menos movimento). `ChameUmAdulto` ganhou `branco`.
+- **Como o member-shell chega nelas:** `EstadosDaFaixaKids` (`components/kids/faixa/estados-da-faixa-kids.tsx`)
+  embrulha o `{children}` do `(app)/layout.tsx` e entrega ao contexto do member-shell
+  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) peças que perguntam a faixa a `useFaixaDosEstados()`: na aula,
+  a do `FaixaDaAula` (o `lesson-player-client` passa a `visual` das ferramentas); fora dela, a da raiz
+  (`data-sz-faixa-plataforma`, pelo `useSyncExternalStore`). ⚠️ No servidor e na primeira pintura não
+  há faixa: a espera de sempre aparece até o menu marcar a raiz (sem erro de hidratação). Só a
+  Faísca muda; as outras faixas veem o `padrao`.
+- Onde entra: a espera dos cinco editores (rota e client, `ferramenta` no `EmbeddedAppLoading*`), a
+  falha deles, a espera e a falha dos blocos de criar da aula (com o Zappy), "Abrindo a atividade"
+  (`ferramenta="jogo"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
+  Início e o Criar ("Uma parte não veio agora.", "Suas criações não vieram agora."), os Recados e o
+  Mural (botão "Tentar de novo" em todas as faixas) e a trilha vazia (`FaiscaVazio` com "Chamar um
+  adulto"). O 404 e o `global-error` não sabem a faixa: frase curta, Zappy e um botão grande para todos.
+- ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
+- O que ficou para depois entrou na parte 2 (seção abaixo).
+- Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
+
+## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
+
+- `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o
+  ramo `jeitoPequeno` ficou só para o Explorador, igual ao que era. Peças em
+  `components/kids/faisca/faisca-criar.tsx` (`FaiscaCriar`, `FaiscaEscolhas`, `FaiscaContinuar`,
+  `FaiscaMinhasCriacoes`) e `mais-criacoes.tsx` (o "Ver mais criações", com o foco na primeira nova).
+- A ordem: título com Ouvir e Apoios, a fala do Zappy (`kidsPageCopy('faisca').create`, que cita as
+  quatro escolhas), Continuar (a criação mais recente, de qualquer ferramenta, ideias do Pensa
+  inclusas), as escolhas em 2×2 em toda largura (o mesmo desenho do bloco Criar do Início) e Minhas
+  criações (`readCreationsGrid`, o `CriacaoLadrilho` do Início, as ferramentas misturadas).
+- ⚠️ O título de cada escolha é o botão de começar da galeria que ela abre (`FAISCA_ESCOLHA`:
+  Desenhar, Montar, Criar um jogo, Nova ideia). É cópia do `CREATOR_GALLERY_BAND_COPY` do ui
+  (arquivo `'use client'`, que não entra em Server Component); `tests/faisca-criar.test.tsx` confere
+  as duas, a fala do core e a ordem igual à do Início.
+- Estados de cada escolha: `abre`, `adulto` (fora do acesso da conta: o `ChameUmAdulto` com
+  `bloco`, cinza e com cadeado) e `fechada` (consulta falhou: cinza, "Agora não abre"). Ferramenta da
+  próxima faixa não aparece.
+- ⚠️ O Ouvir do topo (`falaDoCriar`) nunca lê o nome das criações: ele vai ao serviço de voz.
+- Minhas criações vazia segue o molde das galerias ("Ainda não tem criação aqui. Escolha uma das
+  quatro e faça a primeira!"); falha mostra o recado e "Tentar de novo". Renomear e apagar ficam nas
+  galerias. Fotos: `tests/faisca-visual-browser.mjs criar` (com `state=start|erro|adulto`).
+- "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
+## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
+
+`SeusPedidos` (`components/kids/explorador/mural-mostrar.tsx`) mostra o recado do adulto também no
+pedido aprovado e no publicado: "Recado de um adulto da sua família: “…”" (só quando há recado). A
+recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explorador-mural.test.tsx`.
+
+## Aprender da Faísca redesenhado (canvas de 15/12/2026)
+
+- Canvas "Aprender da Faísca: problemas e proposta" (artifact RkLbK4q6AJWVDoWNxfpcpB). Na Faísca,
+  `AprenderLista` devolve `AprenderFaisca` (`components/kids/faisca/faisca-aprender.tsx`); as
+  outras faixas não mudam. Ordem: a trilha do herói (`trilhaDoHeroi`: em andamento → a principal
+  → a primeira não feita) → "Pedidos para você" → "Mais trilhas" (não feitas primeiro, as feitas
+  no fim com o selo "Terminou!") → o desafio. Um só botão amarelo na página (o do herói).
+- Sem XP, "faixa", "Para relembrar" nem barra de progresso: o caminho são bolinhas
+  (`bolinhasVisiveis`, janela de 7 acima de 8 itens). A cor de cada área é `corDaAreaFaisca`
+  (nunca o verde do Aprender, AA sobre branco).
+- Pedidos (`PedidosFaisca` em `para-fazer.tsx`): o cartão inteiro é o link, o prazo vira selo
+  (`diaDoPrazo`), o recado vira envelope (`SeloRecados`) e o estado vira selo curto (`ESTADO_CURTO`);
+  sem botão dentro de link.
+- Cabeçalho no celular: `FaiscaCabecalho compactoNoCelular` (título menor, Ouvir redondo) e o
+  `FaiscaApoios` só com o ícone (variantes `[&>button]`: no Tailwind `_` vira espaço).
+- Testes: `tests/faisca-aprender.test.tsx` e o caso Faísca de `tests/para-fazer-pagina.test.tsx`.
+
+## Início da Faísca redesenhado (canvas de 15/12/2026, opção A "Novidade")
+
+- Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
+  cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
+  fora da primeira visita) → Minhas criações → a faixa menta da família. A Faísca NÃO mostra mais
+  `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
+  `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
+- **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
+  texto (46fr/54fr), o título, o botão amarelo grande (`FaiscaBotao amarelo grande`) e as
+  estrelas "para ganhar" embaixo; no tablet e no celular, uma pílula do Zappy sobre a arte e o
+  botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
+- **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
+  vem depois não navega); o alto-falante ao lado do título só no `xl`.
+- **Minhas criações** (era "Suas criações"; o mesmo nome do Criar desde 16/12/2026): miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
+  Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
+  criação" leva ao Criar.
+- **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o
+  "Ver" é desenho (`aria-hidden`).
+- **Família**: `FamilyWatchNotice variante="faisca"` é a faixa menta com o coração e o Ouvir; a
+  frase mantém "quanto tempo você usa" (ECA).
+- Testes: `tests/faisca-home.test.tsx` (ordem, primeira vez sem novidade, prateleira vazia,
+  Rever); fotos: `node tests/faisca-visual-browser.mjs inicio-retomar inicio-primeira-vez inicio-rever`.
+
+## Pensa Faísca: "Fazer no Estúdio" (15/12/2026)
+
+- `/pensa` passa `studioIdeas` ao `PensaClient` só quando a criança tem a ferramenta `studio`, o
+  Estúdio Completo comprado (`checkCreativeToolsAccessReadonly`, `estudio-completo`) e o
+  `studioGate` aberto com a Cena Viva no jeito da Faísca (`tier.cenaViva === 'faisca'`). Qualquer
+  leitura que falha esconde o botão (`pensaStudioIdeasAvailable`, no fim da página).
+- `/estudio?projeto=ideia-…&ideia=<quadro>` passa `ideaBoardId` ao `StudioFullClient` (a faixa
+  "Minha ideia"; CLAUDE.md do member-shell e do studio).
+- "Meus desenhos" (15/12/2026): `/pensa` passa `pintaDrawings` só fora do suporte só leitura, na
+  faixa Faísca, com a ferramenta `pinta` e o Pinta liberado na conta (`checkPintaAccessReadonly`,
+  `access.pinta === true`); qualquer falha esconde a seção (`pensaPintaDrawingsAccess`, no fim da
+  página).
+- Teste: os blocos "Fazer no Estúdio" e "Meus desenhos" de `tests/fixtures/pensa-page-support.tsx`.
+
+## Início: Últimos lançamentos (14/12/2026)
+
+- No lugar do `<details>` "Outros cursos disponíveis", todas as faixas mostram "Últimos
+  lançamentos": os 3 cursos publicados mais recentes da faixa do aluno, com "Ver todos" para
+  `/trilhas` (`components/kids/home/ultimos-lancamentos.tsx`, regra pura em
+  `lib/ultimos-lancamentos.ts`). Filtro: `allAges` ou a `ageBand` do curso igual à faixa; sem
+  acesso fica de fora; ordem pelo `publishedAt` (sem data, no fim); o curso do destaque
+  "Continuar" não se repete. Botão "Começar agora", "Continuar" ou "Revisar curso".
+- A data é a primeira ida ao ar (`courses.published_at`, migration 0332 do members; os antigos
+  receberam o `created_at`). `MyCourseView.publishedAt`/`ageBand`/`allAges` são opcionais: um
+  members antigo deixa a lista na ordem de chegada.
+- Teste: `tests/ultimos-lancamentos.test.tsx`.
+
 ## Visual por faixa: Faísca e Explorador (11/12/2026)
 
 - Quem decide é `src/lib/band-visual.ts` (`bandVisual(band) → 'faisca' | 'explorador' | null`); nas
@@ -118,7 +439,8 @@ da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova 
 - **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
   curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
   primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
-  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+  continuam no `lib/course-state.ts`; os "Outros cursos" saíram do Início em 14/12/2026 (seção
+  "Início: Últimos lançamentos"). Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
 - **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
   publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
   e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o

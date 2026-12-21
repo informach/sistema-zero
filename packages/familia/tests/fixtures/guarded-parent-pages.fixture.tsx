@@ -67,9 +67,24 @@ mock.module('@/server/members', () => ({
     return null
   },
 }))
+// As páginas da Mesa da família (lote 3) leem as rotas da criança aqui mesmo, com o pedido que
+// `homeRequest` monta dos cabeçalhos do documento.
+const nextHeaders = await import('next/headers')
+mock.module('next/headers', () => ({
+  ...nextHeaders,
+  headers: async () => new Headers({ host: 'familia.test', 'x-forwarded-proto': 'https' }),
+}))
 const navigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
   ...navigation,
+  useRouter: () => ({
+    back() {},
+    forward() {},
+    push() {},
+    replace() {},
+    prefetch() {},
+    refresh() {},
+  }),
   redirect: (path: string) => {
     throw new Error(`redirect:${path}`)
   },
@@ -104,23 +119,26 @@ test('actual ChildPage routes B to the guardian report without looking up purcha
 })
 test('actual FamilyPage remains available with a guardian child when financial dependencies are unavailable', async () => {
   render(await familyPage({ searchParams: Promise.resolve({}) }))
-  expect(screen.getByRole('link', { name: 'Ver a página de Lua' })).toBeTruthy()
+  // Mesa da família, lote 3: o nome da criança no cartão leva à página dela.
+  expect(screen.getAllByRole('link', { name: 'Lua' }).length).toBeGreaterThan(0)
   expect(ownershipReads).toEqual([])
   expect(avatarReads).toEqual([[profile.profileId]])
-  expect(grantReads).toEqual([[]])
+  expect(grantReads).toEqual([])
 })
 test('actual ParentsPage includes the guardian child without requiring a family purchase', async () => {
   render(await homePage({ searchParams: Promise.resolve({}) }))
-  // Quem acompanha o progresso vê a linha do formato antigo (nome e semana, 07/12/2026).
-  expect(screen.getByRole('link', { name: /Lua/ })).toBeTruthy()
+  // Redesenho do Realizador (12/12/2026): o endereço da área mostra as crianças, como a página
+  // Crianças (Resumo e Crianças viraram uma tela só).
+  // Mesa da família, lote 3: o nome da criança no cartão leva à página dela.
+  expect(screen.getAllByRole('link', { name: 'Lua' }).length).toBeGreaterThan(0)
   expect(ownershipReads).toEqual([])
   expect(avatarReads).toEqual([[profile.profileId]])
-  expect(grantReads).toEqual([[]])
+  expect(grantReads).toEqual([])
 })
 test('old accompaniment URL finds the guardian child through the parental directory', async () => {
   await expect(
     accompanimentPage({ searchParams: Promise.resolve({ crianca: profile.profileId }) }),
-  ).rejects.toThrow(`redirect:/minha-familia/crianca/${profile.profileId}?aba=progresso`)
+  ).rejects.toThrow(`redirect:/minha-familia/crianca/${profile.profileId}`)
   expect(ownershipReads).toEqual([])
 })
 test('revoked directory entry redirects before any progress or purchaser query', async () => {

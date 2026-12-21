@@ -1,0 +1,1204 @@
+[
+  {
+    "key": "olitef-construtor-intermediario-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Lia vendeu a pipa por R$ 7 e comprou a bola por R$ 6. Sobrou R$ 1.",
+        "lesson": "Na feira, uma pessoa compra a pipa. O dinheiro pode ser usado com outra pessoa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Lia vendeu a pipa por R$ 6 e comprou a bola por R$ 8. Usou todo o saldo.",
+        "lesson": "Na feira, uma pessoa compra a pipa. O dinheiro pode ser usado com outra pessoa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": 1,
+        "explanation": "Lia vendeu a pipa por R$ 9 e comprou a bola por R$ 10. Sobraram R$ 2.",
+        "lesson": "Não. As duas pessoas podem trocar diretamente."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "Conta e Pix. Cada bilhete ganhou a ficha certa!",
+        "lesson": "O Pix usa o saldo da conta. A seguradora cobre os riscos previstos no seguro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Ficaram R$ 18 com Lia e R$ 12 na loja.",
+        "lesson": "O valor que sai da conta de Lia entra na loja. As duas contas juntas continuam com R$ 30."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "É preciso conferir se esse dano está coberto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Necessidade e Desejo. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Pergunte o que a pessoa deixaria de conseguir fazer e quais alternativas já tem."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 0]],
+        "reason": -1,
+        "explanation": "O conserto de R$ 35 deixa a bicicleta pronta e preserva os R$ 5.",
+        "lesson": "Qual serviço faz a bicicleta voltar a andar? Confira se ainda sobra dinheiro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Uma segunda bicicleta pode ser um desejo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Valor de R$ 55. Você separou os movimentos certos.",
+        "lesson": "Considere apenas hoje. Uma devolução ao cliente diminui o caixa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 1]],
+        "reason": -1,
+        "explanation": "Valor de R$ 70. Você separou os movimentos certos.",
+        "lesson": "Considere apenas hoje. Uma devolução ao cliente diminui o caixa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 1, 1]],
+        "reason": 1,
+        "explanation": "Valor de R$ 65. Você separou os movimentos certos.",
+        "lesson": "Aumenta R$ 10."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "A loja A custa R$ 2 a menos. Você comparou as duas compras completas.",
+        "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "A loja A custa R$ 2 a menos. Você comparou as duas compras completas.",
+        "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 2, 1]],
+        "reason": 0,
+        "explanation": "A loja B custa R$ 3 a menos. Você comparou as duas compras completas.",
+        "lesson": "B, por R$ 3."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Em 4 semanas há R$ 100. A meta foi alcançada.",
+        "lesson": "O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Em 4 semanas há R$ 120. A sobra é de R$ 10.",
+        "lesson": "O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4]],
+        "reason": 2,
+        "explanation": "Em 4 semanas há R$ 155. A sobra é de R$ 5.",
+        "lesson": "R$ 15 completam a meta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [
+          [0, 0, 1, 1],
+          [0, 1, 0, 1],
+          [0, 1, 1, 0],
+          [1, 0, 0, 1],
+          [1, 0, 1, 0],
+          [1, 1, 0, 0]
+        ],
+        "reason": -1,
+        "explanation": "2 de 4 partes equivalem a 50% da coleção. São 40 figurinhas.",
+        "lesson": "Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [
+          [0, 0, 1, 1],
+          [0, 1, 0, 1],
+          [0, 1, 1, 0],
+          [1, 0, 0, 1],
+          [1, 0, 1, 0],
+          [1, 1, 0, 0]
+        ],
+        "reason": -1,
+        "explanation": "2 de 4 partes equivalem a 50% da coleção. São 60 figurinhas.",
+        "lesson": "Cada parte é um quarto do todo. Dois quartos formam a metade, ou 50%."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
+        "reason": 1,
+        "explanation": "3 de 4 partes equivalem a 75% da coleção. São 120 figurinhas.",
+        "lesson": "Sim. As duas partes valem 40."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "O preço passou a R$ 110. O desconto de R$ 11 levou o total a R$ 99.",
+        "lesson": "Dez por cento é um décimo. O desconto acompanha o preço que está na etiqueta naquele momento."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "O preço passou a R$ 220. O desconto de R$ 22 levou o total a R$ 198.",
+        "lesson": "Dez por cento é um décimo. O desconto acompanha o preço que está na etiqueta naquele momento."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": 0,
+        "explanation": "O preço passou a R$ 330. O desconto de R$ 33 levou o total a R$ 297.",
+        "lesson": "O desconto usa uma base maior."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 2], [1, 3], [1, 6], [1, 7]],
+        "reason": -1,
+        "explanation": "A base é R$ 100. Após duas rodadas há R$ 120.",
+        "lesson": "Em juros simples, use o capital do início em todas as rodadas."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 5], [2, 6], [2, 7]],
+        "reason": -1,
+        "explanation": "A base é R$ 200. Após duas rodadas há R$ 220.",
+        "lesson": "Em juros simples, use o capital do início em todas as rodadas."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
+        "reason": 2,
+        "explanation": "A base é R$ 300. Após duas rodadas há R$ 360.",
+        "lesson": "A taxa igual usa sempre o capital inicial."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
+        "reason": -1,
+        "explanation": "A base é R$ 110. Após duas rodadas há R$ 121.",
+        "lesson": "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 3], [1, 6], [1, 7]],
+        "reason": -1,
+        "explanation": "A base é R$ 210. Após duas rodadas há R$ 220,50.",
+        "lesson": "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 4], [2, 5], [2, 6], [2, 7]],
+        "reason": 1,
+        "explanation": "A base é R$ 330. Após duas rodadas há R$ 363.",
+        "lesson": "O ganho retirado deixa de render nas próximas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "A prazo são R$ 200. O custo adicional é R$ 20.",
+        "lesson": "Conte cada parcela uma vez. Depois compare o total com o preço à vista."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "A prazo são R$ 240. O custo adicional é R$ 40.",
+        "lesson": "Conte cada parcela uma vez. Depois compare o total com o preço à vista."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5]],
+        "reason": 0,
+        "explanation": "A prazo são R$ 250. O custo adicional é R$ 30.",
+        "lesson": "R$ 42 reduzem a dívida."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "Agora cabem 2 livros. São 3 a menos.",
+        "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Agora cabem 3 livros. São 2 a menos.",
+        "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5]],
+        "reason": 2,
+        "explanation": "Agora cabem 5 livros. A quantidade não mudou.",
+        "lesson": "É preciso observar uma cesta de preços."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "IPCA e Copom. Cada bilhete ganhou a ficha certa!",
+        "lesson": "O Copom, do Banco Central, define a meta da Selic. O IPCA acompanha preços ao consumidor."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "A notícia informa uma decisão sobre juros. Para saber a inflação, precisamos dos dados de preços.",
+        "lesson": "O Copom, do Banco Central, define a meta da Selic. O IPCA acompanha preços ao consumidor."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 1,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Podem ser influenciados, mas precisamos observar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "Bem-estar e Produção. Cada bilhete ganhou a ficha certa!",
+        "lesson": "O PIB soma bens e serviços finais produzidos em um lugar e período. A distribuição de renda exige outros dados."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4, 0], [8, 0]],
+        "reason": -1,
+        "explanation": "R$ 4 e R$ 8 somam R$ 12. O total sozinho não mostra como a renda foi dividida.",
+        "lesson": "O dobro são duas partes iguais à parte menor. Confira a soma das duas rendas."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Comparar a renda entre as famílias."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Valor de R$ 15. Os R$ 5 vieram do depósito.",
+        "lesson": "O depósito vem de quem guarda. O rendimento vem da regra da aplicação."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 1]],
+        "reason": -1,
+        "explanation": "Valor de R$ 17. Você separou os movimentos certos.",
+        "lesson": "O depósito vem de quem guarda. O rendimento vem da regra da aplicação."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 1, 0]],
+        "reason": 2,
+        "explanation": "Valor de R$ 15. Você separou os movimentos certos.",
+        "lesson": "Ver se houve crédito de rendimento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O plano A libera a tempo. O outro só libera após o prazo.",
+        "lesson": "Liquidez é poder usar o dinheiro quando precisa. Veja o dia de acesso."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "O plano B libera a tempo. O outro só libera após o prazo.",
+        "lesson": "O preço pode mudar antes da venda. Esse é o risco de mercado. Verifique também o prazo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "O plano A libera a tempo. O outro só libera após o prazo.",
+        "lesson": "É risco de crédito. Quem devia não pagou."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Prefixada e Pós-fixada. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Na renda fixa, a regra é combinada antes. O resultado pode depender de uma taxa que muda."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Os 100% se aplicam à referência. Se ela variar, o resultado pode mudar.",
+        "lesson": "Na renda fixa, a regra é combinada antes. O resultado pode depender de uma taxa que muda."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "6% do valor aplicado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "CDI e IPCA. Cada bilhete ganhou a ficha certa!",
+        "lesson": "O IPCA acompanha a inflação. Selic e CDI são referências de juros com funções diferentes."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[8, 1]],
+        "reason": -1,
+        "explanation": "Na conta proporcional, 80% de 10% são 8%. O cálculo de uma aplicação pode usar taxas diárias.",
+        "lesson": "A faixa inteira vale 10%. A metade vale 5%. Compare oito partes com a faixa inteira."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Falta medir a mudança dos preços."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1]],
+        "reason": -1,
+        "explanation": "O menor saldo foi R$ 40. Só esse valor ficou guardado o ciclo inteiro.",
+        "lesson": "Compare a altura das três colunas. Um depósito posterior não apaga o saldo menor."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "O menor saldo foi R$ 55. Só esse valor ficou guardado o ciclo inteiro.",
+        "lesson": "Compare a altura das três colunas. Um depósito posterior não apaga o saldo menor."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1]],
+        "reason": 1,
+        "explanation": "O menor saldo foi R$ 60. Só esse valor ficou guardado o ciclo inteiro.",
+        "lesson": "Ela poupou, mas não aplicou na poupança."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "Tesouro Selic e Educa+. Cada bilhete ganhou a ficha certa!",
+        "lesson": "No Tesouro Direto, o governo recebe o empréstimo. O calendário de pagamentos varia por título."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5, 0]],
+        "reason": -1,
+        "explanation": "O Educa+ prevê 60 pagamentos mensais a partir da data combinada.",
+        "lesson": "São 12 pagamentos por ano. Compare a duração do Educa+ com a do RendA+."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "O governo federal, que emitiu o título."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "CDB e Debênture. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Em uma dívida, o emissor deve pagar conforme o combinado. Uma ação representa uma parte da empresa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "A debênture cria uma dívida. Quem emprestou é credor e corre risco de não receber.",
+        "lesson": "Em uma dívida, o emissor deve pagar conforme o combinado. Uma ação representa uma parte da empresa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Ela passa a participar da empresa."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "CDB elegível e Fundo. Cada bilhete ganhou a ficha certa!",
+        "lesson": "A garantia depende do produto, da instituição associada e dos limites. Comprar no mesmo lugar não basta."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Uma mesma corretora pode oferecer produtos com e sem cobertura.",
+        "lesson": "A garantia depende do produto, da instituição associada e dos limites. Comprar no mesmo lugar não basta."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 1,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "A soma dos valores elegíveis no mesmo grupo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "No final A, houve ganho de R$ 2. O outro final também era possível.",
+        "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 4]],
+        "reason": -1,
+        "explanation": "No final A, houve ganho de R$ 4. O outro final também era possível.",
+        "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, -2]],
+        "reason": 0,
+        "explanation": "No final A, houve perda de R$ 2. O outro final também era possível.",
+        "lesson": "Cai R$ 3."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "ETF e Bolsa. Cada bilhete ganhou a ficha certa!",
+        "lesson": "A bolsa organiza negociações. Um índice acompanha uma carteira de referência. Um ETF busca seguir um índice."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Uma cota do ETF dá exposição às três empresas neste exemplo. Acompanhar o índice não elimina o risco.",
+        "lesson": "O índice reúne uma fábrica, uma loja e um banco. Confira quantas empresas cada opção representa."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "A cota também pode cair."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Custo total de R$ 53. Você separou os movimentos certos.",
+        "lesson": "Some produto, frete e assinatura obrigatória. Confira quantos meses entram na conta."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 1]],
+        "reason": -1,
+        "explanation": "Custo total de R$ 53. A outra loja custa R$ 3 a menos.",
+        "lesson": "Some produto, frete e assinatura obrigatória. Confira quantos meses entram na conta."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 1, 1]],
+        "reason": 1,
+        "explanation": "Custo total de R$ 68. Você separou os movimentos certos.",
+        "lesson": "Fechar o link e pedir ajuda a um adulto de confiança."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Juros de R$ 20. Você separou os movimentos certos.",
+        "lesson": "Para achar os juros, tire o valor inicial do final. Para montar o total, junte início e ganho."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 0]],
+        "reason": -1,
+        "explanation": "Juros de R$ 30. Você separou os movimentos certos.",
+        "lesson": "Para achar os juros, tire o valor inicial do final. Para montar o total, junte início e ganho."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 1, 0]],
+        "reason": 0,
+        "explanation": "Valor de R$ 180. Você separou os movimentos certos.",
+        "lesson": "Somar o capital inicial aos juros."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Banco Central e CVM. Cada bilhete ganhou a ficha certa!",
+        "lesson": "O Banco Central supervisiona bancos. A CVM cuida do mercado de valores mobiliários. A Susep supervisiona seguros."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "O tipo de serviço indica qual órgão procurar. Um fundo de pensão fechado é da área da Previc.",
+        "lesson": "O Banco Central supervisiona bancos. A CVM cuida do mercado de valores mobiliários. A Susep supervisiona seguros."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Previc, por ser previdência fechada."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "CDI e IPCA. Cada bilhete ganhou a ficha certa!",
+        "lesson": "TR significa Taxa Referencial. O CDI é referência de juros. O IPCA acompanha preços."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 3]],
+        "reason": -1,
+        "explanation": "Com o IPCA em 6%, muda a parte variável. O CDI ficou fora dessa regra.",
+        "lesson": "Siga o nome do indicador escrito no contrato. A parte fixa não muda."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 1,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "O CDI durante o período."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[14, 0]],
+        "reason": -1,
+        "explanation": "Na véspera você pode sacar, mas o valor retirado não rende neste ciclo.",
+        "lesson": "O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[15, 1]],
+        "reason": -1,
+        "explanation": "Após o crédito, o rendimento aparece no extrato.",
+        "lesson": "O dinheiro pode ser retirado antes do crédito. Na poupança, o valor sacado antes do aniversário perde o rendimento desse ciclo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[16, 1]],
+        "reason": 0,
+        "explanation": "Após o crédito, o rendimento aparece no extrato.",
+        "lesson": "Ainda é preciso conferir o registro do crédito."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "IPCA+ e Prefixado. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Compare os títulos na data de vencimento. Vender antes pode mudar o resultado."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "O prefixado paga R$ 108 no vencimento deste exemplo. O outro total acompanha a inflação.",
+        "lesson": "O prefixado usa 8% ao ano. O IPCA+ combina inflação com 4% ao ano. Suponha o pagamento combinado."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "O preço de mercado pode mudar o resultado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "Em 5 anos, o Educa+ fez 60 pagamentos e o RendA+ fez 60.",
+        "lesson": "O Educa+ paga por 5 anos e o RendA+ por 20 a partir da conversão."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "Em 10 anos, o Educa+ fez 60 pagamentos e o RendA+ fez 120.",
+        "lesson": "O Educa+ paga por 5 anos e o RendA+ por 20 a partir da conversão."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[20]],
+        "reason": 1,
+        "explanation": "Em 20 anos, o Educa+ fez 60 pagamentos e o RendA+ fez 240.",
+        "lesson": "15 anos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "Planejamento e Manutenção. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Uma janela de manutenção pode interromper o acesso. Confira as condições atuais no canal oficial."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Às 13h o dinheiro entra antes da pausa. Às 16h o serviço volta, mas a conta já venceu.",
+        "lesson": "Durante a pausa não há resgate. Procure o último horário aberto antes da conta vencer."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Rever o momento de acesso e o prazo da conta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "LCI e LCA. Cada bilhete ganhou a ficha certa!",
+        "lesson": "LCI e LCA são títulos de crédito. Nenhuma das duas entrega a posse de uma casa ou fazenda."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Uma LCI tem relação com crédito imobiliário. Quem a compra é credor do emissor.",
+        "lesson": "LCI e LCA são títulos de crédito. Nenhuma das duas entrega a posse de uma casa ou fazenda."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "O setor do crédito passa a ser o agronegócio."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "RDC e RDB. Cada bilhete ganhou a ficha certa!",
+        "lesson": "RDC é depósito cooperativo. RDB é recibo de depósito bancário. A proteção depende da instituição e do produto."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "O emissor e o tipo de depósito orientam a consulta sobre a garantia.",
+        "lesson": "RDC é depósito cooperativo. RDB é recibo de depósito bancário. A proteção depende da instituição e do produto."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 1,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Regras e limites do FGC."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "CDB elegível e Ação. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Na garantia ordinária, o limite usual é R$ 250 mil por pessoa e instituição ou conglomerado. Há também um teto global."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0, 1, 1]],
+        "reason": -1,
+        "explanation": "R$ 270 mil no grupo Sol ultrapassam o limite em R$ 20 mil, antes de outras restrições.",
+        "lesson": "Confira o grupo de cada banco. Os dois aplicativos podem vender produtos do mesmo grupo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 2, 1]],
+        "reason": 0,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Não. Os valores do mesmo banco se somam."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "Regulamento e FII. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Um FII se liga ao setor imobiliário. Um Fiagro pode investir em diferentes atividades do agronegócio."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 2], [1, 0, 1, 2], [1, 1, 0, 2]],
+        "reason": -1,
+        "explanation": "Duas salas rendem R$ 20. Com uma vazia, a renda de aluguel caiu R$ 10.",
+        "lesson": "Conte só as salas ocupadas. O prédio continua no fundo mesmo se uma sala ficar vazia."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 2,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "Um prédio pode ficar vazio e a renda mudar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "BDR e ETF de ações. Cada bilhete ganhou a ficha certa!",
+        "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado brasileiro que representa outro ativo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "É o índice acompanhado que mostra o tipo de carteira de cada ETF.",
+        "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado brasileiro que representa outro ativo."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1, 0]],
+        "reason": 1,
+        "explanation": "Você relacionou as três pistas.",
+        "lesson": "O preço do certificado também pode mudar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Ganho de R$ 2. Você separou os movimentos certos.",
+        "lesson": "Venda e distribuição entram. Compra sai. Só desconte custos quando o pedido for o resultado líquido."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1, 1, 1]],
+        "reason": -1,
+        "explanation": "Perda de R$ 2. Você separou os movimentos certos.",
+        "lesson": "Venda e distribuição entram. Compra sai. Só desconte custos quando o pedido for o resultado líquido."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 1, 1]],
+        "reason": 0,
+        "explanation": "Perda de R$ 1. Você separou os movimentos certos.",
+        "lesson": "R$ 4 compensam a queda."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[4, 2]],
+        "reason": -1,
+        "explanation": "Você distribuiu 6 moedas e ficaram 2 livres.",
+        "lesson": "Cada moeda só pode ocupar um lugar. Devolva uma antes de usá-la em outro destino."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5, 2]],
+        "reason": -1,
+        "explanation": "Você distribuiu 7 moedas e ficaram 3 livres.",
+        "lesson": "Cada moeda só pode ocupar um lugar. Devolva uma antes de usá-la em outro destino."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[5, 4]],
+        "reason": 2,
+        "explanation": "Você distribuiu 9 moedas e ficaram 3 livres.",
+        "lesson": "Das moedas que ainda estão livres."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 0]],
+        "reason": -1,
+        "explanation": "A base foi R$ 110. Os juros anteriores também renderam.",
+        "lesson": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 1]],
+        "reason": -1,
+        "explanation": "A base foi R$ 210. Os juros anteriores também renderam.",
+        "lesson": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 0]],
+        "reason": 1,
+        "explanation": "A base foi R$ 121. Os juros anteriores também renderam.",
+        "lesson": "No segundo ganho, quando os juros passam a render."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "Agora cabem 9 livros. São 1 a menos.",
+        "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[12]],
+        "reason": -1,
+        "explanation": "Agora cabem 12 livros. São 2 a mais.",
+        "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[9]],
+        "reason": 0,
+        "explanation": "Agora cabem 9 livros. São 1 a menos.",
+        "lesson": "Mesmo com mais reais, compro menos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O plano A libera a tempo. O outro só libera após o prazo.",
+        "lesson": "Compare cada liberação com o prazo. Um ganho maior não antecipa o acesso."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Desta vez os dois planos chegam a tempo. O prazo mudou a decisão.",
+        "lesson": "Compare cada liberação com o prazo. Um ganho maior não antecipa o acesso."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "O plano B libera a tempo. O outro só libera após o prazo.",
+        "lesson": "Sim, se estiver disponível na hora de pagar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1, 1, 1]],
+        "reason": -1,
+        "explanation": "A loja B custa R$ 9 a menos. Você comparou as duas compras completas.",
+        "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 3, 1]],
+        "reason": -1,
+        "explanation": "A loja B custa R$ 5 a menos. Você comparou as duas compras completas.",
+        "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[2, 4, 0]],
+        "reason": 1,
+        "explanation": "A loja A custa R$ 6 a menos. Você comparou as duas compras completas.",
+        "lesson": "Pode sobrar produto e ainda haver entrega."
+      }
+    ]
+  },
+  {
+    "key": "olitef-construtor-intermediario-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 4]],
+        "reason": -1,
+        "explanation": "No final B, houve ganho de R$ 4. O outro final também era possível.",
+        "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, -5]],
+        "reason": -1,
+        "explanation": "No final A, houve perda de R$ 5. O outro final também era possível.",
+        "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[3, 7]],
+        "reason": 0,
+        "explanation": "No final B, houve ganho de R$ 7. O outro final também era possível.",
+        "lesson": "Não. O preço também pode cair."
+      }
+    ]
+  }
+]

@@ -1,5 +1,73 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O Simulado do Realizador (19/12/2026)
+
+Em `activity-player-routes.ts` (JWT de conta ativa, `membersInternalTransforms`):
+`members-activity-attempt-summary`, `-share-links` (GET), `-share-link-create` (POST, 1 KB,
+auditada, vence o `:action` por ser literal), `-share-link-revoke` (DELETE, auditada),
+`members-realizador-placement` (GET) e `-placement-save` (PUT, 1 KB). A página pública do link:
+`members-public-assessment-share`, `POST /members/public/assessment-shares/lookup`, `public`, 30
+por minuto por IP, 1 KB: o token vai no CORPO porque o `gateway.access` grava o caminho. Teste: o
+bloco do Realizador em `tests/unit/activity-player-routes-config.test.ts`.
+
+## A cobrança da família (Mesa da família, lote 6, 16/12/2026)
+
+`payments-my-family-subscriptions` (GET), `payments-my-family-subscription-pause` (POST, 1 KB,
+auditada) e `payments-my-family-subscription-cancel` (DELETE, 1 KB, auditada): JWT ativo e os
+mesmos `paymentsInternalTransforms` das outras `payments-my-*` (a hora do login vai como sempre).
+O consumidor HMAC `payments` passou a alcançar `auth-internal-family-commerce-authority` e
+`auth-internal-users-emails` (este de 120 para 600 por minuto: os avisos e o histórico da família).
+Teste: "a cobrança da família tem rotas próprias…" em `tests/unit/config.test.ts`.
+- **Revisão de segurança:** as duas rotas do Auth entraram também no `allowedRouteIds` do
+  consumidor `payments` em `gateway.config.ts` (sem isso o `hmac.strategy` respondia 403
+  `HMAC_ROUTE_FORBIDDEN`). Prova com a config REAL: "o payments da config real alcança a família
+  e os contatos no Auth, e só isso do Auth" (assina como `payments` e passa pelo `hmac.strategy` e
+  pelo `auth.stage`; `ensure-buyer` e `password-tokens` seguem 403). O histórico da família virou
+  rota própria, `payments-my-family-payments` (GET `/payments/my/family-payments`, mesmos
+  transforms); ela e `payments-my-family-subscriptions` têm 30 por minuto por usuário (a borda não
+  limita por query, por isso a rota separada do `?scope=family`). O Kids não alcança nenhuma.
+
+## Criações na área do responsável (16/12/2026)
+
+Rotas novas (`gateway.config.ts`, JWT ativo, `membersInternalTransforms`, por principal):
+`members-guardian-creations` (GET `/members/parents/children/:profileId/creations/:tool`),
+`members-guardian-creation-download` (GET `…/:tool/:creationId/download`),
+`members-guardian-creation-drops-get|post` (`…/:tool/drops`, o POST com corpo pequeno: o arquivo
+nunca passa pela borda) e `members-guardian-creation-drop-delete` (`…/drops/:dropId`). A política
+Kids fecha `/members/parents/*` à criança. Lado da criança: `members-creation-drops-get` (GET
+`/members/creation-drops`) e `members-creation-drop-ack` (POST `…/:dropId/ack`); o suporte só lê,
+o crachá não alcança. Teste: `tests/unit/guardian-creations-routes.test.ts`.
+
+## Criança extra depois de assinar (Mesa da família, lote 6, 16/12/2026)
+
+`family-account-routes.ts`: `extra-quote` (30 por minuto, 20 s) e `extra-order` (10 por minuto,
+corpo até 8 KiB, 45 s), as duas com auditoria, como as outras da porta da conta do funil. Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Cancelar o recado já entregue (Mesa da família, lote 6, 16/12/2026)
+
+`members-parents-child-conversation-withdraw` (POST
+`/members/parents/children/:profileId/conversations/:conversationId/withdraw`, em
+`support-routing-routes.ts`): JWT de conta ativa, 30 por minuto por pessoa, corpo até 1 KB e
+auditoria. Quem confere `communicate` e a criança é o Members. Teste:
+`tests/unit/support-routing-routes-config.test.ts`.
+
+## Apagar a própria resposta (Mesa da família, lote 5, 16/12/2026)
+
+`hub-comment-delete` (DELETE `/hub/comments/:id`, ao lado do `hub-comment-edit`): JWT de conta
+ativa, sem papel, `hubInternalTransforms`, 60/min por principal. Quem decide que é o autor é o Hub.
+O Kids alcança pela regra de `/hub/*` (o Hub só deixa o autor). Teste:
+`tests/unit/hub-comment-delete-routes.test.ts`.
+
+## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026)
+
+`members-lesson-transcripts` (GET `/members/courses/:slug/lessons/:lessonId/transcripts`, 60/min)
+e `members-course-help` (POST `/members/courses/:slug/course-help`, 10/min, corpo pequeno, o mesmo
+teto da `members-section-help`): JWT de conta ativa, sem papel, `membersInternalTransforms`. A
+política do Kids não mudou: o aluno alcança pela regra de `/members/*` (o Members recusa a criança
+na dúvida do curso), o suporte só lê e o crachá não alcança. Teste:
+`tests/unit/lesson-transcripts-course-help-routes.test.ts`.
+
 ## Observação dos circuitos em staging (12/12/2026)
 
 O JSON de `/metrics`, com a mesma proteção `METRICS_TOKEN`, inclui `circuits` por destino
@@ -451,6 +519,10 @@ até 2 MiB, mais 64 KiB para o comando; até 50 atividades). As duas rotas têm 
 e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A exportação
 `GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
 é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
+
+Leituras agregadas da equipe (sem perfil): `GET library-activities/:activityId/measurements`
+(120/min) e `GET library-activities/:activityId/assessment-results` (resultado do simulado, 30/min
+por principal, leitura mais pesada). Teste: `tests/unit/activity-authoring-pagination-route.test.ts`.
 
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 

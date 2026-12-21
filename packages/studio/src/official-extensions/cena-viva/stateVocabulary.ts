@@ -4,6 +4,9 @@
  */
 export const CENA_MAX_STARS = 3
 
+/** Inclinação da segunda pose para uma figura que só tem um desenho. */
+export const CENA_POSE_TILT = 24
+
 export const CENA_CONDITION_IDS = [
   'luz-acesa',
   'luz-apagada',

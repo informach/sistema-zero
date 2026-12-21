@@ -1,163 +1,203 @@
-# Simulado de educação financeira
-Perfil de apresentação: arquiteto. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Arquiteto
 
-## Questão1
-Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?
-- A. Substituição de todo planejamento.
-- B. Garantia de que todo preço será fixo.
-- C. Criação automática de recursos por cartão.
-- D. Unidade de conta, além de facilitar pagamentos.
-- E. Garantia de que qualquer pessoa tem a mesma renda.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?
-- A. Índice de inflação e salário.
-- B. Cartão de crédito e moeda.
-- C. Seguradora e corretora de valores, respectivamente.
-- D. Somente uma loja de bens de consumo.
-- E. As instituições têm todas exatamente a mesma função.
+## Questão 1
 
-## Questão3
-No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?
-- A. R$ 590,00
-- B. R$ 140,00
-- C. R$ 750,00
-- D. R$ 160,00
-- E. R$ 170,00
+Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?
 
-## Questão4
-Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?
-- A. Utilidade, custo completo e efeito sobre os outros compromissos.
-- B. Somar limite do cartão à renda.
-- C. Ignorar as demais despesas.
-- D. Somente o tamanho do brinde.
-- E. Comprar antes de conhecer o total.
+- A. Uma parcela apenas quando sobra dinheiro.
+- B. O preço total como renda disponível.
+- C. O valor de cada parcela no mês de sua fatura.
+- D. Somente o limite restante do cartão.
+- E. Apenas o valor da primeira parcela.
 
-## Questão5
-A meta da Selic é diferente do IPCA porque:
-- A. A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
-- B. IPCA é o órgão que decide a Selic.
-- C. As duas expressões são sinônimos de PIB.
-- D. Selic é uma taxa máxima que toda loja cobra.
-- E. As duas medem exclusivamente o lucro das empresas.
+## Questão 2
 
-## Questão6
-Um preço de 200 reais aumenta 20%e depois recebe 25%de desconto sobre o novo preço. Quanto fica?
-- A. R$ 190,00
-- B. R$ 200,00
-- C. R$ 150,00
-- D. R$ 240,00
-- E. R$ 180,00
+O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?
 
-## Questão7
-Uma dívida chegou a 363 reais após 2 períodos de 10%compostos, sem pagamentos intermediários. Qual era o capital?
-- A. R$ 300,00
-- B. R$ 360,00
-- C. R$ 330,00
-- D. R$ 326,70
-- E. R$ 290,40
+- A. O poder de compra permaneceu igual.
+- B. O poder de compra subiu 5%.
+- C. O saldo em reais diminuiu.
+- D. A cesta ficou mais barata em reais.
+- E. O dinheiro compra uma fração menor da cesta.
 
-## Questão8
-O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?
-- A. Sim; PIB é o extrato individual de cada pessoa.
-- B. A produção de serviços nunca entra no PIB.
-- C. Não; o indicador não mostra sozinho a distribuição.
-- D. Sim; crescimento elimina qualquer desigualdade.
-- E. Sim; toda família recebe a mesma fração do PIB.
+## Questão 3
 
-## Questão9
-Uma meta custa 420 reais. Já há 60. Depois de guardar 80 em cada uma de 3 rodadas, o preço sobe 20 reais. Quantos reais ainda faltam?
-- A. R$ 100,00
-- B. R$ 200,00
-- C. R$ 120,00
-- D. R$ 140,00
+Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+
+- A. R$ 465,00
+- B. R$ 335,00
+- C. R$ 270,00
+- D. R$ 65,00
+- E. R$ 400,00
+
+## Questão 4
+
+Na organização de um torneio. Um fornecedor pede 80 reais à vista. Outro cobra 4 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+
+- A. R$ 84,00
+- B. R$ 88,00
+- C. R$ 80,00
+- D. R$ 82,00
+- E. R$ 22,00
+
+## Questão 5
+
+Na organização de um torneio. Uma cesta que custava 80 reais passou a custar 92 reais. Qual foi o aumento percentual dessa cesta?
+
+- A. 15%
+- B. 14%
+- C. 30%
+- D. 20%
+- E. 7,5%
+
+## Questão 6
+
+Na organização de um torneio. Uma simulação aplica juros simples de 15% por período a 400 reais durante 4 períodos. Qual é só o total de juros?
+
+- A. R$ 240,00
+- B. R$ 180,00
+- C. R$ 640,00
+- D. R$ 0,00
 - E. R$ 60,00
 
-## Questão10
-Uma receita de 900 tem despesas equivalentes a 70%. A pessoa quer guardar 150 e comprar um item de 180 com o que sobra. Quanto falta para fazer os dois sem nova entrada?
-- A. R$ 90,00
-- B. R$ 60,00
-- C. R$ 270,00
-- D. R$ 30,00
-- E. R$ 0,00
+## Questão 7
 
-## Questão11
-Um título paga 100%do CDI, cujo valor futuro não foi informado. O que já é conhecido?
-- A. A ausência de qualquer regra.
-- B. O preço futuro de todas as ações.
-- C. Uma taxa de inflação obrigatoriamente igual ao CDI.
-- D. Um ganho certo de 100%sobre o capital.
-- E. A regra de remuneração, mas não necessariamente o valor nominal futuro.
+Na organização de um torneio. Num modelo sem taxas ou aportes, 400 reais rendem 15% de juros compostos por rodada. Qual é o saldo após duas rodadas?
 
-## Questão12
-O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?
-- A. O tamanho do nome.
-- B. A cor do cartão da aplicação.
-- C. A existência de taxa anual.
-- D. A preferência pessoal pelo número 180.
-- E. A restrição de liquidez diante do prazo necessário.
+- A. R$ 400,00
+- B. R$ 520,00
+- C. R$ 460,00
+- D. R$ 589,00
+- E. R$ 529,00
 
-## Questão13
-Qual desenho de compromisso corresponde ao Tesouro Educa+?
-- A. Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-- B. Dividendo fixo perpétuo de uma empresa.
-- C. Retorno definido pela nota do aluno.
-- D. Garantia de vaga universitária.
-- E. Um CDB de cooperativa, obrigatoriamente.
+## Questão 8
 
-## Questão14
-Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?
-- A. Não; o produto não recebe essa cobertura por causa do canal de venda.
-- B. Sim; toda dívida de empresa é depósito bancário.
-- C. Sim; a taxa define o direito à cobertura.
-- D. A garantia ordinária cobre qualquer perda de preço.
-- E. Sim; qualquer ativo no aplicativo recebe a garantia.
+Na organização de um torneio. O preço de 80 reais sobe 12 reais e depois recebe 15% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
 
-## Questão15
-Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?
-- A. Saldo e limite de cartão.
-- B. Ações e CDB emitido pela empresa não financeira.
-- C. Debêntures e ações, respectivamente.
-- D. IPCA e TR.
-- E. Pix e orçamento.
+- A. R$ 68,00
+- B. R$ 80,00
+- C. R$ 92,00
+- D. R$ 78,20
+- E. R$ 104,00
 
-## Questão16
-Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?
-- A. Confundir liquidez com o momento e a regra de crédito de rendimento.
-- B. Confundir PIB com produção industrial apenas.
-- C. Não chamar toda aplicação de ação.
-- D. Não é erro: sacar sempre garante o ciclo integral.
-- E. Tratar o limite de crédito como prazo.
+## Questão 9
 
-## Questão17
-Num modelo anual sem custos, a inflação é 4%e a taxa real é 5%. Qual é o rendimento nominal exato?
-- A. 5 porcentagem
-- B. 4 porcentagem
-- C. 20 porcentagem
-- D. 9.2 porcentagem
-- E. 9 porcentagem
+Na organização de um torneio. A equipe já separou 130 reais para uma meta de 400 reais. Vai guardar mais 80 reais por mês durante 4 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
 
-## Questão18
-Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?
-- A. Cobertura significa resgate instantâneo de qualquer produto.
-- B. Oscilação é sempre a mesma coisa que inadimplência.
-- C. A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
-- D. Toda garantia fixa o preço de qualquer venda.
-- E. Não é preciso conhecer o devedor.
+- A. R$ 0,00
+- B. R$ 80,00
+- C. R$ 400,00
+- D. R$ 130,00
+- E. R$ 50,00
 
-## Questão19
-Qual correspondência de produto e característica é adequada?
-- A. Fiagro é um limite de cartão.
-- B. Todo ETF investe somente em uma ação.
-- C. BDR é o nome de uma conta corrente nacional.
-- D. ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
-- E. FII é uma taxa de inflação.
+## Questão 10
 
-## Questão20
-Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?
-- A. R$ -4,00
-- B. R$ 11,00
-- C. R$ 4,00
-- D. R$ 3,00
-- E. R$ 7,00
+Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje com redução de 15%. Qual é o valor a pagar?
+
+- A. R$ 60,00
+- B. R$ 280,00
+- C. R$ 460,00
+- D. R$ 340,00
+- E. R$ 400,00
+
+## Questão 11
+
+Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?
+
+- A. O prazo do título diminui.
+- B. O saldo acumulado volta ao valor inicial.
+- C. A taxa de rendimento acompanha a queda do CDI.
+- D. A taxa fica presa ao CDI do dia da compra.
+- E. O título passa a pagar 100% de lucro.
+
+## Questão 12
+
+Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?
+
+- A. Sexta-feira.
+- B. Quarta-feira.
+- C. Quinta-feira.
+- D. Segunda-feira depois do prazo.
+- E. Sábado.
+
+## Questão 13
+
+Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?
+
+- A. Na debênture.
+- B. Na ação.
+- C. No papel que for vendido primeiro.
+- D. Em ambos, porque foram emitidos pela empresa.
+- E. Em nenhum, porque só um banco pode ter credores.
+
+## Questão 14
+
+Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?
+
+- A. Separar os limites pela cor dos cartões.
+- B. Comparar só as taxas dos depósitos.
+- C. Aplicar um limite separado para cada depósito.
+- D. Contar apenas o depósito mais antigo.
+- E. Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
+
+## Questão 15
+
+Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+
+- A. Uma venda antecipada garante o valor previsto para o vencimento.
+- B. A venda muda quem emitiu o título.
+- C. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+- D. O prazo contratado deixa de existir para todos.
+- E. Toda queda de preço prova que o emissor deixou de pagar.
+
+## Questão 16
+
+Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?
+
+- A. Recebe uma taxa maior por sair antes.
+- B. Recebe o mês inteiro.
+- C. O depósito retirado antes do aniversário não recebe esse rendimento.
+- D. Recebe sempre metade do mês.
+- E. Recebe juros proporcionais a cada hora.
+
+## Questão 17
+
+Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+
+- A. Se haverá um pagamento ligado à nota do estudante.
+- B. Se o início e o calendário do fluxo atendem à despesa na data necessária.
+- C. Se a escola aceita o título como se fosse moeda.
+- D. Se todo título paga integralmente no primeiro dia.
+- E. Se o nome do título reserva uma vaga.
+
+## Questão 18
+
+Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?
+
+- A. O emissor certamente deixará de pagar.
+- B. O título paga a matrícula automaticamente.
+- C. O valor de março vale como pagamento em janeiro.
+- D. O vencimento ocorre depois da data em que o dinheiro é necessário.
+- E. Um prazo maior sempre reduz o valor investido.
+
+## Questão 19
+
+Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?
+
+- A. A troca de cartão de quem comprou cotas.
+- B. A mudança de senha de um cotista.
+- C. A data de aniversário de uma conta de poupança.
+- D. Uma mudança de regra que eleve os custos de todo o setor.
+- E. Uma venda feita por uma única loja do bairro.
+
+## Questão 20
+
+Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?
+
+- A. A receita de aluguéis cair e o valor distribuído diminuir.
+- B. Os cotistas virarem donos diretos de salas específicas.
+- C. O fundo passar a pagar juros fixos.
+- D. O preço da cota dobrar por contrato.
+- E. Os aluguéis das salas vazias ficarem garantidos pela bolsa.

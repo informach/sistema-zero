@@ -1,5 +1,647 @@
 # CLAUDE.md — @sistemazero/molda
 
+## As marcas dos modelos (19/12/2026, lote 3 das galerias da Faísca)
+
+`MoldaHostAdapter.modelMarks?: MoldaModelMarks` (`list`/`remove`/`resolve`, o contrato do Pinta) e
+`state/modelMarks.ts` (`useMoldaModelMarks`, cópia por valor do `usePintaDrawingMarks`): lê uma vez
+por galeria montada, esconde os tirados em TODA faixa (`GalleryScreen`: `allAssets` é tudo o que o
+aparelho tem, `assets` o que a galeria mostra; nomes e avisos de leitura usam `allAssets`), apaga de
+vez os vencidos pelo relógio do servidor e aplica o nome novo (`normalizeAssetName` +
+`uniqueAssetName`). Com as marcas, o "Tirar daqui" da Faísca grava a marca e o modelo fica no
+aparelho; sem elas, apaga como antes. O host (member-shell) só passa na criança do Kids. O nome que
+o responsável escolhe passa pelo `moldaModelName` do core (corta em 48; o Molda recusa acima):
+`core/moldaModelNameParity.test.ts`. Testes: o bloco "as marcas do host" de
+`faiscaModelsGalleryUi.test.tsx`.
+
+## A galeria "Meus modelos" da Faísca (19/12/2026)
+
+Canvas "Galerias do Pensa e do Molda da Faísca (5–6 anos): proposta"
+(https://claude.ai/artifact/TmELwfP542pUUGdqGHYSGA); decisões dela: aceitas todas as recomendações
+(Textura, Céu e Configurar modelo saem da Faísca; galeria "Meus modelos", modelo novo `meu-modelo`;
+"Tirar daqui" guarda 30 dias com as marcas do host, lote 3). Só a Faísca muda.
+- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as faixas pela
+  `gallery/faisca/FaiscaModelsGallery.tsx`, carregada SOB DEMANDA (cópia por valor da galeria do
+  Pinta da Faísca; o Molda não importa o Pinta). Leitura, criação, nuvem, caixa do responsável e o
+  `RecoveryNotice` (`avisos`) seguem na `GalleryScreen`. CSS `.mld-fxg-*` no fim do `molda.css` (o
+  arranjo `.pin-fx-*` do Pinta na cor do Molda, sem camada, `[data-molda-theme]`), sobre as peças
+  `fx-*` de `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
+- **Tela:** "Meus modelos" com o Ouvir da página (nunca nome de modelo), o selo de guardar e os
+  Apoios (`FaiscaApoios`, que saiu da barra da oficina para `faisca/FaiscaApoios.tsx`); o Zappy;
+  "Continuar" (o mais novo por `updatedAt`); "Montar" (cria `meu-modelo[-N]` e abre a mesa, sem
+  janela; `newModelIntent.mark` como o "Criar novo") e "Começar de um modelo"
+  (`FaiscaModelosDialog`: os 6 de `templates/catalog.ts` com a miniatura isométrica; escolher =
+  `createFromTemplate` com `uniqueAssetName(suggestedName)` e abre, sem a tela do nome); "Cenários"
+  fica com a regra de sempre (`onOpenCenarios`); "Abrir o Estúdio" sai. Ladrilhos 4:3, "Ver mais
+  modelos" depois de 6.
+- **Ladrilho:** a miniatura inteira (`ProgressiveThumb fit="contain"`: a foto é 256 x 160 e o
+  `cover` cortava os lados), selo "Modelo" ou "Outra criação" (textura e céu), o nome por
+  `core/displayName.ts` (`displayModelName`: hífen vira espaço, acento só nas palavras da
+  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
+  (`gallery.duplicate`) e "Tirar daqui" (Desfazer 6 s; ao vencer chama `onRemove`, hoje
+  `gallery.remove`).
+- **Estados:** espera ("Buscando seus modelos"), primeira vez, leitura que falha ("Tentar de novo",
+  "Montar mesmo assim") e o modelo do responsável ("Chegou um modelo que um adulto mandou para
+  você.", com "Ver" no primeiro que entrou; nas outras faixas o toast de sempre).
+- A oficina da Faísca diz "Voltar para Meus modelos" e a festa "Meus modelos"
+  (`FAISCA_SCENE_COPY.bar.backFaisca`/`party.galleryFaisca`, só com `band === 'faisca'`).
+- Testes: `gallery/faisca/faiscaModelsGalleryUi.test.tsx`, `core/displayName.test.ts`; ajustados
+  `GalleryScreen.faisca.test.tsx`, `MoldaApp.test.tsx` (galeria por faixa) e
+  `FaiscaSceneWorkshop.test.tsx`.
+
+## ⭐ O Molda do Visionário (18/12/2026)
+
+Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` §4; canvas "Pinta e Molda para o
+Visionário" (Molda.dc.html). O Visionário (15–17) é o Arquiteto com as partes dele por cima, como o
+Arquiteto é o Inventor: `FaiscaSceneWorkshop band="visionario"` (raiz
+`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario` + `data-mld-visionario`; `arquiteto` e
+`inventor` valem para ele dentro da oficina). O `useInventorScene` segue dono da escolha, das vistas,
+do Montar/Pintar/Animar/Conferir e do Versões; o `useArquitetoScene` do referencial, do Prever, das
+relações, das cores com nome, do ponto de giro, das poses, das ferramentas e das Decisões (com
+`guideOwner: true` ele não chama `setReferenceGuide` e expõe `guia`). Partes só do Visionário:
+`faisca/useVisionarioScene.ts` (estado e ações), `faisca/VisionarioSceneParts.tsx` (barra, alto e
+camada do palco, coluna, rodapé), `faisca/VisionarioTestar.tsx`, `faisca/VisionarioPaineis.tsx`,
+`faisca/VisionarioUi.tsx` (rótulo e chave), `faisca/visionarioScene.ts` (PURO, a única API das
+contas) e `VISIONARIO_SCENE_COPY` em `core/faiscaSceneCopy.ts`. O `ArquitetoSceneParts` exporta as
+partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`notaExtra`,
+`ArquitetoFerramentas` com `novas={false}`, `ArquitetoPrever`, `ArquitetoRelacoes`,
+`ArquitetoCoresComNome`, `ArquitetoPontoDeGiro`, `ArquitetoPoses`, `ArquitetoGuardiaBotao`).
+
+- **Gate:** `creationEditorBand('visionario')` = `VISIONARIO_FORMATO.grava && ARQUITETO_FORMATO.grava
+  && INVENTOR_FORMATO.grava`; o `SceneWorkshopHost` dá o `onRestore` também ao Visionário.
+- **Trabalho** no campo `visionario` (formato 6, seção abaixo) e no `arquiteto` por baixo. Cada ação
+  = UM `run` = um desfazer (`patch` do hook só conta o `run` que mudou o documento).
+- **Tarefas** Montar | Escala | Vistas | Pintar | Animar | Testar. Para o Arquiteto: Escala e Vistas
+  usam o palco do Montar; Montar com o Prever ligado = a tarefa `prever` do Arquiteto; Testar = a
+  `conferir` (a câmera do jogo e o peso do .glb do Inventor). O "Conferir" de dentro do Montar do
+  Inventor leva ao Testar/Custo.
+- **Metros:** `visionario.escala` (0,5 | 0,8 | 1 m por bloco, padrão 1, `metrosDe` do núcleo).
+  `visionarioMetros` escreve "1,60 m"/"−0,40 m" (zero sem sinal). Montar: os números do referencial
+  do Arquiteto em metros (`visionarioNumerosEmMetros`), o pivô da escolhida em metros e o ponto
+  vermelho no guia (`pivo`, só em Montar e Animar), "Ver só a peça escolhida" = o isolamento de
+  sessão do palco (`FaiscaSceneStage isolation`, segue a escolha; as outras peças somem e saem do
+  toque até voltar ao modelo inteiro, e a tela diz isso: o raio-X do palco, `setXray`, vale para
+  TODOS os materiais e não por peça, então deixar só as outras claras e tocáveis pede motor novo),
+  a chave "Prever antes de aplicar", as ferramentas
+  do Arquiteto sem selo de nova e as Cotas.
+- **Escala:** metros por bloco com a frase da Guardiã de 2 blocos (1,00 / 1,60 / 2,00 m), medidas
+  pelo uso (Guardiã, escolhida, modelo; folga/raspando/não passa), escalar ×1,5/×2 com a tabela de
+  `crescerPor` (largura, área da frente e volume das caixas das peças) e "Aplicar" =
+  `scaleSceneNodesOnBase` das raízes do modelo num `run` (os triângulos não mudam).
+- **Vistas:** a barra do Inventor; na Perspectiva, Isométrica | Cônica; o cartão do que cada vista
+  mostra e distorce (`visionarioCartaoAtual`) e, por cima do palco, o "o que esta vista não mostra"
+  do Arquiteto (na cônica, "o que esta projeção distorce"). A **Cônica é de verdade**:
+  `SceneViewportPort.setProjection?('perspective' | 'orthographic')` (só o Visionário pede, pelo
+  `FaiscaSceneStage projection`, e só na tarefa Vistas) troca a câmera da diagonal
+  (`ViewportCamera.setFreeProjection`) para a `PerspectiveCamera`, na mesma direção da mesa presa,
+  enquadrando mesa e modelo; Frente/Lado/Cima seguem ortográficas; o padrão das outras faixas segue
+  ortográfico. Toque, gizmo, camadas e rótulos leem `rig.camera`, então seguem a câmera ativa (a foto
+  da galeria tem câmera própria, como antes). O probe registra `projection`.
+- **Cotas (K, `MOLDA_TOOL_NAMES.dimensions`):** carta "nova nesta faixa" (#A3271F; usadas em
+  `localStorage` `sz:molda:visionario:usadas`), cotar largura/altura/fundo da escolhida
+  (`visionario.cotas {id, peca, eixo}`, sem repetir, teto 16), tirar. Desenho: camada nova do
+  `SceneReferenceGuide` (`cotas: {from, to, rotulo}[]`, linha com duas pontas por cima de tudo) e os
+  rótulos em HTML (`SceneCotaLabels`, `.mld-cotas`, no mesmo quadro do render, como as casas da
+  mesa). Fora do toque, da foto e do .glb. Só em Montar, Escala e Vistas. "Experimentar num estudo"
+  no cartão da novidade (fora da aula e sem outro estudo aberto, `vis.podeEstudar`) marca a novidade
+  como vista e abre o estudo `cotas` (`VisionarioEstudoId`, `TAREFA_DO_ESTUDO.cotas = 'montar'`) com
+  as Cotas ligadas, pelo mesmo `abrirEstudo`. ⚠️ As cotas moram no trabalho, que as versões não
+  guardam: o estudo anota as de antes (`VisionarioEstudo.cotas`) e o "Voltar ao modelo" (de qualquer
+  estudo) as devolve no MESMO `run` do `restoreSceneVersion`.
+- **Corte (C, `MOLDA_TOOL_NAMES.section`, 18/12/2026, "Corte aberto"):** nas Vistas, botão com a
+  carta da novidade (o selo some pelo mesmo `sz:molda:visionario:usadas`, item `corte`), Frente |
+  Lado | Cima (= eixo `z` | `x` | `y`, as direções das vistas retas; o corte nasce no eixo da vista
+  aberta, na perspectiva `z`), a régua 0 a 100 com o valor, "Inverter o lado" e "Tirar o corte".
+  Estado da SESSÃO (`vis.corte`, nunca gravado, sem desfazer); sair das Vistas (por qualquer
+  caminho) tira. O C (sem Ctrl/Cmd/Alt) liga e tira, levando às Vistas como o K leva ao Montar.
+  Na aula vale como as Cotas (sem portão: é só de olhar). Motor: `SceneViewportPort.setSection?`
+  (`FaiscaSceneStage section`), plano pela conta pura `viewport/planoDoCorte.ts`: `t` = ONDE o plano
+  passa, do menor (0) ao maior (1) valor do modelo VISÍVEL no eixo (com 1 mm de folga nas pontas;
+  0,5 = meio); sem inverter fica o lado do menor valor (sai o lado de quem olha pela vista reta),
+  invertido fica o outro, sem mover o plano. `renderer.localClippingEnabled` + UM `Plane`
+  compartilhado (mudado no lugar: a régua é uniform, o programa só troca ao ligar/desligar) nos
+  materiais do `SceneRenderResource` (`SceneMaterialResource.setClipping`, com `clipShadows` e
+  sombra refeita) e no verso escuro (`backMaterial`), que vira o lado de dentro. Guias, mesa,
+  Guardiã, cotas, pivô e contorno ficam fora do `resource.root` e não são cortados. O toque
+  (`corteMantem` nos três `intersectObjects` e `semOLadoCortado` no `surfaceIntersections`, que
+  serve o arrasto e o pincel) ignora o lado cortado. A foto (`photograph`) desliga o corte só
+  durante ela (e refaz a sombra). As 4 vistas não cortam (`applySection` com `quad`). O plano é
+  refeito no `updateVisibility` (mover, isolar, outro documento). ⚠️ O desenho só se confere num
+  navegador de verdade (Chromium/tablet): o teste é sem WebGL.
+- **Testar:** Pessoas (tarefa para a pessoa; "topou ajudar" e "pode parar" só na sessão, zerados a
+  cada registro e NUNCA gravados; registro com rótulo ≤ 40, o que fez, Achou | Em parte | Outra coisa,
+  barreira e critério; `perguntaInduz` contra o objetivo da Proposta marca `induz` e fica fora do
+  `resumoDosTestes`; "Virar decisão" abre o diário do Arquiteto com o "O que vi" preenchido, sem
+  gravar), Custo (triângulos por `indexSceneDocument`, peças, peso do .glb do Conferir do Inventor só
+  com o Testar aberto, metas lidas do texto da Proposta por `visionarioMetas`, "Medir antes de
+  otimizar", e o Conferir do Inventor embaixo, que libera o Usar no jogo) e Coerência (as Relações do
+  Arquiteto; a quebrada conta no selo da tarefa).
+- **Um critério só nas duas listas** (o jeito do Pinta, `novoCriterioNaProposta`): o critério da
+  Proposta é TAMBÉM critério do Arquiteto com o MESMO id (`k` + número), gravado no mesmo `run`
+  (`visionarioComProposta`: cria os que faltam como hipótese sem vista, sem mexer nos que existem).
+  Assim as Alternativas votam pelos critérios da Proposta, as Decisões apontam para eles e os testes
+  também. Os critérios do Arquiteto que não estão na Proposta (o "Outro critério" das Decisões, um
+  documento da faixa de antes) aparecem nela como `meu` (`visionarioPropostaNaTela(..., doArquiteto)`)
+  e são gravados nela na próxima mudança da Proposta ou num registro de teste. Tirar um critério da
+  pessoa tira das duas listas (`visionarioSemCriterio`; o saneador limpa os votos e as decisões que
+  apontavam para ele). O teto é o menor dos dois (12). Os da parte da aula (`parte-N`) também viram
+  critério do Arquiteto na primeira gravação, para poderem ser votados (continuam só para ler).
+- **Painéis** (um por vez, Esc): Proposta (objetivo e público guardados no blur, critérios `meu`,
+  primeira versão e fora dela, Marcos como no Pinta: nome e estimativa, Começar/Terminar/Reabrir, o
+  real ±1 no feito, Renegociar com recado obrigatório e a nota de `folgaDasEstimativas`), Decisões (o do Arquiteto, com as Alternativas), Versões (o do
+  Inventor), Entrega (ficha com "1 bloco = X m" e triângulos, créditos = `arquiteto.referencias` com
+  os nomes Feito por mim | Referência | Contribuição | Sugestão de IA, licença em
+  `visionario.licencas` e "como entrou e o que mudei" em `visionario.mudei` no MESMO `run` da
+  referência; limites; downloads; Usar no jogo) e Apoios (Começar por aqui = estudo numa cópia:
+  `saveSceneVersion` "Antes do estudo X" e "Voltar ao modelo" = `restoreSceneVersion`; Aprofundar =
+  critério novo na Proposta; "O que eu quero aprender" com lista, campo e tirar, e o "Como fazer" do
+  `askHelp` do host (`useMoldaHostChrome`, clique simples pelo `onNavigate`; sem host, some); as
+  chaves do Inventor). ⭐ Marcos e aprender usam as contas do núcleo (`visionarioNovoMarco`,
+  `visionarioAvancarMarco`, `visionarioAjustarReal`, `visionarioRenegociarMarco`,
+  `visionarioNovoAprender`, `visionarioSemAprender`, comuns ao Pinta) com ids numerados
+  (`visionarioNovoId('m'|'a')`), gravadas pelo `patch` do hook: cada ação = um `run`. Valem também
+  na aula. O nome do marco vai ao rodapé como frase `own` (nunca ao Ouvir).
+- **Rodapé:** a linha de estado e o Ouvir (frase `own` → a frase fixa da tarefa), "Pedir uma dica"
+  (o Zappy e a dica da tarefa só quando pedidos), atalhos com o K e o C.
+- **Na aula:** `useMoldaFaixaPode` como as outras cascas (Pintar sem cor e Animar sem
+  `animate.create` somem; sem `model.pieces` somem o Prever e o "Aplicar" do escalar; sem
+  `files.export`, os downloads); sem estudos nem "Usar no jogo". A Proposta da parte
+  (`MoldaFaixaNaAulaValue.proposta`, `visionarioPropostaNaTela`): objetivo, público e critérios só
+  para ler (ids `parte-N`, gravados com origem `parte` junto de qualquer mudança da Proposta ou dos
+  testes, para o teste apontar para eles); a pessoa acrescenta os `meu`. A aba Pessoas só com
+  `proposta.pedirTeste`.
+- **CSS:** bloco "O MOLDA DO VISIONÁRIO" no fim do `molda.css` (toque 44, raio 12, contorno 1, degrau
+  2, ladrilho 28; #A3271F só no "nova nesta faixa" e nas cotas). Classes `.mld-vis-*`.
+- **Fora (ainda):** as outras peças claras e tocáveis no "Ver só a peça escolhida" (raio-X por
+  peça); a tampa do Corte (decisão: corte aberto, o lado de dentro só mais escuro).
+- **Testes:** `faisca/visionarioScene.test.ts` (puro: metros, escala, crescer, pivô, cotas, custo,
+  metas, vistas, Proposta da parte, um critério só nas duas listas), `faisca/VisionarioSceneWorkshop.test.tsx` (gate ligado/desligado
+  e na aula, tarefas, metros, isolamento no probe, escala e escalar num desfazer, vistas, cotas e
+  pivô no guia, Pessoas com consentimento e pergunta que induz, Custo com meta e peso, Coerência,
+  Proposta com o critério no Arquiteto, voto nas Alternativas e o "Outro critério" das Decisões na
+  Proposta, marcos (novo, avançar, real, renegociar: um desfazer cada), aprender com e sem o
+  `askHelp`, o estudo das Cotas (abre e volta sem as cotas dele), Entrega, dica pedida sem texto da
+  pessoa no Ouvir, aula com a Proposta da parte (também no Arquiteto), Pessoas a pedido e sem o
+  estudo das Cotas; a Cônica no probe; o Corte: nova, eixos, régua, inverter, tirar, C, Ctrl+C,
+  sai ao trocar de tarefa, nunca no documento), `viewport/planoDoCorte.test.ts` (puro: eixos,
+  pontas, meio, invertido, filtro do toque), `viewport/SceneViewport.section.test.ts` (o corte só
+  no modelo e no verso, nunca nas guias; toque; foto sem corte; `null`; 4 vistas sem corte),
+  `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
+  `viewport/SceneViewport.turntable.test.ts` (a Cônica: perspectiva na diagonal, enquadramento,
+  toque pela câmera ativa, vistas retas ortográficas). O `sceneViewportProbe` registra
+  `isolation`, `projection` e `section`.
+
+## O formato 6 do Visionário (18/12/2026)
+
+`scene/visionarioFormat.ts` (molde do `scene/arquitetoFormat.ts`): o 5 com o campo `visionario` no
+topo (tipos, tetos e saneador do núcleo, `@sistemazero/core/creations/visionario-work`: Proposta,
+marcos, testes, licenças, limites, fase, a escala em metros por bloco e as cotas), ao lado do
+`arquiteto`. `MOLDA_MAX_READ_VERSION` = 6; o leitor estrito só aceita o campo no 6 (o `arquiteto`
+vale no 5 e no 6). `patchSceneVisionarioWork(doc, parte)` passa tudo pelo saneador e devolve o
+MESMO doc quando nada muda; trabalho vazio tira o campo (volta a 5/4/3/2). O gravador só escreve 6
+com `VISIONARIO_FORMATO.grava` (passo A tira o campo; com o Arquiteto junto o arquivo sai no 5).
+Versões, impressão do conteúdo e GLB ignoram o trabalho (`sceneFormatVersionWithoutArquiteto` tira
+os dois campos). Teste: `scene/visionarioFormat.test.ts`; os testes de "futuro" usam o 7.
+
+## ⭐ O Molda do Arquiteto e a tela da faixa na aula (17/12/2026)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §5; prancha 4 do canvas "Pinta e
+Molda para o Arquiteto". O Arquiteto (13–14) é o Inventor com as partes dele por cima:
+`FaiscaSceneWorkshop band="arquiteto"` (raiz `.mld-fx--inventor.mld-fx--arquiteto` +
+`data-mld-arquiteto`). O `useInventorScene` segue dono da escolha, das vistas, do Montar/Pintar/
+Animar/Conferir, dos painéis e da frase (com `guideOwner: true` ele não chama `setReferenceGuide`
+e expõe `guia`). Partes só do Arquiteto: `faisca/useArquitetoScene.ts` (estado e ações),
+`faisca/ArquitetoSceneParts.tsx` (só desenha; reusa `InventorMontar/Pintar/Animar/Conferir/
+Escolhida/StageLayer`), `faisca/arquitetoScene.ts` (PURO, a única API das contas) e
+`ARQUITETO_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Formato 5** (`scene/arquitetoFormat.ts`): o 4 + o campo `arquiteto` no topo (tipos, tetos e
+  saneador do núcleo, `@sistemazero/core/creations/arquiteto-work`). `MOLDA_MAX_READ_VERSION` = 5;
+  o leitor estrito só aceita o campo no 5. `patchSceneArquitetoWork(doc, parte)` passa tudo pelo
+  saneador (ids `^[A-Za-z0-9_-]{1,40}$`, datas ISO, tetos) e devolve o MESMO doc quando nada
+  muda; trabalho vazio tira o campo. O gravador só escreve 5 com `ARQUITETO_FORMATO.grava`
+  (passo A tira o campo); versões, impressão do conteúdo e GLB ignoram o trabalho.
+- **Gate:** `SceneWorkshopHost`: `band === 'arquiteto' && ARQUITETO_FORMATO.grava &&
+  INVENTOR_FORMATO.grava` (o Arquiteto grava o trabalho do Inventor por baixo).
+- **Tarefas** Montar | Prever | Relações | Pintar | Animar | Conferir. Prever e Relações usam o
+  palco do Montar do Inventor. Cada ação no modelo = UM `run` = um desfazer (o helper `muda` do
+  hook só conta como feito o `run` que mudou o documento).
+- **Referencial** mundo | da peça | da vista (chip no alto do palco). Números em blocos com o zero
+  no CENTRO da mesa e negativos (`arquitetoNumeros`, `arquitetoNumero`: vírgula e "−"); na peça é
+  sempre a origem (zeros); na vista não há número. Eixos desenhados pelo guia a partir do topo da
+  peça (`eixos.dirs`, `arquitetoEixosDirs`; giro lido da matriz de mundo, `arquitetoGiroGraus`);
+  `setTransformSpace` segue o referencial. Mover meio bloco em X/Z do mundo ou da peça
+  (`arquitetoMoverDelta` + `arquitetoTranslate`), recusa na borda da mesa.
+- **Prever:** sequência girar ¼ / mover 2 blocos em X (mundo ou da peça), ordem trocável; três
+  opções vistas de cima (`arquitetoOpcoes`/`arquitetoFantasma`); `arquitetoPrevisao` dá as caixas
+  e o resultado (`null` = fora das três: "outro lugar"). A previsão marcada vira o fantasma roxo
+  do guia (`fantasma`, #6D3BF5, só na tela: fora do toque, da foto e do .glb). Aplicar =
+  `arquitetoAplicaSequencia` (giro pelo MEIO da peça numa matriz só, não pelo pivô do Animar) +
+  registro em `previsoes` no MESMO `run`; fora da mesa recusa sem passo. "Desfazer para prever de
+  novo" = `arquitetoDesfazSequencia` num passo novo (o registro fica); a comparação some se a peça
+  sair de onde a sequência a deixou (Ctrl+Z, outra peça), então nunca anda duas vezes.
+- **Relações** (encostadas, alinhadas, mesma altura, espelhadas no X = 0, apoiada), guardadas em
+  `relacoes` e conferidas a cada mudança pelos limites de verdade (`arquitetoRelacoes`: as
+  quebradas primeiro; contador vermelho na tarefa; a que quebra avisa com frase `own`). O conserto
+  move UMA peça num `run`.
+- **Vistas:** cartão "O que esta vista não mostra" (`arquitetoNaoMostra`: a frase fixa + peça
+  escondida atrás de outra de frente/lado ou alturas que somem de cima; no máximo 4 linhas).
+- **Pintar:** cores do projeto com nome (`cores`): guardar a cor da peça com um nome
+  (`arquitetoHexDaPeca`), pintar por ela, trocar a cor de um nome muda todas as peças daquela cor
+  (`arquitetoPecasDaCor`) no MESMO `run`. **Animar:** ponto de giro No meio | Na dobradiça
+  (`setSceneAuthoringPivot`) + o Animar do Inventor. **Guardiã ao lado:** o desenho do Pinta
+  (`pintaSketches`) como imagem de tela + a régua de 2 blocos do guia (`robo`).
+- **Texto da criança** (nomes de peças, cores, relações) só na tela: frases com ele saem `own` e
+  nunca vão à voz da plataforma.
+- **Na aula** (`FAIXA_NA_AULA.liga`, provedor do `<MoldaLesson>`): o `useMoldaFaixaPode()` de
+  `faisca/faixaNaAula.tsx` decide; trancado SOME (nunca cadeado). Sem `model.pieces`: some o
+  trilho, o Prever, os jeitos (mover/girar/tamanho/espelho), o mover do referencial, o conserto e
+  o Delete; sem cor: Pintar; sem `animate.create`: Animar; sem `model.pivot`: o ponto de giro;
+  sem `files.export`: os downloads. "Pronto!" envia o bloco e mostra a festa; sem Voltar nem
+  "Trazer de volta". Desde 17/12/2026 o Explorador, o Construtor e o Inventor seguem a mesma
+  regra na coluna (antes os jeitos de mover/tamanho/girar ficavam com as peças trancadas).
+- **Rodada 2 (18/12/2026)**, `faisca/useArquitetoTrabalho.ts` (chamado pelo `useArquitetoScene`,
+  devolvido em `arq.mais`), `faisca/ArquitetoPaineis.tsx` e as partes novas no
+  `ArquitetoSceneParts.tsx`; contas puras no `arquitetoScene.ts`. Cada ação = UM `run`.
+  - **Poses (2 a 4)** no Animar: UM clipe por peça (`arquitetoComPoses`, trocado no lugar com o
+    mesmo id), duas trilhas (giro e posição; o Inventor só lê clipes de UMA trilha, então não o
+    confunde), as poses e a pose 1 de novo no fim (uma volta, `smooth`, `loop`), "segundos por
+    volta" 1 a 4. Os nomes moram no nome do clipe (`Poses: A | B`, cortados para caber em 48;
+    `arquitetoNomeDasPoses`); giro ⅛ e subida de meio bloco relidos das chaves
+    (`arquitetoPoses`, também do clipe absoluto `local` de peça TRS). Escolher a pose = `setClip`
+    + `seek` (mostra no palco); "Ver as poses" toca; com Menos movimento, uma pose por toque.
+  - **Ferramentas novas** (Montar, carta "nova nesta faixa" com O que faz/Quando usar e "Usar no
+    modelo"; usadas em `localStorage` `sz:molda:arquiteto:usadas`): Pivô (`model.pivot`: meio
+    bloco nos eixos da peça, no máximo meio bloco fora dela, `arquitetoPivoMovido`; "Pivô no
+    meio"), Puxar e Malha (`model.components`: escolhe o lado; a forma pronta vira malha no MESMO
+    comando; Puxar = `extrudeMeshFaces` meio bloco; Malha = os pontos da face do lado andam meio
+    bloco num eixo do mundo, recusa se alguma face não triangula), Unir (`model.pieces`:
+    `joinSceneMeshes` das escolhidas com Shift). Trancada na aula SOME.
+  - **Escala pela finalidade** (Montar, só de tela): porta, mesa, banco, personagem contra a
+    Guardiã de 2 × 1 blocos (`arquitetoEscala`, `arquitetoProporcao`); a escolhida ou o modelo.
+  - **Critérios por vista** (Conferir, acima do do Inventor): `criterios` com `contexto` em
+    `ARQUITETO_VISTAS` (ou sem vista); Hipótese | Conferido | Mudou depois | Não passou
+    (`arquitetoEstadoDoCriterio` com a `inv.impressao` = `moldaContentFingerprint`, nova no
+    retorno do `useInventorScene`). Marcar (com "O que vi") SÓ com a vista aberta
+    (`arquitetoVistaAberta` do palco); "Abrir a vista": fora do Conferir `pickVista`, no Conferir
+    a câmera do jogo (frente = "De lado") e, para o lado, o palco mostra `right` até a câmera ou a
+    tarefa mudar (`arq.mais.palco`, que o `FaiscaSceneWorkshop` usa no lugar do `inv.palco`).
+  - **Painel "Decisões e pendências"** (botão Decisões antes dos do Inventor; um painel por vez,
+    Esc fecha): diário (decidi, critério ou "Outro critério" criado como hipótese no MESMO `run`,
+    o que vi, ainda não sei), **Alternativas** ("Guardar esta como A" = `saveSceneVersion` +
+    `comparacao {a, b: 'agora'}`; desenhos de frente lado a lado; votos A | Empate | B por
+    critério; "Ficar com a A" = `restoreSceneVersion` + decisão no diário no mesmo `run`; "Ficar
+    com a B" só escreve a decisão) e **Pendências** (entrega mínima | depois, tocar troca de lado,
+    "Trazer as partes do plano").
+  - **Relações:** Shift + toque em duas peças abre a nova relação com elas; com o formulário
+    aberto, tocar em outra peça (o segundo toque, no tablet) a põe como a segunda (`arq.pick`).
+- **Fora (ainda):** "Experimentar num estudo" da carta da ferramenta nova (a cópia do modelo); a
+  Malha só por face (sem ponto e linha); toque longo no tablet (o segundo toque cobre a relação,
+  o Unir pede Shift); o desenho do pivô no palco (só os números); as setas/eixos da escala no
+  palco (a frase fica na coluna); "Peso/Triângulos/Altura" do bloco "No jogo" da prancha (o
+  Conferir do Inventor mostra o peso).
+- **Testes:** `faisca/arquitetoScene.test.ts` (puro, também poses, pivô, puxar, malha, escala,
+  critérios, placar), `faisca/ArquitetoSceneWorkshop.test.tsx` (gate ligado/desligado, tarefas,
+  referencial, Prever, relações, um desfazer por ação, cores, vistas, aula; rodada 2: decisões e
+  pendências, alternativas, critérios por vista, poses, ferramentas, escala, Shift),
+  `scene/arquitetoFormat.test.ts`, `viewport/SceneReferenceGuide.test.ts` (eixos com `dirs` e
+  fantasma) e os blocos de aula dos testes do Explorador, Construtor e Inventor.
+
+## ⭐ O Molda do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §0, §2 e §4. A MESMA oficina da
+Faísca, do Explorador e do Construtor: `FaiscaSceneWorkshop band="inventor"` (raiz
+`.mld-fx.mld-fx--explorador.mld-fx--construtor.mld-fx--inventor` + `data-mld-inventor`). Partes só
+do Inventor: `faisca/useInventorScene.ts` (estado e ações; cada ação no modelo = UM `run` = um
+desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.ts` (puro) e
+`INVENTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts` (frases do protótipo).
+
+- **Formato 4** (`scene/inventorFormat.ts`): o 3 com `plan`, `testLog`, `credits` e `checks` no
+  topo (tipos, tetos e saneadores do núcleo, `@sistemazero/core/creations/inventor-work`) e a marca
+  `noContact?: true` no nó. O leitor estrito aceita esses campos SÓ no 4 (no 2/3 recusa; `noContact`
+  só `true`), saneia pelo núcleo e devolve 4 se, e só se, há algum deles (também a marca nos
+  retratos das versões); sem eles o 4 volta como 3/2. `MOLDA_MAX_READ_VERSION` = 4 (5 desde o Arquiteto, seção acima).
+  O documento em memória carrega o formato que o conteúdo pede (`withSceneFormat`, usado pelos
+  comandos `patchSceneInventorWork`/`setSceneNodesNoContact` e pelo `withVersions` das versões).
+  O gravador (`sceneToJson`) só escreve 4 com `INVENTOR_FORMATO.grava` (passo B); no passo A tira
+  tudo (`withoutInventorFormat`) e o arquivo sai como antes. `moldaContentFingerprint` ignora o
+  trabalho do Inventor e considera `noContact`.
+- **GLB:** o nó que DESENHA uma peça marcada (ou dentro de um grupo marcado), inclusive o reflexo
+  de um espelho e o `skin-draw`, sai com `extras.szSemContato: true` ao lado de `extras.molda`
+  (`export/sceneGlbHierarchy.ts`). O GLTFLoader copia para `object.userData.szSemContato`. Sem
+  nenhuma marca o GLB é byte a byte o de antes (conferido contra a hierarquia da HEAD).
+- **Gate:** `SceneWorkshopHost`: `exitable && band === 'inventor' && INVENTOR_FORMATO.grava`.
+  Passo A = oficina comum; o bloco de aula abre esta tela com `FAIXA_NA_AULA.liga` (seção acima).
+- **Régua (CSS no fim do `molda.css`):** toque 50 (grande 58), ladrilho 36, raio 15, itens 44,
+  barra 68, trilho 92, coluna 332, rodapé 44. Classes próprias `.mld-inv-*`.
+- **Barra:** Voltar, miniatura, nome e "Guardado", Desfazer/Refazer, Plano, Versões, Registro,
+  Arquivo, Apoios e "Como fazer" (`hostChrome.askHelp`); sem "Pronto!" (`finish={false}`).
+  **Rodapé:** o Zappy com a dica (`role="status"`); quando a dica contém texto da criança
+  (`phrase.own`), o Zappy lê a orientação da tarefa. Os atalhos REAIS são lidos do
+  `sceneCommandRegistry` (G mover, R girar, S tamanho → trocam o jeito no Montar) e 1 a 5 (vistas).
+- **Tarefas** Montar | Pintar | Animar | Conferir no jogo trocam a coluna. Barra do palco:
+  "Esboço" (só com `MoldaHostAdapter.pintaSketches`: escolhe um desenho e mostra o PNG atrás da
+  vista de Frente, como imagem de tela fora da foto, do arquivo e do GLB) e "Robô ao lado"
+  (`setReferenceGuide({ robo })`, 1 casa × 2 blocos, na casa livre ao lado do modelo).
+- **Vistas** embaixo do palco: Perspectiva (mesa presa, parada 0), Frente/Lado/Cima (`setView` na
+  mesa presa) e **4 vistas** (`SceneViewport.setQuadView`, `viewport/SceneQuadView.ts`): quatro
+  câmeras ortográficas (diagonal, frente, lado, cima) no MESMO WebGL com
+  `setScissor`/`setViewport`, render sob demanda, toque escolhe pela área sob o ponteiro (sem
+  arrasto nas 4 vistas; casas da mesa somem). `SceneQuadFrameMeter` mede quadros SEGUIDOS: abaixo
+  de 30 qps as três pequenas viram texturas (fotos) refeitas ~220 ms depois que os quadros param.
+  No Conferir a barra vira "Câmera do jogo" (De lado = frente, De cima, Perspectiva).
+- **Unidades:** 1 bloco = 1 casa = 2 unidades (`SCENE_STACK_STEP`); passos de meio bloco. Casas da
+  mesa presa (`construtorFaixa`). Eixos (apoio, desligado ao abrir) contados do canto da casa A1
+  (−x, −z), em blocos, sem negativo; desenhados pelo guia de referência (`eixos`).
+- **Montar:** "Onde está", "Em relação a" (par do espelho, senão a peça embaixo, em cima ou a mais
+  perto), Mover (meio bloco; recusa no chão e na borda), Girar ¼/⅛ (graus no apoio), Tamanho
+  Largura/Altura/Fundo (`stretchSceneNodes`; peça girada ⅛ recusa) ou com "Manter a proporção"
+  (`scaleSceneNodesOnBase`), **espelho de montagem** (`inventorPar`: pelo nome esquerdo/direito
+  ou pela forma espelhada em x; o par recebe o mesmo comando e fica espelhado em −x pelo
+  `inventorAlinharPar`, no MESMO `run`). Recusas por `RefusedError` não abrem passo de desfazer.
+  "Comparar a mudança" (o retrato antes da primeira mudança da escolha) e "Isso também muda" com
+  as conferências velhas. Partes com grupos, olho e cadeado (`setSceneNodeFlag`).
+- **Pintar:** peça inteira (`patchScenePieceAppearance`) ou só o topo (`paintSceneTop`: material
+  próprio na face `py`/`slope`/`top`; bola, cone, anel e telhado pintam inteiros), 12 cores + 4 do
+  projeto, Fosco/Com brilho (`SCENE_FINISH_PRESETS`).
+- **Animar:** um movimento por peça (`inventorComMovimento`: os clipes de uma faixa só dela saem e
+  entra o preset Pular/Balançar/Girar), velocidade 0,5/1/2/3 por segundo (= 1/duração), Ver mexer
+  pelo `workshop.animation` (o palco recebe `animation`); Menos movimento = um passo de ⅛.
+- **Conferir:** Tamanho (cerca de N casas e quantas vezes o robô 1 × 2 × 1), "O que a câmera
+  mostra" (`inventorCameraMostra`: peça coberta e toda atrás de outra fica escondida), Contato
+  (a caixa do corpo sem as peças `noContact`, desenhada pelo guia `contato`; o botão marca ou
+  desmarca a escolhida/o grupo). Cartões Hipótese | Conferido | Mudou depois
+  (`inventorCheckState` com `moldaContentFingerprint(sceneToJson(doc))`, recalculada ~120 ms
+  depois de cada mudança; marcar recalcula na hora). "Usar no jogo" só com as três: `flush` e o
+  `studioSync.flush` do reenvio de sempre quando o host liga a ponte. Peso do .glb pelo
+  `exportLoadedSceneForStudio` do modelo GUARDADO, só com o Conferir aberto (`exportGlb` injetável
+  nos testes).
+- **Painéis** (um por vez, Fechar e Esc): Plano (`plan` do documento, ou as `planParts` do host até
+  a criança mexer; Fazer → Fazendo → Feito, "Espera", "Como confiro", estimativa), Versões
+  (`sceneVersions`; o "por quê" vai no nome depois de ": "; duas lado a lado de frente ou de cima
+  pelo `construtorDesenho`; critérios só na sessão), Registro (começos por tarefa, Falar pelo
+  `MoldaHostAdapter.renderVoiceInput`), Arquivo (ficha com `authorNickname`, créditos, `.molda.json`,
+  `.glb`, "Trazer de volta" = `SceneProjectRestore` com o `restore` do host), Apoios.
+- **Contrato com o host** (`components/appContext.tsx`, exportados no `index.ts`):
+  `renderVoiceInput?: MoldaVoiceInput`, `authorNickname?: string | null`,
+  `pintaSketches?: MoldaPintaSketches` (`list()` e `png(id)` → data URL PNG ou `null`).
+- **Testes:** `scene/inventorFormat.test.ts` (comandos, leitor 4, recusa do 5, sem campos = igual,
+  passo A/B, impressão, GLB com `extras` e o GLTFLoader), `faisca/inventorScene.test.ts` (puro),
+  `faisca/InventorSceneWorkshop.test.tsx` (gate, tela, vistas e 4 vistas no probe, eixos, relação,
+  espelho, proporção, pintar, animar, contato, conferências, painéis) e
+  `viewport/SceneViewport.quad.test.ts` (quatro câmeras, toque por área, sem arrasto, medidor). O
+  `sceneViewportProbe` registra `quadView`.
+
+## A moldura do Família (17/12/2026)
+
+A peça é da ui (`@sistemazero/ui/editor-frame`: `EditorFrameHeader`/`Bar`/`Footer`, CSS `.sz-ed-*`
+no fim do `tool-chrome.css`); o dado chega em `MoldaHostChrome.frame?: EditorFrameInfo | null`
+(`core/hostChrome.ts`). Só a conta adulta do Família manda; sem `frame` o DOM é o de sempre.
+
+- **Onde:** a oficina (`SceneWorkshop` → `SceneWorkshopBar` com `frame`), só quando há `onExit`
+  (o bloco de aula ignora a moldura), e o `EditorTopBar` (céu e textura, que o adulto abre pela
+  galeria; sem rodapé). A Faísca e o Explorador têm a oficina deles e não leem a moldura.
+- **Cabeçalho marinho:** `HostMenuButton` (se houver menu), `back` do chrome ("Voltar para
+  Criar"), o seletor das quatro ferramentas, o nome com o lápis (`applySceneProjectName`, a MESMA
+  regra do `SceneProjectName`; recado de erro num `role="alert"` na barra; sem lápis com
+  `SceneProjectNameLock`), o estado de guardar em palavras (`moldaFrameSave` em
+  `components/editor/familiaFrame.tsx`: salvo + conta + nuvem quieta = "Guardado na conta",
+  nuvem subindo = "Guardando…", sem conta ou nuvem com aviso/erro = "Guardado neste aparelho",
+  dirty e pose por marcar = "Alteração ainda não guardada", erro = "Não deu para guardar"), o
+  `HostCloudStatus` só em aviso/erro (`.mld-frame-status`, fundo do cartão para ler no marinho),
+  "Meus modelos" (`useSceneExit`, o mesmo fluxo da seta: salvar, conferir, `beforeExit`, `onExit`;
+  o `SceneExitControl` virou o botão + esse hook) e os Apoios (`CreatorPresentationControls
+  lado="fim"`). Um `h1` `sr-only` segue como alvo do foco do host.
+- **Barra branca:** abas, Primeiros passos, Trazer 3D, Salvar e exportar (com o "Salvar" que
+  morava no menu do selo, primeiro item) e Desfazer/Refazer no `end`. Mesmos atalhos.
+- **Rodapé:** os lugares `view`/`toggles` do palco (`setViewSlot`/`setTogglesSlot`) saem do
+  `.mld-float` do palco e moram no `.mld-frame-view` do rodapé, pelos MESMOS portais (o palco
+  segue dono do estado). Os menus deles abrem para CIMA por regra SEM camada no fim do `molda.css`
+  (vence `top-full`/`mt-2`). Ação principal "Ver modelo" = o "Olhar" que já existia (sem alças nem
+  ferramenta de editar) + "Ver todas as peças" + `viewport.frame(false)` (o "Enquadrar" do modelo
+  todo); não mexe na escolha, no desfazer nem no arquivo. Com o Olhar ligado o botão diz "Voltar
+  a editar". Barra e rodapé com alvos de 44px (`--sz-tool-hit: 2.75rem`).
+- **Playground:** `?familia=1` (chrome com `frame` das quatro ferramentas, voltar e conta;
+  `data-sz-system="familia"` no `<html>`; `system-familia.css` importado depois do tool-chrome) e
+  `&modelo=1` abre direto a oficina na "casa-da-familia" (o modelo pronto da casa, criado na 1ª vez).
+- **Teste:** `scene/SceneWorkshop.familiaFrame.test.tsx` (cabeçalho com Molda e o nome, lápis,
+  "Meus modelos" sai, Desfazer/Refazer no fim, "Ver modelo" liga o Olhar e enquadra, sem frame a
+  barra de sempre, bloco de aula ignora, céu com a moldura). O `sceneViewportProbe` registra
+  `frames`.
+
+## ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. Oficina própria para 5–6 anos
+em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, `FaiscaSceneStage`,
+`FaiscaZappy`, `FaiscaFesta`, `FaiscaIcons`, `faiscaScene.ts`), copy em `core/faiscaSceneCopy.ts`
+(o `copy.ts` tem várias frentes). Medidas, cores e textos são os do canvas (1280 × 800); CSS
+`.mld-fx-*` no fim do `molda.css`, com a régua da faixa (`--fx-toque`, `--fx-toque-g`,
+`--fx-raio`, `--fx-relevo`) e os valores do canvas de reserva.
+
+- **Gate:** o `SceneWorkshopHost` escolhe a oficina da Faísca com
+  `useCreatorPresentation()?.band === 'faisca' && exitable`. NUNCA `creatorBandLayout` (inclui o
+  Explorador, que desde 17/12/2026 usa esta oficina com `band="explorador"`, seção abaixo). O bloco de aula (`exitable === false`) segue na oficina de sempre.
+  O `SceneWorkshop` montado direto (os testes de apresentação) não mudou.
+- **Mesmo motor:** `useSceneWorkshop(editor)` (um `run` = um desfazer) e `useSceneViewport`; só a
+  casca é outra. A ferramenta fica sempre em `move`: tocar escolhe, arrastar a escolhida a leva.
+- **Barra:** Voltar (`SceneExitControl` ganhou `label`/`className`), miniatura, nome (h1, alvo do
+  foco do host) e o "Guardado" menta (`saveState`), Desfazer, divisória, Apoios (o `ApoiosMenu` da
+  ui direto, com a mesma regra de gravação do `CreatorPresentationControls`: o componente da ui
+  desenharia também o "Ouvir orientação", um segundo Ouvir), "Me ajuda" (`hostChrome.askHelp`,
+  some sem ele; clique simples → `onNavigate`) e "Pronto!". Saíram Trazer 3D, Salvar e exportar,
+  Refazer, abas, vistas, Enquadrar, peças/grupos, pintar e animar.
+- **Trilho:** Bloco, Bola, Tubo, Cone e Telhado. `addScenePrimitiveStacked(doc, kind, name,
+  selectedIds)` (`scene/placement.ts`, puro): pousa em cima da escolhida (centrada nos limites
+  dela, base no topo) ou, sem escolha, no chão na casa livre mais perto do centro; nada flutua. A
+  peça nasce com a cor do trilho (uma das nove) no MESMO comando e já escolhida (`'created'`).
+- **Telhado** = `cone` com `tessellation.around = 4`, base esticada a √2 em X/Z e o nó girado 45° em
+  Y (`SCENE_ROOF`): pirâmide com a base 2 × 2 do bloco. Sem primitiva nova, sem mudar o arquivo. ⚠️
+  O `sceneBounds` (o `from/to` girado) dá ±2 em X/Z; pousar e assentar usam `trueBounds`
+  (`placement.ts`), que mede o cone de quatro lados pelos pontos no mundo (a base real, ±1): o bloco
+  ao lado encosta no telhado, sem vão.
+- **Nada flutua (assentar):** `settleSceneNodes`/`sceneSettleOffset` (puros) põem a escolha em cima
+  da peça mais alta sob a pegada nova ou no chão; empurrada para dentro de outra, ela sobe. Olham
+  de baixo para cima e só contam o que encostaria na coluna da peça (a cabeça em cima do corpo não
+  puxa o corpo para cima). Seta = `settleSceneNodes(transformSceneNodes(...))` num `run`; Copiar =
+  `duplicateSceneNodesSettled` (a cópia ao lado, assentada); arrastar = a oficina embrulha o
+  `workshop.transform`: no `end(true)` soma a subida/descida à última prévia antes do commit. Tudo
+  segue UM desfazer.
+- **Blocos:** `SCENE_STACK_STEP = 2` (o tamanho da forma nova). A mesa tem casas de 2 com as linhas
+  nos ímpares (o bloco do centro cabe numa casa), as setas andam uma casa e o arrasto encaixa nela
+  (`setMovementStep(2)`; o encaixe é da base-centro da peça).
+- **Mesa presa** (`SceneViewport.setTurntableStop(0|1|2|3|null)`, opcional na porta):
+  `ViewportCamera.setTurntableStop` = ortográfica na diagonal (1,1,1) girada de 90 em 90° em Y
+  (`turntableDirection`, exato nos quartos). Na mesa: `makeOrbit` desliga girar, arrastar a vista e
+  zoom; o gizmo e o `AxesHelper` do pivô somem; a grade e as casas do chão somem; entra
+  `SceneTurntableTable` (tampo #C4D5EA, bordas, linhas brancas e a bandeirinha laranja no canto
+  +x,+z). A mesa é ajudante de tela: fora do picking (só `resource.root`), da foto (`photograph`)
+  e do GLB. `turntableTable(bounds)` = meia-largura ímpar ≥ 5 que cresce com a criação, e o
+  enquadramento (mesa + criação) só muda quando ela cresce, nunca no meio de um arrasto.
+- **Arrastar na mesa:** o gesto de corpo que já existia (`SceneBodyMove`, plano do chão na vista
+  livre) com o `workshop.transform` embrulhado (prévia ao vivo, assenta e faz UM commit ao soltar).
+  Sem alças.
+- **Setas:** `turntableGroundAxes(stop)` = direita +X e trás −Z na parada 0, girados com a câmera
+  (na diagonal os dois eixos empatam; a regra fixa faz a seta da direita andar para a direita na
+  tela e a de trás subir). `faiscaArrowDelta` → `transformSceneNodes`.
+- **Coluna:** a peça (ladrilho #DDF1F2 com a cor dela e o nome em Baloo), Maior/Menor
+  (`scaleSceneNodesOnBase`, ×1,25/÷1,25 em volta do meio da base), Girar (`adjustScene` 90° em Y),
+  Copiar (`duplicateSceneNodesSettled`), Tirar e as nove cores (`patchScenePieceAppearance` com
+  `rgba` sRGB 0–1; `aria-pressed` pela cor exata).
+- **Frases do Zappy** (conjunto fechado, artigo por peça): "Toque numa peça para mudar.", "É o mesmo
+  modelo, de outro lado!", "A bola ficou maior!"/"menor!", "Foi para o lado!", "Foi para trás!",
+  "Veio para a frente!", "Pintou o bloco!", "Voltou como era." e a da festa. Outra forma = "a
+  peça". Erros de comando aparecem num aviso à parte, nunca no balão.
+- **"Pronto!":** `flush()` e a festa (foto pela `captureImage` na parada atual, ou a miniatura;
+  "Continuar" e "Minhas criações" = `onExit('saved')`).
+- **Adapter e chrome (dados):** `MoldaHostAdapter.renderPlatformListen?({textos, rotulo})` (a voz do
+  Zappy; sem ele, um Ouvir com a voz do aparelho), `MoldaHostAdapter.guardianInbox?: {list, ack}`
+  e `MoldaHostChrome.askHelp?: {href, label, onNavigate?} | null`. O Zappy é `/zappy/happy.webp`.
+- **Galeria:** na Faísca saem "Importar projeto" e "Baixar tudo". Em qualquer faixa, com
+  `guardianInbox`, cada envio entra pelo MESMO caminho do "Importar projeto"
+  (`restoreBackupFile`, que agora devolve `{ok, message}`), só o que entrou recebe `ack` e há um
+  aviso só: "Chegou uma criação do seu responsável.". Uma montagem nunca importa o mesmo id duas
+  vezes.
+- **Testes:** `scene/placementStacked.test.ts` (em cima de bloco/bola/cone/telhado, chão livre,
+  nada flutua, telhado com a base real, base no lugar, e o assentar: cópia de peça empilhada, seta
+  para fora do apoio desce, seta para dentro de outra sobe, torre, corpo sob a própria cabeça), `viewport/turntable.test.ts` (paradas, setas, mesa e
+  bandeirinha), `viewport/SceneViewport.turntable.test.ts` (palco real com renderer falso: diagonal,
+  sem grade/eixos, roda parada, arrasto no chão em casas de 2 com um commit),
+  `faisca/FaiscaSceneWorkshop.test.tsx` (barra, "Me ajuda", trilho com um desfazer, paradas pela
+  porta do probe, setas relativas, ações, cores, Ouvir, festa, seta/Copiar/arrasto assentados num
+  desfazer e o gate Faísca × Explorador) e
+  `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra `turntable`,
+  `movementStep` e `transformTool`.
+
+## ⭐ O Molda do Explorador (17/12/2026, prancha 3 do canvas do Explorador)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §2. É a MESMA oficina da Faísca
+parametrizada: `FaiscaSceneWorkshop band="explorador"` (nunca uma terceira cópia). A Faísca não
+mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/ExploradorSceneParts.tsx`
+(Mexer/Olhar, carta dos 3 jeitos, coluna da peça), `faisca/exploradorScene.ts` (puro) e
+`EXPLORADOR_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Gate:** `SceneWorkshopHost` compara a faixa uma a uma: `exitable && (band === 'faisca' ||
+  band === 'explorador')`. No Explorador a tela nova SUBSTITUI a montagem simplificada de 16/12
+  (d90500a318); o bloco de aula (`exitable === false`) segue na oficina comum (com a de 16/12).
+  NUNCA `creatorBandLayout`. Raiz: `.mld-fx.mld-fx--explorador` + `data-mld-explorador`.
+- **Régua (CSS, `.mld-fx--explorador` no fim do `molda.css`):** toque 58 (grande 70), raio 18,
+  barra 84, trilho 120 (peça 96 × 78, ladrilho 40), coluna 300; os tokens `--fx-toque/-g/-raio` do
+  host vencem (são os mesmos do Explorador). Paleta da plataforma, teal do Molda #0E7C86/#095A61.
+- **Barra:** a da Faísca com o Refazer (`onRedo`; Ctrl+Shift+Z/Ctrl+Y).
+- **Trilho:** as 5 da Faísca + Rampa (`wedge`) e Anel (`torus`), pelo `addScenePrimitiveStacked`
+  (o arquivo já conhecia as duas formas). `faiscaPieceOf(doc, id, pieces)` só nomeia as peças da
+  faixa: na Faísca a rampa e o anel continuam "a peça". Peças nascem com cor do trilho (o cone
+  segue rosa, fora das 8).
+- **Mexer | Olhar** (alto do palco): Olhar mostra Mesa, Frente, Lado, Cima (+ Girar a mesa só na
+  Mesa). Mesa = `setTurntableStop(parada)`; Frente/Lado/Cima = `setView('front'|'right'|'top')`
+  COM a mesa presa ligada: o `SceneViewport` guarda `turntableView`, o `applyTurntable` enquadra a
+  vista reta da mesma mesa e o `makeOrbit` continua travado; `setTurntableStop` na MESMA parada
+  volta para a diagonal (antes era no-op). No Olhar as peças ficam paradas: o palco ignora o
+  toque, `transform.begin` devolve `false`, a seleção some do contorno, trilho e coluna
+  desligados (coluna com opacidade .45). Mexer volta para a Mesa parada. Sem órbita livre.
+- **Casas da mesa presa:** `casasDaMesa.ts` → `casaDaMesaPresa`/`nomeDaCasaPresa`/
+  `casasDaPecaNaMesaPresa` (casas de 2 de `turntableTable(...).half`; LETRA pela coluna x, A em −x,
+  NÚMERO pela fileira z, 1 em −z, como o tabuleiro do canvas). ⚠️ É outra grade da `nomeDaCasa`
+  (casas de 1, letra por z, do Construtor e da oficina comum). Na tela: `setGroundLabels(true)`
+  com a mesa ligada desenha `turntableCasaLabels` (`SceneGroundLabels.setTable`, `data-mesa`):
+  na diagonal letras na borda +z e números na −x (presos à mesa, giram com ela); de cima letras no
+  alto e números à esquerda; de frente/de lado nada. A Faísca pede `false`: nada muda.
+- **"Onde está":** `exploradorOnde(doc, ids)` = casas + peça + apoio pelo `sceneRestingPlace`
+  (`placement.ts`: limites de verdade, base no chão, peças logo embaixo). Cabeçalho "Na casa B3,
+  no chão" / "Nas casas A3 a C3, em cima dos blocos"; tocar numa peça faz o Zappy dizer "O bloco
+  está na casa C3, no chão.".
+- **Coluna (Mover | Tamanho | Girar):** Mover = setas de uma casa (`faiscaArrowDelta(stop)`,
+  relativas à vista como na Faísca) + a casa no meio, `settleSceneNodes` no MESMO comando; frase
+  "Foi para a casa B3, em cima do bloco." / "... e desceu até o chão.". Tamanho = Maior/Menor
+  (`scaleSceneNodesOnBase` ×1,25) e `stretchSceneNodes(doc, ids, eixo, comprimento)` (ponta menor
+  parada): comprida/curta no eixo do chão mais longo (x no empate), uma casa por vez
+  (`exploradorLonger/Shorter`); grossa/fina na altura ×1,25. Girar = ¼ para cá/lá (Y ±90) e
+  Deitar/Levantar (X ±90), assentados. Copiar (`duplicateSceneNodesSettled`, frase com a casa),
+  Tirar e 8 cores. Cada ação = UM `run` = um desfazer.
+- **Ver de 3 jeitos:** `exploradorThumbnails(doc)` (puro, sem GPU) desenha frente (x, y), lado
+  (a vista `right`: −z para a direita) e cima (x, z para baixo) pelos limites de verdade de cada
+  peça (`scenePieceBounds`); bola = elipse, resto = retângulo; ordem de pintor por vista.
+- **Galeria:** no Explorador também saem "Importar projeto" e "Baixar tudo" (`adultFiles`).
+- **Testes:** `faisca/ExploradorSceneWorkshop.test.tsx` (barra/trilho, Mexer/Olhar travando,
+  vistas no probe, 3 jeitos, Mover assentando, Tamanho, Girar, cópia/cores, um desfazer cada),
+  `faisca/exploradorScene.test.ts` (casas, onde está, passos, miniaturas, frases), o gate em
+  `FaiscaSceneWorkshop.test.tsx` (inclui o bloco de aula do Explorador na oficina comum),
+  `viewport/SceneViewport.turntable.test.ts` e `SceneGroundLabels.test.ts` (vistas retas na mesa
+  presa e as casas), `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra
+  também `views` e `groundLabels`.
+
+## ⭐ O Molda do Construtor (17/12/2026, prancha 3 do canvas do Construtor)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. A MESMA oficina da Faísca e do
+Explorador: `FaiscaSceneWorkshop band="construtor"` (raiz `.mld-fx.mld-fx--explorador.mld-fx--construtor`
++ `data-mld-construtor`; herda o desenho do Explorador). Sem Pintar nem Animar (ficam para o
+Inventor, que NÃO muda). Partes só do Construtor: `faisca/useConstrutorScene.ts` (estado e ações,
+cada ação = UM `run` = um desfazer), `faisca/ConstrutorSceneParts.tsx` (só desenha),
+`faisca/construtorScene.ts` (puro) e `CONSTRUTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Gate:** `SceneWorkshopHost`: `exitable && band === 'construtor' && CONSTRUTOR_FORMATO.grava`
+  (`@sistemazero/core/creations/named-versions`, o passo B do formato: as versões moram no
+  documento). Passo A ou bloco de aula = oficina comum. Testes ligam/restauram o `grava`.
+- **Régua (CSS no fim do `molda.css`):** toque 52, itens de lista 44 (`--mld-fx-item`), raio 16,
+  degrau 4, barra 76, trilho 104, coluna 332. Os tokens `--fx-*` do host vencem.
+- **Barra:** a da Faísca com `tools` (Plano, Versões, Apoios) e `finish` (Conferir no lugar do
+  "Pronto!"); Desfazer/Refazer; "Como fazer" = `hostChrome.askHelp`.
+- **Mesa:** as casas da mesa presa (`casasDaMesaPresa`, letra pela coluna x, número pela fileira
+  z), alturas em blocos (`SCENE_STACK_STEP`). ⚠️ A mesa CRESCE uma volta quando uma peça encosta
+  na borda (`turntableTable`, a mesma do Explorador): os nomes das casas mudam junto (tocar "A1" na
+  mesa de 5 diz "B2" na de 7). O mapa do Mover e as frases usam sempre a mesa de agora.
+- **Mexer | Olhar e vistas:** as vistas (Mesa, Frente, Lado, Cima) valem nos dois modos; Mesa =
+  `setTurntableStop(parada)`, Frente/Lado/Cima = `setView` com a mesa presa (a lógica do
+  Explorador). Olhar trava as peças (`transform.begin` = false, a coluna `inert`, o trilho explica
+  com `aria-disabled`) e a mesa continua PRESA, com as casas: "Girar a mesa" (Olhar + Mesa) anda
+  de parada em parada (0 a 3). ⚠️ NUNCA `setTurntableStop(null)` no Construtor (o giro livre tirava
+  a mesa e as casas; decisão de 17/12/2026). Mexer volta para a parada 0. O palco no Construtor
+  sempre embrulha o canvas em `.mld-fx-stage__duas` (ligar as "2 vistas" não remonta o WebGL).
+- **2 vistas:** `ConstrutorMapa2D` ao lado do 3D, ao vivo (`construtorDesenho`, pelos limites de
+  verdade): de Cima com as casas; com o 3D de Cima, de Frente com a altura em blocos.
+- **Peças:** sete no trilho (`CONSTRUTOR_PIECES`, cores do canvas), nome de fábrica "Bloco 1"
+  (`nomeDaPecaNova`) e o campo do nome já aberto (`renameSceneNode`). Tocar escolhe; "Só o pilar"
+  ou "O grupo X" quando a peça está num grupo (a oficina escolhe o GRUPO e a peça fica lembrada).
+  Grupo: "Começar um grupo" (`groupSceneNodes`), "Pôr no grupo X" (`reparentSceneNodes`, o primeiro
+  grupo de cima), "Tirar do grupo" (grupo vazio sai no mesmo comando).
+- **Jeitos:** Mover = mapa de botões de 44 (`construtorMoverDelta`: o canto de menor coordenada
+  vai para a casa, preso na mesa, e `settleSceneNodes`); Tamanho = por lado em meios blocos
+  (`stretchSceneNodes`, ponta menor parada; recusa abaixo de meio bloco, acima da mesa e com a peça
+  virada ⅛) e Tudo ×2/÷2 (`scaleSceneNodesOnBase` + volta para dentro da mesa; ÷2 recusa o que
+  fica menor que meio bloco, ×2 o que passa da mesa); Girar = ¼ e ⅛ em Y (`adjustScene`), reta de
+  novo = encaixe do canto na linha de casa (`construtorAlinhada`, o telhado nasce com 45°), Deitar/
+  Levantar (X ±90, como o Explorador) e a setinha da frente; Cor = 8 cores.
+- **Prever** (Apoios, ligado ao abrir): antes de ¼/⅛ ("quais casas vai ocupar", das casas de antes
+  e de depois, calculadas aplicando o comando no documento atual) e antes do ×2 ("cabe na mesa?").
+  Puro: `construtorPrevisaoGiro/Dobro` e `construtorRespostaDaPrevisao`. A pergunta sai quando a
+  escolha (pelos ids), o modo ou o jeito mudam.
+- **Boneco, Medir e setinha:** `SceneViewport.setReferenceGuide` (`viewport/SceneReferenceGuide.ts`,
+  opcional na porta): o boneco (2 blocos numa casa, `construtorBoneco`: sobe no que está dentro da
+  casa; no chão, "passa raspando"/"com folga" pela peça logo acima), a linha do Medir
+  (`construtorMedida`, casas vazias em x/z) e a setinha amarela da frente (`construtorFrente`, só no
+  Girar). Fora do toque (não está no `resource.root`), da foto (`photograph`) e do GLB; NUNCA no
+  documento. O boneco é escolhido ao ligar (e pela linha dele em Partes) e anda pelo mesmo mapa.
+- **Partes:** grupos, nomes, olho (`hidden`) e cadeado (`locked`) por `setSceneNodeFlag`; peça
+  travada recusa com frase (`construtorTravada`, também por grupo travado).
+- **Plano:** `MoldaHostAdapter.planParts` (as partes da missão do Pensa; o member-shell manda) ou a
+  lista que a criança escreve; Fazer/Fazendo/Feito em `localStorage` `sz:molda:plano:<id>`.
+- **Versões:** `scene/sceneVersions.ts` (`saveSceneVersion`/`restoreSceneVersion`, do formato) num
+  `run` cada; "N de 12"; passou de 12, sai a mais antiga (regra do núcleo). Na mesma carta, "Fazer
+  imagem para mostrar" (`captureImage` → PNG baixado) e "Baixar arquivo" (o `.molda.json` do
+  `backup`). Trazer arquivo continua do responsável.
+- **Conferir** (`construtorConferir`, automático): nada flutuando (`sceneRestingPlace`), olhou de
+  Frente/Lado/Cima, nenhum nome de fábrica (`nomeDeFabrica`), comparou com o boneco (ligou nesta
+  sessão) e versão guardada hoje.
+- **Frases:** dizem o nome que a criança deu, com o artigo pelo nome (`artigoDoNome`: listas e o
+  fim da palavra). Frase com texto da criança (`phrase.own`) NUNCA vai para a voz da plataforma
+  (`renderPlatformListen`): o Zappy usa a voz do aparelho nela.
+- **Galeria:** com o passo B, no Construtor sai só o "Importar projeto"; o "Baixar tudo" fica.
+- **Testes:** `faisca/ConstrutorSceneWorkshop.test.tsx` (gate, barra sem Pintar/Animar, nome,
+  Olhar com a mesa presa nas paradas + travas, vistas, mapa e crescimento da mesa, tamanho e ×2 com Prever, giros e
+  encaixe, grupo/olho/cadeado, boneco/Medir no probe, 2 vistas, versões e imagem, Plano, Conferir,
+  Ouvir), `faisca/construtorScene.test.ts` (puro), `viewport/SceneReferenceGuide.test.ts` e
+  `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra `referenceGuide` e
+  `captures`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

@@ -1,16 +1,16 @@
 import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
 import type { JSX, ReactNode } from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button, cn, Modal } from '#ui'
-import { speak, speechAvailable } from '../../core/deviceSpeech'
-import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
+import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
+import { CENA_ZAPPY_POSES, cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
 import {
   CENA_COLUMNS,
   CENA_DEFAULT_SCENE,
   CENA_ROWS,
-  CENA_STARTER_ACTOR,
   CENA_STARTER_CELL,
 } from '../../official-extensions/cena-viva/stageGrid'
+import { useStudioHostChrome } from '../../studio/host-chrome'
 import {
   CENA_VIVA_START_CHOICES,
   CENA_VIVA_START_FAILURE,
@@ -68,12 +68,28 @@ export function CenaVivaStartDialog({
       const kind: Failure = isStudioCreationRefusal(error) ? 'refused' : 'unavailable'
       setFailure(kind)
       // Dita também (quem ainda não lê); se o aparelho recusar a voz fora do toque, o "Ouvir" fala.
-      speak(CENA_VIVA_START_FAILURE[kind])
+      speak(CENA_VIVA_START_FAILURE[kind], { fixa: true })
     } finally {
       busy.current = false
       setCreating(null)
     }
   }
+
+  // A Faísca (galeria do Estúdio da Faísca, 18/12/2026, quadro 3 do canvas): a mesma escolha, no
+  // desenho das páginas da Faísca (blocos de cor com degrau, "Ouvir" em cada escolha, "Voltar"
+  // grande). Os nomes, as falas e os `data-sz-start` são os mesmos.
+  if (faisca)
+    return (
+      <FaiscaStartWindow
+        creating={creating}
+        failure={failure}
+        onClose={() => {
+          if (!busy.current) onClose()
+        }}
+        onPick={(palco) => void pick(palco)}
+        onOther={onOther}
+      />
+    )
 
   return (
     <Modal
@@ -128,23 +144,186 @@ export function CenaVivaStartDialog({
   )
 }
 
+/**
+ * A escolha do palco na Faísca: a caixa da galeria da Faísca (`sz-fx-janela`), com os blocos `fx-bloco`
+ * na cor do Estúdio e a figura de sempre. Sem dica escrita (a Faísca ouve).
+ */
+function FaiscaStartWindow({
+  creating,
+  failure,
+  onClose,
+  onPick,
+  onOther,
+}: {
+  creating: '2d' | '3d' | null
+  failure: Failure | null
+  onClose: () => void
+  onPick: (palco: '2d' | '3d') => void
+  onOther: (() => void) | undefined
+}): JSX.Element {
+  const box = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    box.current?.querySelector<HTMLButtonElement>('[data-sz-start]')?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+  const choices = [
+    ...CENA_VIVA_START_CHOICES.map((choice) => ({
+      name: `cena-viva-${choice.palco}`,
+      title: choice.title,
+      speech: choice.speech,
+      figure: choice.palco === '2d' ? <StageFigure /> : <TableFigure />,
+      pending: creating === choice.palco,
+      onPick: () => onPick(choice.palco),
+      branco: false,
+    })),
+    ...(onOther
+      ? [
+          {
+            name: 'cena-viva-outro',
+            title: CENA_VIVA_START_OTHER.title,
+            speech: CENA_VIVA_START_OTHER.speech,
+            figure: <OtherFigure />,
+            pending: false,
+            onPick: onOther,
+            branco: true,
+          },
+        ]
+      : []),
+  ]
+  return (
+    <div className="sz-fx-janela" data-sz-faisca-start="">
+      <div
+        ref={box}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sz-fx-start-title"
+        className="sz-fx-janela__caixa"
+      >
+        <header className="sz-fx-cabecalho">
+          <h2 id="sz-fx-start-title" className="sz-fx-janela__titulo sz-fx-display">
+            {CENA_VIVA_START_QUESTION}
+          </h2>
+          <ListenButton label="Ouvir" speech={CENA_VIVA_START_QUESTION} faisca wide />
+        </header>
+        {failure ? (
+          <div role="alert" className="sz-fx-recado">
+            <span className="min-w-0 flex-1">{CENA_VIVA_START_FAILURE[failure]}</span>
+            <ListenButton label="Ouvir o aviso" speech={CENA_VIVA_START_FAILURE[failure]} faisca />
+          </div>
+        ) : null}
+        <div
+          className={cn('grid gap-5', choices.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}
+          aria-busy={creating !== null || undefined}
+        >
+          {choices.map((choice) => (
+            <div key={choice.name} className="relative flex flex-col">
+              <button
+                type="button"
+                data-sz-start={choice.name}
+                disabled={creating !== null}
+                onClick={choice.onPick}
+                className={cn(
+                  'fx-bloco sz-fx-comeco min-h-0 flex-1 disabled:cursor-not-allowed',
+                  choice.branco && 'sz-fx-comeco--branco',
+                )}
+              >
+                <span className="block p-3.5 pb-0">
+                  <span className="block overflow-hidden rounded-[1.25rem] bg-white">
+                    {choice.figure}
+                  </span>
+                </span>
+                <span className="sz-fx-comeco__texto pr-20">
+                  <span className="sz-fx-comeco__titulo sz-fx-display">
+                    {choice.pending ? 'Criando…' : choice.title}
+                  </span>
+                </span>
+              </button>
+              <span className="absolute right-4 bottom-5">
+                <ListenButton label={`Ouvir: ${choice.title}`} speech={choice.speech} faisca />
+              </span>
+            </div>
+          ))}
+        </div>
+        <div>
+          <button
+            type="button"
+            className="fx-botao fx-botao--branco"
+            disabled={creating !== null}
+            onClick={onClose}
+          >
+            Voltar
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /** "Ouvir": fala dentro do toque (sempre funciona, também no iOS). Sem voz no aparelho, some. */
 function ListenButton({
   label,
   speech,
   inline = false,
+  faisca = false,
+  wide = false,
 }: {
   label: string
   speech: string
   inline?: boolean
+  /** O "Ouvir" da Faísca: o do host (a voz do Zappy) ou a pílula branca `fx-ouvir`. */
+  faisca?: boolean
+  /** Com a palavra "Ouvir" (o do título); sem ela, só o ícone redondo. */
+  wide?: boolean
 }): JSX.Element | null {
+  const host = useStudioHostChrome()
+  if (faisca) {
+    const pele = `fx-ouvir sz-fx-ouvir${wide ? '' : ' sz-fx-ouvir--compacto'}`
+    if (host?.listen)
+      return (
+        <>{host.listen({ textos: [speech], rotulo: label, compacto: !wide, className: pele })}</>
+      )
+    if (!speechAvailable()) return null
+    return (
+      <button
+        type="button"
+        aria-label={label}
+        className={pele}
+        onClick={() => {
+          primeSpeech()
+          speak(speech, { fixa: true })
+        }}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M11 5 6 9H2v6h4l5 4V5z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        </svg>
+        {wide ? <span>Ouvir</span> : null}
+      </button>
+    )
+  }
   if (!speechAvailable()) return null
   return (
     <button
       type="button"
       aria-label={label}
       title="Ouvir"
-      onClick={() => speak(speech)}
+      onClick={() => speak(speech, { fixa: true })}
       className={cn(
         'grid size-11 shrink-0 place-items-center rounded-full border-2 border-sz-border bg-sz-bg text-xl hover:border-sz-accent focus-visible:outline-2 focus-visible:outline-sz-focus',
         !inline && 'absolute top-2 right-2',
@@ -194,10 +373,12 @@ function StartCard({
   )
 }
 
-/** O palco 2D: a praia com o gato na casa onde ele começa (`CENA_STARTER_CELL`, das 6 × 4). */
-function StageFigure(): JSX.Element {
+/** O Zappy, que já está em cena numa criação nova (`cena-viva/zappy.ts`). */
+const ZAPPY = svgDataUrl(CENA_ZAPPY_POSES[0])
+
+/** O palco 2D: a praia com o Zappy na casa onde ele começa (`CENA_STARTER_CELL`, das 6 × 4). */
+export function StageFigure(): JSX.Element {
   const scene = cenaReadyArt(CENA_DEFAULT_SCENE)
-  const actor = cenaReadyArt(CENA_STARTER_ACTOR)
   return (
     <span
       aria-hidden="true"
@@ -206,24 +387,21 @@ function StageFigure(): JSX.Element {
       {scene ? (
         <img src={svgDataUrl(scene.svg)} alt="" className="absolute inset-0 size-full" />
       ) : null}
-      {actor ? (
-        <img
-          src={svgDataUrl(actor.svg)}
-          alt=""
-          className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2"
-          style={{
-            left: `${((CENA_STARTER_CELL.coluna + 0.5) / CENA_COLUMNS) * 100}%`,
-            top: `${((CENA_STARTER_CELL.linha + 0.5) / CENA_ROWS) * 100}%`,
-          }}
-        />
-      ) : null}
+      <img
+        src={ZAPPY}
+        alt=""
+        className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2"
+        style={{
+          left: `${((CENA_STARTER_CELL.coluna + 0.5) / CENA_COLUMNS) * 100}%`,
+          top: `${((CENA_STARTER_CELL.linha + 0.5) / CENA_ROWS) * 100}%`,
+        }}
+      />
     </span>
   )
 }
 
-/** A mesa 3D: as mesmas 6 × 4 casas vistas de cima e de lado, com o gato em pé. */
-function TableFigure(): JSX.Element {
-  const actor = cenaReadyArt(CENA_STARTER_ACTOR)
+/** A mesa 3D: as mesmas 6 × 4 casas vistas de cima e de lado, com o Zappy em pé. */
+export function TableFigure(): JSX.Element {
   // Casa (coluna, linha) → ponto no desenho isométrico da mesa.
   const at = (column: number, row: number) => ({
     x: 100 + (column - row) * 18,
@@ -239,7 +417,7 @@ function TableFigure(): JSX.Element {
     lines.push({ from: at(column, 0), to: at(column, CENA_ROWS) })
   for (let row = 1; row < CENA_ROWS; row++)
     lines.push({ from: at(0, row), to: at(CENA_COLUMNS, row) })
-  const cat = at(CENA_STARTER_CELL.coluna + 0.5, CENA_STARTER_CELL.linha + 0.5)
+  const zappy = at(CENA_STARTER_CELL.coluna + 0.5, CENA_STARTER_CELL.linha + 0.5)
   return (
     <svg
       viewBox="0 0 236 120"
@@ -267,9 +445,7 @@ function TableFigure(): JSX.Element {
           strokeDasharray="3 3"
         />
       ))}
-      {actor ? (
-        <image href={svgDataUrl(actor.svg)} x={cat.x - 15} y={cat.y - 28} width="30" height="30" />
-      ) : null}
+      <image href={ZAPPY} x={zappy.x - 17} y={zappy.y - 32} width="34" height="34" />
     </svg>
   )
 }

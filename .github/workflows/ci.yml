@@ -832,6 +832,9 @@ jobs:
       - name: Verificar tipos do promotor operacional Python
         run: bun run --cwd packages/studio-runtime typecheck:promoter
 
+      - name: Verificar tipos da publicação e qualificação do runtime
+        run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio-runtime/tsconfig.release.json
+
       - name: Conferir declarações portáteis da conversão Pro
         run: bun run --cwd packages/studio check:pro-runtime-declarations
 
@@ -918,7 +921,8 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: arquipelago_test
         ports:
-          - 55432:5432
+          # O Docker escolhe uma porta livre no executor deste job.
+          - 5432/tcp
         # Banco descartável: fsync em disco do runner variou além do hook de 5 s.
         # tmpfs mantém Postgres/migrations/transações e o timeout original; não é produção.
         options: >-
@@ -947,12 +951,12 @@ jobs:
         working-directory: packages/arquipelago-api
         run: bun test tests/db
         env:
-          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Cliente e recuperação com API e banco
         working-directory: packages/arquipelago
         run: bun test tests
         env:
-          ARQUIPELAGO_TEMPO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+          ARQUIPELAGO_TEMPO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Tipos e build independente do jogo
         run: |
           bun run --cwd packages/arquipelago-contracts typecheck
@@ -1270,8 +1274,15 @@ jobs:
           for prova in bilhete minha-familia-escola escola-do-filho familia-so-escola conta-escola; do
             node "packages/familia/tests/${prova}-browser.mjs"
           done
+      - name: Convite de sete dias e cadastro do primeiro perfil (Família)
+        run: node packages/familia/tests/semana-em-familia-browser.mjs
       - name: Dupla de irmãos na Minha família (Família)
         run: node packages/familia/tests/pairs-browser.mjs
+      - name: Mesa da família, as telas comparadas às pranchas (Família)
+        run: |
+          for prova in moldura inicio familia crianca cursos aprender criar comunidade recados ajuda conta entrada estados; do
+            node "packages/familia/tests/mesa-${prova}-browser.mjs"
+          done
       - name: Telas da gestão do app Escola (A2, G1 a G12)
         run: |
           for prova in convite passos unidade so-professores contrato equipe turmas importar alunos impressos tablets relatorios; do
@@ -1351,13 +1362,15 @@ jobs:
     needs: [multiplayer-kernel]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # 166 cases in shard 3 plus compiler/browser setup exceeded 30m on 01/12.
-    # Keep per-test deadlines and the full three-shard suite unchanged.
+    # Run 48950853543 reached only 191/201 cases in shard 2 before its 40m budget.
+    # Distribute the complete suite across four isolated runners, keeping one browser worker
+    # per runner and the existing test/step deadlines and assertions.
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
+        shardCount: [4]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1421,9 +1434,16 @@ jobs:
         working-directory: packages/studio
         run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
 
-      - name: E2E Chromium completo (shard ${{ matrix.shard }}/3)
+      - name: Compilar Estúdio antes da prontidão do navegador
         working-directory: packages/studio
-        run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/3
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
+      - name: E2E Chromium completo (shard ${{ matrix.shard }}/${{ matrix.shardCount }})
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+        run: bunx playwright test --project=chromium --shard=${{ matrix.shard }}/${{ matrix.shardCount }}
 
       - name: Pinta e Studio — jogar, reabrir e atualizar a publicação
         if: matrix.shard == 1
@@ -1484,8 +1504,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps firefox
 
+      - name: Compilar Estúdio antes da prontidão do navegador
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E de segurança no Firefox (shard ${{ matrix.shard }}/2)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: bunx playwright test --project=firefox --grep-invert @webgl --shard=${{ matrix.shard }}/2
 
       - name: Publicar diagnóstico Playwright
@@ -1548,8 +1575,15 @@ jobs:
       - name: GL por software e tela virtual para o WebGL do Firefox
         run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
 
+      - name: Compilar Estúdio antes da prontidão do navegador
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E com WebGL no Firefox (com janela, sob o xvfb)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --project=firefox --grep @webgl --headed
 
       - name: Publicar diagnóstico Playwright
@@ -1597,8 +1631,15 @@ jobs:
         working-directory: packages/studio
         run: bunx playwright install --with-deps webkit
 
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        run: node scripts/serve-e2e.ts --build-only
+
       - name: E2E da gravação de saída no WebKit (shard ${{ matrix.shard }}/4)
         working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
         run: bunx playwright test --project=webkit --shard=${{ matrix.shard }}/4
 
       - name: Publicar diagnóstico Playwright

@@ -8,6 +8,7 @@ import {
 } from '../../../../server/family-order/account-http'
 import {
   familyAccountCourseCredit,
+  familyAccountExtra,
   familyAccountLibrary,
   familyAccountSubscribe,
   familyRecurringRiders,
@@ -30,6 +31,7 @@ export const POST: APIRoute = ({ request, params }) => {
       withdrawals: familyWorkshopWithdrawals(getDb(), gateway, {
         enabled: env.FAMILY_COMMERCE_ENABLED,
       }),
+      extra: familyAccountExtra(getDb(), gateway, log, { enabled: env.FAMILY_COMMERCE_ENABLED }),
     }),
   })
 }

@@ -176,7 +176,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
     regularize = false,
     invite = false,
     restrictedEducation = true,
-    { validitySeconds = 3600 }: { validitySeconds?: number } = {},
+    { validitySeconds = 3600, adults = false }: { validitySeconds?: number; adults?: boolean } = {},
   ) {
     const actor = await user('admin'),
       repository = new DrizzleGuardianshipPolicyRepository(db().db, () => now, randomUUID)
@@ -212,7 +212,9 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       policyVersion: randomUUID(),
       rules: {
         methods: ['declared_age', 'manual_age_review'],
-        allowedAgeBands: ['under_13', '13_to_15', '16_to_17'],
+        allowedAgeBands: adults
+          ? ['under_13', '13_to_15', '16_to_17', 'adult']
+          : ['under_13', '13_to_15', '16_to_17'],
         maxValiditySeconds: 3600,
         onInconclusive: restrictedEducation ? 'restricted_education' : 'deny',
         rationale: 'Regra educacional sintética exclusiva deste banco descartável.',
@@ -251,7 +253,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
         createdAt: now,
       })
   }
-  async function home(document: GuardianshipPolicyDocument) {
+  async function home(document: GuardianshipPolicyDocument, birthDate = '2017-01-02') {
     const age = agePolicies.get(document.id),
       method = age?.methods.find((method) => method.kind === 'declared_age')
     if (!age || !method) throw new Error('Política etária não preparada.')
@@ -279,7 +281,7 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       familyId,
       expectedFamilyVersion: family.version,
       source: { kind: 'purchase', id: randomUUID(), version: 3 },
-      child: { name: 'Criança Sintética', publicNickname: 'Criador', birthDate: '2017-01-02' },
+      child: { name: 'Criança Sintética', publicNickname: 'Criador', birthDate },
       declaration: {
         policyId: document.id,
         policyVersion: document.policyVersion,
@@ -312,10 +314,10 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
   async function admission(
     regularize = false,
     invite = false,
-    policyOptions: { validitySeconds?: number } = {},
+    policyOptions: { validitySeconds?: number; adults?: boolean; birthDate?: string } = {},
   ) {
     const p = await published(regularize, invite, true, policyOptions),
-      h = await home(p.document),
+      h = await home(p.document, policyOptions.birthDate),
       prepared = await h.repository.prepare(h.actor, h.command)
     let time = now.getTime(),
       reserveFailure = false,
@@ -1881,6 +1883,27 @@ describe.skipIf(!configuredUrl)('preparação familiar canônica no PostgreSQL r
       'PARENT_REAUTH_REQUIRED',
     )
     expect(await intent(prepared.profileId)).toBeDefined()
+  })
+
+  test('Realizador exige cobertura da idade antes de criar perfil ou reservar vaga', async () => {
+    const p = await published()
+    const h = await home(p.document)
+    const child = { ...h.command.child, birthDate: '2008-11-30' }
+    expect(await code(() => h.repository.prepare(h.actor, { ...h.command, child }))).toBe(
+      'PROFILE_AGE_NOT_COVERED',
+    )
+    expect(
+      await db().db.select().from(profiles).where(eq(profiles.familyId, h.command.familyId)),
+    ).toHaveLength(0)
+    const covered = await admission(false, false, { adults: true, birthDate: child.birthDate })
+    expect(await covered.next()).toBe(true)
+    expect((await covered.currentAttempt()).state).toBe('admitted')
+    const [profile] = await db()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, covered.prepared.profileId))
+    expect(profile?.birthDate).toBe(child.birthDate)
+    expect(profile?.admissionState).toBe('ready')
   })
 
   test('cadastro inválido ou flags de consentimento injetadas não deixam efeitos parciais', async () => {

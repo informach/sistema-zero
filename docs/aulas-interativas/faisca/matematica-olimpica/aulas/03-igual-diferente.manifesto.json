@@ -11,6 +11,69 @@
     {
       "key": "video-3-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 03-igual-diferente.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: cinco e três. Passar uma do grupo maior para o menor deixa quatro em cada grupo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um prato tem cinco, o outro tem três. Passe morango para deixar os dois iguais.",
+                "hints": [
+                  "Leve um morango do prato que tem mais para o que tem menos.",
+                  "Toque num morango e depois no outro prato."
+                ],
+                "config": {
+                  "mechanic": "aula_iguais",
+                  "momento": 1,
+                  "pratos": [5, 3]
+                },
+                "solution": {
+                  "mechanic": "aula_iguais",
+                  "cada": 4,
+                  "explanation": "Passou uma: quatro e quatro. Os pares conferem!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: uma peça saiu daqui e chegou ali. Depois conferimos fazendo pares.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Sete e cinco. Deixe os dois pratos iguais.",
+                "hints": [
+                  "Quantos passar? Passe um e confira os dois pratos.",
+                  "Um prato perde e o outro ganha: passe só um."
+                ],
+                "config": {
+                  "mechanic": "aula_iguais",
+                  "momento": 2,
+                  "pratos": [7, 5]
+                },
+                "solution": {
+                  "mechanic": "aula_iguais",
+                  "cada": 6,
+                  "explanation": "Seis e seis: todos têm par. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +103,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-3-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]

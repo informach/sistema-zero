@@ -11,6 +11,72 @@
     {
       "key": "video-9-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 09-tempo.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: primeiro plantar a semente, depois regar, e por último o broto sai da terra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Coloque na ordem: o que acontece primeiro?",
+                "hints": [
+                  "O que acontece primeiro: plantar a semente ou o broto aparecer?",
+                  "Toque numa figura e depois num lugar: primeiro, depois, por último."
+                ],
+                "config": {
+                  "mechanic": "aula_semente",
+                  "momento": 1,
+                  "figuras": ["broto", "plantar", "regar"]
+                },
+                "solution": {
+                  "mechanic": "aula_semente",
+                  "ordem": ["plantar", "regar", "broto"],
+                  "explanation": "Isso! Primeiro plantar, depois regar, por último o broto."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: para saber quantos dias passaram, a gente marca os dias.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A semente foi plantada no dia um. O broto saiu no dia quatro. Marque os dias que passaram até o broto.",
+                "hints": [
+                  "Comece no dia depois de plantar. Marque até o dia do broto.",
+                  "O dia de plantar é o começo: ele ainda não passou."
+                ],
+                "config": {
+                  "mechanic": "aula_semente",
+                  "momento": 2,
+                  "dias": 7,
+                  "plantio": 1,
+                  "broto": 4,
+                  "opcoes": [2, 3, 4]
+                },
+                "solution": {
+                  "mechanic": "aula_semente",
+                  "dias": 3,
+                  "explanation": "Três dias passaram até o broto. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +106,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-9-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]

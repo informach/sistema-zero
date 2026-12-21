@@ -1,5 +1,442 @@
 # CLAUDE.md — @sistemazero/members
 
+## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026, galerias da Faísca, migration 0345)
+
+As regras dos jogos do Estúdio e dos desenhos do Pinta (seções abaixo) valem também para os modelos
+do Molda e as ideias do Pensa: o "Tirar daqui" guarda por 30 dias, o responsável traz de volta e o
+nome novo espera a criança.
+- **0345 (`0345_creation_marks_molda_pensa`, gerada):** o CHECK `studio_game_marks_tool_check` passa
+  a `studio|pinta|molda|pensa` e o `studio_game_marks_name_check` aceita o nome novo até 120
+  (`STUDIO_GAME_MARK_NAME_MAX` do core, o teto do Pensa; cada ferramenta corta pela própria régua
+  antes de gravar).
+- **Serviço:** `GuardianStudioGamesService` ganhou a tabela `TOOL_RULES` (a régua do nome e o aviso
+  "Traga ... de volta antes de mudar o nome." por ferramenta): Molda com `moldaModelName` (a régua
+  do Pinta, até 48), Pensa com `pensaIdeaName` (o título como foi escrito, até 120).
+- **Molda:** igual ao Pinta (`new DrizzleStudioGameMarksRepository(db, clock, 'molda')`, o leitor das
+  criações com `tool: 'molda'`). Rotas: criança `GET /members/molda-model-marks`, `POST
+  .../removed`, `POST .../:markId/resolve`; responsável `GET
+  /members/parents/children/:profileId/molda-models`, `POST .../:gameId/restore`, `PUT|DELETE
+  .../:gameId/name`.
+- **Pensa:** as ideias moram em `pensa_boards`, fora das criações. `DrizzlePensaIdeasGuardianReader`
+  (`pensa-ideas-guardian.reader.ts`, implementa `GuardianPensaIdeasReader`) lê os quadros vivos do
+  perfil na GERAÇÃO ATUAL (`subject_generation` = `creation_subject_generations.auth_created_at`
+  formatado em microssegundos, a mesma que a sessão da criança usa; sem a âncora, lista vazia), em
+  transação só de leitura e com o `openLearnerProfile` das criações (cercado ou excluído = 404).
+  `GuardianReadableTool` ganhou `pensa`. Rotas: criança `/members/pensa-idea-marks` (+ `/removed`,
+  `/:markId/resolve`); responsável `/members/parents/children/:profileId/pensa-ideas` (+
+  `/:gameId/restore`, `/:gameId/name` PUT|DELETE) e `GET .../pensa-ideas/:gameId/download`
+  (`GuardianPensaIdeasService`, `read_progress`, id UUID): responde
+  `GuardianPensaIdeaDownloadSchema` do core (`{profileId, id, name, updatedAt, fileName:
+  '<slug>.pensa.json', document}`), sem chave de arquivo (o Pensa não guarda arquivo). O nome novo
+  segue o fluxo das marcas: o Pensa da criança aplica e confirma `applied`.
+- **O apagar de vez do Pensa é do servidor:** o Pensa não guarda nada no aparelho, então
+  `PensaIdeaMarksService` (`application/creations/pensa-idea-marks.service.ts`, embrulha o
+  `StudioGameMarksService`), ao ler as marcas da criança, apaga as ideias tiradas há mais de 30 dias
+  pelo `PensaBoardService.delete` (na sessão dela, `ownPersonaActor`; limpa o documento e as
+  versões) e resolve as marcas como `deleted`; até 20 por leitura. Ideia que já não existe
+  (`PROJECT_GONE`) resolve; outra falha deixa a marca aberta para a próxima leitura. O
+  `PensaBoardService` agora é um só no composition-root (`pensaBoardsService`).
+- **Capa da Faísca:** `PensaBoardSaveSchema.cover?` (core). No `save`, `pensaBoardSavedLook`
+  guarda a capa em `thumb` só quando o quadro é da Faísca (`pensaFaiscaSummary` não nulo); senão a
+  miniatura desenhada de sempre.
+- Testes: os blocos novos de `tests/unit/guardian-studio-games.test.ts` (Molda, Pensa, o apagar de
+  vez e a baixa), `tests/unit/pensa-board-cover.test.ts` e o caso novo de
+  `tests/integration/guardian-creations-routes.test.ts`.
+
+## O Simulado do Realizador (19/12/2026, migration 0344)
+
+- 0344: em `activity_assessment_plans`, o CHECK da meta passa a (0, 30, 38, 45) e a coluna
+  `calculator` (on|off); `activity_assessment_share_links` (só o SHA-256 do token, o nível, o
+  primeiro nome guardado ao gerar, 30 dias, `revoked_at`) e `realizador_placements` (objetivo,
+  sugestão e escolha; nunca as respostas).
+- O plano só aceita a meta 0 e a calculadora quando a revisão fixada é do Realizador
+  (`starts_with(problemFamilyKey, 'simulado-realizador:')`); o resto segue recusando (400).
+- O responsável NUNCA recebe as provas do Realizador: `report(..., 'guardian')` tira as tentativas
+  delas, e o core corta para `done` se chegar.
+- `RealizadorSummaryService` (`activity-player.composition.ts`): `GET
+  /members/activity-attempts/:id/summary` (a dona, encerrada, do Realizador), `GET|POST
+  …/share-links` (o POST responde 201 com o token uma vez; teto 5 vivos, 409
+  `SHARE_LINKS_LIMIT`), `DELETE …/share-links/:linkId` (204), `POST
+  /members/public/assessment-shares/lookup` (`{token}` no corpo; o mesmo 404 para token ruim,
+  vencido ou desfeito) e `GET|PUT /members/realizador/placement`. O resumo e o link vão sem a
+  questão explicada (`explained: null`).
+- Avaliador: `activity-interactions-v15`.
+- Testes: `tests/unit/realizador-summary.test.ts`, o plano em `activity-assessment-plan.test.ts` e
+  o bloco do Realizador em `tests/db/activity-assessment-plans.test.ts` (opt-in).
+
+## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca, migration 0343)
+
+As regras dos jogos do Estúdio (seção abaixo) valem também para os desenhos do Pinta: o "Tirar
+daqui" guarda por 30 dias, o responsável traz de volta e o nome novo espera o aparelho da criança.
+- **Mesma tabela:** `studio_game_marks.tool` (`studio|pinta`, padrão `studio`, CHECK
+  `studio_game_marks_tool_check`); o índice único aberto virou `studio_game_marks_open_tool_uq`
+  (perfil, ferramenta, item, tipo). `0343_creation_marks_tool` gerada.
+- **O repositório recebe a ferramenta no construtor** (`new DrizzleStudioGameMarksRepository(db,
+  clock, 'pinta')`) e filtra e grava por ela em TODAS as consultas; os serviços não mudaram de
+  forma: o `GuardianStudioGamesService` ganhou `tool` (lê as criações do Pinta e o nome novo passa
+  por `pintaDrawingName` do core, sem acento e com hífen, até 48).
+- **Rotas:** criança `GET /members/pinta-drawing-marks`, `POST .../removed`, `POST .../:markId/resolve`
+  (`creation-drops.routes.ts`); responsável `GET /members/parents/children/:profileId/pinta-drawings`,
+  `POST .../:gameId/restore`, `PUT|DELETE .../:gameId/name` (`guardian-progress.routes.ts`). A exclusão,
+  a purga e a junção já cobrem a tabela.
+- Teste: o bloco "os desenhos do Pinta" de `tests/unit/guardian-studio-games.test.ts`.
+
+## Os jogos do Estúdio na área do responsável (18/12/2026, galeria do Estúdio da Faísca, migration 0342)
+
+Decisões dela: o "Tirar daqui" da criança ESCONDE o jogo (uma marca), o responsável pode "Trazer
+de volta" por 30 dias (o mesmo jogo reaparece) e só depois o aparelho da criança apaga de vez; o
+nome novo que o responsável escolhe vale na próxima vez que a criança abrir o Estúdio (o aparelho
+dela renomeia como dona: o adulto nunca grava nas criações da criança).
+- **Tabela** `studio_game_marks` (0342, gerada; a 0340 e a 0341 da staging são outras): id, perfil, `item_id` (o id do projeto), `kind`
+  (`removed`, que a criança grava; `rename`, que o responsável grava), `name` (o nome quando saiu ou
+  o nome novo, até 60 no `rename`), `created_by`, datas e `resolution` (`restored`/`deleted` no
+  `removed`; `applied`/`replaced`/`canceled` no `rename`, CHECK). Uma marca ABERTA por perfil, jogo
+  e tipo (índice único parcial), gravações do perfil sob a trava `studio-game-marks:<perfil>`.
+  Contrato: `@sistemazero/core/parent-controls/guardian-studio-games`.
+- **Responsável** (`GuardianStudioGamesService`, rotas em `guardian-progress.routes.ts`):
+  `GET /members/parents/children/:profileId/studio-games` (`read_progress`: os jogos vivos do
+  Estúdio sem os tirados, com `pendingName`, e os tirados dos últimos 30 dias com `expiresAt`; o
+  leitor das criações aceita `studio` e ganhou `items(ids)` para os tirados fora dos 60 mais novos),
+  `POST …/studio-games/:gameId/restore` e `PUT|DELETE …/studio-games/:gameId/name`
+  (`manage_consents`). Trazer de volta depois dos 30 dias e mudar o nome de um tirado = 404
+  `STUDIO_GAME_MARK_NOT_FOUND`; nome vazio 400 `STUDIO_GAME_NAME_INVALID`.
+- **Criança** (`StudioGameMarksService`, em `creation-drops.routes.ts`, a mesma conferência da
+  sessão dos envios): `GET /members/studio-game-marks`, `POST /members/studio-game-marks/removed`
+  (`{itemId, name}`; repetir devolve a marca aberta; até 200 abertas, 409
+  `STUDIO_GAME_REMOVED_FULL`) e `POST /members/studio-game-marks/:markId/resolve`
+  (`{resolution: 'deleted'|'applied'}`, repetir é aceito). Quem apaga de vez e quem renomeia é o
+  aparelho (o host do Estúdio); o servidor não apaga o jogo.
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v16`; ⚠️ a chave
+  `studio_game_marks` só entra no recibo quando havia marca) e na purga (por perfil e por
+  `created_by` da conta purgada); na junção fica em S, com os jogos.
+- Testes: `tests/unit/guardian-studio-games.test.ts`, o caso novo de
+  `tests/integration/guardian-creations-routes.test.ts` e as coberturas de exclusão e junção.
+
+## O nível do adulto e o plano do dia do Simulado do Visionário (18/12/2026, migration 0341)
+
+- `activity_assessment_plans` ganhou `share_level` (done|scores|process; nulo = não escolheu) e
+  `today_sections` (1|2; nulo = a prova toda), com CHECK. Gravar `shareLevel` atualiza
+  `share_process` (= `process`); gravar `shareProcess` (Arquiteto) zera o nível. O plano do dia só
+  muda com a prova aberta (409 depois de entregar); o nível, também depois.
+- O SQL de `assessmentReports` lê os campos novos, o apoio (`estimate`, `consulted`, `skipReason`) e
+  a `estimateBand` da revisão; quem corta pelo nível é o core. Com `done`, o histórico do responsável
+  sai com `correctItems`/`recordedExplanations` nulos e a soma por habilidade do responsável
+  (`report(..., 'guardian')`) não conta a prova. A visão da própria pessoa não muda.
+- Avaliador `activity-interactions-v14`.
+- Testes: `tests/unit/activity-assessment-plan.test.ts` e o caso do Visionário em
+  `tests/db/activity-assessment-plans.test.ts`.
+
+## O plano da prova e o processo privado do Simulado do Arquiteto (18/12/2026, migration 0339)
+
+Decisão da dona: o processo da prova do Arquiteto (como a criança conferiu cada resposta, o que riscou
+e o que deixou para verificar) é dela; o responsável só vê quando ela escolhe mostrar.
+- **Tabela** `activity_assessment_plans` (0339, gerada; `when` depois da 0338): tentativa (PK, FK em
+  cascata para `activity_attempts`), perfil, `strategy` (`order|two_passes`), `goal_minutes`
+  (30/38/45), `share_process` (padrão `false`) e `updated_at`.
+- **Rotas da criança** (`activity-player.routes.ts`, a mesma conferência do player:
+  `ActivityAttemptService.readForAssessmentPlan` = dona, licença atual): `GET
+  /members/activity-attempts/:attemptId/assessment-plan` (sem linha = o padrão do core
+  `ASSESSMENT_PLAN_DEFAULT`; o suporte lê) e a ação `POST …/:attemptId/assessment-plan`
+  (`ActivityAssessmentPlanInputSchema`; a borda e a política Kids já cobrem as ações da tentativa e
+  barram a escrita do suporte). `ActivityAssessmentPlanService` +
+  `DrizzleActivityAssessmentPlansRepository` (transação: perfil vivo, tentativa `for share`, modo
+  `assessment`; estratégia e meta só com a prova aberta, `shareProcess` também depois de entregar).
+  Recusa: 409 `ACTIVITY_ASSESSMENT_PLAN_CLOSED`.
+- **Relatório do responsável:** o SQL de `assessmentReports` lê o plano e, por passo, o
+  `support.checkMethod`/`struck`, o `state.selfGrade` e os tipos do engano da revisão fixada
+  (`errorKindByChoiceId`, `misreads[].kind`). Quem esconde o processo é o core
+  (`activityAssessmentReport`): nas famílias `simulado-arquiteto:` ele é privado por padrão, mesmo
+  sem o plano gravado. O agregado do Admin soma os enganos por tipo e as autonotas, nunca o processo.
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v15`; ⚠️ a chave
+  `activity_assessment_plans` só entra no recibo quando havia plano: o `deleted` aceita 100 chaves) e
+  na purga; na junção vai com a tentativa (`MEMBERS_MERGE_ATTEMPT_DEPENDENTS`, chave a tentativa).
+- O avaliador subiu para `activity-interactions-v13` (o item c em três partes com a autonota, o
+  método e as riscadas no apoio da resposta).
+- Testes: `tests/unit/activity-assessment-plan.test.ts`, `tests/unit/profile-merge-plan.test.ts`,
+  a cobertura da exclusão e `tests/unit/activity-interaction-authoring.test.ts`.
+
+## A Proposta da parte (`brief`) nos blocos do Pinta e do Molda (18/12/2026, Visionário)
+
+`LessonBriefSchema` (`interfaces/http/dtos.ts`, estrito: `publico?`, `criterios?` 1 a 6, `pedirTeste?:
+true`, tetos de `LESSON_BRIEF_LIMITS` do core) entra como `brief: t.Optional(...)` no
+`PintaBlockSchema` E no `MoldaBlockSchema`: sem declarar, o `normalize` do Elysia apagaria o campo em
+silêncio (o `moldaLessonBlockIssue` sozinho não bastava, porque ele roda depois da borda). A régua
+inteira é o `lessonBriefIssue` do core: no `assertBlockCoherent` para o Pinta e dentro do
+`moldaLessonBlockIssue` para o Molda. `PintaBlock.brief?` no domínio; a criança recebe o bloco do
+Pinta inteiro (nenhuma projeção a mudar). ⚠️ **Deploy:** este members (com o leitor) sobe ANTES de o
+Admin gravar `brief`; um members antigo recusaria o bloco (o Molda) ou apagaria o campo (o Pinta).
+Teste: `tests/unit/lesson-brief-block.test.ts`.
+
+## A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026, Simulado do Inventor, migration 0338)
+
+O item c (a resposta explicada: texto, desenho ou fala) não se corrige sozinho: o responsável lê a
+resposta no relatório do Família e marca 10, 6, 2 ou 0.
+- **Tabela** `activity_assessment_grades` (0338, `when` 1797601489846): tentativa (FK em cascata
+  para `activity_attempts`), passo, perfil da criança, `points` (CHECK 0/2/6/10), `graded_by` (a
+  conta do responsável, só autoria) e `graded_at`; chave primária (tentativa, passo): uma nota por
+  passo, e marcar de novo troca (vale a última).
+- **Rota** `PUT /members/parents/children/:profileId/activity-assessments/:attemptId/grades/:stepId`
+  com `{points}` (`ActivityAssessmentGradeInputSchema` do core), `ActivityLearningService.grade`,
+  repositório `DrizzleActivityAssessmentGradesRepository`. Permissão **`read_progress`** (a mesma de
+  quem lê o relatório): a nota só muda o que o adulto lê, nunca o que a criança vê, faz ou recebe
+  (o que `organize_activities` e `manage_consents` governam). As conferências, na transação da
+  gravação e puras em `domain/activity-attempts/assessment-grade-rules.ts`: perfil sem cerca de
+  exclusão e não excluído; tentativa da criança (travada `for share`), encerrada, variante em modo
+  `assessment`; passo `justification` com família `…:qN:c`; última `interactive_response` da criança
+  entregue, `recorded`, não em branco, com texto, desenho ou fala. Erros:
+  `ACTIVITY_ASSESSMENT_GRADE_NOT_FOUND` (404) e `ACTIVITY_ASSESSMENT_GRADE_NOT_GRADABLE` (409).
+- **Relatório**: o SQL de `assessmentReports` lê a nota (`grade` do fato) e, nos passos
+  `justification`, a questão explicada (`explained`: o passo, `state.answer`, a CHAVE de
+  `state.drawing`/`state.voice`, `solution.sampleResponse` e `solution.rubric`). O serviço devolve
+  `ActivityGuardianLearningReportStoredSchema` (com a chave); o BFF troca a chave por link curto e o
+  navegador recebe `ActivityGuardianLearningReportSchema`. O agregado do Admin não lê nada disso.
+- **Dado da criança**: sai na exclusão do perfil (passo próprio em `eraseLearnerAttemptsOn`, regra
+  `members-learner-v14`) e na purga (por perfil e por `graded_by` da conta purgada); na junção vai
+  com a tentativa (`MEMBERS_MERGE_ATTEMPT_DEPENDENTS`, dono `profile`, chave tentativa + passo).
+- Testes: `tests/unit/activity-assessment-grades.test.ts`, `tests/unit/profile-merge-plan.test.ts`,
+  a cobertura da exclusão e `tests/db/activity-assessment-grades.test.ts` (opt-in).
+
+## A lista do Pensa com o plano e os cartões (17/12/2026, Pensa do Família, lote A, sem migration)
+
+`DrizzlePensaBoardRepository.list` lê do JSON do documento `plan` (resumido por
+`pensaBoardPlanSummary` do core: missões de agora feitas, total e a próxima; `null` sem plano) e
+`cards` (`jsonb_array_length` dos nós). Sem coluna nova: o plano mora no documento. Meus planos do
+Família lê daqui "Plano: 2 de 6 missões" e "N cartões". Teste: caso "Pensa do Família" de
+`tests/db/pensa-board.repository.test.ts` (opt-in).
+
+## Criações na área do responsável (16/12/2026, migration 0337)
+
+Decisão da dona: o responsável vê e baixa as criações do Pinta e do Molda da criança, publicadas ou
+não (a regra "nenhum adulto lê antes de publicar" vale só para o Mural), e manda arquivos para ela
+sem gravar nas criações dela.
+- **Leitura** (`GuardianCreationsService`, `application/guardians/guardian-creations.service.ts`;
+  `read_progress` pelo `authorizeGuardianAction` + `captureGuardianActionWindow`):
+  `GET /members/parents/children/:profileId/creations/:tool` (`pinta|molda`, até 60, das mais novas;
+  id, nome, tipo, data, bytes, formato, miniatura só quando é data URL de imagem) e
+  `GET …/creations/:tool/:creationId/download` (só a CHAVE do blob, que o BFF troca por link curto;
+  criação em partes = 409 `GUARDIAN_CREATION_UNSUPPORTED`). Leitor
+  `DrizzleGuardianCreationsReader` (`guardian-creations.repository.ts`): transação REPEATABLE READ
+  só de leitura, perfil cercado (`learner_profile_erasure_fences`), com `deleted_at` canônico ou
+  com as criações fechadas (`subjectClosedSql`) = 404, e a fonte pela régua viva
+  (`subjectCreationReadSelection`: V1 em `legacy`/`frozen`, canônico em `canonical`). Lê direto a
+  tabela das criações (vivas, confirmadas, `audience='kids'`, sem a biblioteca de paletas): nunca
+  passa pelo `CreationSqlStore` (o Pinta causal recusaria a leitura individual) e nunca grava. O
+  `storage_ref` do Pinta causal é o selo do desenho inteiro (gzip do `.pinta.json`).
+- **Envios** (`guardian_creation_drops`, 0337 gerada): id, perfil, ferramenta, `object_key` (CHECK:
+  `creations/<perfil>/envios-do-responsavel/<ferramenta>/<id>`, `guardianCreationDropKey` do core),
+  nome (1..120), tamanho (Pinta ≤ 32 MB, Molda ≤ 64 MB), `pending|imported|canceled`, `created_by`
+  (o responsável), datas. Rotas do responsável (`manage_consents`, a permissão das chaves dos pais):
+  `GET|POST …/creations/:tool/drops` (a lista com `remaining`; o POST registra DEPOIS de o BFF
+  guardar o arquivo, chave conferida, até `GUARDIAN_CREATION_DROPS_PENDING_MAX` = 10 pendentes por
+  perfil sob trava, 409 `GUARDIAN_CREATION_DROPS_FULL`) e `DELETE …/drops/:dropId` (devolve a chave
+  para o BFF apagar). Lado da criança (`creation-drops.routes.ts`, `CreationDropsService`; só o
+  perfil na própria sessão, como as exportações, com `createLearningStorageRequest`):
+  `GET /members/creation-drops?tool=` (com as chaves, para o BFF assinar) e
+  `POST /members/creation-drops/:dropId/ack` (a primeira devolve a chave, a repetida `key: null`).
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v13`; o arquivo com a pasta
+  `creations/<perfil>/`) e na purga (por perfil e por `created_by` da conta purgada); na junção fica
+  em S (o arquivo está na pasta dele).
+- **Folha do Pinta:** `parent_controls.pinta_paper_size` (`pequena|media|grande`, padrão `media`,
+  CHECK), no GET/PUT das chaves e no `/gamification/me` (`parentControls`).
+- Testes: `tests/unit/guardian-creations.test.ts`, `tests/integration/guardian-creations-routes.test.ts`,
+  `tests/db/guardian-creations.test.ts` (opt-in) e as coberturas de exclusão e junção.
+
+## Recados: cancelar o pedido entregue, prévia, aula e vagas (16/12/2026, Mesa da família, lote 6, sem migration)
+
+- **Cancelar o pedido já entregue:** `POST /members/parents/children/:profileId/conversations/
+  :conversationId/withdraw` `{expected: {lastMessageSequence, workflowStatus}}`
+  (`GuardianHelpService.withdraw`, `SupportRoutingRepository.withdrawConversation`). Pede
+  `communicate` no Auth; conversa de outra criança = 404; `expected` diferente do guardado = 409
+  `HELP_VERSION_CONFLICT`; só cancela `waiting_teacher`, com rota e sem resposta da equipe (senão
+  409 `HELP_INVALID_STATE`). A conversa vira `resolved` (UPDATE condicional na sequência e no
+  estado: a corrida perde com 409) e grava o evento `canceled` (`actorKind: 'guardian'`, motivo
+  `guardian_withdrawn`) no ÚLTIMO pedido `delivered` da conversa: `help_route_events.request_id`
+  é NOT NULL, por isso não há evento sem pedido (os CHECKs já aceitavam `canceled` e `guardian`).
+  Perguntar de novo sobre a mesma aula REABRE a mesma conversa (o contexto é o mesmo).
+- **Lista dos recados do responsável:** cada resumo traz, opcionais, `lastMessagePreview`
+  (`left(body,140)`), `lastMessageRole`, `courseTitle`, `lessonId`, `lessonLabel` ("aula N"),
+  `lastMessageSequence` e `withdrawable` (`conversation-lesson-context.ts`, consultas uma por vez
+  na transação). "aula N" conta só as aulas publicadas, fora do arquivo, em módulo fora do
+  arquivo, pela ordem do módulo e da aula (`readLessonLabels`); aula fora do ar fica sem rótulo.
+- **Conversas do adulto:** a lista e a conversa trazem `lessonLabel` e `lessonTitle` quando a
+  conversa tem aula (`learning-conversation.repository.ts`).
+- **Vagas do perfil:** cada item da página `GET .../allocations` traz `startsAt` ("Desde").
+- **Catálogo adulto:** `lessonsCount` (aulas publicadas) também no `audience=adult`; o Kids não.
+- Testes: `tests/unit/guardian-help-withdraw.test.ts`,
+  `tests/integration/familia-mesa-lote6-catalog.test.ts` e, no Postgres (opt-in), o caso "lote 6"
+  de `tests/db/support-routing.test.ts`, `tests/db/conversation-lesson-context.test.ts` e a
+  conferência do `startsAt` em `tests/db/free-tool-reservation-policy.test.ts`.
+
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4, migration 0336)
+
+- **Colunas** em `courses` (`0336_course_presenter`, gerada; nulas, sem padrão, sem reescrever a
+  tabela): `presenter_name varchar(80)` e `presenter_photo_url text` (a mesma régua da capa:
+  `NULLABLE_URL` no DTO). Não confundir com as assinaturas do certificado.
+- **Admin:** `POST/PATCH /members/admin/courses` aceitam `presenterName` (aparado, espaços
+  juntados, vazio = `null`) e `presenterPhotoUrl`; ausente no PATCH = fica o guardado; `null`
+  apaga. O clone leva os dois. A vista do Admin sempre traz os dois (`null` sem valor).
+  ⚠️ A sincronização entre públicos e ambientes (`course-sync.ts`, `withoutDistribution`) NÃO leva
+  quem apresenta (o contrato da captura é estrito no ambiente antigo).
+- **Leituras do adulto** (só quando o curso é de público adulto ou para pais; o curso da criança
+  nunca leva): `presenterName` no catálogo, em "meus cursos" e na prévia da coleção;
+  `presenterName` + `presenterPhotoUrl` no detalhe e na prévia do conteúdo
+  (`presenterNameField`/`presenterFields` em `application/mappers/views.ts`); nas trilhas,
+  `presenterName` só no público adulto e com valor (`learner-tracks.service.ts`, lido por
+  `learner-track.reader.ts`). Na lista de certificados da própria pessoa adulta
+  (`learner-certificate.service.ts`, nunca no perfil da criança): `presenterName` e `lessonCount`
+  (aulas publicadas), em melhor esforço: a leitura que falha deixa os dois de fora.
+- Testes: `tests/integration/course-presenter.test.ts`, `tests/unit/course-presenter-views.test.ts`,
+  o caso novo de `tests/unit/learner-tracks.test.ts` e `tests/db/course-presenter.test.ts` (opt-in).
+
+## Oficinas e bibliotecas na Mesa da família (16/12/2026, Mesa da família, lote 4, sem migration)
+
+- **Oficinas:** `LiveService.catalog` põe `encounterNumber`/`encounterCount` em cada sessão (todos
+  os modos, pela `order`) e, só no modo `learner` de curso adulto com vaga ativa da própria conta,
+  `attended` (`liveSessionAttendance` do core: `true` admitida num encontro `live`/`ended`, `false`
+  com encontro encerrado sem ela, `null` antes). A sala abre 15 min antes por `LIVE_LOBBY_EARLY_MS`
+  (`live.service.ts`; o member-shell repete em `lib/live/schedule.ts`).
+- **Bibliotecas do responsável** (`/members/parents/children/:id/activity-libraries`):
+  - `access` (`included` | `standalone`) em cada biblioteca e na página de atividades. Vem da mesma
+    cobertura que decide o acesso (`GuardianCoverageService.coverage(input, { viaDigitalCatalog:
+    true })`): `included` = todo perfil coberto por um grant `digital_catalog`. A rota S2S
+    `guardian-coverage` segue sem o campo.
+  - Por atividade: `suggestedAges` (o `record.suggestedAges` da revisão, `null` sem ficha; leitor
+    `activity-catalogue.reader.ts`, só para o responsável) e `learnerProgress`
+    (`suggestionAttemptFacts` + `suggestionProgress`, a régua das sugestões: qualquer revisão e
+    qualquer origem; só no caminho de uma criança, não na dupla), lido em `inGuardianRead`.
+  - A página da criança continua sem esses campos.
+- Testes: `tests/unit/live-adult-attendance.test.ts`, `tests/db/activity-catalogue-guardian-lote4.test.ts`
+  (opt-in). O harness `tests/support/activity-player-harness.ts` ganhou `grantLibrary(..., viaCatalog)`.
+
+## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026, sem migration)
+
+- **Transcrição:** `GET /members/courses/:slug/lessons/:lessonId/transcripts[?audience=adult]`
+  (`LessonTranscriptsService`, `application/learning/lesson-transcripts.service.ts`). Abre a aula
+  pelo MESMO `execution.open` da leitura (mesmo acesso, partes travadas fora, a cópia movida do
+  adulto recusada), pega a legenda de cada vídeo (pt primeiro) e lê o VTT pelo
+  `HttpLessonCaptionsReader` (`infrastructure/gateways/lesson-captions-http.reader.ts`: só https
+  na 443, sem usuário na URL, nome de host público, todo IP resolvido fora das faixas privadas,
+  sem seguir redirecionamento, até 480 KB, UTF-8 estrito, 8 s; guardado 10 min, a falha 60 s).
+  A leitura da aula não muda (não pesa). Vídeo sem legenda ou legenda que não abre fica de fora;
+  lista vazia = sem transcrição. ⚠️ A conferência do IP e o `fetch` resolvem o nome duas vezes
+  (o rebinding de DNS segue possível); a defesa é não seguir redirecionamento e só aceitar https.
+- **Dúvida do curso:** `POST /members/courses/:slug/course-help` `{body, requestId?, spoken?}`
+  (`CourseHelpService`, no `courseExecution.help`): a conversa nos Recados com contexto `general`,
+  `metadata = {courseId, lessonId: null, title: <título do curso>}` e `helpContext` nulo; só a
+  conta adulta estudando (a equipe com acesso privilegiado, a prévia e o perfil da criança são
+  recusados; a criança usa o "Preciso de ajuda"; o suporte só leitura para antes, no BFF e na
+  borda). Com `requestId`, o id da conversa é determinístico (repetir
+  não duplica). O `section-help` não mudou.
+- Testes: `tests/unit/lesson-transcripts-course-help.test.ts`,
+  `tests/integration/lesson-transcripts-course-help-routes.test.ts` (o `buildApp` aceita
+  `courseHelp` e `lessonTranscripts`).
+
+## Onde parei e ideia para casa (Mesa da família, lote 4, 16/12/2026, migration 0335)
+
+- **Tabela nova** `adult_course_home_ideas` (0335, gerada; PK `(account_id, course_id)`, `done_at`
+  nulo = por fazer): a "Leve uma ideia para casa" da aula, UMA por curso (a prancha mostra uma por
+  curso e diz "aparece como próximo passo deste curso"); guardar de novo troca a frase e volta a
+  por fazer. O `onde_parei` continua em `adult_course_next_steps` (0331), sem coluna nem chave nova:
+  tabela à parte para não trocar a PK nem criar índice numa tabela ativa.
+- **Rotas** (só a conta adulta, a identidade própria da Minha lista; criança, prévia e suporte
+  recusados): `GET/PUT /members/courses/:slug/next-step` seguem iguais e sem `kind` falam do
+  `onde_parei` (a resposta sem `kind`/`doneAt`, o Família antigo é estrito); o `PUT` com
+  `kind: 'ideia'` grava a ideia (texto vazio apaga só ela) e responde com `kind` e `doneAt`.
+  `PATCH /members/courses/:slug/next-step/idea` `{done}` marca (a primeira data fica) e desfaz;
+  sem ideia, 404 `COURSE_IDEA_NOT_FOUND`. `GET /members/courses/next-steps` (o literal vence o
+  `:slug`) lista as duas, até 200 de cada tipo, as mais recentes primeiro, com curso, aula
+  (`lessonNumber` contado nas aulas publicadas, em ordem de módulo e aula; nulo se saiu do ar),
+  texto e `doneAt`; curso que a pessoa não enxerga some.
+- `AdultCourseNextStepService` (`list`, `markIdeaDone`), repositório com `kind` opcional
+  (`onde_parei` por padrão), `list` e `setIdeaDone`. A purga, a remoção adulta e a cobertura da
+  exclusão (`not_child`) cobrem a tabela nova.
+- Testes: `tests/unit/adult-course-next-step.service.test.ts`,
+  `tests/integration/course-next-steps-routes.test.ts` (o `buildApp` aceita `courseNextStep`) e o
+  caso "ideia para casa" de `tests/db/learning-saved-courses.test.ts` (opt-in).
+
+## Ranking e liga desligados por padrão para o adulto (16/12/2026, Mesa da família, lote 4, sem migration)
+
+- Decisão da dona: a conta adulta (Família) que NUNCA escolheu (`platform.leagueSelfOnly` ausente)
+  não aparece para os outros; `false` guardado = aparece, `true` = não aparece. A criança não muda
+  (só o `true` esconde; o padrão dela segue a faixa e as chaves dos responsáveis).
+- A regra é uma só, em `domain/ports/ranking-self-only.port.ts`: `adultLeagueVisibility`,
+  `effectiveSelfOnly` (o `DrizzleRankingSelfOnlyReader` lê só os booleanos guardados e aplica a
+  regra) e `readSelfOnly` (sem leitor ou com a leitura falhando, o adulto fica de fora; a criança,
+  como antes). "Não aparecer" = a linha fica com posição e XP, sem nome, foto, divisão nem link
+  (`anonymizeSelfOnly`); a própria pessoa sempre se vê e nunca é perguntada.
+- Onde vale: o caminho vivo `CurrentRankingService` (`/gamification/ranking` e
+  `/gamification/league/me`, dependência `selfOnly` no `current-ranking.composition.ts`; antes ele
+  não lia a preferência), os legados `GetRankingLeaderboardService`/`GetLeagueService` (o fixture
+  dos testes) e a posição no perfil público adulto (`GetPublicProfileService`, último parâmetro).
+- Leitura das preferências (`LearningPreferencesService`, `withLeagueVisibility`): para a conta
+  adulta, `platform.leagueSelfOnly` sai com o valor efetivo e vem `leagueVisibility: { selfOnly,
+  chosen }` (`LeagueVisibilitySchema` do core, opcional). O repositório continua cru (nada gravado).
+- Testes: `tests/unit/adult-ranking-default.test.ts`, `tests/unit/learning-preferences.test.ts`
+  (ajustados para a vista adulta), `tests/integration/league.test.ts` e `ranking-leaderboard.test.ts`
+  (os adultos escolhem aparecer: `rankingShownIds` do `buildApp`) e o caso adulto de
+  `tests/db/current-ranking.test.ts` (opt-in).
+
+## Recado na aprovação do pedido do Mural (Mesa da família, lote 3, 16/12/2026, migration 0334)
+
+- O recado curto do adulto (`refusal_note`, nome mantido) vale também na APROVAÇÃO: `DecisaoBody`
+  e `DecisaoPedidoMuralSchema` (core) aceitam `recado` opcional no `aprovar`. A `0334` troca o CHECK
+  `mural_requests_refusal_check` para aceitar o recado com `aprovado`, `recusado` ou `publicado`
+  (nunca `pendente`). Publicar (`publicar` do repositório) não mexe no recado: o da aprovação continua.
+- A criança lê o recado em todo pedido decidido (`vistaDoPedido`: só o `pendente` vai `null`).
+- A lista do responsável (`PedidosMuralDoResponsavelService.listar`) traz `projetoId` em cada pedido
+  e `apelidoPublico` (o apelido do Auth por `getProfileIdentities`, o mesmo que o Hub mostra como
+  autor no Mural; falha, perfil ausente ou fora do contrato = `null`, a lista segue).
+- Não há link para "Jogar antes de decidir": o projeto não publicado fica no espaço da criança e o
+  `/jogar` só serve jogo visível no Mural. Fica só o `projetoId`.
+- Testes: `tests/unit/mural-pedidos.test.ts`; Postgres real: `tests/db/mural-pedidos.test.ts`.
+
+## Quem sugeriu a atividade (16/12/2026, Mesa da família, lote 3)
+
+`ActivityGuidanceService` (sugerir, listar e retirar do responsável) põe `suggestedByName` em cada
+sugestão: o apelido público do adulto (não moderado, `getAdultPublicIdentities`) ou o primeiro nome
+da conta (`getAccountIdentities`), nunca o nome completo nem o e-mail
+(`application/activity-guidance/suggester-names.ts`). A leitura vai ao Auth DEPOIS da leitura
+autorizada e do `assertCurrent` (não gasta a janela de 2 s), com teto de 1,5 s; qualquer falha deixa
+`null` e a lista segue. A fonte é o `authGateway` do composition-root (`adultNames` no
+`createActivityPlayer`); sem ela, a vista sai como antes, sem o campo. Teste:
+`tests/unit/activity-suggester-names.test.ts`.
+
+## O que o Início do Família lê do members (Mesa da família, lote 2, 15/12/2026)
+
+- **Cursos em andamento da criança:** o resumo dos pais (`children-stats`, leitor
+  `infrastructure/persistence/drizzle/guardian-dashboard.reader.ts`) manda `courses`: os cursos
+  começados e não concluídos, os mais recentes primeiro, até 20, com `currentLesson` (concluídas + 1,
+  no máximo o total). Contrato em `ParentDashboardSchema` do core.
+- **Dias da semana do adulto:** `GetGamificationService` devolve `streak.weekDays` (segunda a
+  domingo, dia civil de São Paulo, `true` onde houve XP) para os dois públicos, em melhor esforço; o
+  Início do Família tira dele "Seu ritmo: você estudou em N dias".
+- **Próximo resumo da semana:** `GET` das preferências do resumo (`report-prefs.service.ts`) traz
+  `nextSendAt`, calculado por `nextParentReportAt` (`domain/parent-report/next-report.ts`, a mesma
+  régua do envio, `PARENT_REPORT_DOW`/`HOUR`, padrão sexta 17h); `null` quando o resumo está
+  desligado ou o envio não está configurado. Teste: `tests/unit/next-parent-report.test.ts`.
+
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`GET /members/parents/children-bands?profileIds=a,b` (`GetGuardianChildBandsService`, em
+`application/children-stats/get-guardian-child-bands.service.ts`; borda `members-children-bands`):
+devolve `ParentChildBands` (`{bands: [{profileId, band}]}`) só com a faixa efetiva de cada perfil,
+sem o resumo da semana. Mesma régua do `children-stats`: `authorizeGuardianAction` com
+`read_progress` atual no Auth para cada perfil; o perfil que a pessoa não acompanha mais fica de
+fora, e a autoridade fora do ar derruba o pedido (nunca uma lista parcial). A faixa vem de
+`learnerBands.service.ofProfiles`. Sem o serviço composto, `ParentAuthorityUnavailableError`.
+Teste: `tests/integration/guardian-child-bands.test.ts`.
+
+
+## Os selos da galeria do Pensa Faísca (15/12/2026, migration 0333)
+
+`pensa_boards.faisca` (jsonb, nulo fora da Faísca e no quadro salvo antes dela): o resumo do
+quadro de cinco lugares (`pensaFaiscaSummary` do core: `{filled, quem, onde}`, os lugares
+preenchidos e os ids da figura pronta do Quem e do cenário do Onde, nunca texto da criança),
+gravado nos dois pontos que gravam o documento (`save`, inserir e atualizar), ao lado da miniatura,
+e devolvido no `list`. A galeria "Minhas ideias" lê daqui a capa, o selo "História pronta" e o que
+falta, sem abrir o documento.
+⚠️ O item de `PensaBoardListSchema` é `strictObject`: o campo entrou no core e aqui no mesmo push.
+Teste: o caso "Pensa Faísca" de `tests/db/pensa-board.repository.test.ts` (opt-in).
 
 ## Fontes Python privadas dos objetivos — candidata isolada (10/12)
 
@@ -255,6 +692,19 @@ confirmar diretamente uma prova sintética não cobria a passagem que falhou em 
   conclusão e recompensa não são afirmação de domínio. V1/v2 mantêm seus requisitos de acerto.
 - `tests/db/activity-interactions.test.ts` prova a persistência e as projeções com PostgreSQL real,
   migrations oficiais, replay, CAS, autorização, retomada e imutabilidade após encerramento.
+- **Relatório do simulado para o adulto (17/12/2026, sem migration):** na rota do responsável
+  (`GET /members/parents/children/:profileId/activity-learning`), cada avaliação ENCERRADA da página
+  ganha `report` (`ActivityGuardianLearningReportSchema` do core): por questão, tema (do critério
+  "Questão N: <tema>."), aula (`explorador-aula-NN`), resposta, certa, "o que o erro indica"
+  (`feedbackByChoiceId` da escolhida, da revisão FIXADA) e, no geral, acertos, brancos, tempo
+  (início → encerramento), pontos do Canguru (`CANGURU_SCORING`, só quando toda questão tem
+  `:Npts`) e os jogos a treinar (paradas do Explorador Básico). `ActivityLearningService.guardian`
+  chama `assessmentReports` só com os ids encerrados e o SQL reconfere dono, estado e modo; a rota
+  da criança (`mine`) nunca chama e o contrato dela (`ActivityLearningReportSchema`) é estrito: um
+  `report` vazado reprova a leitura no BFF. O tempo e as leituras por questão saem do
+  `support.activeSeconds`/`readAloud` da ÚLTIMA resposta da etapa (salva ou enviada; o merge do
+  servidor guarda o maior), null quando ela não tem. Testes: `tests/unit/activity-learning-assessment-report`
+  (fakes) e o caso de avaliação em `tests/db/activity-learning.test.ts` (opt-in).
 
 
 ## Respostas interativas da Biblioteca (08/12/2026, migration 0311)
@@ -2578,6 +3028,25 @@ measurements.ts` (`measurementCounters`) e `DrizzleActivityMeasurementRepository
   a exclusão de conta não muda.
 - Testes: `tests/unit/activity-measurements.test.ts` e `tests/db/activity-measurements.test.ts`
   (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodado num Postgres 16 local em 05/12/2026).
+
+### Resultado agregado do simulado (17/12/2026, sem migration)
+
+`GET /members/admin/library-activities/:activityId/assessment-results` (equipe, mesma guarda da
+medição: `activityLibraryActor(headers, 'read')`), `ActivityAssessmentResultsService`
+(`application/activity-attempts/activity-assessment-results.service.ts`, composto no
+`activity-player.composition.ts`) e `DrizzleActivityAssessmentResultsRepository`. Lê as tentativas
+`state = 'completed'` cuja variante é `interactionPolicy.mode = 'assessment'`, nas 50 revisões mais
+novas com entrega e, em cada uma, as 2000 mais recentes por `completed_at`
+(`ASSESSMENT_RESULTS_MAX_*` no port); de cada entrega, só a última `interactive_response` de cada
+etapa (resultado, enviada, escolha e `support.readAloud`/`activeSeconds`; o texto livre não é lido).
+As questões vêm uma vez por (revisão, variante) da revisão fixada e viram o mesmo
+`ActivityAssessmentStepFact` do relatório da família (helper puro
+`domain/activity-attempts/assessment-step-facts.ts`); o Core agrega por revisão
+(`activityAssessmentResultsRevision`) e a resposta é `ActivityAssessmentResultsSchema` (sem perfil
+nem tentativa). ⚠️ O recorte SQL das questões está duplicado do `assessmentReports`: mudou lá,
+mude aqui. ⚠️ Sem índice em `activity_attempts(activity_id)`: a leitura varre as tentativas (painel
+da equipe, prazo de 10 s, transação só leitura). Testes: `tests/unit/activity-assessment-results.test.ts`
+e `tests/db/activity-assessment-results.test.ts` (opt-in).
 
 ### Correção coordenada da medição (05/12)
 
@@ -7971,6 +8440,13 @@ faltava o caminho de volta: quem apagava sem querer só tinha como refazer à m�
   as grava e limpa só existem lá (o fake os reimplementa em JS).
 
 ## "Como fazer": a biblioteca de ajuda do Kids (26/09/2026, migration `0097`)
+
+- **Tipo do tutorial (16/12/2026, Mesa da família, lote 6):** `kind?: 'passo_a_passo' |
+  'pergunta'` no documento (core `HELP_TUTORIAL_KINDS`), no JSON do rascunho/publicado, sem coluna
+  e sem migration. `HelpDocumentSchema` declara o campo (sem isso o `normalize` apagaria). A lista
+  publicada (`HelpTutorialEntry.kind`) e o resumo do admin sempre trazem o tipo, com
+  `helpTutorialKindOf` (ausente = `passo_a_passo`). Vale para o Kids e o adulto. Testes: o último
+  caso de `tests/integration/help.test.ts` e o segundo de `tests/db/help.repository.test.ts`.
 
 ⭐⭐ Tutoriais curtos por tarefa, FORA dos cursos: `members.help_collections` e
 `members.help_tutorials` (`src/domain/help`, `application/help/help.service.ts`,

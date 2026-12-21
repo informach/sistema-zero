@@ -4,10 +4,14 @@ import {
   buildHelpZappyText,
   emptyHelpTutorialDocument,
   HELP_RESERVED_SLUGS,
+  HELP_TUTORIAL_KIND_LABEL,
+  HELP_TUTORIAL_KINDS,
   type HelpTutorialDocument,
   type HelpTutorialEntry,
   helpEditorialWarnings,
+  helpTutorialKindOf,
   isHelpSlug,
+  isHelpTutorialKind,
   normalizeHelpQuery,
   scoreHelpTutorial,
   searchHelpTutorials,
@@ -86,6 +90,7 @@ describe('validateHelpTutorial', () => {
       [{ related: ['estudio-pre-visualizacao'] }, 'related'],
       [{ related: ['Maiúsculo'] }, 'related'],
       [{ toolRef: 'tesoura' as never }, 'toolRef'],
+      [{ kind: 'video' as never }, 'kind'],
     ]
     for (const [parcial, campo] of casos) {
       const issues = validateHelpTutorial(
@@ -269,5 +274,32 @@ describe('busca', () => {
     })
     expect(longo.length).toBeLessThanOrEqual(1_500)
     expect(longo.endsWith('…')).toBe(true)
+  })
+})
+
+// Mesa da família, lote 6 (16/12/2026): o tipo do tutorial do Como fazer.
+describe('tipo do tutorial', () => {
+  test('passo a passo é o padrão quando o documento não tem', () => {
+    expect(HELP_TUTORIAL_KINDS).toEqual(['passo_a_passo', 'pergunta'])
+    expect(helpTutorialKindOf({})).toBe('passo_a_passo')
+    expect(helpTutorialKindOf({ kind: null })).toBe('passo_a_passo')
+    expect(helpTutorialKindOf({ kind: 'pergunta' })).toBe('pergunta')
+    expect(helpTutorialKindOf({ kind: 'outro' as never })).toBe('passo_a_passo')
+    expect(isHelpTutorialKind('pergunta')).toBe(true)
+    expect(isHelpTutorialKind('Pergunta')).toBe(false)
+    expect(HELP_TUTORIAL_KIND_LABEL).toEqual({
+      passo_a_passo: 'Passo a passo',
+      pergunta: 'Pergunta',
+    })
+  })
+
+  test('os dois tipos validam; documento sem tipo continua válido', () => {
+    for (const kind of [undefined, 'passo_a_passo', 'pergunta'] as const) {
+      const issues = validateHelpTutorial(
+        { ...valido, ...(kind ? { kind } : {}) },
+        { slug: 'estudio-pre-visualizacao' },
+      )
+      expect(issues.map((i) => i.field)).not.toContain('kind')
+    }
   })
 })

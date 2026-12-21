@@ -1,0 +1,1002 @@
+[
+  [
+    {
+      "q": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda?",
+      "a": 2,
+      "opts": [
+        "Produzir o objeto que falta.",
+        "Obrigar todos a quererem o mesmo objeto.",
+        "Permitir receber um valor e usá-lo noutra troca."
+      ],
+      "why": "A moeda facilita combinar trocas que não ocorreriam diretamente.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Duas pessoas querem trocar objetos, mas só uma deseja o objeto da outra. Que função do dinheiro ajuda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Permitir receber um valor e usá-lo noutra troca.",
+      "opts": [],
+      "why": "A moeda facilita combinar trocas que não ocorreriam diretamente.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido?",
+      "a": 2,
+      "opts": [
+        "Os dois serviços só podem ser feitos pela bolsa.",
+        "Seguro é uma função do índice de inflação.",
+        "Pagamento com serviço de conta; seguro com seguradora."
+      ],
+      "why": "Os serviços e as instituições não são intercambiáveis.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma personagem quer pagar um serviço e outra quer contratar um seguro. Que correspondência faz sentido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Pagamento com serviço de conta; seguro com seguradora.",
+      "opts": [],
+      "why": "Os serviços e as instituições não são intercambiáveis.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade?",
+      "a": 0,
+      "opts": [
+        "Pela finalidade, pelas alternativas e pelas condições de cada pessoa.",
+        "Pelo que os amigos consideram mais bonito.",
+        "Pelo preço apenas."
+      ],
+      "why": "O contexto altera a prioridade; o objeto não define sozinho a necessidade.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "A mesma bicicleta seria usada por uma pessoa para deslocamento necessário e por outra como um modelo extra. Como avaliar a necessidade? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Pela finalidade, pelas alternativas e pelas condições de cada pessoa.",
+      "opts": [],
+      "why": "O contexto altera a prioridade; o objeto não define sozinho a necessidade.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Entraram R$ 1.520 e saíram R$ 760. Depois entraram mais R$ 5. Quanto ficou?",
+      "a": 765,
+      "opts": [],
+      "why": "1520 − 760 + 5 = 765. O segundo movimento é uma entrada.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Entraram R$ 1.540 e saíram R$ 770. Depois entraram mais R$ 10. Quanto ficou?",
+      "a": 780,
+      "opts": [],
+      "why": "1540 − 770 + 10 = 780. O segundo movimento é uma entrada.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "O mesmo item custa 35 reais mais 9 de entrega em A. Em B custa 46 com entrega incluída. Quantos reais A custa a menos?",
+      "a": 2,
+      "opts": [],
+      "why": "A custa 44; B custa 46. A diferença é 2.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "O mesmo item custa 40 reais mais 10 de entrega em A. Em B custa 52 com entrega incluída. Quantos reais A custa a menos?",
+      "a": 2,
+      "opts": [],
+      "why": "A custa 50; B custa 52. A diferença é 2.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "A meta é de 100. Já existem 20. Em cada rodada serão guardados mais 20, sem juros. Quantas novas rodadas completas são necessárias?",
+      "a": 4,
+      "opts": [],
+      "why": "Faltam 80; 3 rodadas não bastam e 4 atingem a meta.",
+      "unit": "rodadas",
+      "rubric": []
+    },
+    {
+      "q": "A meta é de 110. Já existem 20. Em cada rodada serão guardados mais 25, sem juros. Quantas novas rodadas completas são necessárias?",
+      "a": 4,
+      "opts": [],
+      "why": "Faltam 90; 3 rodadas não bastam e 4 atingem a meta.",
+      "unit": "rodadas",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Uma coleção tem 80. A metade será separada. Quantos ficam nessa metade?",
+      "a": 40,
+      "opts": [],
+      "why": "Duas partes de 40 formam o total 80.",
+      "unit": "itens",
+      "rubric": []
+    },
+    {
+      "q": "Uma coleção tem 120. A metade será separada. Quantos ficam nessa metade?",
+      "a": 60,
+      "opts": [],
+      "why": "Duas partes de 60 formam o total 120.",
+      "unit": "itens",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Um item de R$ 100,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+      "a": 99.0,
+      "opts": [],
+      "why": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Um item de R$ 200,00 aumenta 10% e depois recebe 10% de desconto sobre o novo preço. Quanto custa ao final?",
+      "a": 198.0,
+      "opts": [],
+      "why": "Use os fatores 1.1 e 0.9. As bases das duas mudanças são diferentes.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+      "a": 120.0,
+      "opts": [],
+      "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime simples. Qual é o montante, sem outros movimentos?",
+      "a": 240.0,
+      "opts": [],
+      "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Capital de R$ 100,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+      "a": 121.0,
+      "opts": [],
+      "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Capital de R$ 200,00, taxa de 10% por período, 2 períodos e regime composto. Qual é o montante, sem outros movimentos?",
+      "a": 242.0,
+      "opts": [],
+      "why": "A base é constante no simples e é atualizada a cada período no composto. Some o capital ao rendimento.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Um item custa 180 reais à vista ou 4 parcelas de 50. Qual é o custo adicional nominal do parcelamento?",
+      "a": 20.0,
+      "opts": [],
+      "why": "Total parcelado 200; subtraia 180. A conta não determina a taxa efetiva mensal.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Um item custa 200 reais à vista ou 4 parcelas de 60. Qual é o custo adicional nominal do parcelamento?",
+      "a": 40.0,
+      "opts": [],
+      "why": "Total parcelado 240; subtraia 200. A conta não determina a taxa efetiva mensal.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "O saldo cresce 10% e a cesta cresce 5% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?",
+      "a": 2,
+      "opts": [
+        "O poder de compra necessariamente diminui.",
+        "Só o número de reais muda; a comparação é impossível com os dados dados.",
+        "O poder de compra aumenta."
+      ],
+      "why": "O fator de crescimento do saldo é maior que o fator de crescimento da cesta, nas hipóteses dadas.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "O saldo cresce 12% e a cesta cresce 6% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?",
+      "a": 1,
+      "opts": [
+        "Só o número de reais muda; a comparação é impossível com os dados dados.",
+        "O poder de compra aumenta.",
+        "O poder de compra necessariamente diminui."
+      ],
+      "why": "O fator de crescimento do saldo é maior que o fator de crescimento da cesta, nas hipóteses dadas.",
+      "unit": "",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa?",
+      "a": 1,
+      "opts": [
+        "Sim; todo indicador econômico mede a mesma coisa.",
+        "Não; Selic é referência de juros e inflação mede preços.",
+        "Sim; os dois nomes são sinônimos."
+      ],
+      "why": "Juros e preços se relacionam, mas são variáveis distintas.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma notícia informa aumento da meta da Selic. Isso significa que a inflação do mês teve exatamente essa taxa? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Não; Selic é referência de juros e inflação mede preços.",
+      "opts": [],
+      "why": "Juros e preços se relacionam, mas são variáveis distintas.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir?",
+      "a": 0,
+      "opts": [
+        "Sim; produção agregada não mostra sozinha como a renda foi distribuída.",
+        "Não; mais PIB elimina toda desigualdade.",
+        "Não; PIB e renda individual são sempre iguais."
+      ],
+      "why": "É preciso outra informação para examinar a distribuição.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma cidade produz mais e ainda tem famílias com baixa renda. Os fatos podem coexistir? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Sim; produção agregada não mostra sozinha como a renda foi distribuída.",
+      "opts": [],
+      "why": "É preciso outra informação para examinar a distribuição.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15?",
+      "a": 0,
+      "opts": [
+        "O novo aporte de 5.",
+        "Uma valorização garantida de toda aplicação.",
+        "Cinco de juros criados pela caixa."
+      ],
+      "why": "O crescimento veio de dinheiro colocado, não de rendimento.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma caixa tinha 10 e recebeu um depósito de 5; não havia regra de rendimento. O que explica o saldo 15? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "O novo aporte de 5.",
+      "opts": [],
+      "why": "O crescimento veio de dinheiro colocado, não de rendimento.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema?",
+      "a": 0,
+      "opts": [
+        "Não; ela não atende ao prazo.",
+        "Sim; um nome conhecido elimina a restrição.",
+        "Sim; a maior taxa substitui o acesso ao dinheiro."
+      ],
+      "why": "A necessidade de uso exclui uma opção com prazo incompatível.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "A reserva será usada amanhã; uma aplicação só libera em 90 dias. O maior retorno resolve esse problema? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Não; ela não atende ao prazo.",
+      "opts": [],
+      "why": "A necessidade de uso exclui uma opção com prazo incompatível.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "A regra diz 100% de um indicador que muda. O que é conhecido antes?",
+      "a": 2,
+      "opts": [
+        "O resultado exato em reais, sem saber indicador ou capital.",
+        "Nenhuma regra, porque é pós-fixado.",
+        "A regra contratada, embora o resultado dependa do indicador."
+      ],
+      "why": "Pós-fixado não significa ausência de regra.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "A regra diz 100% de um indicador que muda. O que é conhecido antes? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "A regra contratada, embora o resultado dependa do indicador.",
+      "opts": [],
+      "why": "Pós-fixado não significa ausência de regra.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Num modelo simplificado de um período, a referência rendeu 8%. Quanto corresponde a 100% dessa referência, em porcentagem?",
+      "a": 8.0,
+      "opts": [],
+      "why": "Calcule 8 × 1.0. Trata-se do modelo de um período, não de regra universal de acumulação diária.",
+      "unit": "porcentagem",
+      "rubric": []
+    },
+    {
+      "q": "Num modelo simplificado de um período, a referência rendeu 10%. Quanto corresponde a 110% dessa referência, em porcentagem?",
+      "a": 11.0,
+      "opts": [],
+      "why": "Calcule 10 × 1.1. Trata-se do modelo de um período, não de regra universal de acumulação diária.",
+      "unit": "porcentagem",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido?",
+      "a": 1,
+      "opts": [
+        "Sim; o aniversário não tem função.",
+        "Não; acesso e crédito de rendimento são coisas diferentes.",
+        "Sim; todo saque inclui o rendimento do mês inteiro."
+      ],
+      "why": "A regra usa o período e o menor saldo; é necessário observar as condições.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "A pessoa sacou antes da data de aniversário da poupança. Poder sacar prova que o rendimento do ciclo sobre o valor retirado será recebido? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Não; acesso e crédito de rendimento são coisas diferentes.",
+      "opts": [],
+      "why": "A regra usa o período e o menor saldo; é necessário observar as condições.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde?",
+      "a": 2,
+      "opts": [
+        "Qualquer CDB, sempre com o mesmo fluxo.",
+        "Uma ação com dividendo mensal garantido.",
+        "Tesouro Educa+."
+      ],
+      "why": "Educa+ tem desenho próprio; não garante vaga em faculdade.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma pessoa quer reconhecer o título que organiza pagamentos mensais durante 5 anos a partir de uma data. Qual desenho corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Tesouro Educa+.",
+      "opts": [],
+      "why": "Educa+ tem desenho próprio; não garante vaga em faculdade.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso?",
+      "a": 1,
+      "opts": [
+        "Sim; debênture é sinônimo de ação.",
+        "Não; nesse instrumento ele é credor.",
+        "Sim; toda captação transforma credores em sócios."
+      ],
+      "why": "Dívida e participação societária são relações diferentes.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "A empresa captou recursos com obrigação de devolução por debênture. O investidor virou sócio por isso? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Não; nesse instrumento ele é credor.",
+      "opts": [],
+      "why": "Dívida e participação societária são relações diferentes.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda?",
+      "a": 1,
+      "opts": [
+        "Sim; o nome corretora substitui as regras.",
+        "Não; o produto e o emissor precisam ser elegíveis.",
+        "Sim; o aplicativo protege tudo da mesma forma."
+      ],
+      "why": "O canal da compra não define a cobertura.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma corretora vende fundos, CDB e debêntures. Podemos atribuir a garantia ordinária do FGC a todos só pelo canal de venda? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Não; o produto e o emissor precisam ser elegíveis.",
+      "opts": [],
+      "why": "O canal da compra não define a cobertura.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma participação custou 50, distribuiu 6 e foi vendida por 46. Qual o resultado bruto, sem custos?",
+      "a": 2,
+      "opts": [],
+      "why": "Some venda e distribuição; subtraia o valor pago. Conte cada fluxo uma vez.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Uma participação custou 60, distribuiu 8 e foi vendida por 56. Qual o resultado bruto, sem custos?",
+      "a": 4,
+      "opts": [],
+      "why": "Some venda e distribuição; subtraia o valor pago. Conte cada fluxo uma vez.",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde?",
+      "a": 2,
+      "opts": [
+        "Uma garantia de lucro fixo da bolsa.",
+        "Um limite de cartão.",
+        "Um fundo de índice, como um ETF."
+      ],
+      "why": "O ETF procura acompanhar uma referência; ainda tem custos e riscos.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma pessoa quer uma carteira que acompanhe um índice, em vez de escolher cada ativo separadamente. Que descrição corresponde? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Um fundo de índice, como um ETF.",
+      "opts": [],
+      "why": "O ETF procura acompanhar uma referência; ainda tem custos e riscos.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "O saldo cresce 10% e a cesta cresce 5% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?",
+      "a": 2,
+      "opts": [
+        "O poder de compra necessariamente diminui.",
+        "Só o número de reais muda; a comparação é impossível com os dados dados.",
+        "O poder de compra aumenta."
+      ],
+      "why": "O fator de crescimento do saldo é maior que o fator de crescimento da cesta, nas hipóteses dadas.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "O saldo cresce 12% e a cesta cresce 6% no mesmo período, sem custos. Qual conclusão cabe nesse modelo?",
+      "a": 0,
+      "opts": [
+        "O poder de compra aumenta.",
+        "Só o número de reais muda; a comparação é impossível com os dados dados.",
+        "O poder de compra necessariamente diminui."
+      ],
+      "why": "O fator de crescimento do saldo é maior que o fator de crescimento da cesta, nas hipóteses dadas.",
+      "unit": "",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 121,00 daqui a 2 períodos, sem custos?",
+      "a": 100,
+      "opts": [],
+      "why": "Traga os dois períodos para a mesma data: valor futuro dividido por 1,10².",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Com taxa hipotética de 10% por período, qual valor de hoje equivale a R$ 242,00 daqui a 2 períodos, sem custos?",
+      "a": 200,
+      "opts": [],
+      "why": "Traga os dois períodos para a mesma data: valor futuro dividido por 1,10².",
+      "unit": "reais",
+      "rubric": []
+    }
+  ],
+  [
+    {
+      "q": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado?",
+      "a": 0,
+      "opts": [
+        "O custo completo e a duração do compromisso.",
+        "Apenas o primeiro número anunciado.",
+        "Apenas o valor do cupom, sem as condições."
+      ],
+      "why": "Uma cobrança recorrente pode mudar o total e a adequação.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma oferta de preço menor acrescenta frete e assinatura. O que precisa ser comparado? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "O custo completo e a duração do compromisso.",
+      "opts": [],
+      "why": "Uma cobrança recorrente pode mudar o total e a adequação.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro?",
+      "a": 2,
+      "opts": [
+        "Somar todos os dados novamente, sem ler a pergunta.",
+        "Trocar a letra sem rever a conta.",
+        "Separar capital e juros e responder à grandeza pedida."
+      ],
+      "why": "A resposta precisa ter significado e unidade coerentes com o pedido.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "O problema pede os juros; a pessoa respondeu o montante. Qual revisão resolve o tipo de erro? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+      "a": "Separar capital e juros e responder à grandeza pedida.",
+      "opts": [],
+      "why": "A resposta precisa ter significado e unidade coerentes com o pedido.",
+      "unit": "",
+      "rubric": [
+        "Relacionar a resposta aos dados ou às funções explicadas.",
+        "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
+        "Distinguir o que a situação informa daquilo que não permite concluir."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação?",
+      "a": 1,
+      "opts": [
+        "Todo serviço financeiro tem exatamente o mesmo supervisor.",
+        "Não. É preciso relacionar cada instituição ao seu campo de atuação.",
+        "CVM é um índice de inflação."
+      ],
+      "why": "CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios.",
+      "opts": [],
+      "why": "Um quadro mostra Banco Central, CVM, Susep e Previc em campos diferentes. Podemos trocar todos os nomes sem mudar a informação? Não. É preciso relacionar cada instituição ao seu campo de atuação.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta?",
+      "a": 0,
+      "opts": [
+        "Não. É preciso identificar a função da referência antes de comparar.",
+        "TR é o nome de uma empresa de energia.",
+        "Todo percentual mede inflação."
+      ],
+      "why": "TR significa Taxa Referencial; CDI e IPCA têm outras funções.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "TR significa Taxa Referencial; CDI e IPCA têm outras funções.",
+      "opts": [],
+      "why": "Um cartão usa CDI como referência de juros; outro usa IPCA ligado à inflação. Os dois respondem à mesma pergunta? Não. É preciso identificar a função da referência antes de comparar.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido?",
+      "a": 2,
+      "opts": [
+        "O hábito de poupar obriga usar uma caderneta.",
+        "Liquidez garante todo rendimento de um ciclo incompleto.",
+        "Não. Acesso ao recurso e momento do rendimento são aspectos diferentes."
+      ],
+      "why": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+      "opts": [],
+      "why": "Uma pessoa pode sacar hoje, mas o crédito do rendimento tem data própria. Conseguir sacar prova que todo rendimento do ciclo já foi recebido? Não. Acesso ao recurso e momento do rendimento são aspectos diferentes.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo?",
+      "a": 1,
+      "opts": [
+        "O nome IPCA+ significa participação societária.",
+        "Não. Uma regra prefixada e uma pós-fixada dependem de informações diferentes.",
+        "Todo título público paga dividendos de uma empresa."
+      ],
+      "why": "Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa.",
+      "opts": [],
+      "why": "Um cartão tem taxa definida; outro acompanha uma referência que pode mudar. Os valores futuros são conhecidos do mesmo modo? Não. Uma regra prefixada e uma pós-fixada dependem de informações diferentes.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "O quadro de consulta mostra pagamentos por 5 anos no Educa+ e 20 no RendA+. São fluxos com a mesma duração?",
+      "a": 0,
+      "opts": [
+        "Não. Os períodos são diferentes; consulte o quadro para relacionar nome e fluxo.",
+        "Os dois pagam juros para sempre sem devolver capital.",
+        "Educa+ garante matrícula em qualquer faculdade."
+      ],
+      "why": "Educa+ organiza pagamentos por cinco anos; RendA+, por vinte anos, a partir de uma data.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "O quadro de consulta mostra pagamentos por 5 anos no Educa+ e 20 no RendA+. São fluxos com a mesma duração? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "Educa+ organiza pagamentos por cinco anos; RendA+, por vinte anos, a partir de uma data.",
+      "opts": [],
+      "why": "O quadro de consulta mostra pagamentos por 5 anos no Educa+ e 20 no RendA+. São fluxos com a mesma duração? Não. Os períodos são diferentes; consulte o quadro para relacionar nome e fluxo.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção?",
+      "a": 2,
+      "opts": [
+        "Produtos com nomes parecidos têm todas as regras idênticas.",
+        "Reserva é um índice da bolsa.",
+        "Não. Uma disponibilidade ampla ainda precisa respeitar as condições informadas."
+      ],
+      "why": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
+      "opts": [],
+      "why": "Um material informa que o Tesouro Reserva tem condições próprias e janelas de manutenção. Podemos dizer que nunca existe uma interrupção? Não. Uma disponibilidade ampla ainda precisa respeitar as condições informadas.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação?",
+      "a": 0,
+      "opts": [
+        "Não. Um título financeiro não é a propriedade direta do imóvel.",
+        "LCA significa tornar-se dono de uma fazenda.",
+        "Comprar LCI é comprar diretamente uma casa."
+      ],
+      "why": "LCI se liga ao setor imobiliário; LCA, ao agronegócio, como títulos de instituições financeiras.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "LCI se liga ao setor imobiliário; LCA, ao agronegócio, como títulos de instituições financeiras.",
+      "opts": [],
+      "why": "Um cartão representa LCI e outro representa propriedade de uma casa. Eles significam a mesma relação? Não. Um título financeiro não é a propriedade direta do imóvel.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante?",
+      "a": 2,
+      "opts": [
+        "RDC e RDB são a mesma sigla.",
+        "FGCoop é o nome de uma ação de banco.",
+        "Não. Os nomes representam produtos e contextos diferentes."
+      ],
+      "why": "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop.",
+      "opts": [],
+      "why": "Um cartão de cooperativa diz RDC. Outro de depósito bancário diz RDB. Podemos tratar a troca de letras como informação irrelevante? Não. Os nomes representam produtos e contextos diferentes.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?",
+      "a": 1,
+      "opts": [
+        "Um logotipo elimina qualquer limite de cobertura.",
+        "Não. A cobertura depende do produto, da instituição e das regras.",
+        "Tudo que aparece no aplicativo de banco tem FGC."
+      ],
+      "why": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "opts": [],
+      "why": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Não. A cobertura depende do produto, da instituição e das regras.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta?",
+      "a": 1,
+      "opts": [
+        "FII é uma taxa de inflação.",
+        "Sim. O nome ajuda a classificar, mas a carteira e as condições precisam ser conhecidas.",
+        "Fiagro é uma poupança com renda fixa garantida."
+      ],
+      "why": "FII se liga a ativos imobiliários; Fiagro, às cadeias do agronegócio.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "FII se liga a ativos imobiliários; Fiagro, às cadeias do agronegócio.",
+      "opts": [],
+      "why": "Um fundo se liga a ativos imobiliários e outro às cadeias do agronegócio. Precisamos olhar a carteira para compreender sua proposta? Sim. O nome ajuda a classificar, mas a carteira e as condições precisam ser conhecidas.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais?",
+      "a": 0,
+      "opts": [
+        "Não. É preciso saber qual índice e quais ativos estão sendo acompanhados.",
+        "Todo ETF investe somente em uma ação.",
+        "Todo BDR é uma conta corrente."
+      ],
+      "why": "ETF busca acompanhar um índice; BDR representa ativo do exterior negociado por certificado no Brasil.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "ETF busca acompanhar um índice; BDR representa ativo do exterior negociado por certificado no Brasil.",
+      "opts": [],
+      "why": "Um ETF acompanha índice de renda fixa, e outro acompanha ações. A palavra ETF torna as duas carteiras iguais? Não. É preciso saber qual índice e quais ativos estão sendo acompanhados.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total?",
+      "a": 1,
+      "opts": [
+        "O preço de venda sozinho sempre mostra todo retorno.",
+        "Não. É necessário incluir a distribuição recebida.",
+        "Dividendo é juro fixo garantido mensalmente."
+      ],
+      "why": "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes.",
+      "unit": "",
+      "rubric": []
+    },
+    {
+      "q": "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total? Explique qual dado ou função sustenta a resposta desta situação.",
+      "a": "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes.",
+      "opts": [],
+      "why": "Um cartão foi vendido por menos que o preço de compra, mas houve distribuição. A venda sozinha informa o resultado bruto total? Não. É necessário incluir a distribuição recebida.",
+      "unit": "",
+      "rubric": [
+        "Conservar a diferença de função ou condição ensinada.",
+        "Usar os dados do caso, com quadro disponível no estudo.",
+        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
+      "a": 5.6,
+      "opts": [],
+      "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
+      "unit": "porcentagem ao ano",
+      "rubric": []
+    },
+    {
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal. Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+      "a": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
+      "opts": [],
+      "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
+      "unit": "",
+      "rubric": [
+        "Usar a regra e os dados do caso.",
+        "Distinguir referência, período ou agrupamento; não repetir só o número."
+      ]
+    }
+  ],
+  [
+    {
+      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
+      "a": 250000,
+      "opts": [],
+      "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "unit": "reais",
+      "rubric": []
+    },
+    {
+      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000? Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+      "a": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "opts": [],
+      "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
+      "unit": "",
+      "rubric": [
+        "Usar a regra e os dados do caso.",
+        "Distinguir referência, período ou agrupamento; não repetir só o número."
+      ]
+    }
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+]

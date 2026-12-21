@@ -219,6 +219,9 @@ describe('extras na mensalidade: o que a Conta mostra', () => {
     expect(safeConfirmNext('/conta/compras')).toBe('/conta/compras')
     expect(safeConfirmNext('/minha-familia/crianca/x')).toBe('/minha-familia/crianca/x')
     for (const bad of [
+      ['/conta', '/minha-familia'],
+      '/conta/../criar',
+      '/conta/%2E%2E/minha-familia/confirmar',
       '/contato',
       '//conta',
       '/conta\\x',

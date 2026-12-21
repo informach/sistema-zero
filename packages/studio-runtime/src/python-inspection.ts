@@ -15,6 +15,11 @@ import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/pytho
 import { PYTHON_SDK_SERVICE_LIMITS } from '@sistemazero/core/studio/python-sdk-service'
 import { verifiedPythonFileStream } from './python-file-stream'
 
+// At most three paired R2/sandbox transfers (six connections) and 16 MiB of declared runtime
+// payload. Larger individual files retain their previous, exclusive transfer.
+const RUNTIME_COPY_CONCURRENCY = 3
+const RUNTIME_COPY_BYTES = 16 * 1024 ** 2
+
 const failurePhases = new WeakMap<object, string>()
 function recordFailurePhase(error: unknown, phase: string) {
   if (error && typeof error === 'object' && !failurePhases.has(error))
@@ -204,51 +209,78 @@ export async function withIsolatedPythonProject<Result>(
         options.readProject,
       ],
     ] as const) {
-      for (const file of files) {
-        check()
-        fileIndex++
-        bytes = file.bytes
-        phase = `read-${kind}`
-        let pendingBody: ReadableStream<Uint8Array> | undefined
-        let transfer: ReturnType<typeof verifiedPythonFileStream> | undefined
-        try {
-          const body = await step(
-            read(file.path, signal).then((body) => {
-              if (signal.aborted) {
-                void body.cancel(signal.reason).catch(() => {})
-                throw signal.reason
-              }
-              pendingBody = body
-              return body
-            }),
-          )
-          transfer = verifiedPythonFileStream({
-            body,
-            bytes: file.bytes,
-            sha256: file.sha256,
-            signal,
-          })
-          pendingBody = undefined
-          check()
-          const slash = file.path.lastIndexOf('/')
-          phase = `mkdir-${kind}-parent`
-          if (slash >= 0)
-            await step(
-              sandbox.mkdir(`${cwd}/${kind}/${file.path.slice(0, slash)}`, { recursive: true }),
-            )
-          check()
-          phase = `write-${kind}`
-          await step(
-            Promise.all([
-              sandbox.writeFile(`${cwd}/${kind}/${file.path}`, transfer.stream),
-              transfer.complete,
-            ]),
-          )
-        } catch (error) {
-          transfer?.cancel(error)
-          if (pendingBody) void pendingBody.cancel(error).catch(() => {})
-          throw error
+      for (let offset = 0; offset < files.length; ) {
+        const maximum = kind === 'runtime' ? RUNTIME_COPY_CONCURRENCY : 1
+        let end = offset,
+          payload = 0
+        while (end < files.length && end - offset < maximum) {
+          const size = files[end]!.bytes
+          if (end > offset && payload + size > RUNTIME_COPY_BYTES) break
+          payload += size
+          end++
         }
+        const outcome: {
+          failure?: { error: unknown; phase: string; fileIndex: number; bytes: number }
+        } = {}
+        // Only immutable, independently verified SDK files overlap. Project files
+        // retain their original order. No task can observe a partially copied SDK.
+        // Each worker catches its own failure so all owned writes drain before
+        // outer cleanup; an undefined rejection must also stop the next batch.
+        await Promise.all(
+          files.slice(offset, end).map(async (file) => {
+            const ordinal = ++fileIndex
+            let filePhase = `read-${kind}`
+            let pendingBody: ReadableStream<Uint8Array> | undefined
+            let transfer: ReturnType<typeof verifiedPythonFileStream> | undefined
+            try {
+              check()
+              const body = await step(
+                read(file.path, signal).then((body) => {
+                  if (signal.aborted) {
+                    void body.cancel(signal.reason).catch(() => {})
+                    throw signal.reason
+                  }
+                  pendingBody = body
+                  return body
+                }),
+              )
+              transfer = verifiedPythonFileStream({
+                body,
+                bytes: file.bytes,
+                sha256: file.sha256,
+                signal,
+              })
+              pendingBody = undefined
+              check()
+              const slash = file.path.lastIndexOf('/')
+              filePhase = `mkdir-${kind}-parent`
+              if (slash >= 0)
+                await step(
+                  sandbox.mkdir(`${cwd}/${kind}/${file.path.slice(0, slash)}`, { recursive: true }),
+                )
+              check()
+              filePhase = `write-${kind}`
+              await step(
+                Promise.all([
+                  sandbox.writeFile(`${cwd}/${kind}/${file.path}`, transfer.stream),
+                  transfer.complete,
+                ]),
+              )
+            } catch (error) {
+              outcome.failure ??= { error, phase: filePhase, fileIndex: ordinal, bytes: file.bytes }
+              recordFailurePhase(error, filePhase)
+              transfer?.cancel(error)
+              if (pendingBody) void pendingBody.cancel(error).catch(() => {})
+            }
+          }),
+        )
+        if (outcome.failure) {
+          phase = outcome.failure.phase
+          fileIndex = outcome.failure.fileIndex
+          bytes = outcome.failure.bytes
+          throw outcome.failure.error
+        }
+        offset = end
       }
     }
     check()

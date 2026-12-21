@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-3",
+  "title": "Um viveiro automático",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma fileira dentro da outra\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O sensor da cerca\n\nCombinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O comando de dentro faz a fileira. O de fora começa outra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Plante duas fileiras com três mudas em cada uma.",
+                "hints": [
+                  "Conte primeiro as linhas de cima para baixo.",
+                  "Em cada linha, conte os espaços da esquerda para a direita."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "viveiro",
+                  "historia": "A máquina planta uma muda a cada comando. Para fazer um canteiro, ela repete esse comando em uma fileira. Depois muda de linha e repete a fileira inteira. É uma repetição dentro da outra. O total de mudas pode até ser igual em dois canteiros com desenhos diferentes.",
+                  "titulo": "Uma fileira dentro da outra",
+                  "quadro": "Observe a forma do canteiro, além do total.",
+                  "grupos": [
+                    {
+                      "nome": "Repetir a fileira",
+                      "opcoes": ["1 vez", "2 vezes", "3 vezes"]
+                    },
+                    {
+                      "nome": "Mudas por fileira",
+                      "opcoes": ["1", "2", "3", "4"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "viveiro",
+                  "planos": [[1, 2]],
+                  "ajuste": "Confira quantas fileiras a máquina começou.",
+                  "tente": "A quantidade de fileiras está certa. Ajuste só as mudas de cada uma.",
+                  "explanation": "A repetição de fora criou duas fileiras. A de dentro plantou três mudas em cada uma."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O sensor olha a próxima casa antes de plantar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encha as duas fileiras sem tocar na cerca. Preveja o total.",
+                "hints": [
+                  "Uma quantidade fixa pode deixar espaço ou passar da cerca.",
+                  "Conte as casas livres nas duas fileiras."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "limite",
+                  "historia": "Agora o comprimento muda. A máquina faz duas fileiras, mas não sabe quantas mudas cabem. Antes de plantar, ela pergunta se chegou à cerca. Se chegou, passa à próxima linha. Se ainda há terra, planta e avança. Descubra por que uma contagem fixa não funciona nas duas linhas.",
+                  "titulo": "O sensor da cerca",
+                  "quadro": "A cerca está depois de 2 espaços e depois de 4.",
+                  "grupos": [
+                    {
+                      "nome": "Regra de cada linha",
+                      "opcoes": ["Sempre 3", "Até a cerca", "Sempre 2"]
+                    },
+                    {
+                      "nome": "Previsão",
+                      "opcoes": ["4 mudas", "5 mudas", "6 mudas"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 2]],
+                  "ajuste": "Compare o fim das linhas. A posição da cerca muda.",
+                  "tente": "A regra usou todas as casas livres. Conte as mudas das duas linhas.",
+                  "explanation": "A mesma regra produziu duas e quatro mudas. O sensor decidiu quando parar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma fileira dentro da outra",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O sensor da cerca",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Combinar repetições, prever o desenho e interromper o processo ao encontrar um sinal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

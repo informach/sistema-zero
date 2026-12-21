@@ -6,7 +6,9 @@ import {
   PensaBoardSaveSchema,
   type PensaBoardView,
   type PensaOpenQuestion,
+  pensaBoardPlanSummary,
   pensaBoardThumb,
+  pensaFaiscaSummary,
   pensaOpenQuestions,
 } from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -41,6 +43,18 @@ function view(row: {
     document: PensaBoardDocumentSchema.parse(row.document),
   }
 }
+/**
+ * A miniatura e o resumo da Faísca guardados ao salvar. A capa que o aparelho desenhou
+ * (`cover`, galeria do Pensa da Faísca, 19/12/2026) vale só no quadro da Faísca (o resumo não
+ * nulo); senão, e sem capa, a miniatura desenhada do documento (`pensaBoardThumb`).
+ */
+export function pensaBoardSavedLook(input: PensaBoardSave) {
+  const faisca = pensaFaiscaSummary(input.document)
+  return {
+    thumb: input.cover && faisca !== null ? input.cover : pensaBoardThumb(input.document),
+    faisca,
+  }
+}
 export class DrizzlePensaBoardRepository implements PensaBoardRepository {
   constructor(
     private readonly db: Database,
@@ -61,13 +75,22 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             revision: pensaBoards.revision,
             updatedAt: pensaBoards.updatedAt,
             thumb: pensaBoards.thumb,
+            faisca: pensaBoards.faisca,
+            // O plano do Família e a contagem dos cartões (17/12/2026): lidos do documento, sem
+            // coluna nova. O resumo sai da régua do core.
+            plan: sql<unknown>`${pensaBoards.document}->'plan'`,
+            cards: sql<number>`coalesce(jsonb_array_length(${pensaBoards.document}->'nodes'), 0)::int`,
           })
           .from(pensaBoards)
           .where(and(scope(context), isNull(pensaBoards.deletedAt)))
           .orderBy(desc(pensaBoards.updatedAt))
           .limit(100)
         context.assertCurrent()
-        return rows.map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() }))
+        return rows.map(({ plan, ...row }) => ({
+          ...row,
+          updatedAt: row.updatedAt.toISOString(),
+          plan: pensaBoardPlanSummary(plan),
+        }))
       },
     )
   }
@@ -217,7 +240,7 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
               revision: 1,
               requestId: input.requestId,
               document: input.document,
-              thumb: pensaBoardThumb(input.document),
+              ...pensaBoardSavedLook(input),
               updatedAt: at,
             })
             .onConflictDoNothing()
@@ -259,8 +282,9 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
           .set({
             title: input.document.title,
             document: input.document,
-            // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido.
-            thumb: pensaBoardThumb(input.document),
+            // Marco C (C3b): a miniatura desenhada, gerada aqui do documento já conferido (ou a
+            // capa da Faísca), e os lugares preenchidos do quadro da Faísca, para os selos.
+            ...pensaBoardSavedLook(input),
             revision,
             requestId: input.requestId,
             updatedAt: at,

@@ -9,6 +9,7 @@ import {
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { z } from 'zod'
+import { PURCHASE_FULFILLMENT_POLICY } from '../../../members/src/domain/commerce/purchase-delivery'
 import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import type { EntitlementSnapshot } from '../../../members/src/domain/entitlement/entitlement-snapshot'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -273,6 +274,84 @@ describe.skipIf(!configured)('P1-02 E6/E7: curso e conquista pela identidade atu
     }
     expect(await settled).toBeNull()
   }, 10000)
+  test('jornada contratada, perfil de cinco anos, curso e primeira aula', async () => {
+    if (!stack) throw new Error('Stack real ausente.')
+    const s = stack,
+      home = await s.household(),
+      purchased = await s.familySource(
+        home.familyId,
+        [{ kind: 'journey', audience: 'kids' }],
+        2,
+        'purchase',
+        PURCHASE_FULFILLMENT_POLICY,
+      ),
+      profileId = await s.prepareChild(home, purchased, 'Sol', 5)
+    expect((await s.settleAdmission(profileId)).profile).toBe('ready')
+    const guest = await s.inviteGuardian(home, profileId, [
+        'read_progress',
+        'organize_activities',
+        'manage_consents',
+      ]),
+      study = await s.studySession(guest.guestId, profileId),
+      db = drizzle(s.membersSql, { schema: membersSchema }),
+      courseId = randomUUID(),
+      moduleId = randomUUID(),
+      firstId = randomUUID(),
+      now = new Date(),
+      headers = {
+        'x-auth-user-id': profileId,
+        'x-auth-account-id': guest.guestId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        'x-auth-kids-context': 'student',
+        [KIDS_IDENTITY_HEADERS.sessionId]: study.sessionId,
+        [SESSION_EXPIRATION_HEADER]: new Date(Date.now() + 3600000).toISOString(),
+      }
+    await s.db
+      .update(profiles)
+      .set({ identityConfirmedAt: now, publicNickname: 'Criador' })
+      .where(eq(profiles.id, profileId))
+    await db.insert(courses).values({
+      id: courseId,
+      slug: 'jornada-faisca-teste',
+      title: 'Curso real E6/E7',
+      audience: 'kids',
+      origin: 'shared_journey',
+      destination: null,
+      status: 'published',
+      workloadHours: 20,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await db
+      .insert(modules)
+      .values({ id: moduleId, courseId, title: 'Unidade', createdAt: now, updatedAt: now })
+    await db.insert(lessons).values([
+      {
+        id: firstId,
+        moduleId,
+        courseId,
+        slug: 'primeira',
+        title: 'Primeira',
+        sortOrder: 0,
+        isPublished: true,
+        createdAt: now,
+        updatedAt: now,
+      },
+    ])
+    await db.insert(lessonBlocks).values({
+      id: randomUUID(),
+      lessonId: firstId,
+      kind: 'rich_text',
+      content: { kind: 'rich_text', markdown: 'Atividade sintética' },
+    })
+    const path = '/members/courses/jornada-faisca-teste'
+    const list = await s.membersRequest('/members/courses?audience=kids', { headers })
+    expect(list.status).toBe(200)
+    expect(JSON.stringify(await list.json())).toContain(courseId)
+    expect((await s.membersRequest(path, { headers })).status).toBe(200)
+    expect((await s.membersRequest(`${path}/lessons/${firstId}`, { headers })).status).toBe(200)
+  }, 20000)
   test('Study B mantém curso V1 de C, fatos de A e certificado permanente; positivo em sombra não fabrica matrícula', async () => {
     if (!stack) throw new Error('Stack real ausente.')
     const s = stack,

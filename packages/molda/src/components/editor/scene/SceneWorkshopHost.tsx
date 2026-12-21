@@ -1,3 +1,5 @@
+import { creationEditorBand, FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -9,9 +11,12 @@ import { openSceneWorkshop } from '../../../state/openSceneWorkshop'
 import type { SceneEditorStore } from '../../../state/sceneEditorStore'
 import { createScenePersistence } from '../../../state/scenePersistence'
 import type { SceneViewportFactory } from '../../../viewport/sceneViewportTypes'
+import { useOptionalMoldaApp } from '../../appContext'
 import type { MoldaCompletionControl } from '../../completionControl'
 import { Button } from '../../ui/Button'
 import type { ResyncToStudio } from '../useStudioResync'
+import { FaiscaSceneWorkshop } from './faisca/FaiscaSceneWorkshop'
+import { useMoldaFaixaNaAulaValue } from './faisca/faixaNaAula'
 import type { SceneExitMode } from './SceneExitControl'
 import type { RestoreSceneProject } from './SceneProjectRestore'
 import { SceneStart } from './SceneStart'
@@ -47,6 +52,13 @@ export function SceneWorkshopHost({
   /** O editor do documento aberto (`null` ao fechar). É assim que o bloco de aula lê e salva. */
   onEditorChange?: (editor: SceneEditorStore | null) => void
 }) {
+  // A aula interativa fornece o contexto da faixa. Na visualização sem edição,
+  // mantemos a oficina comum, mesmo com a experiência por faixa habilitada.
+  const band = useCreatorPresentation()?.band
+  const aula = useMoldaFaixaNaAulaValue()
+  const telaDaFaixa = exitable || (FAIXA_NA_AULA.liga && aula.naAula)
+  const faixa = telaDaFaixa ? creationEditorBand(band) : null
+  const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen ?? aula.listen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
     [store],
@@ -174,6 +186,23 @@ export function SceneWorkshopHost({
           onOpen={choose}
           onRestore={restore}
           viewportFactory={viewportFactory}
+        />
+      ) : current && faixa ? (
+        <FaiscaSceneWorkshop
+          key={current.id}
+          band={faixa}
+          editor={current.editor}
+          storage={current.editor.storage}
+          recovery={current.editor.recovery}
+          viewportFactory={viewportFactory}
+          theme={theme}
+          // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
+          onExit={exitable ? leave : undefined}
+          listen={listen}
+          {...((faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario') && exitable
+            ? { onRestore: restore }
+            : {})}
+          {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
         />
       ) : current ? (
         <SceneWorkshop

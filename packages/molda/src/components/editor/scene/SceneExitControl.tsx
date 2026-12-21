@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type JSX, type RefObject, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { MoldaSceneDocument } from '../../../scene/document'
 import type { EditorStore } from '../../../state/editorStore'
@@ -8,24 +8,27 @@ import { ArrowLeft } from '../../ui/icons'
 
 export type SceneExitMode = 'saved' | 'discard'
 
-/** Exiting cancels previews only after explicit consent, never merely opening the dialog. */
-export function SceneExitControl({
+/**
+ * O fluxo de sair (salvar, conferir e só então `onExit`) e o diálogo dele, sem o botão: a seta do
+ * `SceneExitControl` e o "Meus modelos" da moldura do Família disparam o MESMO caminho. O
+ * diálogo devolve o foco a `returnFocusTo` (ou a quem estava focado ao abrir).
+ */
+export function useSceneExit({
   editor,
   cancelPreview,
   backup,
   onExit,
   beforeExit,
-  requestTransition = (action) => action(),
+  returnFocusTo,
 }: {
   editor: EditorStore<MoldaSceneDocument>
   cancelPreview(): void
   backup(): boolean
   onExit(mode: SceneExitMode): void
   beforeExit?(): Promise<boolean>
-  requestTransition?(action: () => void): void
-}) {
+  returnFocusTo?: RefObject<HTMLElement | null>
+}): { leave(): void; dialog: JSX.Element } {
   const copy = COPY.scene.exit
-  const trigger = useRef<HTMLButtonElement>(null)
   const session = useMemo(
     () => ({ editor, onExit, active: false, serial: 0, busy: false }),
     [editor, onExit],
@@ -86,6 +89,83 @@ export function SceneExitControl({
       if (owns()) session.busy = false
     }
   }
+  const dialog = (
+    <Dialog open={current.open} title={copy.title} onClose={close} returnFocusTo={returnFocusTo}>
+      <p className="text-sm text-mld-text-soft">{copy.hint}</p>
+      {current.error && (
+        <p role="alert" className="mt-3 text-sm text-mld-danger">
+          {current.error}
+        </p>
+      )}
+      {current.pending && (
+        <p role="status" className="mt-3 text-sm text-mld-muted">
+          {copy.saving}
+        </p>
+      )}
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button onClick={close}>{copy.stay}</Button>
+        <Button variant="primary" disabled={current.pending} onClick={() => void saveAndLeave()}>
+          {copy.save}
+        </Button>
+        {current.error && (
+          <>
+            <Button
+              onClick={() => {
+                if (!backup())
+                  setState({ session, open: true, pending: false, error: COPY.scene.backupError })
+              }}
+            >
+              {COPY.scene.backup}
+            </Button>
+            <Button
+              onClick={() => {
+                session.serial++
+                session.editor.getState().dispose()
+                setState({ session, open: false, pending: false, error: null })
+                session.onExit('discard')
+              }}
+            >
+              {copy.discard}
+            </Button>
+          </>
+        )}
+      </div>
+    </Dialog>
+  )
+  return { leave: () => void saveAndLeave(), dialog }
+}
+
+/** Exiting cancels previews only after explicit consent, never merely opening the dialog. */
+export function SceneExitControl({
+  editor,
+  cancelPreview,
+  backup,
+  onExit,
+  beforeExit,
+  requestTransition = (action) => action(),
+  label,
+  className = 'sz-tool-back',
+}: {
+  editor: EditorStore<MoldaSceneDocument>
+  cancelPreview(): void
+  backup(): boolean
+  onExit(mode: SceneExitMode): void
+  beforeExit?(): Promise<boolean>
+  requestTransition?(action: () => void): void
+  /** O nome da seta (padrão "Meus projetos"); a Faísca diz "Voltar para Minhas criações". */
+  label?: string
+  className?: string
+}) {
+  const copy = COPY.scene.exit
+  const trigger = useRef<HTMLButtonElement>(null)
+  const exit = useSceneExit({
+    editor,
+    cancelPreview,
+    backup,
+    onExit,
+    beforeExit,
+    returnFocusTo: trigger,
+  })
   return (
     <>
       {/*
@@ -95,58 +175,18 @@ export function SceneExitControl({
       <button
         ref={trigger}
         type="button"
-        title={copy.open}
-        className="sz-tool-back"
+        title={label ?? copy.open}
+        className={className}
         onClick={() => {
           requestTransition(() => {
-            void saveAndLeave()
+            exit.leave()
           })
         }}
       >
         <ArrowLeft aria-hidden="true" />
-        <span className="sr-only">{copy.open}</span>
+        <span className="sr-only">{label ?? copy.open}</span>
       </button>
-      <Dialog open={current.open} title={copy.title} onClose={close} returnFocusTo={trigger}>
-        <p className="text-sm text-mld-text-soft">{copy.hint}</p>
-        {current.error && (
-          <p role="alert" className="mt-3 text-sm text-mld-danger">
-            {current.error}
-          </p>
-        )}
-        {current.pending && (
-          <p role="status" className="mt-3 text-sm text-mld-muted">
-            {copy.saving}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={close}>{copy.stay}</Button>
-          <Button variant="primary" disabled={current.pending} onClick={() => void saveAndLeave()}>
-            {copy.save}
-          </Button>
-          {current.error && (
-            <>
-              <Button
-                onClick={() => {
-                  if (!backup())
-                    setState({ session, open: true, pending: false, error: COPY.scene.backupError })
-                }}
-              >
-                {COPY.scene.backup}
-              </Button>
-              <Button
-                onClick={() => {
-                  session.serial++
-                  session.editor.getState().dispose()
-                  setState({ session, open: false, pending: false, error: null })
-                  session.onExit('discard')
-                }}
-              >
-                {copy.discard}
-              </Button>
-            </>
-          )}
-        </div>
-      </Dialog>
+      {exit.dialog}
     </>
   )
 }

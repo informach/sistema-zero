@@ -1,0 +1,503 @@
+computacao-construtor-a01-p01
+
+A equipe da Estação da Mata vai estudar os pássaros. No mapa, as letras marcam as linhas e os números marcam as colunas. Essa grade é uma matriz. Para encontrar A dois, sigo a linha A até a segunda coluna. Sua missão é marcar dois pontos novos, na ordem do roteiro.
+
+Marque a nascente em B3. Depois marque o abrigo em C1.
+
+Siga a segunda linha até o fim.
+
+O abrigo fica no começo da última linha.
+
+Em B três, procure a linha B e a coluna 3.
+
+Confira a nascente. Cruze a linha B com a coluna 3.
+
+Confira o abrigo. C1 fica na linha de baixo, à esquerda.
+
+As coordenadas indicam dois lugares diferentes na mesma matriz.
+
+computacao-construtor-a01-p02
+
+Cada ponto tem um registro, como uma ficha com campos. O código identifica o lugar. Os campos contam onde fica e o que acontece lá. Chegou um aviso. A estação do abrigo continua no mesmo lugar, mas agora está em manutenção. Edite só o necessário.
+
+Atualize o abrigo em C1 para “Em manutenção”. Preserve a nascente.
+
+Identifique o ponto pelo nome e pela posição.
+
+A situação mudou por um tempo. O código ficou igual.
+
+Um registro reúne campos sobre o mesmo objeto.
+
+Você mudou a ficha da nascente. Selecione o abrigo.
+
+A equipe vai consertar o abrigo. Confira a situação temporária.
+
+O registro A2 mudou de situação e continuou em C1. A outra ficha ficou intacta.
+
+computacao-construtor-a02-p01
+
+Uma lista guarda itens em sequência. A equipe colocou água, lanterna e mapa na mochila. Já é dia, e o rádio precisa ficar pronto para uso. Retire o que sobrou, acrescente o rádio e leve o primeiro item para o começo. Acompanhe como as posições mudam.
+
+Retire a lanterna. Ponha o rádio antes da água e deixe o mapa por último.
+
+Use o sinal de menos para tirar a lanterna.
+
+Quem vai precisar do rádio deve alcançá-lo primeiro.
+
+Ao tirar um item, os próximos mudam de posição.
+
+O rádio ficou longe do começo. Mova-o para a primeira posição.
+
+A água fica entre o rádio e o mapa.
+
+A lista encolheu, cresceu e mudou de ordem sem perder a água e o mapa.
+
+computacao-construtor-a02-p02
+
+Um mapa de ligações, ou grafo, tem pontos e caminhos. Uma linha permite ir de um ponto ao outro nos dois sentidos. A base já alcança o lago e a torre. O mirante ainda está isolado. Adicione uma ponte e escolha uma parada para testar a viagem.
+
+Ligue o mirante à rede e chegue lá com uma parada.
+
+A ponte nova precisa tocar o mirante.
+
+Passe pelo ponto que acabou de ganhar uma ponte até o mirante.
+
+Para viajar entre dois pontos, procure uma linha ligando os dois.
+
+Essa ponte une dois pontos já ligados à base. O mirante ficou de fora.
+
+A primeira parte funciona, mas falta a ligação da parada ao mirante. Troque a parada ou a ponte.
+
+Você criou um caminho com duas ligações. Há outra ponte que também resolve.
+
+computacao-construtor-a03-p01
+
+A máquina planta uma muda a cada comando. Para fazer um canteiro, ela repete esse comando em uma fileira. Depois muda de linha e repete a fileira inteira. É uma repetição dentro da outra. O total de mudas pode até ser igual em dois canteiros com desenhos diferentes.
+
+Plante duas fileiras com três mudas em cada uma.
+
+Conte primeiro as linhas de cima para baixo.
+
+Em cada linha, conte os espaços da esquerda para a direita.
+
+O comando de dentro faz a fileira. O de fora começa outra.
+
+Confira quantas fileiras a máquina começou.
+
+A quantidade de fileiras está certa. Ajuste só as mudas de cada uma.
+
+A repetição de fora criou duas fileiras. A de dentro plantou três mudas em cada uma.
+
+computacao-construtor-a03-p02
+
+Agora o comprimento muda. A máquina faz duas fileiras, mas não sabe quantas mudas cabem. Antes de plantar, ela pergunta se chegou à cerca. Se chegou, passa à próxima linha. Se ainda há terra, planta e avança. Descubra por que uma contagem fixa não funciona nas duas linhas.
+
+Encha as duas fileiras sem tocar na cerca. Preveja o total.
+
+Uma quantidade fixa pode deixar espaço ou passar da cerca.
+
+Conte as casas livres nas duas fileiras.
+
+O sensor olha a próxima casa antes de plantar.
+
+Compare o fim das linhas. A posição da cerca muda.
+
+A regra usou todas as casas livres. Conte as mudas das duas linhas.
+
+A mesma regra produziu duas e quatro mudas. O sensor decidiu quando parar.
+
+computacao-construtor-a04-p01
+
+A porta de irrigação depende de dois sinais. Para abrir, precisa ter sol E solo seco. Se apenas um sinal chegar, ela continua fechada. Teste três horários. Em cada linha, preveja o resultado antes de ligar os sensores.
+
+Abra só quando há sol E o solo está seco.
+
+Compare os dois sinais da primeira linha.
+
+Nas outras linhas, qual sinal está faltando?
+
+Com E, os dois sinais precisam valer ao mesmo tempo.
+
+Com sol e solo seco, as duas condições foram atendidas.
+
+Nesta linha falta uma condição. Basta uma faltar para a porta fechar.
+
+Só a primeira linha reuniu sol e solo seco ao mesmo tempo.
+
+computacao-construtor-a04-p02
+
+A regra do alerta é diferente. Ele toca se há vento OU se NÃO há luz. Não ter luz significa estar no escuro. O ou aceita uma das condições e também as duas juntas. Verifique cada cenário antes de decidir.
+
+Ative o alerta se há vento OU se NÃO há luz.
+
+Com vento, o alerta já pode tocar.
+
+Escuro significa que não há luz. O que acontece se as duas pistas valerem?
+
+O NÃO inverte a pista sobre a luz. Com OU, uma pista já basta.
+
+O vento basta para ativar o alerta, mesmo de dia.
+
+Reveja a linha marcada. Com vento ou no escuro, o alerta toca.
+
+O alerta ficou quieto só quando havia luz e não havia vento.
+
+computacao-construtor-a05-p01
+
+Um robô percorre os vasos em ordem. Antes de avançar, lê o solo. Se está seco, precisa de água. Se está úmido, deve ficar como está. O robô repete a decisão até visitar todos os vasos. Monte uma regra que cuide de cada um deles.
+
+Regue só os vasos secos e visite todos.
+
+O vaso seco precisa de uma gota.
+
+O último vaso também precisa de uma visita.
+
+Observe, escolha a ação, avance e repita.
+
+O primeiro vaso continuou seco. Confira a ação para solo seco.
+
+Confira se o robô poupou o vaso úmido e chegou ao fim.
+
+O robô tomou uma decisão a cada visita e regou os vasos 1 e 3.
+
+computacao-construtor-a05-p02
+
+Uma ferramenta de inteligência artificial sugeriu parar depois do segundo vaso. Parece que tudo funcionou, até olharmos o terceiro. Vamos acompanhar o programa, procurar a primeira falha e corrigir uma parte só. Anote na apresentação que a sugestão foi testada pela equipe.
+
+Teste a sugestão da ferramenta. Corrija a parada para cuidar dos três vasos.
+
+Os dois primeiros vasos receberam os cuidados certos.
+
+Mude a regra que encerra as visitas.
+
+Uma sugestão precisa passar pelo teste do último vaso.
+
+O vaso seco precisa ser regado. Reveja a primeira decisão.
+
+Observe o vaso úmido e o último da fila. Qual comando deixou trabalho por fazer?
+
+A equipe revisou a sugestão da ferramenta. O terceiro vaso também recebeu água.
+
+computacao-construtor-a06-p01
+
+Para enviar o símbolo da trilha, vamos transformar o desenho em dados. Cada quadradinho é um pixel. Usaremos um para uma casa pintada e zero para uma casa vazia. Leia uma linha de cada vez, começando no alto à esquerda. O outro computador usa a mesma legenda para reconstruir a figura.
+
+Copie o símbolo. Toque nos pixels e transmita o código.
+
+A primeira linha tem só o centro pintado.
+
+Na segunda linha, compare as três casas com o modelo.
+
+Cada pixel vira um dígito. A ordem também faz parte do código.
+
+Leia da esquerda para a direita. Comece pelo canto vazio.
+
+O primeiro pixel diferente está marcado. Inverta essa casa e transmita de novo.
+
+O desenho virou seis dígitos. Com a mesma ordem e legenda, o receptor refez a imagem.
+
+computacao-construtor-a06-p02
+
+Agora vamos receber uma imagem. Dois dígitos juntos representam uma cor. Zero zero indica areia. Zero um representa água. Um zero indica mata. Um um é o sol. Para ler a mensagem, separe os pares em vez de ler cada dígito sozinho.
+
+Decifre os quatro pares na ordem da mensagem.
+
+Veja o par inteiro, inclusive o zero à esquerda.
+
+01 e 10 têm os mesmos dígitos, mas a ordem muda a cor.
+
+Cada par de dígitos representa uma cor da legenda.
+
+O primeiro par é zero um. Procure essa linha na legenda.
+
+Confira o par da casa marcada, sem inverter os dígitos.
+
+Água, mata, areia e sol. A legenda permitiu reconstruir as quatro cores.
+
+computacao-construtor-a07-p01
+
+A equipe quer captar o canto de uma ave, transformar o sinal, guardar o arquivo e ouvir depois. O microfone recebe o som. O processador executa os cálculos. O armazenamento conserva os dados. Para ouvir, é preciso uma saída de som. Ligue as peças conforme a tarefa.
+
+Monte o caminho para captar, processar, guardar e ouvir.
+
+Qual peça recebe o canto da ave?
+
+O arquivo fica guardado antes de ser ouvido.
+
+Cada parte do computador tem uma função no percurso do som.
+
+Comece na peça que recebe som do ambiente.
+
+Compare a função marcada com a peça escolhida. Para ouvir, precisamos de uma saída de som.
+
+A gravação entrou pelo microfone, foi processada, guardada e saiu pelo alto-falante.
+
+computacao-construtor-a07-p02
+
+O programa de gravação pede para abrir o arquivo e tocar o som. O sistema operacional executa programas e organiza o acesso às peças. Se o som estiver saindo pelos fones, aumentar o brilho não ajuda. Teste a ligação e mude o destino do áudio.
+
+Ligue o gravador à caixa de som da turma.
+
+O arquivo guarda dados. Quem gerencia os dispositivos?
+
+Todos querem ouvir juntos.
+
+O sistema operacional faz a ligação entre o programa e o equipamento.
+
+O pedido precisa de uma camada que gerencia programas e dispositivos.
+
+A saída escolhida ainda não leva o som à turma.
+
+O sistema operacional encaminhou o som do aplicativo à caixa escolhida.
+
+computacao-construtor-a08-p01
+
+A equipe vai levar o tablet à mata, onde não há conexão. No tablet há uma cópia de ontem. No servidor remoto está o mapa de hoje. Antes de sair, precisamos guardar a versão de hoje no aparelho. Quando o sinal desaparecer, teste o que ainda pode ser aberto.
+
+Prepare o mapa de hoje para abrir sem internet.
+
+Um endereço não é uma cópia dos dados.
+
+Sem rede, procure o arquivo no aparelho.
+
+Uma cópia local está no aparelho. Um arquivo remoto pode depender da conexão.
+
+O tablet ainda tem o mapa antigo. Copie o arquivo atualizado.
+
+O servidor ficou fora de alcance. Onde está a cópia baixada?
+
+Você levou a cópia atual no tablet. O original remoto continuou no servidor.
+
+computacao-construtor-a08-p02
+
+O projeto conserva texto e figura em partes separadas. Uma imagem exportada pode juntar tudo numa camada. O título da trilha está errado. Abra o que permite trocar só o texto e faça uma nova imagem para o mural. Guarde o projeto para a próxima revisão.
+
+Corrija só o título e entregue uma imagem sem perder o projeto.
+
+Qual arquivo mantém a caixa de texto separada?
+
+Serão necessários dois arquivos no final.
+
+O projeto conserva as partes. A imagem é uma cópia para mostrar.
+
+A imagem tem uma camada só. Procure o projeto para editar o título.
+
+Escolha uma cópia para mostrar e preserve a versão editável.
+
+O título mudou no projeto. A nova imagem está pronta para mostrar e o projeto continua editável.
+
+computacao-construtor-a09-p01
+
+Vamos convidar a turma para conhecer a reserva. No editor, combine um símbolo, uma mensagem e uma cor de fundo. Veja a prévia a cada escolha. Leia o cartaz em voz alta. Ele conta o que você quer dizer? Experimente outra versão antes de guardar.
+
+Crie seu cartaz. Escolha ilustração, mensagem e fundo.
+
+Comece pela figura que chama sua atenção.
+
+Compare a mesma mensagem em dois fundos.
+
+Um cartaz combina o que se vê e o que se lê.
+
+Escolha um símbolo.
+
+Complete o cartaz com mensagem e cor.
+
+Você combinou ilustração, texto e cor. Mostre como uma troca mudaria o convite.
+
+computacao-construtor-a09-p02
+
+Na apresentação, quem assiste vê uma tela de cada vez. Primeira tela, apresente a descoberta. Segunda tela, indique como cuidar da mata. Escolha uma abertura e um convite para agir. Use os controles de apresentação para conferir o ritmo da sua história.
+
+Crie e apresente duas telas sobre a reserva.
+
+Que descoberta vai abrir a história?
+
+Pense no que os visitantes podem fazer na reserva.
+
+A ordem das telas muda a história de quem assiste.
+
+Escolha uma abertura.
+
+Inclua uma ação para quem vai assistir.
+
+Você fez uma apresentação com começo e convite para agir. Compare com o cartaz de uma tela.
+
+computacao-construtor-a10-p01
+
+O mural tem uma notícia antiga, um aviso da equipe de hoje e uma cópia do aviso. Para decidir sobre a ponte, precisamos saber quem observou, quando e com que evidência. Uma cópia não é uma nova observação. Vamos comparar o relatório com o registro de outra equipe.
+
+Encontre a inspeção de hoje e uma confirmação independente.
+
+Procure quem esteve na ponte hoje.
+
+Uma segunda equipe precisa ter conferido por conta própria.
+
+Duas publicações podem repetir a mesma fonte.
+
+Compare a data e quem fez a inspeção, não o destaque do título.
+
+Uma cópia repete o aviso. Procure a outra vistoria.
+
+Duas equipes observaram a ponte fechada hoje. A notícia antiga já não orienta a visita.
+
+computacao-construtor-a10-p02
+
+Uma ferramenta de inteligência artificial sugeriu que todas as aves registradas eram azuis. A planilha tem três observações. Examine cada registro, procure uma exceção e escreva uma conclusão que os dados apoiam. Guarde também a origem da sugestão.
+
+Confira o palpite e monte uma conclusão com a origem da ideia.
+
+Que registro tem outra cor?
+
+Conte o que foi observado e indique quem revisou.
+
+Uma única exceção pode derrubar uma frase sobre todos.
+
+Esse registro combina com o palpite. Procure uma exceção.
+
+A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.
+
+Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida.
+
+computacao-construtor-a11-p01
+
+A turma quer contar quantas aves foram vistas. Para isso, não precisa da foto da criança nem de seu endereço. Vamos limitar o que coletamos, guardar a ficha em lugar de acesso combinado e mostrar ao público apenas a contagem. Tudo aqui é inventado.
+
+Monte uma ficha de contagem segura e escolha o que vai ao mural.
+
+A pergunta é sobre as aves.
+
+Confira quem pode abrir a ficha e qual parte vai ao mural.
+
+Antes de recolher um dado, pergunte para que ele serve.
+
+Esse campo identifica uma pessoa e não ajuda na contagem.
+
+Guarde a ficha com a equipe e mostre apenas o total.
+
+Você reduziu a coleta, protegeu a ficha e compartilhou só o resultado.
+
+computacao-construtor-a11-p02
+
+A apresentação precisa de som. A turma gravou folhas ao vento e autorizou o uso com crédito. Uma artista chamada Lia ofereceu outra faixa com a mesma condição. Um terceiro arquivo não informa quem pode usá-lo. Escolha um som autorizado e escreva o crédito de quem fez.
+
+Escolha um som permitido e assine com a autoria certa.
+
+Há dois arquivos autorizados.
+
+Confira se quem aparece no crédito fez o som escolhido.
+
+Dar crédito e ter autorização são dois cuidados diferentes.
+
+Não sabemos se esse arquivo pode ser usado. Procure uma autorização.
+
+A licença pede crédito. Faça o nome combinar com o arquivo.
+
+A obra escolhida tem autorização e a apresentação identifica a autoria.
+
+computacao-construtor-a12-p01
+
+Antes da planilha, uma pesquisadora contava cada marca do caderno. Hoje a planilha soma registros para ela. A pessoa continua tendo uma tarefa importante. Conferir se cada observação entrou só uma vez. Monte uma reportagem comparando essas duas maneiras de trabalhar.
+
+Monte uma reportagem sobre o que mudou e o que ainda precisa de revisão.
+
+Pense em como se contava sem computador.
+
+Quem verifica se uma observação apareceu duas vezes?
+
+Uma soma rápida também pode repetir um dado lançado duas vezes.
+
+A caderneta dependia de contagem manual.
+
+Confira a mudança trazida pela planilha e o cuidado que continua com a pessoa.
+
+A planilha acelerou a soma. A equipe ainda precisa conferir os registros.
+
+computacao-construtor-a12-p02
+
+Câmeras automáticas ajudam a observar animais à noite. Elas registram movimentos sem uma pessoa sempre ao lado. Também podem fotografar alguém que passa pela trilha. Faça uma nota para a equipe. Escolha um benefício, um cuidado e um título que expresse sua opinião.
+
+Crie sua nota sobre a câmera. Compare uma vantagem e um cuidado.
+
+Você pode começar por qualquer um dos títulos.
+
+A câmera registra movimentos, mas quem confere as fotos?
+
+Uma tecnologia pode ajudar o trabalho e trazer novos cuidados.
+
+Escolha um título para a nota.
+
+A câmera não elimina a revisão. Pense no que fazer se alguém aparecer na foto.
+
+Seu relato mostra uma mudança no trabalho e um cuidado que a equipe precisa manter.
+
+computacao-construtor-a13-p01
+
+No vale não há sinal de internet. A equipe levou um tablet carregado, com editor instalado, e um caderno. Ambos podem guardar anotações. Um formulário que depende de conexão fica fora de alcance. Escolha uma solução e mostre por que ela serve.
+
+Faça anotações sem rede e combine a ferramenta com o motivo.
+
+Há duas maneiras que funcionam sem sinal.
+
+Combine cada ferramenta com o lugar onde ela guarda a anotação.
+
+A melhor ferramenta depende das condições de uso.
+
+Esse formulário exige sinal. Escolha o caderno ou o editor local.
+
+O caderno usa papel. O editor local grava no aparelho. Confira sua dupla.
+
+Sua escolha funciona nas condições do vale. Outra solução também serve se o motivo combinar.
+
+computacao-construtor-a13-p02
+
+De volta à escola, há conexão e duas equipes em salas diferentes. Precisamos alterar ao mesmo tempo o mesmo mapa sem tornar o projeto público. Uma foto não conserva as partes de edição. Compare o que as ferramentas permitem e escolha a permissão adequada.
+
+Permita que só as duas equipes editem o mesmo mapa.
+
+Procure a ferramenta que permite mudar o mesmo documento à distância.
+
+Quem precisa editar? Quem não precisa ter acesso?
+
+Uma cópia para ver não permite editar o mesmo projeto em conjunto.
+
+Uma imagem ou um caderno separado não permite a edição simultânea.
+
+Restrinja a edição às duas equipes, sem abrir ao público.
+
+A rede permite trabalhar em conjunto. A permissão limita quem pode mudar o mapa.
+
+computacao-construtor-a14-p01
+
+Há quatro registros no caderno. Um deles é só um ensaio da câmera. Outro é uma repetição. Para contar os avistamentos, vamos percorrer a lista. Para cada ficha, pergunte se é uma observação real e se não está repetida. Se as duas respostas forem sim, inclua a ficha. Depois compare sua seleção.
+
+Monte o filtro. Conte só as observações reais sem repetição.
+
+O primeiro registro atende aos dois critérios.
+
+Ensaio e repetição ficam fora por motivos diferentes.
+
+Inclua observações reais que não estejam repetidas.
+
+O registro 1 é real e ainda não apareceu.
+
+Olhe a ficha marcada. Confira o tipo e depois veja se é repetida.
+
+O filtro deixou duas observações. Cada registro passou pelas mesmas perguntas.
+
+computacao-construtor-a14-p02
+
+Chegou a hora de apresentar a expedição. O relatório tem duas observações válidas. A turma fez uma ilustração e autorizou o uso com crédito. Há também uma foto de visitantes sem permissão. Faça o boletim com o resultado conferido, a imagem autorizada e a autoria.
+
+Monte o boletim final com a contagem revisada e uma imagem autorizada.
+
+Use o total que passou pelo filtro.
+
+Só uma das imagens tem autorização com autoria conhecida.
+
+Confira os dados, a permissão e o crédito antes de mostrar o trabalho.
+
+O boletim precisa usar o total revisado. Ensaio e duplicação não contam.
+
+Revise a autorização da imagem e o crédito da turma.
+
+Boletim pronto! Você organizou dados, testou uma regra e publicou no mural simulado com cuidado.

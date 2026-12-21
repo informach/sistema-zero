@@ -25,10 +25,10 @@ export interface MemberProxyConfig {
   isRootProtected: boolean
   /**
    * Fora do Kids, a página protegida sem sessão vai para `/login` levando o destino INTERNO em
-   * `next` (o mesmo `loginRedirect` do Kids). O Escola usa; o Família segue indo ao `/login` puro.
+   * `next` (o mesmo `loginRedirect` do Kids). O Escola usa true. O Família filtra o destino antes de montar a URL.
    * Quem consome o `next` confere de novo se ele é um caminho do próprio app.
    */
-  loginNext?: boolean
+  loginNext?: boolean | ((destination: string) => string | null)
   /**
    * Caminhos PÚBLICOS dentro de um prefixo protegido (ex.: `/ajuda/entrar`, a ajuda de quem não
    * consegue entrar, debaixo do `/ajuda` logado do adulto). Vale o caminho exato e as subrotas.
@@ -269,12 +269,16 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
    */
   async function redirectWithoutSession(req: NextRequest): Promise<NextResponse> {
     const { pathname } = req.nextUrl
-    // `loginNext` (app Escola) leva o destino em toda entrada; `loginReturnPaths` (Família), só nesses.
-    if (!cfg.kidsAccess)
+    if (!cfg.kidsAccess) {
+      if (typeof cfg.loginNext === 'function') {
+        const next = cfg.loginNext(pathname + req.nextUrl.search)
+        return loginRedirect(req, '/login', next)
+      }
       return cfg.loginNext ||
         cfg.loginReturnPaths?.some((path) => pathname === path || pathname.startsWith(`${path}/`))
         ? loginRedirect(req, '/login')
-        : redirectToLogin(req)
+        : loginRedirect(req, '/login', null)
+    }
     if (pathname === '/') {
       const device = req.cookies.get(studyDeviceCookieOf(accessCookie))?.value
       const student = await hasLiveStudyDevice(device, forwardHeadersFrom(req))
@@ -354,12 +358,6 @@ function isAccessExpired(token: string | undefined): boolean {
   }
 }
 
-function redirectToLogin(req: NextRequest): NextResponse {
-  const url = req.nextUrl.clone()
-  url.pathname = '/login'
-  return NextResponse.redirect(url)
-}
-
 function isParentArea(pathname: string): boolean {
   return /^\/(pais|responsavel)(\/|$)/.test(pathname)
 }
@@ -369,12 +367,15 @@ function isParentArea(pathname: string): boolean {
  * INTERNO em `next` (também na área dos pais, que antes perdia o destino). Quem consome o `next`
  * confere de novo o público dele.
  */
-function loginRedirect(req: NextRequest, target: string): NextResponse {
+function loginRedirect(
+  req: NextRequest,
+  target: string,
+  next: string | null = req.nextUrl.pathname + req.nextUrl.search,
+): NextResponse {
   const url = req.nextUrl.clone()
-  const next = `${url.pathname}${url.search}`
   url.pathname = target
   url.search = ''
-  if (next !== '/' && next !== target) url.searchParams.set('next', next)
+  if (next && next !== '/' && next !== target) url.searchParams.set('next', next)
   return NextResponse.redirect(url)
 }
 

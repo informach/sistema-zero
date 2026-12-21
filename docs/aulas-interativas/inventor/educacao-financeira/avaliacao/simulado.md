@@ -1,163 +1,203 @@
-# Simulado de educação financeira
-Perfil de apresentação: inventor. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Inventor
 
-## Questão1
-Um município quer comparar trocas e registrar preços na mesma unidade. Que função do dinheiro está em uso?
-- A. Garantia de que todo preço será fixo.
-- B. Criação automática de recursos por cartão.
-- C. Unidade de conta, além de facilitar pagamentos.
-- D. Garantia de que qualquer pessoa tem a mesma renda.
-- E. Substituição de todo planejamento.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma pessoa quer contratar seguro e outra quer intermediar compra de investimentos. Qual correspondência é adequada?
-- A. Cartão de crédito e moeda.
-- B. Índice de inflação e salário.
-- C. Seguradora e corretora de valores, respectivamente.
-- D. Somente uma loja de bens de consumo.
-- E. As instituições têm todas exatamente a mesma função.
+## Questão 1
 
-## Questão3
-No período entram 750 reais. Saem 280,170 e 140. Quanto permanece?
-- A. R$ 590,00
-- B. R$ 140,00
-- C. R$ 170,00
-- D. R$ 750,00
+Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+
+- A. Como se fosse renda nova.
+- B. Só quando o limite do cartão acabar.
+- C. Como compromisso com a data e o valor da fatura.
+- D. Só depois de pagar juros.
+- E. No orçamento da loja, sem registrar o do comprador.
+
+## Questão 2
+
+Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+
+- A. Comparar somente os nomes dos produtos.
+- B. Usar apenas o rendimento anunciado antes dos custos.
+- C. Usar o rendimento líquido e a inflação do mesmo período.
+- D. Comparar qualquer taxa anual com a inflação de um dia.
+- E. Somar a inflação ao saldo final como se fosse depósito.
+
+## Questão 3
+
+Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+
+- A. R$ 205,00
+- B. R$ 250,00
+- C. R$ 295,00
+- D. R$ 45,00
 - E. R$ 160,00
 
-## Questão4
-Um anúncio usa urgência e um brinde para antecipar uma compra fora do plano. Qual verificação é pertinente?
-- A. Ignorar as demais despesas.
-- B. Somente o tamanho do brinde.
-- C. Utilidade, custo completo e efeito sobre os outros compromissos.
-- D. Comprar antes de conhecer o total.
-- E. Somar limite do cartão à renda.
+## Questão 4
 
-## Questão5
-A meta da Selic é diferente do IPCA porque:
-- A. As duas medem exclusivamente o lucro das empresas.
-- B. IPCA é o órgão que decide a Selic.
-- C. Selic é uma taxa máxima que toda loja cobra.
-- D. As duas expressões são sinônimos de PIB.
-- E. A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
+Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
 
-## Questão6
-Um item custa 160 reais e recebe 25%de desconto. Qual é o preço final?
-- A. R$ 135,00
-- B. R$ 200,00
-- C. R$ 25,00
-- D. R$ 120,00
-- E. R$ 40,00
+- A. R$ 60,00
+- B. R$ 66,00
+- C. R$ 62,00
+- D. R$ 22,00
+- E. R$ 63,00
 
-## Questão7
-Um capital de 200 reais cresce 10%por período, em regime composto, por 2 períodos. Sem outros movimentos, qual é o montante?
-- A. R$ 20,00
-- B. R$ 40,00
-- C. R$ 240,00
-- D. R$ 242,00
-- E. R$ 220,00
+## Questão 5
 
-## Questão8
-O PIB cresceu. Podemos afirmar, só com isso, que a renda de todas as famílias cresceu na mesma proporção?
-- A. Sim; PIB é o extrato individual de cada pessoa.
-- B. Sim; toda família recebe a mesma fração do PIB.
-- C. Não; o indicador não mostra sozinho a distribuição.
-- D. A produção de serviços nunca entra no PIB.
-- E. Sim; crescimento elimina qualquer desigualdade.
+Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?
 
-## Questão9
-Uma meta custa 420 reais. Já há 60. Depois de guardar 80 em cada uma de 3 rodadas, o preço sobe 20 reais. Quantos reais ainda faltam?
-- A. R$ 100,00
-- B. R$ 140,00
-- C. R$ 200,00
-- D. R$ 60,00
-- E. R$ 120,00
+- A. 15%
+- B. 9%
+- C. 5%
+- D. 20%
+- E. 10%
 
-## Questão10
-Uma receita de 900 tem despesas equivalentes a 70%. A pessoa quer guardar 150 e comprar um item de 180 com o que sobra. Quanto falta para fazer os dois sem nova entrada?
+## Questão 6
+
+Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?
+
 - A. R$ 0,00
+- B. R$ 25,00
+- C. R$ 50,00
+- D. R$ 325,00
+- E. R$ 75,00
+
+## Questão 7
+
+Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+
+- A. R$ 327,50
+- B. R$ 250,00
+- C. R$ 302,50
+- D. R$ 300,00
+- E. R$ 275,00
+
+## Questão 8
+
+Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?
+
+- A. R$ 6,00
+- B. R$ 66,00
+- C. R$ 16,00
+- D. R$ 10,00
+- E. R$ 60,00
+
+## Questão 9
+
+Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+
+- A. R$ 250,00
 - B. R$ 60,00
-- C. R$ 90,00
-- D. R$ 30,00
-- E. R$ 270,00
+- C. R$ 0,00
+- D. R$ 20,00
+- E. R$ 90,00
 
-## Questão11
-Um título paga 100%do CDI, cujo valor futuro não foi informado. O que já é conhecido?
-- A. Uma taxa de inflação obrigatoriamente igual ao CDI.
-- B. Um ganho certo de 100%sobre o capital.
-- C. O preço futuro de todas as ações.
-- D. A regra de remuneração, mas não necessariamente o valor nominal futuro.
-- E. A ausência de qualquer regra.
+## Questão 10
 
-## Questão12
-O recurso precisa estar disponível em 10 dias. Uma aplicação só libera em 180 dias. Qual condição impede sua adequação?
-- A. A existência de taxa anual.
-- B. A restrição de liquidez diante do prazo necessário.
-- C. A preferência pessoal pelo número 180.
-- D. A cor do cartão da aplicação.
-- E. O tamanho do nome.
+Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?
 
-## Questão13
-Qual desenho de compromisso corresponde ao Tesouro Educa+?
-- A. Retorno definido pela nota do aluno.
-- B. Dividendo fixo perpétuo de uma empresa.
-- C. Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-- D. Um CDB de cooperativa, obrigatoriamente.
-- E. Garantia de vaga universitária.
+- A. R$ 225,00
+- B. R$ 250,00
+- C. R$ 25,00
+- D. R$ 275,00
+- E. R$ 200,00
 
-## Questão14
-Uma debênture foi comprada num aplicativo de banco. Isso a torna coberta pela garantia ordinária do FGC?
-- A. Não; o produto não recebe essa cobertura por causa do canal de venda.
-- B. Sim; qualquer ativo no aplicativo recebe a garantia.
-- C. Sim; a taxa define o direito à cobertura.
-- D. A garantia ordinária cobre qualquer perda de preço.
-- E. Sim; toda dívida de empresa é depósito bancário.
+## Questão 11
 
-## Questão15
-Uma empresa quer recursos por dívida e outra por participação societária. Qual par corresponde?
-- A. Saldo e limite de cartão.
-- B. Pix e orçamento.
-- C. IPCA e TR.
-- D. Ações e CDB emitido pela empresa não financeira.
-- E. Debêntures e ações, respectivamente.
+Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
 
-## Questão16
-Um material afirma que poder sacar a poupança em qualquer dia significa receber o rendimento completo de um ciclo ainda não encerrado. Qual é o erro?
-- A. Confundir PIB com produção industrial apenas.
-- B. Não chamar toda aplicação de ação.
-- C. Tratar o limite de crédito como prazo.
-- D. Não é erro: sacar sempre garante o ciclo integral.
-- E. Confundir liquidez com o momento e a regra de crédito de rendimento.
+- A. Que a taxa nunca cairá.
+- B. Que o rendimento será de 90% do dinheiro aplicado.
+- C. Que não existe risco de crédito.
+- D. O valor final exato em reais.
+- E. A regra de cálculo, que será aplicada à taxa do período.
 
-## Questão17
-Dois saldos líquidos foram comparados com índices de inflação de períodos diferentes. O que precisa ser corrigido primeiro?
-- A. Ignorar os custos já descontados.
-- B. Afirmar que qualquer ganho nominal é real.
-- C. Somar os nomes dos produtos.
-- D. Colocar rendimentos e inflação no mesmo período de comparação.
-- E. Escolher a maior taxa sem olhar o período.
+## Questão 12
 
-## Questão18
-Uma garantia cobre crédito elegível, mas o título pode oscilar antes do vencimento. Qual conclusão está correta?
-- A. Oscilação é sempre a mesma coisa que inadimplência.
-- B. Cobertura significa resgate instantâneo de qualquer produto.
-- C. Não é preciso conhecer o devedor.
-- D. Toda garantia fixa o preço de qualquer venda.
-- E. A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
+O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
 
-## Questão19
-Qual correspondência de produto e característica é adequada?
-- A. BDR é o nome de uma conta corrente nacional.
-- B. ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
-- C. Fiagro é um limite de cartão.
-- D. FII é uma taxa de inflação.
-- E. Todo ETF investe somente em uma ação.
+- A. O vencimento da despesa muda quando se compra o título.
+- B. O nome do emissor substitui a data de acesso.
+- C. A existência de inflação elimina a diferença de prazo.
+- D. A taxa mais alta antecipa a data de venda.
+- E. O dinheiro precisa estar disponível até a data de pagar a despesa.
 
-## Questão20
-Uma participação custou 80 reais, distribuiu 7 e foi vendida por 76. Sem custos, qual foi o resultado bruto?
-- A. R$ 4,00
-- B. R$ 3,00
-- C. R$ 11,00
-- D. R$ -4,00
-- E. R$ 7,00
+## Questão 13
+
+O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?
+
+- A. O Banco Lua.
+- B. O governo federal.
+- C. Os dois em partes iguais.
+- D. A bolsa de valores.
+- E. O Banco Sol.
+
+## Questão 14
+
+Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+
+- A. O administrador do índice de ações.
+- B. A empresa emissora da debênture.
+- C. A corretora em qualquer situação.
+- D. Quem comprou o papel.
+- E. O Banco Central.
+
+## Questão 15
+
+Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+
+- A. A maior taxa garante cobertura maior.
+- B. A venda pelo banco não torna a debênture elegível à garantia ordinária.
+- C. A garantia cobre qualquer perda na revenda.
+- D. Toda dívida de empresa é um depósito bancário.
+- E. Tudo que aparece no aplicativo recebe cobertura.
+
+## Questão 16
+
+Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+
+- A. A regra de aniversário e o menor saldo do período.
+- B. A marca do cartão da conta.
+- C. A data da próxima fatura do cartão.
+- D. O rendimento passado do Ibovespa.
+- E. O preço atual de uma ação.
+
+## Questão 17
+
+Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?
+
+- A. O de receber tudo antes do prazo.
+- B. O de o índice de preços deixar de existir.
+- C. O de crédito, ligado à capacidade de pagar.
+- D. O de perder a senha do aplicativo.
+- E. O de o dinheiro mudar de moeda.
+
+## Questão 18
+
+Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?
+
+- A. Somente após um ano.
+- B. A partir do segundo dia.
+- C. No dia do depósito.
+- D. Depois de completar os 90 dias.
+- E. Apenas depois de receber juros duas vezes.
+
+## Questão 19
+
+Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+
+- A. O fundo garante que sempre haverá ganho.
+- B. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
+- C. O índice se torna devedor de quem investe.
+- D. Todos os ETFs contêm uma única ação.
+- E. A compra vira um depósito bancário com a mesma proteção.
+
+## Questão 20
+
+Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+
+- A. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
+- B. A cota dá direito a morar em qualquer imóvel do fundo.
+- C. Todo FII garante o capital pelo FGC.
+- D. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
+- E. O preço da cota só muda quando um prédio é vendido.

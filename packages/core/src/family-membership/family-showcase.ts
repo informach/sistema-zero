@@ -83,6 +83,12 @@ export const FamilyShowcaseItemSchema = z.strictObject({
   /** Nome público atual: apelido do adulto ou apelido público da criança; senão "Criador(a)". */
   displayName: z.string().min(1).max(80),
   isViewer: z.boolean(),
+  /**
+   * Jogadas do link público do jogo (Mesa da família, lote 5: "12 jogadas" no Mural da família).
+   * OPCIONAL: o Hub de antes não manda. ⚠️ O BFF lê estrito: o app com este core sobe antes do Hub
+   * que preenche o campo.
+   */
+  playsCount: z.number().int().nonnegative().optional(),
 })
 export type FamilyShowcaseItem = z.infer<typeof FamilyShowcaseItemSchema>
 

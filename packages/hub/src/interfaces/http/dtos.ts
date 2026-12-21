@@ -368,6 +368,7 @@ export const ShowcaseTouchBody = t.Object({ playId: UUID })
 
 /** Paginação por cursor opaco (listagem de tópicos). */
 export const ThreadListQuery = t.Object({
+  origin: t.Optional(t.Union([t.Literal('team'), t.Literal('community')])),
   cursor: t.Optional(t.String({ maxLength: 500 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
   /** Prateleira do desafio mensal: só posts com este `challenge_key` (`m:YYYY-MM`). */
@@ -392,6 +393,8 @@ export const ThreadListQuery = t.Object({
   ),
   /** Construtor (11/12/2026): cada post traz o primeiro comentário visível (leitura em lote). */
   primeiroComentario: t.Optional(t.Literal('1')),
+  /** Comunidade do Família (lote 5): "Sem resposta", só os tópicos com `comment_count = 0`. */
+  semResposta: t.Optional(t.Literal('1')),
 })
 
 /** `POST /hub/internal/showcase-move` (lote 17): qual jogo do próprio autor e para qual mural. */
@@ -434,6 +437,14 @@ export const PlayCheckBody = t.Object({
 export const CommentListQuery = t.Object({
   after: t.Optional(t.String({ maxLength: 500 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
+  /**
+   * Mesa da família, lote 5: `desc` = "Mais recentes", paginado pelo `before` (o `nextCursor` da
+   * página). União de literais, não `t.UnionEnum` (opcional na query, ele preencheria o 1º valor).
+   */
+  order: t.Optional(t.Union([t.Literal('asc'), t.Literal('desc')])),
+  before: t.Optional(t.String({ maxLength: 500 })),
+  /** Lote 5: inclui a marca "Resposta apagada" (a que o autor apagou e ainda tem resposta). */
+  apagadas: t.Optional(t.Literal('1')),
 })
 
 // ── Moderação ────────────────────────────────────────────────────────────────

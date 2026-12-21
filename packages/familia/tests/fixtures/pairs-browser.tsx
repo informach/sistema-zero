@@ -1,6 +1,6 @@
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { PairsClient } from '../../src/app/(app)/minha-familia/duplas/pairs-client'
+import { PairsClient } from '../../src/components/familia/minha-familia/duplas'
 
 const router = {
   back() {},

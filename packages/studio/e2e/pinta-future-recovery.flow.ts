@@ -334,7 +334,7 @@ test('the existing workshop adopts the offline recovery and saves a second gestu
   }, namespace)
   const newer = await newPeer(context)
   await proof(newer)
-  await page.goto(`/?namespace=${namespace}`)
+  await page.goto(`/?faixa=construtor&namespace=${namespace}`)
   await page.getByRole('button', { name: 'Abrir vila (Mapa)', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()

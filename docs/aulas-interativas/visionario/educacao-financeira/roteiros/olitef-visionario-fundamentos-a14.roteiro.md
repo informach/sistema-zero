@@ -1,6 +1,6 @@
 # Ler situações e continuar a preparação
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Ofertas, pressão e proteção dos dados
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a14-p01`
 
-**Na tela:** No "Uma mensagem diz que uma oportunidade termina em poucos minutos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Não precisamos fazer cadastro ou compra real para aprender", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Pressão de amigos também pode influenciar escolhas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Confira o custo completo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O preço menor exige assinatura", some os encargos obrigatórios em cada coluna e marque o prazo mínimo. No "Chegou uma mensagem prometendo desconto", interrompa a mensagem fictícia sem exibir links ou dados e abra a consulta independente. No "Se você já enviou um código, procure ajuda de alguém de confiança e contate a instituição pelos canais oficiais imediatamente", exiba as ações de proteção e altere a duração da assinatura sem aplicar o desconto suspeito.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma mensagem diz que uma oportunidade termina em poucos minutos. Outra promete um retorno alto, certo e sem risco. A urgência pode impedir que a gente confira informações. Aprender a parar e verificar é parte da decisão financeira, não sinal de que estamos atrasados.
+[curious] O preço menor exige assinatura. Uma oferta custa duzentos e sessenta reais mais dezoito de frete. A outra cobra duzentos e quarenta com entrega e exige ao menos três mensalidades de quatorze. Qual é o custo mínimo de cada uma?
 
-[engaging, conversational voice] Numa compra virtual, confira o produto exato, preço, frete, prazo, recorrência e identidade do vendedor. Uma assinatura pode parecer um pagamento único. Um teste gratuito pode prever cobrança posterior. Um cupom só ajuda se o total e as condições forem melhores.
+[engaging, conversational voice] Chegou uma mensagem prometendo desconto. Em troca, pede o código de acesso. Um código pode autorizar operações. Não compartilhe o código nem use o link recebido. Verifique a promoção diretamente pelo canal oficial.
 
-[engaging, conversational voice] Não precisamos fazer cadastro ou compra real para aprender. Vamos usar páginas fictícias e dados inventados. Senhas, códigos de confirmação e dados financeiros não devem aparecer na atividade. Se houver uma situação desconhecida, o estudante pode interromper e procurar um responsável ou canal oficial.
-
-[engaging, conversational voice] Pressão de amigos também pode influenciar escolhas. Uma resposta possível é dizer que precisa comparar ou que aquela compra não está no plano. Pedir ajuda não reduz a autoria da decisão. Nas faixas mais novas, proteção e transações continuam mediadas pelo adulto. Nos estudos para a prova, o importante é reconhecer o sinal de alerta e explicar qual verificação está faltando.
-
-[engaging, conversational voice] Confira o custo completo. A loja A anuncia quarenta reais mais quinze de entrega. B anuncia cinquenta com entrega incluída. O segundo total é menor. Se A oferecer um cupom de cinco reais, os totais ficam iguais. Antes de cadastrar qualquer dado, a simulação já permite comparar a condição.
+[engaging, conversational voice] Se você já enviou um código, procure ajuda de alguém de confiança e contate a instituição pelos canais oficiais imediatamente. Para comparar as ofertas, considere somente condições verificadas e teste o custo de manter a assinatura por mais tempo.
 ```
 
 ## Parte 2. Como pensar e conferir suas respostas
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a14-p02`
 
-**Na tela:** No "Antes de calcular, diga com suas palavras qual resposta está sendo pedida", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Separe os dados necessários e suas unidades", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Faça uma estimativa para perceber erros", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Na prática das bibliotecas, você pode consultar explicações e tentar de novo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Volte ao que a pergunta pede", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Antes de fazer a conta, identifique o que a questão pede", marque taxa anual como incógnita e dois anos como prazo total. No "O fator acumulado é um vírgula vinte e um", reconstrua os dois saldos e compare a taxa anual com a alta acumulada de vinte e um por cento. No "Troque o regime e mantenha a taxa", coloque o percurso simples abaixo do composto e pause antes de completar o último saldo.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Antes de calcular, diga com suas palavras qual resposta está sendo pedida. Pode ser o saldo, o juro, o montante, uma instituição ou uma afirmação incorreta. As palavras não, exceto, total e no mesmo período mudam a tarefa.
+[curious] Antes de fazer a conta, identifique o que a questão pede. Quinhentos reais viram seiscentos e cinco em dois anos. A taxa composta anual é constante. Dividir o saldo final pelo inicial dá o fator de todo o período.
 
-[engaging, conversational voice] Separe os dados necessários e suas unidades. Escolha uma representação: grupos de objetos, tabela, linha do tempo ou expressão. Resolva e confira se o resultado responde à pergunta. Quando houver várias afirmativas, analise uma de cada vez antes de procurar a combinação nas alternativas.
+[engaging, conversational voice] O fator acumulado é um vírgula vinte e um. Que fator multiplicado por ele mesmo produz esse número? Um vírgula dez ao quadrado. A taxa anual é dez por cento. Confirme passando por quinhentos e cinquenta no primeiro ano.
 
-[engaging, conversational voice] Faça uma estimativa para perceber erros. Um desconto não pode aumentar o preço nessa mesma etapa. Um prazo de quatro aportes não atende se ainda falta dinheiro. Num problema de rendimento, confira se novos depósitos foram contados como juros.
-
-[engaging, conversational voice] Na prática das bibliotecas, você pode consultar explicações e tentar de novo. Num simulado, primeiro responde sem ver a solução e depois revisa os erros por assunto. São momentos diferentes. Antes de uma avaliação, confira quais recursos podem ser usados e quais apoios de acesso estão combinados. Depois da tentativa, escolha um assunto para retomar e uma situação nova para aplicar. Registrar o que ajudou a compreender é mais útil do que apenas repetir uma pontuação.
-
-[engaging, conversational voice] Volte ao que a pergunta pede. O enunciado informa 1000 reais iniciais e vinte de juros e pergunta só os juros. A resposta é vinte. Se pedisse o montante, seria 1020. O método começa pela pergunta; não selecionamos uma alternativa apenas porque contém um número que apareceu na conta.
+[engaging, conversational voice] Troque o regime e mantenha a taxa. No simples, cada ano usa o capital inicial. Confira a diferença e descreva qual hipótese mudou. Em outra questão, procure de novo a unidade, o prazo e uma maneira independente de verificar a resposta.
 ```

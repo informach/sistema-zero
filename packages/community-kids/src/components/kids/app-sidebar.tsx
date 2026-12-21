@@ -16,11 +16,11 @@ import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { ArqStats, ArqTile, arqCor } from './arquiteto/arquiteto-parts'
 import { bandTabletBar } from './faisca/faisca-nav'
 import { corDa, FAISCA_PARTE_DO_MENU } from './faisca/faisca-parts'
-import { useFocusMode } from './focus-mode'
 import { HelpShortcut } from './help-shortcut'
 import { KidsLogo } from './kids-logo'
 import {
   isNavActive,
+  NAV_ITEMS,
   type NavChild,
   type NavItem,
   type NavWalls,
@@ -32,6 +32,7 @@ import {
 } from './nav'
 import { RecadosBell } from './recados-bell'
 import { StreakWidget } from './streak-widget'
+import { useNavigationFocus } from './use-navigation-focus'
 import { UserMenu } from './user-menu'
 
 // A régua de "que item acende" mora no `nav.ts`, junto do mapa; fica exportada daqui
@@ -122,6 +123,8 @@ function ItemIcon({
     />
   )
 }
+
+const ARQUIPELAGO_ITEM = NAV_ITEMS.find((item) => item.href === '/arquipelago')
 
 function NavLink({
   item,
@@ -341,7 +344,7 @@ export function AppSidebar({
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
   // página de aula + desktop; ver focus-mode.tsx). Colapsa a barra no lugar.
-  const { navCollapsed } = useFocusMode()
+  const { navCollapsed, galleryNav } = useNavigationFocus()
   // Qual grupo está aberto. `null` = segue a PÁGINA (decisão da dona): entrar no Estúdio
   // já deixa o Criar aberto, e o Pinta a um clique. Um clique em outro grupo o abre só
   // até a próxima navegação, quando o menu volta a refletir onde a criança está.
@@ -359,7 +362,7 @@ export function AppSidebar({
   const traco = tema === 'visionario' || tema === 'realizador' ? tema : null
   // Na Faísca e no Explorador o menu do computador começa em 1024px nas páginas: no tablet em pé
   // fica a barra de baixo.
-  const tabletBar = bandTabletBar(presentationBand, pathname)
+  const tabletBar = bandTabletBar(presentationBand, pathname, galleryNav)
 
   return (
     <aside
@@ -449,14 +452,24 @@ export function AppSidebar({
       </nav>
 
       <div className={cn('flex flex-col gap-3.5 pt-4 pb-7', 'shrink-0')}>
-        {arquipelagoLiberado ? (
-          <Link
-            href="/arquipelago"
-            prefetch={false}
-            className="inline-flex min-h-11 items-center px-3 font-semibold"
-          >
-            Arquipélago
-          </Link>
+        {/* O Arquipélago fica no rodapé (só a equipe o vê hoje), com a mesma cara dos itens do
+            menu: ícone, ladrilho da faixa e o estado da página atual. O `ArquipelagoNavLink` faz a
+            navegação completa que o jogo pede (a resposta dele traz o COEP). */}
+        {arquipelagoLiberado && ARQUIPELAGO_ITEM ? (
+          visual ? (
+            <FaiscaNavLink
+              item={ARQUIPELAGO_ITEM}
+              active={isNavActive(pathname, ARQUIPELAGO_ITEM.href)}
+              tamanho={tamanhoFx(visual) ?? undefined}
+            />
+          ) : (
+            <NavLink
+              item={ARQUIPELAGO_ITEM}
+              active={isNavActive(pathname, ARQUIPELAGO_ITEM.href)}
+              tile={tile}
+              traco={traco}
+            />
+          )
         ) : null}
         {/* O "Como fazer" acima dos Recados (decisão da dona, 26/09/2026): atalho, não seção. */}
         <HelpShortcut

@@ -14,6 +14,12 @@ import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learni
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { AlertCircle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
+import { confirmarHref } from '@/lib/confirmar'
 import { PRIMARY_ACTION, SECONDARY_ACTION, StatusChip } from './parent-ui'
 
 export const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
@@ -76,7 +82,13 @@ function errorMessage(cause: unknown) {
     }
   return 'Não conseguimos confirmar a operação. Você pode conferir o estado atual ou repetir o mesmo pedido.'
 }
-type Props = { profileId: string; purpose: ConsentPurpose; context: ConsentContext }
+type Props = {
+  profileId: string
+  purpose: ConsentPurpose
+  context: ConsentContext
+  /** O nome da criança, para o "Você pediu" do "Confirme que é você" (Mesa da família, lote 7). */
+  crianca?: string | null
+}
 
 /** A changed child, purpose or context retires all drafts and pending responses. */
 export function ParentConsentCard(props: Props) {
@@ -109,6 +121,7 @@ function ConsentCard({
   profileId,
   purpose,
   context,
+  crianca = null,
   onGeneralReview,
   onReturn,
 }: Props & { onGeneralReview?: () => void; onReturn?: () => void }) {
@@ -126,6 +139,13 @@ function ConsentCard({
     reading = useRef(0),
     writing = useRef(false)
   const operation = useRef<{ fingerprint: string; command: RecordConsentCommand } | null>(null)
+  const confirmar = useConfirmarQueEVoce()
+  // Mesa da família, lote 7: a decisão registrada aparece com o Desfazer de 8 s. Desfazer é
+  // registrar outra decisão (o registro fica): o aceite se retira; a retirada de um aceite volta a
+  // autorizar só o MESMO texto (`policyId` igual ao lido agora); a negativa não tem Desfazer.
+  const salvo = useSalvoComDesfazer()
+  const decideAgora = useRef<typeof decide>(async () => false)
+  decideAgora.current = decide
   useLearningRequestInstance(
     `consent:${profileId}:${purpose}:${consentContextKey(context)}`,
     () => {
@@ -197,17 +217,24 @@ function ConsentCard({
     }
   }, [load])
 
-  async function decide(decision: RecordConsentCommand['decision']) {
+  async function decide(
+    decision: RecordConsentCommand['decision'],
+    desfazendo?: { policyId: string },
+  ): Promise<boolean> {
     const signal = lifetime.current?.signal
-    if (!review || !signal || signal.aborted || writing.current || loading || needsLogin) return
-    if (decision === 'allow' && (!reviewed || !review.canAllow)) return
+    if (!review || !signal || signal.aborted || writing.current || loading || needsLogin)
+      return false
+    // Desfazer a retirada volta a autorizar o texto que a pessoa acabou de retirar, e só ele.
+    const mesmoTexto = desfazendo !== undefined && review.policy?.id === desfazendo.policyId
+    if (decision === 'allow' && ((!reviewed && !mesmoTexto) || !review.canAllow)) return false
     const policyId = decision === 'withdraw' ? review.ownDecision?.policyId : review.policy?.id
     if (
       !policyId ||
       (decision === 'withdraw' &&
         (!review.ownDecision || review.ownDecision.decision === 'withdraw'))
     )
-      return
+      return false
+    const retirandoAceite = decision === 'withdraw' && review.ownDecision?.decision === 'allow'
     const command = {
       ...selection,
       policyId,
@@ -246,8 +273,26 @@ function ConsentCard({
       )
         throw new Error('Recibo fora da decisão solicitada.')
       operation.current = null
-      setNotice('Sua decisão foi registrada.')
+      const rotulo = PURPOSE_LABELS[selection.purpose]
+      if (desfazendo) setNotice(null)
+      else if (decision === 'deny') setNotice(`Não autorizado: ${rotulo}.`)
+      else
+        salvo.mostrar({
+          mensagem:
+            decision === 'allow'
+              ? `Autorizado: ${rotulo}.`
+              : retirandoAceite
+                ? `Aceite retirado: ${rotulo}.`
+                : `Negativa retirada: ${rotulo}.`,
+          desfazer:
+            decision === 'allow'
+              ? () => decideAgora.current('withdraw', { policyId })
+              : retirandoAceite
+                ? () => decideAgora.current('allow', { policyId })
+                : undefined,
+        })
       await load(signal)
+      return true
     } catch (cause) {
       if (!signal.aborted) {
         if (
@@ -266,6 +311,7 @@ function ConsentCard({
           setNeedsLogin(true)
         setError(errorMessage(cause))
       }
+      return false
     } finally {
       writing.current = false
       if (!signal.aborted) setSaving(false)
@@ -282,7 +328,14 @@ function ConsentCard({
     typeof window === 'undefined'
       ? '/minha-familia'
       : `${window.location.pathname}${window.location.search}`
-  const loginHref = `/minha-familia/confirmar?next=${encodeURIComponent(query)}`
+  // Mesa da família, lote 7: o login recente abre o "Confirme que é você" por cima da tela (o link
+  // é a reserva sem JS); confirmado, relê a autorização e a pessoa decide de novo.
+  const loginHref = confirmarHref(query, 'mudar-autorizacao')
+  const pedirConfirmacao = () =>
+    confirmar.pedir({ tipo: 'mudar-autorizacao', crianca }, () => {
+      setNeedsLogin(false)
+      reload()
+    })
   const own = review?.ownDecision
   if (sessionChanged)
     return (
@@ -329,6 +382,7 @@ function ConsentCard({
           </button>
         </div>
       ) : null}
+      <SalvoComDesfazer controle={salvo} />
       {notice ? (
         <p role="status" className="rounded-xl bg-(--sucesso-tint) p-4 text-sm">
           {notice}
@@ -340,9 +394,9 @@ function ConsentCard({
         </p>
       ) : null}
       {needsLogin && !review ? (
-        <a href={loginHref} className={PRIMARY_ACTION}>
-          Entrar novamente para decidir
-        </a>
+        <ConfirmarLink href={loginHref} onAbrir={pedirConfirmacao} className={PRIMARY_ACTION}>
+          Confirmar que é você para decidir
+        </ConfirmarLink>
       ) : null}
       {!loading && review ? (
         <>
@@ -403,6 +457,22 @@ function ConsentCard({
               sua guarda atual, você pode registrar uma negativa ou retirar sua própria decisão.
             </p>
           ) : null}
+          {review.versionChange && review.policy ? (
+            // Realizador (12/12/2026): o que mudou vem antes do texto completo.
+            <div role="status" className="space-y-2 rounded-xl bg-(--aviso-tint) p-4 text-sm">
+              <p className="font-bold">Esta autorização mudou. Leia a versão nova e decida.</p>
+              {review.versionChange.changeSummary ? (
+                <>
+                  <p className="font-semibold">O que mudou nesta versão</p>
+                  <p className="whitespace-pre-wrap">{review.versionChange.changeSummary}</p>
+                </>
+              ) : null}
+              <p className="text-muted-foreground">
+                Você tinha permitido na versão {review.versionChange.previousTextVersion}. Até você
+                decidir de novo, esta autorização fica pendente.
+              </p>
+            </div>
+          ) : null}
           {review.policy ? (
             <div className="space-y-3">
               <p className="text-xs font-semibold text-muted-foreground">
@@ -418,7 +488,7 @@ function ConsentCard({
               anteriores continuam no histórico.
             </p>
           )}
-          {own && review.policy && own.policyId !== review.policy.id ? (
+          {own && review.policy && own.policyId !== review.policy.id && !review.versionChange ? (
             <p className="text-sm text-muted-foreground">
               Sua decisão anterior se refere ao texto {own.textVersion}, regras {own.policyVersion}.
               Um novo aceite exige a leitura do texto atual.
@@ -449,9 +519,9 @@ function ConsentCard({
             </p>
           ) : null}
           {needsLogin ? (
-            <a href={loginHref} className={PRIMARY_ACTION}>
-              Entrar novamente para decidir
-            </a>
+            <ConfirmarLink href={loginHref} onAbrir={pedirConfirmacao} className={PRIMARY_ACTION}>
+              Confirmar que é você para decidir
+            </ConfirmarLink>
           ) : (
             <div className="flex flex-wrap gap-3">
               {review.policy && review.canAllow ? (
@@ -503,6 +573,7 @@ function ConsentCard({
           Voltar à autorização da atividade
         </button>
       ) : null}
+      {confirmar.dialogo}
     </section>
   )
 }

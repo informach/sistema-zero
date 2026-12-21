@@ -1,6 +1,6 @@
 # Entender a economia
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. A taxa de referência e o Copom
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a07-p01`
 
-**Na tela:** No "Selic é a taxa básica de juros da economia brasileira", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A taxa de um empréstimo individual não precisa ser igual à Selic", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ao ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja uma notícia fictícia", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Num boletim fictício, a meta da Selic foi de oito para dez por cento ao ano", mover a meta de oito para dez e marcar o intervalo entre as taxas. No "A diferença é de dois pontos percentuais", apresentar a subtração e depois a divisão sobre a mesma escala. No "Separe dois outros dados do boletim", organizar os três dados sob juros básicos, referência entre bancos e preços.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Selic é a taxa básica de juros da economia brasileira. A meta da Selic é definida pelo Copom, o Comitê de Política Monetária do Banco Central. Essa decisão influencia o custo do crédito, decisões de consumo e investimento e os rendimentos de certas aplicações.
+[curious] Num boletim fictício, a meta da Selic foi de oito para dez por cento ao ano. O Copom, no Banco Central, define essa meta para a taxa básica de juros. Ela influencia as condições de crédito, sem determinar a taxa de cada empréstimo.
 
-[engaging, conversational voice] Quando a inflação e suas expectativas pressionam, juros maiores podem ajudar a conter a demanda e a pressão sobre preços. Esse efeito não é imediato nem garantido pela alta isolada de uma taxa. O Copom considera o cenário e busca cumprir o objetivo de inflação. Não existe uma regra de que todo preço cairá na próxima compra.
+[engaging, conversational voice] A diferença é de dois pontos percentuais. Outra pergunta é quanto a meta aumentou em relação ao valor inicial. Para isso, divida a diferença por oito. A unidade escolhida muda a resposta.
 
-[engaging, conversational voice] A taxa de um empréstimo individual não precisa ser igual à Selic. Ela pode incluir risco de crédito, custos e outras condições. Selic também não é sinônimo de inflação, crescimento do PIB ou lucro da bolsa.
-
-[engaging, conversational voice] Ao ler uma notícia, confira a data e se ela descreve uma taxa anual, uma variação ou uma expectativa. Se uma taxa passa de dez para onze por cento ao ano, a diferença é um ponto percentual; o aumento relativo é de dez por cento. Distinguir essas duas medidas evita interpretações erradas. Não usaremos uma taxa histórica como se fosse a taxa atual.
-
-[engaging, conversational voice] Veja uma notícia fictícia. Numa notícia fictícia, a meta anual vai de dez para doze por cento. Marcamos dois pontos percentuais de diferença. Uma loja não é obrigada por isso a elevar seus preços na mesma proporção. Identificamos primeiro qual variável a notícia informa e só depois discutimos possíveis efeitos.
+[engaging, conversational voice] Separe dois outros dados do boletim. A taxa DI, ligada ao CDI, é uma referência de operações entre instituições financeiras. O IPCA acompanha preços ao consumidor. Qual deles ajudaria a investigar poder de compra?
 ```
 
 ## Parte 2. Produção não conta toda a história
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-arquiteto-fundamentos-a07-p02`
 
-**Na tela:** No "O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O PIB ajuda a acompanhar a atividade econômica", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Mais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Em questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos observar a cidade", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "O Produto Interno Bruto reúne o valor dos bens e serviços finais produzidos num território durante um período", deslizar a etiqueta das frutas para dentro da etiqueta do suco. No "Os consertos feitos no período são serviços novos", separar o objeto usado do recibo pelo serviço de venda. No "O total aumentou", mostrar uma única barra de produção ao lado de três rendas ainda desconhecidas.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] O PIB, Produto Interno Bruto, mede o valor dos bens e serviços finais produzidos dentro de um território num período. A palavra finais importa: evita contar várias vezes o mesmo valor nas etapas de produção. Uma padaria compra farinha e vende pão; não devemos simplesmente somar tudo como se fossem produções finais independentes.
+[curious] O Produto Interno Bruto reúne o valor dos bens e serviços finais produzidos num território durante um período. Numa ilha, as frutas da colheita viram suco. Se o preço do suco já inclui as frutas, somar os dois preços conta uma parte duas vezes.
 
-[engaging, conversational voice] O PIB ajuda a acompanhar a atividade econômica. Para comparar a quantidade produzida ao longo do tempo, é preciso separar a variação dos preços. Um valor em reais maior pode refletir aumento de preços, de produção ou dos dois.
+[engaging, conversational voice] Os consertos feitos no período são serviços novos. Já uma bicicleta usada foi produzida antes. Se alguém recebe uma comissão pela revenda agora, o serviço de intermediação é novo. Separe esse valor do preço da bicicleta.
 
-[engaging, conversational voice] Mais atividade pode estar associada a investimentos, empregos e renda, mas essas relações não são garantias para cada pessoa. O PIB sozinho não mostra como a renda é distribuída, a qualidade de todos os serviços, o trabalho não remunerado ou a preservação ambiental.
-
-[engaging, conversational voice] Em questões, desconfie de afirmações absolutas como crescimento do PIB sempre elimina a pobreza. Podemos reconhecer uma relação geral sem transformá-la numa certeza. Entender o indicador inclui dizer que pergunta ele ajuda a responder e que pergunta precisa de outras informações.
-
-[engaging, conversational voice] Vamos observar a cidade. Uma cidade fictícia tem mais produção de produtos e serviços, mas parte das famílias continua com baixa renda. As duas informações podem coexistir. Para dizer algo sobre distribuição, precisaríamos observar como a renda foi repartida. Produção agregada e situação de cada pessoa não são a mesma medida.
+[engaging, conversational voice] O total aumentou. Isso significa que todos receberam mais? Para conhecer a distribuição precisamos de outras informações. E para comparar o volume de produção entre anos precisamos descontar a variação de preços.
 ```

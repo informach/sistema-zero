@@ -1,4 +1,9 @@
-import type { PensaDestination, PensaNarratableRef } from '@sistemazero/core/pensa'
+import type {
+  PensaDestination,
+  PensaFaiscaStory,
+  PensaNarratableRef,
+} from '@sistemazero/core/pensa'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import type { ReactNode } from 'react'
 
 export interface PensaTransport {
@@ -43,6 +48,17 @@ export interface PensaHostAdapter {
   /** Optional AI only; existing projects and manual boards remain usable. */
   aiAllowed?: boolean
   renderListen?: (reference: PensaNarratableRef) => ReactNode
+  /**
+   * O "Ouvir" da Faísca (15/12/2026): o texto que a PLATAFORMA escreveu (a pergunta do lugar, o
+   * nome da figura, a frase da ação) sai na voz do Zappy (ElevenLabs, no Kids). Com `textoLivre`,
+   * o texto é da criança: o host lê com a voz do aparelho e nunca o manda a um serviço de voz.
+   * Sem o campo, o botão não aparece.
+   */
+  renderPlatformListen?: (input: {
+    textos: string[]
+    rotulo: string
+    textoLivre?: boolean
+  }) => ReactNode
   renderVoiceInput?: (input: {
     value: string
     onChange(value: string): void
@@ -61,6 +77,59 @@ export interface PensaHostAdapter {
     studioProjectId: string
     studioAuthoring: 'blocks' | 'code'
   }): void
+  /**
+   * "Fazer no Estúdio" do quadro da Faísca (15/12/2026): o host cria (ou acha) o projeto da Cena
+   * Viva da ideia e navega para ele. A história só leva ids (`readPensaFaiscaStory`), nunca o texto
+   * escrito pela criança. Recusa (lança) quando não consegue: o quadro mostra o recado. Sem o
+   * campo, o botão não aparece.
+   */
+  onOpenStudio?: (input: { story: PensaFaiscaStory; boardId: string }) => Promise<void>
+  /**
+   * O selo "No Estúdio" da galeria da Faísca (15/12/2026): dos quadros pedidos, os que já têm o
+   * projeto da ideia no Estúdio deste aparelho. Sem o campo (ou falhando), nenhum cartão mostra
+   * o selo.
+   */
+  ideasInStudio?: (boardIds: readonly string[], signal: AbortSignal) => Promise<readonly string[]>
+  /**
+   * "Meus desenhos" do quadro da Faísca (15/12/2026): os desenhos do Pinta da criança, para pôr
+   * num lugar. `list` traz o nome (escrito pela criança: nunca vai à voz do Zappy) e a miniatura;
+   * `image` devolve a imagem que entra no quadro (data URL PNG, JPEG ou WebP de até 350.000
+   * caracteres, o teto do nó `image`). Os dois lançam quando não conseguem. Sem o campo (sem o
+   * Pinta), a seção não aparece.
+   */
+  pintaDrawings?: PensaPintaDrawings
+  /**
+   * As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026), o mesmo contrato das
+   * marcas do Pinta e do Molda. Com elas, o "Tirar daqui" ESCONDE a ideia por 30 dias (o
+   * responsável pode trazer de volta no Família; depois o servidor a apaga de vez) e o nome novo
+   * do responsável vale na próxima vez que a galeria abre. Ausente = o "Tirar daqui" apaga.
+   */
+  ideaMarks?: PensaIdeaMarks
+}
+
+/** As marcas das ideias (`PensaHostAdapter.ideaMarks`). */
+export interface PensaIdeaMarks {
+  list(): Promise<{
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca da ideia tirada. Lança quando não gravou (a ideia volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho aplicou o nome novo (`applied`); `deleted` fica para o servidor. */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+}
+
+export interface PensaPintaDrawing {
+  id: string
+  name: string
+  /** A miniatura (data URL) para a grade da escolha. */
+  thumb: string
+}
+
+export interface PensaPintaDrawings {
+  list(signal: AbortSignal): Promise<readonly PensaPintaDrawing[]>
+  image(id: string, signal: AbortSignal, use?: 'character' | 'scene'): Promise<string>
 }
 
 export interface PensaHostChromeMenu {
@@ -76,4 +145,10 @@ export interface PensaHostChromeBack {
 export interface PensaHostChrome {
   menu: PensaHostChromeMenu | null
   back: PensaHostChromeBack | null
+  /**
+   * A moldura do Família (lote D do Pensa do Família): as quatro ferramentas com nome, coleção e
+   * ação, da fonte única `familia/src/lib/criar.ts`. O quadro adulto lê o seletor daqui; sem ela
+   * (playground, testes) cai no `FAMILIA_TOOLS`.
+   */
+  frame?: EditorFrameInfo | null
 }

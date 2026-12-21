@@ -23,6 +23,11 @@ const paint: CreatorToolPreference = {
   detail: 'expanded',
 }
 const empty = { version: 1 as const, tools: {} }
+/** A conta adulta sem escolha não aparece no ranking (16/12/2026): a vista traz o valor efetivo. */
+const adultDefault = {
+  platform: { version: 1, leagueSelfOnly: true },
+  leagueVisibility: { selfOnly: true, chosen: false },
+} as const
 
 function appFor(deps: Parameters<typeof learningPreferencesRoutes>[0]) {
   return new Elysia({ prefix: '/members' })
@@ -72,17 +77,27 @@ function harness() {
 describe('preferências por ferramenta no mesmo perfil', () => {
   test('PUT antigo da cor e troca de uma ferramenta conservam as demais escolhas', async () => {
     const h = harness()
-    expect(await h.service.read(h.context)).toEqual({ palette: null, creatorTools: empty })
+    expect(await h.service.read(h.context)).toEqual({
+      ...adultDefault,
+      palette: null,
+      creatorTools: empty,
+    })
     await h.service.saveCreatorTool(h.context, { tool: 'studio', preference })
     await h.service.saveCreatorTool(h.context, { tool: 'pinta', preference: paint })
     expect(await h.service.save(h.context, 'pink')).toEqual({
+      ...adultDefault,
       palette: 'pink',
       creatorTools: { version: 1, tools: { studio: preference, pinta: paint } },
     })
     expect(
       await h.service.saveCreatorTool(h.context, { tool: 'studio', preference: null }),
-    ).toEqual({ palette: 'pink', creatorTools: { version: 1, tools: { pinta: paint } } })
+    ).toEqual({
+      ...adultDefault,
+      palette: 'pink',
+      creatorTools: { version: 1, tools: { pinta: paint } },
+    })
     expect(await h.service.save(h.context, null)).toEqual({
+      ...adultDefault,
       palette: null,
       creatorTools: { version: 1, tools: { pinta: paint } },
     })
@@ -103,6 +118,7 @@ describe('preferências por ferramenta no mesmo perfil', () => {
       creatorTools: { version: 1, tools: { studio: preference } },
     })
     expect(await h.service.read(adult)).toEqual({
+      ...adultDefault,
       palette: null,
       creatorTools: { version: 1, tools: { pinta: paint } },
     })
@@ -113,22 +129,28 @@ describe('preferências por ferramenta no mesmo perfil', () => {
     const h = harness()
     const first = await h.request('GET')
     expect(first.status).toBe(200)
-    expect(await first.json()).toEqual({ palette: null, creatorTools: empty })
+    expect(await first.json()).toEqual({ ...adultDefault, palette: null, creatorTools: empty })
     expect(first.headers.get('cache-control')).toBe('private, no-store')
     const saved = await h.request('PUT', { tool: 'studio', preference })
     expect(saved.status).toBe(200)
     expect(await saved.json()).toEqual({
+      ...adultDefault,
       palette: null,
       creatorTools: { version: 1, tools: { studio: preference } },
     })
     const palette = await h.request('PUT', { palette: 'green' })
     expect(palette.status).toBe(200)
     expect(await palette.json()).toEqual({
+      ...adultDefault,
       palette: 'green',
       creatorTools: { version: 1, tools: { studio: preference } },
     })
     expect((await h.request('PUT', { tool: 'studio', preference: null })).status).toBe(200)
-    expect(await (await h.request('GET')).json()).toEqual({ palette: 'green', creatorTools: empty })
+    expect(await (await h.request('GET')).json()).toEqual({
+      ...adultDefault,
+      palette: 'green',
+      creatorTools: empty,
+    })
   })
 
   test('HTTP aceita somente uma alteração e recusa dono, poderes e formato inválido', async () => {
@@ -152,7 +174,11 @@ describe('preferências por ferramenta no mesmo perfil', () => {
       const response = await h.request('PUT', body)
       expect({ body, status: response.status }).toEqual({ body, status: 400 })
     }
-    expect(await h.service.read(h.context)).toEqual({ palette: null, creatorTools: empty })
+    expect(await h.service.read(h.context)).toEqual({
+      ...adultDefault,
+      palette: null,
+      creatorTools: empty,
+    })
   })
 
   test('token interno, status e sessão somente-leitura continuam obrigatórios para o patch', async () => {
@@ -168,7 +194,11 @@ describe('preferências por ferramenta no mesmo perfil', () => {
         })
       ).status,
     ).toBe(403)
-    expect(await h.service.read(h.context)).toEqual({ palette: null, creatorTools: empty })
+    expect(await h.service.read(h.context)).toEqual({
+      ...adultDefault,
+      palette: null,
+      creatorTools: empty,
+    })
   })
 })
 
@@ -330,7 +360,7 @@ describe('preferências da plataforma no mesmo sujeito', () => {
     await h.service.saveCreatorTool(h.context, { tool: 'studio', preference: paint })
     expect(await h.service.read(h.context)).toMatchObject({ platform: { trackView: 'list' } })
     await h.service.savePlatform(h.context, { platform: null })
-    expect((await h.service.read(h.context)).platform).toBeUndefined()
+    expect((await h.service.read(h.context)).platform).toEqual(adultDefault.platform)
     expect((await h.service.read(h.context)).creatorTools.tools.studio).toEqual(paint)
   })
   test('escolhas do aluno não escolhem outro sujeito ou a faixa', async () => {
@@ -344,6 +374,53 @@ describe('preferências da plataforma no mesmo sujeito', () => {
       expect((await h.request('PUT', input)).status).toBe(400)
     const other: LearningStorageContext = { kind: 'adult_account', accountId: randomUUID() }
     await h.service.savePlatform(h.context, { platform: { version: 1, ranking: true } })
-    expect((await h.service.read(other)).platform).toBeUndefined()
+    expect((await h.service.read(other)).platform).toEqual(adultDefault.platform)
+  })
+})
+
+describe('ranking do adulto desligado por padrão (16/12/2026)', () => {
+  test('nunca escolheu: não aparece, sem gravar nada', async () => {
+    const h = harness()
+    const response = await h.request('GET')
+    expect(await response.json()).toMatchObject({
+      platform: { version: 1, leagueSelfOnly: true },
+      leagueVisibility: { selfOnly: true, chosen: false },
+    })
+    expect((await h.repository.getPreferences(h.context)).platform).toBeUndefined()
+    // Outra escolha da plataforma não vira escolha do ranking.
+    await h.service.savePlatform(h.context, { platform: { version: 1, listen: false } })
+    expect(await h.service.read(h.context)).toMatchObject({
+      platform: { listen: false, leagueSelfOnly: true },
+      leagueVisibility: { selfOnly: true, chosen: false },
+    })
+  })
+
+  test('escolheu aparecer ou não aparecer: fica como escolheu', async () => {
+    const h = harness()
+    const shown = await h.request('PUT', { platform: { version: 1, leagueSelfOnly: false } })
+    expect(await shown.json()).toMatchObject({
+      platform: { leagueSelfOnly: false },
+      leagueVisibility: { selfOnly: false, chosen: true },
+    })
+    expect(await h.service.read(h.context)).toMatchObject({
+      leagueVisibility: { selfOnly: false, chosen: true },
+    })
+    await h.service.savePlatform(h.context, { platform: { version: 1, leagueSelfOnly: true } })
+    expect(await h.service.read(h.context)).toMatchObject({
+      platform: { leagueSelfOnly: true },
+      leagueVisibility: { selfOnly: true, chosen: true },
+    })
+  })
+
+  test('criança: o que está guardado, sem padrão novo nem leagueVisibility', async () => {
+    const h = harness(),
+      child = await createSchoolLearningExecutionRequest(
+        schoolExecutionRequestFixture().options,
+      ).storage.resolve()
+    expect(await h.service.read(child)).toEqual({ palette: null, creatorTools: empty })
+    await h.service.savePlatform(child, { platform: { version: 1, trackView: 'list' } })
+    const read = await h.service.read(child)
+    expect(read.platform).toEqual({ version: 1, trackView: 'list' })
+    expect(read).not.toHaveProperty('leagueVisibility')
   })
 })

@@ -21,7 +21,7 @@
  * happy-dom não tem canvas 2D: `createScaledPainter` devolve null e o
  * componente simplesmente não pinta (a lógica de gesto continua testável).
  */
-import type { JSX, PointerEvent } from 'react'
+import type { JSX, MutableRefObject, PointerEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   activeBitmapOf,
@@ -57,6 +57,7 @@ import {
   hasPaintedPixel,
   normalizeRect,
   paintedBounds,
+  rotateFloatingInside,
   type SelectionRect,
   stampSelection,
 } from '../../pixel/selection'
@@ -111,7 +112,41 @@ function inside(rect: SelectionRect, p: Vec2): boolean {
   return p.x >= rect.x && p.x < rect.x + rect.width && p.y >= rect.y && p.y < rect.y + rect.height
 }
 
-export function PixelCanvas(): JSX.Element {
+/** O que existe de seleção agora (o que dirige a barra do pedaço). */
+export type PixelSelectionKind = 'none' | 'rect' | 'floating'
+
+/**
+ * O resultado de girar/espelhar o pedaço: `ok`, `nada` (não há pedaço escolhido), `travada` (a
+ * camada ativa está trancada) ou `naoCabe` (o pedaço girado não cabe no quadro).
+ */
+export type PixelSelectionResult = 'ok' | 'nada' | 'travada' | 'naoCabe'
+
+/**
+ * As ações do pedaço escolhido para quem monta o palco por fora (a casca de pixel das faixas,
+ * 18/12/2026): espelhar e girar SÓ o pedaço, levantado e flutuante como o espelhar da barra. Nada
+ * commita até o carimbo (sair do Escolher, clicar fora, Ctrl+Shift+A): um carimbo = um Desfazer.
+ */
+export interface PixelSelectionControl {
+  flip(axis: 'h' | 'v'): PixelSelectionResult
+  /** Um quarto de volta horário, trocando largura e altura, preso dentro do quadro. */
+  rotate(): PixelSelectionResult
+}
+
+/**
+ * Elementos (e o que estiver dentro deles) marcados com este atributo NÃO desselecionam ao serem
+ * tocados: a casca põe nos botões que agem no pedaço (sem isso o `pointerdown` carimbaria a seleção
+ * antes do clique, e o Girar giraria o quadro inteiro).
+ */
+export const PIXEL_KEEP_SELECTION_ATTR = 'data-pin-mantem-selecao'
+
+export interface PixelCanvasProps {
+  /** Recebe as ações do pedaço (opcional: o editor comum não usa). */
+  control?: MutableRefObject<PixelSelectionControl | null>
+  /** Avisa quando a seleção aparece, muda de jeito ou some (opcional). */
+  onSelectionChange?: (kind: PixelSelectionKind) => void
+}
+
+export function PixelCanvas({ control, onSelectionChange }: PixelCanvasProps = {}): JSX.Element {
   const { editor, session } = useEditorStores()
   const { clipboard } = usePintaApp()
   const { showToast } = useToast()
@@ -156,7 +191,7 @@ export function PixelCanvas(): JSX.Element {
   // Espelho REACT só da EXISTÊNCIA da seleção (dirige a barra de ações). Muda
   // nas transições; arrastar o recorte segue mexendo apenas em refs, sem
   // re-render por movimento.
-  const [selKind, setSelKind] = useState<'none' | 'rect' | 'floating'>('none')
+  const [selKind, setSelKind] = useState<PixelSelectionKind>('none')
   const selPointerRef = useRef<number | null>(null)
   const movingRef = useRef<{ offset: Vec2 } | null>(null)
   // Distingue "o bitmap mudou porque EU commitei" de "mudou por fora"
@@ -187,6 +222,26 @@ export function PixelCanvas(): JSX.Element {
     selectAll: selectAllPainted,
     hasSelection: () => selRef.current !== null,
   }
+
+  // As ações do pedaço para quem está de fora (a casca das faixas). Sempre as do último render.
+  if (control) {
+    control.current = {
+      flip: (axis) => transformSelection(axis),
+      rotate: () => transformSelection('rotate'),
+    }
+  }
+  const onSelectionChangeRef = useRef(onSelectionChange)
+  onSelectionChangeRef.current = onSelectionChange
+  useEffect(() => {
+    onSelectionChangeRef.current?.(selKind)
+  }, [selKind])
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só ao desmontar
+  useEffect(
+    () => () => {
+      if (control) control.current = null
+    },
+    [],
+  )
 
   const frameRef = { animationId, frameIndex, layerId }
   const bitmap = activeBitmapOf(asset, frameRef)
@@ -398,6 +453,7 @@ export function PixelCanvas(): JSX.Element {
       if (!target) return
       if (canvasRef.current?.contains(target)) return
       if (selectionBarRef.current?.contains(target)) return
+      if (target instanceof Element && target.closest(`[${PIXEL_KEEP_SELECTION_ATTR}]`)) return
       actionsRef.current.stamp()
     }
     document.addEventListener('pointerdown', onPointerDown)
@@ -664,32 +720,39 @@ export function PixelCanvas(): JSX.Element {
    * acontece no recorte e ele volta espelhado no mesmo lugar.
    */
   function flipSelection(axis: 'h' | 'v'): void {
-    if (activeLayerLocked()) {
-      showToast(COPY.layers.lockedWarning)
-      return
-    }
+    if (transformSelection(axis) === 'travada') showToast(COPY.layers.lockedWarning)
+  }
+
+  /**
+   * Espelha ou gira o PEDAÇO escolhido, levantado (flutuante): assentado, levanta primeiro. O
+   * giro é um quarto de volta em volta do centro do pedaço, preso dentro do quadro
+   * (`rotateFloatingInside`). Sem carimbo aqui: o pedaço segue flutuando e arrastável.
+   */
+  function transformSelection(op: 'h' | 'v' | 'rotate'): PixelSelectionResult {
     const sel = selRef.current
+    if (sel?.kind !== 'floating' && sel?.kind !== 'rect') return 'nada'
+    if (activeLayerLocked()) return 'travada'
     const current = liveBitmap()
-    if (!current) return
+    if (!current) return 'nada'
     const lifted =
-      sel?.kind === 'floating'
+      sel.kind === 'floating'
         ? { floating: sel.floating, remaining: sel.remaining }
-        : sel?.kind === 'rect'
-          ? extractSelection(current, sel.rect)
-          : null
-    if (!lifted) return
+        : extractSelection(current, sel.rect)
     const bmp = lifted.floating.bitmap
+    const floating =
+      op === 'rotate'
+        ? rotateFloatingInside(lifted.floating, current.width, current.height)
+        : { ...lifted.floating, bitmap: op === 'h' ? flipHorizontal(bmp) : flipVertical(bmp) }
+    if (!floating) return 'naoCabe'
     applySelection({
       kind: 'floating',
-      floating: {
-        ...lifted.floating,
-        bitmap: axis === 'h' ? flipHorizontal(bmp) : flipVertical(bmp),
-      },
+      floating,
       remaining: lifted.remaining,
       // O pedaço colado de outra paleta segue com as cores dele até carimbar.
-      ...(sel?.kind === 'floating' && sel.colors ? { colors: sel.colors } : {}),
+      ...(sel.kind === 'floating' && sel.colors ? { colors: sel.colors } : {}),
     })
     renderCanvas()
+    return 'ok'
   }
 
   /** Apaga o pedaço: levantado some, assentado limpa a área (Delete). */

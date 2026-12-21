@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 4835709d03df86e109c5b8d16a1034bd40d407439ddeb3e7df7dec8df5646b54
+ * Fontes SHA-256: dd4eac229d120fed55a84485362fb174c391c122097c055f92445c880cf071a5
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -16,6 +16,7 @@
 @import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";
 @import "../../../member-shell/src/styles/scene.css";
+@import "../../../member-shell/src/styles/faisca-games.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca
    `--sz-kids-*` que o tema das aulas lê (`theme-kids.css` importa o `community-kids-theme.css`).
    A cor NÃO se repete aqui: ela nasce no registro de `packages/ui/src/tokens`, e o <html> fixa
@@ -3139,6 +3140,14 @@
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:hover:not(:disabled) {
   background: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
 }
+/* "Próxima parte" travada: o `disabled:opacity-50` do Button deixava branco sobre azul-claro
+   (contraste perto de 2:1). Cinza com a tinta apagada, legível e claramente parado. Fora das
+   faixas do Kids, que desenham o próprio botão (`faixa-aula.css`). */
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections:not([data-sz-faixa] *) .sz-lesson-nav .sz-lesson-nav-next:disabled {
+  opacity: 1;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help {
   color: var(--muted-foreground);
   font-weight: 700;
@@ -3892,4 +3901,33 @@ body:where(:has(.sz-lesson-ui))[data-print="game-card"] .game-card-print * {
     height: fit-content;
     max-width: 26rem;
   }
+}
+
+/* ============================================================
+   A AULA DO FAMÍLIA NO REALIZADOR (redesenho de 12/12/2026)
+   O adulto deixa o tema infantil: chão branco, degrau no tom da linha e títulos em Nunito 800,
+   como a aula do Realizador no Kids (`community-kids/src/app/realizador.css`). Só vale com
+   `data-sz-system="familia"` e `data-band="realizador"` no <html>: o Kids e a Escola não mudam.
+   ============================================================ */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] {
+  --pen-chao: var(--sz-community-card);
+  --pen-chao-alt: var(--sz-community-surface-2);
+  --pen-degrau-cartao: var(--sz-community-line);
+  /* A barra de cima da aula no celular também clareia (como o menu do app). */
+  --menu: var(--sz-community-card);
+  --menu-2: var(--sz-community-line);
+  --menu-texto: var(--sz-community-ink-muted);
+  --menu-icone: var(--sz-community-ink-muted);
+  --menu-vidro: var(--sz-community-surface-2);
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] body {
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-band="realizador"] .sz-display {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+/* "Texto maior" na aula do adulto (o botão da aula e "Como prefiro usar", em Conta). */
+html:where(:has(.sz-lesson-ui))[data-sz-system="familia"][data-sz-texto-maior="true"] {
+  font-size: 112.5%;
 }

@@ -10,20 +10,55 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
+import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
+import { MapaComputacao } from '@/components/kids/computacao/mapa'
+import { FinanceMap } from '@/components/kids/construtor/financeira'
+import { financeLibrary, financeSize } from '@/components/kids/construtor/financeira-progress'
+import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
+import {
+  isConstructorLibrary,
+  possibleConstructorLibrary,
+} from '@/components/kids/construtor/matematica/tentativas'
+import { VilaMap } from '@/components/kids/explorador/vila'
+import { vilaTier } from '@/components/kids/explorador/vila-progress'
+import {
+  FAISCA_ATIVIDADES_ABRINDO,
+  FAISCA_ATIVIDADES_NAO_VIERAM,
+  FaiscaEspera,
+  FaiscaNaoAbriu,
+  FaiscaPedacoNaoVeio,
+  FaiscaVazio,
+  FaiscaVerMais,
+} from '@/components/kids/faisca/faisca-estados'
+import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
+const activityHref = (libraryId: string) => (item: { activityId: string; revisionId: string }) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`
 export function LibraryActivities({
   libraryId,
   subjectKey,
+  avaliacoes,
+  jogo = null,
+  voltar = '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
+  /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
+  avaliacoes?: ReactNode
+  /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  jogo?: number | null
+  voltar?: string
 }) {
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -41,10 +76,117 @@ export function LibraryActivities({
     load,
     activityKey,
   )
-  if (catalog.error && !catalog.page)
-    return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
-  if (!catalog.page)
+  const items = catalog.page?.items
+  // Os mapas especializados só abrem quando o catálogo completo corresponde ao roteiro.
+  const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
+  const computacao = useMemo(() => (items ? ordemDosJogos(items) : null), [items])
+  const vila = items && vilaTier(items)
+  const construtor = items && possibleConstructorLibrary(items)
+  const finance = items && financeLibrary(items)
+  const pending = (!!finance || !!vila || construtor) && catalog.page?.hasMore && !catalog.error
+  useEffect(() => {
+    if (pending && !catalog.loading) void catalog.more()
+  }, [pending, catalog])
+  if (computacao && !catalog.page?.hasMore)
     return (
+      <>
+        <MapaComputacao
+          items={computacao}
+          library={libraryId}
+          subject={subjectKey}
+          voltar={voltar}
+        />
+        {avaliacoes}
+      </>
+    )
+  if (pending) return <p role="status">{vila ? 'Abrindo a vila…' : 'Abrindo o mapa…'}</p>
+  if (
+    finance &&
+    items &&
+    !catalog.page?.hasMore &&
+    items.length === financeSize(finance) &&
+    new Set(items.map((i) => i.title)).size === items.length
+  )
+    return (
+      <FinanceMap
+        subjectKey={subjectKey}
+        key={subjectKey + libraryId}
+        library={libraryId}
+        items={items}
+        extra={avaliacoes}
+      />
+    )
+  if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
+    return (
+      <ConstructorMap
+        library={libraryId}
+        subject={subjectKey}
+        items={items}
+        extra={avaliacoes}
+        jogo={jogo}
+      />
+    )
+  if (
+    vila &&
+    items &&
+    !catalog.page?.hasMore &&
+    items.length === 44 &&
+    new Set(items.map((i) => i.title)).size === 44
+  )
+    return <VilaMap tier={vila} library={libraryId} items={items} extra={avaliacoes} />
+  if (trilha)
+    return (
+      <FaiscaBibliotecaMapa
+        paradas={trilha}
+        libraryId={libraryId}
+        href={activityHref(libraryId)}
+        depois={avaliacoes}
+      />
+    )
+  return (
+    <>
+      <KidsBand tone="creme">
+        <KidsPageHeader
+          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
+          eyebrow="Bibliotecas"
+          eyebrowIcon={Library}
+          title="Atividades"
+          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
+        />
+      </KidsBand>
+      <KidsBand tone="ceu">
+        {avaliacoes}
+        <Lista catalog={catalog} libraryId={libraryId} />
+      </KidsBand>
+    </>
+  )
+}
+
+function Lista({
+  catalog,
+  libraryId,
+}: {
+  catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
+  libraryId: string
+}) {
+  const faisca = useFaixaDosEstados() === 'faisca'
+  if (catalog.error && !catalog.page)
+    return faisca ? (
+      <FaiscaNaoAbriu
+        titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+        tentarDeNovo={() => void catalog.reload()}
+      />
+    ) : (
+      <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
+    )
+  if (!catalog.page)
+    return faisca ? (
+      <FaiscaEspera
+        frase={FAISCA_ATIVIDADES_ABRINDO}
+        zappy
+        tentarDeNovo={() => void catalog.reload()}
+      />
+    ) : (
       <p role="status" aria-busy="true">
         Carregando as atividades...
       </p>
@@ -56,7 +198,7 @@ export function LibraryActivities({
           {catalog.page.items.map((item) => (
             <li key={item.activityId}>
               <Link
-                href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
+                href={activityHref(libraryId)(item)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
                 <PedagogicalDifficultyBadges
@@ -70,7 +212,11 @@ export function LibraryActivities({
           ))}
         </ul>
       ) : catalog.page.hasMore ? (
-        <p role="status">Ainda há atividades para conferir.</p>
+        faisca ? null : (
+          <p role="status">Ainda há atividades para conferir.</p>
+        )
+      ) : faisca ? (
+        <FaiscaVazio frase="Ainda não tem atividade aqui." adulto />
       ) : (
         <KidsEmptyState
           icon={Puzzle}
@@ -79,11 +225,25 @@ export function LibraryActivities({
           tone="pausa"
         />
       )}
-      {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+      {catalog.error ? (
+        faisca ? (
+          <FaiscaPedacoNaoVeio
+            titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+            tentarDeNovo={() => void catalog.more()}
+            ouvir
+          />
+        ) : (
+          <p role="alert">{catalog.error}</p>
+        )
+      ) : null}
       {catalog.page.hasMore ? (
-        <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-          Ver mais atividades
-        </Button>
+        faisca ? (
+          <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
+        ) : (
+          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+            Ver mais atividades
+          </Button>
+        )
       ) : null}
     </div>
   )

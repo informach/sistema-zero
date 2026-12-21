@@ -1,14 +1,4 @@
-// Funil kids do curso para pais "Como ajudar seu filho autista a lidar com frustrações e evitar
-// crises" (`kids/como-ajudar-seu-filho-autista-nas-frustracoes`, 25/11/2026), com a psicóloga
-// Vivianne Lima, da Laopa: curso pago normal, com 6 meses de acesso. A página pública
-// `/kids/como-ajudar-seu-filho-autista-nas-frustracoes` é a página de venda dele (o mesmo corpo do
-// `/oferta`); o presente sai pelos links de campanha e de embaixador, que abrem a página no modo
-// presente (`?presente=`). Quem assiste é o adulto, no Sistema Zero Família (Aprender, prateleira Para pais).
-//
-// Oferta no catálogo: a principal do produto (marcada no Admin), a de 6 meses e R$ 67 do curso (slug `-1-ano` mantido)
-// `como-ajudar-seu-filho-autista-nas-frustracoes`. Registrado por último: a landing `/kids` segue
-// abrindo o Desafio.
-
+// Oferta avulsa da Escola de Pais. A campanha mantém a validade própria.
 import {
   CURSO_PAIS_AUTISMO_SLUG,
   CURSO_PAIS_AUTISMO_TITULO,
@@ -39,7 +29,7 @@ const LANDING: FunnelLanding = {
 const CHECKOUT: FunnelCheckoutIntro = {
   titulo: 'Falta pouco para a primeira aula do curso',
   paragrafos: [
-    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece no Sistema Zero Família, em Aprender, na prateleira Para pais.',
+    'Revise o valor, informe os seus dados e escolha a forma de pagamento. Depois da aprovação, o curso aparece no Sistema Zero Família, em Aprender, na Escola de Pais.',
   ],
 }
 
@@ -53,7 +43,7 @@ const OBRIGADO: FunnelObrigado = {
   entrega: [
     `${CURSO_PAIS_AUTISMO_TITULO}: 5 aulas curtas em vídeo, com a psicóloga Vivianne Lima.`,
     'Apostila para consultar e certificado no final.',
-    'O curso fica na sua conta pelo prazo do acesso, contado da aprovação do pagamento.',
+    'O curso fica na sua conta nas condições confirmadas na compra.',
     'Pagamento único, sem assinatura.',
   ],
   passos: [
@@ -64,7 +54,7 @@ const OBRIGADO: FunnelObrigado = {
     },
     {
       titulo: 'Abra Aprender',
-      texto: 'O curso fica em Aprender, na prateleira Para pais.',
+      texto: 'O curso fica em Aprender, na Escola de Pais.',
     },
     {
       titulo: 'Assista no seu ritmo',
@@ -90,21 +80,18 @@ export const AUTISMO_FRUSTRACOES: FunnelDef = {
   seoDescription:
     'Curso para pais, em 5 aulas curtas em vídeo. A psicóloga Vivianne Lima mostra o que fazer antes, durante e depois de uma crise, com exemplos do dia a dia da sua casa.',
   theme: 'kids',
-  lifetimeAccess: false,
-  // Prazo fixo em MESES lido da oferta (6 meses desde 26/11/2026, pedido da Vivianne; antes 1 ano):
-  // a copy escreve o prazo do catálogo, então trocar a duração na oferta não derruba a página.
+  lifetimeAccess: true,
   offerContract: {
     pricingMode: 'one_time',
-    accessMode: 'fixed',
+    accessMode: 'lifetime',
     accessDurationValue: null,
-    accessDurationUnit: 'months',
+    accessDurationUnit: null,
     guaranteeDays: null,
-    anyDuration: true,
     anyGuarantee: true,
   },
   steps: { quiz: false, resultado: false, upsell: false, downsell: false },
   giftCourses: [CURSO_PAIS_AUTISMO_SLUG],
-  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-10' },
+  legal: { termos: TERMOS_CURSO_AUTISMO, termsVersion: 'curso-autismo-2026-12-20' },
   content: {
     copy: PRODUTO,
     landing: LANDING,

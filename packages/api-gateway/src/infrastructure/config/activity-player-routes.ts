@@ -7,6 +7,8 @@ const JWT: Route['auth'] = { required: true, mode: 'any', strategies: ['jwt'] }
 /** Comandos pequenos (versão, declaração); a conferência leva o texto do projeto salvo. */
 const COMMAND_BYTES = 8 * 1024
 const PROJECT_BYTES = 2 * 1024 * 1024 + 64 * 1024
+/** A nota do item c: `{"points":10}`. */
+const GRADE_BYTES = 1024
 
 /**
  * Player de atividades, dupla e execução da Jornada (P1-11).
@@ -41,6 +43,11 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     maxBodyBytes,
   })
   return [
+    read('members-parents-family-trial', '/members/parents/family-trial', 30),
+    {
+      ...write('members-parents-family-trial-action', '/members/parents/family-trial', 10, 1024),
+      audit: {},
+    },
     read('members-activity-learning', '/members/activity-learning', 60),
     read('members-activity-assessments', '/members/activity-assessments', 60),
     read(
@@ -48,8 +55,25 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       '/members/parents/children/:profileId/activity-learning',
       60,
     ),
+    // A nota do responsável no item c da 2ª fase da OBMEP do Inventor (10, 6, 2 ou 0; trocar
+    // substitui). Só a sessão do responsável (a política Kids fecha `/members/parents/*`); o
+    // Members confere `read_progress` no Auth, a tentativa, o passo e a resposta.
+    {
+      id: 'members-parents-child-activity-assessment-grade',
+      methods: ['PUT'],
+      pathPattern:
+        '/members/parents/children/:profileId/activity-assessments/:attemptId/grades/:stepId',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: GRADE_BYTES,
+      audit: {},
+    },
     read('members-activity-libraries', '/members/activity-libraries'),
     read('members-activity-library-access', '/members/activity-libraries/:libraryId/access'),
+    read('members-activity-library-progress', '/members/activity-libraries/:libraryId/progress'),
     read(
       'members-activity-library-activities',
       '/members/activity-libraries/:libraryId/activities',
@@ -58,6 +82,67 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     read('members-activity-attempts-list', '/members/activity-attempts'),
     write('members-activity-attempts-start', '/members/activity-attempts', 20, COMMAND_BYTES),
     read('members-activity-attempt', '/members/activity-attempts/:attemptId', 240),
+    // O plano da prova do Arquiteto (a estratégia, a meta e mostrar o processo ao responsável). A
+    // gravação vai pela ação `assessment-plan` da rota de ações; a leitura, aqui (o suporte lê).
+    read(
+      'members-activity-attempt-assessment-plan',
+      '/members/activity-attempts/:attemptId/assessment-plan',
+      120,
+    ),
+    // O Simulado do Realizador (19/12/2026): o resumo é só da pessoa. Ela lê o completo, gera e
+    // desfaz o link para quem acompanha (as escritas auditadas) e grava a sondagem. O Members
+    // confere a dona da tentativa, encerrada e do Realizador.
+    read('members-activity-attempt-summary', '/members/activity-attempts/:attemptId/summary', 60),
+    read(
+      'members-activity-attempt-share-links',
+      '/members/activity-attempts/:attemptId/share-links',
+      60,
+    ),
+    {
+      ...write(
+        'members-activity-attempt-share-link-create',
+        '/members/activity-attempts/:attemptId/share-links',
+        20,
+        1024,
+      ),
+      audit: {},
+    },
+    {
+      id: 'members-activity-attempt-share-link-revoke',
+      methods: ['DELETE'],
+      pathPattern: '/members/activity-attempts/:attemptId/share-links/:linkId',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    read('members-realizador-placement', '/members/realizador/placement', 60),
+    {
+      id: 'members-realizador-placement-save',
+      methods: ['PUT'],
+      pathPattern: '/members/realizador/placement',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
+    },
+    // A página pública do link do resumo: sem login. O token vai no CORPO (o `gateway.access`
+    // grava o caminho; como no convite das instituições). Limite por IP; o Members responde o
+    // mesmo 404 para token ruim, vencido ou desfeito.
+    {
+      id: 'members-public-assessment-share',
+      methods: ['POST'],
+      pathPattern: '/members/public/assessment-shares/lookup',
+      service: 'members',
+      auth: 'public',
+      transforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'ip' },
+      maxBodyBytes: 1024,
+    },
     write(
       'members-activity-attempt-interactions',
       '/members/activity-attempts/:attemptId/interactions',

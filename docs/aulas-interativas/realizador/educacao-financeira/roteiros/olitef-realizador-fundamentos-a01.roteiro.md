@@ -1,6 +1,6 @@
 # O dinheiro e as instituições
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Para que existe dinheiro?
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-realizador-fundamentos-a01-p01`
 
-**Na tela:** No "Imagine que você tem um livro para trocar por uma bola", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ele também permite comparar preços usando uma mesma unidade e guardar valor para usar depois", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Ao longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Veja essa troca", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma associação prepara uma mostra de fotografia", mostre a tentativa de troca entre impressão e aluguel e depois as duas operações em reais. No "O dinheiro serve como meio de troca e unidade de conta", converta o preço de cada proposta em reais e guarde uma parte do caixa para despesas futuras. No "Dos oitocentos e vinte reais, cem devem ficar disponíveis", destaque trezentos reais para impressão e aproxime as duas propostas da mesma linha de limite.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Imagine que você tem um livro para trocar por uma bola. Encontrar uma pessoa que tenha a bola e queira exatamente o seu livro pode ser difícil. Na troca direta, chamada escambo, os interesses precisam combinar. O dinheiro facilita a troca: você pode vender o livro e usar o valor recebido para comprar outra coisa.
+[curious] Uma associação prepara uma mostra de fotografia. A equipe tem impressões para oferecer, mas o dono do espaço prefere receber em dinheiro. Como alugar a sala sem depender de uma troca direta?
 
-[engaging, conversational voice] Ele também permite comparar preços usando uma mesma unidade e guardar valor para usar depois. Guardar o mesmo número de reais, porém, não garante comprar a mesma quantidade no futuro. Os preços podem mudar. Vamos estudar essa diferença ao falar de inflação.
+[engaging, conversational voice] O dinheiro serve como meio de troca e unidade de conta. Podemos vender um serviço e usar a receita em outro lugar. Também podemos reservar recursos para outra data, lembrando que os preços podem mudar.
 
-[engaging, conversational voice] Ao longo da história, diferentes sociedades usaram objetos, metais, moedas e notas nas trocas. Essa história não aconteceu numa sequência idêntica em todos os lugares. Hoje, parte do dinheiro aparece como saldo em contas. O saldo representa um valor disponível; o cartão e o celular são meios para movimentá-lo.
-
-[engaging, conversational voice] O dinheiro das famílias pode vir de salários, trabalho por conta própria, benefícios, aposentadorias e outras fontes. As condições são diferentes entre as famílias. Estudar finanças ajuda a compreender escolhas e limites; o valor de uma pessoa não é medido pelo que ela tem.
-
-[engaging, conversational voice] Veja essa troca. Pense em uma situação cotidiana fictícia escolhida para estudo. O valor disponível é de 1500 reais. Um pagamento de 240 reais deixa 1260. O desenho mostra uma transferência de valor: quem pagou ficou com menos; quem recebeu ficou com mais. A tela do pagamento não criou o recurso.
+[engaging, conversational voice] Dos oitocentos e vinte reais, cem devem ficar disponíveis. Isso deixa setecentos e vinte para gastos. Depois de pagar quatrocentos e vinte pelo espaço, qual é o limite da impressão? Compare duas propostas e depois teste um novo aluguel.
 ```
 
 ## Parte 2. Dinheiro, conta, Pix e instituições
@@ -30,20 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-realizador-fundamentos-a01-p02`
 
-**Na tela:** No "Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No débito, o pagamento usa o saldo da conta", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Os bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Essas instituições fazem parte do Sistema Financeiro Nacional", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "No mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Acompanhe este movimento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Qual é o saldo que pertence ao titular", separe recursos próprios, crédito e vencimento futuro em três campos de um extrato fictício. No "A conta começou com quinhentos e quarenta reais", atualize o saldo pelos lançamentos efetivados e posicione a fatura no calendário. No "Onde conferir as instituições", ligue cada instituição ao seu papel e identifique qual opera a infraestrutura de liquidação do Pix.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Você vê um saldo de cinquenta reais numa conta e faz um Pix de quinze. O saldo passa a trinta e cinco reais, se não houver outros movimentos. O Pix é um sistema de pagamentos instantâneos. Ele transfere valores entre contas; não é um investimento e não aumenta o saldo por si só.
+[curious] Qual é o saldo que pertence ao titular? O aplicativo mostra na mesma tela dinheiro em conta, limite e uma fatura futura. O limite representa crédito. Usá-lo pode gerar dívida e encargos.
 
-[engaging, conversational voice] No débito, o pagamento usa o saldo da conta. No crédito, surge um compromisso a pagar na fatura. O limite do cartão não deve ser somado à renda: ele é uma possibilidade de crédito. Conta, saldo e limite têm funções diferentes.
+[engaging, conversational voice] A conta começou com quinhentos e quarenta reais. Chegaram cento e oitenta e cinco por Pix e saíram noventa no débito. São seiscentos e trinta e cinco hoje. O Pix é o meio usado para transferir, e a fatura do cartão de crédito tem outra data.
 
-[engaging, conversational voice] Os bancos oferecem serviços como pagamentos, depósitos, empréstimos e investimentos. Corretoras intermedeiam operações com investimentos. Seguradoras oferecem seguros. Cooperativas de crédito prestam serviços financeiros aos seus associados. A bolsa organiza ambientes de negociação; não se confunde com a corretora usada pelo cliente.
-
-[engaging, conversational voice] Essas instituições fazem parte do Sistema Financeiro Nacional. Há quem estabeleça regras, quem supervisione e quem ofereça serviços. Banco Central, CVM, Susep e Previc têm áreas diferentes de supervisão. O Copom, no Banco Central, decide a meta da Selic. O Tesouro Nacional é o emissor dos títulos públicos federais. Saber quem faz o quê ajuda a interpretar situações de prova sem escolher uma sigla apenas por parecer conhecida.
-
-[engaging, conversational voice] No mapa do sistema, relacione o Banco Central à supervisão do seu campo de atuação, CVM ao mercado de valores mobiliários, Susep a seguros e previdência aberta e Previc à previdência complementar fechada. São supervisores com escopos diferentes.
-
-[engaging, conversational voice] Acompanhe este movimento. Numa conta fictícia, entram 1500 reais e saem 240 por Pix. O saldo final é 1260. Se houver um limite de crédito de cinquenta reais, ele não transforma esse saldo em 1310. O limite é possibilidade de dívida, não receita.
+[engaging, conversational voice] Onde conferir as instituições? No Sistema Financeiro Nacional, o Conselho Monetário Nacional estabelece diretrizes. O Banco Central supervisiona instituições sob sua competência e opera a liquidação do Pix. A Comissão de Valores Mobiliários fiscaliza o mercado de valores mobiliários.
 ```

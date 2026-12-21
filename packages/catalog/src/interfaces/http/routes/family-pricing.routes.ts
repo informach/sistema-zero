@@ -14,6 +14,7 @@ import type { FamilyPricingService } from '../../../application/family-pricing/f
 import { assertInternalCaller } from '../auth'
 
 export function familyPricingRoutes(deps: {
+  activateStaging?: ((ids: string[]) => Promise<unknown>) | undefined
   service: FamilyPricingService
   internalToken: string | undefined
   invalidateOffer: () => void
@@ -137,6 +138,27 @@ export function familyPricingRoutes(deps: {
               t.Union([t.Literal('publish'), t.Literal('withdraw')]),
             ),
             publicationBeforeId: t.Optional(id),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/admin/family-prices/activate-staging',
+      async ({ headers, body, set }) => {
+        operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.activateStaging)
+          throw new ForbiddenError('Homologação indisponível neste ambiente.')
+        const result = await deps.activateStaging(body.revisionIds)
+        deps.invalidateOffer()
+        return result
+      },
+      {
+        body: t.Object(
+          {
+            scope: t.Literal('homologation'),
+            revisionIds: t.Array(id, { minItems: 4, maxItems: 4, uniqueItems: true }),
           },
           { additionalProperties: false },
         ),

@@ -9,23 +9,78 @@
       "plannedVideo": "Título: O mesmo item com dois preços\n\nComparar dois preços representados por fichas para a mesma quantidade.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a03-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Um pouco de cada vez\n\nRelacionar o que já foi guardado ao que falta numa meta visual.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a03-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um lápis custava duas fichas e o outro, três. Eram iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Os lápis são iguais. Qual custa menos fichas?",
+                "hints": [
+                  "Compare uma ficha de cada lado de cada vez.",
+                  "Olhe os novos preços. Em que lado a fila termina antes?"
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "precos",
+                  "depois": "Mudaram os preços! Onde dá para usar menos fichas agora?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "precos",
+                  "inicio": 1,
+                  "fim": [2],
+                  "ajuste": "Este pede três fichas. Compare com o outro lápis.",
+                  "tente": "A barraca mudou o preço. Conte as fichas de novo.",
+                  "explanation": "Desta vez, três é menos que quatro. Vale olhar de novo!"
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O caminho começou com duas fichas. Cada rodada trouxe mais duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Já temos duas. Guarde as duas fichas que chegaram.",
+                "hints": [
+                  "Leve as fichas novas até os espaços vazios.",
+                  "Agora conte só os espaços que ficaram vazios."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "caminho",
+                  "depois": "Já são quatro! Quantas faltam para chegar a seis?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "caminho",
+                  "inicio": 2,
+                  "fim": [2],
+                  "ajuste": "Ainda há uma ficha para guardar.",
+                  "tente": "As fichas cheias já estão guardadas. Quantos espaços estão vazios?",
+                  "explanation": "Faltavam duas. Com as duas da próxima rodada, chegamos a seis!"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +90,7 @@
       "title": "O mesmo item com dois preços",
       "objective": "Comparar dois preços representados por fichas para a mesma quantidade.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +104,7 @@
       "title": "Um pouco de cada vez",
       "objective": "Relacionar o que já foi guardado ao que falta numa meta visual.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +112,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar preços de um mesmo item e mostrar quanto falta para uma meta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

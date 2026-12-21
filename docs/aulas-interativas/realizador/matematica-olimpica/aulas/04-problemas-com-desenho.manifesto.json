@@ -29,45 +29,74 @@
       "plannedVideo": "Título: Explicar a resposta\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 6."
     },
     {
-      "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
+      "key": "faca-voce-explorar",
+      "content": {
+        "kind": "interactive",
+        "title": "Explore o caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Três embalagens iguais e 2 kg de material somam 14 kg. Quanto pesa cada embalagem?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4 kg</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>6 kg</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>12 kg</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Represente as embalagens por três caixas iguais e os 2 kg à parte.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Três embalagens iguais e 2 kg de material somam 14 kg. Quanto pesa cada embalagem?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "4 kg"
+            },
+            {
+              "id": "b",
+              "label": "6 kg"
+            },
+            {
+              "id": "c",
+              "label": "12 kg"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Retire 2 kg do total e partilhe os 12 kg restantes entre três embalagens."
+        }
+      }
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce-aplicar",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Retire 4: sobram 8; divida por duas peças: 4."
-          }
-        ]
+        "kind": "interactive",
+        "title": "Aplique em outro caso",
+        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas peças iguais e uma de 5 kg pesam 23 kg. Qual modelo serve para achar o peso de uma peça igual?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>2(x + 5) = 23</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>2x + 5 = 23</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>x + 5 = 23</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Desenhe duas caixas iguais e uma quantidade já conhecida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
+        },
+        "checkpoint": {
+          "prompt": "Duas peças iguais e uma de 5 kg pesam 23 kg. Qual modelo serve para achar o peso de uma peça igual?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "2(x + 5) = 23"
+            },
+            {
+              "id": "b",
+              "label": "2x + 5 = 23"
+            },
+            {
+              "id": "c",
+              "label": "x + 5 = 23"
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O peso conhecido entra uma vez e o peso desconhecido entra duas."
+        }
       }
+    },
+    {
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-problemas-com-desenho.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +185,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "intent": "application",
+      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar desenhar a relação que importa, conferindo condições e resultado.",
@@ -168,20 +211,7 @@
         "version": 1,
         "blockIds": ["video-4-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

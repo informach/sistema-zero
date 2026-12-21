@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-e-construtor",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-canguru-e-construtor",
+    "title": "Avaliação reservada · Canguru E · 5º–6º anos · Construtor",
+    "description": "Simulado autoral no formato do Canguru E adaptado, na linguagem do Construtor: 24 questões em 3 blocos, com figura, plano da prova e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-e.construtor",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Canguru E · 5º–6º anos",
+        "description": "Simulado autoral no formato do Canguru E adaptado, na linguagem do Construtor: 24 questões em 3 blocos, com figura, plano da prova e leitura pelo Zappy. Os pontos e a regra do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Centavos que viram reais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Frações equivalentes com o mesmo inteiro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Porcentagem que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Andar no plano com coordenadas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Ângulos retos nos polígonos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Média é repartir igualmente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Ampliar multiplica, não soma.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Troco com centavos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Volume contado em cubinhos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Proporção com duas grandezas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Três regiões: só um, os dois e nenhum.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: O resto mostra a posição no ciclo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Contar placares com uma tabela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Somar intervalos iguais de tempo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Mesmo contorno, áreas diferentes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Chance como fração.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Um contraexemplo derruba a regra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Pior caso com as gavetas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: O que não muda na troca.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Código com pistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Da planificação ao sólido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Padrão que cresce, de trás para frente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: O menor caminho com obstáculos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Provar que menos cores não bastam.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 24 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para marcar para revisar, pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 75 minutos, com as pausas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru E · 5º–6º anos",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 75,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé tem 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Quanto dinheiro ele tem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 27,00"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 2,50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 2,70"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 0,85"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 2,07"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Leu 270 centavos como 27 reais. Cada 100 centavos fazem 1 real.",
+                        "b": "Esqueceu as 2 moedas de 10 centavos.",
+                        "d": "Somou uma moeda de cada tipo. Ele tem 9 moedas.",
+                        "e": "Escreveu 7 centavos. Depois dos 2 reais sobram 70 centavos."
+                      },
+                      "explanation": "3 moedas de 50 são 150 centavos; 4 de 25 são 100; 2 de 10 são 20. Juntos: 270 centavos. Cada 100 centavos fazem 1 real: R$ 2,70."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As moedas do Dedé",
+                      "description": "Três grupos de moedas: 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Embaixo: 100 centavos fazem 1 real.",
+                      "desenho": "coe-moedas",
+                      "valores": {
+                        "moedas": [50, 25, 10],
+                        "quantas": [3, 4, 2]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-19",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os murais são iguais. Ana dividiu o seu em 10 partes iguais e pintou 4. Caio dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "6 são as partes que a Ana deixou sem pintar.",
+                        "c": "Contou o mesmo número de partes, mas as dele são o dobro das dela.",
+                        "d": "3 são as partes que ficariam sem pintar no mural do Caio.",
+                        "e": "5 é o mural inteiro do Caio. Ele pinta só uma parte."
+                      },
+                      "explanation": "Cada parte do Caio vale 2 partes da Ana. As 4 partes dela formam 2 pares: ele pinta 2 partes. Quatro décimos e dois quintos são a mesma parte do mural."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois murais",
+                      "description": "Dois murais retangulares do mesmo tamanho. O da Ana está dividido em 10 partes iguais (5 colunas e 2 fileiras), com 4 partes da fileira de cima pintadas. O do Caio está dividido em 5 partes iguais (5 colunas), sem nada pintado.",
+                      "desenho": "coe-murais",
+                      "valores": {
+                        "grades": [[5, 2], [5, 1]],
+                        "pintadas": [4, 0],
+                        "nomes": ["Ana", "Caio"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-04",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cheio, o tanque leva 60 litros. Agora ele está 75% cheio. Quantos litros faltam para encher o tanque?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "45"
+                        },
+                        {
+                          "id": "b",
+                          "label": "25"
+                        },
+                        {
+                          "id": "c",
+                          "label": "30"
+                        },
+                        {
+                          "id": "d",
+                          "label": "35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "45 litros é a água que já está no tanque.",
+                        "b": "25 é a porcentagem que falta, não os litros.",
+                        "c": "30 litros faltariam com o tanque pela metade.",
+                        "d": "Tirou 25 de 60. Faltam 25% de 60, não 25 litros."
+                      },
+                      "explanation": "Falta 25%, que é um quarto. Um quarto de 60 litros é 15 litros. Confira: 75% são 45 litros, e 45 + 15 = 60."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O tanque de água",
+                      "description": "Um tanque com marcas de 25%, 50%, 75% e 100%. A água chega à marca de 75%. Ao lado: cheio, 60 litros.",
+                      "desenho": "coe-tanque",
+                      "valores": {
+                        "porcento": 75,
+                        "cheio": "60 litros"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-13",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No mapa, o barco está no ponto (2, 3). Ele anda 3 casas para a direita e 1 casa para cima. Em que ponto ele chega?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "(5, 3)"
+                        },
+                        {
+                          "id": "b",
+                          "label": "(5, 4)"
+                        },
+                        {
+                          "id": "c",
+                          "label": "(4, 5)"
+                        },
+                        {
+                          "id": "d",
+                          "label": "(3, 6)"
+                        },
+                        {
+                          "id": "e",
+                          "label": "(5, 2)"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Esqueceu de subir 1 casa.",
+                        "c": "Trocou a ordem: o primeiro número conta para a direita.",
+                        "d": "Trocou os passos: andou 1 para a direita e 3 para cima.",
+                        "e": "Desceu 1 casa em vez de subir."
+                      },
+                      "explanation": "Para a direita muda o primeiro número: 2 + 3 = 5. Para cima muda o segundo: 3 + 1 = 4. O barco chega em (5, 4)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O barco no mapa",
+                      "description": "Uma malha com eixos numerados de 0 a 7 (para a direita) e de 0 a 5 (para cima). O barco está no ponto (2, 3): 2 para a direita e 3 para cima.",
+                      "desenho": "coe-plano",
+                      "valores": {
+                        "ate": [7, 5],
+                        "ponto": [2, 3],
+                        "nome": "barco"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-10",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos cantos com ângulo reto há, ao todo, nas cinco figuras desenhadas na malha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "19"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou só os do quadrado e do retângulo.",
+                        "b": "Esqueceu os 2 cantos retos do trapézio.",
+                        "c": "Contou todos os cantos. Nem todo canto é reto.",
+                        "e": "Contou os cantos do losango. Eles não são retos."
+                      },
+                      "explanation": "Confira cada canto com a ponta de uma folha. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Cinco figuras na malha",
+                      "description": "Sobre uma malha de pontos, cinco figuras lado a lado: um quadrado, um retângulo, um triângulo com dois lados seguindo a malha, um trapézio com dois lados seguindo a malha e um losango em pé.",
+                      "desenho": "coe-poligonos",
+                      "valores": {
+                        "figuras": ["quadrado", "retangulo", "triangulo", "trapezio", "losango"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-25",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tabela mostra quantas maçãs cada criança colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada uma fica?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "24"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "9 é quem colheu mais.",
+                        "c": "24 é o total. Falta repartir entre as 4 crianças.",
+                        "d": "Achou o meio entre 9 e 1. Os dois 7 também entram na conta.",
+                        "e": "7 é o número que mais aparece, não a parte de cada um."
+                      },
+                      "explanation": "Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre 4 crianças, cada uma fica com 6. Confira: 6 + 6 + 6 + 6 = 24."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As maçãs colhidas",
+                      "description": "Uma tabela de uma linha: Ana colheu 9 maçãs, Bia colheu 1, Caio colheu 7 e Dedé colheu 7.",
+                      "desenho": "tabela-dupla",
+                      "valores": {
+                        "colunas": ["Ana", "Bia", "Caio", "Dedé"],
+                        "linhas": ["maçãs"],
+                        "numeros": [[9, 1, 7, 7]],
+                        "titulo": "maçãs colhidas"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-11",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "30 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "25 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "45 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "60 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 10 cm, como no lado menor. Ampliar sem deformar dobra, não soma.",
+                        "c": "15 cm era a medida antes da ampliação.",
+                        "d": "Triplicou. O lado menor só dobrou.",
+                        "e": "Multiplicou por 4. Os lados dobram; é a superfície que fica 4 vezes maior."
+                      },
+                      "explanation": "O lado menor foi de 10 para 20 cm: dobrou. Sem deformar, o maior também dobra: 15 + 15 = 30 cm."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A foto ampliada",
+                      "description": "À esquerda, a foto de 10 cm de largura e 15 cm de altura. Uma seta: ampliada. À direita, a foto maior, com 20 cm de largura e um ponto de interrogação na altura.",
+                      "desenho": "coe-fotos",
+                      "valores": {
+                        "antes": [10, 15],
+                        "depois": 20,
+                        "unidade": "cm"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-02",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 5,65"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 7,50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 4,65"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 15,35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 5,35"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Trocou 1 real em centavos, mas não tirou esse real dos 5.",
+                        "b": "Esqueceu de pagar a caneta.",
+                        "d": "R$ 15,35 é o que ela gastou, não o troco.",
+                        "e": "Tirou 15 de 20 e deixou os 35 centavos como estavam."
+                      },
+                      "explanation": "Juntos: 12,50 + 2,85 = 15,35. De 15,35 até 16 faltam 65 centavos; de 16 até 20, mais 4 reais. Troco: R$ 4,65."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A compra da Debinha",
+                      "description": "Duas etiquetas: caderno, R$ 12,50; caneta, R$ 2,85. Ao lado, uma nota de R$ 20,00, usada para pagar.",
+                      "desenho": "coe-compras",
+                      "valores": {
+                        "itens": ["caderno", "caneta"],
+                        "precos": ["R$ 12,50", "R$ 2,85"],
+                        "nota": "R$ 20,00"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-18",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos cubinhos faltam para esta construção virar um bloco completo de 3 por 3 por 3 cubinhos? Não há buracos escondidos.",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "27"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "27 é o bloco inteiro. Parte dele já está montada.",
+                        "b": "Completou só a camada de cima.",
+                        "c": "Completou só a camada do meio.",
+                        "e": "18 são os cubinhos que a construção já tem."
+                      },
+                      "explanation": "Camada de baixo: já está cheia. Camada do meio: tem 6 dos 9, faltam 3. Camada de cima: tem 3, faltam 6. Faltam 3 + 6 = 9. Confira: 27 − 18 = 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A construção de cubinhos",
+                      "description": "Uma construção de cubinhos sobre uma base de 3 por 3. Na fileira de trás, torres de 3, 3 e 2 cubinhos; na do meio, 3, 2 e 1; na da frente, 2, 1 e 1.",
+                      "desenho": "cp-cubos",
+                      "valores": {
+                        "torres": [[3, 3, 2], [3, 2, 1], [2, 1, 1]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-06",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma torneira enche 12 litros em 3 minutos. Duas torneiras iguais a essa, abertas juntas, enchem quantos litros em 5 minutos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "120"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "20 litros é o que uma torneira sozinha enche em 5 minutos.",
+                        "b": "Dobrou os 12 litros, mas eles são de 3 minutos, não de 5.",
+                        "c": "Multiplicou 12 por 2 e por 5. Primeiro ache quanto sai em 1 minuto.",
+                        "d": "8 litros é o que as duas enchem em 1 minuto."
+                      },
+                      "explanation": "Em 1 minuto, uma torneira enche 12 ÷ 3 = 4 litros. Duas enchem 8 litros por minuto. Em 5 minutos: 8 + 8 + 8 + 8 + 8 = 40 litros."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As torneiras",
+                      "description": "À esquerda, uma torneira sobre um balde: 12 litros em 3 minutos. À direita, duas torneiras juntas sobre um balde com ponto de interrogação: em 5 minutos.",
+                      "desenho": "coe-torneiras",
+                      "valores": {
+                        "torneiras": 2,
+                        "litros": "12 litros",
+                        "tempo": "em 3 minutos",
+                        "pergunta": "em 5 minutos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-14",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dos 40 convidados da festa, 26 comeram bolo, 21 tomaram sorvete e 4 não comeram nenhum dos dois. Quantos comeram só bolo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "22"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "11 são os que comeram bolo e tomaram sorvete.",
+                        "c": "10 são os que tomaram só sorvete.",
+                        "d": "Tirou os 4 que não comeram nada dos 26 do bolo. Eles já estão fora.",
+                        "e": "Comparou bolo com sorvete. A pergunta é quem comeu só bolo."
+                      },
+                      "explanation": "Fora os 4, 36 convidados comeram alguma coisa. 26 + 21 = 47: quem comeu os dois foi contado duas vezes, então são 47 − 36 = 11. Só bolo: 26 − 11 = 15."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Bolo e sorvete na festa",
+                      "description": "Um quadro com os 40 convidados e dois círculos que se cruzam: bolo, 26, e sorvete, 21. Na parte só do bolo, um ponto de interrogação. Fora dos círculos: nenhum, 4.",
+                      "desenho": "coe-venn",
+                      "valores": {
+                        "esquerda": "bolo: 26",
+                        "direita": "sorvete: 21",
+                        "fora": "nenhum: 4",
+                        "total": "40 convidados",
+                        "pergunta": "esquerda",
+                        "rotulo": "só bolo"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-16",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "letra C"
+                        },
+                        {
+                          "id": "b",
+                          "label": "letra A"
+                        },
+                        {
+                          "id": "c",
+                          "label": "letra N"
+                        },
+                        {
+                          "id": "d",
+                          "label": "letra G"
+                        },
+                        {
+                          "id": "e",
+                          "label": "letra U"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou uma letra a menos. 98 letras fecham 14 palavras; a 100ª é a 2ª letra.",
+                        "c": "Contou uma letra a mais. Depois de 98 letras, a 100ª é a 2ª da palavra.",
+                        "d": "Contou 6 letras na palavra. CANGURU tem 7: o U aparece duas vezes.",
+                        "e": "Achou que 100 fecha uma palavra. 14 palavras são 98 letras."
+                      },
+                      "explanation": "Cada CANGURU tem 7 letras. 14 palavras são 98 letras. Sobram 2: C, A. A 100ª letra é A."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A palavra repetida",
+                      "description": "As letras C, A, N, G, U, R, U escritas duas vezes seguidas, cada uma numerada de 1 a 14. Depois, reticências e a pergunta: a 100ª letra?",
+                      "desenho": "coe-palavra",
+                      "valores": {
+                        "palavra": "CANGURU",
+                        "repete": 2,
+                        "pergunta": "a 100ª letra: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-21",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No jogo entre Azul e Verde, cada time marcou de 0 a 3 gols. Em quantos placares diferentes o Azul venceu?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou as vitórias do Azul e os empates.",
+                        "b": "Contou as vitórias dos dois times.",
+                        "d": "16 são todos os placares possíveis.",
+                        "e": "4 são os empates."
+                      },
+                      "explanation": "Monte o quadro: gols do Azul nas linhas, do Verde nas colunas. O Azul vence quando faz mais gols: 1 a 0; 2 a 0, 2 a 1; 3 a 0, 3 a 1, 3 a 2. São 1 + 2 + 3 = 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadro dos placares",
+                      "description": "Um quadro vazio de 4 por 4: nas linhas, os gols do Azul (0, 1, 2 e 3); nas colunas, os gols do Verde (0, 1, 2 e 3). Cada casa é um placar.",
+                      "desenho": "coe-quadro",
+                      "valores": {
+                        "linhas": ["0", "1", "2", "3"],
+                        "colunas": ["0", "1", "2", "3"],
+                        "rotuloLinhas": "gols do Azul",
+                        "rotuloColunas": "gols do Verde"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-09",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O primeiro ônibus sai às 6h40. Depois, sai um ônibus a cada 25 minutos. A que horas sai o 5º ônibus?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7h40"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8h40"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7h55"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8h20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8h45"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 100 minutos como 1 hora. Uma hora tem 60 minutos.",
+                        "b": "Contou 100 minutos como 2 horas.",
+                        "c": "Essa é a hora do 4º ônibus.",
+                        "e": "Somou 5 intervalos. Do 1º ao 5º ônibus são 4."
+                      },
+                      "explanation": "Do 1º ao 5º ônibus são 4 intervalos: 4 vezes 25 = 100 minutos, que é 1 hora e 40 minutos. 6h40 + 1h40 = 8h20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os horários dos ônibus",
+                      "description": "Cinco cartões de ônibus em fila, do 1º ao 5º. Só o 1º tem horário: 6h40. Os outros têm ponto de interrogação, e entre um cartão e o seguinte está escrito: mais 25 minutos.",
+                      "desenho": "coe-horarios",
+                      "valores": {
+                        "quantos": 5,
+                        "primeiro": "6h40",
+                        "intervalo": "+25 min"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-23",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com 18 metros de cerca, Dedé vai cercar uma horta retangular com lados de metros inteiros. Qual é a maior área possível, em metros quadrados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "81"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "20"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "18 metros é o contorno, a cerca. A pergunta é a área.",
+                        "b": "Fez um quadrado de 9 por 9: o contorno dele seria 36 metros.",
+                        "c": "8 é a menor área: a horta de 1 por 8.",
+                        "d": "A horta de 2 por 7 cabe, mas existe uma maior."
+                      },
+                      "explanation": "A cerca dá a volta: dois lados vizinhos somam 9 metros. Liste: 1 e 8 (área 8), 2 e 7 (14), 3 e 6 (18), 4 e 5 (20). A maior é 20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O terreno e a cerca",
+                      "description": "Um terreno quadriculado de metro em metro, sem nenhuma horta desenhada. Ao lado, um rolo com 18 metros de cerca.",
+                      "desenho": "coe-cerca",
+                      "valores": {
+                        "cerca": 18
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-08",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5/8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3/8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2/8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5/3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Pensou em 2 cores de 4. As cores não têm o mesmo número de partes.",
+                        "c": "Contou só as partes azuis.",
+                        "d": "Contou só as partes verdes.",
+                        "e": "Comparou as partes que servem com as que não servem. A chance compara com as 8."
+                      },
+                      "explanation": "São 8 partes iguais, todas com a mesma chance. Servem 3 azuis e 2 verdes: 5 partes. A chance é de 5 em 8, ou 5/8."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A roleta",
+                      "description": "Uma roleta com 8 partes iguais: 3 azuis, 2 verdes, 2 amarelas e 1 vermelha, misturadas. No centro, a seta.",
+                      "desenho": "coe-roleta",
+                      "valores": {
+                        "partes": [
+                          "azul",
+                          "amarela",
+                          "azul",
+                          "verde",
+                          "vermelha",
+                          "azul",
+                          "amarela",
+                          "verde"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-04",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3 vezes 4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6 vezes 6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10 vezes 2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7 vezes 1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2 vezes 9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "3 vezes 4 dá 12, maior que 3 e que 4: concorda com ela.",
+                        "b": "6 vezes 6 dá 36. Números iguais não derrubam a regra.",
+                        "c": "10 vezes 2 dá 20, maior que 10 e que 2: concorda com ela.",
+                        "e": "2 vezes 9 dá 18, maior que 2 e que 9: concorda com ela."
+                      },
+                      "explanation": "Um contraexemplo é um caso em que a regra falha. 7 vezes 1 dá 7, que não é maior que 7. Um caso só basta para mostrar que o “sempre” está errado."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O que a Debinha disse",
+                      "description": "Uma menina, Debinha, com um balão de fala: multiplicando dois números, o resultado sempre fica maior que cada um deles!",
+                      "desenho": "coe-balao",
+                      "valores": {
+                        "nome": "Debinha",
+                        "linhas": [
+                          "Multiplicando,",
+                          "o resultado sempre",
+                          "fica maior que",
+                          "os dois números!"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-12",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "21"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Com 3 crianças, cada uma pode ter nascido num dia diferente.",
+                        "c": "Com 21 dá certo, mas dá para garantir com menos.",
+                        "d": "Com 14, pode haver exatamente 2 crianças em cada dia.",
+                        "e": "Com 8, só dá para garantir 2 no mesmo dia."
+                      },
+                      "explanation": "No pior caso as crianças se espalham pelos dias: 2 em cada um dos 7 dias são 14, sem 3 no mesmo dia. A 15ª criança cai num dia que já tem 2."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dias da semana",
+                      "description": "Sete gavetas vazias, uma para cada dia da semana, de domingo a sábado. Embaixo, um grupo de crianças, com reticências e um ponto de interrogação.",
+                      "desenho": "coe-semana",
+                      "valores": {
+                        "dias": ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-15",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na lousa estão os números de 1 a 12. Ana apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "144"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13"
+                        },
+                        {
+                          "id": "c",
+                          "label": "78"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "66"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 12 vezes 12. Some os números da lousa.",
+                        "b": "Somou só o 1 e o 12.",
+                        "d": "12 é quantos números havia no começo.",
+                        "e": "Esqueceu o 12: 66 é a soma de 1 a 11."
+                      },
+                      "explanation": "Trocar dois números pela soma deles não muda a soma da lousa. No fim sobra a soma de 1 a 12: são 6 pares que dão 13 (1 + 12, 2 + 11, …), e 6 vezes 13 é 78."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A lousa",
+                      "description": "Uma lousa com os números de 1 a 12, em duas linhas. Como exemplo de uma vez, o 3 e o 8 estão riscados e o 11 está escrito no fim.",
+                      "desenho": "coe-lousa",
+                      "valores": {
+                        "ate": 12,
+                        "exemplo": [3, 8]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-07",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cadeado abre com um código de 3 algarismos diferentes. Use as pistas do quadro. Qual é o código?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "917"
+                        },
+                        {
+                          "id": "b",
+                          "label": "791"
+                        },
+                        {
+                          "id": "c",
+                          "label": "179"
+                        },
+                        {
+                          "id": "d",
+                          "label": "729"
+                        },
+                        {
+                          "id": "e",
+                          "label": "719"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Na pista 921, o 9 está no lugar errado: ele não vai na frente.",
+                        "b": "Na pista 921, o 1 está no lugar errado: ele não fica no fim.",
+                        "c": "Na pista 148, o 1 está no lugar errado: ele não vai na frente.",
+                        "d": "A pista 326 diz que o 2 não está no código."
+                      },
+                      "explanation": "326: nenhum certo, então 3, 2 e 6 saem. 921: o 9 e o 1 estão no código, fora do lugar. 148: só o 1 está certo, e não na frente; 4 e 8 saem. O 1 fica no meio. 742: o 7 está certo e no lugar, na frente. O 9 fica no fim: 719."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O cadeado e as pistas",
+                      "description": "Um cadeado com três rodinhas. Ao lado, quatro tentativas com pistas: 742, 1 certo no lugar certo; 326, nenhum certo; 921, 2 certos nos lugares errados; 148, 1 certo no lugar errado.",
+                      "desenho": "coe-cadeado",
+                      "valores": {
+                        "tentativas": [[7, 4, 2], [3, 2, 6], [9, 2, 1], [1, 4, 8]],
+                        "pistas": [
+                          "1 certo, no lugar certo",
+                          "nenhum certo",
+                          "2 certos, nos lugares errados",
+                          "1 certo, no lugar errado"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-17",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou só as arestas da base.",
+                        "c": "Contou os lados de todas as peças. Ao montar, cada aresta junta dois lados.",
+                        "d": "12 são as arestas do cubo.",
+                        "e": "5 são os vértices, as pontas da pirâmide."
+                      },
+                      "explanation": "As peças têm 4 + 3 + 3 + 3 + 3 = 16 lados. Ao montar, os lados se juntam de dois em dois: 16 ÷ 2 = 8 arestas. Confira: 4 na base e 4 subindo até a ponta."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A planificação da pirâmide",
+                      "description": "Um quadrado no meio, com um triângulo igual encostado em cada um dos 4 lados. Os lados do quadrado estão tracejados: é ali que se dobra.",
+                      "desenho": "coe-planificacao",
+                      "valores": {
+                        "lados": 4
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-25",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada figura é a borda de um quadrado de quadradinhos: a 1ª tem 8, a 2ª tem 12, a 3ª tem 16. Qual figura tem 100 quadradinhos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "23ª figura"
+                        },
+                        {
+                          "id": "b",
+                          "label": "26ª figura"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8ª figura"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24ª figura"
+                        },
+                        {
+                          "id": "e",
+                          "label": "25ª figura"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "23 são os passos depois da 1ª figura. Falta contar a 1ª.",
+                        "b": "26 é o lado da borda com 100 quadradinhos, não o número da figura.",
+                        "c": "Pensou num quadrado cheio de 10 por 10. A figura é só a borda.",
+                        "e": "Dividiu 100 por 4. A 1ª figura já começa com 8."
+                      },
+                      "explanation": "De uma figura para a seguinte entram 4 quadradinhos. De 8 até 100 faltam 92, que são 23 passos de 4. A 1ª figura e mais 23 passos: a 24ª."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As bordas de quadradinhos",
+                      "description": "Três figuras: bordas de quadrado feitas de quadradinhos, com 3, 4 e 5 quadradinhos de lado (a 1ª, a 2ª e a 3ª). Depois, reticências e a pergunta: 100 quadradinhos, qual figura?",
+                      "desenho": "coe-bordas",
+                      "valores": {
+                        "mostra": 3,
+                        "legenda": "100 quadradinhos: qual figura?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-03",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O robô anda de casa em casa, para cima, para baixo ou para os lados, sem entrar nas pedras. Qual é o menor número de passos da saída à chegada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Andou em linha reta, por cima das pedras.",
+                        "c": "Contou as casas do caminho com a de saída. Passos são as mudanças de casa.",
+                        "d": "Esqueceu o último passo, até a casa da chegada.",
+                        "e": "Parou no canto de cima. Ainda falta descer até a chegada."
+                      },
+                      "explanation": "A parede ao lado da chegada só se abre em cima. Até essa abertura são pelo menos 9 passos; de lá, 1 para o lado e 4 para baixo. Total: 14, e não dá para fazer com menos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O robô e as pedras",
+                      "description": "Uma malha de 7 colunas e 5 linhas. O robô está no canto de baixo à esquerda e a bandeira de chegada no canto de baixo à direita. Pedras formam paredes: uma coluna de 4 pedras ao lado da chegada, aberta só na linha de cima, e outras pedras no meio.",
+                      "desenho": "coe-labirinto",
+                      "valores": {
+                        "colunas": 7,
+                        "linhas": 5,
+                        "pedras": [
+                          [2, 1],
+                          [2, 2],
+                          [2, 3],
+                          [5, 1],
+                          [5, 2],
+                          [5, 3],
+                          [5, 4],
+                          [4, 2],
+                          [3, 2]
+                        ],
+                        "saida": [0, 4],
+                        "chegada": [6, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-10",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé vai pintar o mapa: regiões que têm fronteira não podem ter a mesma cor. Qual é o menor número de cores de que ele precisa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 2 cores, o centro e duas vizinhas do anel ficariam com cores repetidas.",
+                        "b": "O centro usa uma cor, e o anel de 5 regiões não se pinta alternando só duas cores.",
+                        "d": "Dá com menos: regiões do anel que não têm fronteira podem repetir a cor.",
+                        "e": "6 são as regiões. Dá para repetir cores."
+                      },
+                      "explanation": "O centro faz fronteira com todas: precisa de uma cor só para ele. No anel de 5, alternando duas cores, a 5ª encosta na 1ª com a mesma cor: são 3 cores no anel. Com o centro, 4. E com 4 dá certo."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O mapa para pintar",
+                      "description": "Um mapa redondo em branco: uma região no centro e, em volta dela, um anel dividido em 5 regiões. Cada região do anel faz fronteira com o centro e com as duas vizinhas.",
+                      "desenho": "coe-mapa",
+                      "valores": {
+                        "regioes": 5
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-24",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-e.v2.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Edição da mesma prova para esta faixa. Escolha pela escolaridade; dificuldade ainda sem calibração com estudantes.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-e.construtor",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "construtor-aula-02",
+            "construtor-aula-03",
+            "construtor-aula-04",
+            "construtor-aula-06",
+            "construtor-aula-07",
+            "construtor-aula-08",
+            "construtor-aula-09",
+            "construtor-aula-10",
+            "construtor-aula-11",
+            "construtor-aula-12",
+            "construtor-aula-13",
+            "construtor-aula-14",
+            "construtor-aula-15",
+            "construtor-aula-16",
+            "construtor-aula-17",
+            "construtor-aula-18",
+            "construtor-aula-19",
+            "construtor-aula-21",
+            "construtor-aula-23",
+            "construtor-aula-24",
+            "construtor-aula-25"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

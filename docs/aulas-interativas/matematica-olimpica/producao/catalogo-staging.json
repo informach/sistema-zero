@@ -721,7 +721,8 @@
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-05-organizar-uma-rotina-que-pode-ser-retomada.manifesto.json",
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-06-acompanhar-frustracao-comparacao-e-pedido-de-ajuda.manifesto.json",
             "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-07-preparar-uma-tentativa-de-prova.manifesto.json",
-            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.manifesto.json"
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa.manifesto.json",
+            "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao.manifesto.json"
           ]
         }
       ],
@@ -762,7 +763,8 @@
           "summary": "O parecer distingue correção matemática, funcionamento, acesso e evidência pedagógica. Aplique e confira as relações nas aulas deste módulo, com os apoios do perfil.",
           "lessons": [
             "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/09-revisar-matematica-tecnologia-e-aparencia.manifesto.json",
-            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/10-planejar-e-conduzir-uma-unidade-completa.manifesto.json"
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/aulas/10-planejar-e-conduzir-uma-unidade-completa.manifesto.json",
+            "docs/aulas-interativas/professores/ensinar-matematica-olimpica/avaliacao/simulado-final-formacao.manifesto.json"
           ]
         }
       ],
@@ -777,9 +779,9 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-avancado-01.json"
+        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-avancado-02.json"
       ],
-      "items": 17
+      "items": 13
     },
     {
       "slug": "matematica-faisca-basico",
@@ -787,9 +789,9 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-basico-01.json"
+        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-basico-02.json"
       ],
-      "items": 23
+      "items": 13
     },
     {
       "slug": "matematica-faisca-intermediario",
@@ -797,9 +799,19 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-intermediario-01.json"
+        "docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-intermediario-02.json"
       ],
-      "items": 20
+      "items": 13
+    },
+    {
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "profile": "faisca",
+      "kind": "desafios",
+      "files": [
+        "docs/aulas-interativas/faisca/matematica-olimpica/desafios/importacao/matematica-faisca-desafio-final.json"
+      ],
+      "items": 1
     },
     {
       "slug": "matematica-explorador-avancado",
@@ -807,10 +819,9 @@
       "profile": "explorador",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-01.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-02.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-03.json"
       ],
-      "items": 49
+      "items": 18
     },
     {
       "slug": "matematica-explorador-basico",
@@ -818,11 +829,9 @@
       "profile": "explorador",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-01.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-02.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-03.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-04.json"
       ],
-      "items": 82
+      "items": 18
     },
     {
       "slug": "matematica-explorador-intermediario",
@@ -830,11 +839,9 @@
       "profile": "explorador",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-01.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-02.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-03.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-04.json"
       ],
-      "items": 98
+      "items": 18
     },
     {
       "slug": "avaliacao-canguru-p-explorador",
@@ -842,7 +849,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json"
       ],
       "items": 1
     },
@@ -852,7 +859,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -862,7 +869,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -911,7 +918,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json"
       ],
       "items": 1
     },
@@ -921,7 +928,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json"
       ],
       "items": 1
     },
@@ -931,7 +938,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -941,7 +948,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -994,7 +1001,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.v2.json"
       ],
       "items": 1
     },
@@ -1004,7 +1011,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.v2.json"
       ],
       "items": 1
     },
@@ -1014,7 +1021,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1024,7 +1031,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -1078,7 +1085,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.v2.json"
       ],
       "items": 1
     },
@@ -1088,7 +1095,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.v2.json"
       ],
       "items": 1
     },
@@ -1098,7 +1105,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1108,7 +1115,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -1164,7 +1171,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.v2.json"
       ],
       "items": 1
     },
@@ -1174,7 +1181,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.v2.json"
       ],
       "items": 1
     },
@@ -1184,7 +1191,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1194,7 +1201,7 @@
       "profile": "visionario",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.json"
+        "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -1240,6 +1247,16 @@
         "docs/aulas-interativas/realizador/matematica-olimpica/bibliotecas/importacao/matematica-realizador-intermediario-06.json"
       ],
       "items": 192
+    },
+    {
+      "slug": "avaliacao-realizador-aberta",
+      "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/aberta.json"
+      ],
+      "items": 1
     },
     {
       "slug": "avaliacao-canguru-b-realizador",
@@ -1288,16 +1305,6 @@
       "kind": "simulados",
       "files": [
         "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
-      ],
-      "items": 1
-    },
-    {
-      "slug": "avaliacao-canguru-s-realizador",
-      "title": "Avaliação reservada · Canguru S · 3º EM · Realizador",
-      "profile": "realizador",
-      "kind": "simulados",
-      "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-canguru-s.json"
       ],
       "items": 1
     },
@@ -1382,12 +1389,42 @@
       "items": 1
     },
     {
+      "slug": "avaliacao-realizador-base",
+      "title": "Avaliação reservada · Prova de base · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/base.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-realizador-intermediaria",
+      "title": "Avaliação reservada · Prova intermediária · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/intermediaria.json"
+      ],
+      "items": 1
+    },
+    {
+      "slug": "avaliacao-canguru-s-realizador",
+      "title": "Avaliação reservada · Canguru S · 3º ano · Realizador",
+      "profile": "realizador",
+      "kind": "simulados",
+      "files": [
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-canguru-s.json"
+      ],
+      "items": 1
+    },
+    {
       "slug": "avaliacao-obmep-3-fase-1-realizador",
       "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
       "profile": "realizador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-1.json"
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-1.json"
       ],
       "items": 1
     },
@@ -1397,7 +1434,7 @@
       "profile": "realizador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/adaptado-obmep-3-fase-2.json"
+        "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-2.json"
       ],
       "items": 1
     }
@@ -1425,6 +1462,10 @@
         {
           "kind": "library",
           "slug": "matematica-faisca-avancado"
+        },
+        {
+          "kind": "library",
+          "slug": "matematica-faisca-desafio-final"
         }
       ]
     },
@@ -1654,51 +1695,15 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-1-realizador"
+          "slug": "avaliacao-realizador-base"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-1-fase-2-realizador"
+          "slug": "avaliacao-realizador-intermediaria"
         },
         {
           "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-1-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-mirim-2-fase-2-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-p-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-e-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-b-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-c-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-j-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-canguru-s-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-1-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-1-realizador"
+          "slug": "avaliacao-realizador-aberta"
         },
         {
           "kind": "library",
@@ -1706,15 +1711,11 @@
         },
         {
           "kind": "library",
-          "slug": "avaliacao-obmep-1-fase-2-realizador"
-        },
-        {
-          "kind": "library",
-          "slug": "avaliacao-obmep-2-fase-2-realizador"
-        },
-        {
-          "kind": "library",
           "slug": "avaliacao-obmep-3-fase-2-realizador"
+        },
+        {
+          "kind": "library",
+          "slug": "avaliacao-canguru-s-realizador"
         }
       ]
     },

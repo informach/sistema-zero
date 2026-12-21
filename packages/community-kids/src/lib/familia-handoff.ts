@@ -11,12 +11,14 @@ const SAME_PLACE: Readonly<Record<string, string>> = {
   '': '/minha-familia',
   familia: '/minha-familia/criancas',
   'familia/nova': '/minha-familia/criancas/nova',
-  'nova-crianca': '/minha-familia/nova-crianca',
+  'nova-crianca': '/minha-familia/criancas/nova',
   responsaveis: '/minha-familia/responsaveis',
-  duplas: '/minha-familia/duplas',
+  duplas: '/minha-familia/fazer-junto',
   acompanhamento: '/minha-familia/acompanhamento',
-  oficinas: '/minha-familia/oficinas',
-  recados: '/minha-familia/recados',
+  oficinas: '/minha-familia/fazer-junto',
+  // Mesa da família, lote 6: os recados das crianças moram nos Recados do Família (o `?child=`
+  // passa e abre o filtro daquela criança).
+  recados: '/recados',
   'ajuda/atendimento': '/ajuda',
   // Etapa 3 (#32): o resto da área dos pais também mora no Família.
   ajuda: '/ajuda',

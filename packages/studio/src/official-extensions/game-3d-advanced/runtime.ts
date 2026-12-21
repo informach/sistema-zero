@@ -1343,12 +1343,13 @@ const gameKit3DRuntimeAfterModelSource = `
     var boxes = mold.partBoxes;
     for (var i = 0; i < boxes.length; i++) {
       var b = boxes[i];
-      if (i === 0 || b.x - b.ex < c.minX) c.minX = b.x - b.ex;
-      if (i === 0 || b.x + b.ex > c.maxX) c.maxX = b.x + b.ex;
-      if (i === 0 || b.y - b.ey < c.minY) c.minY = b.y - b.ey;
-      if (i === 0 || b.y + b.ey > c.maxY) c.maxY = b.y + b.ey;
-      if (i === 0 || b.z - b.ez < c.minZ) c.minZ = b.z - b.ez;
-      if (i === 0 || b.z + b.ez > c.maxZ) c.maxZ = b.z + b.ez;
+      var x = b.x + (b.cx || 0), y = b.y + (b.cy || 0), z = b.z + (b.cz || 0);
+      if (i === 0 || x - b.ex < c.minX) c.minX = x - b.ex;
+      if (i === 0 || x + b.ex > c.maxX) c.maxX = x + b.ex;
+      if (i === 0 || y - b.ey < c.minY) c.minY = y - b.ey;
+      if (i === 0 || y + b.ey > c.maxY) c.maxY = y + b.ey;
+      if (i === 0 || z - b.ez < c.minZ) c.minZ = z - b.ez;
+      if (i === 0 || z + b.ez > c.maxZ) c.maxZ = z + b.ez;
     }
     finishMoldBox(mold);
   }
@@ -1457,9 +1458,15 @@ const gameKit3DRuntimeAfterModelSource = `
             while (holder.children.length) holder.remove(holder.children[0]);
             holder.add(imported);
             modelInstalled = true;
-            partBox.ex = fitted.hw;
-            partBox.ey = fitted.hh;
-            partBox.ez = fitted.hd;
+            // A colisão é a caixa de CONTATO do modelo (sem as peças szSemContato), com o centro
+            // dela (cx/cy/cz); o encaixe na caixa declarada continua pela caixa inteira.
+            var touch = fitted.contact;
+            partBox.ex = touch.hw;
+            partBox.ey = touch.hh;
+            partBox.ez = touch.hd;
+            partBox.cx = touch.x;
+            partBox.cy = touch.y;
+            partBox.cz = touch.z;
             unionMoldBox(mold);
             if (mold.model === modelName) mold.modelClips = hit.clips;
             mold.modelTriangles += hit.metrics.triangles;

@@ -24,7 +24,7 @@ import {
 } from '@sistemazero/core/studio/pinta-scene-geometry'
 import { createRegionSceneQueries } from '@sistemazero/core/studio/pinta-scene-query'
 import { drawScene } from '../sceneDrawing'
-import { TILED_PACKAGE_LIMITS } from '../tiled/package'
+import { TILED_PACKAGE_LIMITS } from '../tiled/packageLimits'
 
 const WIDTH = 640
 const HEIGHT = 480

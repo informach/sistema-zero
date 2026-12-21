@@ -1,6 +1,7 @@
 'use client'
 
 import type { AiCreditsView } from '@sistemazero/core/ai-credits'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { useFreeStudioOptions } from '@sistemazero/member-shell/components/studio/use-free-options'
 // O CSS do Estúdio (tokens + @theme que GERA as utilitárias sz-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — um JS-import aqui só
@@ -27,7 +28,10 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { moldaHiddenModels } from '../../lib/molda-hidden-models'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
+import { loadPensaIdeaStory, pensaIdeaBoardPath, resolvePensaIdeaBoard } from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -42,15 +46,21 @@ import {
   pensaPlanIdFromStudioProjectId,
   pensaStudioProjectId,
 } from '../../lib/pensa-studio-link'
+import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
+import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
+import { createStudioGameMarks } from '../../lib/studio-game-marks'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
+import * as studioGallery from './studio-gallery'
+import { VozDoZappyNoEstudio } from './studio-zappy-voice'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
@@ -63,11 +73,12 @@ import { useStudioCreationLibraries } from './use-studio-creation-libraries'
 import { useStudioShare } from './use-studio-share'
 import { useStudioTaskSession } from './use-studio-task-session'
 import { useKidsStudioTutor } from './use-studio-tutor'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
-// isso carregamos o módulo inteiro DENTRO de um effect (igual ao public-player) e o
+// isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
 // server renderiza só o placeholder. `mod` guarda os exports carregados.
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof studioGallery
 type View =
   | { name: 'list' }
   | { name: 'editor' | 'pro'; projectId: string }
@@ -84,6 +95,8 @@ type View =
 export function StudioFullClient({
   viewerId,
   audience = 'kids',
+  frame = null,
+  hostBack = true,
   creationSource,
   challenge = null,
   tier,
@@ -96,6 +109,7 @@ export function StudioFullClient({
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
+  ideaBoardId: linkedBoardId = null,
   pintaOwned = false,
   moldaOwned = false,
   narrationEnabled = false,
@@ -109,6 +123,10 @@ export function StudioFullClient({
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
   /**
    * DESAFIO do mês (game jam) — presente SÓ quando a criança possui Clube +
    * Estúdio (a página checa as refs): liga o checkbox "Participar do Desafio"
@@ -144,6 +162,11 @@ export function StudioFullClient({
   /** Resume an existing item from the creator hub; never creates a replacement. */
   initialProjectId?: string | null
   /**
+   * O quadro do Pensa Faísca de onde veio o projeto (`?ideia=`, "Fazer no Estúdio"). Só vale com o
+   * `initialProjectId` daquele quadro: o editor mostra a faixa "Minha ideia" relida do quadro.
+   */
+  ideaBoardId?: string | null
+  /**
    * Posse do PINTA (a página checa `refs=pinta,estudio-completo` numa ida) —
    * liga o "Trazer do Pinta" na aba "Imagens". Produtos vendidos à parte:
    * sem posse, o adapter nem é criado e o Estúdio esconde o botão.
@@ -168,12 +191,19 @@ export function StudioFullClient({
   preferencesReadOnly?: boolean
 }) {
   const localNamespace = creatorStorageNamespace(viewerId, audience)
+  // As marcas dos jogos (18/12/2026): o "Tirar daqui" esconde por 30 dias e o nome novo do
+  // responsável é aplicado aqui. Só o perfil da criança no Kids (o adulto não tem marcas).
+  const studioGameMarks = useMemo(
+    () => (audience === 'kids' && viewerId ? createStudioGameMarks({ viewerId }) : undefined),
+    [audience, viewerId],
+  )
   const router = useRouter()
   const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
   const {
     presentation: pedagogicalPresentation,
     controls: presentationControls,
     preference: presentationPreference,
+    band: creatorBand,
   } = useCreatorPresentationState({
     tool: 'studio',
     viewerId: curatedPresentation ? viewerId : null,
@@ -254,6 +284,10 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  useEffect(() => {
+    if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId || initialProjectId) return
+    return watchStudioGallery(cloudSync.pullMissing)
+  }, [cloudSync, view.name, taskId, initialProjectId])
   /** Reconcile the authoritative saved revision before opening a restored game. */
   const preparePensaOpen = useCallback(
     async (projectId: string): Promise<void> => {
@@ -363,7 +397,10 @@ export function StudioFullClient({
       // despejá-los (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1×/sessão.
       requestPersistentStorage()
       try {
-        const m = await import('@sistemazero/studio')
+        // A galeria chega junto com esta rota autorizada, sem esperar pela hidratação
+        // para iniciar outra rodada de downloads. O editor continua sob demanda.
+        // Deixe a limpeza de uma montagem cancelada ocorrer antes de ligar o espelho.
+        const m = await Promise.resolve(studioGallery)
         if (isCurrent && !isCurrent()) return
         // Isola o armazenamento LOCAL por PERFIL (kids): irmãos no mesmo navegador NÃO compartilham
         // a lista de projetos. ANTES de renderizar a ProjectList. Vazio (sem sessão) = store padrão.
@@ -416,8 +453,6 @@ export function StudioFullClient({
           setSyncing(false)
         }
         setMod(m)
-        // Aquece os chunks pesados (Blockly/Monaco) enquanto a criança olha a lista.
-        m.prefetchStudioModes()
       } catch {
         if (isCurrent && !isCurrent()) return
         setLoadError(true)
@@ -636,11 +671,22 @@ export function StudioFullClient({
     audience,
   })
 
+  // Os desenhos tirados da galeria do Pinta não aparecem no "Trazer do Pinta" (19/12/2026).
+  const hiddenPinta = useMemo(
+    () => (audience === 'kids' ? pintaHiddenDrawings(viewerId) : undefined),
+    [audience, viewerId],
+  )
+  const hiddenMolda = useMemo(
+    () => (audience === 'kids' ? moldaHiddenModels(viewerId) : undefined),
+    [audience, viewerId],
+  )
   const { pintaLibrary, moldaLibrary } = useStudioCreationLibraries(
     localNamespace,
     pintaOwned,
     moldaOwned,
     viewerId,
+    hiddenPinta,
+    hiddenMolda,
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só
@@ -669,6 +715,56 @@ export function StudioFullClient({
       }
     },
     [precisaPrepararAbertura, preparePensaOpen],
+  )
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Quadro que não é uma
+  // ideia da Faísca: sem faixa. Falha de rede ou do servidor: a faixa diz "Sua ideia não veio
+  // agora" com "Tentar de novo" (canvas "Estados da Faísca, parte 2"); o jogo abre igual.
+  const ideaProjectId = !taskId && view.name === 'editor' ? view.projectId : null
+  const ideaBoardId = resolvePensaIdeaBoard(
+    ideaProjectId,
+    ideaProjectId === initialProjectId ? linkedBoardId : null,
+    creatorBand === 'faisca',
+  )
+  const [loadedIdea, setLoadedIdea] = useState<{
+    story: PensaFaiscaStory | 'failed'
+    boardId: string
+    viewerId: string | null
+  } | null>(null)
+  const [ideaAttempt, setIdeaAttempt] = useState(0)
+  const ideaStory =
+    loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
+      ? loadedIdea.story
+      : null
+  useEffect(() => {
+    if (!ideaProjectId || !ideaBoardId) return
+    void ideaAttempt
+    const controller = new AbortController()
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal).then(
+      (story) => {
+        if (!controller.signal.aborted)
+          setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
+      },
+      () => {
+        if (!controller.signal.aborted)
+          setLoadedIdea({ story: 'failed', boardId: ideaBoardId, viewerId })
+      },
+    )
+    return () => controller.abort()
+  }, [ideaProjectId, ideaBoardId, viewerId, ideaAttempt])
+  const pensaIdea = useMemo(
+    () =>
+      ideaStory && ideaProjectId && ideaBoardId
+        ? {
+            story: ideaStory === 'failed' ? null : ideaStory,
+            ...(ideaStory === 'failed' ? { retry: () => setIdeaAttempt((n) => n + 1) } : {}),
+            projectId: ideaProjectId,
+            sync: async () => {
+              if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })
+            },
+            onBack: () => window.location.assign(pensaIdeaBoardPath(ideaBoardId)),
+          }
+        : undefined,
+    [ideaStory, ideaProjectId, ideaBoardId, cloud],
   )
   const backToList = useCallback(() => {
     setView({ name: 'list' })
@@ -700,7 +796,25 @@ export function StudioFullClient({
   // O selo "Guardado na sua conta" fica na Topbar do editor e no cabeçalho da lista.
   // O menu lateral é controlado pela alça do shell Kids (`hostChrome.menu` é null).
   // UM provider cobre as duas raízes (lista e editor).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame, hostBack })
+  // O "Ouvir" da plataforma (a voz do Zappy) para a galeria do Estúdio da Faísca (18/12/2026). Só o
+  // desenho do botão; quem decide o que é texto da criança (voz do aparelho) é a galeria.
+  const studioHostChrome = useMemo(
+    () => ({ ...hostChrome, listen: renderZappyPlatformListen }),
+    [hostChrome],
+  )
+  // A Faísca com um jogo aberto (galeria do Estúdio da Faísca, 18/12/2026): a tela cheia da Faísca,
+  // como no Pinta e no Molda (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids). A
+  // galeria segue com o menu (e o tablet em pé com a barra de baixo); o jogo aberto ocupa a tela, sem
+  // a barra de abas do celular por cima do editor.
+  const faiscaJogoAberto =
+    tier.presentationPolicy?.band === 'faisca' && (view.name === 'editor' || view.name === 'pro')
+  useEffect(() => {
+    if (!faiscaJogoAberto) return
+    const raiz = document.documentElement
+    raiz.setAttribute('data-faisca-tela-cheia', '')
+    return () => raiz.removeAttribute('data-faisca-tela-cheia')
+  }, [faiscaJogoAberto])
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
@@ -714,6 +828,7 @@ export function StudioFullClient({
   // dimensionam por `h-full` contando com isso.
   return (
     <div className={EMBEDDED_STUDIO_FRAME}>
+      <VozDoZappyNoEstudio />
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
       // (com "Voltar ao plano"), e não o erro da abertura.
@@ -788,18 +903,24 @@ export function StudioFullClient({
           </div>
         </div>
       ) : loadError ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Estúdio.</p>
-            <button
-              type="button"
-              onClick={() => void loadStudio()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="estudio"
+          tentarDeNovo={() => void loadStudio()}
+          padrao={
+            <div className="grid h-full place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Estúdio.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadStudio()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : openingProject === 'error' ? (
         <div className="grid h-full place-items-center p-6 text-center">
           <div className="flex max-w-md flex-col gap-3">
@@ -833,7 +954,7 @@ export function StudioFullClient({
           </div>
         </div>
       ) : openingProject === 'loading' ? (
-        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" />
+        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram
       // UMA só: os dois correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/estudio?missao=` ter uma tela a mais.
@@ -841,14 +962,14 @@ export function StudioFullClient({
       // nova NÃO troca o editor pela tela de carregamento: canvas, desfazer e posição ficam
       // (ver `useStudioTaskHandoff`).
       (taskHandoffStatus === 'loading' && !taskHandoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       ) : (
         // A moldura é BLOCO e a lista/o editor se dimensionam por `h-full`; o Provider
         // não é elemento DOM, então nada entra no fluxo. A região viva do selo fica no
         // host (sr-only, absoluta: também fora do fluxo).
-        <CreatorPresentationProvider value={pedagogicalPresentation}>
+        <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
-            <mod.StudioHostChromeProvider value={hostChrome}>
+            <mod.StudioHostChromeProvider value={studioHostChrome}>
               <HostChromeAnnouncer text={announcement} />
               {view.name === 'list' ? (
                 <div className="flex h-full min-h-0 flex-col">
@@ -895,6 +1016,7 @@ export function StudioFullClient({
                       showExamples={showExamples}
                       exampleFilesBaseUrl={exampleFilesBaseUrl}
                       sections={projectSections}
+                      gameMarks={studioGameMarks}
                     />
                   </div>
                 </div>
@@ -936,6 +1058,7 @@ export function StudioFullClient({
                   theme={studioTheme}
                   tier={tier}
                   pedagogicalPresentation={pedagogicalPresentation}
+                  creatorBand={creatorBand}
                   presentationControls={presentationControls}
                   extensionPresentation={extensionPresentation}
                   showExamples={showExamples}
@@ -944,6 +1067,7 @@ export function StudioFullClient({
                   recordedSpeechAllowed={recordedSpeechAllowed}
                   professional={proAvailable && tier.canPromoteToPro}
                   taskSession={taskSession}
+                  {...(pensaIdea && view.projectId === pensaIdea.projectId ? { pensaIdea } : {})}
                   pintaLibrary={pintaLibrary}
                   moldaLibrary={moldaLibrary}
                   teamLibrary={teamLibrary}

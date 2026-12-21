@@ -10,6 +10,7 @@ import {
   creditCourseNames,
   creditLine,
   muralOpen,
+  otherAdultFirstName,
   packageLockHref,
   readPackageLockOrigin,
 } from '../src/lib/package-lock'
@@ -111,6 +112,44 @@ describe('a volta ao curso e o Mural', () => {
   })
 })
 
+describe('o outro adulto da família, em melhor esforço', () => {
+  test('o primeiro nome de quem não é você, quando a leitura dá', () => {
+    const adults = [
+      { firstName: 'Mariana', isYou: true },
+      { firstName: 'Rafael', isYou: false },
+    ]
+    expect(otherAdultFirstName({ status: 200, body: { adults } })).toBe('Rafael')
+    expect(
+      renderToStaticMarkup(
+        <PackageLockView
+          title="Este curso faz parte do pacote da família"
+          courseTitle="Curso X"
+          courseSalesUrl={null}
+          credit={null}
+          back={{ href: '/cursos/x', label: 'Voltar ao curso' }}
+          muralShortcut={false}
+          outroAdulto="Rafael"
+        />,
+      ),
+    ).toContain('para você e para Rafael.')
+  })
+
+  test('leitura fora, sem família ou sozinho na família: sem nome', () => {
+    expect(otherAdultFirstName(null)).toBeNull()
+    expect(otherAdultFirstName({ status: 403, body: null })).toBeNull()
+    expect(otherAdultFirstName({ status: 200, body: {} })).toBeNull()
+    expect(
+      otherAdultFirstName({
+        status: 200,
+        body: { adults: [{ firstName: 'Mariana', isYou: true }] },
+      }),
+    ).toBeNull()
+    expect(
+      otherAdultFirstName({ status: 200, body: { adults: [{ firstName: '  ', isYou: false }] } }),
+    ).toBeNull()
+  })
+})
+
 describe('a tela do cadeado', () => {
   const props = (over: Partial<PackageLockViewProps> = {}): PackageLockViewProps => ({
     title: 'Este curso faz parte do pacote da família',
@@ -127,11 +166,20 @@ describe('a tela do cadeado', () => {
     for (const plan of FAMILY_PACKAGE_BOARD_TEXT.planos) expect(html).toContain(plan.preco)
     expect(html).toContain('R$ 297')
     expect(html).toContain('R$ 3.190')
-    for (const item of FAMILY_PACKAGE_BOARD_TEXT.inclui) expect(html).toContain(item)
+    // Mesa da família, lote 6: os cinco itens da prancha, o nome em destaque e o detalhe embaixo.
+    for (const item of FAMILY_PACKAGE_BOARD_TEXT.itensDoPacote) {
+      expect(html).toContain(`<b>${item.titulo}</b>`)
+      expect(html).toContain(item.detalhe)
+    }
+    expect(html).toContain('<b>2 adultos e 2 crianças</b>')
+    expect(html).not.toMatch(/\bpais\b/)
+    expect(html).toContain('para você e para o outro adulto da casa')
+    expect(html).toContain(`ou R$ 3.190 por 12 meses (${FAMILY_PACKAGE_BOARD_TEXT.anualPorMes})`)
+    expect(html).toContain('Criança extra: R$ 49,90 por mês')
     expect(html).toContain('href="/conta/assinar"')
     expect(html).toContain('Assinar o pacote')
     expect(html).toContain('href="/cursos/meu-curso"')
-    expect(html).toContain('Na assinatura mensal, você interrompe a renovação pela Conta')
+    expect(html).toContain('Cancelamento pela conta, quando quiser.')
     expect(html).not.toContain('Mural do meu curso')
     expect(html).not.toContain('target="_blank"')
   })

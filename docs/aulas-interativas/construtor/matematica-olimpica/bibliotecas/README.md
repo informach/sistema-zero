@@ -5,3 +5,41 @@ Três níveis de dificuldade, com perguntas autorais e seleção do acervo exist
 As atividades existentes conservam origem e chave. Importar um pacote local não comprova migração de bibliotecas persistidas; conferir a prévia antes de aplicar. Não apagar bibliotecas antigas nem retirar direitos ou tentativas. Itens reservados não entram na prática. Os exemplos didáticos dos cursos não usam as sementes dos simulados.
 
 Os tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.
+
+## Mapa do Básico · edição 2
+
+O Kids apresenta 25 jogos em cinco ilhas. Cada jogo tem duas rodadas de exploração e um cartão de desafio. O mapa soma uma estrela por rodada em que pelo menos um caso foi resolvido. Os demais casos ficam disponíveis em **Mais um caso** e **Para o adulto**.
+
+O arquivo [mapa-basico.json](mapa-basico.json) associa cada caso à chave da atividade e à etapa na variante de casa. A etapa começa em 1 e o índice interno do caso começa em 0. Os quatro arquivos de importação mantêm as 120 identidades e as 137 etapas. A edição altera a descrição da biblioteca e as instruções das atividades próprias. As atividades compartilhadas do acervo mantêm suas versões.
+
+A apresentação entra quando o catálogo completo corresponde aos títulos da coleção. O Kids usa a licença, a revisão e as tentativas da plataforma. As montagens em andamento ficam no navegador por perfil e biblioteca. Nos 13 laboratórios, a estrela indica a resolução do caso inicial. **Continuar no laboratório** abre a tentativa com a resposta salva para a reflexão e o caso de transferência. A conclusão da atividade segue a política da revisão publicada.
+
+O recibo em cadastro-staging.json documenta a publicação anterior. Um deploy do Kids já aplica o mapa sobre essa publicação. A importação de novos textos editoriais no Admin tem prévia e publicação próprias.
+
+Para conferir a correspondência, execute `bun test tests/construtor-matematica.test.ts` em `packages/community-kids`.
+
+## Mapa do Intermediário · edição 2
+
+O [mapa do Intermediário](mapa-intermediario.json) distribui as 397 etapas das 162 atividades em cinco ilhas, com 25 jogos de três rodadas. A criança ganha uma estrela ao resolver um caso da rodada e pode abrir a lista de casos para continuar praticando. O mapa tem 75 estrelas.
+
+O campo `caso` começa em zero. O campo `etapa` começa em um e aponta para a primeira variante da atividade indicada por `chave`. A tela usa os identificadores estáveis de atividade do recibo de publicação para distinguir inclusive os quatro laboratórios intitulados “Posições, regras e termos”. A revisão e a licença vêm do catálogo da criança.
+
+Os cinco manifestos de importação mantêm os vínculos e as revisões compartilhadas. O mapa funciona sobre o catálogo publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin. O recibo histórico permanece inalterado.
+
+A plataforma confere as respostas fechadas e as montagens. Nas explicações orais e experiências em casa, o registro é uma autoavaliação. Nos laboratórios, a estrela representa a investigação do mapa. **Continuar no laboratório** abre a tentativa para reflexão e transferência. A estrela não conclui essas etapas pelo estudante.
+
+Para validar os dois mapas, execute `bun test tests/construtor-matematica.test.ts tests/construtor-intermediario.test.ts` em `packages/community-kids`.
+
+## Mapa do Avançado · edição 2
+
+O [mapa do Avançado](mapa-avancado.json) distribui as 143 etapas de 77 atividades em cinco ilhas. Cada jogo tem três rodadas. Resolver um caso da rodada rende uma estrela. Os outros casos permanecem disponíveis para praticar. O total é de 75 estrelas.
+
+Cada entrada associa a chave de uma atividade dos três manifestos de importação à etapa da primeira variante, contada a partir de 1. O campo `caso` começa em zero. O Kids reconhece o catálogo completo pelos identificadores de atividade do recibo de publicação e pelos títulos. A revisão e a licença vêm da sessão da criança.
+
+As atividades de investigação em casa têm três etapas. **Continuar projeto** leva à etapa seguinte com a montagem anterior. O navegador guarda as montagens por criança e biblioteca. Nas 84 justificativas, a criança compara sua estratégia com um exemplo ou critério e pode voltar à montagem. A tentativa registra a autoavaliação e dados do que foi montado, sem atribuir uma nota automática à explicação oral.
+
+Os três laboratórios preservam a região da malha, o percurso ou a conclusão sobre os dados. **Continuar no laboratório** leva à reflexão e à transferência. A estrela do mapa registra a investigação e mantém essas etapas abertas.
+
+Os vínculos compartilhados e o recibo de staging permanecem inalterados. O mapa atende o catálogo já publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin.
+
+Para conferir a cobertura, execute `bun test tests/construtor-avancado.test.ts` em `packages/community-kids`.

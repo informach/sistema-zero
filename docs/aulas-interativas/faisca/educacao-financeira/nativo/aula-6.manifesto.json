@@ -9,23 +9,78 @@
       "plannedVideo": "Título: Um valor que pode mudar\n\nPerceber que o valor de uma participação pode aumentar ou diminuir.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O lugar da negociação\n\nDistinguir o que é negociado do ambiente organizado de negociação.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um caminho levou de cinco a quatro. O outro, de cinco a seis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O cartão valia cinco fichas. Onde passou a valer menos?",
+                "hints": [
+                  "Compare cada grupo com as cinco fichas do começo.",
+                  "Procure o grupo com uma ficha a mais que cinco."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "valor",
+                  "depois": "E em que caminho o cartão passou a valer mais?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "valor",
+                  "inicio": 2,
+                  "fim": [1],
+                  "ajuste": "Seis é mais que cinco. Qual grupo ficou menor?",
+                  "tente": "Quatro é menos que cinco. Agora procure o grupo maior.",
+                  "explanation": "Pode subir ou descer. Ninguém pode prometer que sempre vai subir."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O cartão representa uma parte do negócio. A feira organiza o encontro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Na feira de brincadeira, mostre o que está à venda.",
+                "hints": [
+                  "Procure o cartão com a estrela.",
+                  "Onde se encontram quem compra e quem vende?"
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "feira",
+                  "depois": "Achou o cartão! Agora mostre o lugar onde as pessoas negociam."
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "feira",
+                  "inicio": 1,
+                  "fim": [2],
+                  "ajuste": "A feira é o lugar. Procure o que alguém quer comprar.",
+                  "tente": "O cartão está à venda. Onde as pessoas se encontram?",
+                  "explanation": "O cartão é o que se negocia. A feira é o lugar do encontro."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +90,7 @@
       "title": "Um valor que pode mudar",
       "objective": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +104,7 @@
       "title": "O lugar da negociação",
       "objective": "Distinguir o que é negociado do ambiente organizado de negociação.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +112,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir as duas mudanças possíveis de valor e separar o cartão do lugar da negociação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

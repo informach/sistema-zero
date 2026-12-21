@@ -21,6 +21,7 @@ import { createStore, getMany, keys } from 'idb-keyval'
 import { readPintaLessonDocument } from '../assets/lesson'
 import { pintaValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
+import { pintaCloudThumbCached } from '../core/cloudThumb'
 import {
   type PintaResourceObservation,
   pintaLocalOriginOf,
@@ -52,6 +53,7 @@ import {
   withAssetTransaction,
   withPhysicalAssetUpdate,
 } from './assetAuthorityDb'
+import { prepareCausalBlob } from './causalBlobStorage'
 import type { PintaEditorWriteContext } from './editorStore'
 import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
@@ -797,11 +799,15 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
         ).blob()
         bytes += gzip.size
         if (bytes > MAX_BACKUP_FILE_BYTES) throw new PintaStorageBudgetError(bytes)
-        const hash = await crypto.subtle.digest('SHA-256', await gzip.arrayBuffer())
+        const compressed = await gzip.arrayBuffer()
+        if (typeof indexedDB !== 'undefined') await prepareCausalBlob(storeHandle, gzip, compressed)
+        const hash = await crypto.subtle.digest('SHA-256', compressed)
         const sha256 = Array.from(new Uint8Array(hash), (byte) =>
           byte.toString(16).padStart(2, '0'),
         ).join('')
         blobs.set(asset.id, gzip)
+        // A miniatura da galeria mínima da conta (null sem canvas: sobe sem ela).
+        const thumb = await pintaCloudThumbCached(asset)
         puts.push({
           itemId: asset.id,
           name: asset.name,
@@ -810,6 +816,7 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
           formatVersion,
           bytes: gzip.size,
           sha256,
+          ...(thumb ? { thumb } : {}),
         })
       }
       signal.throwIfAborted()

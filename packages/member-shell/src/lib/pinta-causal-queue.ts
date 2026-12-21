@@ -2,6 +2,7 @@ import {
   isPintaVersionedKind,
   PINTA_MAP_WRITE_FORMAT_VERSION,
   PintaClientOutdatedError,
+  pintaWriteFormatVersion,
 } from '@sistemazero/core/creations'
 import {
   type PintaCausalIntent,
@@ -111,7 +112,9 @@ export async function flushPintaCausalOutbox(options: {
       members.some(
         (part) =>
           part.action === 'put' &&
-          part.formatVersion > (isPintaVersionedKind(part.kind) ? writer : 1),
+          // Personagem/cenário vetorial do Construtor: a escada própria do tipo (1 no passo A).
+          part.formatVersion >
+            (isPintaVersionedKind(part.kind) ? writer : pintaWriteFormatVersion(part.kind)),
       )
     )
       throw new PintaClientOutdatedError()

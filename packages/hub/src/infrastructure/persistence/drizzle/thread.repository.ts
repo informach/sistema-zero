@@ -3,14 +3,32 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { ShowcasePublicationNotificationSchema } from '@sistemazero/core/hub-showcase-delivery'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
-import { and, asc, desc, eq, gte, inArray, isNull, lt, max, or, type SQL, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNull,
+  lt,
+  max,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm'
 import {
   ConcurrencyConflictError,
   DuplicateSlugError,
   PostingNotAllowedError,
 } from '../../../domain/hub-errors'
 import type { HubActorIdentityContext } from '../../../domain/identity/hub-actor-identity'
-import type { HubSubjectSnapshot } from '../../../domain/identity/hub-general-context'
+import {
+  HubLegacyOperationRetiredError,
+  type HubSubjectSnapshot,
+} from '../../../domain/identity/hub-general-context'
 import { studioPublicationEventAt } from '../../../domain/ports/studio-event-repository.port'
 import type {
   StudioReservationInput,
@@ -22,6 +40,8 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  DeleteOwnCommentInput,
+  DeleteOwnCommentOutcome,
   FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
@@ -40,6 +60,7 @@ import {
 import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
 import { lockContentThread, lockStudioAccount } from './content-lock'
 import { transitionCommentInTransaction, transitionThreadInTransaction } from './content-transition'
+import { publicTeamGame, threadListScope } from './creator-game-scope'
 import type { Database } from './db'
 import { readFamilyShowcase } from './family-showcase.reader'
 import { projectGeneralSubjects, recordPublicationGeneralSubject } from './general-subject-context'
@@ -139,6 +160,7 @@ const toComment = (r: CommentRow): Comment => ({
   authorDisplayName: r.authorDisplayName,
   authorPublic: r.authorPublic,
   hiddenByMove: r.movedAt !== null || r.moderationSource === COMMENT_HIDDEN_BY_MOVE,
+  authorDeletedAt: r.authorDeletedAt ?? null,
   body: r.body,
   status: r.status,
   replyToId: r.replyToId,
@@ -171,6 +193,37 @@ function commentVisibility(opts: { viewerId: string; includeAllPending: boolean 
     ? eq(comments.status, 'pending')
     : and(eq(comments.status, 'pending'), eq(comments.authorId, opts.viewerId))
   return or(eq(comments.status, 'visible'), pendingArm) as SQL
+}
+
+/**
+ * Mesa da família, lote 5: a resposta que o AUTOR apagou e que ainda tem resposta visível
+ * apontando para ela. Entra na lista só com `includeAuthorDeleted` (a tela diz "Resposta
+ * apagada"); a apagada sem resposta some, como sempre (nem o pendente apagado vira marca).
+ */
+export const authorDeletedWithReplies: SQL = sql`(${comments.status} = 'deleted' and ${comments.authorDeletedAt} is not null and exists(select 1 from hub.comments r where r.reply_to_id = ${comments.id} and r.status = 'visible' and r.moved_at is null))`
+
+/**
+ * Mesa da família, lote 5: a posição e a ordem da página de respostas. Crescente (a de sempre)
+ * segue o `after`; decrescente ("Mais recentes") segue o `before`. ISO + cast, nunca `Date` cru.
+ */
+export function commentPage(opts: ListCommentsOpts): { where: SQL[]; orderBy: SQL[] } {
+  if (opts.order === 'desc')
+    return {
+      where: opts.before
+        ? [
+            sql`(${comments.createdAt}, ${comments.id}) < (${opts.before.t.toISOString()}::timestamptz, ${opts.before.id}::uuid)`,
+          ]
+        : [],
+      orderBy: [desc(comments.createdAt), desc(comments.id)],
+    }
+  return {
+    where: opts.after
+      ? [
+          sql`(${comments.createdAt}, ${comments.id}) > (${opts.after.t.toISOString()}::timestamptz, ${opts.after.id}::uuid)`,
+        ]
+      : [],
+    orderBy: [asc(comments.createdAt), asc(comments.id)],
+  }
 }
 
 /** O filtro do primeiro comentário do cartão: só o visível, fora da troca, dos participantes. */
@@ -704,10 +757,13 @@ export class DrizzleThreadRepository implements ThreadRepository {
     const audienceScope =
       audience === undefined
         ? undefined
-        : sql`exists (
+        : or(
+            publicTeamGame,
+            sql`exists (
       select 1 from hub.channels c join hub.spaces s on s.id = c.space_id
       where c.id = ${threads.channelId} and s.audience = ${audience}
-    )`
+    )`,
+          )
     if (countHit) {
       // Hit FUNDIDO no resolve (1 round-trip): o RETURNING responde o "visível?"
       // (+ o 1º nome do autor p/ a página pública) e o UPDATE conta a jogada. NÃO
@@ -1334,12 +1390,12 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async listThreads(
     channelId: string,
     opts: ListThreadsOpts,
-  ): Promise<{ items: Thread[]; hasMore: boolean }> {
+  ): Promise<{ items: Thread[]; hasMore: boolean; total?: number }> {
     const vis = threadVisibility(opts)
     // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
     // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
     const filters: SQL[] = []
-    if (opts.publishedKidsBand) filters.push(eq(threads.publishedKidsBand, opts.publishedKidsBand))
+    const scopeFilter = threadListScope(channelId, opts)
     if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
     if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
     if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
@@ -1349,7 +1405,19 @@ export class DrizzleThreadRepository implements ThreadRepository {
       )
     if (opts.participantsOfSpace)
       filters.push(participantAuthor(threads.authorId, opts.participantsOfSpace))
+    // "Sem resposta" (lote 5): combina com "Os meus" e com a ordem.
+    if (opts.unansweredOnly) filters.push(eq(threads.commentCount, 0))
     const challenge = filters.length > 0 ? and(...filters) : undefined
+    // O total da lista inteira (Tema do mês, lote 5): os mesmos filtros, sem cursor nem limite.
+    const total = opts.countTotal
+      ? await this.db
+          .select({ n: count() })
+          .from(threads)
+          .where(and(scopeFilter, vis, challenge))
+          .then(([row]) => Number(row?.n ?? 0))
+      : undefined
+    const withTotal = <T extends object>(page: T) =>
+      total === undefined ? page : { ...page, total }
     const sort = opts.sort ?? 'activity'
     if (sort !== 'activity') {
       // Filtros do Mural ("Novidades" e "Mais jogados"): ordem ÚNICA, sem puxar os
@@ -1357,7 +1425,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
       // chave é total e o cursor nunca pula nem repete um item entre páginas.
       // ⚠️ Parâmetros do `sql` cru com CAST explícito e o timestamp em ISO: bindar um
       // `Date` cru num `sql` já quebrou só no container de produção (ver o CLAUDE.md).
-      const where: SQL[] = [eq(threads.channelId, channelId), vis as SQL]
+      const where: SQL[] = [scopeFilter, vis as SQL]
       if (challenge) where.push(challenge)
       const c = opts.cursor
       if (c) {
@@ -1379,7 +1447,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
         .where(and(...where))
         .orderBy(...order)
         .limit(opts.limit + 1)
-      return { items: rows.slice(0, opts.limit).map(toThread), hasMore: rows.length > opts.limit }
+      return withTotal({
+        items: rows.slice(0, opts.limit).map(toThread),
+        hasMore: rows.length > opts.limit,
+      })
     }
     // Página 1 (sem cursor): os FIXADOS vêm primeiro (sempre visíveis).
     const pinned =
@@ -1387,13 +1458,11 @@ export class DrizzleThreadRepository implements ThreadRepository {
         ? await this.db
             .select()
             .from(threads)
-            .where(
-              and(eq(threads.channelId, channelId), eq(threads.isPinned, true), vis, challenge),
-            )
+            .where(and(scopeFilter, eq(threads.isPinned, true), vis, challenge))
             .orderBy(desc(threads.lastActivityAt), desc(threads.id))
         : []
 
-    const where: SQL[] = [eq(threads.channelId, channelId), eq(threads.isPinned, false), vis as SQL]
+    const where: SQL[] = [scopeFilter, eq(threads.isPinned, false), vis as SQL]
     if (challenge) where.push(challenge)
     if (opts.cursor) {
       // Row comparison: (last_activity_at, id) < (cursor) → próxima página (desc).
@@ -1413,7 +1482,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
 
     const hasMore = rows.length > opts.limit
     const page = rows.slice(0, opts.limit)
-    return { items: [...pinned, ...page].map(toThread), hasMore }
+    return withTotal({ items: [...pinned, ...page].map(toThread), hasMore })
   }
 
   async latestActivityByChannel(
@@ -1436,6 +1505,33 @@ export class DrizzleThreadRepository implements ThreadRepository {
       .groupBy(threads.channelId)
     for (const r of rows) if (r.last) map.set(r.channelId, r.last)
     return map
+  }
+
+  async unreadCountByChannel(
+    since: ReadonlyMap<string, Date>,
+    cap: number,
+    _context?: HubActorIdentityContext,
+    muralBand?: AgeBand,
+  ): Promise<Map<string, number>> {
+    const result = new Map<string, number>()
+    if (since.size === 0) return result
+    const rows = await this.db
+      .select({ channelId: threads.channelId, n: count() })
+      .from(threads)
+      .where(
+        and(
+          eq(threads.status, 'visible'),
+          muralBand ? eq(threads.publishedKidsBand, muralBand) : undefined,
+          or(
+            ...[...since].map(([channelId, at]) =>
+              and(eq(threads.channelId, channelId), gt(threads.lastActivityAt, at)),
+            ),
+          ),
+        ),
+      )
+      .groupBy(threads.channelId)
+    for (const row of rows) if (row.n > 0) result.set(row.channelId, Math.min(Number(row.n), cap))
+    return result
   }
 
   async updateThread(thread: Thread): Promise<boolean> {
@@ -1578,22 +1674,23 @@ export class DrizzleThreadRepository implements ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }> {
-    const where: SQL[] = [eq(comments.threadId, threadId), commentVisibility(opts) as SQL]
+    const visibility = commentVisibility(opts) as SQL
+    const where: SQL[] = [
+      eq(comments.threadId, threadId),
+      opts.includeAuthorDeleted ? (or(visibility, authorDeletedWithReplies) as SQL) : visibility,
+    ]
     where.push(sql`${comments.movedAt} is null`)
     if (opts.participantsOfSpace)
       where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
-    if (opts.after) {
-      // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
-      // no postgres.js, e o "Carregar mais respostas" morria na 2ª página.
-      where.push(
-        sql`(${comments.createdAt}, ${comments.id}) > (${opts.after.t.toISOString()}::timestamptz, ${opts.after.id}::uuid)`,
-      )
-    }
+    // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
+    // no postgres.js, e o "Carregar mais respostas" morria na 2ª página.
+    const page = commentPage(opts)
+    where.push(...page.where)
     const rows = await this.db
       .select()
       .from(comments)
       .where(and(...where))
-      .orderBy(asc(comments.createdAt), asc(comments.id))
+      .orderBy(...page.orderBy)
       .limit(opts.limit + 1)
     const hasMore = rows.length > opts.limit
     return { items: rows.slice(0, opts.limit).map(toComment), hasMore }
@@ -1630,5 +1727,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
         .returning({ id: comments.id })
       return rows.length > 0
     })
+  }
+
+  /** Só o corte geral apaga pelo autor (o vínculo do sujeito decide quem é o dono). */
+  async deleteOwnComment(_input: DeleteOwnCommentInput): Promise<DeleteOwnCommentOutcome> {
+    throw new HubLegacyOperationRetiredError()
   }
 }

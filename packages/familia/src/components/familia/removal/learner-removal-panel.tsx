@@ -5,6 +5,11 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useId, useState } from 'react'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { aquiAgora, confirmarHref } from '@/lib/confirmar'
 import type { LearnerRemovalClient } from './removal-client'
 import { useLearnerRemoval } from './use-learner-removal'
 
@@ -14,12 +19,15 @@ export function LearnerRemovalPanel({
   title,
   description,
   warning,
+  name = null,
 }: {
   scope: string
   client: LearnerRemovalClient
   title: string
   description: string
   warning: string
+  /** O nome da criança, para o "Você pediu" do "Confirme que é você". */
+  name?: string | null
 }) {
   const flow = useLearnerRemoval(scope, client)
   const [open, setOpen] = useState(false),
@@ -27,15 +35,38 @@ export function LearnerRemovalPanel({
   const id = useId()
   const removal = flow.view.phase === 'ready' ? flow.view.removal : null
   const live = removal && ['scheduled', 'erasing', 'review'].includes(removal.state)
-  const confirmationHref = `/minha-familia/confirmar?next=${encodeURIComponent(typeof window === 'undefined' ? '/minha-familia' : `${window.location.pathname}${window.location.search}`)}`
+  // Mesa da família, lote 7: o login recente abre o "Confirme que é você" por cima da tela; o link
+  // para a página fica como reserva sem JS. Confirmado, o MESMO pedido segue (a exclusão repete a
+  // mesma `operationId`, e desistir é pela operação aberta); sem o pedido à vista, só relê o estado.
+  const confirmar = useConfirmarQueEVoce()
+  const [ultimo, setUltimo] = useState<'request' | 'cancel'>('request')
+  const acao = ultimo === 'cancel' ? 'desistir-exclusao' : 'excluir-perfil'
+  async function continuar() {
+    if (ultimo === 'cancel' && removal) {
+      await flow.write('cancel', removal.operationId)
+      return
+    }
+    if (ultimo === 'request' && open && understood) {
+      if (await flow.write('request')) {
+        setOpen(false)
+        setUnderstood(false)
+      }
+      return
+    }
+    await flow.load()
+  }
   const error = flow.error ? (
     <AuthAlert tone="error">
       {flow.error.message}
       {flow.error.reauthenticate ? (
-        <a className="underline" href={confirmationHref}>
+        <>
           {' '}
-          Confirmar meu acesso
-        </a>
+          <ConfirmarLink
+            className="underline"
+            href={confirmarHref(aquiAgora(), acao)}
+            onAbrir={() => confirmar.pedir({ tipo: acao, crianca: name }, () => void continuar())}
+          />
+        </>
       ) : null}
     </AuthAlert>
   ) : null
@@ -79,7 +110,10 @@ export function LearnerRemovalPanel({
           className="min-h-11 rounded-full px-4"
           variant="secondary"
           disabled={flow.busy}
-          onClick={() => void flow.write('cancel', removal.operationId)}
+          onClick={() => {
+            setUltimo('cancel')
+            void flow.write('cancel', removal.operationId)
+          }}
         >
           Desistir da exclusão
         </Button>
@@ -127,6 +161,7 @@ export function LearnerRemovalPanel({
               variant="destructive"
               disabled={flow.busy || !understood}
               onClick={async () => {
+                setUltimo('request')
                 if (await flow.write('request')) {
                   setOpen(false)
                   setUnderstood(false)
@@ -150,6 +185,7 @@ export function LearnerRemovalPanel({
           <span>Entendi o prazo de 7 dias e que não há volta após o início do apagamento.</span>
         </label>
       </Dialog>
+      {confirmar.dialogo}
     </section>
   )
 }

@@ -1,5 +1,13 @@
 import { z } from 'zod'
 import {
+  ActivityFaiscaGameStateSchema,
+  createFaiscaGameState,
+  FaiscaGameConfigSchema,
+  FaiscaGameSolutionSchema,
+  faiscaGameSolutionIssue,
+  parseFaiscaGameState,
+} from '../activity-games/schemas'
+import {
   ActivityLabConfigSchema,
   ActivityLabSolutionSchema,
   ActivityLabStateSchema,
@@ -14,6 +22,12 @@ import {
   parseActivityPiecesArrangement,
   parseActivityPiecesState,
 } from '../activity-pieces/schemas'
+import {
+  ACTIVITY_JUSTIFICATION_PART_MAX,
+  ExamDrawingRefSchema,
+  ExamVoiceRefSchema,
+  justificationPartsAnswer,
+} from './explained-answer'
 import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
@@ -35,6 +49,7 @@ import {
   ActivityNumericSolutionSchema,
 } from './question-schemas'
 
+export * from './explorador-figuras'
 export * from './figures'
 export * from './question-schemas'
 
@@ -288,6 +303,9 @@ const patternSolution = z.discriminatedUnion('mode', [
 export const LearnerActivityInteractionSchema = z
   .discriminatedUnion('kind', [
     z
+      .strictObject({ ...common, kind: z.literal('faisca_game'), config: FaiscaGameConfigSchema })
+      .readonly(),
+    z
       .strictObject({ ...common, kind: z.literal('pieces'), config: ActivityPiecesConfigSchema })
       .readonly(),
     z
@@ -329,6 +347,15 @@ export type LearnerActivityInteraction = z.infer<typeof LearnerActivityInteracti
 
 export const ActivityInteractionDefinitionSchema = z
   .discriminatedUnion('kind', [
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('faisca_game'),
+        config: FaiscaGameConfigSchema,
+        solution: FaiscaGameSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
     z
       .strictObject({
         ...common,
@@ -405,6 +432,10 @@ export const ActivityInteractionDefinitionSchema = z
       .readonly(),
   ])
   .superRefine((definition, ctx) => {
+    if (definition.kind === 'faisca_game') {
+      const issue = faiscaGameSolutionIssue(definition.config, definition.solution)
+      if (issue) ctx.addIssue({ code: 'custom', path: ['solution'], message: issue })
+    }
     if (definition.kind === 'pieces') {
       try {
         const arrangement = parseActivityPiecesArrangement(
@@ -425,6 +456,16 @@ export const ActivityInteractionDefinitionSchema = z
         })
       }
     }
+    if (
+      definition.kind === 'choice' &&
+      (definition.config.estimate === undefined) !==
+        (definition.solution.estimateBand === undefined)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['solution', 'estimateBand'],
+        message: 'As faixas da estimativa e a faixa certa vêm juntas.',
+      })
     if (definition.kind === 'choice') {
       const ids = new Set(definition.config.choices.map((choice) => choice.id))
       if (!ids.has(definition.solution.answerId))
@@ -569,6 +610,7 @@ const checked = z.string().max(ACTIVITY_CHECKED_MAX).optional()
 
 export const ActivityInteractionStateSchema = z
   .discriminatedUnion('kind', [
+    ActivityFaiscaGameStateSchema,
     ActivityLabStateSchema,
     ActivityPiecesStateSchema,
     z
@@ -599,17 +641,43 @@ export const ActivityInteractionStateSchema = z
         kind: z.literal('numeric'),
         answer: z.string().max(ACTIVITY_NUMERIC_ANSWER_MAX),
         checked,
+        /** Prova: a questão ficou em branco (pulada e entregue assim). Conta como respondida. */
+        blank: z.literal(true).optional(),
       })
       .readonly(),
     z
       .strictObject({
         kind: z.literal('justification'),
         answer: z.string().max(ACTIVITY_JUSTIFICATION_ANSWER_MAX),
+        /** Prova (item c da 2ª fase do Inventor): o desenho e a fala, só a chave e as medidas. */
+        drawing: ExamDrawingRefSchema.optional(),
+        voice: ExamVoiceRefSchema.optional(),
+        /** Prova: o item ficou em branco (pulado e entregue assim). Conta como respondido. */
+        blank: z.literal(true).optional(),
+        /** Arquiteto: o argumento em três partes (o que vou mostrar, por quê, como conferi). A
+         * `answer` é a junção delas, para o relatório e o avaliador. */
+        parts: z
+          .strictObject({
+            claim: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+            reason: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+            check: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+          })
+          .readonly()
+          .optional(),
+        /** Arquiteto: a nota que a criança se dá depois de revisar com os critérios. */
+        selfGrade: z.union([z.literal(10), z.literal(6), z.literal(2), z.literal(0)]).optional(),
       })
       .readonly(),
   ])
   .readonly()
 export type ActivityInteractionState = z.infer<typeof ActivityInteractionStateSchema>
+
+export const ACTIVITY_INTERACTION_MARKS_MAX = 60
+export const ActivityInteractionMarksSchema = z
+  .array(z.string().regex(/^[a-z0-9][a-z0-9_,-]{0,39}$/))
+  .min(1)
+  .max(ACTIVITY_INTERACTION_MARKS_MAX)
+  .readonly()
 
 export const ActivityInteractionEvaluationSchema = z
   .strictObject({
@@ -617,6 +685,8 @@ export const ActivityInteractionEvaluationSchema = z
     feedback: z.string().trim().min(1).max(ACTIVITY_INTERACTION_FEEDBACK_MAX),
     summary: z.string().min(1).max(1_200),
     review: ActivityInteractionReviewSchema.optional(),
+    /** O que a tela destaca depois da conferência (ids públicos de figuras, cartas, casas). */
+    marks: ActivityInteractionMarksSchema.optional(),
   })
   .refine((evaluation) => !evaluation.review || evaluation.result === 'recorded', {
     path: ['review'],
@@ -645,6 +715,8 @@ export function createActivityInteractionState(
   definition: LearnerActivityInteraction,
 ): ActivityInteractionState {
   switch (definition.kind) {
+    case 'faisca_game':
+      return createFaiscaGameState(definition.config)
     case 'lab':
       return createActivityLabState(definition.config)
     case 'pieces':
@@ -706,7 +778,30 @@ export function parseActivityInteractionState(
     state.answer.length > definition.config.maxLength
   )
     throw new Error('A justificativa ultrapassa o limite desta atividade.')
+  if (state.kind === 'numeric' && state.blank && state.answer !== '')
+    throw new Error('Uma questão em branco não pode ter uma resposta.')
+  if (
+    state.kind === 'justification' &&
+    state.blank &&
+    (state.answer.trim() !== '' ||
+      state.drawing ||
+      state.voice ||
+      state.selfGrade !== undefined ||
+      (state.parts && Object.values(state.parts).some((part) => part.trim() !== '')))
+  )
+    throw new Error('Uma questão em branco não pode ter uma resposta.')
+  if (
+    state.kind === 'justification' &&
+    state.parts &&
+    state.answer !==
+      justificationPartsAnswer(
+        state.parts,
+        definition.kind === 'justification' ? definition.config.partPrompts : undefined,
+      )
+  )
+    throw new Error('A resposta precisa juntar as três partes do argumento.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
   if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)
+  if (definition.kind === 'faisca_game') return parseFaiscaGameState(definition.config, state)
   return state
 }

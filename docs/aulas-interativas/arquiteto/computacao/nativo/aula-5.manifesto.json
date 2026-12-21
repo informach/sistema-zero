@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-5",
+  "title": "A catraca por eventos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois estados\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Tempo esgotado\n\nConstruir um autômato e depurar transições com uma sequência de eventos.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra com ingresso válido e feche após a passagem.",
+                "hints": [
+                  "Sem abrir, ninguém consegue passar.",
+                  "Confira se o mesmo ingresso permite duas passagens."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "historia": "A catraca pode estar fechada ou aberta. Um ingresso válido abre a passagem. Ao passar uma pessoa, a catraca fecha. Receber um evento inesperado não deve abrir uma passagem extra. Programe as mudanças e siga o histórico de estados.",
+                  "titulo": "Dois estados",
+                  "quadro": "Começo • fechada. Teste • ingresso válido, passagem, nova passagem.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + passagem",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantas pessoas passam?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "porta",
+                  "planos": [[1, 0]],
+                  "ajuste": "O ingresso válido deveria mudar o primeiro estado.",
+                  "tente": "O segundo visitante passou sem ingresso. Revise a transição após a passagem.",
+                  "explanation": "Um ingresso liberou uma única passagem. O último evento foi ignorado com a catraca fechada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A passagem deve fechar se o tempo acabar. Teste • ingresso válido, fim do prazo, passagem.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija a falha sem bloquear o ingresso válido.",
+                "hints": [
+                  "A entrada válida ainda precisa abrir.",
+                  "Qual evento vem imediatamente antes da passagem indevida?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "historia": "Às vezes a pessoa valida o ingresso e desiste. Sem uma transição para o fim do prazo, a passagem fica aberta. Reproduza o erro. Mude só a regra que falhou e experimente uma passagem depois do prazo.",
+                  "titulo": "Tempo esgotado",
+                  "quadro": "A passagem deve fechar se o tempo acabar. Teste • ingresso válido, fim do prazo, passagem.",
+                  "grupos": [
+                    {
+                      "nome": "Fechada + ingresso",
+                      "opcoes": ["Manter fechada", "Abrir"]
+                    },
+                    {
+                      "nome": "Aberta + fim do prazo",
+                      "opcoes": ["Fechar", "Manter aberta"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Na versão inicial, alguém passa após o prazo?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "evento",
+                  "planos": [[1, 0]],
+                  "ajuste": "A regra de entrada estava correta. Preserve a abertura com ingresso.",
+                  "tente": "O prazo acabou com a catraca aberta. Mude o estado nesse evento.",
+                  "explanation": "O ingresso abriu a catraca e o prazo a fechou. A última passagem foi bloqueada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois estados",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Tempo esgotado",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Construir um autômato e depurar transições com uma sequência de eventos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

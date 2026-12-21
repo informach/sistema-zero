@@ -9,6 +9,7 @@ import { and, eq, gt, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import { licenseCoverage } from '../../../domain/access-rights/access-decision'
 import { type GrantEvidence, GrantEvidenceSchema } from '../../../domain/access-rights/access-facts'
+import { TRIAL_POLICY } from '../../../domain/access-rights/family-trial'
 import { classifyLegacyRight } from '../../../domain/access-rights/legacy-coverage'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import type { FamilyCheckoutScope } from '../../../domain/ports/family-commerce-authority.port'
@@ -275,6 +276,8 @@ export class DrizzleFamilyCommerceCoverageRepository {
             policyVersion: row.grant.policyVersion,
             status: row.grant.status,
           })
+          // O teste não é uma compra e não pode bloquear a contratação durante a semana.
+          if (grant.policyVersion === TRIAL_POLICY && grant.source.kind === 'manual') continue
           if (
             beneficiary.kind === 'family' &&
             beneficiary.familyId === scope.familyId &&

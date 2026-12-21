@@ -13,40 +13,186 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 37-calendario.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "77.0"
-              },
-              {
-                "id": "b",
-                "label": "78.0"
-              },
-              {
-                "id": "c",
-                "label": "79.0"
-              },
-              {
-                "id": "d",
-                "label": "75.0"
-              },
-              {
-                "id": "e",
-                "label": "76.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
+                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 1,
+                  "inicio": 585,
+                  "passo": 15,
+                  "blocos": 6,
+                  "marco": 600,
+                  "nome": "evento",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Até as 10h", "O que passa das 10h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
+                    "opcoes": ["Mais de 1 hora", "Menos"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Começando às 9h45, passa das 10h por (duração − 15) minutos.",
+                    "casos": ["dura 10 min", "dura 90 min", "dura 15 min"],
+                    "pergunta": "Para a conta valer, como precisa ser a duração?",
+                    "condicoes": [
+                      "Um número redondo de minutos.",
+                      "O evento ser de manhã.",
+                      "Pelo menos 15 minutos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é o minuto do começo. Conte de 9h45 até 10h."
+                        }
+                      ],
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 10h."
+                    },
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é o evento todo."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é antes das 10h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 10h."
+                    }
+                  ],
+                  "explanation": "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "10 − 15 = −5? Ele acaba às 9h55 e nem chega às 10h. A afirmação cai!",
+                      "90 − 15 = 75, e acaba às 11h15. Este caso só confirma.",
+                      "15 − 15 = 0: acaba às 10h em ponto, sem passar. Também só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "10 é redondo, e com 10 min o evento acaba às 9h55.",
+                      "9h45 é de manhã, e com 10 min ele acaba antes das 10h.",
+                      "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
+                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 890,
+                  "passo": 10,
+                  "blocos": 10,
+                  "marco": 900,
+                  "nome": "filme",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 15h", "O que passa das 15h"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "O filme passa das 15h por mais de 1 hora?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Somar minutos a um horário é como somar números comuns.",
+                    "casos": ["9h10 + 20 min", "14h50 + 100 min", "8h00 + 0 min"],
+                    "pergunta": "Quando somar como números comuns dá certo?",
+                    "condicoes": [
+                      "Quando os minutos do horário + os somados não chegam a 60.",
+                      "Quando o horário é da tarde.",
+                      "Quando se soma um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "100 é o filme todo."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é antes das 15h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 15h."
+                    }
+                  ],
+                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "9h10 + 20 min = 9h30, e 910 + 20 = 930. Este caso só confirma.",
+                      "Como número: 1450 + 100 = 1550. Mas 1 h tem 60 min: são 16h30. A afirmação cai!",
+                      "Somar 0 min não muda nada: continua 8h00. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                      "14h50 é da tarde, e 1550 daria 15h50 em vez de 16h30.",
+                      "100 é redondo, e somar como número deu 15h50, não 16h30."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +226,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -13,40 +13,238 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 26-espaco-volumes.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "61.0"
-              },
-              {
-                "id": "b",
-                "label": "62.0"
-              },
-              {
-                "id": "c",
-                "label": "63.0"
-              },
-              {
-                "id": "d",
-                "label": "64.0"
-              },
-              {
-                "id": "e",
-                "label": "60.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pirâmide tem base 90 e altura 2. V = 90 × 2 ÷ 3 = 60.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o prisma de base 90 e altura 2, uma camada por vez.",
+                "hints": [
+                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 1,
+                  "largura": 10,
+                  "profundidade": 9,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A pirâmide sempre tem um terço do volume do prisma.",
+                    "pedido": "Base 90 nos dois sólidos; o caso diz as alturas. Isso vale sempre? Toque no caso que testa.",
+                    "casos": [
+                      "pirâmide 2, prisma 2",
+                      "pirâmide 2, prisma 6",
+                      "pirâmide 6, prisma 6"
+                    ],
+                    "pergunta": "Para a pirâmide ser um terço do prisma, o que precisa?",
+                    "condicoes": [
+                      "Mesma base e mesma altura nos dois sólidos.",
+                      "A mesma base nos dois sólidos.",
+                      "Altura de no máximo 6."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 180,
+                      "erros": [
+                        {
+                          "valor": 92,
+                          "fala": "90 + 2 soma. São 2 camadas de 90: 90 × 2."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "90 é uma camada só. O prisma tem 2 camadas."
+                        }
+                      ],
+                      "outro": "Conte: são 2 camadas de 90 cubinhos."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é a área da base, e também a metade do prisma. A pirâmide enche um terço."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é um terço da base. A pirâmide é um terço do prisma todo."
+                        }
+                      ],
+                      "outro": "Três pirâmides fazem 180. Divida 180 em 3 partes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 90,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 30,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "Isso! O prisma tem 180, e a pirâmide enche um terço: 60.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Prisma 180, pirâmide 60: um terço. Este caso só confirma.",
+                      "Pirâmide 60, prisma 540: é um nono, não um terço. A afirmação cai!",
+                      "Prisma 540, pirâmide 180: um terço de novo. Também só confirma."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! O prisma tem 180, e a pirâmide enche um terço: 60.",
+                      "No caso, os dois têm base 90 e a pirâmide é um nono: as alturas diferem.",
+                      "O prisma tem altura 6, e a pirâmide de 60 é só um nono dele."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "V=Ab×h/3=90×2/3=60."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: identifique a base e a altura perpendicular. V = Ab × h ÷ 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
+                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 2,
+                  "largura": 8,
+                  "profundidade": 6,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher", "O volume"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Base menor (48), mesma altura. O volume passa de 60?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Dobrar as medidas da base dobra o volume da pirâmide.",
+                    "casos": ["8 × 6 vira 16 × 12", "8 × 6 vira 16 × 6", "a altura 2 vira 4"],
+                    "pergunta": "Quando mexer na base dobra mesmo o volume?",
+                    "condicoes": [
+                      "Quando a altura fica a mesma.",
+                      "Quando as duas medidas mudam juntas.",
+                      "Quando só uma medida da base dobra."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 é o prisma inteiro."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é a área da base."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Um terço de 96, e não de 48."
+                        }
+                      ],
+                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 96,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "Base 192, altura 2: volume 128, quatro vezes 32. A afirmação cai!",
+                      "Só um lado dobra: base 96, volume 64, o dobro de 32. Só confirma.",
+                      "Aqui muda a altura, não a base: nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Em 16 × 12 a altura é 2, e o volume vira 128: quatro vezes 32.",
+                      "16 × 12 muda as duas, e o volume fica 4 vezes maior.",
+                      "A pirâmide tem 32: um terço do prisma de 96."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +278,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

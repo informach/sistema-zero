@@ -1,13 +1,14 @@
 'use client'
 
 import {
-  type ActivityLearningReport,
-  ActivityLearningReportSchema,
+  ActivityGuardianLearningReportSchema,
+  type ActivityGuardianLearningReport as ActivityLearningReport,
   ASSESSMENT_NOVELTY_TEXT,
 } from '@sistemazero/core/activity-learning'
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useState } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
+import { ActivityAssessmentReportView, withAssessmentGrade } from './activity-assessment-report'
 
 /** Mount a new scope for each child/viewer. Old responses never populate the next child's view. */
 export function ActivityLearningPanel(props: {
@@ -54,7 +55,8 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
       .then(async (response) => {
         if (!response.ok)
           throw new Error('Não deu para consultar o acompanhamento. Tente novamente.')
-        return ActivityLearningReportSchema.parse(await response.json())
+        // O contrato do responsável aceita o da criança; o relatório por questão só vem na guarda.
+        return ActivityGuardianLearningReportSchema.parse(await response.json())
       })
       .then((value) => {
         if (current && !request.signal.aborted) setReport(value)
@@ -144,12 +146,17 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
                       timeZone: 'America/Sao_Paulo',
                     })}
                   </p>
-                  <p className="text-sm">
-                    {item.submittedItems} de {item.items} respostas enviadas.{' '}
-                    {item.correctItems === null
-                      ? 'Resultado disponível ao encerrar.'
-                      : `${item.correctItems} acertos; ${item.recordedExplanations ?? 0} justificativas registradas.`}
-                  </p>
+                  {item.report?.shareLevel === 'done' ? (
+                    // Visionário, "só que fez a prova": nem o número de respostas nem os acertos.
+                    <p className="text-sm">Prova entregue.</p>
+                  ) : (
+                    <p className="text-sm">
+                      {item.submittedItems} de {item.items} respostas enviadas.{' '}
+                      {item.correctItems === null
+                        ? 'Resultado disponível ao encerrar.'
+                        : `${item.correctItems} acertos; ${item.recordedExplanations ?? 0} justificativas registradas.`}
+                    </p>
+                  )}
                   <p className="text-sm text-muted-foreground">
                     {ASSESSMENT_NOVELTY_TEXT[item.novelty]}
                   </p>
@@ -163,6 +170,48 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
                   ) : null}
                   {item.openedHints ? (
                     <p className="text-sm">{item.openedHints} pistas abertas.</p>
+                  ) : null}
+                  {item.report ? (
+                    <details className="mt-2 rounded-xl border border-border p-3">
+                      <summary className="cursor-pointer min-h-11 font-semibold">
+                        Ver o relatório
+                      </summary>
+                      <ActivityAssessmentReportView
+                        report={item.report}
+                        grading={
+                          viewerId
+                            ? {
+                                endpoint: `${endpoint}/${item.attemptId}`,
+                                viewerId,
+                                // A nota guardada entra no relatório na hora, sem reler a página.
+                                onGraded: (stepId, points) =>
+                                  setReport((current) =>
+                                    current
+                                      ? {
+                                          ...current,
+                                          assessments: {
+                                            ...current.assessments,
+                                            items: current.assessments.items.map((entry) =>
+                                              entry.attemptId === item.attemptId && entry.report
+                                                ? {
+                                                    ...entry,
+                                                    report: withAssessmentGrade(
+                                                      entry.report,
+                                                      stepId,
+                                                      points,
+                                                    ),
+                                                  }
+                                                : entry,
+                                            ),
+                                          },
+                                        }
+                                      : current,
+                                  ),
+                              }
+                            : undefined
+                        }
+                      />
+                    </details>
                   ) : null}
                 </li>
               ))}

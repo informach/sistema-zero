@@ -9,23 +9,102 @@
       "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue as partes do orçamento aos valores.",
+                "hints": [
+                  "Metade usa dois dos quatro pedaços.",
+                  "Um quarto continua sendo uma das quatro partes iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Se o total dobrar para R$ 80, quanto valerá um quarto?",
+                  "titulo": "Faixa de R$ 40",
+                  "consulta": "Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Metade · 50%", "Um quarto · 25%", "Todo · 100%"],
+                    "itens": ["R$ 40", "R$ 10", "R$ 20"]
+                  },
+                  "respostas": ["R$ 10", "R$ 40", "R$ 20"],
+                  "leituras": [
+                    "Cada pedaço da faixa vale R$ 10. O total tem quatro pedaços iguais. Espaços. Metade · 50%, Um quarto · 25%, Todo · 100%. Peças. R$ 40, R$ 10, R$ 20.",
+                    "R$ 10 ou R$ 40 ou R$ 20."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 2,
+                  "ajuste": "Um quarto usa um pedaço. O total usa os quatro.",
+                  "tente": "O todo dobrou. A parte também precisa dobrar.",
+                  "explanation": "A fração continua a mesma. Um quarto de quarenta é dez e um quarto de oitenta é vinte."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua as duas mudanças de preço.",
+                "hints": [
+                  "Na segunda vez, divida noventa em dez partes.",
+                  "Compare o preço de oitenta com o preço final do quadro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "E se fosse um único desconto de 20% sobre os cem?",
+                  "titulo": "Duas promoções",
+                  "consulta": "Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Preço após o 1º", "2º desconto", "Preço final"],
+                    "itens": ["R$ 9", "R$ 80", "R$ 81", "R$ 90"]
+                  },
+                  "respostas": ["Mesmo preço", "Pagaria R$ 1 a menos", "Pagaria R$ 1 a mais"],
+                  "leituras": [
+                    "Um produto de R$ 100 teve dois descontos seguidos de 10%. Dez por cento é a décima parte da etiqueta atual. Espaços. Preço após o 1º, 2º desconto, Preço final. Peças. R$ 9, R$ 80, R$ 81, R$ 90.",
+                    "Mesmo preço ou Pagaria R$ 1 a menos ou Pagaria R$ 1 a mais."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[3, 0, 2]],
+                  "fim": 1,
+                  "ajuste": "O segundo desconto vale nove reais. Retire esse valor da etiqueta de noventa.",
+                  "tente": "No desconto único, vinte reais saem dos cem de uma vez.",
+                  "explanation": "Dois descontos de dez por cento deixam oitenta e um reais. O desconto único de vinte por cento deixa oitenta."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +114,7 @@
       "title": "Uma parte de qual total?",
       "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +128,7 @@
       "title": "Desconto, aumento e nova base",
       "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +136,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacione frações a valores e recalcule o desconto sobre a etiqueta nova.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

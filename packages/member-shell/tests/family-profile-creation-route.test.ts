@@ -253,6 +253,19 @@ test('resposta válida de outra operação, família ou perfil não é repassada
 })
 
 test('erros do Auth viram recados conhecidos sem vazar detalhes', async () => {
+  const age = fixture(
+    parent,
+    { error: { code: 'PROFILE_AGE_NOT_COVERED', message: 'interno' } },
+    409,
+  )
+  const denied = await age.routes.create.POST(request('POST', command), context())
+  expect(denied.status).toBe(409)
+  expect(await denied.json()).toMatchObject({
+    error: {
+      code: 'PROFILE_AGE_NOT_COVERED',
+      message: expect.stringContaining('O perfil não foi criado'),
+    },
+  })
   const conflict = fixture(parent, { error: { code: 'FAMILY_STATE_CONFLICT', message: 'x' } }, 409)
   const response = await conflict.routes.create.POST(request('POST', command), context())
   expect(response.status).toBe(409)

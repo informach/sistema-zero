@@ -1,0 +1,1491 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-faisca-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-faisca-basico",
+    "title": "Computação • Faísca • Básico",
+    "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-farol",
+      "contentVersion": 1,
+      "content": {
+        "title": "Acenda o farol",
+        "description": "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Descobrir o que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Montar o plano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Trocar uma peça.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O barco precisa de luz. Vamos acender o farol?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Antes de conferir, convide a criança a mostrar o que acontecerá primeiro e depois. Faça de conta que uma caixa é o farol. Siga os gestos da criança, na ordem que ela indicar. Inverta dois gestos e pergunte o que mudou. Use cartões de papel, sem pilhas de verdade.",
+          "A criança indica a ordem e troca a peça quando a situação muda?"
+        ],
+        "professionalGuidance": [
+          "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
+          "A criança indica a ordem e troca a peça quando a situação muda?",
+          "Antes de conferir, convide a criança a mostrar o que acontecerá primeiro e depois. Faça de conta que uma caixa é o farol. Siga os gestos da criança, na ordem que ela indicar. Inverta dois gestos e pergunte o que mudou. Use cartões de papel, sem pilhas de verdade."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Descobrir o que falta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O farol tem lâmpada, mas não acendeu. Qual peça falta para dar energia?",
+                    "hints": ["Olhe ao lado da lâmpada. Que peça está faltando?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "battery",
+                          "label": "Pilha"
+                        },
+                        {
+                          "id": "light",
+                          "label": "Lâmpada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "battery",
+                      "feedbackByChoiceId": {
+                        "light": "Olhe ao lado da lâmpada. Que peça está faltando?"
+                      },
+                      "explanation": "A pilha deu energia. Agora o farol acendeu!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Montar o plano",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte o plano. Primeiro a pilha, depois o botão.",
+                    "hints": ["O que precisa estar no farol antes de apertar?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "press",
+                          "label": "Apertar"
+                        },
+                        {
+                          "id": "battery",
+                          "label": "Pilha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["battery", "press"],
+                      "explanation": "A pilha entrou antes do toque. O barco viu a luz!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Trocar uma peça",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A pilha já está lá. Como acender a luz agora?",
+                    "hints": ["A pilha já está lá. Qual peça faz a luz brilhar?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "press-battery",
+                          "label": "Apertar → Pilha"
+                        },
+                        {
+                          "id": "press-light",
+                          "label": "Apertar → Lâmpada"
+                        },
+                        {
+                          "id": "battery-press",
+                          "label": "Pilha → Apertar"
+                        },
+                        {
+                          "id": "battery-light",
+                          "label": "Pilha → Lâmpada"
+                        },
+                        {
+                          "id": "light-press",
+                          "label": "Lâmpada → Apertar"
+                        },
+                        {
+                          "id": "light-battery",
+                          "label": "Lâmpada → Pilha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "light-press",
+                      "feedbackByChoiceId": {
+                        "press-battery": "A pilha já está lá. Qual peça faz a luz brilhar?",
+                        "press-light": "A pilha já está lá. Qual peça faz a luz brilhar?",
+                        "battery-press": "A pilha já está lá. Qual peça faz a luz brilhar?",
+                        "battery-light": "A pilha já está lá. Qual peça faz a luz brilhar?",
+                        "light-battery": "A pilha já está lá. Qual peça faz a luz brilhar?"
+                      },
+                      "explanation": "Você trocou a peça do plano e acendeu o farol!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A criança indica a ordem e troca a peça quando a situação muda?",
+              "objective": "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-mesa",
+      "contentVersion": 1,
+      "content": {
+        "title": "Prepare a mesa",
+        "description": "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Começar a mesa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Continuar de onde parou.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Seguir outro plano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Tem lanche no porto! Vamos arrumar a mesa juntos?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mostre as figuras do plano. Se a criança quiser, arrume a mesa de verdade com objetos leves, seguindo as decisões dela. Cubra um passo já feito e convide a continuar.",
+          "Ela percebe o que já foi feito e continua a partir da figura certa?"
+        ],
+        "professionalGuidance": [
+          "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
+          "Ela percebe o que já foi feito e continua a partir da figura certa?",
+          "Mostre as figuras do plano. Se a criança quiser, arrume a mesa de verdade com objetos leves, seguindo as decisões dela. Cubra um passo já feito e convide a continuar."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Começar a mesa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Siga as figuras. O que vem antes do prato?",
+                    "hints": ["Qual é a primeira figura do plano?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "dish",
+                          "label": "Prato"
+                        },
+                        {
+                          "id": "mat",
+                          "label": "Toalha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["mat", "dish"],
+                      "explanation": "O prato ficou em cima da toalha!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Continuar de onde parou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A toalha já está na mesa. O que vem agora?",
+                    "hints": ["Pule a figura que já tem uma marca. Qual vem depois?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "glass",
+                          "label": "Copo"
+                        },
+                        {
+                          "id": "dish",
+                          "label": "Prato"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["dish", "glass"],
+                      "explanation": "Você continuou sem repetir a toalha!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Seguir outro plano",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mudou o plano! Arrume a mesa na nova ordem.",
+                    "hints": ["Veja o que fica entre o prato e o copo no plano."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "glass",
+                          "label": "Copo"
+                        },
+                        {
+                          "id": "fork",
+                          "label": "Garfo"
+                        },
+                        {
+                          "id": "dish",
+                          "label": "Prato"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["dish", "fork", "glass"],
+                      "explanation": "Prato, garfo e copo. O lanche pode começar!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Ela percebe o que já foi feito e continua a partir da figura certa?",
+              "objective": "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-guardar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Onde guardar?",
+        "description": "Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Olhar a forma.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Pensar no uso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Guardar outra peça.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Os objetos se misturaram. Vamos achar um lugar para cada um?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Pergunte o que as peças de um grupo têm em comum. Repita com objetos de casa. Aceite outra forma de organizar quando a criança conseguir mostrar o critério que usou.",
+          "A criança troca de critério e inclui uma peça que ainda não tinha visto?"
+        ],
+        "professionalGuidance": [
+          "Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.",
+          "A criança troca de critério e inclui uma peça que ainda não tinha visto?",
+          "Pergunte o que as peças de um grupo têm em comum. Repita com objetos de casa. Aceite outra forma de organizar quando a criança conseguir mostrar o critério que usou."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Olhar a forma",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Toque na caixa com a mesma forma do objeto.",
+                    "hints": ["Siga a borda da peça com o dedo. Ela tem cantos?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s0011",
+                          "label": "Redondos: Bola e Guardanapo · Quadrados: Quebra-cabeça e Prato"
+                        },
+                        {
+                          "id": "s0101",
+                          "label": "Redondos: Bola e Quebra-cabeça · Quadrados: Guardanapo e Prato"
+                        },
+                        {
+                          "id": "s0110",
+                          "label": "Redondos: Bola e Prato · Quadrados: Guardanapo e Quebra-cabeça"
+                        },
+                        {
+                          "id": "s1001",
+                          "label": "Redondos: Guardanapo e Quebra-cabeça · Quadrados: Bola e Prato"
+                        },
+                        {
+                          "id": "s1010",
+                          "label": "Redondos: Guardanapo e Prato · Quadrados: Bola e Quebra-cabeça"
+                        },
+                        {
+                          "id": "s1100",
+                          "label": "Redondos: Quebra-cabeça e Prato · Quadrados: Bola e Guardanapo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s0110",
+                      "feedbackByChoiceId": {
+                        "s0011": "Siga a borda da peça com o dedo. Ela tem cantos?",
+                        "s0101": "Siga a borda da peça com o dedo. Ela tem cantos?",
+                        "s1001": "Siga a borda da peça com o dedo. Ela tem cantos?",
+                        "s1010": "Siga a borda da peça com o dedo. Ela tem cantos?",
+                        "s1100": "Siga a borda da peça com o dedo. Ela tem cantos?"
+                      },
+                      "explanation": "Bola e prato são redondos. As outras peças têm cantos!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Pensar no uso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora separe o que é de brincar e o que vai à mesa.",
+                    "hints": ["A bola e o prato são redondos. Para que serve cada um?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s0011",
+                          "label": "Para brincar: Prato e Bola · Para a mesa: Quebra-cabeça e Guardanapo"
+                        },
+                        {
+                          "id": "s0101",
+                          "label": "Para brincar: Prato e Quebra-cabeça · Para a mesa: Bola e Guardanapo"
+                        },
+                        {
+                          "id": "s0110",
+                          "label": "Para brincar: Prato e Guardanapo · Para a mesa: Bola e Quebra-cabeça"
+                        },
+                        {
+                          "id": "s1001",
+                          "label": "Para brincar: Bola e Quebra-cabeça · Para a mesa: Prato e Guardanapo"
+                        },
+                        {
+                          "id": "s1010",
+                          "label": "Para brincar: Bola e Guardanapo · Para a mesa: Prato e Quebra-cabeça"
+                        },
+                        {
+                          "id": "s1100",
+                          "label": "Para brincar: Quebra-cabeça e Guardanapo · Para a mesa: Prato e Bola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s1001",
+                      "feedbackByChoiceId": {
+                        "s0011": "A bola e o prato são redondos. Para que serve cada um?",
+                        "s0101": "A bola e o prato são redondos. Para que serve cada um?",
+                        "s0110": "A bola e o prato são redondos. Para que serve cada um?",
+                        "s1010": "A bola e o prato são redondos. Para que serve cada um?",
+                        "s1100": "A bola e o prato são redondos. Para que serve cada um?"
+                      },
+                      "explanation": "A mesma peça pode mudar de caixa quando a regra muda!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Guardar outra peça",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegaram peças novas. Para que serve cada uma?",
+                    "hints": ["Imagine o que você usaria para comer."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s0011",
+                          "label": "Para a mesa: Ursinho e Copo · Para brincar: Garfo e Pipa"
+                        },
+                        {
+                          "id": "s0101",
+                          "label": "Para a mesa: Ursinho e Garfo · Para brincar: Copo e Pipa"
+                        },
+                        {
+                          "id": "s0110",
+                          "label": "Para a mesa: Ursinho e Pipa · Para brincar: Copo e Garfo"
+                        },
+                        {
+                          "id": "s1001",
+                          "label": "Para a mesa: Copo e Garfo · Para brincar: Ursinho e Pipa"
+                        },
+                        {
+                          "id": "s1010",
+                          "label": "Para a mesa: Copo e Pipa · Para brincar: Ursinho e Garfo"
+                        },
+                        {
+                          "id": "s1100",
+                          "label": "Para a mesa: Garfo e Pipa · Para brincar: Ursinho e Copo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s1001",
+                      "feedbackByChoiceId": {
+                        "s0011": "Imagine o que você usaria para comer.",
+                        "s0101": "Imagine o que você usaria para comer.",
+                        "s0110": "Imagine o que você usaria para comer.",
+                        "s1010": "Imagine o que você usaria para comer.",
+                        "s1100": "Imagine o que você usaria para comer."
+                      },
+                      "explanation": "Copo e garfo vão à mesa. Pipa e ursinho são para brincar!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-padroes-classificacao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A criança troca de critério e inclui uma peça que ainda não tinha visto?",
+              "objective": "Separar pelo formato e depois pela função. Descobrir onde guardar um objeto novo.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-ligado",
+      "contentVersion": 1,
+      "content": {
+        "title": "Está ligado?",
+        "description": "Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Achar o aparelho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ligar o rádio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Mudar duas coisas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Tem aparelho que acende e aparelho que toca. Vamos investigar?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare um livro aberto e uma tela apagada. Pergunte qual pode ser ligada e como perceber isso. Demonstre o uso de um controle seguro, sem mexer em tomadas.",
+          "Identifica o aparelho mesmo desligado? Mostra um sinal de que ele mudou de estado?"
+        ],
+        "professionalGuidance": [
+          "Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.",
+          "Identifica o aparelho mesmo desligado? Mostra um sinal de que ele mudou de estado?",
+          "Compare um livro aberto e uma tela apagada. Pergunte qual pode ser ligada e como perceber isso. Demonstre o uso de um controle seguro, sem mexer em tomadas."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Achar o aparelho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual deles é um aparelho eletrônico? Toque para ligar.",
+                    "hints": ["O livro abre e fecha. Qual tem um botão de ligar?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "book",
+                          "label": "Livro"
+                        },
+                        {
+                          "id": "tv",
+                          "label": "Televisão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "tv",
+                      "feedbackByChoiceId": {
+                        "book": "O livro abre e fecha. Qual tem um botão de ligar?"
+                      },
+                      "explanation": "A tela acendeu! A televisão é um aparelho eletrônico."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Ligar o rádio",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ligue só o rádio. Deixe a televisão desligada.",
+                    "hints": ["Toque no rádio e veja se aparecem notas musicais."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s00",
+                          "label": "Rádio sem energia · Televisão sem energia"
+                        },
+                        {
+                          "id": "s10",
+                          "label": "Rádio com energia · Televisão sem energia"
+                        },
+                        {
+                          "id": "s01",
+                          "label": "Rádio sem energia · Televisão com energia"
+                        },
+                        {
+                          "id": "s11",
+                          "label": "Rádio com energia · Televisão com energia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s10",
+                      "feedbackByChoiceId": {
+                        "s00": "Toque no rádio e veja se aparecem notas musicais.",
+                        "s01": "Toque no rádio e veja se aparecem notas musicais.",
+                        "s11": "Toque no rádio e veja se aparecem notas musicais."
+                      },
+                      "explanation": "As notas mostram que o rádio está ligado!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mudar duas coisas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Apague a televisão e acenda o abajur.",
+                    "hints": ["Veja se a tela apagou e a luz do abajur acendeu."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s00",
+                          "label": "Televisão sem energia · Abajur sem energia"
+                        },
+                        {
+                          "id": "s10",
+                          "label": "Televisão com energia · Abajur sem energia"
+                        },
+                        {
+                          "id": "s01",
+                          "label": "Televisão sem energia · Abajur com energia"
+                        },
+                        {
+                          "id": "s11",
+                          "label": "Televisão com energia · Abajur com energia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s01",
+                      "feedbackByChoiceId": {
+                        "s00": "Veja se a tela apagou e a luz do abajur acendeu.",
+                        "s10": "Veja se a tela apagou e a luz do abajur acendeu.",
+                        "s11": "Veja se a tela apagou e a luz do abajur acendeu."
+                      },
+                      "explanation": "A tela apagou e a luz acendeu. Você mudou os dois!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica o aparelho mesmo desligado? Mostra um sinal de que ele mudou de estado?",
+              "objective": "Distinguir um aparelho eletrônico de um objeto comum e reconhecer sinais de ligado e desligado.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-mostrar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Posso mostrar?",
+        "description": "Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Pedir ajuda.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Perguntar primeiro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Respeitar a resposta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EI03CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Chegou uma mensagem. Vamos cuidar das fotos da turma?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A conversa e as fotos são de faz de conta. Nenhum dado é coletado. Combine com a criança quem ela pode chamar. Não espere que ela avalie riscos sozinha. Pergunte também como dizer que não quer aparecer.",
+          "A criança pede ajuda antes de enviar? Aceita a recusa de quem aparece?"
+        ],
+        "professionalGuidance": [
+          "Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.",
+          "A criança pede ajuda antes de enviar? Aceita a recusa de quem aparece?",
+          "A conversa e as fotos são de faz de conta. Nenhum dado é coletado. Combine com a criança quem ela pode chamar. Não espere que ela avalie riscos sozinha. Pergunte também como dizer que não quer aparecer."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Pedir ajuda",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Me manda uma foto? Você não conhece quem pediu a foto. E agora?",
+                    "hints": ["Você pode parar e chamar alguém de confiança."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "send",
+                          "label": "Mandar agora"
+                        },
+                        {
+                          "id": "adult",
+                          "label": "Chamar um adulto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "adult",
+                      "feedbackByChoiceId": {
+                        "send": "Não precisamos mandar a foto. Quem pode ajudar?"
+                      },
+                      "explanation": "Você parou e chamou um adulto. A foto ficou guardada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Perguntar primeiro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Eu também saí na foto! Sua amiga aparece na foto. O que fazer antes de mostrar?",
+                    "hints": ["Ela pode querer guardar a foto só para ela."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ask",
+                          "label": "Perguntar antes"
+                        },
+                        {
+                          "id": "post",
+                          "label": "Mostrar a foto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ask",
+                      "feedbackByChoiceId": {
+                        "post": "Ela ainda não disse se quer mostrar a foto."
+                      },
+                      "explanation": "Você perguntou primeiro. Agora vamos ouvir a resposta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Respeitar a resposta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Não quero mostrar. O que fazer com a foto agora?",
+                    "hints": ["Escute o que ela pediu. Ela pode dizer não."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "again",
+                          "label": "Insistir"
+                        },
+                        {
+                          "id": "stop",
+                          "label": "Guardar a foto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "stop",
+                      "feedbackByChoiceId": {
+                        "again": "Ela já deu a resposta. Como respeitar a escolha dela?"
+                      },
+                      "explanation": "A foto ficou guardada. Você respeitou sua amiga!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A criança pede ajuda antes de enviar? Aceita a recusa de quem aparece?",
+              "objective": "Parar diante de um pedido inesperado, chamar um adulto de confiança e respeitar a decisão do outro.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-faisca-basico-festa",
+      "contentVersion": 1,
+      "content": {
+        "title": "A festa do farol",
+        "description": "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Preparar a festa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Acertar a música.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolher a lembrança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EI03CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Vamos preparar a festa e cuidar de todo mundo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Convide a criança a planejar uma pequena festa de faz de conta. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados.",
+          "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?"
+        ],
+        "professionalGuidance": [
+          "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
+          "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?",
+          "Convide a criança a planejar uma pequena festa de faz de conta. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar nas ilhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar, observar o resultado e rever a escolha.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Preparar a festa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Siga o plano para preparar a mesa do bolo.",
+                    "hints": ["O bolo fica em cima de quê?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "cake",
+                          "label": "Bolo"
+                        },
+                        {
+                          "id": "mat",
+                          "label": "Toalha"
+                        },
+                        {
+                          "id": "dish",
+                          "label": "Prato"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["mat", "dish", "cake"],
+                      "explanation": "Toalha, prato e bolo. A mesa ficou pronta!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Acertar a música",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A festa vai começar. Deixe o rádio e a luz ligados.",
+                    "hints": ["Olhe as notas do rádio e a luz do abajur."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "s00",
+                          "label": "Abajur sem energia · Rádio sem energia"
+                        },
+                        {
+                          "id": "s10",
+                          "label": "Abajur com energia · Rádio sem energia"
+                        },
+                        {
+                          "id": "s01",
+                          "label": "Abajur sem energia · Rádio com energia"
+                        },
+                        {
+                          "id": "s11",
+                          "label": "Abajur com energia · Rádio com energia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "s11",
+                      "feedbackByChoiceId": {
+                        "s00": "Olhe as notas do rádio e a luz do abajur.",
+                        "s10": "Olhe as notas do rádio e a luz do abajur.",
+                        "s01": "Olhe as notas do rádio e a luz do abajur."
+                      },
+                      "explanation": "Tem música e tem luz. Todos podem dançar!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Escolher a lembrança",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Só o desenho, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
+                    "hints": ["A turma combinou mostrar apenas o desenho."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "selfie",
+                          "label": "Foto da turma"
+                        },
+                        {
+                          "id": "draw",
+                          "label": "Só o desenho"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "draw",
+                      "feedbackByChoiceId": {
+                        "selfie": "A foto tem pessoas que não querem aparecer. Tente outra lembrança."
+                      },
+                      "explanation": "O desenho enfeitou a festa e a foto ficou guardada!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?",
+              "objective": "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
+              "prerequisites": [
+                "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
+              ],
+              "supports": ["Instruções faladas, figuras grandes e mediação de um adulto."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

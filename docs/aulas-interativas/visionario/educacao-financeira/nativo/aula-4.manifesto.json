@@ -9,23 +9,136 @@
       "plannedVideo": "Título: Uma parte de qual total?\n\nRelacionar fração, decimal e porcentagem e identificar a base de cálculo.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Desconto, aumento e nova base\n\nCalcular variações percentuais e verificar a base em mudanças sucessivas.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a04-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a base de cada parcela.",
+                "hints": [
+                  "Retire a reserva antes de usar o fator 0,30.",
+                  "Multiplique 0,80 por 0,30 e converta para porcentagem.",
+                  "Compare as bases em reais antes de comparar os percentuais."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "depois": "Por que a verba da criação aumenta?",
+                  "titulo": "Participação no orçamento",
+                  "consulta": "Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 180", "R$ 600", "R$ 200", "R$ 240"],
+                    "alvos": ["Reserva", "Base da criação", "Verba da criação"]
+                  },
+                  "respostas": [
+                    "A taxa de 30% passou a 50%.",
+                    "A base disponível cresceu de R$ 600 para R$ 640.",
+                    "A reserva foi contada como receita."
+                  ],
+                  "leituras": [
+                    "Dos R$ 800 do evento, um quarto vai para a reserva. A criação recebe 30% do que resta após separar essa reserva. Destinos. Reserva, Base da criação, Verba da criação. Peças. R$ 180, R$ 600, R$ 200, R$ 240.",
+                    "Opção 1. A taxa de 30% passou a 50%. Opção 2. A base disponível cresceu de R$ 600 para R$ 640. Opção 3. A reserva foi contada como receita."
+                  ],
+                  "previsao": {
+                    "pergunta": "A criação recebe 30% do total inicial?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a reserva passar para 20% do orçamento e a regra da criação continuar, qual será a participação da criação no total, em %?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = fração disponível × fração destinada à criação × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 7,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 2400,
+                  "variacao": "Confira a conta. Multiplique 0,80 por 0,30 e converta para porcentagem.",
+                  "ajuste": "Confira o quadro. Retire a reserva antes de usar o fator 0,30.",
+                  "tente": "Compare as bases em reais antes de comparar os percentuais.",
+                  "explanation": "A verba inicial é R$ 180, ou 22,5% dos R$ 800. A nova verba é R$ 192, ou 24% do total. A regra de 30% sobre a parte disponível permaneceu igual."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique as reduções em sequência.",
+                "hints": [
+                  "Multiplique por 0,80 e depois por 0,90.",
+                  "Compare a economia com os R$ 750 iniciais.",
+                  "Identifique a operação que combina os dois fatores de preço."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "depois": "E se a ordem dos dois descontos fosse invertida, sem arredondamento?",
+                  "titulo": "Dois descontos",
+                  "consulta": "Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 210", "R$ 525", "R$ 600", "R$ 540"],
+                    "alvos": ["Após 20%", "Após os dois descontos", "Economia em reais"]
+                  },
+                  "respostas": [
+                    "O total cairia para R$ 525.",
+                    "O primeiro percentual sempre pesa mais.",
+                    "Os fatores trocam de ordem e o produto se mantém."
+                  ],
+                  "leituras": [
+                    "Um equipamento de R$ 750 recebe descontos consecutivos de 20% e de 10% sobre a etiqueta já reduzida. Não há outros custos. Destinos. Após 20%, Após os dois descontos, Economia em reais. Peças. R$ 210, R$ 525, R$ 600, R$ 540.",
+                    "Opção 1. O total cairia para R$ 525. Opção 2. O primeiro percentual sempre pesa mais. Opção 3. Os fatores trocam de ordem e o produto se mantém."
+                  ],
+                  "previsao": {
+                    "pergunta": "O desconto total atinge 30%?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a loja oferecer um único desconto com o mesmo efeito, qual será a taxa em %?",
+                    "unidade": "%",
+                    "modelo": "Desconto único = (1 − preço final ÷ preço original) × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 8,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 2800,
+                  "variacao": "Confira a conta. Compare a economia com os R$ 750 iniciais.",
+                  "ajuste": "Confira o quadro. Multiplique por 0,80 e depois por 0,90.",
+                  "tente": "Identifique a operação que combina os dois fatores de preço.",
+                  "explanation": "Os fatores 0,80 e 0,90 deixam 72% do preço. A economia é de 28%. Inverter a ordem conserva o produto se não houver restrições ou arredondamentos intermediários."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +148,7 @@
       "title": "Uma parte de qual total?",
       "objective": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +162,7 @@
       "title": "Desconto, aumento e nova base",
       "objective": "Calcular variações percentuais e verificar a base em mudanças sucessivas.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +170,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicitar a base de uma fração e calcular o efeito de descontos sucessivos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

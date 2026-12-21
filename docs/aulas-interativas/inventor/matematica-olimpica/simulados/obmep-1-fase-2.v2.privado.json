@@ -1,0 +1,182 @@
+{
+  "id": "obmep-1-fase-2",
+  "titulo": "OBMEP 1 · 2ª fase",
+  "band": "inventor",
+  "versao": 2,
+  "questoes": 6,
+  "pausas": [2, 4],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "A fração do que sobrou, não do total",
+      "aula": 2,
+      "jogo": 1,
+      "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quantas figurinhas sobram depois da primeira doação?",
+          "answer": "80",
+          "unit": "figurinhas"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Quantas figurinhas sobram depois das duas doações?",
+          "answer": "60",
+          "unit": "figurinhas"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Com qualquer quantidade que dê para dividir assim, sobra a metade da coleção. Explique por quê, com palavras ou barras.",
+          "sampleResponse": "Divido a barra da coleção em 6 partes iguais. Um terço são 2 dessas partes: saem 2 e ficam 4. Um quarto dessas 4 partes é 1 parte: sai 1 e ficam 3. Três partes de seis são a metade da barra. O desenho vale seja qual for a quantidade de figurinhas em cada parte, então serve para qualquer coleção."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "tema": "Mesas e cadeiras: a regra que nunca dá ímpar",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quantas cadeiras tem uma fila de 4 mesas?",
+          "answer": "10",
+          "unit": "cadeiras"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Quantas mesas tem a fila com 40 cadeiras?",
+          "answer": "19",
+          "unit": "mesas"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Alguma fila acomoda exatamente 35 pessoas, sem sobrar cadeira? Explique como você sabe.",
+          "sampleResponse": "Não. As cadeiras vêm de 2 em 2: duas por mesa (uma em cima, uma embaixo) e duas nas pontas. Por isso toda fila tem um número par de cadeiras: 4, 6, 8, … 34, 36. O 35 é ímpar, fica entre 34 e 36, e sempre sobra uma cadeira."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "tema": "Quadrado mágico 3 × 3: completar e saber por que o centro é 5",
+      "aula": 27,
+      "jogo": 13,
+      "prompt": "Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Qual é a soma de cada linha?",
+          "answer": "15"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Qual número vai no meio da linha de baixo?",
+          "answer": "9"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Explique por que o centro tem que ser 5, em qualquer quadrado assim.",
+          "sampleResponse": "Cada linha soma 15. Pelo centro passam quatro linhas: a linha do meio, a coluna do meio e as duas diagonais, que juntas somam 4 × 15 = 60. Nessas quatro linhas aparecem as nove casas: cada uma das oito de fora uma vez e o centro quatro vezes. Então 45 mais três vezes o centro dá 60: três vezes o centro é 15, e o centro é 5."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "tema": "Códigos sem letras vizinhas iguais: cada letra a mais dobra",
+      "aula": 19,
+      "jogo": 5,
+      "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quantos códigos de 2 letras existem?",
+          "answer": "6",
+          "unit": "códigos"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Quantos códigos de 3 letras existem? Organize numa árvore.",
+          "answer": "12",
+          "unit": "códigos"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Explique, com palavras, por que cada letra a mais dobra a quantidade de códigos.",
+          "sampleResponse": "Pego um código pronto e ponho mais uma letra no fim. Ela só precisa ser diferente da última letra do código, então sobram sempre 2 letras. Assim cada código vira 2 códigos novos, todos diferentes: a quantidade dobra. Por isso vai 3, 6, 12, 24…"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "tema": "Dominós no tabuleiro sem dois cantos: a cor que não muda",
+      "aula": 18,
+      "jogo": 8,
+      "prompt": "Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Quantas casas claras sobraram?",
+          "answer": "6",
+          "unit": "casas"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Colocando 6 dominós sem sobrepor, quantas casas escuras ficam descobertas?",
+          "answer": "2",
+          "unit": "casas"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "Explique por que os dominós nunca cobrem tudo o que sobrou.",
+          "sampleResponse": "Cada dominó cobre duas casas vizinhas, e casas vizinhas têm cores diferentes: todo dominó cobre uma clara e uma escura. Sobraram 14 casas, então seriam 7 dominós, cobrindo 7 claras e 7 escuras. Mas só sobraram 6 claras e 8 escuras. Faltam claras: sempre ficam 2 escuras sem cobrir."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "tema": "Cantos recortados: a área muda e o contorno não",
+      "aula": 12,
+      "jogo": 17,
+      "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.",
+      "itens": [
+        {
+          "item": "a",
+          "pontos": 4,
+          "pergunta": "Qual era a área do retângulo antes dos recortes?",
+          "answer": "80",
+          "unit": "quadradinhos"
+        },
+        {
+          "item": "b",
+          "pontos": 6,
+          "pergunta": "Quantos quadradinhos sobram depois dos quatro recortes?",
+          "answer": "72",
+          "unit": "quadradinhos"
+        },
+        {
+          "item": "c",
+          "pontos": 10,
+          "pergunta": "O contorno ficou maior, menor ou igual ao do retângulo? Explique.",
+          "sampleResponse": "Igual. Olho um canto: o recorte tira um pedaço de 2 da borda de cima e um pedaço de 1 da borda do lado. Mas abre dois lados novos, para dentro: um de 2 e um de 1. O que sai da volta é igual ao que entra. Nos quatro cantos é assim, então o contorno continua 10 + 8 + 10 + 8 = 36."
+        }
+      ]
+    }
+  ]
+}

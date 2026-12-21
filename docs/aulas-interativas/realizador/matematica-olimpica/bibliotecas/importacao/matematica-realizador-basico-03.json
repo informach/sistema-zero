@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-realizador-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.porcentagem.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 71",
         "description": "Resolver, conferir e explicar uma relação de porcentagem.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 7 · Frações e descontos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -164,7 +164,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.porcentagem.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 72",
         "description": "Resolver, conferir e explicar uma relação de porcentagem.",
@@ -187,7 +187,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 7 · Frações e descontos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -314,7 +314,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.porcentagem.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 73",
         "description": "Resolver, conferir e explicar uma relação de porcentagem.",
@@ -337,7 +337,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 7 · Frações e descontos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -464,7 +464,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.proporcao.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 74",
         "description": "Resolver, conferir e explicar uma relação de proporcao.",
@@ -487,7 +487,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 8 · Razões e escalas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -614,7 +614,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.proporcao.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 75",
         "description": "Resolver, conferir e explicar uma relação de proporcao.",
@@ -637,7 +637,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 8 · Razões e escalas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -764,7 +764,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.proporcao.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 76",
         "description": "Resolver, conferir e explicar uma relação de proporcao.",
@@ -787,7 +787,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 8 · Razões e escalas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -914,7 +914,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.proporcao.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 77",
         "description": "Resolver, conferir e explicar uma relação de proporcao.",
@@ -937,7 +937,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 8 · Razões e escalas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1064,7 +1064,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.perimetro.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 78",
         "description": "Resolver, conferir e explicar uma relação de perimetro.",
@@ -1087,7 +1087,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 9 · Pisos e contornos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1248,7 +1248,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.perimetro.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 79",
         "description": "Resolver, conferir e explicar uma relação de perimetro.",
@@ -1271,7 +1271,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 9 · Pisos e contornos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1432,7 +1432,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.perimetro.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 80",
         "description": "Resolver, conferir e explicar uma relação de perimetro.",
@@ -1455,7 +1455,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 9 · Pisos e contornos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1616,7 +1616,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.perimetro.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 81",
         "description": "Resolver, conferir e explicar uma relação de perimetro.",
@@ -1639,7 +1639,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 9 · Pisos e contornos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1800,7 +1800,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.conjuntos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 82",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1823,7 +1823,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 10 · Leitura de dados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1950,7 +1950,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.conjuntos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 83",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1973,7 +1973,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 10 · Leitura de dados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2100,7 +2100,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.conjuntos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 84",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -2123,7 +2123,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 10 · Leitura de dados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2250,7 +2250,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.conjuntos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 85",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -2273,7 +2273,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 10 · Leitura de dados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2400,7 +2400,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.trocas-posicionais.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 86",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -2423,7 +2423,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 2 · Somas e saldos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2550,7 +2550,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.trocas-posicionais.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 87",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -2573,7 +2573,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 2 · Somas e saldos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2700,7 +2700,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.trocas-posicionais.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 88",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -2723,7 +2723,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 2 · Somas e saldos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2850,7 +2850,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.trocas-posicionais.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 89",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -2873,7 +2873,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 2 · Somas e saldos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3000,7 +3000,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.multiplicar-decompor.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 90",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -3023,7 +3023,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 3 · Produtos e lotes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3150,7 +3150,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.multiplicar-decompor.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 91",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -3173,7 +3173,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 3 · Produtos e lotes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3300,7 +3300,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.multiplicar-decompor.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 92",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -3323,7 +3323,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 3 · Produtos e lotes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3450,7 +3450,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.multiplicar-decompor.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 93",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -3473,7 +3473,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 3 · Produtos e lotes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3600,7 +3600,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisao-euclidiana.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 94",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -3623,7 +3623,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3750,7 +3750,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisao-euclidiana.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 95",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -3773,7 +3773,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3900,7 +3900,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisao-euclidiana.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 96",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -3923,7 +3923,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4050,7 +4050,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisao-euclidiana.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 97",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -4073,7 +4073,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4200,7 +4200,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.poligonos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 98",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -4223,7 +4223,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 21 · Ângulos e divisões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4350,7 +4350,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.poligonos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 99",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -4373,7 +4373,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 21 · Ângulos e divisões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4500,7 +4500,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.poligonos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 100",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -4523,7 +4523,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 21 · Ângulos e divisões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4650,7 +4650,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.poligonos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 101",
         "description": "Resolver, conferir e explicar uma relação de poligonos.",
@@ -4673,7 +4673,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 21 · Ângulos e divisões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4800,7 +4800,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisibilidade.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 102",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -4823,7 +4823,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4950,7 +4950,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisibilidade.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 103",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -4973,7 +4973,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5100,7 +5100,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisibilidade.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 104",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -5123,7 +5123,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5250,7 +5250,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.divisibilidade.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 105",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -5273,7 +5273,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador · 4 · Divisão e sobras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

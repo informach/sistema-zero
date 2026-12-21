@@ -99,6 +99,8 @@ import {
 } from '../../src/domain/course/course.errors'
 import type { LessonBlockContent, SubmissionBlockKind } from '../../src/domain/course/lesson-block'
 import { gradeQuizAttempt, QUIZ_RETRY_COOLDOWN_MS } from '../../src/domain/course/quiz'
+import { CreationSubjectGenerationConflictError } from '../../src/domain/creations/creation-subject-generation.errors'
+import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import type { GuardianActionAuthorization } from '../../src/domain/guardians/guardian-action-authorization'
 import {
@@ -170,6 +172,8 @@ import { DrizzleLearningStudioBindingRepository } from '../../src/infrastructure
 import { DrizzleLearningSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission.repository'
 import { DrizzleLearningSubmissionDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/learning-submission-delivery.repository'
 import { lockLessonStructure } from '../../src/infrastructure/persistence/drizzle/lesson-structure'
+import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
+import { parentLessonAdmission } from '../../src/infrastructure/persistence/drizzle/parent-lesson-admission'
 import { DrizzleProgressRepository } from '../../src/infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from '../../src/infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRoomRepository } from '../../src/infrastructure/persistence/drizzle/room.repository'
@@ -240,6 +244,7 @@ import { createLearningGalleryExecution } from '../../src/learning-gallery.compo
 import { LearningEventLifecycleFixture } from '../fakes/learning-event-lifecycle-fixture'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
+import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import {
   openKidsJourneyTestDatabase,
   waitForKidsJourneyTestDatabaseDisconnect,
@@ -1548,6 +1553,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       await current()
         .sql`update members.learning_conversations set title='Título copiado incorretamente' where id=${f.id}`
       await current().db.transaction(async (tx) => {
+        // O importador e o reconciliador serializam os horários em UTC, inclusive em bancos com fuso local.
+        await tx.execute(sql`set local time zone 'UTC'`)
         const hash = await readConversationHistoryTargetHash(tx, f.id)
         if (!hash) throw new Error('Destino ausente.')
         const [row] = await tx
@@ -13127,6 +13134,46 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         .from(lessonSectionProgress)
         .where(eq(lessonSectionProgress.lessonId, adult.lessonId)),
     ).toHaveLength(1)
+  })
+
+  test('Escola de Pais: a primeira aula mantém a gamificação e não adota fatos legados', async () => {
+    const db = current().db
+    const progress = new DrizzleLearningSectionProgressRepository(db, clock)
+    const gamification = new DrizzleNativeOwnGamificationRepository(db, clock, {
+      observeTools() {},
+      observeRecordedCourse() {},
+    })
+    for (const fresh of [true, false]) {
+      const accountId = randomUUID()
+      const actor = {
+        kind: 'adult_account' as const,
+        accountId,
+        sessionId: randomUUID(),
+        sessionExpiresAt: new Date(base + 60000).toISOString(),
+      }
+      const source = currentLearningActorFixture({
+        kind: 'adult_account',
+        accountId,
+        role: 'customer',
+        clock,
+        deliveryActor: actor,
+        authCreatedAtUTC6: '2026-10-01T12:00:00.654321Z',
+      })
+      const prepare = parentLessonAdmission(db, { resolve: async () => source }, clock)
+      const course = await sectionFixture('kids', 'parents')
+      const stats = () => gamification.me(LearningCreationContext.capture(source, clock))
+      expect(await stats()).toBeDefined()
+      if (fresh) {
+        expect(
+          await rejected(() => prepare({ ...actor, sessionId: randomUUID() }, () => base)),
+        ).toBeInstanceOf(LearningIdentityUnavailableError)
+        await Promise.all([prepare(actor, () => base), prepare(actor, () => base)])
+      }
+      await progress.save({ kind: 'adult_account', accountId }, course.input, course.publication)
+      await prepare(actor, () => base)
+      if (fresh) expect(await stats()).toBeDefined()
+      else expect(await rejected(stats)).toBeInstanceOf(CreationSubjectGenerationConflictError)
+    }
   })
 
   test('público da aula e proveniência divergentes são recusados sem evidência ou conclusão novas', async () => {

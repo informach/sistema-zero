@@ -10,6 +10,8 @@
 /* Chrome compartilhado das ferramentas (tokens --sz-tool-* + receitas das faixas, pílulas e
    cartões): o kids importa; sem isto a galeria sairia sem estilo. */
 @import "../../ui/src/styles/tool-chrome.css";
+/* As peças da Faísca (`fx-*`): a galeria "Minhas ideias" da Faísca as usa, como o Kids. */
+@import "../../ui/src/styles/faixa-faisca.css";
 @import "../src/styles/pensa.css";
 
 /* Simula o next/font do host (lá as famílias têm nome hasheado; aqui são as literais das
@@ -85,7 +87,7 @@ body {
 }
 
 /* A forma do botão de falar do host (member-shell); no app ele é o VoiceInputButton. */
-.playground-fake-voice {
+.playground-fake-voice button {
   min-height: 44px;
   margin-bottom: 4px;
   padding: 8px 18px;
@@ -98,4 +100,24 @@ body {
   font: inherit;
   font-size: 15px;
   font-weight: 800;
+}
+.playground-fake-voice button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A forma do "Ouvir" do host (ZappyOuvirButton): pílula com o alto-falante e o texto. */
+.sz-zappy-ouvir {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sz-card, #fff);
+  box-shadow: inset 0 0 0 2px var(--sz-line, #d6deea);
+  font: inherit;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

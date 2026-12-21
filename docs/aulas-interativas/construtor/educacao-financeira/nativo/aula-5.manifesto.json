@@ -9,23 +9,104 @@
       "plannedVideo": "Título: O valor inicial como referência\n\nDistinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quando os juros entram na base\n\nAcompanhar crescimento composto por períodos e explicar a mudança da base.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Inclua apenas os juros dos dois primeiros períodos.",
+                "hints": ["A décima parte de oitenta é oito.", "Retire o capital do montante."],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "depois": "Quanto dos R$ 96 corresponde apenas a juros?",
+                  "titulo": "Juros simples",
+                  "consulta": "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 8000,
+                    "itens": ["1º período", "Novo depósito", "2º período", "3º período"],
+                    "valores": [800, 2000, 800, 800]
+                  },
+                  "respostas": ["R$ 16", "R$ 8", "R$ 96"],
+                  "leituras": [
+                    "Capital de R$ 80. A taxa é 10% por período. Nos juros simples, use sempre os R$ 80. Começo com 80 reais. 1º período, mais 8 reais. Novo depósito, mais 20 reais. 2º período, mais 8 reais. 3º período, mais 8 reais.",
+                    "R$ 16 ou R$ 8 ou R$ 96."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 9,
+                  "inicio": [[0, 2]],
+                  "fim": 0,
+                  "ajuste": "Procure os dois períodos pedidos. Um depósito não é juro.",
+                  "tente": "Oito é o acréscimo de um período. Junte os dois.",
+                  "explanation": "O capital foi oitenta. Os dois acréscimos iguais somam dezesseis. O montante é noventa e seis."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha o total de cada caminho após o segundo período.",
+                "hints": [
+                  "Acrescente dez em um caminho e onze no outro.",
+                  "A taxa foi igual. Observe a diferença entre as bases."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "depois": "De onde veio o real de diferença?",
+                  "titulo": "Juros compostos",
+                  "consulta": "Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Simples · base 100", "Compostos · base 110"],
+                    "itens": ["R$ 121", "R$ 110", "R$ 120"]
+                  },
+                  "respostas": [
+                    "De um depósito",
+                    "De uma taxa maior",
+                    "De juros sobre os primeiros juros"
+                  ],
+                  "leituras": [
+                    "Os dois caminhos começam em R$ 100 e chegam a R$ 110. No segundo período a taxa continua em 10%. Espaços. Simples · base 100, Compostos · base 110. Peças. R$ 121, R$ 110, R$ 120.",
+                    "De um depósito ou De uma taxa maior ou De juros sobre os primeiros juros."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 10,
+                  "inicio": [[2, 0]],
+                  "fim": 2,
+                  "ajuste": "Comece ambos em cento e dez no segundo período. Só a base do cálculo muda.",
+                  "tente": "Os dez de juros do primeiro período também entraram na segunda base.",
+                  "explanation": "Dez por cento dos dez reais de juros dão mais um real. A taxa ficou igual e a base aumentou."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +116,7 @@
       "title": "O valor inicial como referência",
       "objective": "Distinguir capital, juros e montante e calcular crescimento simples com taxa e prazo compatíveis.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +130,7 @@
       "title": "Quando os juros entram na base",
       "objective": "Acompanhar crescimento composto por períodos e explicar a mudança da base.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +138,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare o capital inicial e a base atualizada em dois períodos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

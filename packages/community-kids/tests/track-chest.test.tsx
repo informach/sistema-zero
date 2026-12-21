@@ -108,6 +108,28 @@ describe('os baús das unidades da trilha', () => {
     expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 
+  test('Faísca: o baú que não abre deixa o recado parado e "Tentar de novo" abre', async () => {
+    let falhas = 1
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      pedidos.push(String(input))
+      if (falhas > 0) {
+        falhas -= 1
+        return Response.json({ error: { code: 'X', message: 'x' } }, { status: 503 })
+      }
+      return Response.json(resposta)
+    }) as unknown as typeof fetch
+    render(<TrackChest target={unidade} chest={{ state: 'pronto', xp: 80, coins: 15 }} faisca />)
+    fireEvent.click(screen.getByRole('button', { name: /Abrir/ }))
+    await screen.findByText('O baú não abriu')
+    const recado = document.querySelector('[data-bau-nao-abriu]')
+    expect(recado?.getAttribute('role')).toBe('alert')
+    expect(screen.getByText('O prêmio continua lá dentro.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy())
+    expect(pedidos).toHaveLength(2)
+    expect(document.querySelector('[data-bau-nao-abriu]') === null).toBe(true)
+  })
+
   test('o caminho por unidade: o título, as etapas e o baú no fim de cada uma', async () => {
     const item = (id: string) => ({
       kind: 'course' as const,

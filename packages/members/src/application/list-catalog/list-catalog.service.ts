@@ -75,10 +75,12 @@ export class ListCatalogService {
       if (e.accessType === 'course' && e.courseRef) owned.add(e.courseRef)
     }
 
-    // O cartão do curso para pais diz quantas aulas o curso tem (uma consulta para todos).
-    const lessonCounts = parents
-      ? await this.courses.countPublishedLessonsByCourseIds(published.map((course) => course.id))
-      : null
+    // O cartão do curso para pais e o do adulto (Mesa da família, lote 6: "Curso · N aulas")
+    // dizem quantas aulas o curso tem (uma consulta para todos). O Kids não recebe.
+    const lessonCounts =
+      parents || audience === 'adult'
+        ? await this.courses.countPublishedLessonsByCourseIds(published.map((course) => course.id))
+        : null
     return published.map((course) => {
       if (parents) {
         return {
@@ -99,6 +101,7 @@ export class ListCatalogService {
       // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
       return {
         ...toCatalogCourseView(course, hasAccess, milestones.get(course.id)),
+        ...(lessonCounts ? { lessonsCount: lessonCounts.get(course.id) ?? 0 } : {}),
         accessReason: privileged ? ('staff' as const) : (directAccess ?? ('journey' as const)),
       }
     })

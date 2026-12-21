@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { canonicalJson, sha256Hex } from '../../packages/core/src/creations/content-fingerprint'
@@ -50,24 +51,22 @@ for (const environment of ['staging', 'production'] as const) {
   const beforeSha256 = await sha256Hex(canonicalJson(baseline.worker))
   // The Members selector hashes the exact formatted file, not its semantic JSON.
   // Format before hashing, using the same locked Biome that CI requires.
-  const formatter = Bun.spawn(
+  const formatter = spawnSync(
+    process.execPath,
     [
-      'bun',
       'node_modules/@biomejs/biome/bin/biome',
       'format',
       '--stdin-file-path=packages/members/src/infrastructure/config/studio-authoring-catalogs/release.json',
     ],
     {
-      stdin: new Blob([JSON.stringify(plan.configuration.members, null, 2)]),
-      stdout: 'pipe',
-      stderr: 'pipe',
+      input: JSON.stringify(plan.configuration.members, null, 2),
+      encoding: 'utf8',
+      maxBuffer: 4_000_000,
+      timeout: 30_000,
     },
   )
-  const [policyBytes, formatCode] = await Promise.all([
-    new Response(formatter.stdout).text(),
-    formatter.exited,
-  ])
-  assert.equal(formatCode, 0, 'Policy formatting failed')
+  assert.equal(formatter.status, 0, 'Policy formatting failed')
+  const policyBytes = formatter.stdout
   assert.equal(canonicalJson(JSON.parse(policyBytes)), canonicalJson(plan.configuration.members))
   const afterPolicySha256 = await sha256Hex(policyBytes)
   const beforePolicySha256 =

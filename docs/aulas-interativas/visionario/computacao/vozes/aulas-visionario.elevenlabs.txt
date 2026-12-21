@@ -1,0 +1,539 @@
+computacao-visionario-a01-p01
+
+O grêmio cuida de uma horta. Uma função recebe um valor de umidade e decide se há alerta. Já temos uma para o viveiro. Vamos adaptá-la aos três canteiros sem criar três cópias. O limite da horta é trinta por cento. Um valor igual ao limite já é suficiente.
+
+Adapte a função para avisar só abaixo de 30%.
+
+Teste o caso de 30% antes de generalizar.
+
+Uma mudança na função comum vale para todos os canteiros.
+
+A • 22%, B • 30%, C • 41%. O viveiro usava 25%. Mantenha uma única regra para os três.
+
+O limite anterior era do viveiro. Use a referência da horta.
+
+Compare a fronteira e o número de lugares que precisaria editar.
+
+Só A pede atenção. A função comum concentra a próxima alteração.
+
+computacao-visionario-a01-p02
+
+Um sensor pode enviar um valor impossível. Se testarmos um número negativo como umidade baixa, o sistema pede água sem necessidade. Vamos detalhar a tarefa em etapas. Primeiro obtenha a leitura. Antes de aplicar a regra, garanta que a medida está no intervalo aceito.
+
+Monte a sequência que rejeita leituras impossíveis antes do alerta.
+
+De onde vem o número?
+
+Valide antes de comparar. Mostre a resposta por último.
+
+A entrada pode ser 22 ou −4. Valide de 0 a 100. Aplique a função de alerta só em dados válidos.
+
+Você precisa obter a leitura antes de usá-la.
+
+Um número negativo não representa um canteiro seco. Interrompa antes do cálculo.
+
+22 gera um alerta. −4 exige nova leitura. A mesma rotina trata dois casos diferentes.
+
+computacao-visionario-a02-p01
+
+Imagine uma lista ordenada de sensores. A busca sequencial testa uma posição por vez. Outra estratégia testa o centro e elimina metade do trecho. Em trechos pares, use o centro da esquerda. Observe quantas consultas cada estratégia faz até achar o último sensor.
+
+Encontre o sensor 16 em até cinco consultas e indique o custo.
+
+Após consultar 8, restrinja o intervalo a 9 até 16.
+
+Conte também a consulta em que encontra o sensor.
+
+Sensores 1 a 16 em ordem. Uma consulta custa uma unidade. Use o menor dos dois índices centrais.
+
+A busca sequencial percorre os dezesseis itens.
+
+O último índice também precisa ser examinado.
+
+A busca binária visitou 8, 12, 14, 15 e 16. Uma lista desordenada exigiria preparação.
+
+computacao-visionario-a02-p02
+
+O painel antigo abria depressa, mas era impossível confirmar uma leitura sem mouse. Avalie duas versões no mesmo aparelho e na mesma conexão. Fixe os critérios antes de decidir. O tempo de abertura sozinho pode esconder uma tarefa impossível de concluir.
+
+Escolha uma versão acessível em até 2 s e um teste justo.
+
+Separe tempo de abertura de conclusão da tarefa.
+
+Varie só a versão.
+
+A abre em 1 s e exige mouse. B abre em 1,8 s e aceita teclado. Critério • salvar sem mouse em até 2 s de abertura.
+
+A mais rápida impede uma parte do público de salvar.
+
+Mantenha o ambiente igual e tente concluir a ação.
+
+B atende aos dois requisitos. O mesmo ambiente reduz a interferência da rede.
+
+computacao-visionario-a03-p01
+
+Podemos escrever uma etiqueta com um número ou produzir um programa que move o robô. Um gerador recebe o número de canteiros e cria comandos de avanço e leitura. Isso é metaprogramação. Acompanhe o que foi produzido e depois o que o robô executa.
+
+Gere um programa que avance e leia dois canteiros.
+
+O cartão sozinho não movimenta o robô.
+
+Cada visita exige dois comandos.
+
+O robô sai da base. Cada par AVANÇAR e LER visita um canteiro. Uma etiqueta apenas armazena um valor.
+
+Procure uma saída que contenha instruções.
+
+Compare o número de comandos LER com os dois canteiros pedidos.
+
+O gerador produziu quatro comandos. O executor obteve duas leituras.
+
+computacao-visionario-a03-p02
+
+Uma versão do gerador esqueceu a leitura no último canteiro. Outro ajuste possível troca a ordem dos comandos, mas aí a primeira leitura ocorre na base. Teste a lista de posições registradas, não apenas o tamanho do programa.
+
+Registre 1, 2 e 3 uma vez cada, sem ler na base.
+
+Três canteiros exigem três avanços.
+
+Na primeira leitura, a posição deve ser 1.
+
+Base na posição 0. A cada ciclo, um avanço soma 1 à posição e uma leitura registra a posição atual.
+
+Falta uma visita.
+
+Confira onde ocorre a primeira leitura e se a última foi mantida.
+
+A sequência 1, 2, 3 confirma a correção nos três canteiros.
+
+computacao-visionario-a04-p01
+
+Um reservatório começa com doze litros. Em cada dia do modelo, primeiro entra a reposição, depois sai a água da rega. O plano deve entregar três litros por dia durante três dias e preservar pelo menos seis no fim. Um modelo representa essas hipóteses.
+
+Garanta 3 L por dia e reserve ao menos 6 L no fim do terceiro dia.
+
+Calcule a diferença entre entrada e saída por dia.
+
+Preservar a reserva com rega insuficiente não atende ao pedido.
+
+Começo • 12 L. Reposição diária de até 1 L. Sem chuva e sem perdas adicionais.
+
+Sem reposição, três regas de três litros deixam só três.
+
+O pedido fixa a rega diária. Compare o saldo final com seis.
+
+Com entrada de um e saída de três, o saldo passa por 10, 8 e 6 litros.
+
+computacao-visionario-a04-p02
+
+Uma rotina pode demorar para terminar. Definir um limite de passos evita travar o painel, mas ultrapassar o limite não prova um ciclo infinito. Existe também um limite teórico. Nenhum algoritmo decide corretamente, para todos os programas e entradas, se eles vão parar.
+
+Classifique a interrupção e o alcance de um verificador de parada.
+
+Um passo a mais mudaria este teste?
+
+Uma rotina específica pode ser analisada mesmo sem uma solução universal.
+
+O teste para após 3 passos. O contador precisa de 4. Considere também programas arbitrários e qualquer entrada.
+
+O limite do teste chegou antes do quarto passo.
+
+Distingua a análise deste contador de uma decisão para qualquer programa.
+
+Faltou tempo neste teste. A impossibilidade de um verificador universal é outra questão.
+
+computacao-visionario-a05-p01
+
+Um robô se desloca numa grade. Norte significa uma casa para cima e leste uma casa para a direita. O centro está interditado. A sequência deve evitar o obstáculo e chegar ao sensor no canto oposto. Você pode distribuir os movimentos de mais de uma maneira.
+
+Chegue ao sensor em quatro movimentos sem passar pelo centro.
+
+A primeira curva não pode levar ao centro.
+
+Use duas casas para cima e duas para a direita.
+
+Grade 3 por 3. Saída embaixo à esquerda. Destino em cima à direita. Norte sobe. Leste vai à direita.
+
+Observe as bordas da grade.
+
+Faça a curva depois de alcançar uma borda livre.
+
+As duas rotas pelas bordas funcionam. A ordem das instruções define as células visitadas.
+
+computacao-visionario-a05-p02
+
+O caminho pode mudar. Agora o robô usa um sensor antes de cada avanço. Com uma casa livre ele anda. Diante de um obstáculo precisa parar, mesmo quando o plano original mandava continuar. Teste a regra em três leituras sucessivas.
+
+Avance nas casas livres e pare quando o sensor detectar a caixa.
+
+A primeira leitura permite andar.
+
+O robô precisa ficar na posição 2.
+
+Leituras da pista • livre, livre, bloqueada. O robô parte da posição 0. A caixa está na 3.
+
+Verifique o comando executado quando a casa está livre.
+
+A caixa ocupa a próxima casa. Interrompa antes dela.
+
+O robô avançou duas vezes e parou antes da caixa. O sensor mudou a ação.
+
+computacao-visionario-a06-p01
+
+O tablet quer consultar o painel remoto. A rede sem fio liga o tablet ao roteador. O provedor dá acesso à internet. Um servidor responde ao pedido feito por HTTPS. O caminho aqui é simplificado. Seguir uma consulta ajuda a localizar o que pode falhar.
+
+Leve o pedido do tablet ao servidor pelo caminho da escola.
+
+Comece no dispositivo que envia o pedido.
+
+O roteador conecta a rede local ao provedor.
+
+Tablet no Wi-Fi da escola. O roteador usa o link do provedor. O painel HTTPS está no servidor externo.
+
+O pedido parte do tablet.
+
+A rede local vem antes do provedor. A resposta parte do servidor.
+
+O pedido percorreu tablet, roteador e provedor até o serviço HTTPS no servidor.
+
+computacao-visionario-a06-p02
+
+O link transmite seis megabytes por minuto. Precisamos enviar dois lotes de quatro megabytes em até dois minutos. Se a soma ultrapassa a capacidade de um minuto, o simulador rejeita o lote excedente. Podemos mudar os horários ou contratar uma ampliação temporária.
+
+Entregue os dois lotes sem rejeição com no máximo um crédito.
+
+Some a carga de cada minuto.
+
+Mudar o horário ou ampliar o link já resolve. Use só um crédito.
+
+Dois lotes de 4 MB. Link de 6 MB/min. Ampliar para 8 custa 1 crédito. Adiar o segundo lote por 1 minuto custa 1 crédito em tempo.
+
+Calcule quanto chega no primeiro minuto.
+
+Separe os lotes se mantiver 6 MB. Com 8 MB pode enviar juntos.
+
+O pico cabe na capacidade. As duas estratégias trocam tempo por capacidade.
+
+computacao-visionario-a07-p01
+
+A escola quer saber o total de visitas semanais ao painel. Uma visita não é a mesma coisa que uma pessoa única. Um contador agregado atende ao pedido. A equipe precisa justificar quem acessa os dados e por quanto tempo eles ficam guardados.
+
+Conte visitas sem identificar pessoas e descarte o total no prazo.
+
+É preciso saber quem visitou?
+
+Considere o último dia de uso previsto.
+
+A escola usa só o total por semana e o descarta após 4 semanas. A mesma pessoa pode visitar mais de uma vez.
+
+O nome não é necessário para contar acessos.
+
+O painel usa só as últimas quatro semanas.
+
+O contador mede visitas, sem criar perfis. O histórico tem prazo definido.
+
+computacao-visionario-a07-p02
+
+Uma extensão que promete prever a chuva pede acesso aos contatos da turma. Um pedido inesperado merece verificação. Interrompa a instalação e peça apoio pelo canal oficial da escola. Registre os sinais observados sem copiar listas de contatos nem credenciais.
+
+Proteja os contatos e encaminhe a suspeita sem expor colegas.
+
+Compare a permissão com a finalidade.
+
+Relate o pedido pelo canal oficial, sem anexar dados pessoais.
+
+A previsão precisa apenas da cidade. A nova versão solicita a lista de contatos. Todas as opções são simuladas.
+
+A lista de contatos não é necessária para prever o clima.
+
+Restrinja tanto o canal quanto o conteúdo do relato.
+
+A instalação foi interrompida e o suporte recebeu o sinal relevante.
+
+computacao-visionario-a08-p01
+
+Há medições de manhã e à tarde. Um campo vazio indica que o sensor não respondeu. Escolha o turno e filtre as leituras válidas antes de resumir. Tratar ausência como zero criaria uma seca que ninguém observou.
+
+Calcule a média da manhã a partir das medições válidas.
+
+Selecione as linhas da manhã.
+
+Divida a soma pela quantidade de medições que realmente ocorreram.
+
+Manhã • 20%, sem leitura, 40%. Tarde • 50%, 70%. Um campo vazio não é zero.
+
+O pedido é sobre o turno da manhã.
+
+Sem leitura, a célula não entra na soma nem na contagem.
+
+A soma é 60 e há duas leituras. A média é 30%.
+
+computacao-visionario-a08-p02
+
+A umidade da tarde mudou ao longo de três dias. Um gráfico com datas em ordem permite ver essa trajetória. Uma tabela pode mostrar os valores exatos. Observe a diferença entre uma leitura isolada e uma variação em pontos percentuais.
+
+Mostre a evolução por dia e a mudança do primeiro ao último.
+
+Localize segunda e quarta antes de subtrair.
+
+As medições não são partes de um mesmo total.
+
+Dados da tarde em ordem de chegada • quarta 45%, segunda 20%, terça 50%. Use pontos percentuais.
+
+Organize o eixo pela data.
+
+Subtraia 20 de 45. A terça não é o fim da série.
+
+De segunda a quarta houve aumento de 25 pontos, com uma queda no último intervalo.
+
+computacao-visionario-a09-p01
+
+Uma regra escrita por alguém dispara um alerta abaixo de trinta por cento. Outro sistema aprende o padrão mais frequente em exemplos de folhas. Na sombra, três fotos foram marcadas como secas e uma como úmida. Vamos comparar as respostas diante de uma planta à sombra com umidade de quarenta por cento.
+
+Reconstrua as duas saídas e decida como verificar o conflito.
+
+Use a medida para a regra e a maioria para o modelo.
+
+A divergência pede outra evidência.
+
+Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.
+
+Quarenta não está abaixo de trinta.
+
+Conte os exemplos da sombra e verifique o caso real antes de agir.
+
+A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes.
+
+computacao-visionario-a09-p02
+
+No teste do classificador, nove em dez imagens ao sol foram identificadas corretamente. Na sombra, foram três em seis. A média geral esconde uma diferença de desempenho. Compare as taxas por ambiente e planeje uma nova avaliação com imagens separadas do treino.
+
+Encontre o grupo com menor acerto e proponha um novo teste.
+
+Calcule a proporção em cada grupo.
+
+Reserve imagens que o modelo nunca viu.
+
+Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.
+
+Compare 9 em 10 com 3 em 6.
+
+Metade das seis fotos foi identificada. Evite avaliar com as imagens do treino.
+
+O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização.
+
+computacao-visionario-a10-p01
+
+Uma publicação sem fonte mostra barras de noventa e oito e noventa e nove litros. O eixo começa em noventa e sete. A parte visível da segunda barra mede o dobro da primeira, mas o volume cresceu só um litro. Refaça o gráfico de barras com uma base comum e confira o registro.
+
+Apresente os volumes totais sem exagerar a diferença e cite a fonte.
+
+Separe altura visível e volume real.
+
+Em barras de volume total, use a origem zero e procure o registro.
+
+Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.
+
+O recorte ampliou visualmente um aumento pequeno.
+
+A variação é 99 menos 98. Confira no boletim identificado.
+
+A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável.
+
+computacao-visionario-a10-p02
+
+A equipe descobriu uma correção no registro da horta. A terceira leitura era quarenta e cinco, e não cinquenta. Quem recebeu o resumo anterior precisa conseguir localizar a mudança e conferir a fonte. Apagar silenciosamente o arquivo quebra esse caminho.
+
+Atualize o boletim e avise quem recebeu a primeira versão.
+
+Procure o valor revisado.
+
+Torne a mudança visível onde a primeira versão circulou.
+
+A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.
+
+O valor antigo já foi corrigido na fonte.
+
+A correção precisa de origem e de público definido.
+
+A turma recebe a versão corrigida, com data e acesso à origem.
+
+computacao-visionario-a11-p01
+
+O grupo recebe alertas comuns até de madrugada. Alguns integrantes desligam tudo e perdem o aviso da manhã. Uma opção é agrupar os avisos comuns dentro do turno combinado, com preferências de acessibilidade e um responsável adulto para urgências.
+
+Evite alertas noturnos aos estudantes sem ignorar urgências.
+
+Conte quantos avisos o estudante recebe à noite.
+
+Separe os canais de rotina e de urgência.
+
+Turno estudantil de 8 h a 17 h. Avisos comuns às 9 h, 21 h e 23 h. Urgência às 22 h com equipe adulta de plantão.
+
+Agrupe avisos comuns fora do turno.
+
+A equipe de plantão responde por urgências.
+
+Dois avisos vão para o resumo. A urgência segue para a equipe responsável.
+
+computacao-visionario-a11-p02
+
+Uma ferramenta preenche o relatório de manutenção. O tempo de registro cai, mas as falhas do sensor ainda precisam de revisão. A pessoa que cuida da horta conhece o solo, observa sinais e pode contestar uma sugestão. Compare os tempos sem eliminar essa etapa.
+
+Reduza o tempo total mantendo revisão humana e direito de contestar.
+
+Compare as duas formas de registrar.
+
+Some os dez minutos de revisão ao registro escolhido.
+
+Antes • registro de 20 min e revisão de 10 min. O preenchimento automático reduz o registro a 5 min.
+
+A tarefa manual já ocupava os trinta minutos.
+
+A equipe precisa de tempo para conferir e corrigir.
+
+O processo leva 15 minutos. A equipe conserva a decisão sobre casos duvidosos.
+
+computacao-visionario-a12-p01
+
+A equipe organiza um mural virtual. Qualquer pessoa com o endereço não precisa poder editar. Uma pessoa prepara, outra revisa. Guardar versões permite voltar atrás e explicar decisões. O espaço deve funcionar também para quem contribui em outro horário.
+
+Permita revisão assíncrona e recuperação sem edição pública.
+
+Quem realmente precisa editar?
+
+Quem chega depois precisa de comentários e versões.
+
+Uma dupla precisa de edição e comentários em horários diferentes. Visitantes recebem só a versão final.
+
+Restrinja a edição às pessoas responsáveis.
+
+Uma reunião única exclui horários diferentes. Preserve a versão anterior.
+
+A dupla pode propor, comentar e recuperar alterações. Visitantes não mudam o original.
+
+computacao-visionario-a12-p02
+
+No fórum da turma, uma contribuição recebe comentários ofensivos sobre o jeito de falar de um colega. A equipe pode acolher em particular, reduzir a exposição e usar a moderação da escola. Repetir a agressão em outro grupo amplia o dano, mesmo com boa intenção.
+
+Acolha a pessoa e sinalize o abuso sem ampliar a exposição.
+
+Evite obrigar a pessoa a se expor.
+
+Use o canal de proteção e limite o registro.
+
+O fórum tem moderação escolar e canal reservado. Nenhuma mensagem real é enviada.
+
+O apoio pode começar em particular.
+
+Busque ajuda pela moderação sem fazer a agressão circular.
+
+O canal reservado permite apoio e encaminhamento sem exposição adicional.
+
+computacao-visionario-a13-p01
+
+O grupo quer uma trilha para o boletim audiovisual. Há uma gravação própria sem vozes identificáveis, uma faixa de Lia que permite adaptação com crédito e um áudio sem licença informada. A ficha deve indicar a escolha real e registrar a adaptação.
+
+Escolha uma trilha permitida e o crédito correspondente.
+
+Qual opção tem autorização conhecida?
+
+Atribua a autoria conforme a trilha escolhida.
+
+Original do grupo ou faixa Chuva de Lia sob CC BY 4.0. O remix deve citar a obra, a fonte, a licença e a edição. A terceira faixa não informa direitos.
+
+A faixa sem autorização informada precisa de verificação.
+
+A ficha deve corresponder à obra usada e indicar alterações externas.
+
+A trilha e os créditos coincidem. A licença da música não autoriza expor pessoas.
+
+computacao-visionario-a13-p02
+
+O boletim inclui narração e um gráfico de consumo. Para funcionar sem som, precisa de transcrição. Para quem não vê a imagem, a descrição deve trazer números e tendência. O grupo recebeu permissão para compartilhar apenas com a turma.
+
+Publique no mural simulado com alternativas ao som e à imagem.
+
+Imagine o som desligado.
+
+A descrição deve permitir recuperar o dado. Respeite o público combinado.
+
+A turma precisa saber que a rega caiu de 9 para 6 L. A divulgação foi autorizada só na sala virtual.
+
+Sem texto, a narração pode desaparecer para parte da turma.
+
+A cor não informa a variação. A autorização é restrita à sala.
+
+O mural entrega a mesma informação por caminhos diferentes e mantém o acesso combinado.
+
+computacao-visionario-a14-p01
+
+Restam seis horas de trabalho para a equipe. Um painel simples custa três horas. O teste com usuário e a revisão do texto juntos exigem mais duas. Compare as propostas e deixe uma hora para imprevistos. O projeto precisa ter uma pessoa responsável por validar a entrega.
+
+Entregue o painel testado, com 1 h de reserva e revisão em dupla.
+
+Reserve o tempo da avaliação antes do acabamento.
+
+Some painel e teste e deixe uma hora livre.
+
+Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.
+
+O painel animado consome o tempo do teste.
+
+O teste exige duas horas e outra pessoa responsável.
+
+Três horas de construção mais duas de revisão deixam uma de margem.
+
+computacao-visionario-a14-p02
+
+O conselho quer economizar água. A equipe de cultivo quer manter as plantas saudáveis. Uma comparação de dois dias sugere economia, mas não mostra o efeito de longo prazo. O grupo decide propor um piloto reversível e acompanhar também a umidade.
+
+Defenda um piloto verificável sem prometer resultado permanente.
+
+Limite a conclusão ao período observado.
+
+Cada parte precisa de um indicador e de uma data de revisão.
+
+Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.
+
+Os números descrevem dois dias, não o futuro inteiro.
+
+Inclua a umidade e uma oportunidade de rever o acordo.
+
+O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições.
+
+computacao-visionario-a15-p01
+
+A turma reuniu três leituras abaixo e acima do limite. O programa deve entregar dois litros a cada canteiro abaixo de trinta por cento. Começamos com oito litros e precisamos terminar com quatro ou mais. Compare o resultado do dia com o gráfico das leituras.
+
+Regue só abaixo de 30%, com 2 L por canteiro e reserva de 4 L.
+
+A e B precisam receber água.
+
+Divida o gasto permitido entre os dois canteiros.
+
+Dia quente • A 18%, B 28%, C 31%. Tanque com 8 L. O limite é estrito. Preserve pelo menos 4 L.
+
+Confirme quais leituras estão abaixo do limite combinado.
+
+O gasto planejado é quatro litros para dois canteiros.
+
+A e B receberam dois litros cada. Quatro sobraram. Agora vamos testar outra condição.
+
+computacao-visionario-a15-p02
+
+Gere um painel que a dupla possa experimentar sem internet. Escolha uma reserva inicial e uma dose. O dia quente exige duas regas e o dia úmido exige uma. Garanta pelo menos dois litros por canteiro seco e deixe pelo menos dois no tanque. Inclua o contexto junto dos números.
+
+Crie um painel viável para os dois dias, com fonte e ressalva.
+
+O dia quente exige duas doses. Some também os dois litros de reserva.
+
+Com seis litros, cada dose pode ter dois. Com oito, pode testar também três. Identifique a simulação.
+
+Abaixo de 30% • quente 18, 28, 31 e úmido 26, 38, 52. Dose mínima de 2 L. Reserva final mínima de 2 L. Dados fictícios.
+
+Mesmo a dose mínima deixaria menos de dois litros no dia quente.
+
+Calcule início menos duas doses. Não omita a origem e o limite da estimativa.
+
+O painel passou nos dois cenários. Altere uma leitura, compare o resultado e compartilhe a versão com a dupla.

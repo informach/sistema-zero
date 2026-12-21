@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas? Pause para preparar sua ideia. Depois continue para conferir. As parcelas são 200, 100, 60 e 30; a soma é 390. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** As parcelas são 200, 100, 60 e 30; a soma é 390.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Retângulo de produtos parciais com cada dimensão e parcela identificadas antes da soma.
+Uma grade de 26 por 15 é dividida em (20 + 6) por (10 + 5). Qual é a soma das quatro áreas?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Associe cada parte de um lado a cada parte do outro.
+
+**Resposta e devolutiva.** 390. 200 + 100 + 60 + 30 = 390.
+
+### Aplique em outro caso
+
+Use 19 × 12 como (20 − 1) × 12. Qual ajuste é necessário após 20 × 12?
+
+**Apoio.** Veja uma faixa inteira de largura 1 que sai da grade.
+
+**Resposta e devolutiva.** Subtrair 12. Retirar uma coluna de 12 células de 240 deixa 228.

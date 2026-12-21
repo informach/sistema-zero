@@ -9,23 +9,112 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-construtor-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Selecione uma peça e depois um espaço. Toque numa peça colocada para soltá-la. Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize a notícia usando as unidades corretas.",
+                "hints": [
+                  "Procure duas taxas e uma diferença entre taxas.",
+                  "A meta orienta juros. A etiqueta informa um preço."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "A mudança da Selic obriga a loja a aumentar o preço do pão imediatamente?",
+                  "titulo": "Boletim da economia",
+                  "consulta": "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": ["Meta anterior", "Meta nova", "Variação da meta"],
+                    "itens": ["12% ao ano", "2 pontos percentuais", "10% ao ano", "R$ 2"]
+                  },
+                  "respostas": ["Sim, na mesma proporção", "Não há esse reajuste automático"],
+                  "leituras": [
+                    "Exemplo fictício. O Copom mudou a meta da Selic de 10% para 12% ao ano. O preço do pão ficou em R$ 2. Espaços. Meta anterior, Meta nova, Variação da meta. Peças. 12% ao ano, 2 pontos percentuais, 10% ao ano, R$ 2.",
+                    "Sim, na mesma proporção ou Não há esse reajuste automático."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "ajuste": "Doze menos dez são dois pontos percentuais. A etiqueta pertence ao pão.",
+                  "tente": "Confira o preço do pão na notícia depois da decisão.",
+                  "explanation": "A meta foi alterada pelo Copom. O preço do pão pode permanecer igual. Os efeitos na economia não são automáticos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em um lançamento para incluí-lo na conta. Toque de novo para retirar. Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o valor da produção final do exemplo.",
+                "hints": [
+                  "A farinha já está no pão. O conserto é um serviço novo.",
+                  "O total da produção não mostra as parcelas das famílias."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Se o PIB cresceu, qual dado ainda falta para saber quem se beneficiou?",
+                  "titulo": "Produção da cidade",
+                  "consulta": "Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": [
+                      "Pães vendidos às famílias",
+                      "Revenda da bicicleta",
+                      "Consertos",
+                      "Farinha usada nos pães"
+                    ],
+                    "valores": [5000, 8000, 3000, 2000]
+                  },
+                  "respostas": [
+                    "A cor da bicicleta",
+                    "O nome da padaria",
+                    "A distribuição da renda"
+                  ],
+                  "leituras": [
+                    "Nesta cidade, conte só produtos finais novos e serviços deste ano. Uma bicicleta usada foi revendida entre vizinhos. Começo com 0 reais. Pães vendidos às famílias, mais 50 reais. Revenda da bicicleta, mais 80 reais. Consertos, mais 30 reais. Farinha usada nos pães, mais 20 reais.",
+                    "A cor da bicicleta ou O nome da padaria ou A distribuição da renda."
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[0, 2]],
+                  "fim": 2,
+                  "ajuste": "Evite contar a farinha duas vezes. A bicicleta já foi produzida em outro ano.",
+                  "tente": "Uma cidade pode produzir mais sem que todas as famílias recebam mais.",
+                  "explanation": "Somamos cinquenta de pães e trinta de serviços. Para discutir bem-estar e renda, precisamos de outras informações."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +124,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +138,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +146,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Leia indicadores e identifique o que os dados não permitem concluir.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

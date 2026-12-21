@@ -13,6 +13,8 @@
  * da ferramenta; o menu agora é controlado pela alça do shell Kids.
  */
 
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
+
 export type HostChromeTone = 'muted' | 'ok' | 'warn' | 'danger'
 
 export type HostChromeIcon = 'upload' | 'download' | 'cloud' | 'offline' | 'alert'
@@ -64,11 +66,45 @@ export interface HostChromeAccount {
   label: string
 }
 
+/**
+ * O "Me ajuda" da barra das ferramentas da Faísca (proposta "Pinta e Molda para a Faísca",
+ * 16/12/2026): o botão amarelo que leva à ajuda do Kids (`/como-fazer`). Só existe quando o
+ * host pede (a tela da Faísca); as outras faixas seguem sem ele. Dado, nunca `ReactNode`: a
+ * ferramenta desenha o botão no idioma dela.
+ */
+export interface HostChromeHelp {
+  /** O texto do botão ("Me ajuda"). */
+  label: string
+  /** O destino de verdade do `<a>`. */
+  href: string
+  /** Clique simples: a navegação do host, sem recarregar a página. */
+  onNavigate: () => void
+}
+
+/**
+ * A moldura dos editores do Família (lote D do Pensa do Família, 17/12/2026): a ferramenta aberta
+ * e as quatro, com coleção e ação principal. Só a conta adulta do Família manda (a página lê de
+ * `familia/src/lib/criar.ts`); sem ela, cada editor desenha a barra de sempre. A peça e o tipo
+ * moram em `@sistemazero/ui/editor-frame`.
+ */
+export type HostEditorFrame = EditorFrameInfo
+
+/** O que a página manda ao cliente (dados puros: o `onNavigate` nasce no cliente). */
+export type HostEditorFrameData = Omit<EditorFrameInfo, 'onNavigate'>
+
 export interface HostChrome {
   menu: HostChromeMenu | null
   status: HostChromeStatus | null
   back: HostChromeBack | null
   account: HostChromeAccount | null
+  askHelp: HostChromeHelp | null
+  /**
+   * "Pedir orientação à equipe" do painel Apoios do Visionário (18/12/2026, só o Pinta). Ausente ou
+   * `null`, o botão não aparece.
+   */
+  askGuidance?: HostChromeHelp | null
+  /** A moldura do Família; ausente ou `null` = a barra de sempre (Kids, aulas, playground). */
+  frame?: HostEditorFrame | null
 }
 
 /** O que uma ferramenta lê quando o host não embrulhou nada (playground, aula, adulto). */
@@ -77,4 +113,5 @@ export const EMPTY_HOST_CHROME: HostChrome = {
   status: null,
   back: null,
   account: null,
+  askHelp: null,
 }

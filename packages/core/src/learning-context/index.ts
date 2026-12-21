@@ -24,6 +24,8 @@ export const WorkshopOwnerSchema = z.discriminatedUnion('kind', [
 export type WorkshopOwner = Readonly<z.infer<typeof WorkshopOwnerSchema>>
 
 export const ActivityOriginSchema = z.discriminatedUnion('kind', [
+  // Origem atribuída pelo servidor após atestar a sessão de estudo da própria equipe.
+  z.strictObject({ kind: z.literal('team_study'), profileId: IdentityUuidSchema }),
   z.strictObject({
     kind: z.literal('family_library'),
     familyId: IdentityUuidSchema,

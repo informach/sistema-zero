@@ -6,6 +6,7 @@ import { useTeacherUnread } from '@sistemazero/member-shell/lib/teacher-unread'
 import { EdgePanelHandle } from '@sistemazero/ui/edge-panel-handle'
 import { usePathname } from 'next/navigation'
 import { type CSSProperties, type ReactNode, useState } from 'react'
+import type { FrameChild } from '@/lib/frame-child'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import {
   COMMUNITY_SIDEBAR_ID,
@@ -14,6 +15,7 @@ import {
   CommunityTopBar,
   communitySidebarWidth,
 } from './community-nav'
+import { usePendingDecisions } from './use-pending-decisions'
 
 /** A sala da oficina ao vivo mantém a barra compacta também no computador. */
 function isLiveRoomPath(pathname: string): boolean {
@@ -21,8 +23,7 @@ function isLiveRoomPath(pathname: string): boolean {
 }
 
 /**
- * A moldura do app (o "Estúdio à noite", 25/10/2026). Páginas da comunidade: menu lateral escuro
- * do `lg` para cima; abaixo dele, a barra do topo e as abas fixas embaixo (o `<main>` reserva a
+ * A moldura do app (Mesa da família, 15/12/2026). Páginas: o trilho marinho do `lg` para cima; abaixo dele, a barra do topo e as abas fixas embaixo (o `<main>` reserva a
  * altura delas). Na AULA, o menu lateral começa recolhido, como no Kids. A SALA AO
  * VIVO é a aula com a barra compacta do topo em toda largura: ela tem a própria barra fixa
  * embaixo e calcula a transmissão fixa a partir da altura desse topo (`--sz-lesson-stage-top`).
@@ -32,11 +33,20 @@ export function CommunityFrame({
   user,
   banner,
   arquipelagoLiberado = false,
+  temCrianca = true,
+  criancas = [],
+  nickname = null,
   children,
 }: {
   user: SessionUserWithAvatar
   banner: ReactNode
   arquipelagoLiberado?: boolean
+  /** Sem perfil de criança, o Família é todo da pessoa: Minha família some do menu e das abas. */
+  temCrianca?: boolean
+  /** As crianças do bloco "Crianças" do menu, com a faixa (a cor da bolinha). */
+  criancas?: readonly FrameChild[]
+  /** O apelido público da pessoa, no cartão do pé do menu. */
+  nickname?: string | null
   children: ReactNode
 }) {
   const pathname = usePathname() ?? ''
@@ -50,6 +60,8 @@ export function CommunityFrame({
   // Os não lidos de Recados: UMA leitura para o menu lateral, a barra e as abas (as três ficam
   // montadas, só escondidas por CSS; três hooks seriam três buscas a cada rota, foco e 30 s).
   const unread = useTeacherUnread(pathname, app || live)
+  // As decisões que esperam pela pessoa (o número em Minha família), só com criança na família.
+  const decisoes = usePendingDecisions(pathname, app && temCrianca)
   // O menu da esquerda com a alça de esconder e mostrar (27/10/2026, como o Kids): nas telas de
   // foco (o Meu espaço 3D) ele nasce recolhido a cada entrada e a alça presa à borda o devolve.
   // A escolha vale só para a rota em que foi feita; nas outras páginas o menu fica aberto.
@@ -111,13 +123,17 @@ export function CommunityFrame({
             collapsed={menuCollapsed}
             lesson={lesson}
             arquipelagoLiberado={arquipelagoLiberado}
+            temCrianca={temCrianca}
+            criancas={criancas}
+            decisoes={decisoes}
+            nickname={nickname}
           />
           {main}
         </div>
       ) : (
         main
       )}
-      {app ? <CommunityTabs lesson={lesson} /> : null}
+      {app ? <CommunityTabs lesson={lesson} temCrianca={temCrianca} /> : null}
       {focus ? (
         // O menu só existe do `lg` para cima, e a alça também (por CSS: medir a janela no
         // primeiro quadro desencontraria o HTML do servidor). Irmã do menu, não mora no cabeçalho:

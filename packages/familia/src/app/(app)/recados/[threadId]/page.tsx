@@ -1,20 +1,15 @@
-import { redirect } from 'next/navigation'
+import { RecadoThreadClient } from '@/components/familia/recados/recado-thread-client'
 import { getSession } from '@/server/session'
-import { RecadosScreen } from '../recados-screen'
-import { RecadoThreadClient } from './recado-thread-client'
 
 export const dynamic = 'force-dynamic'
 
+/** Uma conversa da pessoa com a equipe (a lista fica no layout de `/recados`). */
 export default async function RecadoThreadPage({
   params,
 }: {
   params: Promise<{ threadId: string }>
 }) {
-  if (!(await getSession())) redirect('/login')
+  const session = await getSession()
   const { threadId } = await params
-  return (
-    <RecadosScreen selectedId={threadId}>
-      <RecadoThreadClient key={threadId} threadId={threadId} />
-    </RecadosScreen>
-  )
+  return <RecadoThreadClient key={threadId} threadId={threadId} viewerId={session?.id ?? null} />
 }

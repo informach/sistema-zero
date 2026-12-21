@@ -24,8 +24,10 @@ export default function EntryHelpPage() {
           primeira vez neste navegador, digite o código que seu responsável preparou para você.
         </p>
         <p className="mt-2 text-sm">
-          Terminou por hoje? É só fechar a página. Se clicar em <strong>Sair</strong> e depois em{' '}
-          <strong>Sair deste aparelho</strong>, você vai precisar de outro código.
+          Terminou por hoje? Use <strong>Sair</strong>. Enquanto o acesso estiver válido, basta
+          escolher seu perfil para voltar e digitar o PIN se o responsável tiver criado um. Use{' '}
+          <strong>Esquecer este aparelho</strong> para retirar seu acesso neste navegador. Nesse
+          caso, você vai precisar de outro código.
         </p>
       </section>
       <section>
@@ -41,7 +43,9 @@ export default function EntryHelpPage() {
           )}
           . Entre lá com o seu e-mail e, em <strong>Minha família</strong>, clique em{' '}
           <strong>Acesso nos aparelhos</strong> no cartão da criança e depois em{' '}
-          <strong>Autorizar aparelho</strong>.
+          <strong>Autorizar aparelho</strong>. Dê um nome ao aparelho, escolha o prazo e clique em{' '}
+          <strong>Gerar código</strong>. Digite o código no Kids, no navegador que a criança vai
+          usar.
         </p>
       </section>
       <details className={ITEM}>

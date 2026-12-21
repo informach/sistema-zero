@@ -295,6 +295,46 @@ describe('inputBridge — window.__szInput', () => {
     expect(input.y).toBe(50)
   })
 
+  it('ignora o alvo que lança ao ser lido (Firefox: evento de uma extensão do navegador)', () => {
+    const canvas = {
+      isConnected: true,
+      getContext: () => ({}),
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+      width: 100,
+      height: 100,
+    }
+    const { input, fire } = load({ canvas })
+    const strange = {
+      clientX: 30,
+      clientY: 40,
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    }
+    expect(() => fire('pointermove', strange)).not.toThrow()
+    expect(() => fire('pointerdown', strange)).not.toThrow()
+    expect(input.x).toBe(30)
+    expect(input.y).toBe(40)
+    expect(input.down).toBe(true)
+  })
+
+  for (const prop of ['clientX', 'clientY']) {
+    it(`preserva o toque quando o Firefox bloqueia ${prop}`, () => {
+      const { input, fire } = load()
+      fire('pointermove', { clientX: 23, clientY: 31 })
+      const foreign = Object.defineProperty({ clientX: 99, clientY: 99 }, prop, {
+        get() {
+          throw new Error(`Permission denied to access property "${prop}"`)
+        },
+      })
+      fire('pointermove', foreign)
+      fire('pointerdown', foreign)
+      expect(input).toMatchObject({ x: 23, y: 31, down: false })
+      fire('pointerdown', { clientX: 7, clientY: 5 })
+      expect(input).toMatchObject({ x: 7, y: 5, down: true })
+    })
+  }
+
   it('limpa as teclas apertadas no blur (corrige tecla presa após alt-tab)', () => {
     const { input, fire } = load()
     fire('keydown', { key: 'ArrowLeft', code: 'ArrowLeft' })

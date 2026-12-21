@@ -1,9 +1,12 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
+import { CourseHelpRequestSchema } from '@sistemazero/core/learning/course-help'
 import {
   LearningCourseDeliveryActorSchema,
   LearningOwnReadReceiptSchema,
+  MarkCourseIdeaDoneBodySchema,
+  PutCourseNextStepBodySchema,
 } from '@sistemazero/core/learning-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
@@ -22,6 +25,7 @@ import type { EquipAvatarService } from '../../../application/avatar/equip-avata
 import type { GetAvatarService } from '../../../application/avatar/get-avatar.service'
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
+import type { GetGuardianChildBandsService } from '../../../application/children-stats/get-guardian-child-bands.service'
 import type { GetGuardianChildrenStatsService } from '../../../application/children-stats/get-guardian-children-stats.service'
 import { assertAdultCreativeAccess } from '../../../application/creator-tools/adult-creative-access'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
@@ -44,8 +48,10 @@ import type { GetCourseRatingService } from '../../../application/get-course-rat
 import type { GetEbookDownloadService } from '../../../application/get-ebook-download/get-ebook-download.service'
 import type { GetMyCourseService } from '../../../application/get-my-course/get-my-course.service'
 import type { IssueCertificateService } from '../../../application/issue-certificate/issue-certificate.service'
+import type { CourseHelpService } from '../../../application/learning/course-help.service'
 import type { LearningCourseRequest } from '../../../application/learning/learning-course-authorization'
 import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
+import type { LessonTranscriptsService } from '../../../application/learning/lesson-transcripts.service'
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
@@ -70,6 +76,7 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
+import type { FamilyTrialService } from '../../../domain/access-rights/family-trial'
 import { CourseMovedError } from '../../../domain/course/course.errors'
 import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -92,6 +99,7 @@ import {
   resolveStudentName,
   resolveStudioFreeActor,
   resolveUserId,
+  studioAdultActor,
 } from '../auth'
 import {
   AccessQuery,
@@ -190,6 +198,7 @@ export interface MembersRoutesDeps {
     | 'showcase'
     | 'lessonRuntime'
   >
+  familyTrial?: FamilyTrialService
   courseExecution: {
     parentCatalog: Pick<LearningCourseExecution['parentCatalog'], 'list'>
     collection: Pick<LearningCourseExecution['collection'], 'list'>
@@ -204,8 +213,15 @@ export interface MembersRoutesDeps {
     downloads: Pick<LearningCourseExecution['downloads'], 'attachment' | 'ebook' | 'material'>
     /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
     saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
+    /** O próximo passo do adulto num curso (redesenho do Família, 12/12/2026). */
+    nextStep?: Partial<Pick<LearningCourseExecution['nextStep'], 'list' | 'markIdeaDone'>> &
+      Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
     materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
+    /** A dúvida sobre o curso inteiro (Mesa da família, lote 4); sem ela, a rota recusa. */
+    help?: Pick<CourseHelpService, 'ask'>
   }
+  /** A transcrição dos vídeos da aula, sob demanda (Mesa da família, lote 4). */
+  lessonTranscripts?: Pick<LessonTranscriptsService, 'read'>
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
   accessShadow?: {
     observeTools(profileId: string, legacy: Readonly<Record<string, boolean>>): void
@@ -254,6 +270,8 @@ export interface MembersRoutesDeps {
   getLeague: GetLeagueService
   getRankingLeaderboard: GetRankingLeaderboardService
   guardianChildrenStats?: GetGuardianChildrenStatsService
+  /** Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família. */
+  guardianChildBands?: GetGuardianChildBandsService
   parentReportPrefs: ParentReportPrefsService
   getAvatar: GetAvatarService
   buyAvatarPart: BuyAvatarPartService
@@ -438,6 +456,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
       )
+      .get('/parents/family-trial', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.familyTrial?.(parentActor(headers), 'read') ?? { state: 'hidden' }
+      })
+      .post(
+        '/parents/family-trial',
+        ({ headers, set, body }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          return deps.familyTrial?.(parentActor(headers), body.action) ?? { state: 'hidden' }
+        },
+        {
+          body: t.Object(
+            { action: t.Union([t.Literal('show'), t.Literal('activate')]) },
+            { additionalProperties: false },
+          ),
+        },
+      )
       // Listagens por VITRINE: `?audience=adult|kids` (ausente → adult; inválido → 400).
       .onBeforeHandle(({ headers, query }) => {
         if (query.audience === 'adult') resolveAdultLearnerId(headers)
@@ -526,6 +561,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
                 audience === 'kids' && headers['x-auth-kids-context'] === 'student'
                   ? resolveUserId(headers)
                   : undefined,
+                {
+                  adultTools:
+                    audience === 'adult' &&
+                    !headers['x-auth-kids-context'] &&
+                    resolveUserId(headers) === resolveAccountId(headers),
+                },
               )
               const validSet = new Set(valid)
               const access: Record<string, boolean> = {}
@@ -763,6 +804,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
                 resolveUserId(headers),
                 query.audience ?? 'kids',
                 resolveAccountId(headers),
+                studioAdultActor(headers, query.audience),
               ),
         {
           query: t.Object({ ...AudienceQuery.properties, source: t.Optional(t.Literal('course')) }),
@@ -1207,6 +1249,20 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: ChildrenStatsQuery },
       )
+      // Mesa da família (15/12/2026): só a faixa de cada criança, para a bolinha do menu do
+      // Família. Mesma régua do resumo: `read_progress` atual de cada perfil no Auth.
+      .get(
+        '/parents/children-bands',
+        async ({ headers, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.guardianChildBands) throw new ParentAuthorityUnavailableError()
+          return deps.guardianChildBands.execute(
+            parentActor(headers),
+            query.profileIds?.split(',').map((id) => id.trim()) ?? [],
+          )
+        },
+        { query: ChildrenStatsQuery },
+      )
       // Controles por criança: sessão parental atual e manage_consents revalidados no Auth. Lote F:
       // com vaga numa escola, `school` traz a vaga e a regra do Zappy da escola (ausente sem vaga; a
       // vaga que não deu para ler vem como `seatUnavailable`, nunca ausente).
@@ -1282,6 +1338,13 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         set.headers['cache-control'] = 'private, no-store'
         return deps.courseExecution.saved.list(courseRequest(headers))
       })
+      // "Onde parei" do Seu percurso (Mesa da família, lote 4): as anotações da conta adulta em
+      // todos os cursos. O literal `next-steps` vence o `:slug`, como o `saved`.
+      .get('/courses/next-steps', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.courseExecution.nextStep?.list) throw new LearningIdentityUnavailableError()
+        return deps.courseExecution.nextStep.list(courseRequest(headers))
+      })
       .get(
         '/courses/:slug',
         async ({ headers, params, query }) => {
@@ -1346,6 +1409,45 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { params: SlugParams },
       )
+      // O próximo passo do adulto (Realizador, 12/12/2026): "Parar e anotar onde parei" e "Leve
+      // uma ideia para casa". Só a conta adulta; texto vazio apaga.
+      .get(
+        '/courses/:slug/next-step',
+        ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          return deps.courseExecution.nextStep.get(courseRequest(headers), params.slug)
+        },
+        { params: SlugParams },
+      )
+      .put(
+        '/courses/:slug/next-step',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep) throw new LearningIdentityUnavailableError()
+          const parsed = PutCourseNextStepBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Revise a frase do próximo passo.')
+          return deps.courseExecution.nextStep.put(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
+      // "Marcar como feita" (e desfazer) da ideia para casa do curso (Mesa da família, lote 4).
+      .patch(
+        '/courses/:slug/next-step/idea',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep?.markIdeaDone)
+            throw new LearningIdentityUnavailableError()
+          const parsed = MarkCourseIdeaDoneBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Diga se a ideia foi feita.')
+          return deps.courseExecution.nextStep.markIdeaDone(
+            courseRequest(headers),
+            params.slug,
+            parsed.data,
+          )
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
       .get(
         '/courses/:slug/lessons/:lessonId',
         async ({ headers, params, query }) => {
@@ -1359,6 +1461,37 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
         },
         { params: SlugLessonParams, query: AudienceQuery },
+      )
+      // "Ler a transcrição" (Mesa da família, lote 4): o texto limpo dos vídeos da aula, lido sob
+      // demanda com o MESMO acesso da leitura da aula. Lista vazia = sem transcrição.
+      .get(
+        '/courses/:slug/lessons/:lessonId/transcripts',
+        async ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.lessonTranscripts) throw new LearningIdentityUnavailableError()
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
+          return deps.lessonTranscripts.read(
+            learningRequest(headers),
+            params.slug,
+            params.lessonId,
+            query.audience,
+          )
+        },
+        { params: SlugLessonParams, query: AudienceQuery },
+      )
+      // A dúvida sobre o curso inteiro (Mesa da família, lote 4): vai a Recados como a da aula,
+      // com o curso e o título do curso, sem aula nem parte.
+      .post(
+        '/courses/:slug/course-help',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.help) throw new LearningIdentityUnavailableError()
+          const parsed = CourseHelpRequestSchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Escreva a sua dúvida.')
+          return deps.courseExecution.help.ask(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
       )
       // Resolução de download de anexo (consumida SÓ pelo servidor do community —
       // a `storageRef` devolvida nunca deve ser repassada ao browser).

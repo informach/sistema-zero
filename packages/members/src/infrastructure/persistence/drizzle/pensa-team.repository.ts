@@ -166,6 +166,8 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
           ['estudio-completo', 'pinta', 'molda'].map((ref) =>
             creativeToolAccessRef(ref, state.project.audience),
           ),
+          undefined,
+          { adultTools: adult && accountId === profileId },
         ),
       ])
       if (!registered)

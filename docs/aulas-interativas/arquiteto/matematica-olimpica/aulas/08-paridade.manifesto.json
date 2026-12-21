@@ -29,6 +29,189 @@
       "plannedVideo": "Título: Ciclos numéricos\n\nFala integral e direção visual no roteiro 08-paridade.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois ímpares somam um par; somar outro ímpar produz ímpar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Três ímpares podem somar um número par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega: três ímpares",
+                    "linhas": [
+                      "Todo ímpar é pares de bolinhas e 1 sozinha.",
+                      "Dois ímpares: as 2 sozinhas formam um par.",
+                      "O terceiro ímpar junta a sua sozinha a outra: par.",
+                      "Resposta: três ímpares podem somar par."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Testei 3 + 5 + 7 = 15: deu ímpar, então nunca dá par.",
+                      "O terceiro é par, então a soma fica par.",
+                      "A sozinha do terceiro não tem com quem formar par: a soma é ímpar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Conte de novo: 3 + 5 dá 8, mais 7."
+                    }
+                  ],
+                  "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é isso que faz o número ser ímpar.",
+                      "Esta está certa: 3 + 5 = 8, par.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Um teste não prova para todos. A bolinha sozinha explica.",
+                      "Os três são ímpares. Nenhum deles é par.",
+                      "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: há 25 casas, número ímpar, e cada dominó cobre duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 5,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução: o tabuleiro 5×5",
+                    "linhas": [
+                      "O tabuleiro 5×5 tem 25 casas.",
+                      "Cada dominó cobre 2 casas.",
+                      "12 dominós cobrem 24 casas, e sobra 1.",
+                      "Essa casa eu cubro com mais um dominó: dá!"
+                    ],
+                    "pergunta": "O que está errado na linha 4?",
+                    "itens": [
+                      "Um dominó cobre 2 casas, e só sobra 1. 25 é ímpar: nunca dá.",
+                      "Tentei e não consegui, então não dá.",
+                      "Dá, se o dominó ficar meio para fora."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "25 é ímpar: de 2 em 2, não fecha. Olhe a casa 25."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: 5 × 5 = 25.",
+                      "Esta está certa: o dominó é 1×2.",
+                      "Esta está certa: 12 × 2 = 24, e 25 − 24 = 1.",
+                      ""
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                      "Não conseguir não prova. A conta das casas prova.",
+                      "Sem sair do tabuleiro: cada dominó cobre 2 casas dentro dele."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-8-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-paridade.roteiro.md, Parte 7."
     }
@@ -116,6 +299,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-8-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

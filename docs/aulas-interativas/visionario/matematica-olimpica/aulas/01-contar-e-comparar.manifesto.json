@@ -29,45 +29,166 @@
       "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
     },
     {
-      "key": "video-1-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "hints": [
+                  "A casa das centenas vale mais: comece por ela, com o maior cartão.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 1,
+                  "cartas": [3, 0, 4],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
+                    "opcoes": ["Passa de 400", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para formar o maior número, o zero sempre vai na unidade.",
+                    "casos": ["2, 5 e 8", "0, 3 e 7", "0, 0 e 4"],
+                    "pergunta": "Para a afirmação valer, o que precisa estar nos dados?",
+                    "condicoes": [
+                      "Os cartões não podem ter o 7.",
+                      "Há um só zero entre os 3 cartões.",
+                      "Os cartões chegam em ordem."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 430,
+                  "registro": [
+                    {
+                      "certo": 430,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                        },
+                        {
+                          "valor": 403,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 340,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 304,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        }
+                      ],
+                      "outro": "Confira: 400 mais 30 mais 0."
+                    }
+                  ],
+                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Com 2, 5 e 8 não há zero: 852 nem testa a afirmação.",
+                      "0, 3 e 7 dá 730: o zero na unidade. Este caso só confirma.",
+                      "0, 0 e 4 dá 400: um zero tem de ir na dezena. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "O 7 não tem nada com isso: 0, 0 e 4 não tem 7 e a afirmação falha.",
+                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                      "A ordem em que chegam não muda a casa onde cada um rende mais."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "hints": [
+                  "Siga o plano: o maior cartão na centena, depois a dezena.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 2,
+                  "cartas": [4, 0, 5],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
+                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Trocar dois algarismos de lugar sempre muda o número.",
+                    "casos": ["550: trocar os dois 5", "540: trocar 4 e 0", "540: trocar 5 e 4"],
+                    "pergunta": "Quando trocar dois algarismos muda mesmo o número?",
+                    "condicoes": [
+                      "Quando o número tem um zero.",
+                      "Quando o número passa de 100.",
+                      "Quando os dois algarismos trocados são diferentes."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 540,
+                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "Trocar os dois 5 de 550 dá 550 de novo. A afirmação cai!",
+                      "540 vira 504: muda. Este caso só confirma.",
+                      "540 vira 450: muda. Este caso também só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "550 tem zero e não muda ao trocar os dois 5.",
+                      "550 passa de 100 e não muda ao trocar os dois 5.",
+                      "540 é o maior. A maior casa ficou com o maior cartão."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
-            "choices": [
-              {
-                "id": "a",
-                "label": "541.0"
-              },
-              {
-                "id": "b",
-                "label": "542.0"
-              },
-              {
-                "id": "c",
-                "label": "543.0"
-              },
-              {
-                "id": "d",
-                "label": "544.0"
-              },
-              {
-                "id": "e",
-                "label": "540.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
-          }
-        ]
-      }
+      "key": "video-1-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +277,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
@@ -168,20 +303,7 @@
         "version": 1,
         "blockIds": ["video-1-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

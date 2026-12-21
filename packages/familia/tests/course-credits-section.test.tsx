@@ -54,7 +54,7 @@ describe('crédito do curso na Conta', () => {
   test('autoriza depois de confirmar, só com o curso pedido, e oferece desfazer', async () => {
     install({ otherAdult: true, courses: [course] })
     render(<CourseCreditsSection viewerId={viewer} />)
-    expect(await screen.findByText('Crédito dos seus cursos avulsos')).toBeTruthy()
+    expect(await screen.findByText('Crédito de curso')).toBeTruthy()
     expect(screen.getByText('Sem autorização para novos pedidos')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar' }))
     const dialog = await screen.findByRole('dialog')
@@ -88,7 +88,7 @@ describe('crédito do curso na Conta', () => {
     unmount()
     install(null)
     render(<CourseCreditsSection viewerId={viewer} />)
-    expect(await screen.findByText('Não conseguimos conferir os seus cursos agora.')).toBeTruthy()
+    expect(await screen.findByText('Não deu para ler agora')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
   })
 })

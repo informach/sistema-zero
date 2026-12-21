@@ -5,7 +5,9 @@ import {
   ADULT_NICKNAME_ISSUES,
   adultNicknameIssue,
   FAMILY_WELCOME_AUDIENCES,
+  FAMILY_WELCOME_PURPOSES,
   normalizeAdultNickname,
+  welcomeAudienceForPurposes,
 } from './nickname'
 
 export * from './family-showcase'
@@ -45,10 +47,29 @@ export const AdultNicknameSchema = z
 
 export const FamilyWelcomeAudienceSchema = z.enum(FAMILY_WELCOME_AUDIENCES)
 
+/**
+ * As marcações do "O que você quer fazer por aqui?" na ordem em que a pessoa marcou (Mesa da
+ * família, lote 6, 16/12/2026): de 1 a 3, sem repetir. O `welcomeAudience` é derivado delas
+ * (`welcomeAudienceForPurposes`).
+ */
+export const FamilyWelcomePurposesSchema = z
+  .array(z.enum(FAMILY_WELCOME_PURPOSES))
+  .min(1)
+  .max(FAMILY_WELCOME_PURPOSES.length)
+  .refine((value) => new Set(value).size === value.length, {
+    message: 'Cada resposta das boas-vindas só pode aparecer uma vez.',
+  })
+  .readonly()
+
 export const AdultPublicIdentityViewSchema = z
   .strictObject({
     nickname: z.string().min(1).max(64).nullable(),
     welcomeAudience: FamilyWelcomeAudienceSchema.nullable(),
+    /**
+     * As marcações na ordem gravada (lote 6). Opcional: o Auth só manda quando há marcações
+     * gravadas, então o Família de antes (que confere estrito) segue lendo quem nunca as mandou.
+     */
+    welcomePurposes: FamilyWelcomePurposesSchema.optional(),
     /** A equipe tirou o apelido anterior: pedir outro antes de participar publicamente. */
     nicknameModerated: z.boolean(),
     version: ExpectedVersionSchema,
@@ -60,12 +81,28 @@ export const UpdateAdultPublicIdentitySchema = z
   .strictObject({
     nickname: AdultNicknameSchema.optional(),
     welcomeAudience: FamilyWelcomeAudienceSchema.optional(),
+    /** Lote 6: com as marcações, o Auth grava a lista e deriva o `welcomeAudience` dela. */
+    welcomePurposes: FamilyWelcomePurposesSchema.optional(),
     expectedVersion: ExpectedVersionSchema,
     requestId: RequestIdSchema,
   })
-  .refine((value) => value.nickname !== undefined || value.welcomeAudience !== undefined, {
-    message: 'Informe o apelido ou a resposta das boas-vindas.',
-  })
+  .refine(
+    (value) =>
+      value.nickname !== undefined ||
+      value.welcomeAudience !== undefined ||
+      value.welcomePurposes !== undefined,
+    { message: 'Informe o apelido ou a resposta das boas-vindas.' },
+  )
+  .refine(
+    (value) =>
+      value.welcomePurposes === undefined ||
+      value.welcomeAudience === undefined ||
+      value.welcomeAudience === welcomeAudienceForPurposes(new Set(value.welcomePurposes)),
+    {
+      message: 'A resposta das boas-vindas não combina com as marcações.',
+      path: ['welcomeAudience'],
+    },
+  )
 export type UpdateAdultPublicIdentity = z.output<typeof UpdateAdultPublicIdentitySchema>
 
 /** Segredo do convite: 32 bytes em base64url. Só o hash fica no banco. */

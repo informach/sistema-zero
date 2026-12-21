@@ -18,7 +18,7 @@ Blocos com figura para criar histórias e jogos sem precisar ler.
 
 - **Quando** (amarelo): o começo de cada programa, inclusive quando chega um sinal. A miniatura é quem faz.
 - **Mover** (azul): andar pelas casas na direção da seta, pular, ir até e voltar ao começo.
-- **Jeito** (roxo): cara, aparecer ou sumir, tamanho, desenho e luz.
+- **Jeito** (roxo): cara, aparecer ou sumir, tamanho, desenho, virar e luz.
 - **Som** (rosa): falar uma gravação, tocar um som e tocar uma nota.
 - **Repetir e decidir** (laranja): repetir, esperar, fazer se uma condição for verdadeira e repetir até uma condição.
 - **Cena** (verde): contar estrelas, enviar um sinal, mudar de cena e fim.

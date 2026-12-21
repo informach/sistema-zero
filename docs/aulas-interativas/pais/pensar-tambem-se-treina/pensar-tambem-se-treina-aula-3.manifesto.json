@@ -1,0 +1,126 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-3",
+  "title": "Padrões, regras e “se, então”",
+  "blocks": [
+    {
+      "key": "video-a3-regra",
+      "plannedVideo": "Título: Descobrir a regra\n\nExplicar por que um mesmo início pode admitir mais de uma regra."
+    },
+    {
+      "key": "video-a3-se-entao",
+      "plannedVideo": "Título: Se, então\n\nPrever o que deve acontecer em três situações na porta do farol."
+    },
+    {
+      "key": "video-a3-passos",
+      "plannedVideo": "Título: Pensar em passos\n\nOrdenar instruções e descobrir quando as pistas são insuficientes."
+    },
+    {
+      "key": "atividade-a3",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**A regra secreta**\n\n1. Escolham quem inventa a regra. Pode ser uma cor, um som ou uma propriedade dos números. Dê um exemplo que vale e outro que não vale.\n2. Os outros propõem duas regras possíveis. Antes de dar a resposta, escolham um caso em que as duas fariam previsões diferentes.\n3. Troquem de papel. Se faltarem pistas, peçam outro exemplo.\n\nCom objetos, um botão azul e redondo pode valer pela forma ou pela cor. Experimente um quadrado azul. Com números, 4 e 10 valem e 7 não vale. O 8 ajuda a separar “é par” de “termina em 4 ou 0”. Mostrem o que cada hipótese previa."
+      }
+    },
+    {
+      "key": "adaptar-a3",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nSeparem tampas grandes por cor. Uma tampa de outra cor, mas do mesmo tamanho, ajuda a testar a regra.\n\n**Com adolescentes mais velhos**\n\nUma mensagem diz que quem entregou a ficha no prazo receberá um convite. Quem recebeu o convite necessariamente entregou a ficha no prazo? Talvez outro grupo também receba. Qual informação faltaria para ter certeza?"
+      }
+    },
+    {
+      "key": "quiz-a3",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "Que número distingue “é par” de “termina em 4 ou 0”?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "14"
+              },
+              {
+                "id": "b",
+                "label": "12"
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "As duas regras aceitam 14. Só a primeira aceita 12."
+          },
+          {
+            "id": "q2",
+            "prompt": "O personagem abriu a porta com a chave. Qual teste ainda falta para verificar a exigência da chave?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Chegar à porta sem a chave."
+              },
+              {
+                "id": "b",
+                "label": "Repetir com a chave."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Só jogar com a chave pode esconder uma porta que sempre abre."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a3",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Uma sequência curta pode combinar com várias regras.\n- Teste um caso que separa duas hipóteses.\n- Se uma pista faltar, pode haver mais de uma resposta."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "regra",
+      "title": "Descobrir a regra",
+      "objective": "Explicar por que um mesmo início pode admitir mais de uma regra.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-regra"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-regra"]
+      }
+    },
+    {
+      "key": "se-entao",
+      "title": "Se, então",
+      "objective": "Prever o que deve acontecer em três situações na porta do farol.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-se-entao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-se-entao"]
+      }
+    },
+    {
+      "key": "passos",
+      "title": "Pensar em passos",
+      "objective": "Ordenar instruções e descobrir quando as pistas são insuficientes.",
+      "intent": "explanation",
+      "blockKeys": ["video-a3-passos", "atividade-a3", "adaptar-a3", "quiz-a3", "resumo-a3"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a3-passos"]
+      }
+    }
+  ]
+}

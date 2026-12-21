@@ -308,10 +308,18 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  // Na Faísca os modelos prontos chegam pelo bloco "Começar de um modelo" (decisão da dona,
-  // 12/12/2026): a janela abre direto nos modelos, sem o passo de pixel/vetor.
+  // Desde 16/12/2026 a Faísca só mostra modelos vetoriais no "Começar de um modelo" (o editor da
+  // faixa é o vetor): o bosque de pixel não aparece lá.
   await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
   await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Fantasminha/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  // O bosque pronto começa no Explorador, a faixa seguinte: "Novo desenho" e "Modelos prontos".
+  await page.goto(
+    `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
+  )
+  await page.getByRole('button', { name: 'Novo desenho', exact: true }).click()
+  await page.getByRole('button', { name: /Modelos prontos/ }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
   await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-iniciante')
   await page.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
@@ -397,4 +405,17 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   expect(map(reopened, 'bosque-iniciante').layers).toEqual(document.layers)
   await info.attach('modelo-bosque-ui', { body: await page.screenshot(), contentType: 'image/png' })
   await cdp.detach()
+})
+
+test('Faísca abre um modelo vetorial sem oferecer o mapa de terrenos', async ({ page }, info) => {
+  await page.goto(`/?faixa=faisca&namespace=vector-model-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  const sky = dialog.getByRole('button', { name: /Céu com sol/ })
+  await expect(sky).toBeVisible()
+  await expect(dialog.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  await sky.click()
+  await dialog.getByRole('button', { name: 'Começar com Céu com sol', exact: true }).click()
+  await expect(dialog).not.toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Instrumentos', exact: true })).toBeVisible()
 })

@@ -98,6 +98,12 @@ const gameThreeDModelAssetsRuntimeTemplate = `
     // Lado MAIOR = size e centro da caixa do modelo na origem, onde o cubo estava: posição,
     // gravidade e colisão continuam valendo pela mesma régua.
     var half = models.fit(clone, hit, { mode: 'longest', anchor: 'center', size: size });
+    // A colisão é a caixa de CONTATO (sem as peças szSemContato): o centro dela vai para o
+    // objeto. Sem peça marcada ela é a caixa inteira e nada se mexe.
+    var c = half.contact;
+    clone.position.x -= c.x;
+    clone.position.y -= c.y;
+    clone.position.z -= c.z;
     mesh.add(clone);
     // O cubo de reserva some (só o material; o Mesh segue sendo o objeto da criança).
     if (mesh.material) mesh.material.visible = false;
@@ -105,9 +111,9 @@ const gameThreeDModelAssetsRuntimeTemplate = `
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     if (mesh.userData && mesh.userData.sz) {
-      mesh.userData.sz.hw = half.hw;
-      mesh.userData.sz.hh = half.hh;
-      mesh.userData.sz.hd = half.hd;
+      mesh.userData.sz.hw = c.hw;
+      mesh.userData.sz.hh = c.hh;
+      mesh.userData.sz.hd = c.hd;
       hideOn(mesh.userData.sz, 'modelRoot', clone);
       mesh.userData.sz.modelLoaded = true;
       startModelAnimator(mesh, world, clone, hit);

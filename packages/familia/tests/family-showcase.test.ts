@@ -78,13 +78,13 @@ describe('recado do cadeado', () => {
       item({ authorKind: 'adult', displayName: 'Mariana' }),
     ]
     expect(familyShowcaseLockNote(items)).toBe(
-      'Só os adultos da sua família veem esta aba. Os projetos de Theo e Lia não aparecem para outros pais.',
+      'Só os adultos da sua família veem esta aba. Os projetos de Theo e Lia não aparecem para outras famílias.',
     )
   })
 
   test('sem nome de criança, fala das crianças da família', () => {
     expect(familyShowcaseLockNote([])).toBe(
-      'Só os adultos da sua família veem esta aba. Os projetos das crianças da família não aparecem para outros pais.',
+      'Só os adultos da sua família veem esta aba. Os projetos das crianças da família não aparecem para outras famílias.',
     )
   })
 })

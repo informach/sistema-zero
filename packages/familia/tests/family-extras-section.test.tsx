@@ -56,7 +56,7 @@ describe('extras na mensalidade na Conta', () => {
   test('lista a extra e retira depois de confirmar, só com a extra pedida', async () => {
     install({ managesBilling: true, riders: [rider] })
     render(<FamilyExtrasSection viewerId={viewer} />)
-    expect(await screen.findByText('Crianças extras na mensalidade')).toBeTruthy()
+    expect(await screen.findByText('Crianças extras')).toBeTruthy()
     expect(screen.getByText('Na mensalidade')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Retirar da mensalidade' }))
     const dialog = await screen.findByRole('dialog')
@@ -80,6 +80,21 @@ describe('extras na mensalidade na Conta', () => {
     expect(container.textContent).toBe('')
   })
 
+  test('Mesa da família, lote 6: sem extra, quem paga a assinatura vigente vê "Incluir"', async () => {
+    install({ managesBilling: true, riders: [] })
+    render(<FamilyExtrasSection viewerId={viewer} podeIncluir />)
+    expect(await screen.findByText('Nenhuma criança extra agora.')).toBeTruthy()
+    expect(screen.getByText(/R\$\s49,90 por mês ou R\$\s539 por 12 meses/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Incluir uma criança extra' })).toBeTruthy()
+  })
+
+  test('o segundo adulto (sem a cobrança) não vê a inclusão', async () => {
+    install({ managesBilling: false, riders: [] })
+    const { container } = render(<FamilyExtrasSection viewerId={viewer} podeIncluir />)
+    await waitFor(() => expect(calls).toHaveLength(1))
+    expect(container.textContent).toBe('')
+  })
+
   test('leitura que falha mostra o aviso com "Tentar de novo"', async () => {
     calls = []
     globalThis.fetch = Object.assign(
@@ -87,7 +102,7 @@ describe('extras na mensalidade na Conta', () => {
       { preconnect: originalFetch.preconnect },
     )
     render(<FamilyExtrasSection viewerId={viewer} />)
-    expect(await screen.findByText('Não conseguimos conferir a mensalidade agora.')).toBeTruthy()
+    expect(await screen.findByText('Não deu para ler agora')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
   })
 })

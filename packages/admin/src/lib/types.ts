@@ -449,6 +449,9 @@ export interface CourseView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); opcional: members antigo não manda. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Página de vendas (funil) — destino do cadeado no catálogo do community. */
   salesPageUrl: string | null
   /** A oferta de venda do curso para pais (25/11/2026); ausente em members antigo. */
@@ -820,6 +823,8 @@ export interface PintaBlock {
   chain?: string
   /** A vaga de arte que o desenho preenche (o jogo de um bloco de Estúdio o importa). */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026): público, critérios e teste com pessoas. */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 
 /**
@@ -1634,6 +1639,8 @@ export interface HelpTutorialAdminSummaryView {
   title: string
   summary: string
   toolRef: string | null
+  /** Passo a passo ou pergunta (lote 6); um members anterior não manda. */
+  kind?: import('@sistemazero/core/help').HelpTutorialKind
   revision: number
   position: number
   /** O rascunho mudou depois da última publicação. */

@@ -13,40 +13,219 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 36-medidas-unidades.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "351.0"
-              },
-              {
-                "id": "b",
-                "label": "352.0"
-              },
-              {
-                "id": "c",
-                "label": "353.0"
-              },
-              {
-                "id": "d",
-                "label": "354.0"
-              },
-              {
-                "id": "e",
-                "label": "350.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 6,
+                  "ja": 5650,
+                  "escala": 5000,
+                  "pesos": [100, 50],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para passar de kg para g, basta pôr três zeros no fim.",
+                    "casos": ["6 kg", "2,5 kg", "5650 g"],
+                    "pergunta": "Para a afirmação valer, como precisa ser a medida?",
+                    "condicoes": [
+                      "Os quilos são um número inteiro.",
+                      "O número é menor que 10.",
+                      "A medida é de massa, em kg."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 350,
+                      "erros": [
+                        {
+                          "valor": 5994,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        },
+                        {
+                          "valor": 5644,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "6 com três zeros: 6000 g. E 6 kg são 6000 g mesmo. Este caso só confirma.",
+                      "2,5 com três zeros vira 2,5000, que ainda é 2,5. Mas são 2500 g. A afirmação cai!",
+                      "5650 g já está em gramas: não há kg para passar. Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
+                      "2,5 é menor que 10, e 2,5000 não são 2500 g.",
+                      "2,5 kg é massa em kg, e pôr três zeros não dá 2500 g."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 3,
+                  "ja": 2475,
+                  "escala": 2000,
+                  "pesos": [100, 25],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais ou menos que antes (350 g)?",
+                    "opcoes": ["Mais que antes", "Menos que antes"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Multiplicar por 1000 serve para qualquer troca de unidade.",
+                    "casos": ["3 kg em gramas", "2 L em mililitros", "2 m em centímetros"],
+                    "pergunta": "Quando multiplicar por 1000 está certo?",
+                    "condicoes": [
+                      "Quando a medida é um número inteiro.",
+                      "Quando 1 da unidade grande vale 1000 da pequena.",
+                      "Quando se passa para uma unidade menor."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 3000,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "1 kg são 1000 g. 30 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "1 kg são 1000 g. 300 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 525,
+                      "erros": [
+                        {
+                          "valor": 2997,
+                          "fala": "3 está em quilos e 2475 em gramas."
+                        },
+                        {
+                          "valor": 2472,
+                          "fala": "3 está em quilos e 2475 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "3 × 1000 = 3000 g, como na caixa. Este caso só confirma.",
+                      "2 × 1000 = 2000 mL: 1 L tem 1000 mL. Também só confirma.",
+                      "2 × 1000 = 2000, mas 1 m tem 100 cm: são 200 cm. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "2 é inteiro, e 2 m são 200 cm, não 2000 cm.",
+                      "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
+                      "O cm é menor que o m, e a troca é de 100, não de 1000."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +259,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

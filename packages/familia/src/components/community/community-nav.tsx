@@ -5,16 +5,27 @@ import { LessonMobileTopbar } from '@sistemazero/member-shell/components/lesson-
 import { StreakWidget } from '@sistemazero/member-shell/components/lesson-ui/streak-widget'
 import { useLessonTabsHeight } from '@sistemazero/member-shell/lib/use-lesson-tabs-height'
 import { SystemLogo } from '@sistemazero/ui/system-logo'
-import { CircleHelp, Mail } from 'lucide-react'
+import { CircleHelp, Mail, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type CSSProperties, useRef } from 'react'
+import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { ChildAvatar } from '@/components/familia/child-tone'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import type { FrameChild } from '@/lib/frame-child'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { useAdultGamification } from './gamification-provider'
-import { FOOTER_ITEMS, isNavItemActive, NAV_ITEMS, type NavItem } from './nav'
+import {
+  FOOTER_ITEMS,
+  isNavItemActive,
+  MOBILE_TABS,
+  NAV_ITEMS,
+  type NavItem,
+  navParaPessoa,
+} from './nav'
 import { unreadLabel } from './recados-badge'
-import { UserMenu } from './user-menu'
+import { PersonAvatar, UserMenu } from './user-menu'
 
 // `prefetch={false}` PROPOSITAL em todos os links (mesmo motivo do kids): rotas `force-dynamic` +
 // ida ao gateway numa réplica ÚNICA. O prefetch automático de todos os links do menu a cada página
@@ -22,15 +33,17 @@ import { UserMenu } from './user-menu'
 
 /** O id do menu lateral (a alça aponta para ele) e a largura dele, que a alça acompanha. */
 export const COMMUNITY_SIDEBAR_ID = 'community-sidebar'
-export const COMMUNITY_SIDEBAR_WIDTH = '14.4rem'
-export const communitySidebarWidth = (lesson: boolean) =>
-  lesson ? 'calc(14.4 * 1.125rem)' : COMMUNITY_SIDEBAR_WIDTH
+// O trilho marinho de 248 px da Mesa da família (15/12/2026). Em px de propósito: a letra-base do
+// Família (18 px) e a da aula (16 px) são diferentes, e o menu é o mesmo nas duas.
+export const COMMUNITY_SIDEBAR_WIDTH = '248px'
+export const communitySidebarWidth = (_lesson: boolean) => COMMUNITY_SIDEBAR_WIDTH
 
 /**
- * O MENU LATERAL do Família (proposta de 03/12/2026), do `lg` para cima: a logo, os cinco destinos
- * com ícone E texto e, no pé, Conta, Ajuda e o cartão da pessoa (foto com o anel da etapa, nome e
- * etapa), que abre o menu do perfil (Recados com os não lidos, oficinas, avatar, espaço 3D e
- * compras). O item da página atual ganha o destaque e o `aria-current`.
+ * O MENU LATERAL do Família (Mesa da família, 15/12/2026), do `lg` para cima: o trilho marinho com
+ * a logo, os cinco destinos (Minha família só com perfil de criança, com o número de decisões em
+ * amarelo), o bloco "Crianças" (cada criança na cor da faixa, com o link para a página dela) e, no
+ * pé, Recados com os não lidos, Ajuda, Conta e o cartão da pessoa, que abre o menu do perfil. O
+ * item da página atual é a pílula branca com a tinta marinho e o `aria-current`.
  *
  * `collapsed` (27/10/2026): nas telas de foco o menu recolhe (a alça mora no `CommunityFrame`). A
  * coluna encolhe até zero enquanto o conteúdo, de largura fixa, desliza junto para fora da tela:
@@ -39,15 +52,25 @@ export const communitySidebarWidth = (lesson: boolean) =>
 export function CommunitySidebar({
   user,
   unread,
+  decisoes = 0,
+  criancas = [],
+  nickname = null,
   collapsed = false,
   lesson = false,
   arquipelagoLiberado = false,
+  temCrianca = true,
 }: {
   user: SessionUserWithAvatar
   unread: number
+  /** As decisões que esperam pela pessoa: o número amarelo em Minha família. */
+  decisoes?: number
+  criancas?: readonly FrameChild[]
+  /** O apelido público, embaixo do nome no cartão da pessoa. */
+  nickname?: string | null
   collapsed?: boolean
   lesson?: boolean
   arquipelagoLiberado?: boolean
+  temCrianca?: boolean
 }) {
   const pathname = usePathname() ?? ''
 
@@ -70,7 +93,7 @@ export function CommunitySidebar({
     >
       <div
         className={cn(
-          'sz-palco flex h-full w-(--sz-menu-width) flex-col gap-1 border-(--linha-escura) border-r bg-(--topo) bg-none px-3 py-5 transition-[translate,opacity] duration-300 ease-in-out motion-reduce:transition-none',
+          'sz-palco flex h-full w-(--sz-menu-width) flex-col gap-1 bg-(--topo) bg-none px-[14px] py-[22px] text-(--texto-claro) transition-[translate,opacity] duration-300 ease-in-out motion-reduce:transition-none',
           collapsed ? '-translate-x-full opacity-0' : 'translate-x-0 opacity-100',
         )}
       >
@@ -78,31 +101,64 @@ export function CommunitySidebar({
           href="/"
           prefetch={false}
           aria-label="Início"
-          className="mb-4 flex items-center rounded-[calc(0.6*var(--sz-community-rem,1rem))] px-3 py-1"
+          className="mx-[10px] mt-1 mb-[22px] flex items-center self-start rounded-[0.6rem]"
         >
-          <SystemLogo
-            system="familia"
-            surface="escuro"
-            priority
-            className="w-[calc(11*var(--sz-community-rem,1rem))]"
-          />
+          <SystemLogo system="familia" surface="escuro" priority className="h-[22px] w-auto" />
         </Link>
-        {/* Só a lista rola numa janela baixa: Conta, Ajuda e o cartão da pessoa ficam no pé. */}
-        <nav aria-label="Principal" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => (
-            <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
-          ))}
-        </nav>
-        <nav aria-label="Conta e ajuda" className="flex shrink-0 flex-col gap-1 pt-3">
+        {/* Só a lista rola numa janela baixa: Recados, Ajuda, Conta e o cartão ficam no pé. */}
+        <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
+          <nav aria-label="Principal" className="flex flex-col gap-1">
+            {navParaPessoa(NAV_ITEMS, temCrianca).map((item) => (
+              <SidebarLink
+                key={item.href}
+                item={item}
+                active={isNavItemActive(item, pathname)}
+                badge={item.href === FAMILIA_ROUTES.minhaFamilia ? decisoes : 0}
+                badgeLabel={decisionsLabel}
+              />
+            ))}
+          </nav>
+          {temCrianca && criancas.length > 0 ? (
+            <nav
+              aria-label="Crianças"
+              className="mx-1 mt-[10px] flex flex-col gap-1 rounded-[14px] bg-(--carta) p-3"
+            >
+              <span className="sz-kicker px-2 pb-1 text-(--texto-claro-2)">Crianças</span>
+              {criancas.map((child) => {
+                const href = childHref(child.id)
+                const active = pathname === href || pathname.startsWith(`${href}/`)
+                return (
+                  <ArquipelagoNavLink
+                    key={child.id}
+                    href={href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(sidebarItemClass(active), 'gap-2.5 px-2 py-1.5')}
+                  >
+                    <ChildAvatar name={child.name} band={child.band} size="sm" />
+                    <span className="min-w-0 flex-1 truncate">{child.name}</span>
+                  </ArquipelagoNavLink>
+                )
+              })}
+            </nav>
+          ) : null}
+        </div>
+        <nav aria-label="Recados, ajuda e conta" className="flex shrink-0 flex-col gap-1 pt-3">
           {FOOTER_ITEMS.map((item) => (
-            <SidebarLink key={item.href} item={item} active={isNavItemActive(item, pathname)} />
+            <SidebarLink
+              key={item.href}
+              item={item}
+              active={isNavItemActive(item, pathname)}
+              badge={item.href === '/recados' ? unread : 0}
+              badgeLabel={unreadLabel}
+            />
           ))}
         </nav>
-        <div className="shrink-0 pt-3">
+        <div className="shrink-0 pt-2">
           <UserMenu
             user={user}
             variant="card"
             unread={unread}
+            nickname={nickname}
             arquipelagoLiberado={arquipelagoLiberado}
           />
         </div>
@@ -111,25 +167,60 @@ export function CommunitySidebar({
   )
 }
 
+/** O que o leitor de tela ouve no item Minha família com decisões esperando. */
+function decisionsLabel(count: number): string {
+  return count === 1
+    ? 'Minha família, 1 decisão esperando por você'
+    : `Minha família, ${count} decisões esperando por você`
+}
+
 function sidebarItemClass(active: boolean) {
   return cn(
-    'flex min-h-[calc(2.8*var(--sz-community-rem,1rem))] items-center gap-3.5 rounded-[calc(0.7*var(--sz-community-rem,1rem))] px-3.5 font-bold text-[calc(0.95*var(--sz-community-rem,1rem))] no-underline transition-colors',
+    'flex min-h-[2.45rem] items-center gap-3 rounded-[12px] px-3 py-[0.6rem] font-bold text-[0.85rem] no-underline transition-colors',
     active
       ? 'bg-(--menu-ativo) text-(--menu-ativo-tinta)'
-      : 'text-(--texto-claro-2) hover:bg-(--carta) hover:text-(--texto-claro)',
+      : 'text-(--texto-claro) hover:bg-(--carta) hover:text-(--menu-ativo)',
   )
 }
 
-function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
+/** O número amarelo: decisões em Minha família, não lidos em Recados. */
+function StarCount({ count, className }: { count: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'inline-grid min-w-[1.2rem] place-items-center rounded-full bg-(--estrela) px-[0.45rem] font-extrabold text-(--parte-conta) text-[0.7rem] leading-[1.35]',
+        className,
+      )}
+    >
+      {count > 9 ? '9+' : count}
+    </span>
+  )
+}
+
+function SidebarLink({
+  item,
+  active,
+  badge = 0,
+  badgeLabel,
+}: {
+  item: NavItem
+  active: boolean
+  /** O número ao lado do nome (decisões ou recados não lidos). */
+  badge?: number
+  badgeLabel?: (count: number) => string
+}) {
   const Icon = item.icon
   return (
     <ArquipelagoNavLink
       href={item.href}
       aria-current={active ? 'page' : undefined}
+      aria-label={badge > 0 && badgeLabel ? badgeLabel(badge) : undefined}
       className={sidebarItemClass(active)}
     >
-      <Icon className="size-6 shrink-0" aria-hidden />
-      {item.label}
+      <Icon className="size-[1.3rem] shrink-0" aria-hidden />
+      <span className="min-w-0 flex-1">{item.label}</span>
+      {badge > 0 ? <StarCount count={badge} className="ml-auto" /> : null}
     </ArquipelagoNavLink>
   )
 }
@@ -156,6 +247,7 @@ export function CommunityTopBar({
 }) {
   const pathname = usePathname() ?? ''
   const recadosActive = pathname === '/recados' || pathname.startsWith('/recados/')
+  const maisActive = pathname === FAMILIA_ROUTES.mais
   const gamification = useAdultGamification()
   if (lesson)
     return (
@@ -167,7 +259,7 @@ export function CommunityTopBar({
             aria-label="Início"
             className="flex shrink-0 items-center"
           >
-            <SystemLogo system="familia" surface="escuro" priority className="w-[150px]" />
+            <SystemLogo system="familia" surface="claro" priority className="w-[150px]" />
           </Link>
         }
       >
@@ -178,7 +270,7 @@ export function CommunityTopBar({
           href="/ajuda"
           prefetch={false}
           aria-label="Como fazer"
-          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-muted hover:text-foreground"
         >
           <CircleHelp className="size-4" aria-hidden />
         </Link>
@@ -186,7 +278,7 @@ export function CommunityTopBar({
           href="/recados"
           prefetch={false}
           aria-label={unreadLabel(unread)}
-          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-white/12 hover:text-white"
+          className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--menu-vidro) text-(--menu-texto) transition-colors hover:bg-muted hover:text-foreground"
         >
           <Mail className="size-5" aria-hidden />
           {unread > 0 ? (
@@ -200,52 +292,94 @@ export function CommunityTopBar({
     )
   return (
     <header
-      className={cn('sticky top-0 z-40 bg-background text-foreground', !compact && 'lg:hidden')}
+      className={cn('sticky top-0 z-40 bg-(--topo) text-(--texto-claro)', !compact && 'lg:hidden')}
     >
-      <div className="flex min-h-[calc(3.4*var(--sz-community-rem,1rem))] items-center justify-between gap-3 px-4">
-        <Link href="/" prefetch={false} aria-label="Início" className="flex shrink-0 items-center">
-          <SystemLogo
-            system="familia"
-            surface="claro"
-            priority
-            className="w-[calc(8.5*var(--sz-community-rem,1rem))]"
-          />
-        </Link>
-        <div className="flex shrink-0 items-center gap-2.5">
-          <Link
-            href="/recados"
-            prefetch={false}
-            aria-current={recadosActive ? 'page' : undefined}
-            aria-label={unreadLabel(unread)}
-            className={cn(
-              'relative inline-flex h-[calc(2.4*var(--sz-community-rem,1rem))] items-center gap-2 rounded-[calc(0.6*var(--sz-community-rem,1rem))] border border-border bg-card px-3 font-bold text-foreground text-[calc(0.9*var(--sz-community-rem,1rem))]',
-              recadosActive && 'shadow-[inset_0_0_0_2px_var(--menu-ativo)]',
-            )}
-          >
-            <Mail className="size-5" aria-hidden />
-            <span className={compact ? 'hidden sm:inline' : 'sr-only'}>Recados</span>
-            {unread > 0 ? (
-              <span
-                aria-hidden
-                className="inline-grid h-[calc(1.3*var(--sz-community-rem,1rem))] min-w-[calc(1.3*var(--sz-community-rem,1rem))] place-items-center rounded-full bg-(--cta) px-1 font-bold text-(--cta-tinta) text-[calc(0.85*var(--sz-community-rem,1rem))]"
+      <div className="flex min-h-[3.9rem] items-center justify-between gap-3 px-4 py-2.5">
+        {maisActive && !compact ? (
+          // Em "Você" a barra vira o título da página com o fechar (prancha MaisCelular).
+          <>
+            <span aria-hidden className="font-black text-(--menu-ativo) text-[1.2rem]">
+              Você
+            </span>
+            <Link
+              href="/"
+              prefetch={false}
+              aria-label="Fechar"
+              className="grid size-[2.45rem] place-items-center rounded-[12px] bg-(--carta) text-(--menu-ativo)"
+            >
+              <X className="size-[1.3rem]" aria-hidden />
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link
+              href="/"
+              prefetch={false}
+              aria-label="Início"
+              className="flex min-w-0 items-center"
+            >
+              <SystemLogo
+                system="familia"
+                surface="escuro"
+                priority
+                className="h-[18px] w-auto max-w-full object-contain"
+              />
+            </Link>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                href="/recados"
+                prefetch={false}
+                aria-current={recadosActive ? 'page' : undefined}
+                aria-label={unreadLabel(unread)}
+                className={cn(
+                  'relative grid size-[2.45rem] place-items-center rounded-[12px] bg-(--carta) text-(--menu-ativo)',
+                  recadosActive && 'shadow-[inset_0_0_0_2px_var(--menu-ativo)]',
+                )}
               >
-                {unread > 9 ? '9+' : unread}
-              </span>
-            ) : null}
-          </Link>
-          <UserMenu user={user} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
-        </div>
+                <Mail className="size-[1.3rem]" aria-hidden />
+                {unread > 0 ? (
+                  <StarCount
+                    count={unread}
+                    className="absolute top-[0.2rem] right-[0.2rem] min-w-[1rem] px-1 text-[0.62rem]"
+                  />
+                ) : null}
+              </Link>
+              {compact ? (
+                <UserMenu user={user} unread={unread} arquipelagoLiberado={arquipelagoLiberado} />
+              ) : (
+                <Link
+                  href={FAMILIA_ROUTES.mais}
+                  prefetch={false}
+                  aria-label="Você: conta, ajuda e mais"
+                  className="grid size-[2.45rem] place-items-center rounded-full"
+                >
+                  <PersonAvatar
+                    user={user}
+                    tone="estrela"
+                    className="size-[1.8rem] text-[0.72rem]"
+                  />
+                </Link>
+              )}
+            </div>
+          </>
+        )}
       </div>
     </header>
   )
 }
 
 /**
- * As ABAS de baixo do celular (abaixo do `lg`): os cinco destinos (Início, Aprender, Comunidade,
- * Criar e Minha), com ícone E texto e 64 px de altura; o botão amarelo de cada tela fica ao alcance
- * do polegar. Conta, Ajuda e o resto moram no menu do perfil, na barra do topo.
+ * As ABAS de baixo do celular (abaixo do `lg`, Mesa da família): claras, com os cinco destinos do
+ * menu lateral (Família só com perfil de criança) e a aba atual numa pílula azul-clara com a tinta
+ * marinho. A aba "Mais" saiu: o avatar da barra do topo abre "Você".
  */
-export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
+export function CommunityTabs({
+  lesson = false,
+  temCrianca = true,
+}: {
+  lesson?: boolean
+  temCrianca?: boolean
+}) {
   const pathname = usePathname() ?? ''
   const navigation = useRef<HTMLElement>(null)
 
@@ -253,25 +387,28 @@ export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
   // da barra do Kids, no member-shell).
   useLessonTabsHeight(navigation)
 
+  const tabs = navParaPessoa(MOBILE_TABS, temCrianca)
   const tabClass = (active: boolean) =>
     cn(
-      lesson
-        ? 'flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 py-1.5 font-bold text-[calc(0.68*var(--sz-community-rem,1rem))] tracking-tight transition-colors'
-        : 'flex min-h-[var(--sz-community-tab-min-height,calc(3.2*var(--sz-community-rem,1rem)))] min-w-0 flex-auto flex-col items-center justify-center gap-0.5 px-1 pt-1.5 pb-2 font-semibold text-[calc(0.74*var(--sz-community-rem,1rem))] leading-tight no-underline',
-      active ? 'text-(--cta)' : 'text-(--legenda-clara) hover:text-(--texto-claro)',
+      'flex min-h-[2.9rem] min-w-0 flex-col items-center justify-center gap-[3px] rounded-[12px] font-extrabold text-[0.667rem] leading-tight no-underline transition-colors',
+      active
+        ? 'bg-(--parte-aprender-suave) text-(--parte-conta)'
+        : 'text-muted-foreground hover:text-foreground',
     )
 
   return (
     <nav
       ref={navigation}
       aria-label="Principal"
+      style={{
+        gridTemplateColumns: `repeat(${tabs.length - 1}, minmax(0, 1fr)) minmax(max-content, 1fr)`,
+      }}
       className={cn(
-        // Larguras pelo nome ("Comunidade" é a mais longa), como nas telas da proposta.
-        'sz-palco fixed inset-x-0 bottom-0 z-40 flex justify-around border-(--linha-escura) border-t bg-(--topo) bg-none px-1 pb-[env(safe-area-inset-bottom)]',
+        'fixed inset-x-0 bottom-0 z-40 grid border-border border-t bg-card px-1 pt-1.5 pb-[calc(0.55rem+env(safe-area-inset-bottom))]',
         lesson ? 'md:hidden' : 'lg:hidden',
       )}
     >
-      {NAV_ITEMS.map((item) => {
+      {tabs.map((item) => {
         const Icon = item.icon
         const current = isNavItemActive(item, pathname)
         return (
@@ -283,8 +420,8 @@ export function CommunityTabs({ lesson = false }: { lesson?: boolean }) {
             aria-label={item.shortLabel ? item.label : undefined}
             className={tabClass(current)}
           >
-            <Icon className="size-6" aria-hidden />
-            <span className="max-w-full truncate px-0.5">{item.shortLabel ?? item.label}</span>
+            <Icon className="size-[1.3rem]" aria-hidden />
+            <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
           </Link>
         )
       })}

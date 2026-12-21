@@ -17,6 +17,7 @@ import {
 } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
+import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createAsset } from '@sistemazero/pinta/assets'
 import {
@@ -558,7 +559,7 @@ test('Molda keeps its native document codec; malformed or future document never 
     ...sceneToJson(
       createLessonSceneDocument({ id: BLOCK, start: { kind: 'empty' }, modelName: 'Casa' }),
     ),
-    formatVersion: 3,
+    formatVersion: MOLDA_MAX_READ_VERSION + 1,
   }
   for (const document of [null, future]) {
     const g = fixture('lesson-molda')
@@ -569,6 +570,34 @@ test('Molda keeps its native document codec; malformed or future document never 
     ).toBe(409)
     expect(g.calls.map((call) => call.operation)).toEqual(['confirm-prepare'])
   }
+})
+
+test('Molda declarado de 2 a 5 confirma (piso do passo publicado); 6 ou abaixo do documento não (17/12/2026)', async () => {
+  for (const format of [2, 3, 4, 5]) {
+    const f = fixture('lesson-molda')
+    f.state.format = format
+    expect(
+      (await f.routes.creationsCommit.POST(f.request('POST', { revision: 2 }), f.context)).status,
+    ).toBe(200)
+  }
+  const acima = fixture('lesson-molda')
+  acima.state.format = MOLDA_MAX_READ_VERSION + 1
+  expect(
+    (await acima.routes.creationsCommit.POST(acima.request('POST', { revision: 2 }), acima.context))
+      .status,
+  ).toBe(409)
+  // O documento (JSON 3) declarado abaixo da geração dele: nunca confirma.
+  const abaixo = fixture('lesson-molda')
+  abaixo.state.document = { ...(abaixo.state.document as object), formatVersion: 3 }
+  abaixo.state.format = 2
+  expect(
+    (
+      await abaixo.routes.creationsCommit.POST(
+        abaixo.request('POST', { revision: 2 }),
+        abaixo.context,
+      )
+    ).status,
+  ).toBe(409)
 })
 
 test('uncertain or denied confirmation never releases bytes or reports saved', async () => {

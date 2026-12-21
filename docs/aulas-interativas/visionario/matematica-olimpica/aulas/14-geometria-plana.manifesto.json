@@ -29,45 +29,187 @@
       "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 6."
     },
     {
-      "key": "video-14-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 5,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Quantos triângulos saem de um canto do pentágono?",
+                    "opcoes": ["5, um por lado", "Menos de 5"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "De qualquer canto, as diagonais ficam dentro do polígono.",
+                    "casos": ["Triângulo", "Pentágono regular", "Seta: um canto para dentro"],
+                    "pergunta": "Para a afirmação valer, como precisa ser o polígono?",
+                    "condicoes": [
+                      "Com um número par de lados.",
+                      "Sem nenhum canto para dentro (convexo).",
+                      "Desenhado bem grande."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 são as diagonais. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são os lados. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 540,
+                      "erros": [
+                        {
+                          "valor": 900,
+                          "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
+                        }
+                      ],
+                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                    }
+                  ],
+                  "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "O triângulo não tem diagonal: nem testa a afirmação.",
+                      "Do canto amarelo, as 2 diagonais ficam dentro. Este caso só confirma.",
+                      "Na seta, a diagonal entre as duas pontas de trás passa por fora. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "A seta tem 4 lados, par, e a diagonal sai para fora.",
+                      "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                      "Ampliar a seta não adianta: a diagonal continua por fora."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 6,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
+                    "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Num hexágono, cada ângulo interno mede 120°.",
+                    "casos": ["Hexágono regular", "Hexágono em forma de L", "Pentágono regular"],
+                    "pergunta": "Quando cada ângulo mede mesmo 120°?",
+                    "condicoes": [
+                      "Quando a soma dá 720°.",
+                      "Quando o hexágono tem 6 cantos.",
+                      "Quando os 6 ângulos são iguais entre si."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 720,
+                      "erros": [
+                        {
+                          "valor": 1080,
+                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                        },
+                        {
+                          "valor": 540,
+                          "fala": "540 é do pentágono."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "3 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 4 triângulos de 180°: 720°.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Os 6 ângulos são iguais: 720 ÷ 6 = 120°. Este caso só confirma.",
+                      "O L tem cantos de 90° e um de 270°: soma 720, mas nenhum mede 120°. A afirmação cai!",
+                      "O pentágono tem 5 lados: nem testa a afirmação sobre o hexágono."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "O L soma 720° e tem cantos de 90° e de 270°.",
+                      "O L tem 6 cantos e nenhum deles mede 120°.",
+                      "Isso! 4 triângulos de 180°: 720°."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "724.0"
-              },
-              {
-                "id": "b",
-                "label": "720.0"
-              },
-              {
-                "id": "c",
-                "label": "721.0"
-              },
-              {
-                "id": "d",
-                "label": "722.0"
-              },
-              {
-                "id": "e",
-                "label": "723.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "De um vértice, dividimos em 4 triângulos: 720°."
-          }
-        ]
-      }
+      "key": "video-14-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 14-geometria-plana.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +298,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
@@ -168,20 +324,7 @@
         "version": 1,
         "blockIds": ["video-14-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

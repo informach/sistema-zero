@@ -61,6 +61,36 @@ describe('área da criança: o relógio e o limite', () => {
     }
   })
 
+  test.each([
+    true,
+    false,
+  ])('pausa só uma vez ao sair e retoma ao voltar (pagehide primeiro=%s)', async (first) => {
+    const calls = serve(() => Response.json(STATUS))
+    render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+    const hide = () => window.dispatchEvent(new Event('pagehide'))
+    const visible = (value: string) =>
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value })
+    try {
+      await act(async () => {
+        if (first) hide()
+        visible('hidden')
+        document.dispatchEvent(new Event('visibilitychange'))
+        if (!first) hide()
+        visible('visible')
+        if (!first) document.dispatchEvent(new Event('visibilitychange'))
+        window.dispatchEvent(new Event('pageshow'))
+        if (first) document.dispatchEvent(new Event('visibilitychange'))
+      })
+      expect(calls.map((c) => JSON.parse(String(c.init?.body)).action)).toEqual([
+        'beat',
+        'pause',
+        'beat',
+      ])
+    } finally {
+      visible('visible')
+    }
+  })
+
   test('abre já fechada quando o limite do dia chegou', () => {
     serve(() => Response.json({ ...STATUS, remainingSeconds: 0, blocked: true }))
     render(
@@ -129,4 +159,23 @@ describe('área da criança: o relógio e o limite', () => {
     await waitFor(() => expect(calls.length).toBeGreaterThan(0))
     expect(screen.queryByRole('alertdialog') === null).toBe(true)
   })
+})
+
+test('resposta antiga não reabre a área depois da confirmação do limite', async () => {
+  const first = Promise.withResolvers<Response>()
+  let calls = 0
+  serve(() =>
+    ++calls === 1
+      ? first.promise
+      : Response.json({ ...STATUS, remainingSeconds: 0, blocked: true }),
+  )
+  render(<UsageGuard initial={STATUS} profileId={PERFIL} />)
+  await act(async () => {
+    window.dispatchEvent(new Event('pagehide'))
+    window.dispatchEvent(new Event('pageshow'))
+  })
+  await screen.findByRole('alertdialog')
+  await act(async () => first.resolve(Response.json(STATUS)))
+  expect(screen.queryByRole('alertdialog') !== null).toBe(true)
+  expect(calls).toBe(4)
 })

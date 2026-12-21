@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-inventor-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-inventor-basico",
     "title": "Matemática · Inventor · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.angulos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 50",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 18 · Cortes e ângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -206,7 +206,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.angulos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 51",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -229,7 +229,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 18 · Cortes e ângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -398,7 +398,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.angulos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 52",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -421,7 +421,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 18 · Cortes e ângulos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -590,7 +590,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.circulo.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 53",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -613,7 +613,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 19 · Círculos e eixos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -772,7 +772,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.circulo.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 54",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -795,7 +795,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 19 · Círculos e eixos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -954,7 +954,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.circulo.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 55",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -977,7 +977,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 19 · Círculos e eixos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1136,7 +1136,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.circulo.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 56",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -1159,7 +1159,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 19 · Círculos e eixos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1318,7 +1318,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.coordenadas.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 57",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -1341,7 +1341,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 15 · Pontos no plano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1519,7 +1519,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.coordenadas.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 58",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -1542,7 +1542,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 15 · Pontos no plano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1720,7 +1720,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.coordenadas.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 59",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -1743,7 +1743,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 15 · Pontos no plano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1921,7 +1921,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.coordenadas.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 60",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -1944,7 +1944,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 15 · Pontos no plano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2122,7 +2122,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.contagem.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 61",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2145,7 +2145,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 5 · Pares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2451,7 +2451,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.contagem.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 62",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2474,7 +2474,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 5 · Pares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2860,7 +2860,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.contagem.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 63",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -2883,7 +2883,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 5 · Pares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3173,7 +3173,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.contagem.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 64",
         "description": "Resolver, conferir e explicar uma relação de contagem.",
@@ -3196,7 +3196,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 5 · Pares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3406,7 +3406,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.caminhos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 65",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3429,7 +3429,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 16 · Rotas e giros. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3559,7 +3559,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.caminhos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 66",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3582,7 +3582,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 16 · Rotas e giros. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3712,7 +3712,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.caminhos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 67",
         "description": "Resolver, conferir e explicar uma relação de caminhos.",
@@ -3735,7 +3735,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 16 · Rotas e giros. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3865,7 +3865,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.probabilidade.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 68",
         "description": "Resolver, conferir e explicar uma relação de probabilidade.",
@@ -3888,7 +3888,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 22 · Dentro da urna. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4018,7 +4018,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.probabilidade.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 69",
         "description": "Resolver, conferir e explicar uma relação de probabilidade.",
@@ -4041,7 +4041,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 22 · Dentro da urna. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4171,7 +4171,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.probabilidade.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 70",
         "description": "Resolver, conferir e explicar uma relação de probabilidade.",
@@ -4194,7 +4194,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 22 · Dentro da urna. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4324,7 +4324,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.probabilidade.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 71",
         "description": "Resolver, conferir e explicar uma relação de probabilidade.",
@@ -4347,7 +4347,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 22 · Dentro da urna. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4477,7 +4477,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.invariante.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 72",
         "description": "Resolver, conferir e explicar uma relação de invariante.",
@@ -4500,7 +4500,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 8 · O que sobra?. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4629,7 +4629,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.logica.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 73",
         "description": "Resolver, conferir e explicar uma relação de logica.",
@@ -4652,7 +4652,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 14 · Pistas e conclusões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4781,7 +4781,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.dados.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 74",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -4804,7 +4804,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 23 · Dados e amostras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4934,7 +4934,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.dados.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 75",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -4957,7 +4957,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 23 · Dados e amostras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5087,7 +5087,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.dados.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 76",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -5110,7 +5110,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 23 · Dados e amostras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5240,7 +5240,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.dados.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 77",
         "description": "Resolver, conferir e explicar uma relação de dados.",
@@ -5263,7 +5263,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 23 · Dados e amostras. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5393,7 +5393,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.trocas-posicionais.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 78",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5416,7 +5416,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 6 · Casas e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5546,7 +5546,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.trocas-posicionais.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 79",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5569,7 +5569,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 6 · Casas e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5699,7 +5699,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.trocas-posicionais.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 80",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5722,7 +5722,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 6 · Casas e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5852,7 +5852,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.trocas-posicionais.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 81",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -5875,7 +5875,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 6 · Casas e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6005,7 +6005,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.multiplicar-decompor.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 82",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -6028,7 +6028,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 7 · Dividir e decompor. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6158,7 +6158,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.multiplicar-decompor.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 83",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -6181,7 +6181,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 7 · Dividir e decompor. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6311,7 +6311,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.multiplicar-decompor.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 84",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -6334,7 +6334,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor · 7 · Dividir e decompor. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { InstantSchema } from '@sistemazero/core/contracts'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { LearningOwnReadReceiptSchema } from '@sistemazero/core/learning-identity'
@@ -35,6 +36,9 @@ const OwnCertificateSchema = z.object({
   issuedAt: InstantSchema,
   revokedAt: InstantSchema.nullable(),
   workloadHours: z.number().int().min(1).max(200).nullable().optional(),
+  // Quem apresenta e as aulas no ar (Mesa da família, lote 4): só a lista do adulto traz.
+  presenterName: z.string().min(1).max(MAX_COURSE_PRESENTER_NAME_LENGTH).nullable().optional(),
+  lessonCount: z.number().int().min(0).max(100_000).nullable().optional(),
 })
 const OwnCertificateListSchema = z.object({
   certificates: z.array(OwnCertificateSchema).max(100),

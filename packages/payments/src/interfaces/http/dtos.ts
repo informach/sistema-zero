@@ -213,4 +213,16 @@ export const AdminIdParam = t.Object({
 export const MyPaymentsQuery = t.Object({
   limit: ADMIN_LIMIT,
   offset: ADMIN_OFFSET,
+  /**
+   * Mesa da família, lote 6: só um tipo (`paymentKindOf`). União de literais, sem default (o
+   * `t.UnionEnum` injetaria o primeiro valor num filtro opcional).
+   */
+  kind: t.Optional(
+    t.Union([
+      t.Literal('subscription'),
+      t.Literal('course'),
+      t.Literal('library'),
+      t.Literal('one_time'),
+    ]),
+  ),
 })

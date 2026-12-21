@@ -1608,7 +1608,8 @@
         "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-17.manifesto.json",
         "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-18.manifesto.json",
         "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-19.manifesto.json",
-        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-20.manifesto.json"
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/aula-20.manifesto.json",
+        "docs/aulas-interativas/pais/educacao-financeira/nativo/simulado-final-formacao.manifesto.json"
       ],
       "videoParts": [
         {
@@ -1962,7 +1963,8 @@
         "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-17.manifesto.json",
         "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-18.manifesto.json",
         "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-19.manifesto.json",
-        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-20.manifesto.json"
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/aula-20.manifesto.json",
+        "docs/aulas-interativas/educadores/educacao-financeira/nativo/simulado-final-formacao.manifesto.json"
       ],
       "videoParts": [
         {
@@ -2294,27 +2296,27 @@
       "profile": "faisca",
       "tier": "basico",
       "slug": "educacao-financeira-faisca-basico",
-      "activities": 16,
+      "activities": 9,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-jogos-03.biblioteca.json"
       ]
     },
     {
       "profile": "faisca",
       "tier": "intermediario",
       "slug": "educacao-financeira-faisca-intermediario",
-      "activities": 16,
+      "activities": 17,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
       "profile": "faisca",
       "tier": "avancado",
       "slug": "educacao-financeira-faisca-avancado",
-      "activities": 16,
+      "activities": 17,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2333,8 +2335,7 @@
       "slug": "educacao-financeira-explorador-basico",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2343,8 +2344,7 @@
       "slug": "educacao-financeira-explorador-intermediario",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2353,8 +2353,7 @@
       "slug": "educacao-financeira-explorador-avancado",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2373,8 +2372,7 @@
       "slug": "educacao-financeira-construtor-basico",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2383,8 +2381,7 @@
       "slug": "educacao-financeira-construtor-intermediario",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2393,8 +2390,7 @@
       "slug": "educacao-financeira-construtor-avancado",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2413,8 +2409,7 @@
       "slug": "educacao-financeira-inventor-basico",
       "activities": 46,
       "files": [
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2423,8 +2418,7 @@
       "slug": "educacao-financeira-inventor-intermediario",
       "activities": 46,
       "files": [
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2433,8 +2427,7 @@
       "slug": "educacao-financeira-inventor-avancado",
       "activities": 46,
       "files": [
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2453,8 +2446,7 @@
       "slug": "educacao-financeira-arquiteto-basico",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2463,8 +2455,7 @@
       "slug": "educacao-financeira-arquiteto-intermediario",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2473,8 +2464,7 @@
       "slug": "educacao-financeira-arquiteto-avancado",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2493,8 +2483,7 @@
       "slug": "educacao-financeira-visionario-basico",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2503,8 +2492,7 @@
       "slug": "educacao-financeira-visionario-intermediario",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2513,8 +2501,7 @@
       "slug": "educacao-financeira-visionario-avancado",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avancado-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2533,8 +2520,7 @@
       "slug": "educacao-financeira-realizador-basico",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2543,8 +2529,7 @@
       "slug": "educacao-financeira-realizador-intermediario",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2553,8 +2538,7 @@
       "slug": "educacao-financeira-realizador-avancado",
       "activities": 48,
       "files": [
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avancado-parte-01.biblioteca.json",
-        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avancado-parte-02.biblioteca.json"
+        "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avancado-jogos-03.biblioteca.json"
       ]
     },
     {

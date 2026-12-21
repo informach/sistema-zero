@@ -1,0 +1,2 @@
+ALTER TABLE "members"."mural_requests" DROP CONSTRAINT "mural_requests_refusal_check";--> statement-breakpoint
+ALTER TABLE "members"."mural_requests" ADD CONSTRAINT "mural_requests_refusal_check" CHECK (("members"."mural_requests"."refusal_note" is null or ("members"."mural_requests"."status" in ('aprovado', 'recusado', 'publicado') and char_length("members"."mural_requests"."refusal_note") between 1 and 140)));

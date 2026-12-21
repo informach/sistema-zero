@@ -5,10 +5,12 @@ export const studyDurationSchema = z.union([
   z.literal(7),
   z.literal(30),
   z.literal(90),
+  z.literal(365),
 ])
 export const studyProfileSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
+  pinRequired: z.boolean().optional(),
   available: z.boolean(),
   expiresAt: z.string().nullable(),
   revoked: z.boolean(),
@@ -21,6 +23,7 @@ export const studyGrantSchema = z.object({
   profileId: z.string().uuid(),
   label: z.string(),
   expiresAt: z.string(),
+  continuous: z.boolean().optional(),
   revokedAt: z.string().nullable(),
   lastUsedAt: z.string().nullable(),
   isCurrentDevice: z.boolean().optional(),
@@ -47,12 +50,13 @@ export const STUDY_DURATIONS: { value: StudyDuration; label: string }[] = [
   { value: 7, label: '7 dias' },
   { value: 30, label: '30 dias' },
   { value: 90, label: '90 dias' },
+  { value: 365, label: 'Até eu remover o acesso' },
 ]
 
 // Origem fictícia só para RESOLVER o destino; nunca sai daqui.
 const DESTINATION_BASE = 'https://destino.sistemazero.invalid'
 const STUDY_DESTINATION =
-  /^\/(?:cursos|oficinas|como-fazer|criar|clube-dos-criadores|estudio|pensa|pinta|molda)(?:\/|$)/
+  /^\/(?:cursos|trilhas|atividades|bibliotecas|oficinas|como-fazer|criar|clube-dos-criadores|estudio|pensa|pinta|molda)(?:\/|$)/
 
 /**
  * Destino depois de entrar como aluno: só páginas de estudo, nunca URL externa, API ou a
@@ -61,8 +65,8 @@ const STUDY_DESTINATION =
  * A regra vale para o caminho já normalizado, e a origem precisa continuar a fictícia
  * (`//outro-site`, `/\outro-site` e esquemas mudam a origem e são recusados).
  */
-export function safeStudyDestination(value: string | null): string {
-  if (!value?.startsWith('/') || /[\\\r\n\t]/.test(value)) return '/'
+export function safeStudyDestination(value: unknown): string {
+  if (typeof value !== 'string' || !value.startsWith('/') || /[\\\r\n\t]/.test(value)) return '/'
   let url: URL
   try {
     url = new URL(value, DESTINATION_BASE)
@@ -72,6 +76,13 @@ export function safeStudyDestination(value: string | null): string {
   if (url.origin !== DESTINATION_BASE) return '/'
   // Barra ou ponto codificado num segmento muda de sentido conforme quem decodifica.
   if (/%2f|%5c|%2e/i.test(url.pathname)) return '/'
+  // A lista de certificados e os recados da criança também podem ser abertos por link.
+  if (
+    url.pathname === '/certificados' ||
+    url.pathname === '/recados' ||
+    /^\/recados\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.pathname)
+  )
+    return url.pathname
   if (!STUDY_DESTINATION.test(url.pathname)) return '/'
   return `${url.pathname}${url.search}${url.hash}`
 }
@@ -80,7 +91,7 @@ export function safeStudyDestination(value: string | null): string {
  * Destino de estudo pedido num link (uma aula, o Estúdio...), ou `null` quando o link não pede um
  * destino próprio. As áreas dos pais dos dois apps leem daqui o `?aluno=` que orienta a troca segura.
  */
-export function requestedStudyDestination(value: string | null | undefined): string | null {
+export function requestedStudyDestination(value: unknown): string | null {
   const destination = safeStudyDestination(value ?? null)
   return destination === '/' ? null : destination
 }

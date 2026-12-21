@@ -1,3 +1,4 @@
+export { PensaAdultApp } from './board/adulto/PensaAdultApp'
 export { PensaBoardApp } from './board/PensaBoardApp'
 export { PensaHostChromeProvider, usePensaHostChrome } from './components/hostChrome'
 export { PensaApp } from './components/PensaApp'
@@ -6,7 +7,10 @@ export type {
   PensaHostChrome,
   PensaHostChromeBack,
   PensaHostChromeMenu,
+  PensaIdeaMarks,
   PensaMascotPose,
+  PensaPintaDrawing,
+  PensaPintaDrawings,
   PensaTransport,
 } from './core/types'
 export { PensaApiError } from './core/types'

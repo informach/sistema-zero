@@ -1,0 +1,3022 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-b",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-canguru-b",
+    "title": "Avaliação reservada · Canguru B · 7º–8º anos",
+    "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-b",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Canguru B · 7º–8º anos",
+        "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24",
+              "questao-25",
+              "questao-26",
+              "questao-27",
+              "questao-28",
+              "questao-29",
+              "questao-30"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Frações e decimais na reta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Porcentagem de porcentagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Razão entre duas partes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Potências de mesma base.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Ângulos entre paralelas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Área no plano cartesiano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Média com frequências.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Quantidade de divisores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Equação de 1º grau.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Volume e capacidade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Sistema pela tabela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Proporção inversa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Área por decomposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Comprimento da circunferência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Contagem com restrição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Chance numa tabela de dupla entrada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Dois conjuntos no diagrama.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Ciclos no calendário.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Divisibilidade por 4 e por 9.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Função dada por uma tabela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Dedução em cadeia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Padrão com expressão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Procurar o maior com tabela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-25",
+            "statement": "Questão 25: Vistas de uma construção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-26",
+            "statement": "Questão 26: Códigos com repetição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-27",
+            "statement": "Questão 27: Diagonais de um polígono.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-28",
+            "statement": "Questão 28: Teorema de Pitágoras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-29",
+            "statement": "Questão 29: O que não muda.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-30",
+            "statement": "Questão 30: Contraexemplo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 30 questões, em 3 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, e a meta de tempo por trecho. Risque as alternativas que descartar e diga como conferiu cada resposta, ou deixe para verificar na segunda volta. A correção aparece depois de entregar. A prova de verdade tem 100 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru B · 7º–8º anos",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na reta, as marcas estão à mesma distância umas das outras, e o 0 e o 1 estão escritos nela. Que número fica no ponto P?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2,25"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1,8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0,9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2,75"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou as 5 marcas do 0 ao 1. O que divide o 1 são os 4 espaços entre elas.",
+                        "c": "Supôs que cada espaço vale 0,1. Do 0 ao 1 há 4 espaços, então cada um vale 0,25.",
+                        "d": "Contou os espaços a partir da primeira marca do desenho. A contagem começa no 0.",
+                        "e": "9 é quantos espaços há do 0 ao P, não o número que fica em P."
+                      },
+                      "explanation": "Conte os espaços, não as marcas: do 0 ao 1 há 4 espaços, então cada espaço vale 1/4 = 0,25. Do 0 ao P há 9 espaços: 9 × 0,25 = 2,25. Confira: o 2 fica 8 espaços depois do 0, e o P, um espaço depois do 2.",
+                      "errorKindByChoiceId": {
+                        "b": "cases",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "P = 9 × 1/4 = 9/4 = 2,25"
+                      },
+                      "variation": {
+                        "prompt": "E se o 1 estivesse 5 espaços depois do 0?",
+                        "answer": "P valeria 9/5 = 1,8: cada espaço passaria a valer 1/5."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A reta com o 0, o 1 e o P",
+                      "description": "Uma reta com 13 marcas à mesma distância. O 0 está na 3ª marca e o 1 na 7ª, quatro espaços depois. O ponto P está na 12ª marca, nove espaços depois do 0.",
+                      "desenho": "arb-reta",
+                      "valores": {
+                        "marcas": 13,
+                        "zero": 2,
+                        "um": 6,
+                        "ponto": 11
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-26",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escola tem 800 alunos, e 45% deles são meninas. Das meninas, 30% jogam vôlei. Quantas meninas da escola jogam vôlei?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "360"
+                        },
+                        {
+                          "id": "b",
+                          "label": "108"
+                        },
+                        {
+                          "id": "c",
+                          "label": "240"
+                        },
+                        {
+                          "id": "d",
+                          "label": "600"
+                        },
+                        {
+                          "id": "e",
+                          "label": "120"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "360 são todas as meninas. Falta pegar 30% delas.",
+                        "c": "240 é 30% da escola inteira. Os 30% são só das meninas.",
+                        "d": "Somou 45% e 30%. Porcentagem de uma parte não se soma à porcentagem do todo.",
+                        "e": "Fez 45% − 30% = 15% da escola. Os 30% são calculados sobre as meninas."
+                      },
+                      "explanation": "Vá por partes. 10% de 800 é 80, então 45% são 4,5 × 80 = 360 meninas. 10% de 360 é 36, então 30% delas são 3 × 36 = 108.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "0,30 × 0,45 × 800 = 0,135 × 800 = 108 (são 13,5% da escola)"
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 30% dos meninos?",
+                        "answer": "132: os meninos são 800 − 360 = 440, e 30% de 440 é 132."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A escola e as meninas em barras",
+                      "description": "Duas barras. A de cima é a escola, 800 alunos: 45% são meninas e o resto, meninos. A de baixo é só a parte das meninas: 30% jogam vôlei.",
+                      "desenho": "arb-barras",
+                      "valores": {
+                        "barra1": "escola: 800 alunos",
+                        "p1": 45,
+                        "rotulos1": ["meninas", "meninos"],
+                        "barra2": "embaixo: só as meninas",
+                        "p2": 30,
+                        "rotulos2": ["vôlei", "outras"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-11",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num clube, a razão entre meninos e meninas é 3 : 5, e há 12 meninas a mais que meninos. Quantas pessoas há no clube?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "96"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48"
+                        },
+                        {
+                          "id": "d",
+                          "label": "30"
+                        },
+                        {
+                          "id": "e",
+                          "label": "20"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "18 são só os meninos. A pergunta é sobre o clube todo.",
+                        "b": "Usou o 12 como uma parte. Os 12 a mais são 2 partes.",
+                        "d": "30 são só as meninas. Faltam os meninos.",
+                        "e": "Somou 3, 5 e 12. A razão diz partes, não pessoas."
+                      },
+                      "explanation": "Desenhe: 3 quadrados para os meninos e 5 para as meninas. A diferença são 2 quadrados, que valem 12 pessoas: cada quadrado vale 6. Ao todo são 8 quadrados: 8 × 6 = 48. Confira: 18 meninos e 30 meninas, 12 a mais.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "meninos 3k e meninas 5k: 5k − 3k = 12 → k = 6; total 8k = 48"
+                      },
+                      "variation": {
+                        "prompt": "E se a razão fosse 3 : 7, com as mesmas 12 meninas a mais?",
+                        "answer": "30: a diferença são 4 partes, cada uma vale 3, e o clube tem 10 partes."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Meninos e meninas em partes iguais",
+                      "description": "Uma fileira de 3 quadrados iguais para os meninos e outra de 5 para as meninas. Os 2 quadrados que as meninas têm a mais estão marcados: 12 a mais.",
+                      "desenho": "arb-razao",
+                      "valores": {
+                        "a": 3,
+                        "b": 5,
+                        "nomes": ["meninos", "meninas"],
+                        "diferenca": "12 a mais"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-12",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a metade de 4¹⁰?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4⁵"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2²⁰"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2¹¹"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2¹⁹"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4⁹"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu o expoente por 2. 4⁵ multiplicado por ele mesmo dá 4¹⁰: é muito menos que a metade.",
+                        "b": "2²⁰ é o próprio 4¹⁰, escrito na base 2. Falta tirar a metade.",
+                        "c": "Escreveu (2²)¹⁰ como 2¹². Potência de potência multiplica os expoentes: 2²⁰.",
+                        "e": "Tirar 1 do expoente de 4 divide por 4, não por 2."
+                      },
+                      "explanation": "Teste com um expoente pequeno: a metade de 4² = 16 é 8 = 2³. Agora escreva tudo na base 2: 4 = 2², então os dez fatores 4 viram vinte fatores 2, e 4¹⁰ = 2²⁰. Tirar a metade tira um fator 2: 2¹⁹.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "4¹⁰ ÷ 2 = (2²)¹⁰ ÷ 2 = 2²⁰ ÷ 2¹ = 2¹⁹"
+                      },
+                      "variation": {
+                        "prompt": "E a metade de 8¹⁰?",
+                        "answer": "2²⁹: 8¹⁰ = (2³)¹⁰ = 2³⁰, e a metade tira um fator 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A metade de 4¹⁰",
+                      "description": "Uma barra com 4¹⁰, que é o 4 multiplicado 10 vezes, partida em duas metades iguais, cada uma com um ponto de interrogação.",
+                      "desenho": "arb-metade",
+                      "valores": {
+                        "numero": "4¹⁰",
+                        "nota": "4¹⁰ = 4 × 4 × … × 4 (10 fatores)"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-23",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As retas r e s são paralelas. Os ângulos marcados medem 40° e 65°. Quanto mede o ângulo x, no bico entre elas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "25°"
+                        },
+                        {
+                          "id": "b",
+                          "label": "75°"
+                        },
+                        {
+                          "id": "c",
+                          "label": "255°"
+                        },
+                        {
+                          "id": "d",
+                          "label": "115°"
+                        },
+                        {
+                          "id": "e",
+                          "label": "105°"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Subtraiu 65° − 40°. Os dois pedaços do bico se somam.",
+                        "b": "Tratou os três ângulos como os de um triângulo, somando 180°. Não há triângulo ali.",
+                        "c": "255° é o ângulo do lado de fora do bico. O x é o de dentro.",
+                        "d": "Usou o ângulo ao lado do 65°, que completa 180°. O x junta os dois ângulos marcados."
+                      },
+                      "explanation": "Trace pelo bico uma terceira reta paralela a r e s. Ela parte o x em dois pedaços. O de cima forma com r um par de ângulos alternos: 40°. O de baixo, com s: 65°. Então x = 40° + 65° = 105°.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo triângulo",
+                        "text": "Prolongue o lado de cima do bico até cortar s. Ali ele faz 40° com s (alternos com r). No triângulo que se forma, x é ângulo externo: vale a soma dos dois internos que não encostam nele, 40° + 65° = 105°."
+                      },
+                      "variation": {
+                        "prompt": "E se os ângulos marcados fossem 30° e 80°?",
+                        "answer": "110°: o bico continua sendo a soma, 30° + 80°."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O bico entre duas paralelas",
+                      "description": "Duas retas paralelas na horizontal, r em cima e s embaixo. Entre elas, uma linha em bico: sai de r, desce até um ponto entre as retas e volta até s. Ela faz 40° com r e 65° com s; no bico, o ângulo x.",
+                      "desenho": "arb-bico",
+                      "valores": {
+                        "a": 40,
+                        "b": 65
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-31",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No plano cartesiano, os pontos A(−3, 1), B(5, 1) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "40"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24"
+                        },
+                        {
+                          "id": "e",
+                          "label": "27,5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Fez base vezes altura e não dividiu por 2. Isso é o retângulo em volta.",
+                        "c": "Usou a base 5 − 3 = 2. De −3 a 5 são 8 unidades.",
+                        "d": "Usou a altura 6, o y de C. A base está em y = 1: a altura é 5.",
+                        "e": "Do retângulo de 40, tirou só um dos dois triângulos que sobram."
+                      },
+                      "explanation": "Desenhe os pontos. A e B estão na mesma altura, y = 1: a base vai de −3 a 5, são 8 unidades. C está em y = 6, 5 acima da base: a altura é 5. Área = 8 × 5 ÷ 2 = 20.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelo retângulo em volta",
+                        "text": "O retângulo de x = −3 a 5 e de y = 1 a 6 tem 8 × 5 = 40. Fora do triângulo sobram dois triângulos: 5 × 5 ÷ 2 = 12,5 e 3 × 5 ÷ 2 = 7,5. 40 − 12,5 − 7,5 = 20."
+                      },
+                      "variation": {
+                        "prompt": "E se C fosse para (−1, 6)?",
+                        "answer": "A área continua 20: a base e a altura não mudam."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O triângulo ABC no plano",
+                      "description": "Um plano cartesiano com malha, x de −4 a 6 e y de −1 a 7. Os pontos A(−3, 1), B(5, 1) e C(2, 6) ligados formando um triângulo.",
+                      "desenho": "arb-plano",
+                      "valores": {
+                        "x": [-4, 6],
+                        "y": [-1, 7],
+                        "pontos": [[-3, 1], [5, 1], [2, 6]],
+                        "nomes": ["A", "B", "C"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-14",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico mostra em quantos jogos o time fez 0, 1, 2, 3 e 4 gols. Qual é a média de gols por jogo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1,8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3,6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "1 gol é a moda, o que mais aparece. A pergunta é a média.",
+                        "c": "Fez a média de 0, 1, 2, 3 e 4 sem olhar quantos jogos cada um teve.",
+                        "d": "Dividiu os 18 gols pelas 5 colunas. São 10 jogos.",
+                        "e": "18 é o total de gols. Falta repartir pelos 10 jogos."
+                      },
+                      "explanation": "Leia cada coluna como uma conta: 1 jogo com 0 gols, 4 jogos com 1 gol (4 gols), 2 com 2 (4 gols), 2 com 3 (6 gols) e 1 com 4 (4 gols). São 10 jogos e 18 gols. Média: 18 ÷ 10 = 1,8.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "comparando com 2",
+                        "text": "Veja quanto cada jogo fica acima ou abaixo de 2 gols: o de 0 fica 2 abaixo, os quatro de 1 ficam 4 abaixo, os de 3 ficam 2 acima e o de 4, 2 acima. Sobram 2 abaixo em 10 jogos: 2 − 0,2 = 1,8."
+                      },
+                      "variation": {
+                        "prompt": "E se o time fizesse mais um jogo, com 4 gols?",
+                        "answer": "A média subiria para 2: 22 gols em 11 jogos."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os jogos pelo número de gols",
+                      "description": "Um gráfico de colunas. Na horizontal, os gols de um jogo: 0, 1, 2, 3 e 4. Na vertical, o número de jogos: 1 jogo com 0 gols, 4 jogos com 1 gol, 2 com 2, 2 com 3 e 1 com 4.",
+                      "desenho": "arb-colunas",
+                      "valores": {
+                        "numeros": [1, 4, 2, 2, 1],
+                        "rotulos": ["0", "1", "2", "3", "4"],
+                        "eixoX": "gols no jogo",
+                        "eixoY": "jogos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-25",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos divisores positivos tem o número 144?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Multiplicou os expoentes de 2⁴ × 3², 4 × 2. Cada expoente pode ir de 0 até ele: 5 e 3 escolhas.",
+                        "b": "Somou os expoentes, 4 + 2. Os divisores combinam as escolhas: 5 × 3.",
+                        "d": "Contou o 12 duas vezes, no par 12 × 12.",
+                        "e": "2 e 3 são só os divisores primos."
+                      },
+                      "explanation": "Liste em pares que dão 144: 1 × 144, 2 × 72, 3 × 48, 4 × 36, 6 × 24, 8 × 18, 9 × 16 e 12 × 12. São 7 pares de números diferentes, 14 divisores, mais o 12, que faz par com ele mesmo: 15.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "144 = 2⁴ × 3²: cada divisor tem de 0 a 4 fatores 2 (5 jeitos) e de 0 a 2 fatores 3 (3 jeitos): 5 × 3 = 15"
+                      },
+                      "variation": {
+                        "prompt": "E o número 72?",
+                        "answer": "12 divisores: 72 = 2³ × 3², e 4 × 3 = 12."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A árvore de fatores de 144",
+                      "description": "Uma árvore: o 144 se abre em 12 e 12, e cada 12 se abre em 3 e 4.",
+                      "desenho": "arb-fatores",
+                      "valores": {
+                        "raiz": 144,
+                        "filhos": [12, 12],
+                        "netos": [3, 4, 3, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-07",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os ângulos de um triângulo medem x, 2x e x + 20°. Quanto mede o maior ângulo desse triângulo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "40°"
+                        },
+                        {
+                          "id": "b",
+                          "label": "60°"
+                        },
+                        {
+                          "id": "c",
+                          "label": "90°"
+                        },
+                        {
+                          "id": "d",
+                          "label": "80°"
+                        },
+                        {
+                          "id": "e",
+                          "label": "100°"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "40° é o x. O maior ângulo é o 2x.",
+                        "b": "60° é o x + 20°, mas não é o maior.",
+                        "c": "Esqueceu os 20°: fez 4x = 180°.",
+                        "e": "Passou os 20° somando: fez 4x = 200°. Eles passam para o outro lado tirando."
+                      },
+                      "explanation": "Teste um valor: com x = 30°, os ângulos seriam 30°, 60° e 50°, soma 140°. Faltam 40°, e cada grau a mais no x põe 4° na soma: o x sobe 10°. Com x = 40°: 40°, 80° e 60°, soma 180°. O maior é 2x = 80°.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "x + 2x + x + 20 = 180 → 4x = 160 → x = 40; o maior é 2x = 80°"
+                      },
+                      "variation": {
+                        "prompt": "E se os ângulos fossem x, 3x e x + 30°?",
+                        "answer": "90°: 5x + 30 = 180 dá x = 30°, e 3x = 90°. O triângulo é retângulo."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um triângulo com os ângulos em x",
+                      "description": "Um triângulo, fora de escala, com os ângulos marcados x, 2x e x + 20°.",
+                      "desenho": "arb-triangulo",
+                      "valores": {
+                        "angulos": ["x", "2x", "x + 20°"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-09",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um aquário tem a forma de uma caixa de 60 cm de comprimento, 40 cm de largura e 50 cm de altura. Quantos litros cabem nele?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1 200 L"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12 L"
+                        },
+                        {
+                          "id": "c",
+                          "label": "120 000 L"
+                        },
+                        {
+                          "id": "d",
+                          "label": "150 L"
+                        },
+                        {
+                          "id": "e",
+                          "label": "120 L"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou 1 L = 100 cm³. Um litro é um cubo de 10 cm: 1 000 cm³.",
+                        "b": "Dividiu por 10 000. Um litro tem 1 000 cm³.",
+                        "c": "120 000 é o volume em cm³. Falta passar para litros.",
+                        "d": "Somou as medidas. O volume multiplica as três."
+                      },
+                      "explanation": "Um litro é um cubo de 10 cm de lado. No comprimento cabem 6 desses cubos, na largura 4 e na altura 5: 6 × 4 × 5 = 120 cubos, 120 litros.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "60 × 40 × 50 = 120 000 cm³; 1 L = 1 000 cm³ → 120 000 ÷ 1 000 = 120 L"
+                      },
+                      "variation": {
+                        "prompt": "E se a água chegasse só a 30 cm de altura?",
+                        "answer": "72 litros: 6 × 4 × 3 cubos de 1 litro."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O aquário",
+                      "description": "Uma caixa de vidro com 60 cm de comprimento, 40 cm de largura e 50 cm de altura.",
+                      "desenho": "arb-caixa",
+                      "valores": {
+                        "medidas": ["60 cm", "40 cm", "50 cm"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-33",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na lanchonete, 2 sucos e 1 sanduíche custam 22 reais, e 1 suco e 2 sanduíches custam 26 reais. Quanto custam juntos 1 suco e 1 sanduíche?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "48 reais"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24 reais"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16 reais"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10 reais"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4 reais"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "48 reais custam os dois pedidos juntos: 3 sucos e 3 sanduíches.",
+                        "b": "Fez a média dos pedidos. Cada pedido tem 3 itens, não 2.",
+                        "d": "10 reais é só o sanduíche.",
+                        "e": "4 reais é quanto o sanduíche custa a mais que o suco."
+                      },
+                      "explanation": "Some os dois pedidos da tabela: 3 sucos e 3 sanduíches custam 22 + 26 = 48 reais. Isso são 3 vezes o par suco e sanduíche: 48 ÷ 3 = 16 reais.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "d": "question",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "2s + c = 22 e s + 2c = 26 → c − s = 4; s = 6 e c = 10 → s + c = 16"
+                      },
+                      "variation": {
+                        "prompt": "E se o segundo pedido custasse 32 reais?",
+                        "answer": "18 reais: (22 + 32) ÷ 3 = 18. O suco sairia por 4 e o sanduíche por 14."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois pedidos",
+                      "description": "Uma tabela com dois pedidos. 1º pedido: 2 sucos e 1 sanduíche, 22 reais. 2º pedido: 1 suco e 2 sanduíches, 26 reais.",
+                      "desenho": "arb-tabela",
+                      "valores": {
+                        "colunas": ["pedido", "sucos", "sanduíches", "total"],
+                        "celulas": ["1º", "2", "1", "R$ 22", "2º", "1", "2", "R$ 26"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-28",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Seis pintores pintam um muro em 10 dias. Depois de 4 dias de trabalho, 2 pintores saem. Em quantos dias, contando do começo, o muro fica pronto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "9 são só os dias depois que os 2 saíram. Faltam os 4 do começo.",
+                        "b": "Fez como se menos pintores terminassem mais rápido. Com menos gente, leva mais tempo.",
+                        "c": "15 dias levariam 4 pintores para o muro todo. Nos 4 primeiros dias eram 6.",
+                        "d": "Somou 1 dia por pintor que saiu. A relação é de vezes, não de mais."
+                      },
+                      "explanation": "Conte o muro em dias de trabalho de um pintor: 6 × 10 = 60. Nos 4 primeiros dias, saem 6 × 4 = 24; faltam 36. Com 4 pintores, 36 ÷ 4 = 9 dias. Do começo: 4 + 9 = 13 dias.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo que falta",
+                        "text": "Depois de 4 dias, faltariam 6 dias para os 6 pintores. Com 4, cada um faz o trabalho de 1,5 pintor: 6 × 1,5 = 9 dias. Do começo, 4 + 9 = 13."
+                      },
+                      "variation": {
+                        "prompt": "E se, em vez de sair, chegassem mais 2 pintores depois dos 4 dias?",
+                        "answer": "8,5 dias: os 36 dias de trabalho que faltam, divididos por 8 pintores, dão 4,5 dias."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dias de trabalho",
+                      "description": "Uma linha do tempo. Primeiro trecho: 4 dias com 6 pintores. Segundo trecho: um ponto de interrogação de dias, com 4 pintores. Embaixo: 6 pintores, sozinhos, levariam 10 dias.",
+                      "desenho": "arb-linha-tempo",
+                      "valores": {
+                        "trechos": ["4 dias", "? dias"],
+                        "pintores": [6, 4],
+                        "nota": "6 pintores levariam 10 dias"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-12",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na malha, cada quadradinho tem 1 cm de lado. Qual é a área do quadrilátero desenhado, em cm²?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "30"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "42"
+                        },
+                        {
+                          "id": "e",
+                          "label": "22"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "30 é o retângulo em volta. Faltam tirar os quatro cantos.",
+                        "c": "Tirou os cantos sem dividir por 2. Cada canto é metade de um retângulo.",
+                        "d": "Somou os cantos ao retângulo. Eles ficam fora do quadrilátero.",
+                        "e": "Tirou só três dos quatro cantos."
+                      },
+                      "explanation": "Ponha o quadrilátero no menor retângulo da malha que o contém: 6 × 5 = 30 cm². Sobram quatro triângulos retângulos nos cantos: 2 × 4 ÷ 2 = 4, 4 × 1 ÷ 2 = 2, 2 × 4 ÷ 2 = 4 e 4 × 1 ÷ 2 = 2. 30 − 12 = 18 cm².",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "contando pontos (fórmula de Pick)",
+                        "text": "Conte os pontos da malha: 16 ficam dentro do quadrilátero e 6 na borda. A área é dentro + borda ÷ 2 − 1 = 16 + 3 − 1 = 18 cm²."
+                      },
+                      "variation": {
+                        "prompt": "E se o vértice (5, 6) fosse para (7, 6)?",
+                        "answer": "21 cm²: o canto de cima à direita some, e o de cima à esquerda vira um triângulo de 6 × 1 ÷ 2 = 3. 30 − 4 − 2 − 3 = 21."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrilátero na malha",
+                      "description": "Uma malha quadriculada com um quadrilátero de vértices nos pontos (3, 1), (7, 2), (5, 6) e (1, 5), contando os quadradinhos a partir do canto de baixo à esquerda.",
+                      "desenho": "arb-malha",
+                      "valores": {
+                        "ate": [8, 7],
+                        "pontos": [[3, 1], [7, 2], [5, 6], [1, 5]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-17",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pista tem duas retas de 100 m e duas curvas, cada uma meia circunferência de 40 m de diâmetro. Usando π ≈ 3,14, quanto mede uma volta?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "451,2 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "262,8 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "125,6 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "325,6 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1 456 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou 40 m como raio. 40 m é o diâmetro.",
+                        "b": "Contou só uma meia circunferência. As duas curvas juntas fazem uma inteira.",
+                        "c": "125,6 m são só as curvas. Faltam as duas retas.",
+                        "e": "Usou a fórmula da área do círculo, π × r². A volta é um comprimento: π × diâmetro."
+                      },
+                      "explanation": "Junte as curvas: duas meias circunferências formam uma circunferência inteira de 40 m de diâmetro, 3,14 × 40 = 125,6 m. Some as retas: 125,6 + 200 = 325,6 m.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "cases",
+                        "c": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "por estimativa",
+                        "text": "Uma circunferência é um pouco mais que 3 diâmetros: mais de 120 m. Com as retas, um pouco mais de 320 m. Só 325,6 m fica perto."
+                      },
+                      "variation": {
+                        "prompt": "E quem corre 1 m mais para fora, nas curvas?",
+                        "answer": "Anda 6,28 m a mais por volta: o diâmetro cresce 2 m, e 3,14 × 2 = 6,28. As retas não mudam."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A pista de corrida",
+                      "description": "Uma pista com duas retas de 100 m e, nas pontas, duas curvas em meia circunferência. O diâmetro de cada curva, de 40 m, está marcado.",
+                      "desenho": "arb-pista",
+                      "valores": {
+                        "reta": "100 m",
+                        "diametro": "40 m"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-17",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "72"
+                        },
+                        {
+                          "id": "b",
+                          "label": "120"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48"
+                        },
+                        {
+                          "id": "d",
+                          "label": "96"
+                        },
+                        {
+                          "id": "e",
+                          "label": "60"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "120 são todos os jeitos, sem a regra.",
+                        "c": "48 são os jeitos com as duas juntas, os que a regra proíbe.",
+                        "d": "Contou as duas juntas só como Ana-Bia. Bia-Ana também conta: são 48, não 24.",
+                        "e": "Deu 2 vizinhas para a Ana em todo lugar. Na ponta, ela só tem uma."
+                      },
+                      "explanation": "Comece pelos lugares das duas. Se a Ana fica numa ponta (2 jeitos), a Bia tem 3 cadeiras longe dela; se fica no meio (3 jeitos), a Bia tem 2. São 2 × 3 + 3 × 2 = 12. Os outros três ocupam as 3 cadeiras que sobram de 3 × 2 × 1 = 6 jeitos: 12 × 6 = 72.",
+                      "errorKindByChoiceId": {
+                        "b": "question",
+                        "c": "question",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "tirando as juntas",
+                        "text": "Sem regra, são 5 × 4 × 3 × 2 × 1 = 120. Com as duas juntas, trate-as como um bloco: 4 peças, 24 jeitos, vezes 2 ordens dentro do bloco, 48. 120 − 48 = 72."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem 6 amigos em 6 cadeiras?",
+                        "answer": "480: dos 720 jeitos, 240 deixam as duas juntas."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila de cadeiras",
+                      "description": "Cinco cadeiras numa fila e os cinco amigos: Ana, Bia, Caio, Duda e Edu. Um aviso: Ana e Bia não ficam lado a lado.",
+                      "desenho": "arb-cadeiras",
+                      "valores": {
+                        "cadeiras": 5,
+                        "nomes": ["Ana", "Bia", "Caio", "Duda", "Edu"],
+                        "regra": "Ana e Bia: não lado a lado"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-04",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A tabela mostra uma pesquisa com os 50 alunos de uma escola. Sorteando uma das meninas, qual é a chance de ela gostar de Matemática?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7/25"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13/25"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7/10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7/13"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3/10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu as 14 por todos os 50 alunos. O sorteio é só entre as 20 meninas.",
+                        "b": "13/25 é a chance de um aluno qualquer gostar, menino ou menina.",
+                        "d": "Dividiu pelos 26 que gostam. O sorteio é entre as meninas.",
+                        "e": "3/10 é a chance de a menina não gostar."
+                      },
+                      "explanation": "O sorteio é só entre as meninas: olhe só a linha delas. São 14 + 6 = 20 meninas, e 14 gostam. A chance é 14 em 20: 14/20 = 7/10.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "repetindo o sorteio",
+                        "text": "Imagine sortear uma menina 100 vezes: cada uma das 20 sai, em média, 5 vezes. As 14 que gostam saem 70 vezes: 70 em 100, 7/10."
+                      },
+                      "variation": {
+                        "prompt": "E sorteando um aluno entre os que gostam, qual é a chance de ser menina?",
+                        "answer": "7/13: são 26 que gostam, e 14 deles são meninas."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Quem gosta de Matemática",
+                      "description": "Uma tabela com duas linhas e duas colunas. Meninos: 12 gostam de Matemática e 18 não gostam. Meninas: 14 gostam e 6 não gostam.",
+                      "desenho": "arb-tabela",
+                      "valores": {
+                        "colunas": ["alunos", "gosta", "não gosta"],
+                        "celulas": ["meninos", "12", "18", "meninas", "14", "6"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-20",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa turma de 40 alunos, 25 usam ônibus, 18 usam bicicleta e 5 não usam nenhum dos dois. Quantos alunos usam os dois?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "17"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 25 + 18 − 40 e esqueceu os 5 que ficam fora dos círculos.",
+                        "b": "17 são os que usam só ônibus.",
+                        "c": "10 são os que usam só bicicleta.",
+                        "d": "Fez 25 − 18. A diferença dos grupos não diz quem está nos dois."
+                      },
+                      "explanation": "No diagrama, os que usam algum dos dois estão dentro dos círculos: 40 − 5 = 35. Somando 25 + 18 = 43, quem usa os dois foi contado duas vezes: 43 − 35 = 8.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "question",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "(25 − x) + (18 − x) + x + 5 = 40 → 48 − x = 40 → x = 8 (só ônibus 17, só bicicleta 10)"
+                      },
+                      "variation": {
+                        "prompt": "E se 10 alunos não usassem nenhum dos dois?",
+                        "answer": "13: dentro dos círculos ficam 30, e 43 − 30 = 13."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A turma no diagrama",
+                      "description": "Um retângulo, a turma de 40 alunos, com dois círculos que se cruzam: ônibus, 25 alunos, e bicicleta, 18 alunos. Fora dos círculos, 5 alunos. No cruzamento, um ponto de interrogação.",
+                      "desenho": "arb-venn",
+                      "valores": {
+                        "total": "turma: 40 alunos",
+                        "nomes": ["ônibus: 25", "bicicleta: 18"],
+                        "fora": "nenhum: 5"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-27",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num ano, o dia 1º de março caiu num domingo. Em que dia da semana caiu o 1º de setembro desse mesmo ano?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "b",
+                          "label": "terça-feira"
+                        },
+                        {
+                          "id": "c",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "d",
+                          "label": "sexta-feira"
+                        },
+                        {
+                          "id": "e",
+                          "label": "domingo"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou um dia a menos. De 1º de março a 1º de setembro são 184 dias.",
+                        "c": "Contou um dia a mais. De 1º de março a 1º de setembro são 184 dias.",
+                        "d": "Usou 30 dias em todos os meses. Março, maio, julho e agosto têm 31.",
+                        "e": "Supôs que cada mês tem 4 semanas exatas. Os meses têm 2 ou 3 dias a mais."
+                      },
+                      "explanation": "Ande de 1º em 1º. Março tem 31 dias, 4 semanas e 3 dias: o 1º de abril cai 3 dias depois do domingo, na quarta. Abril tem 30 (2 a mais): 1º de maio, sexta. Maio, 31: segunda. Junho, 30: quarta. Julho, 31: sábado. Agosto, 31: terça.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "c": "cases",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "31 + 30 + 31 + 30 + 31 + 31 = 184 = 7 × 26 + 2: dois dias depois do domingo, terça"
+                      },
+                      "variation": {
+                        "prompt": "E o 1º de dezembro?",
+                        "answer": "Terça-feira também: setembro, outubro e novembro somam 30 + 31 + 30 = 91 dias, 13 semanas exatas."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O março desse ano",
+                      "description": "O calendário de março, com o dia 1º num domingo e os 31 dias. Ao lado, a pergunta: 1º de setembro, que dia da semana?",
+                      "desenho": "arb-calendario",
+                      "valores": {
+                        "mes": "março",
+                        "comeca": 0,
+                        "dias": 31,
+                        "pergunta": "1º de setembro: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-34",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No número 3■4■, cada ■ é um algarismo, e os dois podem ser diferentes. Quantos números assim são múltiplos de 36?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "11"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "30"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Só procurou a soma dos algarismos 9. A soma 18 também é múltiplo de 9.",
+                        "b": "Achou que basta o número ser par. Para 4, os dois últimos algarismos formam um múltiplo de 4.",
+                        "c": "Só testou a divisão por 9. Também precisa dividir por 4.",
+                        "e": "Só testou a divisão por 4. Também precisa dividir por 9."
+                      },
+                      "explanation": "Múltiplo de 36 é múltiplo de 4 e de 9. Para 4, os dois últimos algarismos, 4■, formam 40, 44 ou 48. Para 9, a soma 3 + ■ + 4 + ■ é 9 ou 18. Teste cada final: com 0, o outro ■ é 2 (3240); com 4, é 7 (3744); com 8, é 3 (3348). São 3.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelos múltiplos de 36",
+                        "text": "Os múltiplos de 36 com quatro algarismos começando por 3 vão de 36 × 84 = 3024 a 36 × 111 = 3996. Percorra a lista olhando a 3ª casa: só 3240, 3348 e 3744 têm o 4 ali."
+                      },
+                      "variation": {
+                        "prompt": "E se fossem múltiplos de 12?",
+                        "answer": "10: o final é 40, 44 ou 48, e o outro ■ deixa a soma dos algarismos múltipla de 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O número com dois algarismos escondidos",
+                      "description": "O número 3■4■ em quatro casas: 3, um quadrado escondido, 4 e outro quadrado escondido. Embaixo: múltiplo de 36?",
+                      "desenho": "arb-numero",
+                      "valores": {
+                        "casas": ["3", "■", "4", "■"],
+                        "pergunta": "múltiplo de 36?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-07",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma máquina recebe um número e devolve outro, sempre pela mesma regra. A tabela mostra alguns resultados. Que número ela devolve quando recebe 50?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "154"
+                        },
+                        {
+                          "id": "b",
+                          "label": "150"
+                        },
+                        {
+                          "id": "c",
+                          "label": "350"
+                        },
+                        {
+                          "id": "d",
+                          "label": "190"
+                        },
+                        {
+                          "id": "e",
+                          "label": "151"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Achou a parte 3 × 50 e esqueceu o 4 que a regra soma.",
+                        "c": "Fez 7 × 50, como se a saída fosse proporcional à entrada. Com 2, a saída não dobra: dá 10, não 14.",
+                        "d": "Fez 19 × 10: 50 é 10 vezes 5, mas a saída não cresce 10 vezes.",
+                        "e": "Contou um salto a menos. Do 1 ao 50 são 49 saltos de 3."
+                      },
+                      "explanation": "Olhe os saltos da tabela: do 1 para o 2, a saída sobe 3; do 2 para o 3, sobe 3; do 3 para o 5, sobe 6, 3 por unidade. Do 1 ao 50 são 49 unidades: 7 + 49 × 3 = 154.",
+                      "errorKindByChoiceId": {
+                        "b": "question",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "saída = 3 × entrada + 4: 3 × 50 + 4 = 154 (confira: 3 × 5 + 4 = 19)"
+                      },
+                      "variation": {
+                        "prompt": "E que número entra para sair 100?",
+                        "answer": "32: 100 − 4 = 96, e 96 ÷ 3 = 32."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A máquina e a tabela",
+                      "description": "Uma máquina com uma entrada e uma saída. A tabela: entra 1, sai 7; entra 2, sai 10; entra 3, sai 13; entra 5, sai 19; entra 50, sai um ponto de interrogação.",
+                      "desenho": "arb-maquina",
+                      "valores": {
+                        "entradas": [1, 2, 3, 5, 50],
+                        "saidas": [7, 10, 13, 19]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-13",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num pote escuro há 10 balas de morango, 7 de uva e 4 de limão. Quantas balas é preciso tirar, sem olhar, para garantir 6 do mesmo sabor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "16"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "d",
+                          "label": "15"
+                        },
+                        {
+                          "id": "e",
+                          "label": "21"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 5 de cada sabor no azar. De limão só há 4.",
+                        "b": "Com 6, só dá certo com sorte. A pergunta é garantir.",
+                        "c": "Fez 3 sabores × 6. O azar é ter 5, não 6, de cada.",
+                        "e": "Tirou todas as balas. Com menos, já se garante."
+                      },
+                      "explanation": "Pense no maior azar: tirar o máximo de balas sem ter 6 de nenhum sabor. São 5 de morango, 5 de uva e as 4 de limão, que nem chegam a 6: 14 balas. A próxima é de morango ou de uva e completa 6: 15.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "testando 14 e 15",
+                        "text": "Com 14 ainda pode faltar: 5, 5 e 4. Com 15, se morango e uva tivessem no máximo 5 cada, seriam no máximo 5 + 5 + 4 = 14 balas. Não dá: algum sabor tem 6."
+                      },
+                      "variation": {
+                        "prompt": "E para garantir 4 do mesmo sabor?",
+                        "answer": "10: o azar é 3 de cada sabor, 9 balas, e a próxima completa 4."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O pote de balas",
+                      "description": "Um pote com 10 balas de morango, 7 de uva e 4 de limão, todas misturadas.",
+                      "desenho": "arb-pote",
+                      "valores": {
+                        "sabores": ["morango", "uva", "limão"],
+                        "quantos": [10, 7, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-05",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro amigos foram ou não a uma festa, e as quatro pistas do cartão são verdadeiras. Pelo menos dois foram. Quem foi à festa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Ana, Beto e Dani"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Só o Caio"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Os quatro"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Caio e Dani"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Ana e Beto"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Só o Caio fecha as quatro pistas, mas é uma pessoa só. Foram pelo menos dois.",
+                        "c": "Com o Beto lá, a pista 2 tira o Caio.",
+                        "d": "Leu a pista 4 ao contrário. A Dani só vai se a Ana for, e aqui a Ana não foi.",
+                        "e": "Parou antes: com o Caio fora, a pista 3 obriga a Dani a ir."
+                      },
+                      "explanation": "Teste a Ana. Se ela não foi, pela pista 4 a Dani não foi; pela 3, o Caio foi; e pela 2, com o Caio lá, o Beto não foi. Sobra só o Caio: não serve. Então a Ana foi: o Beto foi (pista 1), o Caio não (2) e a Dani foi (3). A pista 4 confere.",
+                      "errorKindByChoiceId": {
+                        "b": "test",
+                        "c": "test",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "começando pelo Caio",
+                        "text": "Se o Caio foi, pela pista 2 o Beto não foi; pela 1, a Ana também não; pela 4, a Dani também não. Seria só o Caio, menos de dois. Então o Caio não foi: a Dani foi (3), a Ana foi (4) e o Beto foi (1)."
+                      },
+                      "variation": {
+                        "prompt": "E se o cartão não dissesse que pelo menos dois foram?",
+                        "answer": "Haveria duas respostas: Ana, Beto e Dani, ou só o Caio."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As pistas da festa",
+                      "description": "Um cartão com quatro pistas. 1: se Ana foi, Beto foi. 2: se Beto foi, Caio não foi. 3: Caio ou Dani foi, ou os dois. 4: Dani só foi se Ana foi.",
+                      "desenho": "arb-cartao",
+                      "valores": {
+                        "titulo": "pistas",
+                        "linhas": [
+                          "1. Se Ana foi, Beto foi.",
+                          "2. Se Beto foi, Caio não foi.",
+                          "3. Caio ou Dani foi (ou os dois).",
+                          "4. Dani só foi se Ana foi."
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-21",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Piscinas quadradas de ladrilhos são cercadas por uma borda de ladrilhos iguais, como na figura. Uma borda usou 100 ladrilhos. Quantos ladrilhos tem essa piscina?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "625"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "529"
+                        },
+                        {
+                          "id": "d",
+                          "label": "676"
+                        },
+                        {
+                          "id": "e",
+                          "label": "576"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 100 ÷ 4 = 25 e esqueceu os 4 ladrilhos dos cantos.",
+                        "b": "24 é o lado da piscina. A pergunta é quantos ladrilhos ela tem.",
+                        "c": "Tirou os cantos duas vezes: (100 − 8) ÷ 4 = 23. São só 4 cantos.",
+                        "d": "676 é a piscina com a borda junto, o quadrado de lado 26."
+                      },
+                      "explanation": "Conte as bordas da figura: 8, 12, 16. Cada lado a mais põe 4 ladrilhos. A piscina de lado n tem na borda 4 fileiras de n, mais os 4 cantos: 4n + 4. Com 100: 4n = 96, n = 24. A piscina tem 24 × 24 = 576 ladrilhos.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "question",
+                        "c": "cases",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelo quadrado de fora",
+                        "text": "A piscina e a borda formam um quadrado de lado n + 2, e a borda é o de fora menos o de dentro. Com o de fora de lado 26 e o de dentro de lado 24: 676 − 576 = 100. Confere."
+                      },
+                      "variation": {
+                        "prompt": "E se a borda usasse 60 ladrilhos?",
+                        "answer": "196: 4n + 4 = 60 dá n = 14, e 14 × 14 = 196."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As piscinas e as bordas",
+                      "description": "Três piscinas quadradas de ladrilhos azuis, de lado 1, 2 e 3, cada uma cercada por uma volta de ladrilhos amarelos: 8, 12 e 16 ladrilhos na borda.",
+                      "desenho": "arb-piscinas",
+                      "valores": {
+                        "lados": [1, 2, 3],
+                        "bordas": [8, 12, 16]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-03",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Escreva 14 como soma de inteiros positivos (pode repetir parcelas) e multiplique as parcelas. Qual é o maior produto possível?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "49"
+                        },
+                        {
+                          "id": "b",
+                          "label": "128"
+                        },
+                        {
+                          "id": "c",
+                          "label": "162"
+                        },
+                        {
+                          "id": "d",
+                          "label": "100"
+                        },
+                        {
+                          "id": "e",
+                          "label": "120"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Testou só com duas parcelas, 7 × 7. Com mais parcelas, o produto cresce.",
+                        "b": "Usou só parcelas 2. Dois 3 valem mais que três 2: 9 > 8.",
+                        "d": "Parou em três parcelas, 5 × 5 × 4. Com cinco, dá mais.",
+                        "e": "Usou parcelas diferentes, 2 + 3 + 4 + 5. O enunciado deixa repetir."
+                      },
+                      "explanation": "Monte a tabela pelo número de parcelas, sempre com parcelas quase iguais: 2 parcelas, 7 × 7 = 49; 3, 5 × 5 × 4 = 100; 4, 4 × 4 × 3 × 3 = 144; 5, 3 × 3 × 3 × 3 × 2 = 162; 6, 3 × 3 × 2 × 2 × 2 × 2 = 144. Depois cai. O maior é 162.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "trocando parcelas",
+                        "text": "Uma parcela 4 ou maior pode virar 2 + o resto sem diminuir o produto; um 1 não ajuda; e três 2 valem menos que dois 3 (8 < 9). Sobram só 3 e no máximo dois 2: 14 = 3 + 3 + 3 + 3 + 2, produto 162."
+                      },
+                      "variation": {
+                        "prompt": "E para 10?",
+                        "answer": "36: 10 = 3 + 3 + 4, ou 3 + 3 + 2 + 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Uma soma e o seu produto",
+                      "description": "Um exemplo: 14 = 2 + 5 + 7, e o produto 2 × 5 × 7 = 70. Embaixo, a pergunta: o maior produto possível.",
+                      "desenho": "arb-parcelas",
+                      "valores": {
+                        "soma": "14 = 2 + 5 + 7",
+                        "produto": "2 × 5 × 7 = 70",
+                        "pergunta": "maior produto: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-35",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              },
+              {
+                "key": "questao-25",
+                "title": "Questão 25",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A figura é a vista de cima de uma construção de cubos iguais: cada número diz quantos cubos há empilhados ali. Quantos quadrados aparecem na vista de frente?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "18 é o total de cubos. Da frente, muitos ficam escondidos atrás de outros.",
+                        "c": "8 é a vista de lado: o maior de cada fileira. De frente, vale o maior de cada coluna.",
+                        "d": "Contou só a fileira da frente. As pilhas mais altas de trás aparecem por cima dela.",
+                        "e": "9 é a vista de cima, um quadrado por pilha."
+                      },
+                      "explanation": "De frente, cada coluna da grade vira uma coluna de quadrados, tão alta quanto a pilha mais alta dela; as mais baixas ficam escondidas. Coluna da esquerda: 4, 1 e 2, aparece 4. Do meio: 1, 1 e 3, aparece 3. Da direita: 3, 1 e 2, aparece 3. 4 + 3 + 3 = 10.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "question",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "desenhando a vista",
+                        "text": "Desenhe na malha a vista de frente: 4 quadrados empilhados à esquerda, 3 no meio e 3 à direita, 10. Desenhe também a de lado: 4, 1 e 3, 8. A mesma construção dá vistas diferentes."
+                      },
+                      "variation": {
+                        "prompt": "E na vista de lado, pela direita?",
+                        "answer": "8 quadrados: de lado aparece a pilha mais alta de cada fileira, 4, 1 e 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A construção vista de cima",
+                      "description": "Uma grade 3 por 3 vista de cima, com a frente embaixo. Fileira de trás: 4, 1 e 3 cubos. Fileira do meio: 1, 1 e 1. Fileira da frente: 2, 3 e 2. Uma seta embaixo marca a frente.",
+                      "desenho": "arb-vista",
+                      "valores": {
+                        "alturas": [[4, 1, 3], [1, 1, 1], [2, 3, 2]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-18",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.25"
+                },
+                "criterionKeys": ["questao-25"],
+                "assets": []
+              },
+              {
+                "key": "questao-26",
+                "title": "Questão 26",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma senha tem 4 algarismos e usa só o 1, o 2 e o 3, cada um pelo menos uma vez. Quantas senhas assim existem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "81"
+                        },
+                        {
+                          "id": "b",
+                          "label": "33"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "72"
+                        },
+                        {
+                          "id": "e",
+                          "label": "36"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "81 são todas as senhas de 1, 2 e 3, até as que deixam um algarismo de fora.",
+                        "b": "Tirou as 48 sem algum algarismo, mas 1111, 2222 e 3333 foram tiradas duas vezes. Devolva 3.",
+                        "c": "Contou com um algarismo fixo repetido. Qualquer um dos três pode ser o repetido.",
+                        "d": "Tratou as duas cópias do algarismo repetido como diferentes: 3 × 24. Trocar uma pela outra dá a mesma senha."
+                      },
+                      "explanation": "Com 4 casas e 3 algarismos, um deles aparece duas vezes. Escolha qual repete: 3 jeitos. Escolha as 2 casas dele: 6 jeitos. Os outros dois ocupam as 2 casas que sobram de 2 jeitos. 3 × 6 × 2 = 36.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "cases",
+                        "c": "cases",
+                        "d": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "tirando as que deixam algarismo de fora",
+                        "text": "Sem regra, são 3⁴ = 81. Sem o 1, há 2⁴ = 16; sem o 2, 16; sem o 3, 16. Mas 1111, 2222 e 3333 foram tiradas duas vezes. 81 − 48 + 3 = 36."
+                      },
+                      "variation": {
+                        "prompt": "E com 5 algarismos?",
+                        "answer": "150: 3⁵ = 243, menos 3 × 2⁵ = 96, mais 3: 243 − 96 + 3 = 150."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A senha de 4 casas",
+                      "description": "Quatro casas vazias para a senha e as teclas 1, 2 e 3. Embaixo, um exemplo que vale: 1 2 3 1.",
+                      "desenho": "arb-senha",
+                      "valores": {
+                        "casas": 4,
+                        "teclas": ["1", "2", "3"],
+                        "exemplo": "1231"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-24",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.26"
+                },
+                "criterionKeys": ["questao-26"],
+                "assets": []
+              },
+              {
+                "key": "questao-27",
+                "title": "Questão 27",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Doze pessoas sentam em volta de uma mesa redonda. Cada uma aperta a mão de todas as outras, menos das duas vizinhas. Quantos apertos de mão há?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "108"
+                        },
+                        {
+                          "id": "b",
+                          "label": "66"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "54"
+                        },
+                        {
+                          "id": "e",
+                          "label": "60"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez 12 × 9 e não dividiu por 2. Cada aperto junta duas pessoas e foi contado duas vezes.",
+                        "b": "66 são todos os pares, até os de vizinhas.",
+                        "c": "9 são os apertos de uma pessoa só.",
+                        "e": "Tirou as 2 vizinhas, mas não a própria pessoa: cada uma aperta 9 mãos, não 10."
+                      },
+                      "explanation": "Comece pequeno: com 5 pessoas, cada uma aperta 2 mãos, 5 × 2 ÷ 2 = 5, as diagonais do pentágono. Com 12, cada pessoa aperta a mão de 12 − 3 = 9 (não ela mesma nem as 2 vizinhas). 12 × 9 = 108 conta cada aperto duas vezes: 54.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "cases",
+                        "c": "question",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "pelos pares",
+                        "text": "Todos os pares de pessoas: 12 × 11 ÷ 2 = 66. Os pares de vizinhas são 12, os lados do polígono. 66 − 12 = 54: as diagonais do polígono de 12 lados."
+                      },
+                      "variation": {
+                        "prompt": "E se ninguém apertasse também a mão de quem está bem à sua frente?",
+                        "answer": "48: os 6 pares frente a frente saem dos 54."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A mesa redonda",
+                      "description": "Uma mesa redonda com 12 lugares igualmente espaçados. Uma das pessoas está destacada, e as duas vizinhas dela estão marcadas.",
+                      "desenho": "arb-mesa",
+                      "valores": {
+                        "lugares": 12
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-31",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.27"
+                },
+                "criterionKeys": ["questao-27"],
+                "assets": []
+              },
+              {
+                "key": "questao-28",
+                "title": "Questão 28",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escada de 2,5 m está encostada numa parede, com o pé a 0,7 m dela. O pé escorrega 0,8 m para longe da parede. Quanto o topo desce?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "0,4 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0,8 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2,4 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0,5 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Supôs que o topo desce o mesmo que o pé anda. Não desce: o triângulo muda de forma.",
+                        "c": "2 m é a altura do topo depois, não quanto ele desceu.",
+                        "d": "2,4 m é a altura do topo antes de escorregar.",
+                        "e": "Supôs que o topo estava a 2,5 m do chão. Inclinada, a escada alcança menos que o comprimento dela."
+                      },
+                      "explanation": "Desenhe os dois triângulos. Antes: hipotenusa 2,5 e chão 0,7; a altura h tem h² = 6,25 − 0,49 = 5,76, h = 2,4. Depois: chão 0,7 + 0,8 = 1,5; h² = 6,25 − 2,25 = 4, h = 2. O topo desce 2,4 − 2 = 0,4 m.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "question",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelos triângulos conhecidos",
+                        "text": "Em decímetros: 7, 24 e 25 (49 + 576 = 625) e 15, 20 e 25 (o 3, 4, 5 vezes 5). A altura passa de 24 dm para 20 dm: desce 4 dm, 0,4 m."
+                      },
+                      "variation": {
+                        "prompt": "E se o pé escorregasse até 2,4 m da parede?",
+                        "answer": "O topo desceria 1,7 m: ficaria a 0,7 m do chão, o mesmo triângulo deitado."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A escada que escorrega",
+                      "description": "Uma parede e o chão. A escada de 2,5 m encostada, com o pé a 0,7 m da parede. Tracejada, a escada depois de o pé escorregar mais 0,8 m.",
+                      "desenho": "arb-escada",
+                      "valores": {
+                        "escada": "2,5 m",
+                        "pe": "0,7 m",
+                        "escorrega": "0,8 m"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-16",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.28"
+                },
+                "criterionKeys": ["questao-28"],
+                "assets": []
+              },
+              {
+                "key": "questao-29",
+                "title": "Questão 29",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma barra de chocolate tem 4 × 6 quadradinhos. Cada corte parte um só pedaço em dois, numa linha da grade. Quantos cortes separam os 24 quadradinhos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "23"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Depende da ordem dos cortes"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 são os quadradinhos. Os cortes são um a menos que os pedaços.",
+                        "b": "Fez 3 + 5, como se um corte partisse vários pedaços de uma vez. Cada corte parte um só.",
+                        "d": "Supôs que cada corte solta dois quadradinhos. Cada corte faz só um pedaço a mais.",
+                        "e": "Teste duas ordens: as duas dão o mesmo. Cada corte aumenta os pedaços em exatamente 1."
+                      },
+                      "explanation": "Teste com barras pequenas: 1 × 2 precisa de 1 corte; 2 × 2, de 3, de qualquer jeito. Cada corte aumenta o número de pedaços em exatamente 1. Começa com 1 pedaço e termina com 24: são 23 cortes, em qualquer ordem.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "d": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "cortando primeiro as tiras",
+                        "text": "Corte a barra em 4 tiras de 6: 3 cortes. Cada tira precisa de 5 cortes: 4 × 5 = 20. Total 3 + 20 = 23, o mesmo que a contagem dos pedaços garante."
+                      },
+                      "variation": {
+                        "prompt": "E uma barra de 5 × 7?",
+                        "answer": "34 cortes: começa com 1 pedaço e termina com 35."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A barra de chocolate",
+                      "description": "Uma barra de 4 por 6 quadradinhos. Um primeiro corte tracejado parte a barra em dois pedaços.",
+                      "desenho": "arb-chocolate",
+                      "valores": {
+                        "linhas": 4,
+                        "colunas": 6,
+                        "corte": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-22",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.29"
+                },
+                "criterionKeys": ["questao-29"],
+                "assets": []
+              },
+              {
+                "key": "questao-30",
+                "title": "Questão 30",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "36"
+                        },
+                        {
+                          "id": "c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Nenhum: a frase é verdadeira"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 é divisível por 4, por 6 e por 24: ele concorda com a frase, não a derruba.",
+                        "c": "18 não é divisível por 4. A frase só fala de números divisíveis por 4 e por 6.",
+                        "d": "20 não é divisível por 6. Não serve para testar a frase.",
+                        "e": "Supôs que 4 × 6 = 24 garante. O 4 e o 6 têm o fator 2 em comum."
+                      },
+                      "explanation": "Teste os múltiplos comuns de 4 e 6, do menor para o maior: 12, 24, 36… O 12 já não é divisível por 24. Nas alternativas, o 36 é divisível por 4 (4 × 9) e por 6 (6 × 6), mas 36 ÷ 24 não é exato: ele derruba a frase.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "test",
+                        "d": "test",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelos fatores",
+                        "text": "4 = 2 × 2 e 6 = 2 × 3 têm um 2 em comum. Ser divisível pelos dois garante só 2 × 2 × 3 = 12, não 2 × 2 × 2 × 3 = 24. O contraexemplo tem o 12 e não tem o 24: 36 = 12 × 3."
+                      },
+                      "variation": {
+                        "prompt": "E a frase “todo número divisível por 3 e por 8 é divisível por 24”?",
+                        "answer": "É verdadeira: 3 e 8 não têm fator em comum, então ser divisível pelos dois é ser divisível por 24."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A frase de Lia",
+                      "description": "Um cartão com a frase de Lia: todo número divisível por 4 e por 6 é divisível por 24.",
+                      "desenho": "arb-cartao",
+                      "valores": {
+                        "titulo": "Lia disse",
+                        "linhas": ["Todo número divisível", "por 4 e por 6 é", "divisível por 24."]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-21",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-b.v2.30"
+                },
+                "criterionKeys": ["questao-30"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-b",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "arquiteto-aula-03",
+            "arquiteto-aula-04",
+            "arquiteto-aula-05",
+            "arquiteto-aula-07",
+            "arquiteto-aula-09",
+            "arquiteto-aula-11",
+            "arquiteto-aula-12",
+            "arquiteto-aula-13",
+            "arquiteto-aula-14",
+            "arquiteto-aula-16",
+            "arquiteto-aula-17",
+            "arquiteto-aula-18",
+            "arquiteto-aula-20",
+            "arquiteto-aula-21",
+            "arquiteto-aula-22",
+            "arquiteto-aula-23",
+            "arquiteto-aula-24",
+            "arquiteto-aula-25",
+            "arquiteto-aula-26",
+            "arquiteto-aula-27",
+            "arquiteto-aula-28",
+            "arquiteto-aula-31",
+            "arquiteto-aula-33",
+            "arquiteto-aula-34",
+            "arquiteto-aula-35"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

@@ -190,6 +190,7 @@ export class DrizzleFamilyProfileAllocationsRepository
           .select({
             id: profileAllocations.id,
             version: profileAllocations.version,
+            startsAt: profileAllocations.startsAt,
             sourceKind: accessGrantSources.kind,
             sourceId: accessGrantSources.id,
             sourceVersion: accessGrantSources.version,
@@ -222,6 +223,8 @@ export class DrizzleFamilyProfileAllocationsRepository
             id: row.id,
             version: row.version,
             source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+            // "Desde" (Mesa da família, lote 6).
+            startsAt: row.startsAt.toISOString(),
           })),
           page: {
             limit: query.limit,

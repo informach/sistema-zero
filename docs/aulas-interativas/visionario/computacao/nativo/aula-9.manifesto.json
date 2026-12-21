@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-9",
+  "title": "Quando a IA erra",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Dois modos de decidir\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O placar por ambiente\n\nComparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua as duas saídas e decida como verificar o conflito.",
+                "hints": [
+                  "Use a medida para a regra e a maioria para o modelo.",
+                  "A divergência pede outra evidência."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "modelo",
+                  "historia": "Uma regra escrita por alguém dispara um alerta abaixo de trinta por cento. Outro sistema aprende o padrão mais frequente em exemplos de folhas. Na sombra, três fotos foram marcadas como secas e uma como úmida. Vamos comparar as respostas diante de uma planta à sombra com umidade de quarenta por cento.",
+                  "titulo": "Dois modos de decidir",
+                  "quadro": "Sensor • 40%. Regra alerta abaixo de 30%. O modelo vota pela maioria na sombra • 3 secas e 1 úmida.",
+                  "grupos": [
+                    {
+                      "nome": "Regra",
+                      "opcoes": ["Alerta", "Sem alerta"]
+                    },
+                    {
+                      "nome": "Modelo",
+                      "opcoes": ["Seca", "Úmida"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Regar sem verificar", "Conferir solo e sensor"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "modelo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Quarenta não está abaixo de trinta.",
+                  "tente": "Conte os exemplos da sombra e verifique o caso real antes de agir.",
+                  "explanation": "A regra não alertou e o modelo indicou seca. A equipe precisa investigar as duas fontes."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre o grupo com menor acerto e proponha um novo teste.",
+                "hints": [
+                  "Calcule a proporção em cada grupo.",
+                  "Reserve imagens que o modelo nunca viu."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "vies",
+                  "historia": "No teste do classificador, nove em dez imagens ao sol foram identificadas corretamente. Na sombra, foram três em seis. A média geral esconde uma diferença de desempenho. Compare as taxas por ambiente e planeje uma nova avaliação com imagens separadas do treino.",
+                  "titulo": "O placar por ambiente",
+                  "quadro": "Sol • 9 acertos em 10. Sombra • 3 acertos em 6. As imagens são simuladas e não identificam pessoas.",
+                  "grupos": [
+                    {
+                      "nome": "Grupo prioritário",
+                      "opcoes": ["Sombra", "Sol"]
+                    },
+                    {
+                      "nome": "Acerto no grupo",
+                      "opcoes": ["30%", "50%", "75%"]
+                    },
+                    {
+                      "nome": "Nova avaliação",
+                      "opcoes": ["Mesmas fotos do treino", "Fotos inéditas nas duas condições"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "vies",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "Compare 9 em 10 com 3 em 6.",
+                  "tente": "Metade das seis fotos foi identificada. Evite avaliar com as imagens do treino.",
+                  "explanation": "O acerto caiu de 90% no sol para 50% na sombra. Testar fotos novas mede melhor a generalização."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Dois modos de decidir",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O placar por ambiente",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar uma regra explícita com um modelo treinado e avaliar erros por condição de luz.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

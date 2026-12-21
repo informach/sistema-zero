@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
@@ -70,6 +71,13 @@ export interface Course {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /**
+   * Quem apresenta o curso (16/12/2026, migration 0336): o nome das capas ("com Helena") e a foto
+   * do cabeçalho do curso na área da família. `null` = sem; opcional para quem monta cursos à mão
+   * (ausente = não lido, e a vista não manda o campo).
+   */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   status: CourseStatus
   audience: CourseAudience
   /** Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`. */
@@ -113,6 +121,17 @@ export interface Course {
   destination?: CourseDestination | null
   /** Extras livres (ex.: `salesPageUrl` — URL da página de vendas no funil). */
   metadata: Record<string, unknown> | null
+  /**
+   * Primeira ida ao ar (14/12/2026, migration 0332). Gravada pelo repositório na primeira vez
+   * que o curso fica `published` e nunca mais trocada. Opcional para quem monta cursos à mão.
+   */
+  publishedAt?: Date | null
+  /**
+   * Marcações por faixa (T5), lidas para as listas de quem aprende (o Início Kids filtra os
+   * "Últimos lançamentos" pela faixa). Só a rota `band-markings` grava; aqui é só leitura.
+   */
+  ageBand?: AgeBand | null
+  allAges?: boolean
   createdAt: Date
   updatedAt: Date
 }

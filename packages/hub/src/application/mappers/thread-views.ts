@@ -42,6 +42,8 @@ const attachmentsFor = (map: AttachmentMap | undefined, id: string): AttachmentV
   (map?.get(id) ?? []).map(toAttachmentView)
 
 export interface ThreadView {
+  isTeamGame?: true
+  gameOnly?: true
   isOwn: boolean
   authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
@@ -115,6 +117,11 @@ export interface CommentView {
   replyToId: string | null
   createdAt: string
   editedAt: string | null
+  /**
+   * Mesa da família, lote 5: o AUTOR apagou esta resposta. Vem só na marca ("Resposta apagada"):
+   * `body` vazio, sem reações nem anexos. Ausente = resposta comum.
+   */
+  deleted?: true
 }
 
 export interface Page<T> {
@@ -129,7 +136,9 @@ export function toThreadView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): ThreadView {
+  const { teamGame, ...metadata } = t.studioMeta ?? {}
   return {
+    ...(teamGame && t.isShowcase && t.playId ? { isTeamGame: true as const } : {}),
     isOwn: t.viewerOwns === true,
     authorKind: t.authorSubject?.subjectKind ?? 'unknown',
     id: t.id,
@@ -151,7 +160,7 @@ export function toThreadView(
     playId: t.playId,
     playsCount: t.playsCount,
     challengeKey: t.challengeKey,
-    studioMeta: t.studioMeta,
+    studioMeta: t.studioMeta ? (metadata as ThreadStudioMeta) : null,
     authorship: t.authorship ?? null,
     ...(t.origem ? { origem: t.origem } : {}),
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,
@@ -169,6 +178,28 @@ export function toCommentView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): CommentView {
+  // Lote 5: a resposta que o autor apagou sai sem o texto, as reações e os anexos (o texto fica
+  // só na linha, para denúncias e moderação).
+  if (c.authorDeletedAt && c.status === 'deleted')
+    return {
+      isOwn: c.viewerOwns === true,
+      authorKind: c.authorSubject?.subjectKind ?? 'unknown',
+      id: c.id,
+      version: c.version,
+      threadId: c.threadId,
+      authorId: c.authorId,
+      authorDisplayName: c.authorDisplayName,
+      authorPublic: c.authorPublic,
+      body: '',
+      status: 'deleted',
+      pending: false,
+      reactions: [],
+      attachments: [],
+      replyToId: c.replyToId,
+      createdAt: c.createdAt.toISOString(),
+      editedAt: null,
+      deleted: true,
+    }
   return {
     isOwn: c.viewerOwns === true,
     authorKind: c.authorSubject?.subjectKind ?? 'unknown',

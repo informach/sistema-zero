@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar subtotais com seus próprios componentes ou ler a altura da barra sem conferir a escala. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-As medidas são 4, 6 e 11. Qual é a mediana?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Os valores estão em ordem; a mediana é o central.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela e gráfico ligados: alterar um dado, prever qual barra muda e conferir sem alterar as demais.
+Os tempos de cinco atendimentos foram 11, 4, 6, 9 e 5 min. Qual é a mediana?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Posicione os tempos em uma fila crescente e procure a posição central.
+
+**Resposta e devolutiva.** 6 min. A ordem é 4, 5, 6, 9, 11. A terceira posição contém 6.
+
+### Aplique em outro caso
+
+As vendas de manhã foram 8 e 12 em duas lojas. À tarde foram 9 e 6. Qual equipe vendeu mais, manhã ou tarde?
+
+**Apoio.** Some por período da tabela, juntando as duas lojas.
+
+**Resposta e devolutiva.** Manhã. A manhã teve 20 vendas e a tarde teve 15.

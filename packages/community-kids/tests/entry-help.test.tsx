@@ -11,7 +11,7 @@ afterEach(() => {
 })
 
 describe('ajuda para entrar, antes do login', () => {
-  test('cita só rótulos reais e o "Sair deste aparelho"', () => {
+  test('cita só rótulos reais e o "Esquecer este aparelho"', () => {
     const { container } = render(<EntryHelpPage />)
     const text = container.textContent ?? ''
     expect(screen.getByRole('heading', { name: 'Como entro para criar?' })).toBeTruthy()
@@ -19,7 +19,7 @@ describe('ajuda para entrar, antes do login', () => {
     expect(text).not.toContain('Sou aluno. Como entro?')
     expect(text).not.toContain('Entrar como aluno')
     expect(text).toContain(
-      'Terminou por hoje? É só fechar a página. Se clicar em Sair e depois em Sair deste aparelho, você vai precisar de outro código.',
+      'Use Esquecer este aparelho para retirar seu acesso neste navegador. Nesse caso, você vai precisar de outro código.',
     )
     expect(text).toContain(
       'A entrada das crianças mudou: o responsável prepara o acesso uma vez em cada computador.',
@@ -38,9 +38,12 @@ describe('ajuda para entrar, antes do login', () => {
     expect(screen.getByRole('link', { name: 'Esqueci minha senha' }).getAttribute('href')).toBe(
       'https://familia.example/esqueci-senha',
     )
-    const order = ['Minha família', 'Acesso nos aparelhos', 'Autorizar aparelho'].map((label) =>
-      text.indexOf(label),
-    )
+    const order = [
+      'Minha família',
+      'Acesso nos aparelhos',
+      'Autorizar aparelho',
+      'Gerar código',
+    ].map((label) => text.indexOf(label))
     expect(order.every((index) => index >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
     expect(text).not.toContain('Na Área dos pais')

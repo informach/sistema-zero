@@ -11,6 +11,7 @@ import {
 import type { Logger } from '@sistemazero/core/logging'
 import { ValidationError as ElysiaValidationError } from 'elysia'
 import { paymentWasNotCreated } from '../../application/payment-creation-outcome'
+import { ParentReauthRequiredError } from '../../domain/family-billing/family-billing'
 import { EfiGatewayError } from '../../infrastructure/gateways/efi/efi.errors'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
 
@@ -60,6 +61,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   SUBSCRIPTION_CANCELLATION_PENDING: 409,
   SUBSCRIPTION_PAUSE_UNAVAILABLE: 409,
   RECOVERY_CONFIGURATION_UNAVAILABLE: 409,
+  // Cobrança da família (Mesa da família, lote 6).
+  FAMILY_BILLING_SCOPE_REQUIRED: 403,
+  FAMILY_BILLING_UNAVAILABLE: 503,
+  FAMILY_SUBSCRIPTION_ACTION_TAKEN: 409,
+  PARENT_REAUTH_REQUIRED: 403,
 }
 
 /**
@@ -70,7 +76,13 @@ export function buildErrorResponse(input: {
   code: string | number
   error: unknown
   logger: Logger
-}): { status: number; body: ErrorEnvelope & { paymentCreation?: 'not_started' } } {
+}): {
+  status: number
+  body: ErrorEnvelope & {
+    error: ErrorEnvelope['error'] & { maxAgeSeconds?: number }
+    paymentCreation?: 'not_started'
+  }
+} {
   const { error, code } = input
 
   if (error instanceof UnauthorizedError)
@@ -83,6 +95,15 @@ export function buildErrorResponse(input: {
   if (error instanceof PayloadTooLargeError) {
     return { status: 413, body: envelope('PAYLOAD_TOO_LARGE', error.message) }
   }
+
+  // "Confirmar que é você": o Família lê o `maxAgeSeconds` junto do código (modelo do funil).
+  if (error instanceof ParentReauthRequiredError)
+    return {
+      status: 403,
+      body: {
+        error: { code: error.code, message: error.message, maxAgeSeconds: error.maxAgeSeconds },
+      },
+    }
 
   if (error instanceof DomainError) {
     return {

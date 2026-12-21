@@ -1,6 +1,6 @@
 # Recibo de staging
 
-Leitura real das APIs em 2026-12-12T20:59:00.725Z. Serviço members: `514bdf4d514f33ed98a4a7c426fed39bfaeb34af`. Este recibo registra o estado observado; a aprovação de homologação pela autora não representa revisão independente ou vídeos gravados.
+Leitura real das APIs em 2026-12-13T01:33:48.184Z. Serviço members: `ea8af7f5bc9bc00628f64dacb1d7d265d664dd0d`. Este recibo registra o estado observado; a aprovação de homologação pela autora não representa revisão independente ou vídeos gravados.
 
 | Perfil | Curso no Admin | Aulas | Partes de vídeo planejadas | Apostila privada |
 | --- | --- | ---: | ---: | ---: |
@@ -18,7 +18,11 @@ Catálogos de cursos publicados: 9 de nove. Bibliotecas publicadas: 34 de 34. At
 
 Teste visual autenticado: aprovado nos nove cursos, em 1440 e 390 pixels.
 
-Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. A titular autorizou publicar em staging com a identidade real da própria autora registrada na aprovação; isso não representa revisão independente. Em produção continua exigida outra pessoa. Os vídeos aguardam gravação e suas aulas permanecem em rascunho. As duas trilhas adultas aguardam suporte real de execução das bibliotecas no aplicativo adulto.
+Os PDFs anexados correspondem ao SHA-256 dos nove arquivos atuais. O adaptador de mídia confere os bytes armazenados. A titular autorizou publicar em staging com a identidade real da própria autora registrada na aprovação; isso não representa revisão independente. Em produção continua exigida outra pessoa. Os vídeos aguardam gravação. As 127 aulas aparecem com avisos de preparação; os rascunhos integrais de produção foram preservados. Esses avisos não podem ser concluídos como aulas assistidas. As duas trilhas adultas aguardam suporte real de execução das bibliotecas no aplicativo adulto.
+
+Conferência real no Kids, perfil Faísca: seis aulas financeiras e doze de matemática visíveis; a última aula dos dois cursos abre com aviso de preparação. O link de matemática informado pela titular e uma atividade de cada biblioteca financeira da Faísca abrem sem a recusa de acesso. Os players de duas tentativas existentes, financeira e de matemática, também abriram sem enviar respostas ou requisições de alteração às bibliotecas. Os dois cursos foram conferidos também em 390 pixels, sem rolagem horizontal. Nenhuma conclusão ou resposta de aprendizagem foi enviada.
+
+A liberação do catálogo familiar foi configurada pela API oficial para os dois perfis da própria conta administrativa, até 11/12/2027. Essa configuração de homologação não implementa uma política automática e permanente para qualquer admin. Consulte [a conferência de acesso](ACESSO-PELO-ALUNO.md).
 
 Teste funcional autenticado: 13 atividades com respostas, feedback, reinício e troca de variante. As explicações abertas exigem análise humana. Oito investigações adicionais conferem controles, desfazer, reinício e novo caso; os detalhes e os limites estão no JSON. Nenhum teste grava progresso de aluno.
 

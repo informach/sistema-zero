@@ -297,6 +297,27 @@ export const ProjectCard = memo(function ProjectCard({
     onOpen(summary.id)
   }
 
+  // Linguagem e jeito (redesenho de 11/2026): "Meus jogos" é a mesma galeria para JavaScript e
+  // Python, então cada cartão diz o que é antes de abrir. No canto da capa no cartão de sempre;
+  // na Faísca, numa linha própria abaixo do nome (`--inline`).
+  const tags =
+    summary.programmingLanguage !== 'unknown' && layout !== 'row' ? (
+      <span
+        className={`sz-project-tags ${layout === 'block' ? 'sz-project-tags--inline pointer-events-none relative z-10' : ''}`}
+      >
+        <span className={`sz-project-tag sz-project-tag--${summary.programmingLanguage}`}>
+          {summary.programmingLanguage === 'python' ? 'Python' : 'JavaScript'}
+        </span>
+        <span className="sz-project-tag">
+          {t(
+            summary.kind === 'pro' || summary.mode === 'code'
+              ? 'projects.tag.code'
+              : 'projects.tag.blocks',
+          )}
+        </span>
+      </span>
+    ) : null
+
   return (
     <>
       {/* O cartão das telas-modelo (11/09/2026): branco, cantos de 20px, sem borda aparente e
@@ -310,7 +331,7 @@ export const ProjectCard = memo(function ProjectCard({
         // ~122px e volta a ser uma capa (a imagem-modelo tem 284px e capa de 119px).
         className={
           layout === 'block'
-            ? 'sz-tool-card sz-project-card sz-project-card--block group relative z-0 h-80 p-4 text-left'
+            ? 'sz-tool-card sz-project-card sz-project-card--block group relative z-0 h-[23rem] p-4 text-left'
             : layout === 'row'
               ? 'sz-tool-card sz-project-card sz-project-card--row group relative z-0 text-left'
               : 'sz-tool-card sz-project-card group relative z-0 h-72 p-4 text-left'
@@ -387,7 +408,7 @@ export const ProjectCard = memo(function ProjectCard({
           )}
           {/* O "⋯" sobe e encosta na direita para os pontinhos ficarem na altura da 1ª linha
               do nome, como na imagem; o alvo continua de 44px. */}
-          <div className="-mt-2.5 -mr-2.5 relative">
+          <div className={`relative ${layout === 'block' ? '-mr-1' : '-mt-2.5 -mr-2.5'}`}>
             <button
               ref={triggerRef}
               type="button"
@@ -396,8 +417,10 @@ export const ProjectCard = memo(function ProjectCard({
               aria-haspopup="menu"
               style={{ touchAction: 'manipulation' }}
               // Na Faísca o "⋯" é GRANDE (56px): renomear, copiar e apagar moram nele.
-              className={`flex items-center justify-center rounded-xl text-sz-fg-soft hover:bg-sz-border/40 hover:text-sz-fg ${
-                layout === 'block' ? 'min-h-14 min-w-14 bg-sz-bg' : 'min-h-11 min-w-11'
+              className={`flex items-center justify-center text-sz-fg-soft hover:bg-sz-border/40 hover:text-sz-fg ${
+                layout === 'block'
+                  ? 'min-h-14 min-w-14 rounded-full bg-sz-bg'
+                  : 'min-h-11 min-w-11 rounded-xl'
               }`}
               onClick={(e) => {
                 e.stopPropagation()
@@ -509,6 +532,8 @@ export const ProjectCard = memo(function ProjectCard({
           </p>
         ) : null}
         {meta && !editing ? <CreatorGalleryMeta versions={summary.blockVersionCount} /> : null}
+        {/* Na Faísca os selos vêm na linha de baixo do nome, fora da capa (a capa fica limpa). */}
+        {layout === 'block' && !editing ? tags : null}
 
         {!editing && (
           // Capa capturada ao sair do editor. `pointer-events-none` deixa o clique
@@ -522,20 +547,7 @@ export const ProjectCard = memo(function ProjectCard({
           <div className="sz-project-card__cover sz-tool-cover pointer-events-none relative mt-2 min-h-0 flex-1">
             {/* Linguagem e jeito (redesenho de 11/2026): "Meus jogos" é a mesma galeria para
                 JavaScript e Python, então cada cartão diz o que é antes de abrir. */}
-            {summary.programmingLanguage !== 'unknown' && layout !== 'row' ? (
-              <span className="sz-project-tags">
-                <span className={`sz-project-tag sz-project-tag--${summary.programmingLanguage}`}>
-                  {summary.programmingLanguage === 'python' ? 'Python' : 'JavaScript'}
-                </span>
-                <span className="sz-project-tag">
-                  {t(
-                    summary.kind === 'pro' || summary.mode === 'code'
-                      ? 'projects.tag.code'
-                      : 'projects.tag.blocks',
-                  )}
-                </span>
-              </span>
-            ) : null}
+            {layout === 'card' ? tags : null}
             {summary.thumbDataUrl ? (
               <img
                 src={summary.thumbDataUrl}

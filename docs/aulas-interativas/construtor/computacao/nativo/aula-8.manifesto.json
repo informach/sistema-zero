@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-8",
+  "title": "Onde ficou o arquivo?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um dia sem rede\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A legenda mudou\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma cópia local está no aparelho. Um arquivo remoto pode depender da conexão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Prepare o mapa de hoje para abrir sem internet.",
+                "hints": [
+                  "Um endereço não é uma cópia dos dados.",
+                  "Sem rede, procure o arquivo no aparelho."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "local",
+                  "historia": "A equipe vai levar o tablet à mata, onde não há conexão. No tablet há uma cópia de ontem. No servidor remoto está o mapa de hoje. Antes de sair, precisamos guardar a versão de hoje no aparelho. Quando o sinal desaparecer, teste o que ainda pode ser aberto.",
+                  "titulo": "Um dia sem rede",
+                  "quadro": "Tablet • ontem   /   Servidor • hoje",
+                  "grupos": [
+                    {
+                      "nome": "Antes de sair",
+                      "opcoes": ["Guardar só o link", "Baixar o mapa de hoje", "Manter o de ontem"]
+                    },
+                    {
+                      "nome": "Na mata, abrir",
+                      "opcoes": ["Cópia do tablet", "Link do servidor"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "local",
+                  "planos": [[1, 0]],
+                  "ajuste": "O tablet ainda tem o mapa antigo. Copie o arquivo atualizado.",
+                  "tente": "O servidor ficou fora de alcance. Onde está a cópia baixada?",
+                  "explanation": "Você levou a cópia atual no tablet. O original remoto continuou no servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O projeto conserva as partes. A imagem é uma cópia para mostrar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija só o título e entregue uma imagem sem perder o projeto.",
+                "hints": [
+                  "Qual arquivo mantém a caixa de texto separada?",
+                  "Serão necessários dois arquivos no final."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "versao",
+                  "historia": "O projeto conserva texto e figura em partes separadas. Uma imagem exportada pode juntar tudo numa camada. O título da trilha está errado. Abra o que permite trocar só o texto e faça uma nova imagem para o mural. Guarde o projeto para a próxima revisão.",
+                  "titulo": "A legenda mudou",
+                  "quadro": "No projeto o título é uma parte separada.",
+                  "grupos": [
+                    {
+                      "nome": "Abra para editar",
+                      "opcoes": ["Imagem única", "Projeto em camadas"]
+                    },
+                    {
+                      "nome": "Ao terminar",
+                      "opcoes": ["Substituir o projeto", "Apagar a figura", "Exportar uma cópia"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 2]],
+                  "ajuste": "A imagem tem uma camada só. Procure o projeto para editar o título.",
+                  "tente": "Escolha uma cópia para mostrar e preserve a versão editável.",
+                  "explanation": "O título mudou no projeto. A nova imagem está pronta para mostrar e o projeto continua editável."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um dia sem rede",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A legenda mudou",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

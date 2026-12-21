@@ -11,12 +11,16 @@
  * - **Não tem `onSave`.** O salvamento é automático (o autosave da oficina); quem quer gravar na
  *   hora chama `handle.flush()` e recebe o documento confirmado.
  */
+
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
 import type { JSX, Ref } from 'react'
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import type { MoldaPlatformListen } from '../components/appContext'
+import { MoldaFaixaNaAulaProvider } from '../components/editor/scene/faisca/faixaNaAula'
 import { SceneProjectNameLock } from '../components/editor/scene/SceneProjectName'
 import { SceneWorkshopHost } from '../components/editor/scene/SceneWorkshopHost'
 import { MoldaToolAccessProvider } from '../components/toolAccess'
@@ -105,6 +109,18 @@ export interface MoldaLessonProps {
    * true})` com o começo do professor (`createLessonSceneDocument`) e remonta (`key` nova).
    */
   onUnreadableDraft?: (reason: MoldaLessonUnreadableReason) => void
+  /**
+   * O envio do bloco (`FAIXA_NA_AULA`, 17/12/2026): o "Pronto!" da tela da faixa chama isto.
+   * `true` = enviado (a tela mostra a festa); `false` = não foi (o bloco mostra o porquê).
+   */
+  onFinish?: () => Promise<boolean>
+  /** O Ouvir da plataforma (a voz do Zappy, só no Kids) para a tela da faixa. */
+  renderPlatformListen?: MoldaPlatformListen
+  /**
+   * A Proposta da parte (Visionário, 18/12/2026): objetivo (título da parte), público, critérios e
+   * se a parte pede teste com pessoas. A tela do Visionário a mostra só para ler.
+   */
+  lessonBrief?: LessonBriefView
   theme?: 'light' | 'dark'
   /** Palco injetável (testes e playground). */
   viewportFactory?: SceneViewportFactory
@@ -148,6 +164,9 @@ export function MoldaLesson({
   readOnly = false,
   onChange,
   onUnreadableDraft,
+  onFinish,
+  renderPlatformListen,
+  lessonBrief,
   theme = 'light',
   viewportFactory,
   handleRef,
@@ -304,14 +323,31 @@ export function MoldaLesson({
                       {COPY.lesson.overLimit(maxTriangles)}
                     </p>
                   )}
-                  <SceneWorkshopHost
-                    store={boot.store}
-                    initialId={boot.seed.id}
-                    exitable={false}
-                    theme={theme}
-                    onEditorChange={onEditorChange}
-                    {...(viewportFactory ? { viewportFactory } : {})}
-                  />
+                  {locked ? (
+                    <SceneWorkshopHost
+                      store={boot.store}
+                      initialId={boot.seed.id}
+                      exitable={false}
+                      theme={theme}
+                      onEditorChange={onEditorChange}
+                      {...(viewportFactory ? { viewportFactory } : {})}
+                    />
+                  ) : (
+                    <MoldaFaixaNaAulaProvider
+                      aoTerminar={onFinish}
+                      listen={renderPlatformListen}
+                      proposta={lessonBrief}
+                    >
+                      <SceneWorkshopHost
+                        store={boot.store}
+                        initialId={boot.seed.id}
+                        exitable={false}
+                        theme={theme}
+                        onEditorChange={onEditorChange}
+                        {...(viewportFactory ? { viewportFactory } : {})}
+                      />
+                    </MoldaFaixaNaAulaProvider>
+                  )}
                 </ToastProvider>
               </SceneProjectNameLock>
             </MoldaToolAccessProvider>

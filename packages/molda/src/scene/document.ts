@@ -2,6 +2,10 @@
  * Unreleased model domain. Not accepted by the public reader/writer yet.
  * Geometry lives in node-local coordinates; atlas, mirrors and GPU buffers are derived.
  */
+import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
+import type { InventorWork } from '@sistemazero/core/creations/inventor-work'
+import type { NamedVersion } from '@sistemazero/core/creations/named-versions'
+import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import type { PaintTextureDensity, TexelsPerUnit } from '../core/limits'
 import type {
   MoldaAssetBase,
@@ -32,6 +36,12 @@ interface ModelNodeBase extends SceneNode {
   pivot?: Vec3
   /** Unit direction of the authoring pivot's Y axis in geometry-local coordinates. */
   pivotAxis?: Vec3
+  /**
+   * "Contato só no corpo" do Inventor (17/12/2026, formato 4): a peça aparece no jogo, mas a caixa
+   * de contato não conta com ela (as hélices de um drone). Só `true`; ausente = conta. Entra na
+   * impressão do conteúdo (muda o jogo) e sai no GLB como `extras.szSemContato` do nó.
+   */
+  noContact?: true
 }
 
 export type ModelSceneNode = ModelNodeBase &
@@ -162,8 +172,22 @@ export interface SceneMirror {
   offset: number
 }
 
-export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields {
-  formatVersion: 2
+export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields, InventorWork {
+  /**
+   * 2 = a cena de sempre. 3 = a cena com `versions` (Construtor, 17/12/2026): o leitor devolve 3 se,
+   * e só se, há versões; o gravador (`sceneToJson`) só escreve 3 com `CONSTRUTOR_FORMATO.grava`.
+   * 4 = a cena com o trabalho do Inventor (17/12/2026): `plan`, `testLog`, `credits` e `checks` no
+   * topo e a marca `noContact` nas peças; o leitor devolve 4 se, e só se, há algum deles; o gravador
+   * só escreve 4 com `INVENTOR_FORMATO.grava` (`scene/inventorFormat.ts`).
+   * 5 = a cena com o trabalho do Arquiteto (17/12/2026): o campo `arquiteto` no topo; o leitor
+   * devolve 5 se, e só se, há o campo; o gravador só escreve 5 com `ARQUITETO_FORMATO.grava`
+   * (`scene/arquitetoFormat.ts`). As versões nunca guardam o trabalho do Arquiteto.
+   * 6 = a cena com o trabalho do Visionário (18/12/2026): o campo `visionario` no topo (ao lado do
+   * `arquiteto`); o leitor devolve 6 se, e só se, há o campo; o gravador só escreve 6 com
+   * `VISIONARIO_FORMATO.grava` (`scene/visionarioFormat.ts`). As versões nunca o guardam.
+   * ⚠️ Os resumos, o inventário e o armazenamento continuam marcando a GERAÇÃO com 2.
+   */
+  formatVersion: 2 | 3 | 4 | 5 | 6
   kind: 'model'
   settings: { texelsPerUnit: TexelsPerUnit; snap: MoldaSnap; mirrorX: boolean }
   nodes: ModelSceneNode[]
@@ -175,4 +199,45 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields {
   animations?: SceneAnimationClip[]
   /** Internal skin contract. Joints reuse scene nodes and the existing timeline. */
   skins?: SceneSkinBinding[]
+  /**
+   * Versões nomeadas do Construtor (proposta de 17/12/2026), dentro do documento. Formato novo:
+   * o leitor aceita a partir do `formatVersion` 3; só grava com `CONSTRUTOR_FORMATO.grava`.
+   */
+  versions?: MoldaSceneVersion[]
+  // `plan`, `testLog`, `credits` e `checks` (o trabalho do Inventor, `InventorWork` do núcleo):
+  // dentro do documento a partir do `formatVersion` 4, saneados pelo núcleo e fora da impressão.
+  /**
+   * O trabalho do Arquiteto (`ArquitetoWork` do núcleo: critérios, decisões, pendências,
+   * referências, cores com nome, relações e previsões), só no `formatVersion` 5. Saneado pelo
+   * núcleo, fora da impressão do conteúdo, do GLB e dos retratos das versões.
+   */
+  arquiteto?: ArquitetoWork
+  /**
+   * O trabalho do Visionário (`VisionarioWork` do núcleo: Proposta, marcos, testes com pessoas,
+   * licenças, limites, fase, a escala em metros por bloco e as cotas), só no `formatVersion` 6.
+   * Saneado pelo núcleo, fora da impressão do conteúdo, do GLB e dos retratos das versões.
+   */
+  visionario?: VisionarioWork
 }
+
+/**
+ * O retrato que uma versão guarda: a cena, sem as próprias versões. Leva a paleta e a grade junto
+ * (os materiais e as pinturas apontam para índices da paleta): cada retrato é conferido como um
+ * documento inteiro, e voltar a ele não depende da paleta de agora.
+ */
+export type MoldaSceneVersionSnapshot = Pick<
+  MoldaSceneDocument,
+  | 'settings'
+  | 'paletteId'
+  | 'customPalette'
+  | 'extraColors'
+  | 'nodes'
+  | 'geometries'
+  | 'materials'
+  | 'images'
+  | 'mirrors'
+  | 'animations'
+  | 'skins'
+>
+
+export type MoldaSceneVersion = NamedVersion<MoldaSceneVersionSnapshot>

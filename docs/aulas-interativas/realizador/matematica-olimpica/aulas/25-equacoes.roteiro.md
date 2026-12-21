@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Escrever uma letra sem definir o que representa ou aceitar uma solução que satisfaz a conta mas viola o contexto. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Somando as equações, duas vezes o maior é 8; maior=4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Balanças e barras como ponte para símbolos; ocultar a solução até o aluno registrar a previsão e a verificação.
+Um plano cobra R$ 10 fixos e R$ 3 por entrega. A fatura foi R$ 31. Quantas entregas houve?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Separe a tarifa fixa e represente o número de entregas por x.
+
+**Resposta e devolutiva.** 7. Resolva 10 + 3x = 31: 3x = 21 e x = 7.
+
+### Aplique em outro caso
+
+Dois números somam 20 e diferem em 4. Qual é o maior?
+
+**Apoio.** Comece com duas metades iguais e redistribua sem mudar a soma.
+
+**Resposta e devolutiva.** 12. As metades são 10. Transferir 2 de uma à outra cria a diferença 4.

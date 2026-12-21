@@ -110,11 +110,14 @@ async function assertToolOwned(
   if (profileId === undefined && toolOwnershipCached(accountId, tool, now, audience)) return
   const since = toolOwnershipGeneration()
   const ref = creativeToolAccessRef(CREATION_ACCESS_REF[tool], audience)
-  const result = await accessCheck.execute(accountId, [ref], profileId)
+  const result = await accessCheck.execute(accountId, [ref], profileId, {
+    adultTools: audience === 'adult',
+  })
   if (!result.grants.includes(ref) && !result.communities.includes(ref)) {
     throw new AccessDeniedError(`Você não tem acesso ao ${CREATION_TOOL_NAMES[tool]}`)
   }
-  if (profileId === undefined) rememberToolOwned(accountId, tool, now, since, audience)
+  if (profileId === undefined && !result.familyTool)
+    rememberToolOwned(accountId, tool, now, since, audience)
 }
 
 export class ListCreationsService {
@@ -235,7 +238,8 @@ export class ReserveCreationUploadService {
     privileged: boolean,
   ) {
     if (this.creations.audience === 'adult') {
-      if (!this.adultTools) throw new AccessDeniedError('Use sua conta adulta.')
+      if (!this.adultTools || userId !== accountId)
+        throw new AccessDeniedError('Use sua conta adulta.')
       await this.adultTools.assert(userId, tool, privileged)
     }
     await assertToolOwned(

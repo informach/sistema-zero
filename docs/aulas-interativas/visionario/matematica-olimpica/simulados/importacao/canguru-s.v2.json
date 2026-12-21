@@ -1,0 +1,3107 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-s",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-canguru-s",
+    "title": "Avaliação reservada · Canguru S · 3º EM",
+    "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-s",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Canguru S · 3º EM",
+        "description": "Simulado autoral no formato do Canguru S · 3º ano, na linguagem do Visionário: 30 questões em 3 blocos, com figura, folha de consulta, estimativa antes da conta, plano da prova e do dia, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24",
+              "questao-25",
+              "questao-26",
+              "questao-27",
+              "questao-28",
+              "questao-29",
+              "questao-30"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Desvio e média.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Juros de um parcelamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Seno e cosseno.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Funções e gráficos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Raiz de um polinômio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Progressão geométrica.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Contagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Diagonais do cubo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Probabilidade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Logaritmo e ordem de grandeza.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Função por partes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Sistemas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Decaimento exponencial.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Princípio de Cavalieri.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Lei dos cossenos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Escala e volume.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Combinações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Restos por 3 e por 5.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Probabilidade condicional.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Período e amplitude.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Gráficos e amostras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Distância no espaço.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Modelo e limite.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Recorrência e padrão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-25",
+            "statement": "Questão 25: Invariantes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-26",
+            "statement": "Questão 26: Contagem com repetição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-27",
+            "statement": "Questão 27: Resto de um polinômio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-28",
+            "statement": "Questão 28: Ladrilhamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-29",
+            "statement": "Questão 29: Extremos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-30",
+            "statement": "Questão 30: Argumentação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 30 questões, em 3 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, a meta de tempo por trecho e quanto fazer hoje. A folha de consulta fica no topo e consultar não tira ponto. Estime antes da conta, risque as alternativas que descartar e diga como conferiu cada resposta; se pular, diga por quê. No fim, você escolhe o que o adulto vê. A correção aparece depois de entregar. A prova de verdade tem 100 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru S · 3º EM",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As notas 5, 7, 7 e 9 têm média 7 e desvio padrão de cerca de 1,4. Somando 1 ponto a cada nota, como ficam média e desvio?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "média 8; desvio cerca de 2,4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "média 7; desvio cerca de 1,4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "média 8; desvio cerca de 1,4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "média 11; desvio cerca de 1,4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "média 8; desvio 0"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["o desvio diminui", "o desvio fica igual", "o desvio aumenta"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 1 também ao desvio. O desvio mede a distância das notas à média, e essa distância não muda.",
+                        "b": "Somar 1 a todas as notas sobe a média em 1.",
+                        "d": "Somou à média os 4 pontos dados, sem dividir pelas 4 notas.",
+                        "e": "Somar o mesmo a todas não aproxima as notas: só as desloca juntas."
+                      },
+                      "explanation": "Escreva as notas novas: 6, 8, 8 e 10. A soma é 32, e 32 ÷ 4 = 8. As distâncias à média eram −2, 0, 0 e 2; à nova média, 8, continuam −2, 0, 0 e 2. O desvio não muda: cerca de 1,4.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo deslocamento",
+                        "text": "Somar 1 a todas as notas empurra o grupo inteiro 1 casa para a direita. O centro anda junto (a média vai a 8); a largura do grupo, que é o que o desvio mede, fica igual."
+                      },
+                      "variation": {
+                        "prompt": "E se o professor dobrasse todas as notas?",
+                        "answer": "A média vai a 14 e o desvio dobra, a cerca de 2,8: as distâncias à média também dobram."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As quatro notas na reta",
+                      "description": "Uma reta de 4 a 10 com as notas 5, 7, 7 e 9 marcadas por bolinhas, duas delas no 7. Ao lado, a mudança: mais 1 ponto em cada nota.",
+                      "desenho": "vcs-notas",
+                      "valores": {
+                        "notas": [5, 7, 7, 9],
+                        "mudanca": "+1 ponto em cada nota",
+                        "pergunta": "média e desvio: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-28",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "cerca de 4,8%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "110%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0%: não há juros"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 6%", "6% a 20%", "mais de 20%"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Dividiu os R$ 50 de juros pelos R$ 1000 do preço. Depois da entrada, a dívida é R$ 500.",
+                        "c": "Dividiu os R$ 50 pelo total pago, R$ 1050. A taxa é sobre o que se deve.",
+                        "d": "110% é quanto a parcela vale perto da dívida (550 ÷ 500), não os juros.",
+                        "e": "Conferiu só por alto: 500 + 550 = 1050, R$ 50 a mais que à vista."
+                      },
+                      "explanation": "Depois da entrada, quem compra a prazo fica devendo 1000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "500 · (1 + i) = 550 → 1 + i = 1,1 → i = 10%."
+                      },
+                      "variation": {
+                        "prompt": "E se a entrada fosse R$ 750 e a parcela, R$ 300?",
+                        "answer": "20% ao mês: a dívida é R$ 250, e R$ 50 são 20% dela."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "À vista ou a prazo",
+                      "description": "À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.",
+                      "desenho": "vcs-parcelas",
+                      "valores": {
+                        "vista": "R$ 1000",
+                        "entrada": "R$ 500 hoje",
+                        "parcela": "R$ 550 em 1 mês",
+                        "pergunta": "juros ao mês: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-04",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O ponteiro dos minutos de um relógio mede 10 cm. Às 12h10, quantos centímetros a ponta está acima da altura do centro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "cerca de 8,7 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "cerca de 3,3 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "cerca de 9,8 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 4 cm", "4 a 7 cm", "mais de 7 cm"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou o cosseno de 30°: 8,7 cm é quanto a ponta está à direita do centro, não acima.",
+                        "b": "Supôs que a altura cai em ritmo constante, de 10 cm no 12 a 0 no 3. Perto do 12, ela cai devagar.",
+                        "c": "Às 12h10 o ponteiro já saiu do 12: confira no desenho, a ponta está mais baixa que 10 cm.",
+                        "d": "Contou 10 minutos como 10°. Cada minuto vale 6°: 10 minutos são 60°."
+                      },
+                      "explanation": "Às 12h10 o ponteiro aponta para o 2: andou 10 de 60 minutos, 60° a partir do 12, e fica 30° acima da horizontal. No triângulo de hipotenusa 10 cm e ângulo de 30° com a horizontal, a altura é o lado oposto: 10 · sen 30° = 5 cm.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "test",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo triângulo equilátero",
+                        "text": "O centro e as pontas no 12 e no 2 formam um triângulo equilátero de lado 10 cm (60° entre dois lados de 10). A ponta no 2 fica bem na altura do meio entre o centro e o 12: metade de 10, 5 cm."
+                      },
+                      "variation": {
+                        "prompt": "E às 12h20?",
+                        "answer": "5 cm abaixo da altura do centro: o ponteiro aponta para o 4, 30° abaixo da horizontal."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O relógio às 12h10",
+                      "description": "Um relógio às 12h10, com o ponteiro dos minutos de 10 cm apontando para o 2. Uma linha tracejada passa pelo centro, na horizontal, e a altura da ponta acima dela está marcada com um ponto de interrogação.",
+                      "desenho": "vcs-relogio",
+                      "valores": {
+                        "hora": "12h10",
+                        "ponteiro": "10 cm",
+                        "pergunta": "altura: ? cm"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-19",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico de y = f(x) passa pelo ponto (2, 5). Por qual ponto passa, com certeza, o gráfico de y = f(x − 3) + 1?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "(−1, 6)"
+                        },
+                        {
+                          "id": "b",
+                          "label": "(5, 6)"
+                        },
+                        {
+                          "id": "c",
+                          "label": "(5, 4)"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Nenhum: não se conhece f(−1)"
+                        },
+                        {
+                          "id": "e",
+                          "label": "(2, 6)"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Andou 3 para a esquerda. Em f(x − 3), o x precisa ser 3 a mais para dar a mesma entrada: o gráfico vai para a direita.",
+                        "c": "Desceu 1. O + 1 fora do f soma 1 à altura.",
+                        "d": "Testou só x = 2, que leva a f(−1). Com x = 5, a entrada do f é 2, que se conhece.",
+                        "e": "Fez só o + 1 e parou antes do − 3 dentro do f."
+                      },
+                      "explanation": "Procure o x que faz a entrada do f ser 2: x − 3 = 2, então x = 5. Aí y = f(2) + 1 = 5 + 1 = 6. O ponto é (5, 6).",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "relation",
+                        "d": "test",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelo deslocamento",
+                        "text": "O − 3 dentro do f leva o gráfico 3 para a direita; o + 1 fora leva 1 para cima. (2, 5) vai para (2 + 3, 5 + 1) = (5, 6)."
+                      },
+                      "variation": {
+                        "prompt": "E se fosse y = f(x + 3) − 1?",
+                        "answer": "(−1, 4): 3 para a esquerda e 1 para baixo."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O gráfico de f",
+                      "description": "Os eixos x e y e uma curva que passa pelo ponto (2, 5), marcado. Ao lado: y = f(x − 3) + 1 passa por qual ponto?",
+                      "desenho": "vcs-grafico-ponto",
+                      "valores": {
+                        "ponto": [2, 5],
+                        "nova": "y = f(x − 3) + 1",
+                        "pergunta": "passa por ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-24",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O número 2 é raiz do polinômio x³ − 3x² + kx − 2. Quanto vale k?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "−11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "−3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Chegou a 2k = 6 e parou antes de dividir por 2.",
+                        "b": "Substituiu x = −2. A raiz é 2.",
+                        "c": "Esqueceu o − 2 do fim: 8 − 12 + 2k = 0.",
+                        "e": "Errou o sinal ao passar para o outro lado: 2k = −6."
+                      },
+                      "explanation": "Ser raiz quer dizer que P(2) = 0. Troque x por 2: 8 − 12 + 2k − 2 = 0, ou seja, 2k − 6 = 0 e k = 3. Confira: 8 − 12 + 6 − 2 = 0.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela fatoração",
+                        "text": "Com k = 3, x³ − 3x² + 3x − 2 = (x − 2)(x² − x + 1). O fator (x − 2) aparece: o resto da divisão por x − 2 é zero."
+                      },
+                      "variation": {
+                        "prompt": "E se a raiz fosse 1?",
+                        "answer": "k = 4: 1 − 3 + k − 2 = 0."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O polinômio e a raiz",
+                      "description": "Um quadro com o polinômio x³ − 3x² + kx − 2 e a informação: x = 2 é raiz. Embaixo, k com um ponto de interrogação.",
+                      "desenho": "vcs-polinomio",
+                      "valores": {
+                        "polinomio": "P(x) = x³ − 3x² + kx − 2",
+                        "dado": "x = 2 é raiz",
+                        "pergunta": "k = ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-08",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes seguidas (se fosse possível), que espessura teria a pilha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "cerca de 2 mm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "cerca de 10 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "cerca de 5 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "cerca de 1 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "cerca de 1 mm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 1 cm", "1 cm a 1 m", "mais de 1 m"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Multiplicou 2 por 10 (0,1 × 20). A cada dobra a espessura dobra: é 2¹⁰, não 2 × 10.",
+                        "c": "Contou 9 dobras: 0,1 × 2⁹ = 51,2 mm.",
+                        "d": "Achou 102,4 e leu em centímetros. A folha está em milímetros: 102,4 mm ≈ 10 cm.",
+                        "e": "Somou uma folha a cada dobra (1,1 mm). Dobrar junta a pilha toda com ela mesma."
+                      },
+                      "explanation": "Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1024 camadas. 1024 × 0,1 mm = 102,4 mm, cerca de 10 cm.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "cases",
+                        "d": "test",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela PG",
+                        "text": "As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1000: cerca de 100 mm."
+                      },
+                      "variation": {
+                        "prompt": "E com 20 dobras?",
+                        "answer": "Cerca de 105 m: 2²⁰ ≈ 1 milhão de camadas de 0,1 mm."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A folha dobrada",
+                      "description": "Uma folha de 0,1 mm, a mesma dobrada uma vez (2 camadas) e duas vezes (4 camadas), fora de escala. Depois de 10 dobras, a espessura com um ponto de interrogação.",
+                      "desenho": "vcs-dobras",
+                      "valores": {
+                        "folha": "0,1 mm",
+                        "dobras": 10,
+                        "pergunta": "10 dobras: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-09",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos números de três algarismos têm todos os algarismos ímpares?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "60"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "450"
+                        },
+                        {
+                          "id": "d",
+                          "label": "243"
+                        },
+                        {
+                          "id": "e",
+                          "label": "125"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Proibiu algarismos repetidos (5 × 4 × 3). Em 333 ou 151, repetir pode.",
+                        "b": "Somou as casas: 5 + 5 + 5. Cada escolha combina com todas as outras: multiplique.",
+                        "c": "Contou os números ímpares de três algarismos: neles, só o último precisa ser ímpar.",
+                        "d": "Fez 3⁵. São 3 casas com 5 opções cada: 5³."
+                      },
+                      "explanation": "Comece pequeno: com um algarismo há 5 (1, 3, 5, 7, 9). Com dois, cada um dos 5 primeiros combina com 5 segundos: 25. Com três, 25 × 5 = 125.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo princípio multiplicativo",
+                        "text": "5 opções na centena, 5 na dezena e 5 na unidade: 5 · 5 · 5 = 125. O zero é par, então nem aparece."
+                      },
+                      "variation": {
+                        "prompt": "E se todos tivessem de ser pares?",
+                        "answer": "100: 4 opções na centena (2, 4, 6, 8, sem o 0) e 5 nas outras: 4 · 5 · 5."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Três casas e os ímpares",
+                      "description": "Três casas vazias para a centena, a dezena e a unidade. Embaixo, os algarismos ímpares: 1, 3, 5, 7 e 9.",
+                      "desenho": "vcs-casas",
+                      "valores": {
+                        "casas": ["centena", "dezena", "unidade"],
+                        "algarismos": [1, 3, 5, 7, 9],
+                        "pergunta": "quantos números?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-12",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos segmentos que ligam dois vértices de um cubo passam pelo interior dele?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "28"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou as diagonais das faces, que ficam na superfície.",
+                        "c": "Contou uma por vértice. Cada diagonal tem duas pontas: 8 ÷ 2 = 4.",
+                        "d": "Somou as 12 diagonais das faces às 4 que passam por dentro.",
+                        "e": "Contou todos os segmentos entre vértices, com as arestas e as diagonais das faces."
+                      },
+                      "explanation": "Fique num vértice. Dos outros 7, três estão ligados por aresta e três pela diagonal de uma face. Só o vértice oposto é ligado por dentro: uma diagonal por vértice. São 8 vértices, e cada diagonal tem duas pontas: 4.",
+                      "errorKindByChoiceId": {
+                        "b": "question",
+                        "c": "cases",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "contando tudo",
+                        "text": "São C(8, 2) = 28 segmentos entre vértices: 12 arestas, 12 diagonais de faces (2 em cada uma das 6) e sobram 28 − 24 = 4, que passam por dentro."
+                      },
+                      "variation": {
+                        "prompt": "E num prisma de base hexagonal?",
+                        "answer": "18: dos 66 segmentos, 18 são arestas e 30 são diagonais de faces."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O cubo e os vértices",
+                      "description": "Um cubo com os 8 vértices marcados por bolinhas, as arestas escondidas tracejadas. Ao lado: quantos segmentos passam por dentro?",
+                      "desenho": "vcs-cubo",
+                      "valores": {
+                        "pergunta": "por dentro: quantos?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-18",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lançam-se dois dados comuns e multiplicam-se os números que saem. Qual é a chance de o produto ser par?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1/4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3/4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5/7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1: é certeza"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 1/2", "cerca de 1/2", "mais de 1/2"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Supôs que par e ímpar dividem meio a meio. Basta um dos dados ser par para o produto ser par.",
+                        "b": "1/4 é a chance de o produto ser ímpar: os dois dados ímpares.",
+                        "d": "Contou os 21 pares sem ordem como se tivessem a mesma chance. (1, 2) e (2, 1) são resultados diferentes.",
+                        "e": "Somou 1/2 + 1/2. Os dois dados podem ser pares juntos: as chances não se somam assim."
+                      },
+                      "explanation": "O produto só é ímpar se os dois forem ímpares: 3 × 3 = 9 dos 36 resultados. Os outros 27 dão produto par. 27/36 = 3/4.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo contrário",
+                        "text": "P(ímpar) = 1/2 · 1/2 = 1/4, então P(par) = 1 − 1/4 = 3/4."
+                      },
+                      "variation": {
+                        "prompt": "E com três dados?",
+                        "answer": "7/8: o produto só é ímpar com os três ímpares, 1/8."
+                      },
+                      "estimateBand": 2
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois dados e o produto",
+                      "description": "Dois dados comuns, ainda rolando, com o sinal de vezes entre eles. Ao lado: o produto é par?",
+                      "desenho": "vcs-dados",
+                      "valores": {
+                        "pergunta": "produto par?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-20",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["até 10", "11 a 20", "mais de 20"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "log 2⁵⁰ ≈ 15,05 diz que 2⁵⁰ ≈ 1,1 × 10¹⁵, e 10¹⁵ já tem 16 algarismos.",
+                        "b": "Achou que cada dobro ganha um algarismo. Dobrar só às vezes muda o número de algarismos.",
+                        "c": "Calculou 2 × 50 = 100, que tem 3 algarismos. 2⁵⁰ é o 2 multiplicado por ele mesmo 50 vezes.",
+                        "e": "Usou 2³ ≈ 10 (50 ÷ 3 ≈ 17). Mas 2³ = 8: a conta passa do valor."
+                      },
+                      "explanation": "Comece por um caso que dá para conferir: 2¹⁰ = 1024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo logaritmo",
+                        "text": "log 2⁵⁰ = 50 · 0,301 = 15,05. Fica entre 15 e 16: 2⁵⁰ está entre 10¹⁵ e 10¹⁶ e tem 15 + 1 = 16 algarismos."
+                      },
+                      "variation": {
+                        "prompt": "E 2¹⁰⁰?",
+                        "answer": "31 algarismos: log 2¹⁰⁰ ≈ 30,1."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os algarismos de 2⁵⁰",
+                      "description": "O número 2⁵⁰ escrito com casas vazias, sem dizer quantas, e o dado: log 2 ≈ 0,301.",
+                      "desenho": "vcs-algarismos",
+                      "valores": {
+                        "numero": "2⁵⁰",
+                        "dado": "log 2 ≈ 0,301",
+                        "pergunta": "quantos algarismos?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-34",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A conta de água cobra R$ 4 por m³ até 10 m³ e R$ 7 por m³ no que passar de 10 m³. Quanto paga quem gasta 16 m³?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 82"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 112"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 64"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 42"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 89"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de R$ 64", "entre R$ 64 e R$ 112", "mais de R$ 112"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Cobrou R$ 7 nos 16 m³. O preço maior vale só no que passa de 10.",
+                        "c": "Cobrou R$ 4 nos 16 m³.",
+                        "d": "Calculou só a parte acima de 10 m³ (6 × 7) e esqueceu os primeiros 10.",
+                        "e": "Contou 7 m³ acima de 10, de 10 a 16 com as duas pontas. Passam de 10 só 16 − 10 = 6."
+                      },
+                      "explanation": "Separe o consumo: os primeiros 10 m³ custam 10 × 4 = R$ 40; os 6 m³ restantes, 6 × 7 = R$ 42. Total: R$ 82.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "Para x > 10: c(x) = 40 + 7(x − 10). c(16) = 40 + 42 = 82."
+                      },
+                      "variation": {
+                        "prompt": "E quem gasta 8 m³?",
+                        "answer": "R$ 32: abaixo de 10 m³ só vale a primeira faixa."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas faixas da conta",
+                      "description": "Uma régua de consumo de 0 a 20 m³: até 10 m³, R$ 4 por m³; acima de 10 m³, R$ 7 por m³. Uma seta marca 16 m³, com o valor a pagar em interrogação.",
+                      "desenho": "vcs-faixas",
+                      "valores": {
+                        "faixas": ["R$ 4 por m³", "R$ 7 por m³"],
+                        "limite": 10,
+                        "consumo": 16,
+                        "pergunta": "16 m³: R$ ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-07",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Maçã e pera custam juntas R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Quanto custa a banana?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 23"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 8,50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 33"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 23 é o preço das três frutas juntas.",
+                        "b": "Supôs pera e banana com o mesmo preço (17 ÷ 2). Elas não precisam custar igual.",
+                        "c": "Somou as três etiquetas (46) e tirou 13 sem dividir por 2: cada fruta aparece duas vezes na soma.",
+                        "e": "R$ 3 é quanto a banana custa a mais que a pera (16 − 13)."
+                      },
+                      "explanation": "Some as três etiquetas: 13 + 17 + 16 = 46. Cada fruta entra duas vezes, então as três juntas custam 23. Tire maçã e pera (13): a banana custa 23 − 13 = R$ 10. Confira: pera 7, maçã 6.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "por substituição",
+                        "text": "A 3ª etiqueta menos a 1ª: banana − pera = 3. Com pera + banana = 17: 2 · banana = 20, banana = 10."
+                      },
+                      "variation": {
+                        "prompt": "E se maçã e banana custassem R$ 18?",
+                        "answer": "R$ 11: as três somam 24, e 24 − 13 = 11."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Três etiquetas de frutas",
+                      "description": "Três etiquetas: maçã e pera, R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Embaixo, a banana sozinha com o preço em interrogação.",
+                      "desenho": "vcs-frutas",
+                      "valores": {
+                        "etiquetas": ["maçã + pera", "pera + banana", "maçã + banana"],
+                        "precos": ["R$ 13", "R$ 17", "R$ 16"],
+                        "pergunta": "banana: R$ ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-31",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um remédio perde 20% da quantidade no corpo a cada hora. Que porcentagem da dose ainda resta depois de 3 horas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "40%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "51,2%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48,8%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "64%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0,8%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 45%", "45% a 60%", "mais de 60%"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirou 20% da dose inicial a cada hora (3 × 20% = 60%). Cada hora tira 20% do que restou, que é menos.",
+                        "c": "48,8% é o que saiu do corpo, não o que resta.",
+                        "d": "Parou em 2 horas: 0,8² = 0,64.",
+                        "e": "Multiplicou as perdas (0,2³). Quem se multiplica são as partes que ficam, 0,8."
+                      },
+                      "explanation": "Comece com 100 mg. Depois de 1 hora restam 80. Depois de 2, 80 − 16 = 64. Depois de 3, 64 − 12,8 = 51,2. Resta 51,2% da dose.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "question",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo fator",
+                        "text": "Perder 20% é multiplicar por 0,8. Em 3 horas: 0,8³ = 0,512 = 51,2%."
+                      },
+                      "variation": {
+                        "prompt": "E depois de 6 horas?",
+                        "answer": "Cerca de 26%: 0,8⁶ ≈ 0,262, que é 51,2% de 51,2%."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A dose do remédio",
+                      "description": "Uma coluna cheia com a dose inteira, 100%, na hora 0. Uma seta diz: perde 20% a cada hora. Na hora 3, uma coluna tracejada com um ponto de interrogação.",
+                      "desenho": "vcs-remedio",
+                      "valores": {
+                        "inicio": "100%",
+                        "regra": ["perde 20%", "a cada hora"],
+                        "pergunta": "?%"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-06",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pilha de cartões quadrados de 6 cm de lado foi empurrada e ficou inclinada: tem 4 cm de altura e lateral de 5 cm. Qual é o volume?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "180 cm³"
+                        },
+                        {
+                          "id": "b",
+                          "label": "48 cm³"
+                        },
+                        {
+                          "id": "c",
+                          "label": "216 cm³"
+                        },
+                        {
+                          "id": "d",
+                          "label": "120 cm³"
+                        },
+                        {
+                          "id": "e",
+                          "label": "144 cm³"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou a lateral inclinada, 5 cm, como altura. A altura é a distância na vertical: 4 cm.",
+                        "b": "Dividiu por 3, como numa pirâmide. A pilha é um prisma: cada cartão continua inteiro.",
+                        "c": "Supôs um cubo de 6 cm. A pilha tem só 4 cm de altura.",
+                        "d": "Multiplicou as três medidas do desenho (6 × 5 × 4). A base é o quadrado, 6 × 6."
+                      },
+                      "explanation": "Antes de empurrar, a pilha era uma caixa de 6 × 6 × 4 = 144 cm³. Empurrar não muda nenhum cartão: cada camada tem a mesma área, na mesma altura. O volume continua 144 cm³.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "test",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pelo princípio de Cavalieri",
+                        "text": "Sólidos de mesma altura com cortes de mesma área em cada nível têm o mesmo volume. V = área da base × altura = 36 × 4 = 144 cm³."
+                      },
+                      "variation": {
+                        "prompt": "E se a pilha fosse empurrada mais, com lateral de 8 cm e a mesma altura?",
+                        "answer": "144 cm³ de novo: a base e a altura não mudaram."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A pilha inclinada",
+                      "description": "Uma pilha de cartões quadrados empurrada para o lado, vista de frente: o lado do cartão é 6 cm, a lateral inclinada mede 5 cm e a altura, na vertical tracejada, 4 cm.",
+                      "desenho": "vcs-pilha",
+                      "valores": {
+                        "lado": "6 cm",
+                        "lateral": "5 cm",
+                        "altura": "4 cm",
+                        "pergunta": "volume: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-26",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "cerca de 9,4 km"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13 km"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7 km"
+                        },
+                        {
+                          "id": "d",
+                          "label": "cerca de 11,4 km"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6,5 km"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 5 km", "5 a 8 km", "mais de 8 km"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou Pitágoras: 5² + 8² = 89. O ângulo é 60°, não 90°.",
+                        "b": "Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 5 + 8.",
+                        "d": "Trocou o sinal: somou 2 · 5 · 8 · cos 60° em vez de subtrair (√129).",
+                        "e": "Fez a média de 5 e 8. O terceiro lado depende do ângulo."
+                      },
+                      "explanation": "Baixe a altura do barco de 5 km sobre a direção do outro. Com 60°, o pé fica a 5 · cos 60° = 2,5 km do farol, e a altura mede 5 · sen 60° ≈ 4,33 km. Sobram 8 − 2,5 = 5,5 km. Distância: √(5,5² + 4,33²) ≈ √(30,25 + 18,75) = √49 = 7 km.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela lei dos cossenos",
+                        "text": "d² = 5² + 8² − 2 · 5 · 8 · cos 60° = 25 + 64 − 40 = 49, d = 7 km."
+                      },
+                      "variation": {
+                        "prompt": "E se o ângulo fosse 120°?",
+                        "answer": "Cerca de 11,4 km: d² = 89 + 40 = 129. O ângulo maior afasta os barcos."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O farol e os dois barcos",
+                      "description": "Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.",
+                      "desenho": "vcs-farol",
+                      "valores": {
+                        "lados": ["5 km", "8 km"],
+                        "angulo": "60°",
+                        "pergunta": "?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-19",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3 000 t"
+                        },
+                        {
+                          "id": "b",
+                          "label": "0,3 t"
+                        },
+                        {
+                          "id": "c",
+                          "label": "30 t"
+                        },
+                        {
+                          "id": "d",
+                          "label": "300 t"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3 000 000 t"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 100 t", "100 a 10 000 t", "mais de 10 000 t"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Multiplicou por 100, a escala do comprimento. A massa acompanha o volume.",
+                        "c": "Multiplicou por 100², a escala da área.",
+                        "d": "Contou um fator 10 a menos: 100³ é 1 000 000.",
+                        "e": "Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t."
+                      },
+                      "explanation": "Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pela razão de semelhança",
+                        "text": "Comprimentos × k, áreas × k², volumes × k³. Com k = 100: 3 kg · 10⁶ = 3 · 10⁶ kg = 3 · 10³ t."
+                      },
+                      "variation": {
+                        "prompt": "E na escala 1 : 50?",
+                        "answer": "375 t: 3 kg × 50³ = 375 000 kg."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A maquete e o prédio",
+                      "description": "Uma maquete pequena de 3 kg ao lado do contorno de um prédio grande, fora de escala, com a escala 1 : 100 e a massa do prédio em interrogação.",
+                      "desenho": "vcs-maquete",
+                      "valores": {
+                        "massa": "3 kg",
+                        "escala": "escala 1 : 100",
+                        "pergunta": "? t"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-15",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1680"
+                        },
+                        {
+                          "id": "b",
+                          "label": "56"
+                        },
+                        {
+                          "id": "c",
+                          "label": "32"
+                        },
+                        {
+                          "id": "d",
+                          "label": "70"
+                        },
+                        {
+                          "id": "e",
+                          "label": "35"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou a ordem dos vértices: 8 · 7 · 6 · 5. Os mesmos 4 pontos formam um só quadrilátero.",
+                        "b": "Contou triângulos, C(8, 3) = 56.",
+                        "c": "Multiplicou 8 por 4.",
+                        "e": "Fixou um dos pontos: C(7, 3) = 35 conta só os quadriláteros que usam esse ponto."
+                      },
+                      "explanation": "Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1680 ÷ 24 = 70.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "por um ponto",
+                        "text": "Separe os que usam o ponto 1 e os que não usam: C(7, 3) + C(7, 4) = 35 + 35 = 70."
+                      },
+                      "variation": {
+                        "prompt": "E com 9 pontos?",
+                        "answer": "126: C(9, 4) = 9 · 8 · 7 · 6 ÷ 24."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Oito pontos na circunferência",
+                      "description": "Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.",
+                      "desenho": "vcs-pontos-circulo",
+                      "valores": {
+                        "pontos": 8,
+                        "exemplo": [0, 2, 3, 6],
+                        "pergunta": "quantos quadriláteros?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-11",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "29"
+                        },
+                        {
+                          "id": "e",
+                          "label": "14"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou os restos. Com 6 figurinhas, em grupos de 3 não sobra nada.",
+                        "b": "Multiplicou os restos. Com 8, em grupos de 5 sobram 3, não 4.",
+                        "c": "Ficou só com o resto por 3. Com 2, em grupos de 5 sobram 2.",
+                        "d": "29 cumpre as duas condições, mas é um total possível, não o resto: 29 = 15 + 14."
+                      },
+                      "explanation": "Liste os totais que sobram 4 em grupos de 5: 4, 9, 14, 19, 24, 29… Teste grupos de 3: 4 sobra 1, 9 sobra 0, 14 sobra 2. O 14 serve, e o próximo é 14 + 15 = 29. Em grupos de 15, sobram 14.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "test",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelo que falta",
+                        "text": "Sobrar 2 em grupos de 3 é faltar 1 para fechar um grupo; sobrar 4 em grupos de 5 também. Com mais uma figurinha fecham grupos de 3 e de 5, logo de 15. Então sobram 15 − 1 = 14."
+                      },
+                      "variation": {
+                        "prompt": "E se em grupos de 5 sobrassem 3?",
+                        "answer": "8: 8 sobra 2 em grupos de 3 e 3 em grupos de 5."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Grupos de 3, de 5 e de 15",
+                      "description": "Duas fileiras de figurinhas, sem o total: em grupos de 3 sobram 2; em grupos de 5 sobram 4. Embaixo, grupos de 15 com as que sobram em interrogação.",
+                      "desenho": "vcs-grupos",
+                      "valores": {
+                        "linhas": ["grupos de 3: sobram 2", "grupos de 5: sobram 4"],
+                        "pergunta": "grupos de 15: sobram ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-41",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma urna tem 3 bolas vermelhas e 2 azuis. Tiram-se duas, uma depois da outra, sem repor. A segunda é vermelha. Qual a chance de a primeira ter sido vermelha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3/5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3/10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3/4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9/25"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 0,45", "0,45 a 0,55", "mais de 0,55"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Não usou a informação: 3/5 é a chance da primeira antes de saber da segunda.",
+                        "c": "3/10 é a chance de as duas serem vermelhas, sem saber nada antes.",
+                        "d": "Tirou a segunda da urna mas deixou 3 vermelhas para a primeira. Se a segunda é vermelha, sobram 2 vermelhas entre 4.",
+                        "e": "9/25 seria com reposição, e é a chance de as duas saírem vermelhas."
+                      },
+                      "explanation": "Numere as bolas e liste as 20 retiradas em ordem (5 × 4). A segunda é vermelha em 12 delas (4 × 3). Dessas, a primeira também é vermelha em 3 × 2 = 6. 6 de 12: 1/2.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "question",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela simetria",
+                        "text": "Saber da segunda é como saber da primeira: tanto faz qual sai antes. Com uma vermelha já reservada, a outra bola vem das 4 restantes, com 2 vermelhas: 2/4 = 1/2."
+                      },
+                      "variation": {
+                        "prompt": "E se a segunda fosse azul?",
+                        "answer": "3/4: sobram 3 vermelhas e 1 azul para a outra bola."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A urna e as duas retiradas",
+                      "description": "Uma urna com 3 bolas vermelhas e 2 azuis. Ao lado, duas casas: a 1ª retirada com um ponto de interrogação e a 2ª, vermelha.",
+                      "desenho": "vcs-urna",
+                      "valores": {
+                        "vermelhas": 3,
+                        "azuis": 2,
+                        "pergunta": "1ª: vermelha?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-20",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um ponto de uma roda-d’água tem altura h(t) = 3 + 2 · sen(πt/6) metros, t em minutos. Por quanto tempo, em cada volta, fica acima de 4 m?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6 minutos"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3 minutos"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4 minutos"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2 minutos"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5 minutos"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": [
+                          "menos de 1/4 da volta",
+                          "1/4 a 1/2 da volta",
+                          "metade da volta ou mais"
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "6 minutos é o tempo acima do centro, 3 m. Acima de 4 m é menos.",
+                        "b": "Supôs que a altura muda em ritmo constante. O ponto anda devagar perto do topo e fica mais tempo lá em cima.",
+                        "d": "2 minutos é só a subida, de t = 1 a t = 3. Ele também fica acima de 4 m na descida, até t = 5.",
+                        "e": "t = 5 é o instante em que ele desce de 4 m, não o tempo acima."
+                      },
+                      "explanation": "Ache quando h = 4: 2 · sen(πt/6) = 1, sen(πt/6) = 1/2. Na primeira volta, πt/6 = π/6 ou 5π/6: t = 1 e t = 5. Entre os dois, o ponto está acima de 4 m: 5 − 1 = 4 minutos.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pela roda",
+                        "text": "A volta dura 12 minutos (πt/6 anda 2π quando t anda 12). Acima de 4 m, metade do raio acima do centro, fica um arco de 120°, um terço da volta: 12 ÷ 3 = 4 minutos."
+                      },
+                      "variation": {
+                        "prompt": "E com h(t) = 3 + 2 · sen(πt/12)?",
+                        "answer": "8 minutos: a volta passa a 24 minutos, e o trecho acima de 4 m continua um terço dela."
+                      },
+                      "estimateBand": 1,
+                      "investigate": {
+                        "kind": "sine-period",
+                        "label": "v em sen(πt/v)",
+                        "min": 2,
+                        "max": 30,
+                        "value": 6,
+                        "params": {
+                          "center": 3
+                        }
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A roda-d’água",
+                      "description": "Uma roda-d’água com um ponto marcado na borda e a altura h(t) = 3 + 2 · sen(πt/6), em metros. Uma linha tracejada marca a altura de 4 m.",
+                      "desenho": "vcs-roda-dagua",
+                      "valores": {
+                        "formula": "h(t) = 3 + 2 · sen(πt/6)",
+                        "linha": "4 m",
+                        "pergunta": "acima de 4 m: ? min"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-19",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "80%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "cerca de 79%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "47,5%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "30%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 25%", "25% a 60%", "mais de 60%"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.",
+                        "b": "Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
+                        "c": "Fez a média de 80% e 15%. O site não fala da escola.",
+                        "d": "Leu 30 alunos como 30%. São 30 de 200."
+                      },
+                      "explanation": "Pergunte primeiro quem foi ouvido. No site, só visitantes que quiseram responder: dizem algo sobre eles, não sobre a escola. Na escola, 200 sorteados: 30 de 200 = 15%.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "cases",
+                        "c": "relation",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pela fração",
+                        "text": "30/200 = 15/100 = 15%. Os 80% do site ficam de fora porque a amostra não foi sorteada entre os alunos."
+                      },
+                      "variation": {
+                        "prompt": "E se os 200 fossem os alunos na sala de informática no intervalo?",
+                        "answer": "A estimativa perde a força: quem está ali pode jogar mais que os outros. A amostra precisa ser sorteada entre todos."
+                      },
+                      "estimateBand": 0
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Duas pesquisas",
+                      "description": "Dois quadros. No site de jogos, quem quis responder: 8 mil de 10 mil jogam mais de 2 horas por dia. Na escola, 200 alunos sorteados: 30 jogam. Embaixo, a estimativa para a escola em interrogação.",
+                      "desenho": "vcs-pesquisas",
+                      "valores": {
+                        "site": ["site de jogos", "quem quis responder", "8 mil de 10 mil"],
+                        "escola": ["escola", "200 alunos sorteados", "30 de 200"],
+                        "pergunta": "na escola: ?%"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-28",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "19 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "cerca de 20,3 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Esqueceu a altura: √(3² + 4²) = 5 é só o deslocamento no chão.",
+                        "c": "Somou 3 + 4 + 12: é o caminho em escada, pelas três direções. A reta é mais curta.",
+                        "d": "12 m é só a subida.",
+                        "e": "Usou as somas das coordenadas, (5, 8, 18), em vez das diferenças."
+                      },
+                      "explanation": "Ache quanto ele anda em cada direção: 3, 4 e 12. No chão, 3 e 4 dão √(9 + 16) = 5. Com a subida de 12: √(5² + 12²) = √169 = 13 m.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "d = √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13."
+                      },
+                      "variation": {
+                        "prompt": "E se ele fosse até (7, 10, 27)?",
+                        "answer": "26 m: as diferenças dobram (6, 8, 24), e a distância também."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O voo do drone",
+                      "description": "Eixos x, y e z em perspectiva, o ponto de partida (1, 2, 3) e o de chegada (4, 6, 15), ligados por uma reta tracejada com um ponto de interrogação.",
+                      "desenho": "vcs-drone",
+                      "valores": {
+                        "de": "(1, 2, 3)",
+                        "ate": "(4, 6, 15)",
+                        "pergunta": "? m"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-25",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um bebê mediu 50 cm ao nascer e 75 cm com 1 ano. Modelo A: +25 cm/ano. Modelo B: ×1,5 por ano. O que cada um prevê aos 20 anos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "A: 5,5 m; B: cerca de 1,7 km. Nenhum serve"
+                        },
+                        {
+                          "id": "b",
+                          "label": "A: 5,5 m; B: 15 m. Nenhum serve"
+                        },
+                        {
+                          "id": "c",
+                          "label": "A: 5,5 m; B: cerca de 1,7 km. Só o A serve"
+                        },
+                        {
+                          "id": "d",
+                          "label": "A: 5 m; B: cerca de 1,7 km. Nenhum serve"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Nenhum: aos 20 anos, cerca de 1,75 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": [
+                          "B aos 20: menos de 10 m",
+                          "B aos 20: de 10 m a 1 km",
+                          "B aos 20: mais de 1 km"
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.",
+                        "c": "5,5 m também é impossível: o modelo A acerta o 1º ano, mas não vale por 20 anos.",
+                        "d": "No A, esqueceu os 50 cm do nascimento: 25 × 20 = 500 cm.",
+                        "e": "1,75 m é a altura que se espera de verdade, não o que os modelos preveem."
+                      },
+                      "explanation": "Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "test",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelo limite do modelo",
+                        "text": "Os dois foram feitos com só dois pontos, o nascimento e 1 ano. Fora desse trecho nada os confirma, e o crescimento de uma pessoa desacelera e para perto dos 18 anos."
+                      },
+                      "variation": {
+                        "prompt": "E se usássemos os modelos para 2 anos?",
+                        "answer": "A dá 1 m e B, cerca de 1,1 m. Uma criança de 2 anos mede perto de 85 cm: já aos 2 anos os dois passam do real."
+                      },
+                      "estimateBand": 2
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois modelos com os mesmos dados",
+                      "description": "Um gráfico de altura por idade com dois pontos: 50 cm ao nascer e 75 cm com 1 ano. Saem deles duas curvas, a do modelo A (+25 cm por ano) e a do B (×1,5 por ano); aos 20 anos, um ponto de interrogação.",
+                      "desenho": "vcs-bebe",
+                      "valores": {
+                        "dados": [50, 75],
+                        "modelos": ["A: +25 cm/ano", "B: ×1,5 por ano"],
+                        "pergunta": "aos 20 anos: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-07",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1024"
+                        },
+                        {
+                          "id": "b",
+                          "label": "19"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1023"
+                        },
+                        {
+                          "id": "d",
+                          "label": "511"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2047"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Viu o padrão 2ⁿ e esqueceu o − 1: 1, 3, 7, 15 ficam 1 abaixo de 2, 4, 8, 16.",
+                        "b": "Supôs que cresce de 2 em 2 (1, 3, 5…). Pela regra, a₃ = 7: faltou testar.",
+                        "d": "Parou em 9 discos: a₉ = 511.",
+                        "e": "Contou um disco a mais: a₁₁ = 2047."
+                      },
+                      "explanation": "Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1023. Confira seguindo a regra até o fim: …, 255, 511, 1023.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "somando 1",
+                        "text": "Some 1 aos dois lados: aₙ₊₁ + 1 = 2(aₙ + 1). Então aₙ + 1 dobra a cada disco, começando em 2: aₙ + 1 = 2ⁿ."
+                      },
+                      "variation": {
+                        "prompt": "E se a regra fosse aₙ₊₁ = 2aₙ + 2, com a₁ = 2?",
+                        "answer": "2046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A Torre de Hanói",
+                      "description": "Três pinos e uma torre de discos no primeiro, do maior embaixo ao menor em cima. Ao lado, a regra: a₁ = 1 e aₙ₊₁ = 2aₙ + 1; para 10 discos, um ponto de interrogação.",
+                      "desenho": "vcs-hanoi",
+                      "valores": {
+                        "discos": 5,
+                        "regra": ["a₁ = 1", "aₙ₊₁ = 2aₙ + 1"],
+                        "pergunta": "a₁₀ = ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-10",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              },
+              {
+                "key": "questao-25",
+                "title": "Questão 25",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Sim: todos azuis, que já são a maioria"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Sim, depois de encontros suficientes"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Não: o total, 9, nunca muda"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Não: as diferenças entre as cores mudam de 3 em 3 e nenhuma é múltipla de 3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Não: os azuis só podem aumentar"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Ser maioria não garante nada: para todos ficarem azuis, vermelhos e verdes teriam de zerar juntos, e a diferença entre eles só muda de 3 em 3, a partir de 1.",
+                        "b": "Nenhuma sequência de encontros chega lá: as diferenças, divididas por 3, sempre deixam o mesmo resto.",
+                        "c": "O total não muda, é verdade, mas 9 camaleões de uma cor só também somam 9: o total não decide.",
+                        "e": "Um azul que encontra um vermelho vira verde: os azuis também diminuem."
+                      },
+                      "explanation": "Teste encontros e olhe as diferenças. (2, 3, 4) → vermelho com verde → (1, 2, 6) → verde com azul → (3, 1, 5). Cada diferença muda 0 ou 3; as de início, 1, 1 e 2, nunca chegam a um múltiplo de 3. Todos de uma cor exigiria duas cores com 0, de diferença 0.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelos restos",
+                        "text": "Por 3, (2, 3, 4) deixa os restos (2, 0, 1). Um encontro tira 1 de duas cores e soma 2 na outra: por 3, é tirar 1 de todas. Os três restos seguem sempre diferentes, e todos de uma cor exigiria dois zeros, de restos iguais."
+                      },
+                      "variation": {
+                        "prompt": "E com 2 vermelhos, 5 verdes e 2 azuis?",
+                        "answer": "Sim: dois encontros de vermelho com azul deixam os 9 verdes."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os camaleões e a regra",
+                      "description": "Três grupos de camaleões: 2 vermelhos, 3 verdes e 4 azuis. Embaixo, a regra: quando dois de cores diferentes se encontram, os dois viram a terceira cor.",
+                      "desenho": "vcs-camaleoes",
+                      "valores": {
+                        "grupos": [2, 3, 4],
+                        "nomes": ["vermelhos", "verdes", "azuis"],
+                        "regra": [
+                          "dois de cores diferentes se encontram:",
+                          "os dois viram a terceira cor"
+                        ],
+                        "pergunta": "todos da mesma cor?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-22",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.25"
+                },
+                "criterionKeys": ["questao-25"],
+                "assets": []
+              },
+              {
+                "key": "questao-26",
+                "title": "Questão 26",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De quantos jeitos se podem repartir 6 figurinhas iguais entre 3 irmãos, se alguém pode ficar sem nenhuma?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "729"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "21"
+                        },
+                        {
+                          "id": "e",
+                          "label": "28"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tratou as figurinhas como diferentes: 3⁶ escolhe um irmão para cada uma. Como são iguais, só importa quantas cada um recebe.",
+                        "b": "Contou só os jeitos em que todos recebem pelo menos uma.",
+                        "c": "Tratou os irmãos como iguais: 4, 1, 1 e 1, 4, 1 são jeitos diferentes.",
+                        "d": "Usou um lugar a menos: C(7, 2). São 6 bolinhas e 2 tracinhos, 8 lugares."
+                      },
+                      "explanation": "Fixe o que o 1º irmão recebe. Com 0, os outros dois repartem 6: 7 jeitos. Com 1: 6 jeitos. … Com 6: 1 jeito. Total: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "cases",
+                        "d": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "bolinhas e tracinhos",
+                        "text": "Enfileire 6 bolinhas e 2 tracinhos: as bolinhas antes do 1º tracinho são do 1º irmão, e assim por diante. Basta escolher os lugares dos 2 tracinhos entre 8: C(8, 2) = 28."
+                      },
+                      "variation": {
+                        "prompt": "E com 4 irmãos?",
+                        "answer": "84: C(9, 3), com 6 bolinhas e 3 tracinhos."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Seis figurinhas, três irmãos",
+                      "description": "Seis figurinhas iguais numa fileira e três irmãos embaixo, cada um com uma caixa vazia. Ao lado: de quantos jeitos?",
+                      "desenho": "vcs-figurinhas",
+                      "valores": {
+                        "figurinhas": 6,
+                        "irmaos": 3,
+                        "pergunta": "quantos jeitos?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-33",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.26"
+                },
+                "criterionKeys": ["questao-26"],
+                "assets": []
+              },
+              {
+                "key": "questao-27",
+                "title": "Questão 27",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um polinômio P tem P(1) = 3 e P(2) = 5. Qual é o resto da divisão de P(x) por (x − 1)(x − 2)?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2x + 1"
+                        },
+                        {
+                          "id": "c",
+                          "label": "x + 2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Multiplicou os dois restos. O resto por um polinômio de grau 2 tem a forma ax + b.",
+                        "c": "x + 2 dá 3 em x = 1, mas 4 em x = 2. Faltou testar a segunda condição.",
+                        "d": "3 é só o resto da divisão por x − 1.",
+                        "e": "Somou os dois restos."
+                      },
+                      "explanation": "Escreva P(x) = (x − 1)(x − 2) · Q(x) + ax + b. Em x = 1 o primeiro termo some: a + b = 3. Em x = 2: 2a + b = 5. Então a = 2 e b = 1: o resto é 2x + 1.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "test",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela reta",
+                        "text": "O resto r(x) = ax + b é a reta que passa por (1, 3) e (2, 5): sobe 2 quando x sobe 1, então r(x) = 2x + 1."
+                      },
+                      "variation": {
+                        "prompt": "E se P(2) fosse 3?",
+                        "answer": "O resto seria 3: a reta por (1, 3) e (2, 3) é horizontal."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A divisão do polinômio",
+                      "description": "Um quadro com P(1) = 3 e P(2) = 5 e a divisão de P(x) por (x − 1)(x − 2), com o resto em interrogação.",
+                      "desenho": "vcs-resto",
+                      "valores": {
+                        "dados": ["P(1) = 3", "P(2) = 5"],
+                        "divisor": "P(x) ÷ (x − 1)(x − 2)",
+                        "pergunta": "resto = ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-08",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.27"
+                },
+                "criterionKeys": ["questao-27"],
+                "assets": []
+              },
+              {
+                "key": "questao-28",
+                "title": "Questão 28",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um piso grande usa octógonos regulares e quadrados; em cada vértice há dois octógonos e um quadrado. Se há 100 octógonos, há cerca de quantos quadrados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "100"
+                        },
+                        {
+                          "id": "b",
+                          "label": "200"
+                        },
+                        {
+                          "id": "c",
+                          "label": "400"
+                        },
+                        {
+                          "id": "d",
+                          "label": "25"
+                        },
+                        {
+                          "id": "e",
+                          "label": "800"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou os 800 cantos dos octógonos como vértices do piso. Cada vértice é canto de dois octógonos: são 400.",
+                        "c": "Pôs um quadrado para cada vértice. Cada quadrado tem 4 vértices: 400 vértices dão 100 quadrados.",
+                        "d": "Dividiu 100 por 4. Cada quadrado encosta em 4 octógonos, mas cada octógono também encosta em 4 quadrados.",
+                        "e": "800 é o número de cantos dos octógonos."
+                      },
+                      "explanation": "Olhe um octógono do piso: os lados alternam entre encostar num quadrado e noutro octógono, então ele encosta em 4 quadrados. Cada quadrado encosta em 4 octógonos. Contando os encostos: 100 × 4 = quadrados × 4. São cerca de 100 quadrados.",
+                      "errorKindByChoiceId": {
+                        "b": "cases",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "contando vértices de dois jeitos",
+                        "text": "Os 100 octógonos têm 800 cantos, e cada vértice do piso é canto de 2 octógonos: 400 vértices. Cada vértice tem 1 quadrado, e cada quadrado tem 4 vértices: 400 ÷ 4 = 100."
+                      },
+                      "variation": {
+                        "prompt": "E num piso de hexágonos e triângulos, com dois de cada em cada vértice?",
+                        "answer": "Cerca de 200 triângulos para 100 hexágonos: 600 cantos de hexágono dão 300 vértices, e cada vértice tem 2 triângulos."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um vértice do piso",
+                      "description": "Um vértice do piso em que se encontram dois octógonos regulares e um quadrado, sem sobrar espaço. Ao lado: com 100 octógonos, quantos quadrados?",
+                      "desenho": "vcs-vertice",
+                      "valores": {
+                        "octogonos": "100 octógonos",
+                        "pergunta": "? quadrados"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-14",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.28"
+                },
+                "criterionKeys": ["questao-28"],
+                "assets": []
+              },
+              {
+                "key": "questao-29",
+                "title": "Questão 29",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A dista 3 m de um rio reto; B, do mesmo lado, a 5 m, 6 m adiante. Qual o menor caminho de A ao rio e daí a B?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "cerca de 10,8 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "cerca de 6,3 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "cerca de 10,1 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ],
+                      "estimate": {
+                        "bands": ["menos de 8 m", "8 a 12 m", "mais de 12 m"]
+                      }
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Desceu reto de A até o rio e testou só esse ponto. Outros pontos dão caminhos menores.",
+                        "b": "Ligou A a B direto, sem passar pelo rio.",
+                        "d": "Andou em L: 3 m até o rio, 6 m pela margem e 5 m até B.",
+                        "e": "Escolheu o ponto do meio da margem. É perto do menor, mas o melhor ponto fica mais perto de A."
+                      },
+                      "explanation": "Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01. O menor fica perto de 2 m e vale 10 m, como o espelho confirma.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo espelho",
+                        "text": "Reflita B no rio: B′ fica 5 m do outro lado. Todo caminho A → rio → B mede o mesmo que A → rio → B′, e o mais curto até B′ é a reta: √(6² + (3 + 5)²) = √100 = 10 m."
+                      },
+                      "variation": {
+                        "prompt": "E se B estivesse a 3 m do rio, como A?",
+                        "answer": "Cerca de 8,5 m: √(6² + 6²) = 6√2, tocando o rio bem no meio."
+                      },
+                      "estimateBand": 1
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Do ponto A ao rio e ao ponto B",
+                      "description": "Uma margem reta de rio embaixo. A está a 3 m dela; B, do mesmo lado, a 5 m, e 6 m adiante de A na direção da margem. O ponto em que se toca o rio não está marcado.",
+                      "desenho": "vcs-rio",
+                      "valores": {
+                        "a": "3 m",
+                        "b": "5 m",
+                        "adiante": "6 m",
+                        "pergunta": "menor caminho: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-38",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.29"
+                },
+                "criterionKeys": ["questao-29"],
+                "assets": []
+              },
+              {
+                "key": "questao-30",
+                "title": "Questão 30",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa festa com 9 pessoas, cada uma diz quantas mãos apertou. Pode cada uma ter apertado exatamente 3 mãos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Sim: são 27 apertos de mão"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Sim: três grupos de 3 em que todos se cumprimentam"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Sim: em roda, cada um aperta as mãos dos dois vizinhos e da pessoa em frente"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Não: a soma, 27, teria de ser o dobro do número de apertos"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Não: com 9 pessoas, ninguém consegue apertar 3 mãos"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Cada aperto envolve duas pessoas e entra duas vezes na soma: 27 apertos dariam 54.",
+                        "b": "Num grupo de 3, cada pessoa aperta só 2 mãos.",
+                        "c": "Com 9 pessoas na roda não há pares de frente: ao formar os pares, uma pessoa sobra.",
+                        "e": "Uma pessoa sozinha pode apertar até 8 mãos. O problema é todas apertarem 3 ao mesmo tempo."
+                      },
+                      "explanation": "Teste com menos gente: 3 pessoas, cada uma apertando 1 mão. A 1ª aperta a da 2ª, e a 3ª fica sem par. Cada aperto soma 2 nas contagens, uma para cada pessoa, então a soma é sempre par. Com 9 pessoas e 3 cada, a soma seria 27, ímpar: impossível.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "contar de dois jeitos",
+                        "text": "Conte os pares (pessoa, aperto): por pessoa, 9 · 3 = 27; por aperto, 2 vezes o número de apertos, que é par. 27 não é par: não pode ser."
+                      },
+                      "variation": {
+                        "prompt": "E com 10 pessoas, 3 mãos cada?",
+                        "answer": "Pode: a soma é 30, e são 15 apertos. Por exemplo, em roda, os dois vizinhos e quem está bem em frente."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Nove pessoas na festa",
+                      "description": "Nove pessoas em roda, sem nenhum aperto de mão desenhado, e a pergunta: cada uma pode ter apertado 3 mãos?",
+                      "desenho": "vcs-festa",
+                      "valores": {
+                        "pessoas": 9,
+                        "pergunta": "cada uma, 3 apertos?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-23",
+                  "problemFamilyKey": "simulado-visionario:canguru-s:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-s.v2.30"
+                },
+                "criterionKeys": ["questao-30"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-s",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "visionario-aula-04",
+            "visionario-aula-06",
+            "visionario-aula-07",
+            "visionario-aula-08",
+            "visionario-aula-09",
+            "visionario-aula-10",
+            "visionario-aula-11",
+            "visionario-aula-12",
+            "visionario-aula-14",
+            "visionario-aula-15",
+            "visionario-aula-18",
+            "visionario-aula-19",
+            "visionario-aula-20",
+            "visionario-aula-22",
+            "visionario-aula-23",
+            "visionario-aula-24",
+            "visionario-aula-25",
+            "visionario-aula-26",
+            "visionario-aula-28",
+            "visionario-aula-31",
+            "visionario-aula-33",
+            "visionario-aula-34",
+            "visionario-aula-38",
+            "visionario-aula-41"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

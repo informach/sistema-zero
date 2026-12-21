@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CohortCourseSource } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
@@ -88,6 +89,7 @@ import {
   liveSeatConfirmation,
   liveSeatHoldCurrent,
   liveSeatHoldExpiry,
+  liveSessionAttendance,
   liveTurnActive,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
@@ -319,16 +321,21 @@ const sessionSummaries = (
   aggregate: LiveCohortAggregate,
   now: number,
   titles?: Map<string, string>,
-) =>
-  aggregate.sessions.map((session) =>
-    summary(
+) => {
+  // "encontro N de M" (Mesa da família, lote 4): a posição pela ordem dos encontros da turma.
+  const ordered = [...aggregate.sessions].sort((a, b) => a.order - b.order)
+  return aggregate.sessions.map((session) => ({
+    ...summary(
       session,
       now,
       aggregate.occurrences.find((occurrence) => occurrence.id === session.occurrenceId),
       aggregate,
       titles,
     ),
-  )
+    encounterNumber: ordered.indexOf(session) + 1,
+    encounterCount: ordered.length,
+  }))
+}
 const courseSummary = ({
   status: _status,
   modality: _modality,
@@ -1462,6 +1469,8 @@ export class LiveService {
     aggregate: LiveCohortAggregate,
     discoverable: ReadonlySet<string>,
     now: number,
+    /** A faixa do curso da turma; `null` = para todas as idades. */
+    ageBand: AgeBand | null = null,
   ): LiveCohortOffer[] {
     const { cohort } = aggregate
     if (
@@ -1499,6 +1508,7 @@ export class LiveService {
         capacity: cohort.capacity,
         empty: this.occupiedSeats(aggregate, now) === 0,
         full: this.occupiedSeats(aggregate, now) >= cohort.capacity,
+        ageBand,
         ...(formation ? { formation } : {}),
       },
     ]
@@ -2544,7 +2554,21 @@ export class LiveService {
                 (enrollment) => own(enrollment) && enrollment.status === 'active',
               )),
         )
-        .flatMap(summaries),
+        .flatMap((item) => {
+          const rows = summaries(item)
+          // "Você esteve" (Mesa da família, lote 4): só na agenda do ADULTO, na turma adulta em
+          // que ele tem a vaga; a criança (Kids) e a vitrine da família não ganham o campo.
+          const ownAdultSeat =
+            mode === 'learner' &&
+            item.cohort.course?.audience === 'adult' &&
+            item.enrollments.some((enrollment) => own(enrollment) && enrollment.status === 'active')
+          return ownAdultSeat
+            ? rows.map((row) => ({
+                ...row,
+                attended: liveSessionAttendance(actor.id, row.id, item.occurrences),
+              }))
+            : rows
+        }),
       enrollments: visible.flatMap((item) =>
         item.enrollments.filter(own).map(publicLiveEnrollment),
       ),
@@ -2559,7 +2583,15 @@ export class LiveService {
                   liveEnrollmentEvidence(enrollment, item.sessions, item.occurrences),
                 ),
             ),
-            offers: visible.flatMap((item) => this.cohortOffer(item, discoverable, listedAt)),
+            offers: visible.flatMap((item) => {
+              const course = item.cohort.courseId ? fresh.get(item.cohort.courseId) : undefined
+              return this.cohortOffer(
+                item,
+                discoverable,
+                listedAt,
+                course && !course.allAges ? (course.ageBand ?? null) : null,
+              )
+            }),
           }
         : {}),
     } satisfies LiveCatalogView)

@@ -29,6 +29,153 @@
       "plannedVideo": "Título: Argumentos e contraexemplos\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo triângulo.",
+                  "O cartão é um triângulo. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
+                    "opcoes": ["Diz", "Não diz"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que ele tem que ser listrado?",
+                    "itens": [
+                      "A regra vale para todo triângulo, e este é triângulo.",
+                      "A maioria dos cartões é listrada.",
+                      "Porque eu vi as listras."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "Maioria não garante. A regra sobre todo triângulo garante.",
+                      "O cartão estava virado: quem garante é a regra."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Por quê?"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Um cartão listrado precisa ser triângulo?",
+                    "opcoes": ["Precisa", "Não precisa"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não precisa?",
+                    "itens": [
+                      "A regra diz que todo listrado é triângulo.",
+                      "Fiz três cartões e nenhum quebrou a regra.",
+                      "Um quadrado listrado respeita a regra e não é triângulo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "A regra é ao contrário: todo triângulo é listrado.",
+                      "Testes não bastam. Um contraexemplo basta: o quadrado listrado.",
+                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-17-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-logica.roteiro.md, Parte 7."
     }
@@ -116,6 +263,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-17-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar pistas, certezas e contraexemplos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

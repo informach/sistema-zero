@@ -2,16 +2,14 @@
 
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { AlertCircle, CheckCircle2, Info, Mail } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Info, Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { z } from 'zod'
 import { cn } from '@/lib/cn'
 
 /**
- * As peças dos formulários de entrada (direção de arte de 18/10/2026): campos de 64 px com rótulo
- * em cima, o erro escrito logo abaixo (com ícone, nunca só a cor) e avisos que ficam na tela, no
- * lugar dos toasts que somem. A senha tem "Mostrar" com texto, e a regra dos 10 caracteres
- * responde enquanto a pessoa digita.
+ * Campos de entrada com rótulo em cima, erro escrito logo abaixo e avisos persistentes.
+ * A senha tem "Mostrar" com texto e a regra dos 10 caracteres responde enquanto a pessoa digita.
  */
 
 /** A menor senha que o Auth aceita. */
@@ -34,9 +32,9 @@ export const NETWORK_ERROR = 'Não foi possível conectar. Confira a internet e 
 
 export function inputClass(invalid?: boolean) {
   return cn(
-    'block min-h-16 w-full rounded-[0.6rem] border-2 bg-card px-4 text-foreground placeholder:text-muted-foreground',
+    'block min-h-12 w-full rounded-[12px] border-[1.5px] bg-card px-3.5 text-foreground placeholder:text-muted-foreground',
     'focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2 read-only:bg-muted',
-    invalid ? 'border-destructive' : 'border-[color-mix(in_oklab,var(--foreground)_50%,white)]',
+    invalid ? 'border-destructive' : 'border-input',
   )
 }
 
@@ -58,12 +56,12 @@ export function Field({
   children: ReactNode
 }) {
   const labelEl = (
-    <label htmlFor={id} className="font-bold">
+    <label htmlFor={id} className="font-extrabold text-[0.9rem]">
       {label}
     </label>
   )
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       {action ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           {labelEl}
@@ -120,6 +118,7 @@ export function PasswordField({
   /** O segundo campo de uma senha nova segue o botão do primeiro e não tem botão próprio. */
   toggleable?: boolean
 }) {
+  const Icon = visible ? EyeOff : Eye
   return (
     <div className="relative">
       <input
@@ -130,7 +129,7 @@ export function PasswordField({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={invalid || undefined}
         aria-describedby={ariaDescribedBy}
-        className={cn(inputClass(invalid), toggleable && 'pr-32')}
+        className={cn(inputClass(invalid), toggleable && 'pr-28')}
       />
       {toggleable ? (
         <button
@@ -138,8 +137,9 @@ export function PasswordField({
           onClick={onToggle}
           aria-controls={id}
           aria-label={visible ? 'Esconder a senha' : 'Mostrar a senha'}
-          className="absolute top-1/2 right-2 inline-flex min-h-12 -translate-y-1/2 items-center rounded-[0.5rem] bg-muted px-3.5 font-bold text-foreground text-xs hover:bg-[color-mix(in_oklab,var(--foreground)_9%,var(--muted))] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
+          className="absolute top-1/2 right-1 inline-flex min-h-10 -translate-y-1/2 items-center gap-1.5 rounded-lg px-2 font-bold text-muted-foreground text-xs hover:bg-muted hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring"
         >
+          <Icon aria-hidden="true" className="size-4" />
           {visible ? 'Esconder' : 'Mostrar'}
         </button>
       ) : null}
@@ -176,7 +176,11 @@ export function PasswordRule({
   )
 }
 
-/** O código de 6 números, na letra em pixel do Estúdio à noite e espaçado. */
+/**
+ * O código de 6 números em seis caixas (redesenho pelo perfil Realizador, 12/12/2026). As caixas
+ * só desenham: por cima delas fica UM campo de verdade, transparente, então o preenchimento
+ * automático do celular (`one-time-code`), a colagem e o leitor de tela continuam funcionando.
+ */
 export function CodeInput({
   id,
   value,
@@ -190,22 +194,36 @@ export function CodeInput({
   invalid?: boolean
   ariaDescribedBy?: string
 }) {
+  const digits = value.slice(0, 6).split('')
   return (
-    <input
-      id={id}
-      inputMode="numeric"
-      autoComplete="one-time-code"
-      maxLength={6}
-      placeholder="000000"
-      value={value}
-      onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
-      aria-invalid={invalid || undefined}
-      aria-describedby={ariaDescribedBy}
-      className={cn(
-        inputClass(invalid),
-        'font-(family-name:--font-rotulo) text-[1.5rem] tracking-[0.4em]',
-      )}
-    />
+    <div className="group relative w-full max-w-[22rem]">
+      <div aria-hidden="true" className="grid grid-cols-6 gap-2">
+        {[0, 1, 2, 3, 4, 5].map((index) => (
+          <span
+            key={index}
+            className={cn(
+              'grid h-14 place-items-center rounded-[0.6rem] border bg-card font-extrabold text-[1.6rem] text-foreground',
+              invalid ? 'border-destructive' : 'border-input',
+              index === Math.min(digits.length, 5) &&
+                'group-focus-within:border-primary group-focus-within:shadow-[0_0_0_2px_var(--ring)]',
+            )}
+          >
+            {digits[index] ?? ''}
+          </span>
+        ))}
+      </div>
+      <input
+        id={id}
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        value={value}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+        aria-invalid={invalid || undefined}
+        aria-describedby={ariaDescribedBy}
+        className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
+      />
+    </div>
   )
 }
 
@@ -258,7 +276,7 @@ export function clockTime(date: Date): string {
   return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 }
 
-/** O botão principal de cada formulário: largura cheia e 60 px. */
+/** O botão principal de cada formulário: largura cheia. */
 export function SubmitButton({ loading, children }: { loading: boolean; children: ReactNode }) {
   return (
     <button

@@ -3,6 +3,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { projectMoradaRoom } from '@sistemazero/core/morada'
 import { canonicalizeAvatarConfig } from '../../domain/avatar/avatar-config'
 import type { AdultProfileRepository } from '../../domain/ports/adult-profile-repository.port'
+import { type RankingSelfOnlyReader, readSelfOnly } from '../../domain/ports/ranking-self-only.port'
 import { type AdultPublicNamesSource, readPublicAdultNames } from './public-adult-names'
 
 class AdultPublicProfileNotFoundError extends DomainError {
@@ -54,6 +55,11 @@ export class GetPublicProfileService {
      * padrão da faixa: a Faísca começa fora) não vê a posição de ninguém.
      */
     private readonly rankingViewer?: (viewerId: string) => Promise<boolean>,
+    /**
+     * O adulto que não aparece no ranking (nunca escolheu, 16/12/2026, ou saiu) também não mostra a
+     * posição no perfil público para os outros. Sem leitor, não mostra (o padrão do adulto).
+     */
+    private readonly rankingSelfOnly?: RankingSelfOnlyReader,
   ) {}
 
   async execute(
@@ -93,7 +99,10 @@ export class GetPublicProfileService {
       (audience !== 'kids' ||
         !viewerId ||
         !this.rankingViewer ||
-        (await this.rankingViewer(viewerId)))
+        (await this.rankingViewer(viewerId))) &&
+      (audience !== 'adult' ||
+        viewerId === profileId ||
+        !(await readSelfOnly(this.rankingSelfOnly, [profileId], 'adult_account')).has(profileId))
     const ranking =
       rankingOverride !== undefined
         ? rankingOverride

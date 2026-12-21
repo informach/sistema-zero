@@ -1,5 +1,99 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A família de quem vê a cobrança: `billing_view_scope` (16/12/2026, Mesa da família, lote 6)
+
+`POST /auth/internal/family-commerce-authority` ganhou `op: 'billing_view_scope'` `{accountId}`
+(contrato no core, `FamilyCommerceAuthorityRequestSchema`/`ResultSchema`). Responde, na janela de
+sempre (`checkedAt`/`validUntil`, até 2 s), `family: {familyId, familyVersion, principalAccountId,
+adultAccountIds, adultFirstNames, callerCanManageBilling}` quando a conta é adulta ATUAL e
+confirmada de uma família ativa (com ela entre os adultos), ou `family: null` (ex-membro, conta
+inativa, família encerrada ou ambígua). Os primeiros nomes saem do `firstNameOf` (primeira palavra,
+nunca e-mail). Sem permissão nova: `callerCanManageBilling` é a `manage_billing` de sempre. Leitura
+em `family-commerce-scope.reader.ts`/`family-commerce-authority.repository.ts`. Na borda só
+`funnel` e `payments` (o Payments também lê `/auth/internal/users/emails`, para os avisos e o
+histórico). Testes: `tests/unit/family-billing-view-scope-routes.test.ts` e o bloco do lote 6 em
+`tests/db/family-commerce-authority.test.ts` (banco real).
+- **Sessão regular (revisão de segurança):** o pedido aceita `regularSessionId` (uuid, opcional).
+  Com ele, o leitor confere no SQL (`readCurrentParentSession`, o mesmo do painel do responsável)
+  que a sessão está viva e é DESTA conta e responde `session: {authenticatedAt}` (segundos da
+  última autenticação real, `0` = desconhecida) ou `session: null` (morta, revogada, de outra
+  conta); a janela `validUntil` não passa do fim da sessão. Sem `regularSessionId`, o campo não
+  vem. O Payments usa essa hora na regra dos 15 minutos de pausar e cancelar pela família.
+
+## Visitas da equipe na área da criança e marcações das boas-vindas (16/12/2026, Mesa da família, lote 6)
+
+- **Registro de cada entrada da equipe na área da criança:** `SupportChildViewService.enter` grava
+  uma linha em `support_child_views` (migration `0064`, tabela nova: perfil com FK em cascata,
+  conta do responsável, operador real, `staff_name` = primeiro nome do operador no momento,
+  `entered_at`, `expires_at`; índice `(profile_id, entered_at)`) ANTES de emitir a sessão: sem a
+  linha, a equipe não entra (falha fechada; uma emissão que falhe depois deixa a tentativa
+  registrada). O `audit_logs` não servia sozinho (não tem "até quando" nem nome); o gateway também
+  passou a auditar a rota `auth-support-child-view` (`audit: {}`, ator real pelo `act.sub`,
+  criança no `target_id`). O log `auth.support.child_view.entered` continua.
+- **`GET /auth/parents/profiles/:id/support-views`** (`parent-support-views.routes.ts`, gateway
+  `auth-parent-support-views`, 60/min): só a sessão própria do responsável
+  (`resolveParentGatewaySession`; suporte, perfil e Kids recusados).
+  `DrizzleSupportChildViewRepository.recentForParent` relê a sessão (`readForCurrentParent`, RR
+  readonly) e exige guarda atual com `manage_consents` numa criança ativa `family_account` ou
+  `recovery_pending` (senão `PROFILE_NOT_FOUND`). Resposta `ParentSupportViewsSchema` do core:
+  `{profileId, views: [{at, until, staffName}]}`, até 5, mais recente primeiro, nunca e-mail nem
+  id da equipe.
+- **Boas-vindas:** `adult_public_identities.welcome_purposes text[]` (migration `0064`, check de 1 a
+  3 valores de `FAMILY_WELCOME_PURPOSES`). O `PUT /auth/me/public-identity` aceita
+  `welcomePurposes` (lista ordenada sem repetição, `FamilyWelcomePurposesSchema`; fora da lista,
+  repetida, vazia ou incoerente com o `welcomeAudience` enviado junto = 400). Com a lista, grava a
+  lista e o `welcomeAudience` derivado (`welcomeAudienceForPurposes`); só com o `welcomeAudience`
+  (o Família de antes), muda a resposta e mantém as marcações gravadas. O GET devolve
+  `welcomePurposes` só quando há marcações gravadas (o Família de antes confere estrito).
+- Provas: `tests/unit/support-child-view.test.ts`, o bloco "Mesa da família, lote 6" de
+  `tests/integration/http-server.test.ts` e dois casos "Mesa da família, lote 6" em
+  `tests/db/family-membership.test.ts` (opt-in, `FAMILY_IDENTITY_TEST_DATABASE_URL`).
+
+## Um convite para várias crianças e o `acceptedAt` (16/12/2026, Mesa da família, lote 3)
+
+- **Emitir:** `POST /auth/profile-guardian-invitations` aceita `profileIds` (1 a 10, sem repetir) no
+  lugar de `profileId` (o BFF antigo continua com `profileId`; os dois juntos = 400). Com mais de
+  uma criança, `GuardianInvitationService.issueGroup` cria UM convite por criança com a régua de
+  sempre (`issueChild` no repositório: autoridade do principal em CADA criança, e-mail diferente do
+  emissor, permissões contidas nas do emissor, 7 dias) e os amarra numa linha de
+  `guardian_invitation_groups` (migration `0063`, tabela nova com `invitation_ids uuid[]`, segredo
+  só como sha256). O segredo de cada convite por criança é sorteado e descartado: só o do grupo abre
+  o aceite. O `requestId` de cada criança é derivado (`groupChildRequestId`, uuid do sha256 de
+  `requestId` + perfil). `replaces` só no convite de uma criança. Tudo numa transação: uma criança
+  recusada desfaz o grupo inteiro (`GroupRefused`). Resposta: a de sempre (o convite da primeira) +
+  `invitations: [{profileId, invitationId, version}]` (só quando veio `profileIds`).
+- **Prévia e aceite:** o `tokenHash` que não é de um convite avulso é procurado nos grupos. A
+  prévia exige que cada criança passe e devolve `profiles` (a validade é a menor). O aceite trava
+  as contas e os perfis em ordem, aceita cada convite pela régua do avulso (`acceptChild`) e cria
+  as guardas juntas; uma criança indisponível = nenhuma guarda. Resposta:
+  `{profileId, authorizationVersion, profiles: [{profileId, authorizationVersion}]}`. O convite de
+  uma criança retirado depois da emissão fica de fora do aceite; todos retirados = indisponível.
+- **Gestão:** `readManagement` devolve `guardians[].acceptedAt` (`accepted_at` da guarda, senão
+  `starts_at`).
+- Provas: `tests/unit/guardian-invitation-group.test.ts` e os quatro casos "Mesa da família, lote
+  3" de `tests/db/family-identity.test.ts` (opt-in).
+
+## Todas as autorizações da criança e o "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+- **`GET /auth/profiles/:id/consents/overview`** (`parent-consents.routes.ts`, gateway
+  `auth-profile-consent-overview`): só a sessão do responsável (o suporte recebe 403, como no
+  `/changes`). `DrizzleConsentRepository.overview` repete a porta da conferência: SID atual,
+  `manage_consents` no começo e no fim, perfil ativo com custódia `family_account` ou
+  `recovery_pending` (senão `PROFILE_NOT_FOUND`), RR readonly e janela de 2 s. A montagem é pura
+  (`domain/consents/consent-overview.ts`, `buildConsentOverview`, com o mesmo
+  `resolveCurrentConsent`). Aplicações: a plataforma, cada `workshop_session`/`institution` com
+  alguma decisão e cada escola em que a criança está (`institution_links` ativo do perfil ou
+  `institution_learner_profiles` sem fim). Finalidades: as que têm texto publicado para aquele tipo
+  ou alguma decisão ali. O nome da escola sai do crachá ou do bilhete mais recente
+  (`institution_name`); a oficina fica só com o tipo (o Auth não sabe o nome dela). Quem decidiu é
+  `you`/`other_guardian`/`support`, nunca a identidade do outro responsável.
+- **`versionChange` da revisão** ganhou `previousTextBody`, `previousPublishedAt` e `publishedAt`
+  (opcionais no core). O texto antigo continua em `consent_policies` (a versão substituída vira
+  `withdrawn`, nunca é apagada); só sai quando o hash guardado e o da decisão conferem, senão `null`.
+- Sem migration. Provas: `tests/unit/consent-overview.test.ts`, o bloco da leitura agregada em
+  `tests/integration/http-server.test.ts` e dois casos "Mesa da família, lote 3" em
+  `tests/db/family-identity.test.ts` (opt-in).
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.
@@ -1713,7 +1807,8 @@ Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/supor
   (`DrizzleSupportChildViewRepository.allowed`) e emite uma família comum com
   `kids_context = { kind: 'support', sessionId }`, o operador em `impersonator_user_id`,
   `impersonation_writable = false`, a criança como perfil ativo e prazo de no máximo 30 minutos
-  (nunca além da família de suporte de origem). Sem tabela nova.
+  (nunca além da família de suporte de origem). Cada entrada fica em `support_child_views` (lote 6,
+  ver o topo).
 - `validateSession` roda a cada verificação de JWT (`validateKidsSession`), na renovação
   (`RefreshService.kidsSessionValid`), no escopo de aprendizagem (`learner-storage.repository`,
   `supportCaseId` = a própria sessão) e no controle de acesso (`access-identity`, só `read`).

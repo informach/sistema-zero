@@ -1,3 +1,4 @@
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -11,6 +12,7 @@ import {
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A galeria "Minhas criações 3D": cabeçalho com as ações, busca + filtro de
@@ -30,9 +32,10 @@ import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentatio
  * faixas. Sem faixa e do Inventor em diante, nada muda.
  */
 import type { ChangeEvent, JSX } from 'react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { type MoldaAssetSummary, unlistedReadIssues } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
+import { FAISCA_SCENE_COPY } from '../../core/faiscaSceneCopy'
 import {
   EMPTY_GALLERY_FILTERS,
   filterGalleryAssets,
@@ -42,7 +45,9 @@ import {
 } from '../../core/gallerySearch'
 import { GALLERY_SHELL_COPY } from '../../core/galleryShellCopy'
 import type { MoldaHostChromeStatus } from '../../core/hostChrome'
+import { NEW_MODEL_TEXELS_PER_UNIT } from '../../core/limits'
 import { MOLDA_ASSET_KINDS } from '../../core/model'
+import { uniqueAssetName } from '../../core/names'
 import {
   type MoldaBackupReadFailure,
   readMoldaBackupFile,
@@ -54,6 +59,9 @@ import { importMoldaJson } from '../../export/projectJson'
 import { GALLERY_ZIP_FILE_NAME, GalleryZipError, zipGalleryBlob } from '../../export/zip'
 import { readSceneDocument } from '../../scene/readDocument'
 import { createGalleryPreviews } from '../../state/galleryPreviews'
+import { useMoldaModelMarks } from '../../state/modelMarks'
+import { newModelIntent } from '../../state/newModelIntent'
+import { findTemplate } from '../../templates/catalog'
 import { useGallery, useMoldaApp } from '../appContext'
 import { HostBackLink, HostCloudStatus, HostMenuButton, useMoldaHostChrome } from '../hostChrome'
 import {
@@ -70,10 +78,17 @@ import {
 import { useToast } from '../ui/Toast'
 import { AssetCard } from './AssetCard'
 import { ConfirmDialog } from './ConfirmDialog'
+import type { FaiscaChegada } from './faisca/FaiscaModelsGallery'
 import { KIND_ICONS } from './kinds'
 import { NewAssetDialog } from './NewAssetDialog'
 import { RecoveryNotice } from './RecoveryNotice'
 import { RenameDialog } from './RenameDialog'
+
+// A galeria "Meus modelos" da Faísca (19/12/2026) só baixa quando a faixa é a Faísca.
+const LazyFaiscaModelsGallery = lazy(async () => {
+  const module = await import('./faisca/FaiscaModelsGallery')
+  return { default: module.FaiscaModelsGallery }
+})
 
 const KIND_FILTERS: readonly GalleryKindFilter[] = ['all', ...MOLDA_ASSET_KINDS]
 const GALLERY_PAGE_SIZE = 60
@@ -99,6 +114,14 @@ const GALLERY_GRID_CLASS = 'sz-tool-grid'
 export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX.Element {
   const { adapter, gallery, persistence, scene } = useMoldaApp()
   const bandVisual = useCreatorGalleryBand()
+  const faisca = bandVisual === 'faisca'
+  // Trazer e baixar arquivos é do responsável na Faísca e, desde 17/12/2026, no Explorador (a área
+  // do responsável). O `creatorBandVisual` devolve a própria faixa nessas duas.
+  const adultFiles = bandVisual === 'faisca' || bandVisual === 'explorador'
+  // No Construtor (17/12/2026, com a tela nova: `CONSTRUTOR_FORMATO.grava`) só o "Importar
+  // projeto" sai: trazer arquivo de fora é do responsável; baixar continua com a criança.
+  const presentationBand = useCreatorPresentation()?.band
+  const adultImport = adultFiles || (presentationBand === 'construtor' && CONSTRUTOR_FORMATO.grava)
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho; sai o cartão "Nova criação" da grade), o portfólio do Visionário e a tabela do
   // Realizador. Sem faixa, a galeria de sempre.
@@ -107,16 +130,32 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const hasNewCard = creatorGalleryHasNewCard(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
   const hostChrome = useMoldaHostChrome()
-  const assets = useGallery((state) => state.assets)
+  // Todas as criações deste aparelho; `assets` é o que a galeria MOSTRA (sem as tiradas).
+  const allAssets = useGallery((state) => state.assets)
   // A lista da geração seguinte não respondeu nesta leitura. A galeria v1 fica de pé, mas o
   // "Baixar tudo" promete o pacote COMPLETO: um ZIP sem as criações promovidas, anunciado
   // como pronto, é o único backup da criança mentindo para ela.
   const sceneUnavailable = useGallery((state) => state.sceneUnavailable)
   const loaded = useGallery((state) => state.loaded)
+  // As marcas do host (galeria "Meus modelos" da Faísca, 19/12/2026): as tiradas somem em toda
+  // faixa (por 30 dias, o responsável pode trazer de volta); as vencidas e os nomes novos, o
+  // aparelho resolve. Sem o adaptador, nada muda.
+  const modelMarks = useMoldaModelMarks(adapter.modelMarks, loaded, {
+    assets: () => gallery.getState().assets,
+    remove: async (id) => (await gallery.getState().remove(id)).ok,
+    rename: async (id, name) => (await gallery.getState().rename(id, name)) === 'ok',
+  })
+  const assets = useMemo(
+    () =>
+      modelMarks.hidden.size > 0
+        ? allAssets.filter((asset) => !modelMarks.hidden.has(asset.id))
+        : allAssets,
+    [allAssets, modelMarks.hidden],
+  )
   const loading = useGallery((state) => state.loading)
   const syncing = useGallery((state) => state.syncing)
   const error = useGallery((state) => state.error)
-  const readIssues = unlistedReadIssues(persistence.getReadIssues?.() ?? [], assets)
+  const readIssues = unlistedReadIssues(persistence.getReadIssues?.() ?? [], allAssets)
   const { showToast } = useToast()
   const [previews] = useState(() => createGalleryPreviews(persistence))
   useEffect(() => () => previews.clear(), [previews])
@@ -213,61 +252,118 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     if (!file || restoring) return
     setRestoring(true)
     try {
+      const result = await restoreBackupFile(file)
+      showToast(result.message)
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  /**
+   * O caminho do "Importar projeto", sem tela: lê o `.zip` ou o `.molda.json` e grava as
+   * criações como da criança. `ok` só quando tudo entrou (é o que deixa confirmar o envio do
+   * responsável). Nunca lança.
+   */
+  async function restoreBackupFile(file: File): Promise<{ ok: boolean; message: string }> {
+    try {
       const read = await readMoldaBackupFile(file)
-      if (!read.ok) {
-        showToast(RESTORE_MESSAGES[read.reason])
-        return
-      }
+      if (!read.ok) return { ok: false, message: RESTORE_MESSAGES[read.reason] }
       const bundle = await readMoldaBackupProjects(file)
-      if (!bundle.ok) {
-        showToast(RESTORE_MESSAGES[bundle.reason])
-        return
-      }
+      if (!bundle.ok) return { ok: false, message: RESTORE_MESSAGES[bundle.reason] }
       const raw = read.source === 'json' ? JSON.parse(read.text) : null
       const native = raw?.kind === 'model' && raw.formatVersion >= 2
       const parsed = native ? null : importMoldaJson(read.text)
       const texts = bundle.projects.slice()
       if (!parsed && read.source === 'json') texts.push(read.text)
-      if (!parsed && !texts.length) {
-        showToast(COPY.gallery.importFailed)
-        return
-      }
+      if (!parsed && !texts.length) return { ok: false, message: COPY.gallery.importFailed }
       // Validate all project entries before the first write, including unknown future versions.
       const projects: Array<{ name: string; json: string }> = []
       for (const json of texts) {
         const project = readSceneDocument(JSON.parse(json))
-        if (project.status !== 'valid') {
-          showToast(COPY.gallery.importFailed)
-          return
-        }
+        if (project.status !== 'valid') return { ok: false, message: COPY.gallery.importFailed }
         projects.push({ name: project.document.name, json })
       }
       const total = (parsed?.assets.length ?? 0) + projects.length
-      if (!total) {
-        showToast(COPY.gallery.importedNone)
-        return
-      }
+      if (!total) return { ok: false, message: COPY.gallery.importedNone }
       let imported = 0
       const previous = await gallery.getState().importAssets(parsed?.assets ?? [])
       imported += previous.imported
-      if (previous.reason) {
-        showToast(
-          previous.reason === 'storage-budget' ? COPY.gallery.storageBudget : COPY.toast.saveFailed,
-        )
-        return
-      }
+      if (previous.reason)
+        return {
+          ok: false,
+          message:
+            previous.reason === 'storage-budget'
+              ? COPY.gallery.storageBudget
+              : COPY.toast.saveFailed,
+        }
       const next = projects.length
         ? await gallery.getState().importProjects(projects)
         : { imported: 0 }
       imported += next.imported
-      if (next.reason || parsed?.skipped) showToast(COPY.gallery.importedPartial(imported))
-      else showToast(COPY.gallery.imported(imported))
+      if (next.reason || parsed?.skipped)
+        return { ok: false, message: COPY.gallery.importedPartial(imported) }
+      return { ok: true, message: COPY.gallery.imported(imported) }
     } catch {
-      showToast(COPY.gallery.importFailed)
-    } finally {
-      setRestoring(false)
+      return { ok: false, message: COPY.gallery.importFailed }
     }
   }
+
+  // As criações que o responsável mandou (16/12/2026, a aba "Criações" do Família): ao abrir a
+  // galeria, em qualquer faixa, cada arquivo entra pelo MESMO caminho do "Importar projeto" e só
+  // então é confirmado; o que falha fica para a próxima vez. Um aviso só, mesmo com vários.
+  // O adapter pode mudar de identidade a cada render do host: a leitura é uma por montagem, e um
+  // envio que já entrou nesta montagem nunca é importado de novo (nem antes do `ack` chegar).
+  // Na Faísca o que chegou vira o recado com "Ver" (o primeiro modelo que entrou).
+  const [chegada, setChegada] = useState<FaiscaChegada | null>(null)
+  const faiscaRef = useRef(faisca)
+  faiscaRef.current = faisca
+  const inboxRef = useRef(adapter.guardianInbox)
+  inboxRef.current = adapter.guardianInbox
+  const hasInbox = adapter.guardianInbox !== undefined
+  const inboxDone = useRef(new Set<string>())
+  const restoreRef = useRef(restoreBackupFile)
+  restoreRef.current = restoreBackupFile
+  useEffect(() => {
+    const inbox = inboxRef.current
+    if (!hasInbox || !inbox) return
+    let cancelled = false
+    void (async () => {
+      let received = 0
+      let primeiro: string | null = null
+      try {
+        const pending = await inbox.list()
+        for (const entry of pending) {
+          if (cancelled) return
+          if (inboxDone.current.has(entry.id)) continue
+          inboxDone.current.add(entry.id)
+          const file = new File([entry.file], entry.name, { type: entry.file.type })
+          const antes = new Set(gallery.getState().assets.map((asset) => asset.id))
+          const result = await restoreRef.current(file)
+          if (result.ok && !primeiro)
+            primeiro = gallery.getState().assets.find((asset) => !antes.has(asset.id))?.id ?? null
+          if (!result.ok) {
+            // Não entrou: fica pendente para a próxima abertura.
+            inboxDone.current.delete(entry.id)
+            continue
+          }
+          try {
+            await inbox.ack(entry.id)
+          } catch {
+            // Sem a confirmação o arquivo volta na próxima abertura; a criação já entrou.
+          }
+          received++
+        }
+      } catch {
+        return
+      }
+      if (!received || cancelled) return
+      if (faiscaRef.current) setChegada({ quantos: received, abrir: primeiro })
+      else showToast(FAISCA_SCENE_COPY.inbox)
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [hasInbox, showToast, gallery])
 
   async function duplicate(asset: MoldaAssetSummary): Promise<void> {
     const copy = await gallery.getState().duplicate(asset.id)
@@ -308,6 +404,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const savedText = hostChrome?.account
     ? GALLERY_SHELL_COPY.savedAccount(assets.length)
     : GALLERY_SHELL_COPY.savedDevice(assets.length)
+  const canDownloadAll = !adultFiles && (assets.length > 0 || packing)
   const ready = loaded && !error
   const empty = ready && assets.length === 0 && readIssues.length === 0
 
@@ -418,6 +515,73 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     </div>
   )
 
+  if (faisca) {
+    // A galeria "Meus modelos" da Faísca (19/12/2026): só desenha. Criar, copiar, tirar e a caixa
+    // do responsável continuam aqui.
+    const tomados = () => new Set(gallery.getState().assets.map((asset) => asset.name))
+    const montar = async (): Promise<boolean> => {
+      const name = uniqueAssetName('meu-modelo', tomados())
+      if (!name) return false
+      const result = await gallery
+        .getState()
+        .create({ kind: 'model', name, texelsPerUnit: NEW_MODEL_TEXELS_PER_UNIT })
+      if (!result.ok) return false
+      newModelIntent.mark(result.asset.id)
+      onOpen(result.asset.id)
+      return true
+    }
+    const doModelo = async (templateId: string): Promise<boolean> => {
+      const template = findTemplate(templateId)
+      const name = template ? uniqueAssetName(template.suggestedName, tomados()) : null
+      if (!template || !name) return false
+      const result = await gallery.getState().createFromTemplate({ templateId, name })
+      if (!result.ok) return false
+      if (result.asset.kind === 'model') newModelIntent.mark(result.asset.id)
+      onOpen(result.asset.id)
+      return true
+    }
+    // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (a criação fica
+    // neste aparelho, escondida); sem elas, o Molda apaga como antes.
+    const tirarModelo = async (id: string): Promise<boolean> => {
+      if (modelMarks.remove) {
+        const name = allAssets.find((asset) => asset.id === id)?.name ?? id
+        try {
+          await modelMarks.remove(id, name)
+          return true
+        } catch {
+          return false
+        }
+      }
+      return (await gallery.getState().remove(id)).ok
+    }
+    const recentes = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div data-mld-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={null}>
+            <LazyFaiscaModelsGallery
+              assets={recentes}
+              previews={previews}
+              ready={ready}
+              failed={Boolean(error)}
+              onRetry={() => void gallery.getState().load()}
+              onOpen={onOpen}
+              onMontar={montar}
+              onPickModel={doModelo}
+              onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
+              onRemove={tirarModelo}
+              chegada={chegada}
+              onChegadaVista={() => setChegada(null)}
+              avisos={<RecoveryNotice issues={readIssues} persistence={persistence} />}
+              onOpenCenarios={adapter.onOpenCenarios}
+              cenariosLabel={COPY.gallery.openCenarios}
+            />
+          </Suspense>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
@@ -437,7 +601,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                      <CreatorPresentationControls />
+                      {faisca ? null : <CreatorPresentationControls />}
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}
@@ -448,7 +612,9 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                 </div>
                 <div className="sz-tool-header__actions">
                   {headerPill ? <HostCloudStatus status={headerPill} variant="header" /> : null}
-                  {adapter.onOpenCenarios ? (
+                  {/* Na Faísca o "Cenários" e o "Abrir o Estúdio" moram na linha do Zappy, em
+                      blocos brancos ao lado do "Montar" (a imagem-modelo de 14/12/2026). */}
+                  {adapter.onOpenCenarios && !faisca ? (
                     <button
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
@@ -459,12 +625,16 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       {COPY.gallery.openCenarios}
                     </button>
                   ) : null}
-                  {adapter.studioOwned && adapter.onOpenStudio ? (
+                  {adapter.studioOwned && adapter.onOpenStudio && !faisca ? (
                     <button
                       type="button"
                       className="sz-tool-pill sz-tool-pill--quiet"
                       onClick={adapter.onOpenStudio}
-                      title={COPY.gallery.studioHint}
+                      title={
+                        bandVisual === 'explorador'
+                          ? COPY.gallery.studioHintMesa
+                          : COPY.gallery.studioHint
+                      }
                     >
                       <ExternalLink aria-hidden="true" />
                       {COPY.gallery.openStudio}
@@ -492,6 +662,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     aria-label={COPY.gallery.importJson}
                     className="hidden"
                   />
+                  {/* Na Faísca o "Ouvir" e os "Apoios" ficam no canto direito do cabeçalho. */}
+                  {faisca ? <CreatorPresentationControls lado="fim" /> : null}
                 </div>
               </div>
 
@@ -501,23 +673,50 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                   visual={bandVisual}
                   onStart={() => setNewOpen(true)}
                   zappy={!empty}
+                  extra={
+                    faisca ? (
+                      <>
+                        {adapter.onOpenCenarios ? (
+                          <button
+                            type="button"
+                            className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                            onClick={adapter.onOpenCenarios}
+                            title={COPY.gallery.cenariosHint}
+                          >
+                            <Mountain aria-hidden="true" />
+                            {COPY.gallery.openCenarios}
+                          </button>
+                        ) : null}
+                        {adapter.studioOwned && adapter.onOpenStudio ? (
+                          <button
+                            type="button"
+                            className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                            onClick={adapter.onOpenStudio}
+                            title={COPY.gallery.faiscaStudioHint}
+                          >
+                            <ExternalLink aria-hidden="true" />
+                            {COPY.gallery.openStudio}
+                          </button>
+                        ) : null}
+                      </>
+                    ) : null
+                  }
+                  end={
+                    faisca && ready && assets.length > 0 ? (
+                      // Faísca: poucas palavras na frente. Os filtros e a busca seguem guardados no
+                      // "Procurar" (aberto, é a mesma linha de sempre).
+                      <details className="sz-tool-band-search">
+                        <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
+                          <Search aria-hidden="true" />
+                          Procurar
+                        </summary>
+                        {toolbar}
+                      </details>
+                    ) : null
+                  }
                 />
               ) : null}
-              {ready && assets.length > 0 ? (
-                bandVisual === 'faisca' ? (
-                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem guardados no
-                  // "Procurar" (aberto, é a mesma linha de sempre).
-                  <details className="mt-6">
-                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                      <Search aria-hidden="true" />
-                      Procurar
-                    </summary>
-                    {toolbar}
-                  </details>
-                ) : (
-                  toolbar
-                )
-              ) : null}
+              {ready && assets.length > 0 && !faisca ? toolbar : null}
             </div>
           </header>
 
@@ -536,8 +735,9 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     >
                       {COPY.gallery.retry}
                     </button>
-                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão. */}
-                    {restoreButton}
+                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (menos na
+                        Faísca e no Explorador, em que trazer arquivo é do responsável). */}
+                    {adultImport ? null : restoreButton}
                   </div>
                 </div>
               ) : empty ? (
@@ -663,10 +863,12 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     <h2 id="molda-gallery-saved" className="sz-tool-cta-card__title">
                       {savedText}
                     </h2>
-                    <p className="sz-tool-cta-card__text">{GALLERY_SHELL_COPY.savedHint}</p>
+                    <p className="sz-tool-cta-card__text">
+                      {GALLERY_SHELL_COPY.savedHint(canDownloadAll, !adultImport)}
+                    </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {assets.length > 0 || packing ? (
+                    {canDownloadAll ? (
                       <button
                         type="button"
                         className="sz-tool-pill sz-tool-pill--creme"
@@ -688,7 +890,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                           : COPY.gallery.downloadAll}
                       </button>
                     ) : null}
-                    {restoreButton}
+                    {adultImport ? null : restoreButton}
                   </div>
                 </div>
               </div>
@@ -698,6 +900,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       </div>
 
       <NewAssetDialog
+        faisca={faisca}
         open={newOpen}
         onClose={() => setNewOpen(false)}
         onCreated={(asset) => {

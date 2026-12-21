@@ -4,26 +4,36 @@ import type {
   FamilyAccountRidersView,
   FamilyRecurringRiderView,
 } from '@sistemazero/core/commerce/family-order'
+import { FAMILY_PACKAGE_BOARD, familyPackagePrice } from '@sistemazero/core/family-commerce'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
+import { precoDaExtra } from '@/lib/compras'
 import {
   familyExtraLine,
   leaveConfirmation,
   leaveErrorMessage,
   visibleExtras,
 } from '@/lib/family-extras'
-
-const CONFIRM_PATH = '/minha-familia/confirmar?next=%2Fconta%2Fcompras'
+import { EMPTY_PAYER, type PayerForm } from '@/lib/family-subscribe'
+import { IncluirCriancaExtra } from './compras/incluir-crianca-extra'
 
 const TONE: Record<'ok' | 'aviso' | 'neutro', string> = {
-  ok: 'sz-chip sz-chip-ok',
-  aviso: 'sz-chip sz-chip-aviso',
-  neutro: 'sz-chip',
+  ok: 'sz-tag sz-tag-ok',
+  aviso: 'sz-tag sz-tag-atencao',
+  neutro: 'sz-tag',
 }
+
+const PRECO_DA_EXTRA = precoDaExtra({
+  monthly: familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.monthlyCents),
+  annual: familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.annualCents),
+  max: FAMILY_PACKAGE_BOARD.extraChildren.max,
+})
 
 type Loaded =
   | { kind: 'loading' }
@@ -36,8 +46,40 @@ type Loaded =
  * renovação e mantém o período pago). Some quando a conta não cuida da cobrança ou não há extra.
  * Retirar mexe na cobrança: o servidor pede login recente e a tela leva ao "Confirme que é você".
  */
-export function FamilyExtrasSection({ viewerId }: { viewerId: string }) {
+export function FamilyExtrasSection(props: SecaoDasExtrasProps) {
+  // O diálogo fica fora da seção: ela some sem extra e enquanto relê.
+  const confirmar = useConfirmarQueEVoce()
+  return (
+    <>
+      <SecaoDasExtras {...props} pedirConfirmacao={confirmar.pedir} />
+      {confirmar.dialogo}
+    </>
+  )
+}
+
+type SecaoDasExtrasProps = {
+  viewerId: string
+  /**
+   * Mesa da família, lote 6: há assinatura da família vigente e esta conta paga. Com ele, a seção
+   * aparece mesmo sem extra, com "Incluir uma criança extra" (o funil confere tudo de novo).
+   */
+  podeIncluir?: boolean
+  initialPayer?: PayerForm
+  /** `?pedido=` de uma criança extra já pedida: a seção abre no andamento. */
+  pedidoInicial?: string | null
+}
+
+function SecaoDasExtras({
+  viewerId,
+  podeIncluir = false,
+  initialPayer = EMPTY_PAYER,
+  pedidoInicial = null,
+  pedirConfirmacao,
+}: SecaoDasExtrasProps & {
+  pedirConfirmacao: ReturnType<typeof useConfirmarQueEVoce>['pedir']
+}) {
   const [state, setState] = useState<Loaded>({ kind: 'loading' })
+  const [incluindo, setIncluindo] = useState(pedidoInicial !== null)
   const [confirming, setConfirming] = useState<FamilyRecurringRiderView | null>(null)
   const [sending, setSending] = useState(false)
 
@@ -74,7 +116,11 @@ export function FamilyExtrasSection({ viewerId }: { viewerId: string }) {
         error && typeof error === 'object' && 'message' in error ? String(error.message) : null
       if (code === 'PARENT_REAUTH_REQUIRED')
         toast.error(leaveErrorMessage(code, message), {
-          action: { label: 'Confirmar', onClick: () => window.location.assign(CONFIRM_PATH) },
+          // Mesa da família, lote 7: o "Confirme que é você" abre aqui mesmo; depois, pede de novo.
+          action: {
+            label: 'Confirmar que é você',
+            onClick: () => pedirConfirmacao({ tipo: 'retirar-extra' }),
+          },
         })
       else toast.error(leaveErrorMessage(code, message))
     } finally {
@@ -89,51 +135,80 @@ export function FamilyExtrasSection({ viewerId }: { viewerId: string }) {
     return (
       <section aria-labelledby="extras-titulo" className="sz-card flex flex-col gap-3 p-6">
         <h2 id="extras-titulo" className="sz-h3">
-          Crianças extras na mensalidade
+          Crianças extras
         </h2>
-        <p role="alert">Não conseguimos conferir a mensalidade agora.</p>
-        <Button variant="outline" className="self-start" onClick={() => void load()}>
-          Tentar de novo
-        </Button>
+        <div role="alert">
+          <NaoDeuParaLer onRetry={() => void load()}>
+            As crianças extras da mensalidade continuam como estavam.
+          </NaoDeuParaLer>
+        </div>
       </section>
     )
   if (!state.view.managesBilling) return null
   const riders = visibleExtras(state.view.riders, new Date())
-  if (riders.length === 0) return null
+  if (riders.length === 0 && !podeIncluir && !incluindo) return null
+  const ativas = riders.filter((rider) => rider.state !== 'ended').length
+  const cabeMais = ativas < FAMILY_PACKAGE_BOARD.extraChildren.max
 
   return (
-    <section aria-labelledby="extras-titulo" className="sz-card flex flex-col gap-4 p-6 md:p-8">
-      <div className="flex flex-col gap-1.5">
-        <h2 id="extras-titulo" className="sz-h3">
-          Crianças extras na mensalidade
-        </h2>
-        <p className="text-muted-foreground">
-          Cada criança extra renova junto com a assinatura mensal da família. Retirar uma delas
-          interrompe a renovação e mantém o período já pago.
-        </p>
-      </div>
-      <ul className="flex flex-col divide-y divide-border">
-        {riders.map((rider, index) => {
-          const line = familyExtraLine(rider)
-          return (
-            <li
-              key={`${rider.orderId}:${rider.componentId}`}
-              className="flex flex-wrap items-center gap-3 py-4 first:pt-0 last:pb-0"
-            >
-              <div className="flex min-w-0 flex-1 basis-[16rem] flex-col gap-1">
-                <p className="font-bold">Criança extra {index + 1}</p>
-                <p className="text-muted-foreground">{line.note}</p>
-              </div>
-              <span className={cn(TONE[line.tone], 'h-auto whitespace-normal')}>{line.status}</span>
-              {line.canLeave ? (
-                <Button variant="outline" onClick={() => setConfirming(rider)}>
-                  Retirar da mensalidade
-                </Button>
-              ) : null}
-            </li>
-          )
-        })}
-      </ul>
+    <section
+      aria-labelledby="extras-titulo"
+      className="sz-card flex flex-col gap-3.5 p-6 max-md:p-5"
+    >
+      <h2 id="extras-titulo" className="sz-h3">
+        Crianças extras
+      </h2>
+      {riders.length === 0 ? <p className="text-[0.9rem]">Nenhuma criança extra agora.</p> : null}
+      <p className="text-[0.85rem] text-muted-foreground">
+        {PRECO_DA_EXTRA} Na mensal, cada uma renova junto com a assinatura, e retirar interrompe a
+        renovação e mantém o período já pago.
+      </p>
+      {riders.length === 0 ? null : (
+        <ul className="flex flex-col divide-y divide-border">
+          {riders.map((rider, index) => {
+            const line = familyExtraLine(rider)
+            return (
+              <li
+                key={`${rider.orderId}:${rider.componentId}`}
+                className="flex flex-wrap items-center gap-3 py-4 first:pt-0 last:pb-0"
+              >
+                <div className="flex min-w-0 flex-1 basis-[16rem] flex-col gap-1">
+                  <p className="font-bold">Criança extra {index + 1}</p>
+                  <p className="text-muted-foreground">{line.note}</p>
+                </div>
+                <span className={cn(TONE[line.tone], 'h-auto whitespace-normal')}>
+                  {line.status}
+                </span>
+                {line.canLeave ? (
+                  <button
+                    type="button"
+                    className="sz-btn-outline min-h-11"
+                    onClick={() => setConfirming(rider)}
+                  >
+                    Retirar da mensalidade
+                  </button>
+                ) : null}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {incluindo ? (
+        <IncluirCriancaExtra
+          viewerId={viewerId}
+          initialPayer={initialPayer}
+          initialOrderId={pedidoInicial}
+          onClose={() => setIncluindo(false)}
+        />
+      ) : podeIncluir && cabeMais ? (
+        <button
+          type="button"
+          className="sz-btn-outline min-h-11 self-start"
+          onClick={() => setIncluindo(true)}
+        >
+          Incluir uma criança extra
+        </button>
+      ) : null}
       {confirming ? (
         <Dialog
           open

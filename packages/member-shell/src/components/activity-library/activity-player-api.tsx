@@ -96,10 +96,39 @@ function saveProjectAt(
 }
 
 /**
- * Chamadas do player ao BFF do app (`base`, ex.: `/api/bibliotecas`). Cada comando sorteia o
- * próprio `operationId`, menos salvar: quem chama repete o MESMO salvamento (queda de rede) com o
- * mesmo id, e o Members devolve a revisão já gravada em vez de conflito.
+ * O Members pode ter gravado antes de o BFF devolver 503. Só para comandos com recibo de
+ * operação. Cada envio passa pela autorização, mesmo quando o primeiro já foi gravado.
  */
+export async function retryActivityWrite<T>(
+  send: () => Promise<T>,
+  signal?: AbortSignal,
+): Promise<T> {
+  try {
+    return await send()
+  } catch (error) {
+    if (
+      !(error instanceof ActivityRequestError) ||
+      error.status !== 503 ||
+      error.code !== 'ACTIVITY_UNAVAILABLE'
+    )
+      throw error
+    signal?.throwIfAborted()
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    signal?.throwIfAborted()
+    return send()
+  }
+}
+
+// A tela pode mudar durante a espera. O recibo exige os mesmos dados e o mesmo operationId.
+function postWithReceipt(
+  url: string,
+  command: { operationId: string; expectedVersion: number },
+  signal?: AbortSignal,
+) {
+  const body = JSON.stringify(command)
+  return retryActivityWrite(() => request(url, { method: 'POST', body }, view), signal)
+}
+
 export function createActivityPlayerApi(base: string) {
   const attempt = (id: string) => `${base}/tentativas/${id}`
   const post = (url: string, body: unknown) =>
@@ -110,9 +139,9 @@ export function createActivityPlayerApi(base: string) {
       post(`${attempt(attemptId)}/pause`, { operationId: operationId(), expectedVersion }),
     resume: (attemptId: string, expectedVersion: number) =>
       post(`${attempt(attemptId)}/resume`, { operationId: operationId(), expectedVersion }),
-    restart: (attemptId: string, expectedVersion: number) =>
+    restart: (attemptId: string, expectedVersion: number, restartId: string = operationId()) =>
       post(`${attempt(attemptId)}/restarts`, {
-        operationId: operationId(),
+        operationId: restartId,
         expectedVersion,
         reason: 'learner_restart',
       }),
@@ -135,9 +164,12 @@ export function createActivityPlayerApi(base: string) {
     ) =>
       post(`${attempt(attemptId)}/participation-records`, { operationId: operationId(), ...input }),
     complete: (attemptId: string, expectedVersion: number) =>
-      post(`${attempt(attemptId)}/complete`, { operationId: operationId(), expectedVersion }),
-    interact: (attemptId: string, input: RecordActivityInteractionCommand) =>
-      post(`${attempt(attemptId)}/interactions`, input),
+      postWithReceipt(`${attempt(attemptId)}/complete`, {
+        operationId: operationId(),
+        expectedVersion,
+      }),
+    interact: (attemptId: string, input: RecordActivityInteractionCommand, signal?: AbortSignal) =>
+      postWithReceipt(`${attempt(attemptId)}/interactions`, input, signal),
     loadProject: (attemptId: string, stepId: string) =>
       loadProjectAt(`${attempt(attemptId)}/projetos/${stepId}`),
     saveProject: (

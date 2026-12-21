@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-construtor-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-construtor-intermediario",
     "title": "Matemática · Construtor · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
     "curriculumFramework": null
   },
   "activities": [
@@ -19103,7 +19103,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -20219,7 +20219,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -21353,7 +21353,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -22640,7 +22640,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -23119,7 +23119,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -23673,7 +23673,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo.",
+          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -24992,7 +24992,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo.",
+          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -25477,7 +25477,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo.",
+          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [

@@ -15,17 +15,24 @@ import {
   type KidsJourneyOwner,
   type KidsJourneyRepository,
 } from '../../../domain/ports/kids-journey-repository.port'
+import { lockCanonicalSubject } from './canonical-subject-lock'
 import { creationProfileOrigins } from './creation-profile-origin.schema'
+import {
+  insertCreationSubjectGenerationOn,
+  readCreationSubjectGenerationOn,
+} from './creation-subject-generation-sql'
 import type { Database } from './db'
 import { institutionalProfileOriginOn } from './institutional-subject-origin'
 import { materializeLearnerV2 } from './learner-materialization-v2'
 import { lockLearningOwner } from './learning-owner-lock'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   canonicalLearnerProfiles,
   gamificationProfiles,
   kidsJourneyEarned,
   learnerMaterializationOperations,
 } from './schema'
+import { hasUnanchoredSubjectHistoryOn } from './unanchored-subject-history'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 const OwnerSchema = z.strictObject({
@@ -119,9 +126,11 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async initializeProfile(inputOwner: KidsJourneyOwner) {
+  async initializeProfile(inputOwner: KidsJourneyOwner, authCreatedAtUTC6?: string) {
     const owner = OwnerSchema.parse(inputOwner)
-    return this.materialize(owner)
+    if (authCreatedAtUTC6 === undefined) return this.materialize(owner)
+    const birth = z.iso.datetime({ precision: 6 }).parse(authCreatedAtUTC6)
+    return withPrivateLearningStorage(() => this.materialize(owner, birth))
   }
 
   async initializeLearnerV2(input: LearnerMaterializationV2Command) {
@@ -151,9 +160,20 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
     )
   }
 
-  private async materialize(owner: KidsJourneyOwner) {
+  private async materialize(owner: KidsJourneyOwner, birth?: string) {
     return this.db.transaction(async (tx) => {
       try {
+        if (birth) {
+          if (!owner.accountId) throw new LearnerProfileConflictError()
+          await tx.execute(
+            sql`select set_config('lock_timeout','2s',true),set_config('statement_timeout','2s',true)`,
+          )
+          await lockCanonicalSubject(tx, {
+            kind: 'learner_profile',
+            profileId: owner.userId,
+            creatorAccountSnapshotId: owner.accountId,
+          })
+        }
         await lockLearningOwner(tx, owner)
         const [canonical] = await tx
           .select({
@@ -176,6 +196,44 @@ export class DrizzleKidsJourneyRepository implements KidsJourneyRepository {
       } catch (error) {
         if (error instanceof ForbiddenError) return null
         throw error
+      }
+      // O próprio registro já conta como histórico. Confirme a origem antes de criá-lo,
+      // na mesma transação. Um replay só confirma a mesma geração, sem adotar dados antigos.
+      if (birth && owner.accountId) {
+        const identity = {
+          kind: 'learner_profile' as const,
+          profileId: owner.userId,
+          creatorAccountSnapshotId: owner.accountId,
+        }
+        const beforeSql = async () => {}
+        let generation = await readCreationSubjectGenerationOn(tx, identity, beforeSql)
+        if (!generation) {
+          if (await hasUnanchoredSubjectHistoryOn(tx, identity, beforeSql))
+            throw new LearnerProfileConflictError()
+          await insertCreationSubjectGenerationOn(
+            tx,
+            {
+              identity,
+              authCreatedAtUTC6: birth,
+              sourceFrameSha256: hash({
+                purpose: 'account_profile_admission_v1',
+                identity,
+                authCreatedAtUTC6: birth,
+              }),
+              acceptedAt: this.clock(),
+            },
+            beforeSql,
+          )
+          generation = await readCreationSubjectGenerationOn(tx, identity, beforeSql)
+        }
+        if (
+          !generation ||
+          generation.origin !== owner.accountId ||
+          generation.birth !== birth ||
+          generation.hashValid !== true ||
+          generation.institutionFingerprint !== null
+        )
+          throw new LearnerProfileConflictError()
       }
       await registerKidsProfileOn(tx, owner)
       return { version: KIDS_PROFILE_REGISTRY_VERSION }

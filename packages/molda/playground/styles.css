@@ -10,6 +10,11 @@
 /* Chrome compartilhado das ferramentas (tokens --sz-tool-*): o kids importa; o Molda passa a
    usá-lo no lote 6b (por ora só os tokens ficam presentes, como no host). */
 @import "../../ui/src/styles/tool-chrome.css";
+/* Os papéis do Família (`?familia=1` põe `data-sz-system="familia"` no <html>). Sem a paleta da
+   comunidade aqui, a moldura usa as reservas do canvas que a própria `tool-chrome.css` traz. */
+@import "../../ui/src/styles/system-familia.css";
+/* As peças da Faísca (`fx-*`): a galeria "Meus modelos" da Faísca as usa, como o Kids. */
+@import "../../ui/src/styles/faixa-faisca.css";
 @import "../src/styles/molda.css";
 
 /* Simula o next/font do host (lá as famílias têm nome hasheado; aqui são as

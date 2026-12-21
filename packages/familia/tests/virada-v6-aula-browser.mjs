@@ -62,6 +62,8 @@ await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/virada-v6-lesson-browser.tsx',
     artifacts: 'virada-v6-aula-familia',
+    // O CSS de produção: a lista de aulas aberta à direita reserva o espaço dela (tema da aula).
+    css: 'generated',
     api: async (request, url, send) => {
       const body = request.method === 'GET' ? null : await bodyOf(request)
       calls.push({

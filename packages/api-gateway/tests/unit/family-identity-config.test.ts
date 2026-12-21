@@ -23,6 +23,11 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
     ['GET', `/auth/parents/learners/${profileId}`, 'auth-parent-learner-directory-read'],
     ['GET', `/auth/profiles/${profileId}/guardian-management`, 'auth-guardian-management'],
     ['DELETE', `/auth/profiles/${profileId}/guardians/${userId}`, 'auth-guardian-revoke'],
+    [
+      'PATCH',
+      `/auth/profiles/${profileId}/guardians/${userId}`,
+      'auth-guardian-permissions-update',
+    ],
     ['POST', '/auth/profile-guardian-invitations', 'auth-guardian-invitation-issue'],
     [
       'POST',
@@ -49,6 +54,8 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
     ['GET', `/auth/profiles/${profileId}/admission`, 'auth-profile-admission-read'],
     ['POST', `/auth/profiles/${profileId}/admission/changes`, 'auth-profile-admission-change'],
     ['GET', `/auth/profiles/${profileId}/consents/review`, 'auth-profile-consent-review'],
+    ['GET', `/auth/profiles/${profileId}/consents/changes`, 'auth-profile-consent-changes'],
+    ['GET', `/auth/profiles/${profileId}/consents/overview`, 'auth-profile-consent-overview'],
     ['POST', `/auth/profiles/${profileId}/consents`, 'auth-profile-consent-record'],
     ['GET', `/auth/parents/profiles/${profileId}/details`, 'auth-parent-profile-details-read'],
     ['PATCH', `/auth/parents/profiles/${profileId}/details`, 'auth-parent-profile-details-edit'],
@@ -62,6 +69,7 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
       `/auth/parents/profiles/${profileId}/age-declaration`,
       'auth-parent-age-declaration-record',
     ],
+    ['GET', `/auth/parents/profiles/${profileId}/support-views`, 'auth-parent-support-views'],
     ['GET', '/auth/parents/removals', 'auth-learner-removal-list'],
     ['GET', `/auth/parents/profiles/${profileId}/removal`, 'auth-learner-removal-read'],
     ['POST', `/auth/parents/profiles/${profileId}/removal`, 'auth-learner-removal-request'],
@@ -82,18 +90,49 @@ test('família e guardiões: rotas reais exigem JWT e ficam fechadas ao aluno', 
   ).toBeUndefined()
 })
 
-test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem criança', () => {
+test('Mesa da família, lote 6: a entrada da equipe na área da criança é auditada na borda', () => {
+  const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+  const profileId = '11111111-1111-4111-8111-111111111111'
+  const view = registry.resolve('POST', `/auth/support/children/${profileId}/view`, 'v1')
+  expect(view?.route.id).toBe('auth-support-child-view')
+  expect(view?.route.audit).toEqual({})
+  expect(view?.params).toEqual({ id: profileId })
+  const visits = registry.resolve('GET', `/auth/parents/profiles/${profileId}/support-views`, 'v1')
+  expect(visits?.route).toMatchObject({
+    id: 'auth-parent-support-views',
+    service: 'auth',
+    rateLimit: { max: 60, by: 'principal' },
+  })
+  expect(visits?.route.audit).toBeUndefined()
+  expect(registry.resolve('POST', `/auth/parents/profiles/${profileId}/support-views`, 'v1')).toBe(
+    undefined,
+  )
+})
+
+// Mesa da família, lote 6: o Payments também lê a família (cobrança da família) e os contatos
+// dos adultos (avisos e histórico). Nenhum outro consumidor, nunca JWT.
+test('autoridade familiar do comércio: só funnel e payments, por HMAC, nunca JWT nem criança', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const route = registry.resolve('POST', '/auth/internal/family-commerce-authority', 'v1')?.route
   expect(route?.id).toBe('auth-internal-family-commerce-authority')
-  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'] })
+  const auth = route?.auth
+  expect(auth && auth !== 'public' ? [...(auth.allowedConsumers ?? [])].sort() : []).toEqual([
+    'funnel',
+    'payments',
+  ])
 })
 
-test('contatos de quem comprou (avisos do plano de 12 meses): só o funnel, por HMAC', () => {
+test('contatos de quem comprou (avisos do plano de 12 meses e da família): funnel e payments, por HMAC', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const route = registry.resolve('POST', '/auth/internal/users/emails', 'v1')?.route
   expect(route?.id).toBe('auth-internal-users-emails')
-  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'] })
+  const auth = route?.auth
+  expect(auth && auth !== 'public' ? [...(auth.allowedConsumers ?? [])].sort() : []).toEqual([
+    'funnel',
+    'payments',
+  ])
   expect(registry.resolve('GET', '/auth/internal/users/emails', 'v1')).toBeUndefined()
 })
 

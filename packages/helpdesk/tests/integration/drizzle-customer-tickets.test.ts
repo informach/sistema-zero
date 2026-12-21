@@ -91,4 +91,45 @@ integration('DrizzleCustomerTicketRepository', () => {
     expect(appended?.ticket.messageCount).toBe(2)
     expect(appended?.message.kind).toBe('portal')
   })
+
+  // Lote 6 (16/12/2026): o filtro `?queue=` vira condição de colunas no WHERE e no total.
+  it('filtra a lista própria pela fila do cliente no SQL', async () => {
+    const own = { requesterAccountId: owner.accountId, requesterEmail: owner.email }
+    const tickets = {
+      acesso: makeTicket({ ...own, purpose: 'support', category: 'curso_acesso' }),
+      cobranca: makeTicket({ ...own, purpose: 'financial', category: null }),
+      incidente: makeTicket({ ...own, purpose: 'support', category: 'studio' }),
+      foraDaFila: makeTicket({ ...own, purpose: 'support', category: 'outro' }),
+      denuncia: makeTicket({
+        ...own,
+        purpose: 'safety',
+        protection: 'protected',
+        aiStatus: 'skipped',
+        handlingMode: 'human',
+      }),
+    }
+    for (const ticket of Object.values(tickets)) {
+      await repository.createWithInitialMessage({
+        ticket,
+        message: makeMessage(ticket.id),
+        commandKey: crypto.randomUUID(),
+        commandHash: ticket.id,
+        aiEnabled: false,
+      })
+    }
+    const ids = async (
+      queue: 'acesso_conta_compra' | 'denuncia_comunidade' | 'incidente_tecnico',
+    ) => {
+      const page = await repository.listOwned({ ...owner, queue, limit: 20, cursor: null })
+      return { ids: page.items.map((item) => item.id).sort(), total: page.total }
+    }
+    expect(await ids('acesso_conta_compra')).toEqual({
+      ids: [tickets.acesso.id, tickets.cobranca.id].sort(),
+      total: 2,
+    })
+    expect(await ids('incidente_tecnico')).toEqual({ ids: [tickets.incidente.id], total: 1 })
+    expect(await ids('denuncia_comunidade')).toEqual({ ids: [tickets.denuncia.id], total: 1 })
+    const all = await repository.listOwned({ ...owner, limit: 20, cursor: null })
+    expect(all.total).toBe(5)
+  })
 })

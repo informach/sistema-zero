@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Calcule 4006 menos 1756 e confira pela operação inversa. Pause para preparar sua ideia. Depois continue para conferir. Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Calcule 4006−1756 e confira pela operação inversa.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Reagrupe pelas ordens e subtraia. O resultado é 2250; somando o que foi retirado, reconstrói 4006.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Quadro de ordens com agrupamentos e trocas visíveis; o valor total permanece identificado.
+O número 4.006 tem zero dezenas. Ao reagrupá-lo para calcular 4.006 − 1.756, qual troca pode ser feita primeiro?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Comece pela maior ordem que tem unidades disponíveis para trocar.
+
+**Resposta e devolutiva.** Trocar 1 milhar por 10 centenas. A primeira troca cria 10 centenas, das quais uma pode ser convertida em dezenas.
+
+### Aplique em outro caso
+
+Para calcular 3.002 − 1.098, troque um milhar, depois uma centena e depois uma dezena. Quantas unidades ficam disponíveis antes de subtrair?
+
+**Apoio.** Registre a passagem pelas quatro ordens. Já havia 2 unidades antes das trocas.
+
+**Resposta e devolutiva.** 12. A última troca acrescenta 10 unidades às 2 que já estavam na unidade.

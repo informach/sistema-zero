@@ -1,5 +1,13 @@
 import { type Camera, OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
-import { centroDaCasa, letraDaLinha, MESA_CASAS, MESA_META } from '../scene/casasDaMesa'
+import {
+  casasDaMesaPresa,
+  centroDaCasa,
+  centroDaCasaPresa,
+  letraDaLinha,
+  MESA_CASAS,
+  MESA_META,
+} from '../scene/casasDaMesa'
+import type { CameraView } from './types'
 
 export interface GroundCasaLabel {
   eixo: 'coluna' | 'linha'
@@ -67,6 +75,45 @@ export function groundCasaLabels(
   return labels
 }
 
+/** De onde a mesa presa está sendo vista: a diagonal (`mesa`) ou uma das vistas retas. */
+export type TurntableLabelView = 'mesa' | Exclude<CameraView, 'free'>
+
+/**
+ * As casas da MESA PRESA do Explorador (17/12/2026, `casasDaMesa` → mesa presa): as letras das
+ * colunas numa borda e os números das fileiras na outra, presos à MESA (giram com ela, como no
+ * canvas). Na diagonal, as letras na borda +z e os números na borda −x; de cima, as letras no alto
+ * (borda −z) e os números à esquerda. De frente e de lado o chão é uma linha: nada de rótulos.
+ */
+export function turntableCasaLabels(
+  camera: Camera,
+  half: number,
+  view: TurntableLabelView,
+  width: number,
+  height: number,
+): GroundCasaLabel[] {
+  if (!width || !height || view === 'front' || view === 'right') return []
+  camera.updateMatrixWorld()
+  const edge = half + 0.9
+  const point = new Vector3()
+  const labels: GroundCasaLabel[] = []
+  const place = (eixo: GroundCasaLabel['eixo'], text: string) => {
+    point.project(camera)
+    if (Math.abs(point.z) > 1) return
+    const x = ((point.x + 1) * width) / 2
+    const y = ((1 - point.y) * height) / 2
+    if (x < EDGE || y < EDGE || x > width - EDGE || y > height - EDGE) return
+    labels.push({ eixo, text, x, y })
+  }
+  for (let casa = 0; casa < casasDaMesaPresa(half); casa += 1) {
+    const centro = centroDaCasaPresa(casa, half)
+    point.set(centro, 0, view === 'top' ? -edge : edge)
+    place('coluna', letraDaLinha(casa))
+    point.set(-edge, 0, centro)
+    place('linha', String(casa + 1))
+  }
+  return labels
+}
+
 /**
  * Sobreposição em HTML por cima do canvas, desenhada no MESMO quadro do render (como os números
  * do `SceneGuideAnnotation`): acompanha a câmera sem tocar na cena 3D. Escolha de propósito:
@@ -77,6 +124,7 @@ export function groundCasaLabels(
 export class SceneGroundLabels {
   private readonly element: HTMLDivElement
   private enabled = false
+  private table: { half: number; view: TurntableLabelView } | null = null
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.element = canvas.ownerDocument.createElement('div')
     this.element.className = 'mld-ground-casas'
@@ -88,14 +136,23 @@ export class SceneGroundLabels {
     this.enabled = enabled
     if (!enabled) this.element.hidden = true
   }
+  /** A mesa presa do Explorador: os rótulos passam a ser os das casas dela (`null` = o chão). */
+  setTable(table: { half: number; view: TurntableLabelView } | null) {
+    this.table = table
+    if (table) this.element.dataset.mesa = ''
+    else delete this.element.dataset.mesa
+  }
   draw(camera: Camera, target: Vector3) {
     if (!this.enabled) return
-    const labels = groundCasaLabels(
-      camera,
-      target,
-      this.canvas.clientWidth,
-      this.canvas.clientHeight,
-    )
+    const labels = this.table
+      ? turntableCasaLabels(
+          camera,
+          this.table.half,
+          this.table.view,
+          this.canvas.clientWidth,
+          this.canvas.clientHeight,
+        )
+      : groundCasaLabels(camera, target, this.canvas.clientWidth, this.canvas.clientHeight)
     this.element.hidden = labels.length === 0
     while (this.element.children.length > labels.length) this.element.lastElementChild?.remove()
     while (this.element.children.length < labels.length)

@@ -1,14 +1,16 @@
 import {
   type ActivityMeasurementRow,
   ActivityMeasurementRowSchema,
-  type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 import { and, asc, eq, gte, sql } from 'drizzle-orm'
 import { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
 import { ActivityRevisionWithdrawnError } from '../../../domain/activity-library/errors'
-import type { ActivityMeasurementCounter } from '../../../domain/activity-measurements/measurements'
+import type {
+  ActivityMeasurementCounter,
+  ActivityMeasurementView,
+} from '../../../domain/activity-measurements/measurements'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import type { ActivityMeasurementRepository } from '../../../domain/ports/activity-measurement-repository.port'
 import type { DrizzleActivityLibraryRepository } from './activity-library.repository'
@@ -39,7 +41,7 @@ export class DrizzleActivityMeasurementRepository implements ActivityMeasurement
   ) {}
 
   async add(
-    current: Readonly<{ learner: CurrentActivityLearner; view: ActivityPlayerView }>,
+    current: Readonly<{ learner: CurrentActivityLearner; view: ActivityMeasurementView }>,
     counters: readonly ActivityMeasurementCounter[],
   ) {
     const { learner, view } = current

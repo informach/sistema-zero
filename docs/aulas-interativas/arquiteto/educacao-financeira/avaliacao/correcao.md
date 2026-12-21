@@ -1,82 +1,123 @@
-# Respostas comentadas • simulado
-Perfil: arquiteto. Conteúdo de mediação, separado da tentativa.
+# Respostas comentadas
 
-## Questão1 • D
-Unidade de conta, além de facilitar pagamentos.
-Uma unidade comum permite expressar e comparar valores.
+Faixa Arquiteto. Use depois da tentativa.
 
-## Questão2 • C
-Seguradora e corretora de valores, respectivamente.
-Os serviços são diferentes; é necessário reconhecer a função institucional.
+## Questão 1 • C
 
-## Questão3 • D
-R$ 160,00
-Saídas de 590; saldo de 750−590=160.
+O valor de cada parcela no mês de sua fatura.
 
-## Questão4 • A
-Utilidade, custo completo e efeito sobre os outros compromissos.
-O anúncio não demonstra adequação ao orçamento ou ao objetivo.
+A aprovação compromete também as próximas faturas, mesmo sem juros.
 
-## Questão5 • A
-A primeira é referência de juros decidida pelo Copom; o segundo é índice de inflação.
-Identifique as variáveis antes de relacionar efeitos.
+## Questão 2 • E
 
-## Questão6 • E
-R$ 180,00
-200 × 1,20=240;240 × 0,75=180. A segunda base é 240.
+O dinheiro compra uma fração menor da cesta.
 
-## Questão7 • A
-R$ 300,00
-O fator é 1,10²=1,21.363 ÷ 1,21=300.
+O saldo cresceu, mas os preços da cesta avançaram mais.
 
-## Questão8 • C
-Não; o indicador não mostra sozinho a distribuição.
-Produção agregada e distribuição são informações diferentes.
+## Questão 3 • B
 
-## Questão9 • D
-R$ 140,00
-O saldo é 60+240=300. A nova meta é 440. Faltam 140.
+R$ 335,00
 
-## Questão10 • B
-R$ 60,00
-As despesas são 630, sobra 270. Meta e compra somam 330; faltam 60.
+O caixa só registra o que já saiu: R$ 400,00 menos R$ 65,00.
 
-## Questão11 • E
-A regra de remuneração, mas não necessariamente o valor nominal futuro.
-Conhecer a regra não é conhecer o valor que a referência ainda terá.
+## Questão 4 • B
 
-## Questão12 • E
-A restrição de liquidez diante do prazo necessário.
-O prazo de acesso não atende à necessidade.
+R$ 88,00
 
-## Questão13 • A
-Pagamentos mensais por 5 anos a partir de uma data, conforme as regras do produto.
-É um título público com fluxo próprio; o nome não garante vaga ou uso obrigatório numa instituição.
+Multiplique cada parcela de R$ 22,00 por 4.
 
-## Questão14 • A
-Não; o produto não recebe essa cobertura por causa do canal de venda.
-A elegibilidade depende de produto, emissor e regras, não do aplicativo.
+## Questão 5 • A
 
-## Questão15 • C
-Debêntures e ações, respectivamente.
-Dívida cria compromisso de pagamento; participação tem outra relação de risco e resultado.
+15%
 
-## Questão16 • A
-Confundir liquidez com o momento e a regra de crédito de rendimento.
-A regra da poupança usa período, menor saldo e aniversário; o acesso é uma questão diferente.
+A diferença é 12 reais. Compare a diferença com o preço inicial, de 80 reais.
 
-## Questão17 • D
-9.2 porcentagem
-1,04 × 1,05−1=0,092. Somar taxas produz apenas aproximação.
+## Questão 6 • A
 
-## Questão18 • C
-A garantia de crédito não elimina automaticamente o risco de mercado ou de liquidez.
-As fontes de risco e as proteções devem ser analisadas separadamente.
+R$ 240,00
 
-## Questão19 • D
-ETF busca acompanhar um índice; FII se liga a ativos imobiliários.
-A classificação depende da estrutura e dos ativos; não garante rendimento fixo.
+Cada período rende R$ 60,00 sobre o capital inicial. Multiplique por 4.
 
-## Questão20 • D
-R$ 3,00
-76+7−80=3. Considerar só a venda deixaria a distribuição de fora.
+## Questão 7 • E
+
+R$ 529,00
+
+Na primeira rodada, o saldo chega a R$ 460,00. Na segunda, aplique 15% sobre esse novo saldo.
+
+## Questão 8 • D
+
+R$ 78,20
+
+O desconto incide sobre R$ 92,00, que é o preço depois do aumento.
+
+## Questão 9 • E
+
+R$ 50,00
+
+O total guardado será R$ 450,00. Compare com a meta de R$ 400,00.
+
+## Questão 10 • D
+
+R$ 340,00
+
+A redução é de R$ 60,00. Subtraia do preço original.
+
+## Questão 11 • C
+
+A taxa de rendimento acompanha a queda do CDI.
+
+O percentual contratado incide sobre uma referência que pode mudar ao longo do tempo.
+
+## Questão 12 • B
+
+Quarta-feira.
+
+Com o pedido na quarta, quinta é o primeiro dia útil e sexta é o segundo.
+
+## Questão 13 • A
+
+Na debênture.
+
+A debênture representa dívida. A ação representa participação no capital.
+
+## Questão 14 • E
+
+Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
+
+O limite por pessoa considera o conjunto de créditos elegíveis no conglomerado. Também existem outras condições de cobertura.
+
+## Questão 15 • C
+
+Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+
+O preço de mercado pode oscilar antes do vencimento, independentemente de inadimplência.
+
+## Questão 16 • C
+
+O depósito retirado antes do aniversário não recebe esse rendimento.
+
+O crédito de rendimento da poupança depende de completar o período até o aniversário do depósito.
+
+## Questão 17 • B
+
+Se o início e o calendário do fluxo atendem à despesa na data necessária.
+
+O produto tem um fluxo programado. A necessidade de caixa deve ser comparada com esse calendário.
+
+## Questão 18 • D
+
+O vencimento ocorre depois da data em que o dinheiro é necessário.
+
+Mesmo que o valor final seja suficiente, ele chega depois da matrícula.
+
+## Questão 19 • D
+
+Uma mudança de regra que eleve os custos de todo o setor.
+
+Ter várias empresas do mesmo setor mantém a exposição a fatores comuns a elas.
+
+## Questão 20 • A
+
+A receita de aluguéis cair e o valor distribuído diminuir.
+
+Salas vazias podem reduzir a renda do fundo e afetar as distribuições aos cotistas.

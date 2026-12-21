@@ -1,4 +1,5 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   Blocks,
   Box,
@@ -7,6 +8,7 @@ import {
   Lock,
   Palette,
   Play,
+  Sparkles,
   Undo2,
   Users,
   Volume2,
@@ -15,12 +17,13 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
+import type { MyCourseView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FaiscaApoios } from '../faisca/faisca-apoios'
+import { FaiscaPedacoNaoVeio } from '../faisca/faisca-estados'
 import {
   corDa,
   FAISCA_COR,
-  FaiscaBloco,
   FaiscaBotao,
   FaiscaCabecalho,
   FaiscaEstrelas,
@@ -29,12 +32,17 @@ import {
 } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
-import { HomeRetry } from './home-retry'
+import { FaiscaPorta } from './faisca-porta'
+
+/** Um pedaço do Início não veio (estados da Faísca, 16/12/2026). */
+export const UMA_PARTE_NAO_VEIO = 'Uma parte não veio agora.'
 
 /**
- * O Início da Faísca (proposta visual de 11/12/2026, pranchas P1 e P2). Uma decisão por tela:
- * o herói com a cena do que continuar (ou as boas-vindas do Zappy na primeira vez), as três partes
- * em blocos de cor e as criações da criança. O Zappy fala a instrução e tudo tem o Ouvir.
+ * O Início da Faísca (proposta visual de 11/12/2026, redesenhado em 15/12/2026 pelo canvas
+ * "Início da Faísca: estudo e proposta", opção A da Novidade). Uma decisão por tela: o herói com o
+ * que continuar (texto de um lado, a cena do outro, o "Continuar" amarelo), as três portas (segurar
+ * o dedo diz o nome), a prateleira das criações com o nome falado, UMA novidade por vez e o aviso
+ * curto da família. Na primeira vez, as boas-vindas e os combinados, sem novidade.
  */
 export function FaiscaHome({
   greetName,
@@ -42,56 +50,67 @@ export function FaiscaHome({
   creations,
   liveSlot,
   pintaAvailable,
+  novidade = null,
+  avisoFamilia,
 }: {
   greetName: string | null
   model: ReturnType<typeof homeModel>
   creations: readonly HomeCreation[]
   liveSlot?: ReactNode
   pintaAvailable: boolean
+  /** O lançamento mais novo da faixa (fora o do "Continuar"): um cartão só, no lugar da lista. */
+  novidade?: MyCourseView | null
+  /** O aviso de que a família acompanha (só na sessão da criança). */
+  avisoFamilia?: ReactNode
 }) {
   const greeting = greetName ? `Oi, ${greetName}!` : 'Oi!'
   const { state, primary } = model
   const fala =
     state === 'start' || !primary
-      ? 'Eu sou o Zappy! Vamos fazer o gato andar?'
+      ? primary
+        ? `Eu sou o Zappy! Vamos começar? ${primary.title}.`
+        : 'Eu sou o Zappy! Vamos brincar?'
       : state === 'resume'
         ? `Vamos continuar? ${primary.title}.`
         : `O que vamos fazer agora? ${primary.title}.`
+  const primeiraVez = state === 'start' || !primary
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 md:gap-10">
       <FaiscaCabecalho
         titulo={greeting}
-        fala={[greeting, fala, 'Aprender. Criar. Meu espaço.']}
+        fala={[
+          greeting,
+          fala,
+          'Aprender. Criar. Meu espaço.',
+          ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),
+        ]}
         extra={<FaiscaApoios />}
       />
       {liveSlot}
-      {model.hasReadFailure ? (
-        <div role="status" className="kids-carta flex flex-col gap-3 p-5">
-          <p className="font-bold text-lg">Algumas coisas não carregaram agora.</p>
-          <HomeRetry />
-        </div>
-      ) : null}
-      {state === 'start' || !primary ? (
+      {model.hasReadFailure ? <FaiscaPedacoNaoVeio titulo={UMA_PARTE_NAO_VEIO} /> : null}
+      {primeiraVez ? (
         <BoasVindas primary={primary} fala={fala} pintaAvailable={pintaAvailable} />
       ) : (
         <Retomar primary={primary} fala={fala} resume={state === 'resume'} />
       )}
-      <nav aria-label="Escolha o que fazer" className="grid gap-7 md:grid-cols-3">
-        <FaiscaBloco
+      <nav aria-label="Escolha o que fazer" className="grid gap-5 md:grid-cols-3 md:gap-7">
+        <FaiscaPorta
           href="/trilhas"
           parte="aprender"
           titulo="Aprender"
           desenho={<DesenhoTrilha />}
         />
-        <FaiscaBloco href="/criar" parte="criar" titulo="Criar" desenho={<DesenhoFerramentas />} />
-        <FaiscaBloco
+        <FaiscaPorta href="/criar" parte="criar" titulo="Criar" desenho={<DesenhoFerramentas />} />
+        <FaiscaPorta
           href="/perfil"
           parte="espaco"
           titulo="Meu espaço"
           desenho={<KidsMascot expression="happy" className="size-36" />}
         />
       </nav>
-      {state === 'start' || !primary ? <Combinados /> : <SuasCriacoes creations={creations} />}
+      {!primeiraVez && novidade ? <FaiscaNovidade course={novidade} /> : null}
+      {primeiraVez ? <Combinados /> : <MinhasCriacoes creations={creations} />}
+      {avisoFamilia}
     </div>
   )
 }
@@ -118,42 +137,79 @@ function Retomar({
         { id: 'gato', x: 860, y: 440, escala: 2 },
       ],
     })
+  const pergunta = resume ? 'Vamos continuar?' : 'O que vamos fazer agora?'
+  const acao = estrelas === 3 ? 'Rever' : resume ? 'Continuar' : 'Abrir'
   return (
-    <section
-      aria-labelledby="faisca-retomar"
-      className="fx-hero min-h-[26rem]"
-      style={corDa('inicio')}
-    >
-      <div className="fx-hero-arte">
-        <img src={arte} alt="" width={1180} height={600} />
-      </div>
-      <div className="relative flex min-h-[26rem] flex-col justify-between gap-6 p-6 md:p-8">
-        <ZappyFala texto={fala} tamanho="size-32" className="max-w-2xl" />
-        <div className="kids-carta flex w-fit max-w-full flex-wrap items-center gap-6 p-5 md:p-6">
-          <div className="flex min-w-0 flex-col gap-2 text-(--sz-ink)">
-            <span className="font-black text-(--sz-action) text-sm uppercase tracking-[0.08em]">
-              {primary.kind === 'course'
-                ? 'Curso'
-                : primary.kind === 'creation'
-                  ? 'Criação'
-                  : 'Proposta'}
-            </span>
-            <h2 id="faisca-retomar" className="sz-display text-3xl">
-              {primary.title}
-            </h2>
-            {estrelas !== null ? <FaiscaEstrelas acesas={estrelas} /> : null}
+    <section aria-labelledby="faisca-retomar" className="fx-hero" style={corDa('inicio')}>
+      <div className="grid lg:min-h-[28rem] lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)]">
+        {/* A cena do que continuar: em cima no celular e no tablet, à direita no computador. No
+            celular e no tablet o Zappy fala por uma pílula no canto da cena; no computador, na
+            coluna do texto (como nas pranchas do canvas). Nada cobre a cena com cartão. */}
+        <div className="relative h-48 sm:h-64 md:h-72 lg:order-2 lg:h-auto">
+          <img
+            src={arte}
+            alt=""
+            width={1180}
+            height={600}
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-1.5 text-(--sz-ink) shadow-[0_4px_0_rgb(0_0_0/0.18)] lg:hidden">
+            <KidsMascot expression="speaking" className="size-11 shrink-0" />
+            <p className="min-w-0 font-extrabold text-lg leading-tight">{pergunta}</p>
+            <ZappyOuvirButton
+              textos={[fala]}
+              rotulo="Ouvir o Zappy"
+              compacto
+              className="fx-ouvir bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
+            />
           </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-6 md:p-8 lg:order-1 lg:gap-6 lg:p-10">
+          <div className="hidden items-center gap-4 lg:flex">
+            <KidsMascot expression="speaking" className="size-20 shrink-0 xl:size-24" />
+            <div className="flex min-w-0 items-center gap-3 rounded-[1.5rem] bg-white py-3 pr-3 pl-5 text-(--sz-ink)">
+              <p className="min-w-0 font-extrabold text-xl leading-tight xl:text-2xl">{pergunta}</p>
+              <ZappyOuvirButton
+                textos={[fala]}
+                rotulo="Ouvir o Zappy"
+                compacto
+                className="fx-ouvir bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
+              />
+            </div>
+          </div>
+          <h2
+            id="faisca-retomar"
+            className="sz-display fx-sombra break-words text-4xl leading-tight md:text-5xl"
+          >
+            {primary.title}
+          </h2>
           <FaiscaBotao
             href={primary.href}
             grande
-            icone={<Play className="size-7" fill="currentColor" aria-hidden />}
+            amarelo
+            className="w-full sm:w-auto sm:self-start"
+            icone={<Play className="size-8" fill="currentColor" aria-hidden />}
           >
-            {resume ? 'Continuar' : 'Abrir'}
+            {acao}
           </FaiscaBotao>
+          {estrelas !== null ? (
+            <div className="flex flex-wrap items-center gap-3 lg:mt-auto">
+              <FaiscaEstrelas acesas={estrelas} paraGanhar className="size-9" />
+              <span className="font-extrabold text-lg">{textoDasEstrelas(estrelas)}</span>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
   )
+}
+
+/** O que as estrelas do curso querem dizer, em palavras (as apagadas são para ganhar). */
+export function textoDasEstrelas(acesas: number, total = 3): string {
+  if (acesas <= 0) return `${total} estrelas para ganhar`
+  if (acesas >= total) return 'Todas as estrelas!'
+  const falta = total - acesas
+  return falta === 1 ? 'Falta 1 estrela' : `Faltam ${falta} estrelas`
 }
 
 function BoasVindas({
@@ -237,65 +293,184 @@ export const FAISCA_FERRAMENTA: Record<
   pensa: { Icone: Lightbulb, parte: 'pensa', nome: 'Pensa' },
 }
 
-function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
-  if (!creations.length) return null
+/**
+ * O cartão de uma criação, no Início e no Criar da Faísca. Marco C (C3b): a miniatura do trabalho é
+ * o principal do cartão; sem ela, a imagem da ferramenta no bloco de cor. Com a miniatura, o selo
+ * da ferramenta no canto diz onde ela foi feita. O nome tem o próprio Ouvir, com a voz do aparelho
+ * (o nome foi a criança quem escreveu: `textoLivre`). Quem chama põe o cartão num item de lista
+ * com `flex-col`.
+ */
+export function CriacaoLadrilho({ creation }: { creation: HomeCreation }) {
+  const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
+  const parte = ferramenta?.parte ?? 'criar'
+  const Icone = ferramenta?.Icone ?? Check
   return (
-    <section aria-labelledby="faisca-criacoes" className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-4">
-        <h2 id="faisca-criacoes" className="sz-display text-4xl">
-          Suas criações
+    <>
+      <Link
+        href={creation.href}
+        prefetch={false}
+        aria-label={creation.title}
+        className="fx-bloco relative grid aspect-[4/3] min-h-0 place-items-center"
+        style={creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)}
+      >
+        {creation.coverImageUrl ? (
+          <>
+            <img
+              src={creation.coverImageUrl}
+              alt=""
+              className="size-full object-cover"
+              data-miniatura="imagem"
+            />
+            {ferramenta ? (
+              <span
+                aria-hidden
+                className="absolute top-2.5 left-2.5 rounded-full px-3 py-1 font-extrabold text-sm text-white"
+                style={{ background: FAISCA_COR[parte].cor }}
+              >
+                {ferramenta.nome}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          <span className="fx-peca size-24 rounded-[1.6rem]">
+            {creation.tool ? (
+              <ToolArt tool={creation.tool} className="size-14" />
+            ) : (
+              <Icone className="size-14" style={{ color: FAISCA_COR[parte].cor }} aria-hidden />
+            )}
+          </span>
+        )}
+      </Link>
+      <div className="flex items-center gap-2">
+        <span
+          data-nome
+          className="min-w-0 flex-1 truncate px-1 font-extrabold text-xl leading-snug"
+        >
+          {creation.title}
+        </span>
+        <ZappyOuvirButton
+          textos={[creation.title]}
+          rotulo={`Ouvir ${creation.title}`}
+          textoLivre
+          compacto
+          className="fx-ouvir"
+        />
+      </div>
+    </>
+  )
+}
+
+function MinhasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
+  return (
+    <section aria-labelledby="faisca-criacoes" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 id="faisca-criacoes" className="sz-display text-3xl md:text-4xl">
+          Minhas criações
         </h2>
+        <ZappyOuvirButton
+          textos={['Minhas criações']}
+          rotulo="Ouvir: Minhas criações"
+          compacto
+          className="fx-ouvir"
+        />
+        {creations.length ? (
+          <Link
+            href="/criar"
+            prefetch={false}
+            className="fx-botao fx-botao--branco ml-auto min-h-14 px-6 text-xl"
+          >
+            Ver todas
+          </Link>
+        ) : null}
+      </div>
+      {creations.length ? (
+        // A prateleira: desliza para o lado no celular e no tablet; no computador, as quatro lado
+        // a lado. Cada nome tem o próprio Ouvir, com a voz do aparelho (o nome foi a criança quem
+        // escreveu: `textoLivre`).
+        <ul className="relative m-0 flex list-none snap-x snap-mandatory gap-5 overflow-x-auto p-0 pt-1 pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+          {creations.slice(0, 4).map((creation) => (
+            <li
+              key={`${creation.href}|${creation.title}`}
+              className="flex w-60 shrink-0 snap-start flex-col gap-3 lg:w-auto"
+            >
+              <CriacaoLadrilho creation={creation} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        // Sem criações, a prateleira vira um cartão só, que leva ao Criar (estado do canvas).
         <Link
           href="/criar"
           prefetch={false}
-          className="ml-auto font-black text-(--sz-action) text-xl"
+          className="fx-bloco min-h-32 flex-row items-center gap-5 px-6 py-5 sm:max-w-xl"
+          style={corDa('criar')}
         >
-          Ver todas
+          <span aria-hidden className="fx-peca fx-peca--plana size-20 shrink-0">
+            <Palette className="size-11" style={{ color: FAISCA_COR.criar.cor }} />
+          </span>
+          <span className="sz-display text-2xl leading-tight md:text-3xl">
+            Faça sua primeira criação
+          </span>
+        </Link>
+      )}
+    </section>
+  )
+}
+
+/**
+ * A novidade (opção A do canvas de 15/12/2026): UM curso novo da faixa por vez, com a capa, o
+ * nome grande, o Ouvir e o "Ver" claro (não amarelo, para não competir com o "Continuar"). O
+ * cartão inteiro é o link; o Ouvir fica por cima dele. Substitui a lista "Últimos lançamentos" na
+ * Faísca, que competia com o "Continuar" com três cartões de texto.
+ */
+function FaiscaNovidade({ course }: { course: MyCourseView }) {
+  return (
+    <section
+      aria-labelledby="faisca-novidade"
+      className="kids-carta relative flex flex-wrap items-center gap-4 p-3 sm:flex-nowrap sm:gap-6 sm:p-4"
+    >
+      <span className="relative grid aspect-[5/3] w-28 shrink-0 place-items-center overflow-hidden rounded-[1rem] bg-(--sz-yellow-surface) sm:w-40 lg:w-52">
+        {course.coverImageUrl ? (
+          // Capa da autoria (URL externa) → <img> simples, como no cartão de curso.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={course.coverImageUrl}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <Sparkles className="size-12 text-[#8a5a00]" aria-hidden />
+        )}
+      </span>
+      <div className="flex min-w-0 flex-1 basis-40 flex-col items-start gap-2">
+        <h2
+          id="faisca-novidade"
+          className="rounded-full bg-(--sz-yellow) px-4 py-0.5 font-black text-(--sz-ink) text-base"
+        >
+          Novidade!
+        </h2>
+        <Link
+          href={`/cursos/${encodeURIComponent(course.courseSlug)}?de=inicio`}
+          prefetch={false}
+          className="sz-display break-words text-2xl leading-tight after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] md:text-3xl"
+        >
+          {course.title}
         </Link>
       </div>
-      <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {creations.slice(0, 4).map((creation) => {
-          const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
-          const parte = ferramenta?.parte ?? 'criar'
-          const Icone = ferramenta?.Icone ?? Check
-          return (
-            <li key={`${creation.href}|${creation.title}`}>
-              <Link href={creation.href} prefetch={false} className="flex flex-col gap-3">
-                {/* Marco C (C3b): a miniatura do trabalho é o principal do cartão; sem ela, o
-                    ícone da ferramenta no bloco de cor. */}
-                <span
-                  className="fx-bloco grid aspect-[8/5] min-h-0 place-items-center"
-                  style={
-                    creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)
-                  }
-                >
-                  {creation.coverImageUrl ? (
-                    <img
-                      src={creation.coverImageUrl}
-                      alt=""
-                      className="size-full object-cover"
-                      data-miniatura="imagem"
-                    />
-                  ) : (
-                    <span className="fx-peca size-24 rounded-[1.6rem]">
-                      {creation.tool ? (
-                        <ToolArt tool={creation.tool} className="size-14" />
-                      ) : (
-                        <Icone
-                          className="size-14"
-                          style={{ color: FAISCA_COR[parte].cor }}
-                          aria-hidden
-                        />
-                      )}
-                    </span>
-                  )}
-                </span>
-                <span className="px-1 font-bold text-base">{creation.title}</span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <ZappyOuvirButton
+        textos={[`Novidade! ${course.title}.`]}
+        rotulo="Ouvir a novidade"
+        compacto
+        className="fx-ouvir relative z-10 bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
+      />
+      <span
+        aria-hidden
+        className="hidden min-h-14 items-center rounded-[1.25rem] bg-[color-mix(in_oklab,var(--sz-action)_12%,white)] px-7 font-extrabold text-(--sz-action) text-xl shadow-[0_5px_0_color-mix(in_oklab,var(--sz-action)_28%,white)] sm:flex"
+      >
+        Ver
+      </span>
     </section>
   )
 }
@@ -303,7 +478,7 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
 /** O desenho do bloco Aprender: o caminho com o feito, o de agora e o que vem. */
 function DesenhoTrilha() {
   return (
-    <span aria-hidden className="flex items-center gap-2">
+    <span aria-hidden className="flex items-center gap-2 lg:scale-[0.85] xl:scale-100">
       <span className="grid size-14 place-items-center rounded-full bg-(--sz-yellow) text-[#7a4a00] shadow-[0_5px_0_#b98100]">
         <Check className="size-8" strokeWidth={3.5} />
       </span>

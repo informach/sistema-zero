@@ -40,6 +40,8 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     subtitle: row.subtitle,
     description: row.description,
     coverImageUrl: row.coverImageUrl,
+    presenterName: row.presenterName ?? null,
+    presenterPhotoUrl: row.presenterPhotoUrl ?? null,
     status: row.status,
     audience: row.audience,
     sequentialLock: row.sequentialLock,
@@ -53,6 +55,9 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     level: row.level,
     track: row.track,
     metadata: row.metadata ?? null,
+    publishedAt: row.publishedAt ?? null,
+    ageBand: row.ageBand ?? null,
+    allAges: row.allAges,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }

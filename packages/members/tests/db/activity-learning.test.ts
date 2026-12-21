@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import {
   ActivityAssessmentCandidatesSchema,
+  ActivityGuardianLearningReportStoredSchema,
   ActivityLearningReportSchema,
 } from '@sistemazero/core/activity-learning'
 import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
@@ -135,6 +136,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(result.status).toBe(200)
       return ActivityLearningReportSchema.parse(result.body)
     }
+    async function guardianReport(kid: Child) {
+      const result = await h.call(
+        h.parentHeaders(h.parentOf(kid)),
+        'GET',
+        `/members/parents/children/${kid.profileId}/activity-learning`,
+      )
+      expect(result.status).toBe(200)
+      return ActivityGuardianLearningReportStoredSchema.parse(result.body)
+    }
     async function candidates(kid: Child, libraryId: string) {
       const result = await h.call(
         h.studentHeaders(kid),
@@ -152,7 +162,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await candidates(f.kid, f.library.id)).items[0]?.novelty).toBe('practice')
       view = await respond(f.kid, view, {
         state: incorrect,
-        support: { access: true, solutionHint: false, openedHints: 0 },
+        support: {
+          access: true,
+          solutionHint: false,
+          openedHints: 0,
+          readAloud: 2,
+          activeSeconds: 47,
+        },
       })
       const pending = await report(f.kid)
       expect(pending.skills[0]).toMatchObject({
@@ -172,11 +188,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         withAccessSupport: true,
         novelty: 'fresh',
       })
+      // Em andamento, nem o responsável recebe o relatório por questão.
+      expect((await guardianReport(f.kid)).assessments.items[0]?.report).toBeNull()
       await complete(f.kid, view)
       const finished = await report(f.kid)
       expect(finished.assessments.items[0]).toMatchObject({
         correctItems: 0,
         recordedExplanations: 0,
+      })
+      // A rota da criança continua no contrato estrito, sem o relatório do adulto.
+      expect(JSON.stringify(finished)).not.toContain('"report"')
+      const detail = (await guardianReport(f.kid)).assessments.items[0]?.report
+      expect(detail).toMatchObject({
+        format: 'assessment',
+        total: 1,
+        correct: 0,
+        wrong: 1,
+        blank: 0,
+        canguru: null,
+      })
+      expect(detail?.questions[0]).toMatchObject({
+        number: 1,
+        outcome: 'wrong',
+        correctLetter: null,
+        answer: { letter: null, text: 'Testar → Planejar → Criar' },
+      })
+      expect(detail?.questions[0]?.errorHint).not.toBeNull()
+      // O tempo e as leituras vêm do apoio da última resposta da etapa.
+      expect(detail?.questions[0]).toMatchObject({ activeSeconds: 47, readAloud: 2 })
+      expect(detail).toMatchObject({
+        sections: [{ number: 1, from: 1, to: 1, activeSeconds: 47 }],
+        readQuestions: 1,
+        readAloudTotal: 2,
       })
       expect(finished.skills[0]).toMatchObject({
         completedAttempts: 1,

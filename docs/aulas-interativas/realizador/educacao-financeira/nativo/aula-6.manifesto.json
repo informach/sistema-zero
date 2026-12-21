@@ -9,23 +9,138 @@
       "plannedVideo": "Título: Uma parcela faz parte de um compromisso\n\nComparar total, prazo e condições de crédito e distinguir juros de amortização.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: O mesmo dinheiro compra a mesma coisa?\n\nRelacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a06-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o total pago em todas as datas.",
+                "hints": [
+                  "Inclua tanto a entrada quanto a tarifa inicial.",
+                  "Calcule 2% de R$ 720. A tarifa já foi paga na entrada.",
+                  "Diferencie a soma das saídas da taxa por período."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "depois": "Por que o acréscimo de 10% não é a taxa mensal do crédito?",
+                  "apoio": "Uma prestação de R$ 80 que inclui R$ 12 de juros e nenhum outro encargo reduz a dívida em R$ 68.",
+                  "titulo": "Orçamento de um conserto",
+                  "consulta": "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["R$ 990", "R$ 60", "R$ 780", "R$ 90"],
+                    "alvos": ["Soma das parcelas", "Saídas totais", "Acréscimo em reais"]
+                  },
+                  "respostas": [
+                    "A diferença é toda amortização.",
+                    "O custo efetivo depende dos valores, encargos e datas do fluxo.",
+                    "Seis parcelas eliminam juros."
+                  ],
+                  "leituras": [
+                    "O conserto custa R$ 900 à vista ou R$ 180 de entrada, uma tarifa inicial de R$ 30 e seis parcelas mensais de R$ 130. A primeira vence em um mês. Destinos. Soma das parcelas, Saídas totais, Acréscimo em reais. Peças. R$ 990, R$ 60, R$ 780, R$ 90.",
+                    "Opção 1. A diferença é toda amortização. Opção 2. O custo efetivo depende dos valores, encargos e datas do fluxo. Opção 3. Seis parcelas eliminam juros."
+                  ],
+                  "previsao": {
+                    "pergunta": "O acréscimo nominal supera 8% do preço à vista?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "No primeiro mês, os juros são de 2% sobre os R$ 720 financiados. Quanto da prestação reduz a dívida, sem outros encargos?",
+                    "unidade": "R$",
+                    "modelo": "Amortização = prestação − juros do período."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 11,
+                  "inicio": [[2, 0, 3]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 11560,
+                  "variacao": "Confira a conta. Calcule 2% de R$ 720. A tarifa já foi paga na entrada.",
+                  "ajuste": "Confira o quadro. Inclua tanto a entrada quanto a tarifa inicial.",
+                  "tente": "Diferencie a soma das saídas da taxa por período.",
+                  "explanation": "O total de R$ 990 excede o preço à vista em R$ 90, ou 10%. A prestação contém R$ 14,40 de juros e R$ 115,60 de amortização. Compare o CET para propostas equivalentes."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recalcule as duas partes da cesta.",
+                "hints": [
+                  "Aplique cada variação ao gasto do próprio grupo.",
+                  "Com pesos iguais, cada categoria começa com R$ 300.",
+                  "Compare os itens e a população de referência."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "depois": "Por que o resultado pode divergir do IPCA?",
+                  "apoio": "Se uma conta representa 20% das despesas e só ela sobe 10%, o gasto total aumenta 2%, mantidas as quantidades.",
+                  "titulo": "Uma cesta de serviços",
+                  "consulta": "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 144", "R$ 630", "R$ 486", "R$ 624"],
+                    "alvos": ["Novo transporte", "Nova comunicação", "Novo total"]
+                  },
+                  "respostas": [
+                    "A cesta e os pesos do exercício podem diferir dos usados pelo IBGE.",
+                    "Toda queda de preço zera a inflação.",
+                    "O IPCA só considera transporte."
+                  ],
+                  "leituras": [
+                    "Uma cesta mensal de R$ 600 tem R$ 450 em transporte e R$ 150 em comunicação. O transporte sobe 8% e a comunicação cai 4%. Mantenha as quantidades. Destinos. Novo transporte, Nova comunicação, Novo total. Peças. R$ 144, R$ 630, R$ 486, R$ 624.",
+                    "Opção 1. A cesta e os pesos do exercício podem diferir dos usados pelo IBGE. Opção 2. Toda queda de preço zera a inflação. Opção 3. O IPCA só considera transporte."
+                  ],
+                  "previsao": {
+                    "pergunta": "A alta total supera 4%?",
+                    "opcoes": ["Não", "Sim"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se metade do gasto inicial fosse para cada grupo, qual seria a alta total em % com as mesmas variações?",
+                    "unidade": "%",
+                    "modelo": "Variação em % = peso do transporte × 8 − peso da comunicação × 4."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 12,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 1,
+                  "revisao": 200,
+                  "variacao": "Confira a conta. Com pesos iguais, cada categoria começa com R$ 300.",
+                  "ajuste": "Confira o quadro. Aplique cada variação ao gasto do próprio grupo.",
+                  "tente": "Compare os itens e a população de referência.",
+                  "explanation": "Na primeira cesta, R$ 486 mais R$ 144 dão R$ 630, alta de 5%. Com pesos iguais, os R$ 24 extras de transporte e a economia de R$ 12 levam a R$ 612, alta de 2%."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +150,7 @@
       "title": "Uma parcela faz parte de um compromisso",
       "objective": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +164,7 @@
       "title": "O mesmo dinheiro compra a mesma coisa?",
       "objective": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +172,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Separar os componentes do crédito e interpretar a variação ponderada de preços.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

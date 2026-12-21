@@ -13,40 +13,70 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 18-extremos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "17.0"
-              },
-              {
-                "id": "b",
-                "label": "18.0"
-              },
-              {
-                "id": "c",
-                "label": "14.0"
-              },
-              {
-                "id": "d",
-                "label": "15.0"
-              },
-              {
-                "id": "e",
-                "label": "16.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? Mude as linhas e guarde.",
+                "hints": [
+                  "Mude as linhas uma de cada vez.",
+                  "Guarde cada retângulo novo.",
+                  "Compare os números do contorno."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 12,
+                  "linhasMax": 6
+                },
+                "solution": {
+                  "mechanic": "aula_exp_retangulos",
+                  "contorno": 14,
+                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas."
+                }
               }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: compare todas as escolhas e guarde numa tabela. Depois confira se existe outra melhor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 16 quadradinhos. Teste as linhas e guarde cada retângulo.",
+                "hints": [
+                  "Teste todas as linhas.",
+                  "Só guarde os que fecham retângulo.",
+                  "Compare os números do contorno."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 16,
+                  "linhasMax": 8
+                },
+                "solution": {
+                  "mechanic": "aula_exp_retangulos",
+                  "contorno": 16,
+                  "explanation": "Isso! 4 × 4 tem o menor contorno: 16."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +110,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

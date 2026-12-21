@@ -1,0 +1,310 @@
+{
+  "id": "canguru-s",
+  "titulo": "Canguru S · 3º ano",
+  "band": "visionario",
+  "versao": 2,
+  "questoes": 30,
+  "pausas": [10, 20],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Desvio e média",
+      "aula": 28,
+      "jogo": 9,
+      "prompt": "As notas 5, 7, 7 e 9 têm média 7 e desvio padrão de cerca de 1,4. Somando 1 ponto a cada nota, como ficam média e desvio?",
+      "correctChoice": "C",
+      "answer": "média 8; desvio cerca de 1,4",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Juros de um parcelamento",
+      "aula": 4,
+      "jogo": 15,
+      "prompt": "Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
+      "correctChoice": "A",
+      "answer": "10%",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Seno e cosseno",
+      "aula": 19,
+      "jogo": 23,
+      "prompt": "O ponteiro dos minutos de um relógio mede 10 cm. Às 12h10, quantos centímetros a ponta está acima da altura do centro?",
+      "correctChoice": "E",
+      "answer": "5 cm",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Funções e gráficos",
+      "aula": 24,
+      "jogo": 11,
+      "prompt": "O gráfico de y = f(x) passa pelo ponto (2, 5). Por qual ponto passa, com certeza, o gráfico de y = f(x − 3) + 1?",
+      "correctChoice": "B",
+      "answer": "(5, 6)",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Raiz de um polinômio",
+      "aula": 8,
+      "jogo": 14,
+      "prompt": "O número 2 é raiz do polinômio x³ − 3x² + kx − 2. Quanto vale k?",
+      "correctChoice": "D",
+      "answer": "3",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Progressão geométrica",
+      "aula": 9,
+      "jogo": 17,
+      "prompt": "Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes seguidas (se fosse possível), que espessura teria a pilha?",
+      "correctChoice": "B",
+      "answer": "cerca de 10 cm",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Contagem",
+      "aula": 12,
+      "jogo": 6,
+      "prompt": "Quantos números de três algarismos têm todos os algarismos ímpares?",
+      "correctChoice": "E",
+      "answer": "125",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Diagonais do cubo",
+      "aula": 18,
+      "jogo": 24,
+      "prompt": "Quantos segmentos que ligam dois vértices de um cubo passam pelo interior dele?",
+      "correctChoice": "A",
+      "answer": "4",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Probabilidade",
+      "aula": 20,
+      "jogo": 9,
+      "prompt": "Lançam-se dois dados comuns e multiplicam-se os números que saem. Qual é a chance de o produto ser par?",
+      "correctChoice": "C",
+      "answer": "3/4",
+      "points": 3
+    },
+    {
+      "numero": 10,
+      "tema": "Logaritmo e ordem de grandeza",
+      "aula": 34,
+      "jogo": 13,
+      "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
+      "correctChoice": "D",
+      "answer": "16",
+      "points": 3
+    },
+    {
+      "numero": 11,
+      "tema": "Função por partes",
+      "aula": 7,
+      "jogo": 11,
+      "prompt": "A conta de água cobra R$ 4 por m³ até 10 m³ e R$ 7 por m³ no que passar de 10 m³. Quanto paga quem gasta 16 m³?",
+      "correctChoice": "A",
+      "answer": "R$ 82",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "Sistemas",
+      "aula": 31,
+      "jogo": 12,
+      "prompt": "Maçã e pera custam juntas R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Quanto custa a banana?",
+      "correctChoice": "D",
+      "answer": "R$ 10",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Decaimento exponencial",
+      "aula": 6,
+      "jogo": 12,
+      "prompt": "Um remédio perde 20% da quantidade no corpo a cada hora. Que porcentagem da dose ainda resta depois de 3 horas?",
+      "correctChoice": "B",
+      "answer": "51,2%",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Princípio de Cavalieri",
+      "aula": 26,
+      "jogo": 25,
+      "prompt": "Uma pilha de cartões quadrados de 6 cm de lado foi empurrada e ficou inclinada: tem 4 cm de altura e lateral de 5 cm. Qual é o volume?",
+      "correctChoice": "E",
+      "answer": "144 cm³",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Lei dos cossenos",
+      "aula": 19,
+      "jogo": 23,
+      "prompt": "De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
+      "correctChoice": "C",
+      "answer": "7 km",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Escala e volume",
+      "aula": 15,
+      "jogo": 15,
+      "prompt": "A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?",
+      "correctChoice": "A",
+      "answer": "3 000 t",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Combinações",
+      "aula": 11,
+      "jogo": 6,
+      "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
+      "correctChoice": "D",
+      "answer": "70",
+      "points": 4
+    },
+    {
+      "numero": 18,
+      "tema": "Restos por 3 e por 5",
+      "aula": 41,
+      "jogo": 4,
+      "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
+      "correctChoice": "E",
+      "answer": "14",
+      "points": 4
+    },
+    {
+      "numero": 19,
+      "tema": "Probabilidade condicional",
+      "aula": 20,
+      "jogo": 9,
+      "prompt": "Uma urna tem 3 bolas vermelhas e 2 azuis. Tiram-se duas, uma depois da outra, sem repor. A segunda é vermelha. Qual a chance de a primeira ter sido vermelha?",
+      "correctChoice": "B",
+      "answer": "1/2",
+      "points": 4
+    },
+    {
+      "numero": 20,
+      "tema": "Período e amplitude",
+      "aula": 19,
+      "jogo": 23,
+      "prompt": "Um ponto de uma roda-d’água tem altura h(t) = 3 + 2 · sen(πt/6) metros, t em minutos. Por quanto tempo, em cada volta, fica acima de 4 m?",
+      "correctChoice": "C",
+      "answer": "4 minutos",
+      "points": 4
+    },
+    {
+      "numero": 21,
+      "tema": "Gráficos e amostras",
+      "aula": 28,
+      "jogo": 9,
+      "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
+      "correctChoice": "E",
+      "answer": "15%",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Distância no espaço",
+      "aula": 25,
+      "jogo": 24,
+      "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
+      "correctChoice": "B",
+      "answer": "13 m",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "Modelo e limite",
+      "aula": 7,
+      "jogo": 11,
+      "prompt": "Um bebê mediu 50 cm ao nascer e 75 cm com 1 ano. Modelo A: +25 cm/ano. Modelo B: ×1,5 por ano. O que cada um prevê aos 20 anos?",
+      "correctChoice": "A",
+      "answer": "A: 5,5 m; B: cerca de 1,7 km. Nenhum serve",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Recorrência e padrão",
+      "aula": 10,
+      "jogo": 18,
+      "prompt": "Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?",
+      "correctChoice": "C",
+      "answer": "1023",
+      "points": 5
+    },
+    {
+      "numero": 25,
+      "tema": "Invariantes",
+      "aula": 22,
+      "jogo": 10,
+      "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?",
+      "correctChoice": "D",
+      "answer": "Não: as diferenças entre as cores mudam de 3 em 3 e nenhuma é múltipla de 3",
+      "points": 5
+    },
+    {
+      "numero": 26,
+      "tema": "Contagem com repetição",
+      "aula": 33,
+      "jogo": 6,
+      "prompt": "De quantos jeitos se podem repartir 6 figurinhas iguais entre 3 irmãos, se alguém pode ficar sem nenhuma?",
+      "correctChoice": "E",
+      "answer": "28",
+      "points": 5
+    },
+    {
+      "numero": 27,
+      "tema": "Resto de um polinômio",
+      "aula": 8,
+      "jogo": 14,
+      "prompt": "Um polinômio P tem P(1) = 3 e P(2) = 5. Qual é o resto da divisão de P(x) por (x − 1)(x − 2)?",
+      "correctChoice": "B",
+      "answer": "2x + 1",
+      "points": 5
+    },
+    {
+      "numero": 28,
+      "tema": "Ladrilhamento",
+      "aula": 14,
+      "jogo": 20,
+      "prompt": "Um piso grande usa octógonos regulares e quadrados; em cada vértice há dois octógonos e um quadrado. Se há 100 octógonos, há cerca de quantos quadrados?",
+      "correctChoice": "A",
+      "answer": "100",
+      "points": 5
+    },
+    {
+      "numero": 29,
+      "tema": "Extremos",
+      "aula": 38,
+      "jogo": 1,
+      "prompt": "A dista 3 m de um rio reto; B, do mesmo lado, a 5 m, 6 m adiante. Qual o menor caminho de A ao rio e daí a B?",
+      "correctChoice": "C",
+      "answer": "10 m",
+      "points": 5
+    },
+    {
+      "numero": 30,
+      "tema": "Argumentação",
+      "aula": 23,
+      "jogo": 10,
+      "prompt": "Numa festa com 9 pessoas, cada uma diz quantas mãos apertou. Pode cada uma ter apertado exatamente 3 mãos?",
+      "correctChoice": "D",
+      "answer": "Não: a soma, 27, teria de ser o dobro do número de apertos",
+      "points": 5
+    }
+  ]
+}

@@ -19,6 +19,7 @@ export const ARQ_MENU_COR: Readonly<Record<string, string>> = {
   '/oficinas': '#0e7c86',
   '/comunidade': '#c8246f',
   '/perfil': '#b55a00',
+  '/arquipelago': '#0e7c86',
 }
 
 export function arqCor(href: string): CSSProperties | undefined {

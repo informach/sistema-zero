@@ -1,0 +1,1501 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-explorador-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-explorador-avancado",
+    "title": "Computação • Explorador • Avançado",
+    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-sino",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pare no sino",
+        "description": "Testar uma condição de parada perto, longe e já na partida.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Testar uma condição de parada perto, longe e já na partida.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolhe a figura que interrompe a caminhada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Substitui uma contagem fixa por uma condição que funciona em outra distância.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Verifica a condição na partida, dá zero passos e toca uma vez.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.",
+          "Se o sino estiver um passo mais perto, o que muda?"
+        ],
+        "professionalGuidance": [
+          "Testar uma condição de parada perto, longe e já na partida.",
+          "Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.",
+          "Se o sino estiver um passo mais perto, o que muda?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual é a parada?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a parada? O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+                    "hints": [
+                      "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        },
+                        {
+                          "id": "flag",
+                          "label": "Bandeira"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bell",
+                      "feedbackByChoiceId": {
+                        "flag": "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher."
+                      },
+                      "explanation": "O robô andou até o sino e tocou uma vez!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O sino mudou de lugar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino mudou de lugar O sino está mais longe. Repita um passo de cada vez. Quando parar?",
+                    "hints": [
+                      "Dois passos serviram antes. Qual regra ainda funciona quando a distância muda?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "two",
+                          "label": "Dois passos"
+                        },
+                        {
+                          "id": "bell",
+                          "label": "Sino"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bell",
+                      "feedbackByChoiceId": {
+                        "two": "Dois passos serviram antes. Qual regra ainda funciona quando a distância muda?"
+                      },
+                      "explanation": "O lugar mudou e a regra funcionou. O robô só parou quando encontrou o sino."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "E se já chegou?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "E se já chegou? O robô já está no sino. Qual deve ser a primeira ação?",
+                    "hints": [
+                      "O robô precisa sair do lugar? Experimente olhar onde ele está antes de andar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "walk",
+                          "label": "Andar primeiro"
+                        },
+                        {
+                          "id": "look",
+                          "label": "Olhar primeiro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "look",
+                      "feedbackByChoiceId": {
+                        "walk": "O robô precisa sair do lugar? Experimente olhar onde ele está antes de andar."
+                      },
+                      "explanation": "Nenhum passo e um toque! Olhar primeiro fez toda a diferença."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe se a criança testa a condição antes de dar o primeiro passo. Peça que explique o que se repete e o que acontece uma vez.",
+              "objective": "Testar uma condição de parada perto, longe e já na partida.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-dupla",
+      "contentVersion": 1,
+      "content": {
+        "title": "Caminho e som",
+        "description": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Separa deslocamento e toque e ordena as partes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa a direção separadamente e programa o momento do toque.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Revê a direção e usa as duas partes em outra posição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
+          "Como saber se o erro está no caminho ou no som?"
+        ],
+        "professionalGuidance": [
+          "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
+          "Como saber se o erro está no caminho ou no som?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Duas partes, uma missão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas partes, uma missão O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+                    "hints": ["O que precisa acontecer antes de tocar o sino?"],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "ring",
+                          "label": "Tocar"
+                        },
+                        {
+                          "id": "go",
+                          "label": "Chegar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["go", "ring"],
+                      "explanation": "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Junte os dois planos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino está à direita. Como chegar e tocar só uma vez?",
+                    "hints": ["Siga na direção do sino. Faça o som só na chegada."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "left-each",
+                          "label": "Para a esquerda e tocar a cada passo"
+                        },
+                        {
+                          "id": "right-last",
+                          "label": "Para a direita e tocar na chegada"
+                        },
+                        {
+                          "id": "right-each",
+                          "label": "Para a direita e tocar a cada passo"
+                        },
+                        {
+                          "id": "left-last",
+                          "label": "Para a esquerda e tocar na chegada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "right-last",
+                      "feedbackByChoiceId": {
+                        "left-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "right-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "left-last": "Siga na direção do sino. Faça o som só na chegada."
+                      },
+                      "explanation": "A seta levou o robô ao sino. O som veio só no final!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O sino mudou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino passou para a esquerda. Como chegar e tocar só uma vez?",
+                    "hints": [
+                      "Olhe a direção da seta. Depois confira em que momento o toque acontece."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "left-each",
+                          "label": "Para a esquerda e tocar a cada passo"
+                        },
+                        {
+                          "id": "right-last",
+                          "label": "Para a direita e tocar na chegada"
+                        },
+                        {
+                          "id": "right-each",
+                          "label": "Para a direita e tocar a cada passo"
+                        },
+                        {
+                          "id": "left-last",
+                          "label": "Para a esquerda e tocar na chegada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "left-last",
+                      "feedbackByChoiceId": {
+                        "left-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-last": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece."
+                      },
+                      "explanation": "Você ajustou as partes e o plano inteiro funcionou!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
+              "objective": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-tucano",
+      "contentVersion": 1,
+      "content": {
+        "title": "A história do tucano",
+        "description": "Representar uma história em som, imagem e texto e alterar apenas o texto.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Representar uma história em som, imagem e texto e alterar apenas o texto.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Abre arquivos diferentes e identifica o que reproduz a fala.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Representa a cena escolhida em áudio, imagem e texto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Abre a imagem para ver a cor, altera o verbo no texto e compara o resultado com a gravação original.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra os arquivos do tucano. Em qual deles dá para ouvir a voz?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare fala, imagem e texto da mesma cena. A criança escolhe a fruta e cria os três registros com recursos locais. Não há gravação do microfone.",
+          "Como guardar o jeito de falar do tucano?"
+        ],
+        "professionalGuidance": [
+          "Representar uma história em som, imagem e texto e alterar apenas o texto.",
+          "Compare fala, imagem e texto da mesma cena. A criança escolhe a fruta e cria os três registros com recursos locais. Não há gravação do microfone.",
+          "Como guardar o jeito de falar do tucano?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual arquivo guarda a fala?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual arquivo guarda a fala? Abra os arquivos do tucano. Em qual deles dá para ouvir a voz?",
+                    "hints": [
+                      "Experimente cada arquivo. Um toca a fala, outro mostra a cena e outro guarda palavras."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "picture",
+                          "label": "Imagem"
+                        },
+                        {
+                          "id": "text",
+                          "label": "Texto"
+                        },
+                        {
+                          "id": "sound",
+                          "label": "Som"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "sound",
+                      "feedbackByChoiceId": {
+                        "picture": "Experimente cada arquivo. Um toca a fala, outro mostra a cena e outro guarda palavras.",
+                        "text": "Experimente cada arquivo. Um toca a fala, outro mostra a cena e outro guarda palavras."
+                      },
+                      "explanation": "O arquivo de som guarda a voz. O desenho e o texto contam a história de outras formas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Crie três versões",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Coloque a fruta escolhida primeiro e depois as outras duas. Guarde a história nos três formatos, em qualquer ordem.",
+                    "hints": [
+                      "Toque na fruta. Depois use os três botões para guardar a mesma história de jeitos diferentes."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "apple",
+                          "label": "Maçã"
+                        },
+                        {
+                          "id": "grape",
+                          "label": "Uva"
+                        },
+                        {
+                          "id": "banana",
+                          "label": "Banana"
+                        },
+                        {
+                          "id": "picture",
+                          "label": "Guardar a imagem"
+                        },
+                        {
+                          "id": "sound",
+                          "label": "Guardar o som"
+                        },
+                        {
+                          "id": "text",
+                          "label": "Guardar o texto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["apple", "picture"],
+                        ["apple", "text"],
+                        ["apple", "sound"],
+                        ["grape", "picture"],
+                        ["grape", "text"],
+                        ["grape", "sound"],
+                        ["banana", "picture"],
+                        ["banana", "text"],
+                        ["banana", "sound"]
+                      ],
+                      "explanation": "Três arquivos para a mesma história! Cada um guarda um tipo de dado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Abra sua história",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Abra a imagem e depois o texto. Coloque primeiro a palavra escolhida para substituir “encontrou” e por último a outra palavra.",
+                    "hints": ["Procure primeiro o desenho. Depois abra o arquivo com as letras."],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "picture",
+                          "label": "Ver a cor na imagem"
+                        },
+                        {
+                          "id": "text",
+                          "label": "Abrir o texto"
+                        },
+                        {
+                          "id": "saw",
+                          "label": "Viu"
+                        },
+                        {
+                          "id": "picked",
+                          "label": "Pegou"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["picture", "text"], ["text", "saw"], ["text", "picked"]],
+                      "explanation": "Você mudou o texto! A voz ainda diz “encontrou”."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compare fala, imagem e texto da mesma cena. A criança escolhe a fruta e cria os três registros com recursos locais. Não há gravação do microfone.",
+              "objective": "Representar uma história em som, imagem e texto e alterar apenas o texto.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-busca",
+      "contentVersion": 1,
+      "content": {
+        "title": "Busca no acervo",
+        "description": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Combina palavras-chave, abre uma página e localiza o dado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Usa a navegação por assunto para obter a mesma informação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
+        ],
+        "professionalGuidance": [
+          "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O que o tucano come?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que o tucano come? Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+                    "hints": [
+                      "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "toucan-food-fish",
+                          "label": "Tucano · Comida · Peixes"
+                        },
+                        {
+                          "id": "toucan-food-fruit",
+                          "label": "Tucano · Comida · Frutas"
+                        },
+                        {
+                          "id": "macaw-food-fruit",
+                          "label": "Arara · Comida · Frutas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "toucan-food-fruit",
+                      "feedbackByChoiceId": {
+                        "toucan-food-fish": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
+                        "macaw-food-fruit": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                      },
+                      "explanation": "Você encontrou a informação na página do tucano!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Outra ferramenta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Outra ferramenta Use agora o guia de aves. Encontre de novo o que o tucano come.",
+                    "hints": [
+                      "Abra a ficha do tucano. Dentro dela, procure a parte sobre alimentação."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "toucan-food-fish",
+                          "label": "Tucano · Comida · Peixes"
+                        },
+                        {
+                          "id": "toucan-food-fruit",
+                          "label": "Tucano · Comida · Frutas"
+                        },
+                        {
+                          "id": "macaw-food-fruit",
+                          "label": "Arara · Comida · Frutas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "toucan-food-fruit",
+                      "feedbackByChoiceId": {
+                        "toucan-food-fish": "Abra a ficha do tucano. Dentro dela, procure a parte sobre alimentação.",
+                        "macaw-food-fruit": "Abra a ficha do tucano. Dentro dela, procure a parte sobre alimentação."
+                      },
+                      "explanation": "A busca por palavras e o guia por assunto levaram à mesma informação."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Confirme em duas fontes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Confirme em duas fontes Onde a arara faz o ninho? Procure nas duas ferramentas e compare.",
+                    "hints": [
+                      "O nome da ave e o que você quer saber são as duas pistas para buscar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "macaw-nest-branch",
+                          "label": "Na árvore, num galho"
+                        },
+                        {
+                          "id": "macaw-nest-hollow",
+                          "label": "Na árvore, no oco"
+                        },
+                        {
+                          "id": "macaw-nest-sand",
+                          "label": "Na areia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "macaw-nest-hollow",
+                      "feedbackByChoiceId": {
+                        "macaw-nest-branch": "O nome da ave e o que você quer saber são as duas pistas para buscar.",
+                        "macaw-nest-sand": "O nome da ave e o que você quer saber são as duas pistas para buscar."
+                      },
+                      "explanation": "Você localizou o ninho nas duas fontes e conferiu a informação."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+              "objective": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-album",
+      "contentVersion": 1,
+      "content": {
+        "title": "Antes de compartilhar",
+        "description": "Limitar o público de uma foto, respeitar a recusa do colega e prever o que um repasse revela.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Limitar o público de uma foto, respeitar a recusa do colega e prever o que um repasse revela.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara quem pode ver o álbum e limita o público.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Respeita a recusa de um colega e protege a foto do colega.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Protege o endereço e indica o que ainda pode ser visto se a foto sair da família.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use apenas personagens fictícios. Peça uma previsão sobre o público e o efeito de repassar uma imagem. Explore consentimento e dados visíveis na foto.",
+          "O que pode acontecer se alguém repassar uma foto sem perguntar?"
+        ],
+        "professionalGuidance": [
+          "Limitar o público de uma foto, respeitar a recusa do colega e prever o que um repasse revela.",
+          "Use apenas personagens fictícios. Peça uma previsão sobre o público e o efeito de repassar uma imagem. Explore consentimento e dados visíveis na foto.",
+          "O que pode acontecer se alguém repassar uma foto sem perguntar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem vai ver a foto?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem vai ver a foto? Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+                    "hints": [
+                      "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "me",
+                          "label": "Só eu"
+                        },
+                        {
+                          "id": "classroom",
+                          "label": "Turma"
+                        },
+                        {
+                          "id": "all",
+                          "label": "Todo mundo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "classroom",
+                      "feedbackByChoiceId": {
+                        "me": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece.",
+                        "all": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                      },
+                      "explanation": "Só a turma entrou na lista. O público muda quem pode ver a foto."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O Leo pediu para não aparecer",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Leo pediu para não aparecer A foto é para a turma. Proteja o Leo antes de mostrar o desenho.",
+                    "hints": [
+                      "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "restore-classroom",
+                          "label": "Mostrar o Leo à turma"
+                        },
+                        {
+                          "id": "crop-all",
+                          "label": "Tirar o Leo e mostrar a todos"
+                        },
+                        {
+                          "id": "crop-classroom",
+                          "label": "Tirar o Leo e mostrar à turma"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "crop-classroom",
+                      "feedbackByChoiceId": {
+                        "restore-classroom": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa.",
+                        "crop-all": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                      },
+                      "explanation": "Você respeitou o Leo e manteve o desenho na foto da turma."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "E se alguém repassar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "E se alguém repassar? Outra pessoa pode repassar a foto. Proteja o endereço e mostre só à família.",
+                    "hints": [
+                      "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cover-family-drawing",
+                          "label": "Placa coberta, só família. No repasse ainda se vê o desenho."
+                        },
+                        {
+                          "id": "cover-family-address",
+                          "label": "Placa coberta, só família. No repasse ainda se vê o endereço."
+                        },
+                        {
+                          "id": "uncover-all-address",
+                          "label": "Placa visível para todos, com o endereço."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cover-family-drawing",
+                      "feedbackByChoiceId": {
+                        "cover-family-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver.",
+                        "uncover-all-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
+                      },
+                      "explanation": "Mesmo se alguém repassar a foto, o endereço não aparece."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Use apenas personagens fictícios. Peça uma previsão sobre o público e o efeito de repassar uma imagem. Explore consentimento e dados visíveis na foto.",
+              "objective": "Limitar o público de uma foto, respeitar a recusa do colega e prever o que um repasse revela.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-show",
+      "contentVersion": 1,
+      "content": {
+        "title": "O show das luzes",
+        "description": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Transfere a regra de parada do sino para a estrela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Combina a condição de parada com a iluminação final.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reorienta o percurso e coordena três decisões sem ajuda obrigatória.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Escolha a cor do show e uma regra para o robô parar na estrela.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
+          "Que outra coisa poderia marcar o fim do caminho?"
+        ],
+        "professionalGuidance": [
+          "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
+          "Que outra coisa poderia marcar o fim do caminho?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Até a estrela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.",
+                    "hints": [
+                      "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?"
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "pinklight",
+                          "label": "Rosa"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Andar até a estrela"
+                        },
+                        {
+                          "id": "bluelight",
+                          "label": "Azul"
+                        },
+                        {
+                          "id": "sunlight",
+                          "label": "Amarelo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["pinklight", "star"],
+                        ["bluelight", "star"],
+                        ["sunlight", "star"]
+                      ],
+                      "explanation": "O robô encontrou a estrela e acendeu o palco com a sua cor."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O caminho ficou maior",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O caminho ficou maior Monte as duas partes do show. Vá até a estrela e acenda as luzes só na chegada.",
+                    "hints": ["Primeiro escolha onde parar. Depois escolha quando ligar as luzes."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "right-two-last",
+                          "label": "Andar duas casas e acender"
+                        },
+                        {
+                          "id": "right-star-each",
+                          "label": "Acender a cada passo até a estrela"
+                        },
+                        {
+                          "id": "right-star-last",
+                          "label": "Andar até a estrela e só então acender"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "right-star-last",
+                      "feedbackByChoiceId": {
+                        "right-two-last": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
+                        "right-star-each": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes."
+                      },
+                      "explanation": "A estrela mudou de lugar e seu plano ainda funciona!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Grande final",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Grande final Agora a estrela está do outro lado. Monte a regra e acenda o palco só no final.",
+                    "hints": [
+                      "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "right-star-last",
+                          "label": "Ir à direita e acender na estrela"
+                        },
+                        {
+                          "id": "left-star-each",
+                          "label": "Ir à esquerda e acender a cada passo"
+                        },
+                        {
+                          "id": "left-flag-last",
+                          "label": "Ir à esquerda e acender na bandeira"
+                        },
+                        {
+                          "id": "left-star-last",
+                          "label": "Ir à esquerda e acender só na estrela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "left-star-last",
+                      "feedbackByChoiceId": {
+                        "right-star-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
+                        "left-star-each": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
+                        "left-flag-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                      },
+                      "explanation": "Você combinou as três decisões. O show está pronto!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-repeticao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
+              "objective": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

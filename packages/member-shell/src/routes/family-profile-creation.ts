@@ -60,6 +60,8 @@ const FamilyPage = z.strictObject({
   nextCursor: IdentityUuidSchema.nullable(),
 })
 const KNOWN_CONFLICTS: Record<string, string> = {
+  PROFILE_AGE_NOT_COVERED:
+    'A regra de acesso ao Kids ainda não cobre essa idade. O perfil não foi criado. Procure a Ajuda da Família.',
   PROFILE_CAPACITY_FULL:
     'Todas as vagas dessa fonte estão em uso. Escolha outra fonte ou libere uma vaga antes de continuar.',
   PROFILE_SOURCE_UNAVAILABLE: 'Essa fonte de acesso mudou. Atualize a lista antes de continuar.',

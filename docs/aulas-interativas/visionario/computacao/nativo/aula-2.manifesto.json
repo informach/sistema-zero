@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-2",
+  "title": "Uma versão que funciona para todos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Até encontrar o último\n\nComparar custo de busca e qualidade de uso sob condições equivalentes.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Rápido para quem?\n\nComparar custo de busca e qualidade de uso sob condições equivalentes.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Sensores 1 a 16 em ordem. Uma consulta custa uma unidade. Use o menor dos dois índices centrais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre o sensor 16 em até cinco consultas e indique o custo.",
+                "hints": [
+                  "Após consultar 8, restrinja o intervalo a 9 até 16.",
+                  "Conte também a consulta em que encontra o sensor."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "custos",
+                  "historia": "Imagine uma lista ordenada de sensores. A busca sequencial testa uma posição por vez. Outra estratégia testa o centro e elimina metade do trecho. Em trechos pares, use o centro da esquerda. Observe quantas consultas cada estratégia faz até achar o último sensor.",
+                  "titulo": "Até encontrar o último",
+                  "quadro": "Sensores 1 a 16 em ordem. Uma consulta custa uma unidade. Use o menor dos dois índices centrais.",
+                  "grupos": [
+                    {
+                      "nome": "Busca",
+                      "opcoes": ["Sequencial", "Binária"]
+                    },
+                    {
+                      "nome": "Consultas",
+                      "opcoes": ["4", "5", "16"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se dobrarmos a lista ordenada para 32, a busca binária pelo último faz quantas consultas?",
+                    "opcoes": ["6", "10", "32"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "custos",
+                  "planos": [[1, 1]],
+                  "ajuste": "A busca sequencial percorre os dezesseis itens.",
+                  "tente": "O último índice também precisa ser examinado.",
+                  "explanation": "A busca binária visitou 8, 12, 14, 15 e 16. Uma lista desordenada exigiria preparação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A abre em 1 s e exige mouse. B abre em 1,8 s e aceita teclado. Critério • salvar sem mouse em até 2 s de abertura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma versão acessível em até 2 s e um teste justo.",
+                "hints": ["Separe tempo de abertura de conclusão da tarefa.", "Varie só a versão."],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "versao",
+                  "historia": "O painel antigo abria depressa, mas era impossível confirmar uma leitura sem mouse. Avalie duas versões no mesmo aparelho e na mesma conexão. Fixe os critérios antes de decidir. O tempo de abertura sozinho pode esconder uma tarefa impossível de concluir.",
+                  "titulo": "Rápido para quem?",
+                  "quadro": "A abre em 1 s e exige mouse. B abre em 1,8 s e aceita teclado. Critério • salvar sem mouse em até 2 s de abertura.",
+                  "grupos": [
+                    {
+                      "nome": "Versão",
+                      "opcoes": ["A", "B"]
+                    },
+                    {
+                      "nome": "Teste",
+                      "opcoes": ["Mesmo aparelho e rede", "Redes diferentes"]
+                    },
+                    {
+                      "nome": "Tarefa",
+                      "opcoes": ["Apenas abrir", "Salvar com teclado"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A mais rápida impede uma parte do público de salvar.",
+                  "tente": "Mantenha o ambiente igual e tente concluir a ação.",
+                  "explanation": "B atende aos dois requisitos. O mesmo ambiente reduz a interferência da rede."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Até encontrar o último",
+      "objective": "Comparar custo de busca e qualidade de uso sob condições equivalentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Rápido para quem?",
+      "objective": "Comparar custo de busca e qualidade de uso sob condições equivalentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar custo de busca e qualidade de uso sob condições equivalentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

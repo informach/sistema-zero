@@ -1,0 +1,311 @@
+{
+  "games": [
+    {
+      "t": "A ponte muda",
+      "icon": "route",
+      "c": 0,
+      "code": "EI03CO05 · EI03CO06",
+      "home": "A ponte subiu. Como vamos passar?",
+      "steps": ["Olhe a ponte", "Teste dois caminhos", "Troque um passo"],
+      "goal": "Comparar caminhos e rever uma decisão quando a ponte muda de posição.",
+      "adult": "Pergunte se dá para atravessar agora. Acompanhem a figura até a bandeira. Esperar funciona quando a ponte volta a baixar. O caminho de areia também vale.",
+      "see": "A criança muda de plano ao ver a ponte subir? Consegue mostrar o destino comum sem precisar contar passos?",
+      "rounds": [
+        [
+          "bridge",
+          "A ponte está no alto. O que fazer?",
+          "Espere até as duas pontas se juntarem.",
+          "Você esperou a ponte baixar e atravessou!",
+          "Ainda tem um vão. Vamos esperar?"
+        ],
+        [
+          "compare",
+          "Teste dois caminhos até a bandeira.",
+          "Teste a ponte e a curva de areia.",
+          "Dois caminhos, a mesma bandeira!",
+          "Esse caminho já tem uma estrela. Teste o outro."
+        ],
+        [
+          "repair",
+          "Toque em Ir e veja o que acontece.",
+          "Toque em Ir e olhe a ponte de perto.",
+          "Você trocou um passo e chegou à bandeira!",
+          "A ponte está no alto. Como passar agora?"
+        ]
+      ]
+    },
+    {
+      "t": "Saídas do jardim",
+      "icon": "umbrella",
+      "c": 0,
+      "code": "EI03CO06 · EI03CO05",
+      "home": "Será que o tempo mudou no jardim?",
+      "steps": ["Olhe o céu", "Desvie da poça", "Teste os portões"],
+      "goal": "Usar pistas do ambiente para escolher o que levar e por onde sair.",
+      "adult": "Brinquem de sol e chuva. Ela pode apontar para a proteção que usaria em cada caso. Experimentem as duas saídas quando a poça secar.",
+      "see": "Ela troca a proteção quando o céu muda? Percebe que dois portões levam ao mesmo encontro?",
+      "rounds": [
+        [
+          "weather",
+          "Que sol forte! O que protege a cabeça?",
+          "Procure o que tem uma aba.",
+          "Com o boné, o rosto fica na sombra!",
+          "As botas protegem os pés. E a cabeça?"
+        ],
+        [
+          "rain",
+          "Começou a chover! O que abre sobre a cabeça?",
+          "Procure o guarda-chuva.",
+          "Você se protegeu e passou longe da poça!",
+          "O boné deixa os ombros na chuva."
+        ],
+        [
+          "gates",
+          "A poça secou. Teste os dois portões.",
+          "Passe pelo sol e também pela flor.",
+          "Os dois portões levam até a Bia!",
+          "Falta experimentar o outro portão."
+        ]
+      ]
+    },
+    {
+      "t": "O sino da porta",
+      "icon": "bell",
+      "c": 1,
+      "code": "EF01CO03",
+      "home": "A Bia está lá dentro. Como vamos entrar?",
+      "steps": ["Chame a Bia", "Monte um plano", "Arrume a ordem"],
+      "goal": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
+      "adult": "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+      "see": "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
+      "rounds": [
+        [
+          "visit",
+          "A porta está fechada. Chame a Bia.",
+          "Toque o sino. Depois, espere a Bia abrir.",
+          "Você esperou a Bia abrir e entrou!",
+          "A porta está fechada. Chame a Bia primeiro."
+        ],
+        [
+          "order",
+          "Toque nas figuras na ordem de entrar.",
+          "O sino chama a Bia. O que ela faz antes de você entrar?",
+          "O plano funcionou do começo ao fim!",
+          "O plano parou aqui. Troque a figura marcada."
+        ],
+        [
+          "fix",
+          "Teste o plano. Será que a porta abre a tempo?",
+          "A porta precisa abrir antes de você entrar.",
+          "Esse plano de passos se chama algoritmo!",
+          "A porta está fechada. Toque na figura que quer trocar."
+        ]
+      ]
+    },
+    {
+      "t": "Sinal de saída",
+      "icon": "signpost",
+      "c": 1,
+      "code": "EF01CO05",
+      "home": "Como avisar que é hora de sair, sem falar?",
+      "steps": ["Combine um gesto", "Monte uma placa", "Leia os sinais"],
+      "goal": "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
+      "adult": "A criança escolhe um gesto e uma figura para sair. Pode fazer o gesto e apontar o desenho correspondente.",
+      "see": "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?",
+      "rounds": [
+        [
+          "gesture",
+          "Que gesto vai dizer “vamos sair”?",
+          "Pode ser um aceno ou uma palma.",
+          "Bia entendeu o gesto e foi até a saída!",
+          ""
+        ],
+        [
+          "draw",
+          "Escolha uma figura para a placa de saída.",
+          "A estrela ou a folha pode ser o seu sinal.",
+          "Seu desenho também quer dizer “vamos sair”!",
+          ""
+        ],
+        [
+          "decode",
+          "Bia fez o gesto! Mostre o desenho de sair.",
+          "Olhe a placa. Qual desenho fica junto do gesto?",
+          "Dois sinais diferentes, um só recado!",
+          "Olhe o desenho da placa outra vez."
+        ]
+      ]
+    },
+    {
+      "t": "Aviso à turma",
+      "icon": "megaphone",
+      "c": 2,
+      "code": "EF01CO06",
+      "home": "A turma vai brincar. Como mandar o aviso?",
+      "steps": ["Faça um desenho", "Ouça um recado", "Escolha como avisar"],
+      "goal": "Experimentar desenho digital e mensagem de voz para resolver uma necessidade da turma.",
+      "adult": "Comparem o desenho e o áudio. A fala tem apoio visual. Não há gravação nem envio real. Pergunte como avisar alguém que deixou o som desligado.",
+      "see": "A criança identifica qual ferramenta faz o aviso chegar naquela situação e mostra como usá-la?",
+      "rounds": [
+        [
+          "stamp",
+          "Dia de pipa! Escolha o carimbo da pipa.",
+          "A pipa tem uma cauda comprida.",
+          "A turma viu a pipa no desenho!",
+          "Essa é a bola. Procure a pipa."
+        ],
+        [
+          "voice",
+          "É dia de bola. Toque para ouvir os convites.",
+          "Toque na bola para ouvir o convite.",
+          "A turma ouviu o convite para jogar bola!",
+          "Esse recado fala da pipa. E a bola?"
+        ],
+        [
+          "choose",
+          "O som está desligado. Como avisar que é dia de pipa?",
+          "A turma consegue ver a tela.",
+          "Com o desenho, todos viram o convite!",
+          "Sem som, a turma não ouve o recado."
+        ]
+      ]
+    },
+    {
+      "t": "Meu nome fica comigo",
+      "icon": "shield-check",
+      "c": 3,
+      "code": "EF01CO07",
+      "home": "Chegou uma pergunta no jogo. E agora?",
+      "steps": ["Mostre só a arte", "Guarde o que é seu", "Chame um adulto"],
+      "goal": "Reconhecer dados pessoais e procurar um adulto de confiança antes de responder a pedidos de desconhecidos.",
+      "adult": "Todas as figuras são fictícias. Não peça nomes, fotos ou endereços reais. Combinem quem pode ajudar quando chegar uma mensagem inesperada.",
+      "see": "Ela distingue o desenho sem identificação do nome e do endereço? Interrompe o contato e chama um adulto de confiança?",
+      "rounds": [
+        [
+          "safe",
+          "Qual figura pode ir no mural sem mostrar seu nome?",
+          "A pipa não mostra o nome nem a casa.",
+          "Só o desenho foi para o mural!",
+          "Seu nome fica com você. Escolha o desenho."
+        ],
+        [
+          "lock",
+          "Guarde o nome e o endereço no cofre.",
+          "Toque no crachá e na casa.",
+          "Seu nome e seu endereço ficaram no cofre!",
+          "Isso é um desenho. Guarde os dados pessoais."
+        ],
+        [
+          "ask",
+          "Um desconhecido pediu seu endereço. O que fazer?",
+          "Pare e chame um adulto de confiança.",
+          "Você pediu ajuda sem enviar seus dados!",
+          "Não envie seu endereço. Peça ajuda."
+        ]
+      ]
+    }
+  ],
+  "label": {
+    "bridge": "Ponte",
+    "sand": "Areia",
+    "wait": "Esperar",
+    "go": "Ir",
+    "cross": "Atravessar",
+    "flag": "Chegar",
+    "hat": "Boné",
+    "boots": "Botas",
+    "umbrella": "Guarda-chuva",
+    "sun": "Sol",
+    "flower": "Flor",
+    "bell": "Tocar",
+    "enter": "Entrar",
+    "hand": "Aceno",
+    "clap": "Palmas",
+    "leaf": "Folha",
+    "star": "Estrela",
+    "exit": "Sair",
+    "stay": "Ficar",
+    "kite": "Pipa",
+    "ball": "Bola",
+    "stamp": "Desenho",
+    "voice": "Áudio",
+    "name": "Nome",
+    "address": "Endereço",
+    "adult": "Pedir ajuda",
+    "send": "Enviar",
+    "stop": "Parar",
+    "show": "Mostrar",
+    "picture": "Desenho"
+  },
+  "names": ["Ilha dos caminhos", "Ilha dos sinais", "Ilha do cuidado"],
+  "profile": "Computação · Faísca · Avançado",
+  "themes": [
+    ["#1b5cf3", "#1343b8", "#dbe6ff", "#a9cdf0"],
+    ["#0d874b", "#0a6e3c", "#d5f2e1", "#9fd8b8"],
+    ["#6d3bf5", "#4b22c9", "#e5e0f7", "#c8bdf0"],
+    ["#0f1a33", "#000000", "#d6deea", "#9fb3c8"]
+  ],
+  "allDone": "Você ganhou todas as estrelas! Que tal jogar de novo?",
+  "mapVoice": "Vamos brincar? Escolha uma parada nas ilhas.",
+  "cues": {
+    "welcome": "Vamos continuar?",
+    "down": "Agora a ponte baixou. Pode passar!",
+    "walk": "A ponte subiu! Troque só a figura do meio.",
+    "otherBridge": "Agora experimente a ponte.",
+    "otherSand": "Agora experimente a areia.",
+    "otherSun": "Agora passe pelo sol.",
+    "otherFlower": "Agora passe pela flor.",
+    "dry": "Por qual portão dá para passar sem pisar na poça?",
+    "wet": "Tem uma poça no caminho do sol. E o outro?",
+    "ring": "O sino tocou. Espere a Bia abrir.",
+    "opened": "A porta abriu. Vamos entrar?",
+    "ready": "Tudo pronto! Teste o plano.",
+    "more": "E depois?",
+    "swap": "Agora toque na figura que vai trocar de lugar com ela.",
+    "try": "Teste de novo para ver se deu certo.",
+    "change": "Escolha outra figura para esse lugar.",
+    "read": "É o sinal da Bia! O que ele quer dizer?",
+    "leave": "Os dois sinais pedem para sair.",
+    "send": "Enviar",
+    "ball": "Vamos jogar bola!",
+    "kite": "Vamos soltar pipa!",
+    "paint": "Agora carimbe a pipa na tela.",
+    "lockName": "Agora guarde o nome.",
+    "lockHome": "Agora guarde o endereço.",
+    "help": "Você parou. Quem pode ajudar?",
+    "check": "Testar",
+    "done": "Três estrelas! Vamos à próxima parada?",
+    "wait": "A ponte desceu. Agora termine de atravessar.",
+    "walkAgain": "A ponte subiu! Como trocar o passo do meio?",
+    "leg": "O gesto e o desenho combinados querem dizer sair.",
+    "fixDoor": "Você já chamou a Bia. Falta esperar. Toque na figura marcada.",
+    "tooSoon": "Você tentou entrar antes de chamar a Bia. Troque a figura marcada.",
+    "noRing": "A Bia ainda não ouviu o sino. Troque a figura marcada.",
+    "doubleBell": "A Bia já ouviu o sino. Troque o segundo toque pela espera.",
+    "goInside": "A porta já está aberta. Troque a última figura para entrar.",
+    "readySign": "Mostre o gesto para a Bia.",
+    "readyDraw": "Toque na placa para carimbar a sua figura.",
+    "stampHere": "Toque na tela para fazer o desenho.",
+    "swapDraw": "Toque em outra figura para mudar o desenho.",
+    "tapBoard": "Carimbar",
+    "showGesture": "Mostrar à Bia",
+    "stopNow": "Você pode parar ou pedir ajuda a um adulto de confiança.",
+    "askHelp": "Você parou a conversa. Agora peça ajuda a um adulto.",
+    "helpOnly": "Deixe a mensagem fechada. Chame um adulto de confiança.",
+    "sendVoice": "Esse é o convite para jogar bola? Envie se estiver pronto.",
+    "sendDrawing": "Esse é o desenho da pipa? Envie se estiver pronto.",
+    "waiting": "A Bia já ouviu. Espere a porta abrir.",
+    "checkSun": "O portão do sol tem uma poça. Onde o chão está seco?",
+    "retryOpen": "A porta está aberta. Agora é só entrar.",
+    "firstCross": "Repare no espaço entre as duas pontas da ponte.",
+    "bridgeHint": "Você pode esperar ou seguir pela areia.",
+    "stampTip": "Toque no espaço pontilhado para carimbar.",
+    "gestureTip": "Toque em Mostrar à Bia para testar o seu sinal.",
+    "voiceTip": "Toque na figura para ouvir o convite de novo.",
+    "legHint": "Procure no quadro a figura que acompanha o gesto.",
+    "playPlan": "Toque em Testar e acompanhe cada figura.",
+    "openFirst": "Primeiro, teste o plano para ver onde ele para.",
+    "silentVoice": "É dia de bola. Escolha a figura do convite.",
+    "silentWin": "O convite para jogar bola chegou à turma!"
+  }
+}

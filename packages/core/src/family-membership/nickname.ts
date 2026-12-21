@@ -10,14 +10,40 @@
 export const ADULT_NICKNAME_MIN = 3
 export const ADULT_NICKNAME_MAX = 24
 
-/** As três respostas do "para quem é" das boas-vindas; só organizam a tela Início. */
+/** As três respostas gravadas do "para quem é" das boas-vindas; só organizam a tela Início. */
 export const FAMILY_WELCOME_AUDIENCES = ['just_me', 'me_and_child_now', 'child_later'] as const
 export type FamilyWelcomeAudience = (typeof FAMILY_WELCOME_AUDIENCES)[number]
 
+/** Como a resposta aparece para a pessoa. `child_later` é legado: não é mais oferecido. */
 export const FAMILY_WELCOME_AUDIENCE_LABELS: Readonly<Record<FamilyWelcomeAudience, string>> = {
-  just_me: 'Só para mim',
-  me_and_child_now: 'Para mim e meu filho agora',
-  child_later: 'Meu filho mais para frente',
+  just_me: 'Aprender e criar',
+  me_and_child_now: 'Acompanhar uma criança',
+  child_later: 'Acompanhar uma criança mais para frente',
+}
+
+/**
+ * A pergunta das boas-vindas no redesenho pelo perfil Realizador (12/12/2026): "O que você quer
+ * fazer por aqui?", com várias respostas marcáveis. Começa pelo propósito da pessoa e não exige
+ * o papel de pai ou mãe (Guia de Perfis Pedagógicos, Realizador).
+ */
+export const FAMILY_WELCOME_PURPOSES = ['aprender', 'criar', 'acompanhar'] as const
+export type FamilyWelcomePurpose = (typeof FAMILY_WELCOME_PURPOSES)[number]
+
+/** O que fica gravado: quem marca acompanhar uma criança vai cadastrá-la; os outros, só para si. */
+export function welcomeAudienceForPurposes(
+  purposes: ReadonlySet<FamilyWelcomePurpose>,
+): FamilyWelcomeAudience | null {
+  if (purposes.size === 0) return null
+  return purposes.has('acompanhar') ? 'me_and_child_now' : 'just_me'
+}
+
+/** A resposta gravada de volta nas marcações (quem volta às boas-vindas vê o que escolheu). */
+export function purposesForWelcomeAudience(
+  audience: FamilyWelcomeAudience | null,
+): Set<FamilyWelcomePurpose> {
+  if (audience === 'me_and_child_now') return new Set(['aprender', 'acompanhar'])
+  if (audience === 'just_me' || audience === 'child_later') return new Set(['aprender'])
+  return new Set()
 }
 
 export function isFamilyWelcomeAudience(value: unknown): value is FamilyWelcomeAudience {

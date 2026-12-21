@@ -1,5 +1,18 @@
 /** Unreleased v2 reader. Intentionally separate from the destructive v1 repair/snap path. */
 
+import {
+  ARQUITETO_WORK_KEY,
+  sanitizeArquitetoWork,
+} from '@sistemazero/core/creations/arquiteto-work'
+import { INVENTOR_WORK_KEYS, sanitizeInventorWork } from '@sistemazero/core/creations/inventor-work'
+import {
+  CREATION_VERSION_LIMITS,
+  NAMED_VERSION_ID_PATTERN,
+} from '@sistemazero/core/creations/named-versions'
+import {
+  sanitizeVisionarioWork,
+  VISIONARIO_WORK_KEY,
+} from '@sistemazero/core/creations/visionario-work'
 import { isMoldaAssetId } from '../core/id'
 import { isPaintTextureDensity, isTexelsPerUnit, MOLDA_LIMITS } from '../core/limits'
 import { isSnap, type MoldaPaletteFields, type Vec3 } from '../core/model'
@@ -12,6 +25,8 @@ import { sceneBounds } from './bounds'
 import type {
   ModelSceneNode,
   MoldaSceneDocument,
+  MoldaSceneVersion,
+  MoldaSceneVersionSnapshot,
   SceneImage,
   SceneImageLayer,
   SceneMaterial,
@@ -26,6 +41,7 @@ import { readSceneAnimations } from './readAnimation'
 import { readSceneGeometry } from './readGeometry'
 import { readSceneSkins } from './readSkin'
 import * as v from './validation'
+import { sceneVersionsChars } from './versionSize'
 
 interface ReadBudget {
   vertices: number
@@ -60,7 +76,8 @@ function transform(raw: unknown, path: string): SceneTransform {
   return result
 }
 
-function node(raw: unknown, path: string): ModelSceneNode {
+/** `inventor`: o `formatVersion` 4, o único que conhece a marca `noContact` (só `true`). */
+function node(raw: unknown, path: string, inventor: boolean): ModelSceneNode {
   const kind = v.choice(v.record(raw, path).kind, ['mesh', 'group', 'locator'], `${path}.kind`)
   const row = v.record(raw, path, [
     'id',
@@ -72,8 +89,14 @@ function node(raw: unknown, path: string): ModelSceneNode {
     'locked',
     'pivot',
     'pivotAxis',
+    ...(inventor ? ['noContact'] : []),
     ...(kind === 'mesh' ? ['geometryId', 'materialId'] : ['bendLimit']),
   ])
+  v.requireScene(
+    row.noContact === undefined || row.noContact === true,
+    `${path}.noContact`,
+    'Marca de contato inválida.',
+  )
   const base = {
     id: v.id(row.id, `${path}.id`),
     name: v.text(row.name, `${path}.name`),
@@ -85,6 +108,7 @@ function node(raw: unknown, path: string): ModelSceneNode {
     ...(row.pivotAxis === undefined
       ? {}
       : { pivotAxis: v.tuple(row.pivotAxis, 3, `${path}.pivotAxis`) as Vec3 }),
+    ...(row.noContact === true ? { noContact: true as const } : {}),
   }
   if (base.pivotAxis)
     v.requireScene(
@@ -323,17 +347,47 @@ export type SceneDocumentStructureRead<Image> =
   | { status: 'invalid'; path: string; message: string; raw: unknown }
 export type SceneDocumentRead = SceneDocumentStructureRead<SceneImage>
 
+/** As imagens com os pixels no próprio documento (`Uint8Array` ou base64). */
+function readInlineImages(rawImages: unknown, paletteSize: number): SceneImage[] {
+  const budget = { pixels: 0, layers: 0 }
+  return v
+    .list(rawImages, 'images', SCENE_LIMITS.images)
+    .map((raw, i) => readSceneImage(raw, `images[${i}]`, budget, paletteSize))
+}
+
+/** O documento inteiro que um retrato representa: a identidade do documento + o retrato. */
+function versionDocument(
+  document: MoldaSceneDocument,
+  snapshot: MoldaSceneVersionSnapshot,
+): MoldaSceneDocument {
+  const {
+    versions: _versions,
+    animations: _animations,
+    skins: _skins,
+    customPalette: _customPalette,
+    extraColors: _extraColors,
+    ...identity
+  } = document
+  return { ...identity, ...snapshot, formatVersion: 2 }
+}
+
 /** Internal/dev reader only; callers retain raw on failure. The public capability is still v1. */
 export function readSceneDocument(raw: unknown): SceneDocumentRead {
-  const read = readSceneDocumentStructure(raw, (rawImages, paletteSize) => {
-    const budget = { pixels: 0, layers: 0 }
-    return v
-      .list(rawImages, 'images', SCENE_LIMITS.images)
-      .map((raw, i) => readSceneImage(raw, `images[${i}]`, budget, paletteSize))
-  })
+  const read = readSceneDocumentStructure(raw, readInlineImages)
   if (read.status !== 'valid') return read
   try {
     sceneBounds(indexSceneDocument(read.document))
+    // Cada retrato passa pela MESMA conferência do documento (referências, limites, animação, pele).
+    for (const [i, version] of (read.document.versions ?? []).entries()) {
+      try {
+        sceneBounds(indexSceneDocument(versionDocument(read.document, version.snapshot)))
+      } catch (error) {
+        throw new v.SceneValidationError(
+          `versions[${i}].snapshot${error instanceof v.SceneValidationError ? `.${error.path}` : ''}`,
+          error instanceof Error ? error.message : 'Versão inválida.',
+        )
+      }
+    }
     return read
   } catch (error) {
     return {
@@ -357,8 +411,22 @@ export function readSceneDocumentStructure<Image>(
   try {
     const row = v.record(raw, '$')
     const version = v.number(row.formatVersion, 'formatVersion', 1, Number.MAX_SAFE_INTEGER, true)
-    if (version !== 2) return { status: 'unsupported', version, raw }
+    // 3 = a cena com as versões nomeadas do Construtor; `versions` só existe a partir dela.
+    // 4 = a de 3 com o trabalho do Inventor (plano, registro, créditos, conferências e a marca
+    // `noContact` nas peças); esses campos só existem nela.
+    // 5 = a de 4 com o trabalho do Arquiteto (`arquiteto`, 17/12/2026); o campo só existe a partir
+    // dela. 6 = a de 5 com o trabalho do Visionário (`visionario`, 18/12/2026); o campo só existe
+    // nela.
+    if (version !== 2 && version !== 3 && version !== 4 && version !== 5 && version !== 6)
+      return { status: 'unsupported', version, raw }
+    const inventor = version >= 4
+    const arquiteto = version >= 5
+    const visionario = version === 6
     v.record(row, '$', [
+      ...(version >= 3 ? ['versions'] : []),
+      ...(inventor ? INVENTOR_WORK_KEYS : []),
+      ...(arquiteto ? [ARQUITETO_WORK_KEY] : []),
+      ...(visionario ? [VISIONARIO_WORK_KEY] : []),
       'id',
       'name',
       'createdAt',
@@ -410,7 +478,7 @@ export function readSceneDocumentStructure<Image>(
       },
       nodes: v
         .list(row.nodes, 'nodes', SCENE_LIMITS.nodes)
-        .map((raw, i) => node(raw, `nodes[${i}]`)),
+        .map((raw, i) => node(raw, `nodes[${i}]`, inventor)),
       geometries: v
         .list(row.geometries, 'geometries', SCENE_LIMITS.geometries)
         .map((raw, i) => readSceneGeometry(raw, `geometries[${i}]`, budget)),
@@ -434,6 +502,40 @@ export function readSceneDocumentStructure<Image>(
     }
     if (document.thumb !== undefined)
       v.requireScene(document.thumb.startsWith('data:image/'), 'thumb', 'Miniatura inválida.')
+    // O documento devolvido é 3 se, e só se, tem versões (um 3 sem versões volta como 2), e 4 se,
+    // e só se, tem trabalho do Inventor (um 4 sem ele volta como 3 ou 2).
+    const versions =
+      row.versions === undefined ? [] : readSceneVersions(row.versions, row, inventor)
+    if (versions.length) {
+      document.formatVersion = 3
+      document.versions = versions
+    }
+    if (inventor) {
+      // Os saneadores do núcleo nunca lançam: o que não serve sai, o resto fica.
+      Object.assign(document, sanitizeInventorWork(row))
+      if (
+        INVENTOR_WORK_KEYS.some((key) => document[key] !== undefined) ||
+        document.nodes.some((entry) => entry.noContact) ||
+        versions.some((entry) => entry.snapshot.nodes.some((item) => item.noContact))
+      )
+        document.formatVersion = 4
+    }
+    if (arquiteto) {
+      // O saneador do núcleo nunca lança; trabalho vazio ou torto some (o 5 volta como 4/3/2).
+      const work = sanitizeArquitetoWork(row[ARQUITETO_WORK_KEY])
+      if (work !== undefined) {
+        document.arquiteto = work
+        document.formatVersion = 5
+      }
+    }
+    if (visionario) {
+      // O saneador do núcleo nunca lança; trabalho vazio ou torto some (o 6 volta como 5/4/3/2).
+      const work = sanitizeVisionarioWork(row[VISIONARIO_WORK_KEY])
+      if (work !== undefined) {
+        document.visionario = work
+        document.formatVersion = 6
+      }
+    }
     return { status: 'valid', document }
   } catch (error) {
     return {
@@ -443,4 +545,90 @@ export function readSceneDocumentStructure<Image>(
       message: error instanceof Error ? error.message : 'Documento inválido.',
     }
   }
+}
+
+const SNAPSHOT_KEYS = [
+  'paletteId',
+  'customPalette',
+  'extraColors',
+  'settings',
+  'nodes',
+  'geometries',
+  'materials',
+  'images',
+  'mirrors',
+  'animations',
+  'skins',
+] as const
+
+/**
+ * As versões nomeadas do Construtor (só no `formatVersion` 3). Estritas como o resto do leitor:
+ * acima de `CREATION_VERSION_LIMITS` (quantidade, nome ou tamanho somado), id repetido ou torto,
+ * campo desconhecido ou retrato inválido recusam o documento inteiro. O retrato é lido pelo MESMO
+ * leitor do documento (paleta, grade, peças, geometrias, materiais, imagens, espelhos, animações e
+ * pele), com a identidade do documento; os pixels dele ficam sempre no próprio arquivo.
+ */
+function readSceneVersions(
+  raw: unknown,
+  row: Record<string, unknown>,
+  inventor: boolean,
+): MoldaSceneVersion[] {
+  const seen = new Set<string>()
+  const versions = v.list(raw, 'versions', CREATION_VERSION_LIMITS.max).map((item, i) => {
+    const path = `versions[${i}]`
+    const entry = v.record(item, path, ['id', 'name', 'createdAt', 'snapshot'])
+    const id = v.text(entry.id, `${path}.id`, 64)
+    v.requireScene(
+      NAMED_VERSION_ID_PATTERN.test(id) && !seen.has(id),
+      `${path}.id`,
+      'Identificador de versão inválido.',
+    )
+    seen.add(id)
+    const name = v.text(entry.name, `${path}.name`, CREATION_VERSION_LIMITS.nameMax)
+    v.requireScene(name.trim().length > 0, `${path}.name`, 'Nome de versão vazio.')
+    const createdAt = v.number(entry.createdAt, `${path}.createdAt`, 0)
+    const snapshotRow = v.record(entry.snapshot, `${path}.snapshot`, SNAPSHOT_KEYS)
+    const read = readSceneDocumentStructure(
+      {
+        id: row.id,
+        name: row.name,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+        kind: 'model',
+        // No 4 o retrato pode levar a marca `noContact` das peças (guardado antes de desmarcar).
+        formatVersion: inventor ? 4 : 2,
+        ...snapshotRow,
+      },
+      readInlineImages,
+    )
+    if (read.status !== 'valid')
+      throw new v.SceneValidationError(
+        `${path}.snapshot${read.status === 'invalid' ? `.${read.path}` : ''}`,
+        read.status === 'invalid' ? read.message : 'Versão inválida.',
+      )
+    const {
+      id: _id,
+      name: _name,
+      createdAt: _createdAt,
+      updatedAt: _updatedAt,
+      thumb: _thumb,
+      kind: _kind,
+      formatVersion: _formatVersion,
+      versions: _versions,
+      plan: _plan,
+      testLog: _testLog,
+      credits: _credits,
+      checks: _checks,
+      arquiteto: _arquiteto,
+      visionario: _visionario,
+      ...snapshot
+    } = read.document
+    return { id, name, createdAt, snapshot }
+  })
+  v.requireScene(
+    sceneVersionsChars(versions) <= CREATION_VERSION_LIMITS.maxChars,
+    'versions',
+    'As versões passaram do tamanho guardado.',
+  )
+  return versions
 }

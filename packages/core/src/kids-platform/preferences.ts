@@ -48,8 +48,29 @@ export const KidsPlatformPreferencesSchema = z.strictObject({
    */
   leagueSelfOnly: z.boolean().optional(),
   age25NoticeDismissed: z.boolean().optional(),
+  /**
+   * "Como prefiro usar" do adulto no Família (redesenho pelo perfil Realizador, 12/12/2026; guia:
+   * áudio, letra maior e recursos de acesso). `largeText` = letras maiores em toda a plataforma,
+   * `captions` = legendas ligadas nos vídeos, `voiceInput` = falar em vez de escrever. Os outros
+   * dois apoios são os de sempre: `listen` (o botão Ouvir) e `reducedMotion`. No adulto,
+   * `leagueSelfOnly` é sair do ranking e da liga: a pessoa se vê, os outros não. No adulto, AUSENTE
+   * vale como `true` (decisão de 16/12/2026: quem nunca escolheu não aparece para os outros); a
+   * leitura do adulto devolve o valor efetivo e `leagueVisibility` (abaixo).
+   */
+  largeText: z.boolean().optional(),
+  captions: z.boolean().optional(),
+  voiceInput: z.boolean().optional(),
 })
 export type KidsPlatformPreferences = Readonly<z.infer<typeof KidsPlatformPreferencesSchema>>
+
+/**
+ * O estado efetivo de "Aparecer no ranking e na liga para os outros" do adulto (Família), que a
+ * leitura das preferências da conta adulta traz ao lado de `platform` (16/12/2026). `selfOnly` =
+ * não aparece para os outros (a pessoa continua vendo a própria posição); `chosen` = a pessoa já
+ * escolheu (sem escolha, `selfOnly` é `true`). Opcional: serviço antigo e perfil Kids não mandam.
+ */
+export const LeagueVisibilitySchema = z.object({ selfOnly: z.boolean(), chosen: z.boolean() })
+export type LeagueVisibility = Readonly<z.infer<typeof LeagueVisibilitySchema>>
 
 /** Nenhum corpo escolhe identidade, idade ou permissões. PUT atualiza somente os campos enviados; null remove o namespace. */
 export const KidsPlatformPreferencePatchSchema = z.strictObject({

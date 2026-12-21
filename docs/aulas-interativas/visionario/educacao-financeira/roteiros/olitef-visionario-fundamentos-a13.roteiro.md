@@ -1,6 +1,6 @@
 # Resultados e datas
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Ganhar reais e ganhar poder de compra
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a13-p01`
 
-**Na tela:** No "Vamos separar três resultados", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Imagine cem reais que terminam em cento e dez", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "A fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Antes de calcular, confira se os períodos coincidem e se os impostos já foram considerados", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos comparar os resultados", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "A aplicação passou de oitocentos para novecentos e quatro reais", mostre a passagem do valor bruto ao líquido sem descontar a mesma despesa duas vezes. No "Quanto cresceu o poder de compra", alinhe os dois fatores no mesmo período e identifique o numerador como crescimento líquido. No "Subtraia um do quociente e converta em porcentagem", mantenha a divisão completa na tela e arredonde apenas a taxa final.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Vamos separar três resultados. O bruto é o rendimento antes dos custos indicados. O líquido considera impostos e taxas aplicáveis no exemplo. O real compara o crescimento do dinheiro com a mudança dos preços. São três perguntas; não devemos usar os nomes como se significassem a mesma coisa.
+[curious] A aplicação passou de oitocentos para novecentos e quatro reais. Os cento e quatro reais são ganho bruto. Desconte vinte e quatro de impostos e taxas. O saldo líquido é oitocentos e oitenta reais.
 
-[engaging, conversational voice] Imagine cem reais que terminam em cento e dez. Se há dois reais de custos, o valor líquido é cento e oito. Se a cesta de cem passou a cento e quatro, o poder de compra líquido equivale a cento e oito dividido por um vírgula zero quatro. O ganho real líquido é aproximadamente três vírgula oitenta e cinco por cento.
+[engaging, conversational voice] Quanto cresceu o poder de compra? O saldo líquido ficou dez por cento maior. Para uma alta de preços de cinco vírgula seis por cento, divida o fator um vírgula dez pelo fator um vírgula zero cinco seis.
 
-[engaging, conversational voice] A fórmula do retorno real relaciona fatores: um mais o retorno nominal, dividido por um mais a inflação, menos um. Subtrair as taxas pode ser uma aproximação útil quando explicitada; não produz o resultado exato em geral.
-
-[engaging, conversational voice] Antes de calcular, confira se os períodos coincidem e se os impostos já foram considerados. Uma comparação pode mudar se houver custos diferentes, prazo diferente ou risco que o modelo não representou. Resolver a conta não transforma a simulação numa previsão do que uma aplicação real entregará.
-
-[engaging, conversational voice] Vamos comparar os resultados. Um investimento hipotético rende dez por cento, há dois reais de custo a cada cem iniciais e a cesta sobe quatro por cento. O líquido nominal é oito por cento. O real líquido vem de um vírgula zero oito dividido por um vírgula zero quatro, menos um: cerca de três vírgula oitenta e cinco por cento.
+[engaging, conversational voice] Subtraia um do quociente e converta em porcentagem. O retorno real líquido fica perto de quatro vírgula dezessete por cento. Refaça com outra inflação e compare com a aproximação que apenas subtrai as taxas.
 ```
 
 ## Parte 2. Comparar valores em datas diferentes
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-visionario-fundamentos-a13-p02`
 
-**Na tela:** No "Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Numa simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Se houver várias parcelas, cada uma tem sua data", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Taxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Coloque os valores na linha do tempo", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Você prefere receber hoje ou em duas parcelas futuras", desenhe uma seta para a frente multiplicando pelo fator anual e outra de volta dividindo. No "O segundo pagamento está mais distante", mostre cada recuo no calendário, passando por trezentos e trinta antes de chegar a trezentos. No "Agora podemos somar", mantenha a primeira parcela e recalcule apenas a segunda com o fator de dois anos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Cem reais hoje e cem reais daqui a um ano não ocupam a mesma posição numa decisão. Para comparar fluxos em datas diferentes, precisamos de uma data de referência e de uma taxa compatível. Também precisamos saber se a alternativa de investir existe nas condições do problema.
+[curious] Você prefere receber hoje ou em duas parcelas futuras? Escolha uma data de comparação. Com taxa composta de dez por cento ao ano, trezentos reais de hoje equivalem a trezentos e trinta em um ano.
 
-[engaging, conversational voice] Numa simulação sem custos, cem reais hoje a dez por cento por período equivalem a cento e dez no fim de um período. Para trazer cento e dez do futuro ao presente, dividimos pelo fator um vírgula dez. Não retiramos simplesmente dez por cento do valor futuro: isso daria noventa e nove.
+[engaging, conversational voice] O segundo pagamento está mais distante. Para trazer trezentos e sessenta e três reais de dois anos à frente para hoje, divida por um vírgula dez duas vezes. O valor presente também é trezentos.
 
-[engaging, conversational voice] Se houver várias parcelas, cada uma tem sua data. Não podemos tratar o total parcelado como se tudo fosse pago no último dia. Uma linha do tempo mostra entrada, parcelas, aportes e saldo. Ela também ajuda a distinguir aportes no início e no fim do período.
-
-[engaging, conversational voice] Taxas equivalentes compostas também exigem fatores: uma taxa de um por cento ao mês corresponde a um vírgula zero um elevado a doze, menos um, em um ano. Multiplicar por doze dá doze por cento como aproximação linear; o composto fica perto de doze vírgula sessenta e oito. Na prova, identifique o modelo pedido antes de selecionar a conta.
-
-[engaging, conversational voice] Coloque os valores na linha do tempo. Compare cem reais hoje com cento e vinte e um daqui a dois períodos sob taxa hipotética de dez por cento. Ao multiplicar cem por um vírgula dez duas vezes, chegamos a cento e vinte e um. A equivalência vale nesse modelo, que desconsidera custos e risco e supõe a alternativa disponível.
+[engaging, conversational voice] Agora podemos somar. Os pagamentos valem juntos seiscentos reais hoje, nessa taxa e sem outros riscos ou custos. Se só a segunda parcela aumentar, qual valor presente precisa ser atualizado?
 ```

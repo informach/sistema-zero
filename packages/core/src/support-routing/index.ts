@@ -375,9 +375,39 @@ export const GuardianConversationSummarySchema = z
     workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']),
     lastMessageAt: InstantSchema,
     createdAt: InstantSchema,
+    /*
+     * Mesa da família, lote 6: os campos abaixo são OPCIONAIS (o members antigo não manda).
+     * A prévia segue a regra do resumo do adulto: os 140 primeiros caracteres da última mensagem.
+     */
+    lastMessagePreview: z.string().nullable().optional(),
+    lastMessageRole: z.enum(['student', 'teacher']).nullable().optional(),
+    courseTitle: z.string().nullable().optional(),
+    lessonId: IdentityUuidSchema.nullable().optional(),
+    /** "aula 3": a posição da aula no curso (1 = a primeira), entre as aulas publicadas. */
+    lessonLabel: z.string().max(40).nullable().optional(),
+    /** A `expected.lastMessageSequence` do cancelamento (`withdraw`). */
+    lastMessageSequence: z.number().int().min(0).max(2_147_483_647).optional(),
+    /** O responsável ainda pode cancelar o pedido: entregue, esperando e a equipe não respondeu. */
+    withdrawable: z.boolean().optional(),
   })
   .readonly()
 export type GuardianConversationSummary = z.infer<typeof GuardianConversationSummarySchema>
+
+/**
+ * O responsável cancela o pedido já entregue à equipe (Mesa da família, lote 6). Compara o estado
+ * que viu (mesma ideia de `StaffConversationWorkflow`): mudou desde a leitura, 409.
+ */
+export const GuardianConversationWithdrawCommandSchema = z
+  .strictObject({
+    expected: z.strictObject({
+      lastMessageSequence: z.number().int().min(0).max(2_147_483_647),
+      workflowStatus: z.enum(['waiting_teacher', 'waiting_student', 'resolved']),
+    }),
+  })
+  .readonly()
+export type GuardianConversationWithdrawCommand = z.infer<
+  typeof GuardianConversationWithdrawCommandSchema
+>
 
 export const GuardianConversationMessageSchema = z
   .strictObject({

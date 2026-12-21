@@ -51,7 +51,9 @@ export const CENA_DRAWERS: readonly CenaDrawerInfo[] = [
   {
     id: 'quando',
     name: 'Quando',
-    colour: '#e8a317',
+    // Um pouco mais quente que o amarelo de antes (#e8a317): a palavra branca lê melhor (canvas
+    // "Cena Viva: blocos e palco redesenhados", 15/12/2026).
+    colour: '#e0960a',
     icon: CENA_ICONS.bandeira,
     speech: 'Quando: o começo do programa.',
   },
@@ -67,7 +69,7 @@ export const CENA_DRAWERS: readonly CenaDrawerInfo[] = [
     name: 'Jeito',
     colour: '#7b4fd6',
     icon: CENA_ICONS.feliz,
-    speech: 'Jeito: cara, aparecer, tamanho, desenho e luz.',
+    speech: 'Jeito: cara, aparecer, tamanho, desenho, virar e luz.',
   },
   {
     id: 'som',
@@ -141,8 +143,13 @@ export interface CenaBlockEntry {
   /** O Fim: nada encaixa embaixo. */
   end?: boolean
   parts: readonly CenaPart[]
-  /** A palavra que acompanha a figura na faixa Explorador (quando não depende da escolha). */
+  /** A palavra que a voz diz ("Andar, para a direita, duas casas."). */
   word: string
+  /**
+   * A palavra que o bloco MOSTRA ao lado da figura (Faísca e Explorador, canvas de 15/12/2026):
+   * com maiúscula, curta, como "Ganhar estrela". `\n` quebra em duas linhas ("Trocar pose").
+   */
+  label: string
   /** O que o bloco faz, em uma frase (dica e voz de "segurar para ouvir"). */
   tooltip: string
 }
@@ -151,7 +158,7 @@ const option = (value: string, label: string, src: string): CenaOption => ({ val
 
 const dotsOptions = (labels: readonly string[], start = 1): CenaOption[] =>
   labels.map((label, index) => {
-    const count = (index + start) as 1 | 2 | 3 | 4
+    const count = (index + start) as 1 | 2 | 3 | 4 | 5
     return option(String(count), label, CENA_DOTS[count])
   })
 
@@ -161,7 +168,27 @@ export const CENA_DIRECTIONS: readonly CenaOption[] = [
   option('cima', 'para cima', CENA_ICONS.cima),
   option('baixo', 'para baixo', CENA_ICONS.baixo),
 ]
-const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas'])
+// Na mesa, cima/baixo continuam sendo os passos antigos no chão (−Z/+Z).
+// As setas seguem a projeção da câmera, com a altura separada à direita.
+function tableArrow(degrees: number, vertical = false) {
+  const floor = vertical ? '<path d="M10 42h28"/>' : ''
+  return (
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(${degrees} 24 22)" d="M24 37V7m-12 12L24 7l12 12"/>${floor}</g></svg>`,
+    )
+  )
+}
+export const CENA_TABLE_DIRECTIONS = [
+  option('direita', 'direita', tableArrow(117)),
+  option('esquerda', 'esquerda', tableArrow(-63)),
+  option('cima', 'trás', tableArrow(63)),
+  option('baixo', 'frente', tableArrow(-117)),
+  option('subir', 'subir', tableArrow(0, true)),
+  option('descer', 'descer', tableArrow(180, true)),
+]
+// Até 5: a largura do palco são 5 passos (pedido dela, 16/12/2026).
+const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas', 'cinco casas'])
 const STARS = dotsOptions(['uma estrela', 'duas estrelas', 'três estrelas'])
 const STAR_LABELS = ['nenhuma estrela', 'uma estrela', 'duas estrelas', 'três estrelas'] as const
 const STAR_AMOUNTS: readonly CenaOption[] = STAR_LABELS.map((label, count) =>
@@ -249,6 +276,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('bandeira')],
     word: 'começar',
+    label: 'Começar',
     tooltip: 'Quando a bandeira é tocada, o personagem faz o que está embaixo.',
   },
   {
@@ -258,6 +286,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('toque')],
     word: 'tocar',
+    label: 'Ao tocar',
     tooltip: 'Quando você toca no personagem, no palco.',
   },
   {
@@ -267,6 +296,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('encostar'), { kind: 'actor', name: 'EM', size: 44 }],
     word: 'encostar',
+    label: 'Encostar',
     tooltip: 'Quando um personagem encosta no outro.',
   },
   {
@@ -276,6 +306,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('estrela'), select('N', STARS, true)],
     word: 'juntar',
+    label: 'Juntar',
     tooltip: 'Quando um acréscimo faz o placar chegar à quantidade escolhida de estrelas.',
   },
   {
@@ -285,6 +316,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('luzAcesa')],
     word: 'acender',
+    label: 'Ao acender',
     tooltip: 'Quando a luz acende.',
   },
   {
@@ -294,6 +326,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('cena'), { kind: 'scene', name: 'CENA', size: 44 }],
     word: 'cena',
+    label: 'Na cena',
     tooltip: 'Quando aquela cena começa.',
   },
   {
@@ -303,6 +336,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('receberSinal', 48), select('SINAL', CENA_SIGNALS)],
     word: 'receber sinal',
+    label: 'Receber',
     tooltip: 'Quando chega o sinal escolhido, o personagem faz os blocos de baixo.',
   },
   // ── Mover ─────────────────────────────────────────────────────────
@@ -310,9 +344,10 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     method: 'andar',
     block: 'andar',
     drawer: 'mover',
-    parts: [select('SETA', CENA_DIRECTIONS), select('CASAS', STEPS, true)],
+    parts: [icon('pegadas', 48), select('SETA', CENA_DIRECTIONS), select('CASAS', STEPS, true)],
     word: 'andar',
-    tooltip: 'Anda uma a quatro casas na direção da seta.',
+    label: 'Andar',
+    tooltip: 'Anda de uma a cinco casas na direção da seta.',
   },
   {
     method: 'pular',
@@ -320,6 +355,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'mover',
     parts: [icon('pular', 48)],
     word: 'pular',
+    label: 'Pular',
     tooltip: 'Pula e volta ao chão.',
   },
   {
@@ -328,6 +364,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'mover',
     parts: [icon('alvo', 48), { kind: 'actor', name: 'ATE', size: 44 }],
     word: 'ir até',
+    label: 'Ir até',
     tooltip: 'Vai até outro personagem ou objeto.',
   },
   {
@@ -336,6 +373,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'mover',
     parts: [icon('casa', 48)],
     word: 'voltar',
+    label: 'Voltar ao começo',
     tooltip: 'Volta para a casa onde começou.',
   },
   // ── Jeito ─────────────────────────────────────────────────────────
@@ -345,6 +383,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'jeito',
     parts: [select('CARA', FACES)],
     word: 'cara',
+    label: 'Carinha',
     tooltip: 'Troca a cara do personagem: feliz, triste, bravo ou surpreso.',
   },
   {
@@ -353,6 +392,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'jeito',
     parts: [select('MODO', SHOW)],
     word: 'aparecer',
+    label: 'Aparecer',
     tooltip: 'Mostra ou esconde o personagem.',
   },
   {
@@ -361,15 +401,26 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'jeito',
     parts: [select('TAM', SIZE)],
     word: 'tamanho',
+    label: 'Crescer',
     tooltip: 'Faz o personagem crescer ou diminuir.',
   },
   {
     method: 'desenho',
     block: 'desenho',
     drawer: 'jeito',
-    parts: [select('QUADRO', DRAWINGS, true)],
+    parts: [icon('poses', 48), select('QUADRO', DRAWINGS, true)],
     word: 'desenho',
+    label: 'Trocar\npose',
     tooltip: 'Troca entre os dois desenhos do personagem.',
+  },
+  {
+    method: 'virar',
+    block: 'virar',
+    drawer: 'jeito',
+    parts: [icon('virar', 48)],
+    word: 'virar',
+    label: 'Virar',
+    tooltip: 'Vira o personagem para o outro lado.',
   },
   {
     method: 'luz',
@@ -377,6 +428,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'jeito',
     parts: [select('LUZ', LIGHT)],
     word: 'luz',
+    label: 'Acender',
     tooltip: 'Acende ou apaga a luz.',
   },
   // ── Som ───────────────────────────────────────────────────────────
@@ -386,6 +438,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'som',
     parts: [icon('fala', 48), { kind: 'recording', name: 'GRAV', size: 40 }],
     word: 'falar',
+    label: 'Falar',
     tooltip: 'Toca uma fala que você gravou.',
   },
   {
@@ -394,6 +447,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'som',
     parts: [icon('alto', 48), select('SOM', SOUNDS)],
     word: 'som',
+    label: 'Som',
     tooltip: 'Toca um som: palma, sino ou bicho.',
   },
   {
@@ -402,6 +456,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'som',
     parts: [icon('nota', 48), select('NOTA', NOTES)],
     word: 'nota',
+    label: 'Tocar',
     tooltip: 'Toca uma nota. Sinos em sequência fazem música.',
   },
   // ── Repetir ───────────────────────────────────────────────────────
@@ -412,6 +467,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     body: true,
     parts: [icon('repetir', 48), select('VEZES', TIMES, true)],
     word: 'repetir',
+    label: 'Repetir',
     tooltip: 'Repete o que está dentro: duas, três, quatro vezes ou sempre.',
   },
   {
@@ -420,6 +476,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'repetir',
     parts: [icon('esperar', 48), select('T', WAIT, true)],
     word: 'esperar',
+    label: 'Esperar',
     tooltip: 'Espera um pouco antes do próximo bloco.',
   },
   {
@@ -429,6 +486,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     body: true,
     parts: [icon('se', 48), select('COND', CENA_CONDITIONS)],
     word: 'se',
+    label: 'Se',
     tooltip: 'Olha a luz ou o placar agora. Se estiver como a figura, faz os blocos de dentro.',
   },
   {
@@ -438,6 +496,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     body: true,
     parts: [icon('repetirAte', 48), select('COND', CENA_CONDITIONS)],
     word: 'repetir até',
+    label: 'Repetir até',
     tooltip:
       'Repete até a luz ou o placar ficar como a figura. Se já estiver assim, segue sem repetir.',
   },
@@ -448,6 +507,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('estrela', 48)],
     word: 'estrela',
+    label: 'Ganhar estrela',
     tooltip: 'Acende uma estrela no placar.',
   },
   {
@@ -456,6 +516,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('iniciarEstrelas', 48), select('N', STAR_AMOUNTS, true)],
     word: 'começar com',
+    label: 'Começar com',
     tooltip: 'Escolhe com quantas estrelas o placar começa e guarda esse começo.',
   },
   {
@@ -464,6 +525,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('acrescentarEstrelas', 48), select('N', STAR_CHANGES, true)],
     word: 'acrescentar',
+    label: 'Mais estrelas',
     tooltip: 'Acrescenta as estrelas escolhidas ao placar, até completar as três.',
   },
   {
@@ -472,6 +534,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('retirarEstrelas', 48), select('N', STAR_CHANGES, true)],
     word: 'retirar',
+    label: 'Menos estrelas',
     tooltip: 'Retira as estrelas escolhidas do placar. O placar pode ficar vazio.',
   },
   {
@@ -480,6 +543,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('reiniciarEstrelas', 48)],
     word: 'voltar ao começo',
+    label: 'Estrelas do começo',
     tooltip:
       'Volta à quantidade inicial de estrelas. Sem um começo escolhido, volta ao placar vazio.',
   },
@@ -489,6 +553,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('enviarSinal', 48), select('SINAL', CENA_SIGNALS)],
     word: 'enviar sinal',
+    label: 'Enviar',
     tooltip: 'Envia o sinal escolhido. Reagem os personagens com um Quando que recebe esse sinal.',
   },
   {
@@ -497,6 +562,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     drawer: 'cena',
     parts: [icon('cena', 48), { kind: 'scene', name: 'CENA', size: 44 }],
     word: 'cena',
+    label: 'Mudar cena',
     tooltip: 'Troca o cenário e começa a próxima parte.',
   },
   {
@@ -506,6 +572,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     end: true,
     parts: [icon('fim', 48)],
     word: 'fim',
+    label: 'Fim',
     tooltip: 'Termina com comemoração. Nada encaixa embaixo.',
   },
 ]
@@ -536,6 +603,18 @@ export function cenaFieldParts(entry: CenaBlockEntry): readonly (CenaPart & { na
   return entry.parts.filter((part): part is CenaPart & { name: string } => Boolean(part.name))
 }
 
+const ACTOR_FIELDS = new Set(
+  CENA_BLOCKS.flatMap((entry) =>
+    cenaFieldParts(entry)
+      .filter((part) => part.kind === 'actor')
+      .map((part) => part.name),
+  ),
+)
+
+export function isCenaActorField(name: string): boolean {
+  return ACTOR_FIELDS.has(name)
+}
+
 /** Os argumentos de um chapéu além de quem faz (ex.: `EM`, `N`, `CENA`). */
 export function cenaHatArgParts(entry: CenaBlockEntry): readonly (CenaPart & { name: string })[] {
   return cenaFieldParts(entry).filter((part) => part.name !== 'QUEM')
@@ -555,6 +634,8 @@ export const CENA_RECORDING_NAME = /^fala-(\d{1,3})$/
  */
 export function cenaArgFits(part: CenaPart, value: unknown): value is string {
   if (typeof value !== 'string') return false
+  if (part.name === 'QUADRO') return /^[1-4]$/.test(value)
+  if (part.name === 'SETA') return CENA_TABLE_DIRECTIONS.some((o) => o.value === value)
   if (part.kind === 'select') return Boolean(part.options?.some((o) => o.value === value))
   if (part.kind === 'recording') return CENA_RECORDING_NAME.test(value)
   return isCenaName(value)
@@ -571,10 +652,16 @@ export function cenaArgsFit(parts: readonly CenaPart[], args: readonly unknown[]
 export function cenaSpeech(
   entry: CenaBlockEntry,
   values: Readonly<Record<string, string>>,
+  table = false,
 ): string {
   const chosen = cenaFieldParts(entry)
     .filter((part) => part.kind === 'select')
-    .map((part) => part.options?.find((o) => o.value === values[part.name])?.label)
+    .map(
+      (part) =>
+        (table && part.name === 'SETA' ? CENA_TABLE_DIRECTIONS : part.options)?.find(
+          (o) => o.value === values[part.name],
+        )?.label,
+    )
     .filter((label): label is string => Boolean(label))
   const choice = chosen[0]
   if (entry.method === 'se' && choice)

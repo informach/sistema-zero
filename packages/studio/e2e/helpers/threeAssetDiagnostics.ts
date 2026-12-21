@@ -1,8 +1,10 @@
 // The adaptive renderer deliberately reports a quality change with console.warn.
-// Retain the raw report; only this exact nonfatal status is not an asset failure.
-const ADAPTIVE_QUALITY_NOTICE =
-  'warning: SZGameKit3D: modo leve ligado: este computador pediu um jogo mais leve (sombra menor, sem efeitos de cinema)'
+// Retain the raw report; only the exact quality notices are nonfatal.
+const ADAPTIVE_QUALITY_NOTICES = new Set([
+  'warning: SZGameKit3D: modo leve ligado: este computador pediu um jogo mais leve (sombra menor, sem efeitos de cinema)',
+  'warning: SZWorld3D: modo turbo ligado: este computador pediu um mundo mais leve (menos grama, sombra menor, sem efeitos de cinema)',
+])
 
 export function unexpected3DAssetDiagnostics(messages: readonly string[]): string[] {
-  return messages.filter((message) => message !== ADAPTIVE_QUALITY_NOTICE)
+  return messages.filter((message) => !ADAPTIVE_QUALITY_NOTICES.has(message))
 }

@@ -14,6 +14,7 @@ import type {
 import type { StaffConversationTarget } from '../conversations/learning-conversation'
 import type { GuardianActionAuthorization } from '../guardians/guardian-action-authorization'
 import type { HelpRequestRecord, StoredHelpRoute } from '../support-routing/support-route'
+import type { GuardianConversationHeader } from './guardian-conversation-reader.port'
 export type HelpRequestAcceptance = Readonly<{
   context: Extract<AccountSessionLearningStorageContext, { kind: 'learner_profile' }>
   lifecycle: ConversationDeliveryLifecycle
@@ -89,6 +90,21 @@ export interface SupportRoutingRepository {
     now: Date,
     authorization?: HelpRequestCancellationAuthority,
   ): Promise<HelpRequestRecord>
+  /**
+   * O responsável cancela o pedido JÁ ENTREGUE (Mesa da família, lote 6): a conversa da criança
+   * esperando a equipe e sem nenhuma mensagem dela vai a `resolved`, e o evento `canceled` do
+   * responsável fica no pedido entregue ligado à conversa. Estado diferente do esperado: 409.
+   */
+  withdrawConversation(
+    conversationId: string,
+    expected: Readonly<{
+      lastMessageSequence: number
+      workflowStatus: 'waiting_teacher' | 'waiting_student' | 'resolved'
+    }>,
+    actor: HelpActor,
+    now: Date,
+    guardian: GuardianActionAuthorization,
+  ): Promise<{ conversation: GuardianConversationHeader; route: HelpRouteRecord }>
   /** Falha transitória ao entregar: agenda a próxima tentativa do ciclo. */
   deferDelivery(requestId: string, now: Date): Promise<void>
   /** Read-only recovery selector. The native writer owns all effects and the receipt in one transaction. */

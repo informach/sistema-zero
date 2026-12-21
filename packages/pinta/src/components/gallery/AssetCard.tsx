@@ -372,6 +372,32 @@ export function AssetThumb({
 }
 
 /**
+ * A miniatura de qualquer item da galeria (desenho ou mapa por regiões), pintada só quando chega
+ * perto da janela, como no cartão. A galeria da Faísca usa a mesma, dentro do ladrilho dela.
+ */
+export function GalleryEntryThumb({
+  asset,
+  findAsset,
+  className,
+}: {
+  asset: PintaGalleryEntry
+  findAsset?: (id: string) => PintaWorkshopAsset | null
+  className?: string
+}): JSX.Element {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const near = useNearViewport(rootRef, true)
+  return (
+    <div ref={rootRef} className={className} aria-hidden="true">
+      {isRegionalGalleryCard(asset) ? (
+        <RegionalCardThumb asset={asset} paint={near} />
+      ) : (
+        <AssetThumb asset={asset} findAsset={findAsset} paint={near} surface="cover" />
+      )}
+    </div>
+  )
+}
+
+/**
  * `memo` + callbacks POR ID (estáveis na galeria): com centenas de desenhos, digitar na
  * busca ou abrir um diálogo re-renderizava todos os cards (e os callbacks inline davam
  * identidade nova a cada render, o que anularia o memo).

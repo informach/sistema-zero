@@ -793,24 +793,49 @@ describe('galeria: a tela inicial por faixa', () => {
     return grid
   }
 
-  test('Faísca: o "Montar" enorme abre o diálogo de criar, blocos grandes e as ações à vista', async () => {
-    const grid = await galeriaNaFaixa('faisca', [makeModel()])
-    expect(screen.getByText('Vamos montar?')).toBeDefined()
+  test('Faísca: a galeria "Meus modelos" no lugar das faixas, sem "Criar novo" nem a grade', async () => {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'faisca') }}
+      />,
+    )
+    await screen.findByRole('button', { name: 'Montar' })
+    expect(screen.getByRole('heading', { level: 1, name: 'Meus modelos' })).toBeDefined()
     expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
-    expect(screen.queryByRole('button', { name: NEW_CARD_NAME })).toBeNull()
-    expect(grid.className).toContain('sz-tool-grid--blocks')
-    expect(creations(grid)[0]?.className).toContain('sz-tool-block')
-    expect(screen.queryByRole('button', { name: 'Mais para nave' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: `${COPY.gallery.duplicate} nave` }))
-    await waitFor(() => expect(within(grid).queryByText('nave-2') !== null).toBe(true))
-    const montar = screen.getByRole('button', { name: 'Montar' })
-    expect(montar.className).toContain('sz-tool-band-start--faisca')
-    fireEvent.click(montar)
-    expect((await screen.findByRole('dialog')) !== null).toBe(true)
+    expect(screen.queryByRole('list', { name: COPY.a11y.galleryGrid })).toBeNull()
+    await waitFor(() =>
+      expect(document.querySelectorAll('[data-mld-faisca-modelo]').length).toBe(1),
+    )
+  })
+
+  test('Faísca: "Cenários" fica (a regra de abertura de sempre); "Abrir o Estúdio" sai', async () => {
+    let cenarios = 0
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', 'faisca'),
+          onOpenCenarios: () => {
+            cenarios += 1
+          },
+          studioOwned: true,
+          onOpenStudio: () => {},
+        }}
+      />,
+    )
+    await screen.findByRole('button', { name: 'Montar' })
+    fireEvent.click(screen.getByRole('button', { name: COPY.gallery.openCenarios }))
+    expect(cenarios).toBe(1)
+    expect(screen.queryByRole('button', { name: COPY.gallery.openStudio })).toBeNull()
   })
 
   test('Explorador: a frase e o "Novo modelo", com os cartões de sempre', async () => {
     const grid = await galeriaNaFaixa('explorador', [makeModel()])
+    const hint = document.querySelector('.sz-tool-cta-card__text')?.textContent
+    expect(hint).toContain('Tudo é guardado')
+    expect(hint).not.toContain('Baixar tudo')
+    expect(hint).not.toContain('Importar projeto')
     expect(screen.getByText('Junte peças, gire e mude o tamanho.')).toBeDefined()
     expect(screen.getByRole('button', { name: 'Novo modelo' })).toBeDefined()
     expect(creations(grid)[0]?.className).toContain('sz-tool-card')
@@ -819,6 +844,10 @@ describe('galeria: a tela inicial por faixa', () => {
 
   test('Construtor: "Na sua faixa: Intermediário", a tabela e o "Ordenar"', async () => {
     const grid = await galeriaNaFaixa('construtor', [makeSky(), makeTexture()])
+    const hint = document.querySelector('.sz-tool-cta-card__text')?.textContent
+    expect(hint).toContain('Tudo é guardado')
+    expect(hint).toContain('Baixar tudo')
+    expect(hint).not.toContain('Importar projeto')
     expect(screen.getByText('Na sua faixa: Intermediário')).toBeDefined()
     expect(screen.getByRole('button', { name: 'Novo projeto' })).toBeDefined()
     expect(grid.className).toContain('sz-tool-table')
@@ -839,6 +868,10 @@ describe('galeria: a tela inicial por faixa', () => {
 
   test('Inventor: a galeria do Construtor', async () => {
     await galeriaNaFaixa('inventor', [makeModel()])
+    const hint = document.querySelector('.sz-tool-cta-card__text')?.textContent
+    expect(hint).toContain('Tudo é guardado')
+    expect(hint).toContain('Baixar tudo')
+    expect(hint).toContain('Importar projeto')
     expect(document.querySelector('[data-sz-gallery-band="construtor"]')).toBeTruthy()
   })
 

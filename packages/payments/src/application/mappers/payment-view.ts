@@ -1,6 +1,7 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PaymentStatus } from '../../domain/payment/payment.status'
+import type { PaymentKind } from '../../domain/payment/payment-kind'
 import type { PaymentMethodType } from '../../domain/value-objects/payment-method'
 
 /** Representação de leitura de um pagamento, exposta na API (sem dados sensíveis). */
@@ -35,6 +36,10 @@ export interface PaymentView {
   metadata: Record<string, unknown>
   createdAt: string
   paidAt: string | null
+  /** Só no histórico (`GET /payments/my`): o tipo do pagamento (`paymentKindOf`, lote 6). */
+  kind?: PaymentKind
+  /** Só no histórico da família (`scope=family`): o primeiro nome de quem pagou. */
+  payerFirstName?: string | null
 }
 
 export function toPaymentView(payment: PaymentAggregate): PaymentView {

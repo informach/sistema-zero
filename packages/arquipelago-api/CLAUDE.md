@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## Permissões por criança (16/12/2026, Mesa da família, lote 3)
+
+- **Tabela** `permissoes_da_crianca` (migration `0032_concerned_redwing`): chave
+  `(conta_id, perfil_id)` e os três interruptores. Sem linha, a criança segue
+  `permissoes_da_familia` (e, sem ela, `PERMISSOES_PADRAO`). A linha só vale para a criança
+  jogando NESTA conta. `perfil_id` cai na exclusão definitiva pelo catálogo.
+- **Permissão efetiva** (`application/permissoes-efetivas.ts`, regra no contrato:
+  `permissoesDaCrianca`). Toda conferência passa por ela, nunca pela regra da família sozinha:
+  - **irmãos**: precisa do "sim" das DUAS crianças (vale o "não" de qualquer uma). Quem desligou
+    recebe `desligado` / 403 `VISITAS_DESLIGADAS`. O irmão que desligou some da lista e a casa e o
+    fantasma dele dão 404 `IRMAO_NAO_ENCONTRADO`;
+  - **amigos**: o mesmo para quem visita e para quem mora na casa. A situação do cartão e o aceite
+    do convite são da conta: ligados se a família ou alguma criança com escolha própria liga.
+    Gerar convite confere a criança do convite;
+  - **fotos no Clube** (`GET /clube`): a da criança da sessão.
+- **Rotas**:
+  - `GET /familia/permissoes` continua só com os três campos; com `?porCrianca=1` traz
+    `porCrianca: [{perfilId, ...}]` (até 20, das mais recentes). As telas de antes leem com
+    `PermissoesDaFamiliaSchema` estrito: não mandar `porCrianca` sem o pedido;
+  - `PUT` aceita `PedidoDePermissoesSchema`: com `perfilId`, grava só aquela criança e devolve a
+    leitura com `porCrianca`; sem ele, a família, como antes (`?porCrianca=1` também vale aqui).
+    O `porCrianca` do corpo é ignorado.
+- **A criança é da família?** Já jogou nesta conta (`perfisDaConta`) ou o Members diz que sim
+  (`DireitoAoJogo.daConta`, pela cobertura: `not_authorized` = de outra conta). Recusa:
+  404 `CRIANCA_NAO_ENCONTRADA`. Members fora: 424. Sem Members (dev e testes) vale só quem jogou.
+- ⚠️ Mudar a regra da família NÃO muda a criança com escolha própria. Ainda não há como apagar a
+  escolha de uma criança para ela voltar a seguir a família.
+- **Testes**: `tests/unit/visitas.test.ts` (herança e regra do irmão),
+  `tests/unit/direito-familia-amigos.test.ts`, `tests/unit/direito-ao-jogo.test.ts`, o bloco
+  "permissões por criança" em `tests/integration/familia.test.ts` e `tests/db/familia.test.ts`.
+
 ## O currículo de blocos sem a Jornada (07/12/2026, trilhas por faixa, T9)
 
 - O Members manda os cursos sem posto, sem papel e sem cursos-base, e a régua do jogador inteira
@@ -597,7 +628,7 @@ Regras do jogo, em linguagem da dona e com onde mudar cada número: `docs/arquip
 | `GET /familia/limite?perfis=` | responsável do Kids | o limite diário da família e `algumaCriancaVe` (algum dos perfis da conta, mandados pelo BFF dos pais, vê o jogo pela política de acesso); perfis fora do formato → 400 |
 | `PUT /familia/limite` | responsável do Kids | muda o limite diário da família (padrão 30, de 10 a 240, passo 5) |
 | `GET /familia/semana?perfis=` | responsável do Kids | a semana de cada criança que vê o jogo e que guardou o jogo nesta conta (desafios aprovados, objetos com aparência do Pinta e do Molda, tempo livre na janela); as outras em `aindaSemJogo` |
-| `GET` e `PUT /familia/permissoes` | responsável do Kids | as permissões de visita da família (sem nada gravado, `PERMISSOES_PADRAO`); suporte não grava |
+| `GET` e `PUT /familia/permissoes` | responsável do Kids | as permissões de visita da família (sem nada gravado, `PERMISSOES_PADRAO`); suporte não grava. Por criança (16/12/2026): `?porCrianca=1` e `perfilId` no corpo, ver o topo |
 | `GET /galeria` | jogador liberado | as aparências da galeria pagas, o saldo de moedas (`null` sem a leitura) e `ilimitado` (equipe) |
 | `POST /galeria/compras` | jogador liberado, sem suporte | `{aparencia, chave}`: debita no Members e só então vale; saldo curto → 409 `SALDO_INSUFICIENTE` com `preco` e `saldo`; porta fora → 424 |
 | `GET /irmaos` | jogador liberado | os irmãos (mesma conta em `perfis_da_conta`, que veem o jogo) com o melhor de cada percurso e `temCasa`, sem nomes; `situacao: 'desligado'` com as visitas de irmãos desligadas; adulto, lista vazia (fase3-12) |

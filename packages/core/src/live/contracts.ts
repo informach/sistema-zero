@@ -1,3 +1,4 @@
+import type { AgeBand } from '../age-bands'
 import type { InteractiveBlock, PublicInteractiveBlock } from '../learning'
 import type { WorkshopDeliveryMode } from '../learning-context'
 import type { LiveContentPlanChoice, LiveSessionContentPlan } from './content-plan'
@@ -113,6 +114,10 @@ export interface LiveCourseSummary extends LiveCourseRef {
   cohortSource?: 'recorded'
   /** Aulas publicadas, na ordem do curso: uma por encontro. */
   lessons: { id: string; title: string }[]
+  /** A faixa do curso (trilhas por faixa); `null` = sem faixa. Ausente nos leitores antigos. */
+  ageBand?: AgeBand | null
+  /** O curso vale para todas as idades: nenhuma criança fica de fora pela faixa. */
+  allAges?: boolean
 }
 export interface LiveCohort {
   id: string
@@ -393,6 +398,12 @@ export interface LiveCohortOffer {
   /** Sem lugar agora (as reservas em andamento contam; podem liberar). */
   full: boolean
   /**
+   * A faixa da oficina, a do curso (redesenho do Família, 12/12/2026): a família vê desligada a
+   * criança de outra faixa, com o motivo. `null` ou ausente = para todas as idades. A cotação
+   * continua sendo a trava.
+   */
+  ageBand?: AgeBand | null
+  /**
    * A turma com mínimo de crianças pagas (`workshop-formation.ts`): o estado, o mínimo, o prazo de
    * decisão e quantas já pagaram. Ausente = a turma não depende de formação.
    */
@@ -407,6 +418,19 @@ export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   occurrenceState?: LiveOccurrenceState
   /** Some occurrence of this lesson has a published, ready recording. */
   recordingPublished?: boolean
+  /**
+   * "encontro N de M" (Mesa da família, lote 4): a posição do encontro na turma, a partir de 1, pela
+   * ordem dos encontros. Ausente com o members anterior.
+   */
+  encounterNumber?: number
+  /** Quantos encontros a turma tem (o M de "encontro N de M"). Ausente com o members anterior. */
+  encounterCount?: number
+  /**
+   * "Você esteve" (Mesa da família, lote 4): só na agenda do ADULTO (`GET /members/live/catalog`,
+   * a vaga dele numa turma adulta), se ele esteve neste encontro (`liveSessionAttendance`). `null` =
+   * ainda não se sabe. Ausente na agenda da criança, na vitrine da família e no Admin.
+   */
+  attended?: boolean | null
 }
 export interface LiveRecordingSummary {
   occurrenceId: string

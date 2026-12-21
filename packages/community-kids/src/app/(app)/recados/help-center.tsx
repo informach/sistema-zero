@@ -4,7 +4,15 @@ import { HeartHandshake, MessageCircleQuestion, RotateCcw, X } from 'lucide-reac
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { FaiscaPedacoNaoVeio } from '@/components/kids/faisca/faisca-estados'
 import { corDa } from '@/components/kids/faisca/faisca-parts'
+import {
+  FaiscaRetornoDoPedido,
+  PEDIDO_TEXTO_CONTINUA,
+  PEDIDOS_NAO_VIERAM,
+  type RetornoDoPedido,
+  SeloDoPedido,
+} from '@/components/kids/faisca/faisca-recados'
 import {
   AJUDA_VAZIA,
   type AjudaEmTresPartes,
@@ -81,6 +89,8 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
   const [text, setText] = useState('')
   // O Inventor pede ajuda em três partes (prancha P15); elas viram o texto de sempre.
   const inventor = visual === 'inventor'
+  // A Faísca vê o retorno como cartão com figura, frase grande e o Ouvir (canvas parte 2).
+  const faisca = visual === 'faisca'
   const [partes, setPartes] = useState<AjudaEmTresPartes>(AJUDA_VAZIA)
   const [about, setAbout] = useState<(typeof ABOUT)[number]['value']>('adult')
   const [busy, setBusy] = useState(false)
@@ -88,7 +98,10 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
     tone: 'ok' | 'error'
     text: string
     href?: string
+    faisca?: RetornoDoPedido
   } | null>(null)
+  const requestsRef = useRef<HelpRequest[] | null>(null)
+  requestsRef.current = requests
   // A mesma operação em cada nova tentativa do mesmo texto: o servidor não duplica o pedido.
   const operation = useRef<{ key: string; text: string; mode: 'help' | 'report' } | null>(null)
 
@@ -133,14 +146,25 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
           tone: 'ok',
           text: 'Pedido enviado. A resposta chega neste recado.',
           href: `/recados/${result.conversationId}`,
+          faisca: { tipo: 'enviado', href: `/recados/${result.conversationId}` },
         })
         router.refresh()
-      } else setStatus({ tone: 'ok', text: `Sua pergunta ficou guardada. ${PENDING_TEXT}` })
+      } else
+        setStatus({
+          tone: 'ok',
+          text: `Sua pergunta ficou guardada. ${PENDING_TEXT}`,
+          faisca: { tipo: 'guardado' },
+        })
       await load()
     } catch (error) {
       setStatus({
         tone: 'error',
         text: messageOf(error, 'Não deu para enviar agora. Seu texto continua aqui.'),
+        faisca: {
+          tipo: 'falhou',
+          detalhe: PEDIDO_TEXTO_CONTINUA,
+          tentarDeNovo: () => ultimo.current.enviar(),
+        },
       })
     } finally {
       setBusy(false)
@@ -160,14 +184,18 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
       operation.current = null
       setText('')
       setMode('closed')
-      setStatus({
-        tone: 'ok',
-        text: 'Recebemos. A equipe vai cuidar disso com cuidado. Se você estiver em perigo agora, procure um adulto de confiança.',
-      })
+      const recebido =
+        'Recebemos. A equipe vai cuidar disso com cuidado. Se você estiver em perigo agora, procure um adulto de confiança.'
+      setStatus({ tone: 'ok', text: recebido, faisca: { tipo: 'relato', frase: recebido } })
     } catch (error) {
       setStatus({
         tone: 'error',
         text: messageOf(error, 'Não deu para enviar agora. Seu texto continua aqui.'),
+        faisca: {
+          tipo: 'falhou',
+          detalhe: PEDIDO_TEXTO_CONTINUA,
+          tentarDeNovo: () => ultimo.current.enviar(),
+        },
       })
     } finally {
       setBusy(false)
@@ -189,17 +217,44 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
           tone: 'ok',
           text: 'Pedido enviado. A resposta chega neste recado.',
           href: `/recados/${result.conversationId}`,
+          faisca: { tipo: 'enviado', href: `/recados/${result.conversationId}` },
         })
         router.refresh()
       } else if (action === 'retry')
-        setStatus({ tone: 'ok', text: `Ainda guardado. ${PENDING_TEXT}` })
-      else setStatus({ tone: 'ok', text: 'Pedido cancelado.' })
+        setStatus({
+          tone: 'ok',
+          text: `Ainda guardado. ${PENDING_TEXT}`,
+          faisca: { tipo: 'guardado' },
+        })
+      else setStatus({ tone: 'ok', text: 'Pedido cancelado.', faisca: { tipo: 'cancelado' } })
     } catch (error) {
-      setStatus({ tone: 'error', text: messageOf(error, 'Não deu agora. Tente de novo.') })
+      setStatus({
+        tone: 'error',
+        text: messageOf(error, 'Não deu agora. Tente de novo.'),
+        faisca: {
+          tipo: 'falhou',
+          detalhe: null,
+          // Relê o pedido pela lista mais nova: a versão dele pode ter mudado.
+          tentarDeNovo: () => {
+            const atual = requestsRef.current?.find((item) => item.id === request.id)
+            if (atual) ultimo.current.mudar(atual, action)
+          },
+        },
+      })
     } finally {
       setBusy(false)
       await load()
     }
+  }
+
+  // O "Tentar de novo" do cartão da Faísca chama sempre a versão mais nova (texto e `busy` atuais).
+  const ultimo = useRef({
+    enviar: () => {},
+    mudar: (_request: HelpRequest, _action: 'retry' | 'cancel') => {},
+  })
+  ultimo.current = {
+    enviar: () => void (mode === 'report' ? sendReport() : sendHelp()),
+    mudar: (request, action) => void change(request, action),
   }
 
   const open = (next: 'help' | 'report') => {
@@ -331,7 +386,9 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
         </form>
       ) : null}
 
-      {status ? (
+      {status && faisca && status.faisca ? (
+        <FaiscaRetornoDoPedido retorno={status.faisca} />
+      ) : status ? (
         <p
           role={status.tone === 'error' ? 'alert' : 'status'}
           className={status.tone === 'error' ? 'text-sm text-destructive' : 'text-sm'}
@@ -345,7 +402,9 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
         </p>
       ) : null}
 
-      {loadError ? (
+      {loadError && faisca ? (
+        <FaiscaPedacoNaoVeio titulo={PEDIDOS_NAO_VIERAM} tentarDeNovo={() => void load()} ouvir />
+      ) : loadError ? (
         <p role="alert" className="text-sm text-destructive">
           Não consegui ver seus pedidos guardados agora.
           <button type="button" className="ml-2 underline" onClick={() => void load()}>
@@ -365,25 +424,38 @@ export function HelpCenter({ visual = null }: { visual?: BandVisual | null } = {
                     {request.body}
                   </p>
                 ) : null}
-                <p className="text-sm">
-                  {request.state === 'delivering'
-                    ? 'Enviando para a equipe. Se demorar, tente de novo.'
-                    : PENDING_TEXT}
-                </p>
-                <div className="flex flex-wrap gap-2">
+                {faisca ? (
+                  <SeloDoPedido enviando={request.state === 'delivering'} />
+                ) : (
+                  <p className="text-sm">
+                    {request.state === 'delivering'
+                      ? 'Enviando para a equipe. Se demorar, tente de novo.'
+                      : PENDING_TEXT}
+                  </p>
+                )}
+                <div className={faisca ? 'flex flex-wrap gap-3' : 'flex flex-wrap gap-2'}>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold"
+                    className={
+                      faisca
+                        ? 'fx-botao'
+                        : 'inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold'
+                    }
+                    style={faisca ? corDa('estudio') : undefined}
                     onClick={() => void change(request, 'retry')}
                     disabled={busy}
                   >
-                    <RotateCcw className="size-4" aria-hidden />
+                    <RotateCcw className={faisca ? 'size-7' : 'size-4'} aria-hidden />
                     Tentar enviar de novo
                   </button>
                   {request.state === 'route_pending' || request.state === 'delivering' ? (
                     <button
                       type="button"
-                      className="rounded-full px-4 py-2 text-sm underline"
+                      className={
+                        faisca
+                          ? 'fx-botao fx-botao--branco'
+                          : 'rounded-full px-4 py-2 text-sm underline'
+                      }
                       onClick={() => void change(request, 'cancel')}
                       disabled={busy}
                     >

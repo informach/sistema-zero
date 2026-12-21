@@ -339,7 +339,8 @@ describe('entrega do bloco de Molda (29/11/2026)', () => {
   })
 
   test('um modelo de uma versão futura do Molda não abre como projeto do Estúdio', async () => {
-    const future = { kind: 'model', formatVersion: 3, name: 'nave-futura' }
+    // 5 = o Arquiteto (17/12/2026), 6 = o Visionário (18/12/2026): o futuro passou a ser o 7.
+    const future = { kind: 'model', formatVersion: 7, name: 'nave-futura' }
     const originalFetch = globalThis.fetch
     globalThis.fetch = Object.assign(
       async (input: URL | RequestInfo) => {
@@ -381,7 +382,7 @@ describe('entrega do bloco de Molda (29/11/2026)', () => {
         )
       })
       await waitForElement(() => buttonWithText('Baixar modelo (.json)'))
-      expect(document.body.textContent).toContain('outra versão do Molda (3)')
+      expect(document.body.textContent).toContain('outra versão do Molda (7)')
       expect(document.querySelector('[data-testid="studio-project"]') === null).toBe(true)
     } finally {
       globalThis.fetch = originalFetch

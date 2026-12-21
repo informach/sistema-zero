@@ -81,6 +81,7 @@ export async function openActivityPlayerHarness(
   const clock = () => now
   const state = {
     authDown: false,
+    teamAccounts: new Set<string>(),
     evaluatorDown: false,
     authorizationVersion: 1,
     storageReads: 0,
@@ -210,6 +211,27 @@ export async function openActivityPlayerHarness(
     clock,
     logger,
     access: accessRights.learner,
+    studyOrigin: {
+      async read(request) {
+        const { userId, profileId } = request.actor
+        const familyId = state.families.get(profileId)
+        return {
+          state: 'resolved',
+          request,
+          identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: userId },
+          authorizationVersion: state.authorizationVersion,
+          family: familyId ? { familyId, legacyAccountId: userId } : null,
+          financialOrigin: familyId
+            ? { kind: 'family_legacy' as const, familyId, accountId: userId }
+            : { kind: 'legacy_private' as const, accountId: userId },
+          ...(state.teamAccounts.has(userId) && request.includeTeamAccess
+            ? { teamAccess: { accountId: userId, role: 'staff' as const, userVersion: 1 } }
+            : {}),
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(clock().getTime() + 2000).toISOString(),
+        }
+      },
+    },
     continuity: {
       async prepareStart(...args: Parameters<typeof accessRights.continuity.prepareStart>) {
         const proof = await accessRights.continuity.prepareStart(...args)
@@ -218,8 +240,8 @@ export async function openActivityPlayerHarness(
       },
     },
     coverage: {
-      async coverage(input) {
-        const response = await accessRights.guardianCoverage.coverage(input)
+      async coverage(input, detail) {
+        const response = await accessRights.guardianCoverage.coverage(input, detail)
         await options.beforeCoverageReturn?.()
         return response
       },
@@ -295,8 +317,16 @@ export async function openActivityPlayerHarness(
     .use(activityLearningRoutes(player.httpDeps.activityLearning))
     .use(activityGuidanceRoutes(player.httpDeps.activityGuidance))
 
-  /** Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. */
-  async function grantLibrary(libraryId: string, profileId: string, endsInDays = 30) {
+  /**
+   * Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. `viaCatalog`
+   * concede o catálogo digital da família (a assinatura) em vez da biblioteca avulsa.
+   */
+  async function grantLibrary(
+    libraryId: string,
+    profileId: string,
+    endsInDays = 30,
+    viaCatalog = false,
+  ) {
     const ref = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
     const beneficiary = { kind: 'profile' as const, profileId }
     const command: AccessSourceCommand = {
@@ -311,11 +341,13 @@ export async function openActivityPlayerHarness(
           id: randomUUID(),
           beneficiary,
           source: ref,
-          resource: {
-            kind: 'activity_library',
-            libraryId,
-            catalogAudience: 'family',
-          },
+          resource: viaCatalog
+            ? { kind: 'digital_catalog', audience: 'family' }
+            : {
+                kind: 'activity_library',
+                libraryId,
+                catalogAudience: 'family',
+              },
           actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
           startsAt: new Date(clock().getTime() - 60_000).toISOString(),
           endsAt: new Date(clock().getTime() + endsInDays * DAY).toISOString(),

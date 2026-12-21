@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar combinação numa fila, permitir repetição quando os objetos são únicos ou dividir por simetrias com órbitas de tamanhos diferentes. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Objetos e dois separadores: escolher duas posições em 6, total 15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Árvores, caixas e separadores; listar um caso pequeno antes de generalizar a contagem.
+Um código de duas letras usa A, B ou C e permite repetição. Quantos códigos existem?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Conte as opções em cada posição do código.
+
+**Resposta e devolutiva.** 9. As duas posições têm três opções cada. O total é 3 × 3.
+
+### Aplique em outro caso
+
+E se as duas letras precisarem ser diferentes?
+
+**Apoio.** A segunda posição perde exatamente a letra já usada na primeira.
+
+**Resposta e devolutiva.** 6. São três escolhas para a primeira e duas para a segunda: 6.

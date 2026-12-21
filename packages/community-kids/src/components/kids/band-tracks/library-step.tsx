@@ -1,7 +1,9 @@
 import { bandTrackLibraryProgress, type LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { ArrowLeft, Check, LibraryBig, Play } from 'lucide-react'
 import Link from 'next/link'
+import { FaiscaEtapaBiblioteca } from '@/components/kids/faisca/faisca-jogos'
 import { libraryActivityHref, libraryActivityStates } from '@/lib/band-tracks'
+import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 /** O jeito da faixa: as peças `fx-*` (Faísca a Inventor), `aq-*` (Arquiteto) ou as do Kids. */
 export type LibraryStepLook = 'faixa' | 'arquiteto' | 'kids'
@@ -24,6 +26,14 @@ export function LibraryStep({
 }) {
   const library = item.library
   if (!library) return null
+  const paradas = faiscaTrilhaDaBiblioteca(
+    library.activities.map(({ id, title, revisionId, done }) => ({
+      activityId: id,
+      title,
+      revisionId,
+      done,
+    })),
+  )
   const states = libraryActivityStates(library)
   const carta = look === 'arquiteto' ? 'aq-carta' : 'kids-carta'
   const botao =
@@ -66,52 +76,60 @@ export function LibraryStep({
             {bandTrackLibraryProgress(library.done, library.total)}
           </span>
         </header>
-        <ol
-          aria-label="Atividades da biblioteca"
-          className="m-0 grid list-none gap-3 p-0 md:grid-cols-2"
-        >
-          {library.activities.map((activity, index) => {
-            const state = states[index] ?? 'ainda-nao'
-            const href = libraryActivityHref(trackId, library.libraryId, activity)
-            return (
-              <li
-                key={activity.id}
-                className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 ${state === 'agora' ? 'bg-[#eef3ff] shadow-[0_0_0_2px_var(--sz-action)]' : 'bg-white shadow-[0_0_0_1px_var(--sz-line)]'}`}
-              >
-                <span
-                  aria-hidden
-                  className={`grid size-9 shrink-0 place-items-center rounded-full font-black ${state === 'feita' ? 'bg-[#2fbf71] text-white' : state === 'agora' ? 'bg-(--sz-action) text-white' : 'bg-white text-[#5f6d89] shadow-[0_0_0_2px_#d7dfeb]'}`}
+        {paradas ? (
+          <FaiscaEtapaBiblioteca
+            trackId={trackId}
+            libraryId={library.libraryId}
+            paradas={paradas}
+          />
+        ) : (
+          <ol
+            aria-label="Atividades da biblioteca"
+            className="m-0 grid list-none gap-3 p-0 md:grid-cols-2"
+          >
+            {library.activities.map((activity, index) => {
+              const state = states[index] ?? 'ainda-nao'
+              const href = libraryActivityHref(trackId, library.libraryId, activity)
+              return (
+                <li
+                  key={activity.id}
+                  className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 ${state === 'agora' ? 'bg-[#eef3ff] shadow-[0_0_0_2px_var(--sz-action)]' : 'bg-white shadow-[0_0_0_1px_var(--sz-line)]'}`}
                 >
-                  {state === 'feita' ? <Check className="size-5" strokeWidth={3} /> : index + 1}
-                </span>
-                <Link
-                  href={href}
-                  prefetch={false}
-                  className="min-w-0 flex-1 font-extrabold leading-tight"
-                >
-                  {activity.title}
-                </Link>
-                {state === 'feita' ? (
-                  <span className="rounded-full bg-[#e3f6ea] px-3 py-1 font-extrabold text-[#0b7a3e] text-sm">
-                    Feita
+                  <span
+                    aria-hidden
+                    className={`grid size-9 shrink-0 place-items-center rounded-full font-black ${state === 'feita' ? 'bg-[#2fbf71] text-white' : state === 'agora' ? 'bg-(--sz-action) text-white' : 'bg-white text-[#5f6d89] shadow-[0_0_0_2px_#d7dfeb]'}`}
+                  >
+                    {state === 'feita' ? <Check className="size-5" strokeWidth={3} /> : index + 1}
                   </span>
-                ) : state === 'agora' ? (
                   <Link
                     href={href}
                     prefetch={false}
-                    className={botao}
-                    aria-label={`Começar: ${activity.title}`}
+                    className="min-w-0 flex-1 font-extrabold leading-tight"
                   >
-                    <Play className="size-4" fill="currentColor" aria-hidden />
-                    Começar
+                    {activity.title}
                   </Link>
-                ) : (
-                  <span className="font-bold text-[#5f6d89] text-sm">Ainda não</span>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+                  {state === 'feita' ? (
+                    <span className="rounded-full bg-[#e3f6ea] px-3 py-1 font-extrabold text-[#0b7a3e] text-sm">
+                      Feita
+                    </span>
+                  ) : state === 'agora' ? (
+                    <Link
+                      href={href}
+                      prefetch={false}
+                      className={botao}
+                      aria-label={`Começar: ${activity.title}`}
+                    >
+                      <Play className="size-4" fill="currentColor" aria-hidden />
+                      Começar
+                    </Link>
+                  ) : (
+                    <span className="font-bold text-[#5f6d89] text-sm">Ainda não</span>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        )}
         <Link
           href={`/trilhas/${trackId}`}
           prefetch={false}

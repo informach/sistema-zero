@@ -3,7 +3,7 @@
  * Um por `<MoldaApp>` (nada global: dois apps na mesma página não se veem).
  */
 import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { createContext, useContext } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import { useStore } from 'zustand'
 import type { MoldaStarterBox } from '../core/model'
 import type { MoldaToolAccess } from '../core/toolFamilies'
@@ -28,7 +28,86 @@ export interface MoldaPaletteLibraryPort {
   subscribe(listener: () => void): () => void
 }
 
+/**
+ * As criações que o RESPONSÁVEL mandou para a criança (16/12/2026, a aba "Criações" do Família).
+ * A galeria lê os pendentes ao abrir, importa cada arquivo pelo MESMO caminho do "Importar
+ * projeto" (a criança grava como dona) e confirma com `ack`; o que falha não é confirmado e volta
+ * na próxima abertura.
+ */
+export interface MoldaGuardianInbox {
+  list: () => Promise<Array<{ id: string; name: string; file: Blob }>>
+  ack: (id: string) => Promise<void>
+}
+
+/**
+ * As marcas dos modelos guardadas pelo host (`MoldaHostAdapter.modelMarks`, galeria "Meus modelos"
+ * da Faísca, 19/12/2026), o mesmo contrato das marcas do Pinta e do Estúdio.
+ */
+export interface MoldaModelMarks {
+  list(): Promise<{
+    /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca do modelo tirado. Lança quando não gravou (o modelo volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+}
+
+/** O "Ouvir" da plataforma (a voz do Zappy no Kids); o mesmo formato do Pensa. */
+export type MoldaPlatformListen = (props: {
+  textos: readonly string[]
+  rotulo?: string
+}) => ReactNode
+
+/**
+ * O "Falar" do Registro do Inventor (17/12/2026): o host desenha o botão de falar do Kids (o
+ * `VoiceInputButton`) e devolve o texto ouvido em `onTexto`. O texto é da criança: fica no campo
+ * para ela conferir e nunca vai para a voz da plataforma.
+ */
+export type MoldaVoiceInput = (props: {
+  rotulo: string
+  onTexto: (texto: string) => void
+}) => ReactNode
+
+/**
+ * Os desenhos do Pinta da criança para o "Esboço" do Molda do Inventor (17/12/2026): a lista e o
+ * PNG (data URL) de um deles, que fica atrás da vista de frente só como referência (nunca entra no
+ * arquivo, na foto nem no .glb). `png` devolve `null` quando não dá para abrir.
+ */
+export interface MoldaPintaSketches {
+  list(): Promise<Array<{ id: string; name: string }>>
+  png(id: string): Promise<string | null>
+}
+
 export interface MoldaHostAdapter {
+  /**
+   * O "Ouvir" da Faísca (16/12/2026): as frases fixas do Zappy saem na voz da plataforma. Só
+   * texto escrito pelo Molda (conjunto fechado), nunca o da criança. Ausente: o Molda mostra um
+   * "Ouvir" com a voz do aparelho.
+   */
+  renderPlatformListen?: MoldaPlatformListen
+  /**
+   * O Plano do Construtor (17/12/2026): as partes que a missão do Pensa pediu ao Molda (Fazer,
+   * Fazendo e Feito, guardados no aparelho por criação). Ausente = a criança escreve a lista.
+   */
+  planParts?: readonly { id: string; name: string }[]
+  /** Criações enviadas pelo responsável; ausente = nada a receber. */
+  guardianInbox?: MoldaGuardianInbox
+  /**
+   * As marcas dos modelos (19/12/2026). Com elas, o "Tirar daqui" ESCONDE a criação por 30 dias (o
+   * responsável pode trazer de volta no Família) e só depois este aparelho a apaga de vez; o nome
+   * novo do responsável vale na próxima vez que a galeria abre. Ausente = o "Tirar daqui" apaga.
+   */
+  modelMarks?: MoldaModelMarks
+  /** O "Falar" do Registro do Inventor (só no Kids); ausente = sem o botão de falar. */
+  renderVoiceInput?: MoldaVoiceInput
+  /** O apelido público da criança: a autoria na ficha do Arquivo do Inventor. */
+  authorNickname?: string | null
+  /** Os desenhos do Pinta para o "Esboço" do Inventor; ausente = sem o botão Esboço. */
+  pintaSketches?: MoldaPintaSketches
   presentation?: CreatorPedagogicalPresentation
   presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** "Minhas paletas" compartilhada com o Pinta pelo mesmo perfil. */

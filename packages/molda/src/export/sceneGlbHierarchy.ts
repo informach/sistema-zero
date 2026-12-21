@@ -30,6 +30,13 @@ export interface SceneGlbNode {
         | 'skin-draw'
       mirrorId?: string
     }
+    /**
+     * "Contato só no corpo" do Inventor (17/12/2026): o nó que DESENHA uma peça marcada
+     * `noContact` (ou dentro de um grupo marcado), inclusive o reflexo de um espelho dela. O
+     * GLTFLoader copia `extras` do nó para `object.userData`; o Estúdio deixa esses objetos fora
+     * da caixa de contato. Ausente = conta no contato.
+     */
+    szSemContato?: true
   }
 }
 export interface SceneGlbAnimationTarget {
@@ -158,6 +165,17 @@ export function prepareSceneGlbHierarchy(document: MoldaSceneDocument) {
       place({ sourceId: mirror.sourceId, parent, mesh: true, mirrorId: mirror.id })
     }
   }
+  // A marca vale para a peça e para tudo o que está dentro de um grupo marcado.
+  const semContato = (id: string) => {
+    let current: string | null = id
+    while (current !== null) {
+      const node = index.scene.nodes.get(current)
+      if (!node) return false
+      if (node.noContact) return true
+      current = node.parentId
+    }
+    return false
+  }
   const nodes: SceneGlbNode[] = [],
     roots: number[] = [],
     leaves: number[] = []
@@ -262,6 +280,7 @@ export function prepareSceneGlbHierarchy(document: MoldaSceneDocument) {
       ? index.mirrors.get(placement.mirrorId)!.name
       : source.name
     nodes[leaf]!.extras.molda.role = isOriginal || placement.mesh ? 'node' : 'mirror-ancestor'
+    if (placement.mesh && semContato(source.id)) nodes[leaf]!.extras.szSemContato = true
     leaves.push(leaf)
     const list = targets.get(source.id) ?? []
     list.push({ local, delta, leaf })
@@ -291,6 +310,7 @@ export function prepareSceneGlbHierarchy(document: MoldaSceneDocument) {
             role: 'skin-draw',
             ...(draw.mirrorId ? { mirrorId: draw.mirrorId } : {}),
           },
+          ...(semContato(sourceId) ? { szSemContato: true as const } : {}),
         },
       },
       leaves[draw.parent]!,

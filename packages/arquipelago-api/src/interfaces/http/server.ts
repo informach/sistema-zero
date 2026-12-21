@@ -16,6 +16,7 @@ import {
   AcessoBloqueadoError,
   AparenciaNaoCompradaError,
   ConflitoDoCadastroError,
+  CriancaForaDaFamiliaError,
   DesafioBloqueadoError,
   DesafioComProblemasError,
   DesafioDesatualizadoError,
@@ -315,6 +316,10 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       if (error instanceof VisitasDesligadasError) {
         set.status = 403
         return envelope('VISITAS_DESLIGADAS', error.message)
+      }
+      if (error instanceof CriancaForaDaFamiliaError) {
+        set.status = 404
+        return envelope('CRIANCA_NAO_ENCONTRADA', error.message)
       }
       if (error instanceof IrmaoNaoEncontradoError) {
         set.status = 404

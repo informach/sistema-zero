@@ -53,6 +53,16 @@ export default defineRailway((ctx) => {
     throw new Error('Selecione staging ou production do projeto sistema-zero antes de aplicar')
   }
   const production = environment === 'production'
+  // No staging, preserve a instância anterior durante a atualização das rotas
+  // privadas e dê tempo às requisições em andamento antes de encerrar o processo.
+  const familyRollout = new Set([
+    'api-gateway',
+    'auth',
+    'members',
+    'funnel',
+    'community',
+    'community-kids',
+  ])
   const recorderVolume = volume('live-recorder-volume', {
     region: 'us-west2',
     sizeMB: 50000,
@@ -96,7 +106,10 @@ export default defineRailway((ctx) => {
               branch: 'staging',
             })),
         build: config.build,
-        deploy: config.deploy,
+        deploy:
+          !production && familyRollout.has(name)
+            ? { ...config.deploy, overlapSeconds: 30, drainingSeconds: 60 }
+            : config.deploy,
         replicas: { 'us-west2': config.replicas ?? 1 },
         domains: production ? productionDomains[name] : undefined,
         // As variáveis dos portões abertos entram junto (`staging-gates.mjs`): a `ESCOLA_URL` do

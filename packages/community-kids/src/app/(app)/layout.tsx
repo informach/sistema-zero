@@ -2,13 +2,14 @@ import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
-import { VozDoZappyNaPlataforma } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
+import { VozDaAplicacao } from '@sistemazero/member-shell/components/voz-da-aplicacao'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
+import { EstadosDaFaixaKids } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
 import { FocusModeProvider, SidebarFallback } from '@/components/kids/focus-mode'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
@@ -255,8 +256,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!session) redirect('/login/aluno')
   if (session.act && !session.activeProfile) redirect('/perfis')
   // A voz do Zappy no Ouvir da plataforma (11/12/2026, `docs/voz-do-zappy.md`): o perfil da criança
-  // ou a equipe, com a chave do ElevenLabs no serviço. O suporte em leitura segue na voz do
-  // navegador (a rota também o recusa).
+  // ou a equipe, com a chave do ElevenLabs no serviço. O suporte em leitura não gera voz.
   const vozDoZappy =
     Boolean(getEnv().ELEVENLABS_API_KEY) &&
     !session.act &&
@@ -319,9 +319,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                     <PlatformFrame>
                       <KidsLessonCopy>
                         <PintaAccountSession audience="kids" session={session}>
-                          <VozDoZappyNaPlataforma ativa={vozDoZappy}>
-                            {children}
-                          </VozDoZappyNaPlataforma>
+                          <VozDaAplicacao
+                            fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
+                            ativa={vozDoZappy}
+                          >
+                            {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
+                            <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
+                          </VozDaAplicacao>
                         </PintaAccountSession>
                       </KidsLessonCopy>
                     </PlatformFrame>

@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -62,6 +63,9 @@ interface FormState {
   deliverable: string
   situations: string
   coverImageUrl: string
+  /** Quem apresenta o curso (Mesa da família, lote 4): nome até 80 e foto, como a capa. */
+  presenterName: string
+  presenterPhotoUrl: string
   salesPageUrl: string
   /** A oferta de venda do curso para pais (slug no catálogo); vazio = sem venda na plataforma. */
   salesOfferRef: string
@@ -97,6 +101,8 @@ const EMPTY: FormState = {
   deliverable: '',
   situations: '',
   coverImageUrl: '',
+  presenterName: '',
+  presenterPhotoUrl: '',
   salesPageUrl: '',
   salesOfferRef: '',
   status: 'draft',
@@ -131,6 +137,8 @@ function formFromCourse(c: CourseView): FormState {
     deliverable: c.deliverable ?? '',
     situations: (c.situations ?? []).join('\n'),
     coverImageUrl: c.coverImageUrl ?? '',
+    presenterName: c.presenterName ?? '',
+    presenterPhotoUrl: c.presenterPhotoUrl ?? '',
     salesPageUrl: c.salesPageUrl ?? '',
     salesOfferRef: c.salesOfferRef ?? '',
     status: c.status,
@@ -220,6 +228,8 @@ export function CourseFormDialog({
   const isLive = form.modality === 'live'
   // Curso para pais (14/11/2026): feito pelo responsável, fora do Estúdio da criança.
   const isParents = isKids && form.learner === 'parents'
+  // Quem apresenta aparece para o adulto (Família): o curso adulto e o curso para pais.
+  const showsPresenter = form.audience === 'adult' || isParents
   // A origem muda só em rascunho (o Members recusa a troca num curso publicado).
   const distributionLocked = Boolean(editing && editing.status !== 'draft')
   // A escolha da pessoa fica guardada; a origem efetiva volta ao padrão do público só enquanto a
@@ -295,6 +305,22 @@ export function CourseFormDialog({
       toast.error(`A carga horária é um número inteiro de horas, de 1 a ${MAX_WORKLOAD_HOURS}.`)
       return
     }
+    if (showsPresenter && form.presenterName.trim().length > MAX_COURSE_PRESENTER_NAME_LENGTH) {
+      toast.error(
+        `O nome de quem apresenta cabe em ${MAX_COURSE_PRESENTER_NAME_LENGTH} caracteres.`,
+      )
+      return
+    }
+    if (
+      showsPresenter &&
+      form.presenterPhotoUrl.trim() &&
+      !/^https?:\/\//i.test(form.presenterPhotoUrl.trim())
+    ) {
+      toast.error(
+        'A foto de quem apresenta precisa ser um endereço completo, começando com https://.',
+      )
+      return
+    }
     if (form.salesPageUrl.trim() && !/^https?:\/\//i.test(form.salesPageUrl.trim())) {
       toast.error('A página de vendas precisa ser um endereço completo, começando com https://.')
       return
@@ -336,6 +362,14 @@ export function CourseFormDialog({
           .map((line) => line.trim())
           .filter(Boolean),
         coverImageUrl: form.coverImageUrl.trim() ? form.coverImageUrl.trim() : null,
+        // Quem apresenta: só nos cursos que o adulto lê (o adulto e o curso para pais), sempre
+        // enviado ali (vazio apaga). No curso da criança não vai: o PATCH preserva o guardado.
+        ...(showsPresenter
+          ? {
+              presenterName: form.presenterName.trim() || null,
+              presenterPhotoUrl: form.presenterPhotoUrl.trim() || null,
+            }
+          : {}),
         salesPageUrl: form.salesPageUrl.trim() ? form.salesPageUrl.trim() : null,
         // SEMPRE enviado: a venda do curso para pais pelo mini checkout. Fora do curso para pais
         // vai `null` (o curso da criança não é vendido pela área dos pais).
@@ -777,6 +811,34 @@ export function CourseFormDialog({
             onChange={(url) => setForm((f) => ({ ...f, coverImageUrl: url }))}
           />
         </Field>
+        {showsPresenter ? (
+          <>
+            <Field
+              label="Quem apresenta"
+              htmlFor="presenterName"
+              hint={`Opcional. O nome que aparece no curso, como "com Helena". Até ${MAX_COURSE_PRESENTER_NAME_LENGTH} caracteres.`}
+            >
+              <Input
+                id="presenterName"
+                maxLength={MAX_COURSE_PRESENTER_NAME_LENGTH}
+                value={form.presenterName}
+                onChange={(e) => setForm((f) => ({ ...f, presenterName: e.target.value }))}
+              />
+            </Field>
+            <Field
+              label="Foto de quem apresenta"
+              htmlFor="presenterPhoto"
+              hint="Opcional. Envie um arquivo ou cole o link de uma imagem."
+            >
+              <ImageUploader
+                inputId="presenterPhoto"
+                scope="course"
+                value={form.presenterPhotoUrl}
+                onChange={(url) => setForm((f) => ({ ...f, presenterPhotoUrl: url }))}
+              />
+            </Field>
+          </>
+        ) : null}
         <Field
           label="Página de vendas"
           htmlFor="salesPageUrl"

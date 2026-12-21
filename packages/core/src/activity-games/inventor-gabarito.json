@@ -1,0 +1,1251 @@
+[
+  {
+    "key": "olitef-inventor-basico-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 1, 0]],
+        "reason": -1,
+        "explanation": "Seu robô tem as duas peças e a reserva está protegida.",
+        "lesson": "Em reais, dá para comparar peças diferentes e conferir quanto sobra para o próximo passo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 4]],
+        "reason": -1,
+        "explanation": "Quatro notas de R$ 10 e uma de R$ 5 preservam os R$ 45.",
+        "lesson": "O número de notas diminuiu, mas o valor total ficou igual."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "Uma unidade comum permite comparar o livro e o ingresso."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A instituição mantém a conta. O Pix é o meio usado para transferir o dinheiro."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "O saldo da loja subiu R$ 18 e o seu caiu para R$ 12.",
+        "lesson": "Sem tarifa, o que sai de uma conta entra na outra. R$ 12 + R$ 18 = R$ 30."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "As contas somariam R$ 98. O banco recebeu R$ 2."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Use a finalidade do projeto para decidir o que vem primeiro."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Com a câmera funcionando, protegê-la da chuva atende à necessidade do projeto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O grupo pode gravar e guardar os R$ 45."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "O saldo de março é positivo em R$ 120.",
+        "lesson": "Compare as entradas e as saídas de março. A despesa de abril pertence ao mês seguinte."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "Após pagar o som e separar a reserva, ficam R$ 115 livres.",
+        "lesson": "Separe o resultado do período do dinheiro já comprometido."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "O saldo de abril se mantém e sobra menos após a reserva."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 3, 0]],
+        "reason": -1,
+        "explanation": "O pacote custa R$ 12. Três avulsos custam R$ 15.",
+        "lesson": "Compare o preço das três unidades com o do pacote."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 5, 1]],
+        "reason": -1,
+        "explanation": "Na loja B, os cinco cadernos saem por R$ 25. A cobra R$ 32.",
+        "lesson": "Para comparar lojas, inclua a entrega e conte os pacotes inteiros necessários."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "O pacote passa a custar R$ 2 a menos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Foram seis depósitos. O aumento veio dos aportes.",
+        "lesson": "Faltavam R$ 240. Seis semanas de R$ 40 completam a meta."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Foram seis depósitos. O aumento veio dos aportes.",
+        "lesson": "Faltavam R$ 210. Mesmo guardando menos por semana, a equipe também chega à meta em seis semanas."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "A meta chega uma semana antes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [
+          [0, 0, 1, 1],
+          [0, 1, 0, 1],
+          [0, 1, 1, 0],
+          [1, 0, 0, 1],
+          [1, 0, 1, 0],
+          [1, 1, 0, 0]
+        ],
+        "reason": -1,
+        "explanation": "Metade é 50%, ou 40 figurinhas.",
+        "lesson": "Metade de uma coleção é uma de duas partes iguais."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
+        "reason": -1,
+        "explanation": "0,75 equivale a 75%. Foram separadas 90 figurinhas.",
+        "lesson": "Três quartos da coleção são três grupos de 30 figurinhas."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "A primeira usa mais, porque seu total é maior."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "A nova base levou o preço a R$ 99.",
+        "lesson": "O aumento foi de R$ 10. O desconto sobre R$ 110 foi de R$ 11."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "A nova base levou o preço a R$ 99.",
+        "lesson": "O desconto foi de R$ 10. O aumento sobre R$ 90 foi de R$ 9."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "A nova base é R$ 120 e 10% dela são R$ 12."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Os juros somaram R$ 40. O total é R$ 290.",
+        "lesson": "No regime simples, cada ganho usa o valor inicial."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 5], [2, 6], [2, 7]],
+        "reason": -1,
+        "explanation": "O segundo ganho é R$ 20.",
+        "lesson": "No regime simples, cada ganho usa o valor inicial."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "Mais R$ 8, pois a base continua em R$ 400."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 4], [2, 5], [2, 6], [2, 7]],
+        "reason": -1,
+        "explanation": "O segundo ganho é R$ 15,75.",
+        "lesson": "No segundo mês, inclua os juros anteriores na base."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 3], [1, 6], [1, 7]],
+        "reason": -1,
+        "explanation": "O segundo ganho é R$ 20,80.",
+        "lesson": "No segundo mês, inclua os juros anteriores na base."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "O ganho seria R$ 20 e o total, R$ 240."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "A compra a prazo custa R$ 10 a mais.",
+        "lesson": "A entrada também faz parte do custo total."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "A compra a prazo custa R$ 90 a mais.",
+        "lesson": "A entrada também faz parte do custo total."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 58 amortizam a dívida."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "A mesma verba compra seis livros.",
+        "lesson": "Com o mesmo dinheiro, agora cabem seis livros em vez de nove."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[7]],
+        "reason": -1,
+        "explanation": "Mesmo com mais dinheiro, só cabem sete livros.",
+        "lesson": "O dinheiro aumentou, mas o preço subiu mais. Agora cabem sete livros."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "É preciso observar uma cesta representativa e um período."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A meta Selic, a taxa DI e o IPCA descrevem aspectos diferentes da economia."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "O contrato. A nova meta não altera por si só a parcela já fixada."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": -1,
+        "explanation": "A produção final somou R$ 380 no mês.",
+        "lesson": "O preço do pão já inclui a farinha. Somá-la de novo contaria uma parte duas vezes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "Você separou os fatos da suposição.",
+        "lesson": "Separe o efeito do preço do efeito da quantidade."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Não. A quantidade ficou igual e faltam dados sobre distribuição."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O saldo inicial, os aportes da equipe e os juros recebidos têm origens diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O prazo mudou a escolha mesmo com as mesmas ofertas.",
+        "lesson": "A data do pagamento vem antes da comparação de ganhos."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O rendimento seria zero. Toda a diferença veio da equipe."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O risco pode vir de quem paga, do preço de venda ou da dificuldade de conseguir o dinheiro a tempo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Mesmo que o emissor cumpra o contrato, o preço de venda antecipada pode cair."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Receber o resgate no dia 11, antes do vencimento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Na renda fixa, a regra é combinada. O resultado e o risco dependem das condições."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Um contrato fixa a taxa e o outro acompanha um índice.",
+        "lesson": "Na renda fixa, a regra é combinada. O resultado e o risco dependem das condições."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "O prefixado rendeu 1 ponto percentual a mais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "110% de 10% equivalem a 11% no modelo simplificado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "R$ 2 a mais. O preço iria de R$ 104 a R$ 106."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O hábito pode existir sem a contratação de um produto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O hábito pode existir sem a contratação de um produto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "R$ 19. Restam R$ 7 com Lu e R$ 12 com Beto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O canal de compra pode mudar sem alterar o emissor."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O canal de compra pode mudar sem alterar o emissor."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "O Tesouro Nacional, que emitiu o título."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Procure a obrigação de pagar uma dívida, mesmo que exista risco de crédito."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O tipo de contrato determina a relação com a empresa.",
+        "lesson": "Procure a obrigação de pagar uma dívida, mesmo que exista risco de crédito."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "Por si só, não. O banco é o devedor do CDB."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A cobertura depende do emissor e do produto. Ela não evita perdas de mercado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "A cobertura depende do emissor e do produto. Ela não evita perdas de mercado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Não. O selo do aplicativo não dá cobertura do FGC à cota."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "A acionista participa do resultado. Quem emprestou é credor.",
+        "lesson": "O acionista tem uma participação na empresa. O credor tem um valor a receber conforme o contrato."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, -3]],
+        "reason": -1,
+        "explanation": "Perda de R$ 3 depois de reunir os valores.",
+        "lesson": "Some a venda à distribuição e desconte a compra."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Haveria perda de R$ 1 mesmo com dividendos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "A bolsa e o indicador têm funções diferentes.",
+        "lesson": "Uma instituição organiza o mercado. Um índice mede a evolução de uma carteira."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "Não. É preciso consultar a cotação daquela ação."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Confira o preço após o teste. A pressa e o pedido de um código são sinais de alerta."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Desconfie da pressa. Nunca envie o código recebido para outra pessoa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "R$ 32. Some o pagamento inicial e a renovação."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0, 0]],
+        "reason": -1,
+        "explanation": "O material custou R$ 44.",
+        "lesson": "O cupom vale para outra compra. O frete ficou de fora porque a pergunta era só sobre o material."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 1, 0]],
+        "reason": -1,
+        "explanation": "Com frete a conta chega a R$ 52.",
+        "lesson": "Some R$ 44 de material e R$ 8 de entrega. O cupom só vale na próxima visita."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Somar o troco ao pedido e recuperar os R$ 80."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O tipo de instituição e de serviço indica qual órgão supervisiona cada caso."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Confira se a previdência é aberta ou fechada antes de indicar o supervisor."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "A Susep, que supervisiona esse setor."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Confira qual indicador está escrito no contrato."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Confira qual indicador está escrito no contrato."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "O C, porque usa esse índice de preços."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Com o saque total antes do aniversário, o depósito não completa o ciclo de rendimento."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "O primeiro ciclo já terminou e o rendimento foi creditado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O preço antes do vencimento depende do mercado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O preço antes do vencimento depende do mercado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O preço de venda de hoje. Ele pode mudar o resultado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A duração dos pagamentos começa na data de conversão, após a acumulação."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "Cinco anos formam 60 pagamentos mensais.",
+        "lesson": "Cada ano tem 12 pagamentos. Multiplique 5 por 12 para achar a duração da renda em meses."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "180. Já passaram cinco dos vinte anos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Às 12h30 o serviço está aberto e ainda há tempo.",
+        "lesson": "Os horários são do exercício. Consulte as condições próprias de cada título."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "Ainda falta saber quando o dinheiro ficará disponível."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O setor de referência não transfere a propriedade do imóvel ou da produção."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O setor de referência não transfere a propriedade do imóvel ou da produção."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "Não. A letra cria um direito de crédito contra o emissor."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Use o tipo de instituição e verifique a associação ao fundo correto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Use o tipo de instituição e verifique a associação ao fundo correto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Verificar a associação da cooperativa ao FGCoop e as regras do depósito."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O mesmo canal pode distribuir ativos com proteções diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O mesmo canal pode distribuir ativos com proteções diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "Não. Essa é uma variação do preço da participação."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A política e os ativos distinguem os fundos. O último rendimento não garante o próximo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1, 2], [1, 0, 1, 2], [1, 1, 0, 2]],
+        "reason": -1,
+        "explanation": "A renda caiu R$ 10 neste cenário.",
+        "lesson": "Uma sala vazia reduz a renda do imóvel. A distribuição de um fundo pode variar."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O aluguel que aquele imóvel gerava para o fundo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "A sigla ETF indica o tipo de fundo. O índice acompanhado informa a exposição da carteira."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "O índice acompanhado e os títulos que fazem parte dele."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, -3]],
+        "reason": -1,
+        "explanation": "Perda de R$ 3 depois de reunir os valores.",
+        "lesson": "Inclua todos os fluxos e desconte as despesas uma única vez."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 6]],
+        "reason": -1,
+        "explanation": "Ganho de R$ 6 depois de reunir os valores.",
+        "lesson": "Inclua todos os fluxos e desconte as despesas uma única vez."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 1]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "O resultado passaria a uma perda de R$ 1."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Na igualdade vale a faixa de até 8,5%. A TR também entra na remuneração."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Na igualdade vale a faixa de até 8,5%. A TR também entra na remuneração."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "A usa 0,5% ao mês. B usa 70% da meta anual, mensalizados."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "Cabem mais R$ 100 mil.",
+        "lesson": "Some os créditos elegíveis do mesmo grupo antes de aplicar o teto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[7]],
+        "reason": -1,
+        "explanation": "Só R$ 70 mil adicionais cabem no teto.",
+        "lesson": "Some os créditos elegíveis do mesmo grupo antes de aplicar o teto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 100 mil. Também é preciso verificar o teto por grupo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 1, 0]],
+        "reason": -1,
+        "explanation": "Esses dois itens consomem R$ 580 no mês.",
+        "lesson": "São R$ 480 para quatro semanas e R$ 100 para a parte mensal da despesa anual."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "Depois do aporte, sobram R$ 295.",
+        "lesson": "Dos R$ 420 livres, R$ 125 vão para a meta. O restante pode atender a outras necessidades."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Sim. Depois dos R$ 35 adicionais, sobram R$ 260."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "Os juros somaram R$ 202,50. O total é R$ 1.702,50.",
+        "lesson": "Cada mês acrescenta R$ 22,50. Em nove meses são R$ 202,50 de juros."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "O terceiro ganho usa o saldo de R$ 1.545,34 no visor, arredondado aos centavos.",
+        "lesson": "Nos juros simples, a base continua em R$ 1.500. Nos compostos, os ganhos anteriores também rendem."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "Os R$ 22,50 do primeiro mês entram na nova base."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "A custa R$ 600. B custa R$ 900.",
+        "lesson": "Quatro décimos de R$ 1.500 são R$ 600. Os outros seis décimos ficam com B."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "A alta e a queda se compensam. A variação da cesta é 0%.",
+        "lesson": "A sobe R$ 90. Uma queda de 10% em B retira os mesmos R$ 90 do custo da cesta."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[2, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "Zero. Os R$ 90 a mais e a menos se compensam."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "Os dois planos chegam a tempo.",
+        "lesson": "Compare as datas de liberação e de uso."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Só B pode pagar no mês 7.",
+        "lesson": "Compare as datas de liberação e de uso."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Não. O recurso seria liberado um mês tarde demais."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Um quilo contém quatro partes e custa R$ 20.",
+        "lesson": "Divida R$ 15 por 0,75 kg para comparar o preço de um quilo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "A exige 4 pacotes e R$ 64. Em B, 3 pacotes e R$ 8 de frete custariam R$ 56.",
+        "lesson": "Compare o peso aproveitável dos pacotes inteiros e acrescente o frete uma só vez por pedido."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 30, ao dividir R$ 24 por 0,8 kg."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-basico-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 0, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Compare o responsável e as condições da garantia. A projeção sozinha é insuficiente."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "Você separou os fatos da suposição.",
+        "lesson": "Na dívida, há compromisso de pagamento. Na participação, o investidor compartilha os resultados da empresa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Emissor, elegibilidade, limite restante e prazo de ressarcimento."
+      }
+    ]
+  }
+]

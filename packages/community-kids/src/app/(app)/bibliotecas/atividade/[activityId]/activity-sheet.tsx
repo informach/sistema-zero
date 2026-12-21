@@ -5,13 +5,39 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
+import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
+import { SimuladoDoArquitetoNaFicha } from '@/components/kids/arquiteto/simulado-tela'
+import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
+import { SimuladoDoConstrutorNaFicha } from '@/components/kids/construtor/simulado-tela'
+import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
+import { SimuladoNaFicha } from '@/components/kids/explorador/simulado-tela'
+import { VilaSheet } from '@/components/kids/explorador/vila'
+import { vilaGame } from '@/components/kids/explorador/vila-progress'
+import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
+import {
+  FaiscaJogoAbertura,
+  FaiscaTelaDeJogo,
+  faiscaGameMechanic,
+  faiscaJogoNaTrilha,
+} from '@/components/kids/faisca/faisca-jogos'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
+import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
+import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
+import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
-import { activityAttemptHref, activityOrigin } from '@/lib/activity-return'
+import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
+import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
+import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
+import { SimuladoDoVisionarioNaFicha } from '@/components/kids/visionario/simulado-tela'
+import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 
 type Sheet = {
   activityId: string
@@ -33,6 +59,29 @@ type HomeData = {
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet', phone: 'celular' }
 
+/** A página comum da atividade: o cabeçalho "Bibliotecas · Atividade" e a ficha. */
+/** As frases da Faísca na ficha (parte 2 dos estados, 16/12/2026): o que ela não resolve sozinha vai a um adulto. */
+const FAISCA_ATIVIDADE_NAO_ABRIU = 'A atividade não abriu'
+const FAISCA_ATIVIDADE_MUDOU = 'Esta atividade mudou.'
+const FAISCA_ATIVIDADE_FECHADA = 'Esta atividade não abre agora.'
+
+function PaginaComum({
+  back,
+  children,
+}: {
+  back: { href: string; label: string }
+  children: ReactNode
+}) {
+  return (
+    <>
+      <KidsBand tone="creme">
+        <KidsPageHeader back={back} eyebrow="Bibliotecas" eyebrowIcon={Puzzle} title="Atividade" />
+      </KidsBand>
+      <KidsBand tone="ceu">{children}</KidsBand>
+    </>
+  )
+}
+
 /** Ficha da atividade: o que vai construir, em quanto tempo e em qual aparelho; começar ou continuar. */
 export function ActivitySheet(props: {
   subjectKey: string
@@ -42,6 +91,7 @@ export function ActivitySheet(props: {
   initialVariantId?: string | null
   from?: string
 }) {
+  const faisca = useFaixaDosEstados() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
   const origin = activityOrigin(props.from)
@@ -144,12 +194,29 @@ export function ActivitySheet(props: {
     }
   }, [load])
 
-  if (failure) return <KidsAccessUnavailable title={failure} onRetry={load} />
+  const back = activityBackTarget(props.libraryId, origin)
+  if (failure)
+    return (
+      <PaginaComum back={back}>
+        <KidsAccessUnavailable
+          title={failure}
+          onRetry={load}
+          faiscaTitulo={FAISCA_ATIVIDADE_NAO_ABRIU}
+        />
+      </PaginaComum>
+    )
   if (!sheet || !home)
     return (
-      <p role="status" aria-busy="true">
-        Abrindo a atividade...
-      </p>
+      <KidsBand tone="creme">
+        <EsperaDaFaixa
+          ferramenta="jogo"
+          padrao={
+            <p role="status" aria-busy="true">
+              Abrindo a atividade...
+            </p>
+          }
+        />
+      </KidsBand>
     )
   const open = home.attempts.find(
     (attempt) =>
@@ -161,7 +228,7 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
-  async function start() {
+  async function start(level?: number) {
     if (!license || variantPending || !current.current.mounted || current.current.scope !== scope)
       return
     const epoch = ++current.current.epoch,
@@ -193,7 +260,7 @@ export function ActivitySheet(props: {
       if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
-      router.push(activityAttemptHref(body.attempt.id, origin))
+      router.push(activityAttemptHref(body.attempt.id, origin, level))
     } catch (error) {
       if (isCurrent())
         setMutation({
@@ -204,79 +271,224 @@ export function ActivitySheet(props: {
     }
   }
 
-  return (
-    <article className="flex flex-col gap-4">
-      <PedagogicalDifficultyBadges
-        classifications={content.pedagogicalClassifications}
-        ageBand={content.ageBand}
+  // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
+  // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
+  // abre o resultado (uma tentativa só conta).
+  const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
+  const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
+  const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
+  const simuladoDoVisionario = sheet.variants.length <= 1 && ehSimuladoDoVisionario(content)
+  const simuladoDoRealizador = sheet.variants.length <= 1 && ehSimuladoDoRealizador(content)
+  if (
+    sheet.variants.length <= 1 &&
+    (ehSimuladoDoExplorador(content) ||
+      simuladoDoConstrutor ||
+      simuladoDoInventor ||
+      simuladoDoArquiteto ||
+      simuladoDoVisionario ||
+      simuladoDoRealizador)
+  ) {
+    const entregue = home.attempts.find(
+      (attempt) =>
+        attempt.activityId === sheet.activityId &&
+        !attempt.sharedSessionId &&
+        attempt.state === 'completed',
+    )
+    const acao = open
+      ? {
+          rotulo: 'Continuar',
+          onClick: () => router.push(activityAttemptHref(open.attemptId, origin, 0)),
+        }
+      : entregue
+        ? {
+            rotulo: 'Ver o resultado',
+            onClick: () => router.push(activityAttemptHref(entregue.attemptId, origin)),
+          }
+        : license && !sheet.withdrawn
+          ? {
+              rotulo: busy ? 'Abrindo…' : 'Começar',
+              onClick: () => void start(0),
+              disabled: busy || variantPending,
+            }
+          : null
+    const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
+    return simuladoDoConstrutor ? (
+      <SimuladoDoConstrutorNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
       />
-      <h2 className="text-2xl font-semibold">{content.title}</h2>
-      {sheet.withdrawn ? (
-        <p role="status" className="rounded-2xl border border-border p-3 text-sm">
-          Esta versão foi substituída. Quem já começou continua; para começar, abra a atividade de
-          novo pela biblioteca.
-        </p>
-      ) : null}
-      <p>{content.startingInstructions}</p>
-      <ul className="flex flex-wrap gap-2 text-sm">
-        <li className="rounded-full border border-border px-3 py-1">
-          Cerca de {content.estimatedMinutes} minutos
-        </li>
-        <li className="rounded-full border border-border px-3 py-1">
-          Para {content.devices.map((device) => DEVICE[device] ?? device).join(', ')}
-        </li>
-        <li className="rounded-full border border-border px-3 py-1">
-          {content.steps.length} etapas
-        </li>
-      </ul>
-      {sheet.variants.length > 1 ? (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="font-semibold">Como você quer fazer</legend>
-          {sheet.variants.map((variant) => (
-            <label key={variant.id} className="flex min-h-11 items-center gap-2">
-              <input
-                type="radio"
-                name="variante"
-                checked={(variantId ?? content.variantId) === variant.id}
-                disabled={busy}
-                onChange={() => setVariant({ scope, id: variant.id })}
-              />
-              {variant.title}
-            </label>
-          ))}
-        </fieldset>
-      ) : null}
-      {variantPending ? <p role="status">Conferindo essa forma de fazer...</p> : null}
-      <section aria-labelledby="objetivos-titulo">
-        <h3 id="objetivos-titulo" className="font-semibold">
-          O que você vai fazer
-        </h3>
-        <ul className="list-disc pl-5">
-          {content.objectives.map((objective) => (
-            <li key={objective.id}>{objective.observableResult}</li>
-          ))}
-        </ul>
-      </section>
-      {message ? (
-        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
-          {message}
-        </p>
-      ) : null}
-      <div className="flex flex-wrap gap-2">
-        {open ? (
-          <Button onClick={() => router.push(activityAttemptHref(open.attemptId, origin))}>
-            Continuar de onde parei
-          </Button>
-        ) : license && !sheet.withdrawn ? (
-          <Button disabled={busy || variantPending} onClick={start}>
-            Começar
-          </Button>
-        ) : (
-          <p role="status" className="text-sm">
-            Esta biblioteca não está liberada para você agora.
+    ) : simuladoDoInventor ? (
+      <SimuladoDoInventorNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoArquiteto ? (
+      <SimuladoDoArquitetoNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoRealizador ? (
+      <SimuladoDoRealizadorNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoVisionario ? (
+      <SimuladoDoVisionarioNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : (
+      <SimuladoNaFicha content={content} acao={acao} mensagem={mensagem} back={back.href} />
+    )
+  }
+
+  // Os jogos da Faísca (Matemática · Faísca · Básico) têm abertura própria: o desenho da
+  // brincadeira, as rodadas e o "Vamos!" no lugar da ficha escrita.
+  const mechanic = sheet.variants.length > 1 ? null : faiscaGameMechanic(content)
+  const game = mechanic === 'vila' ? vilaGame(content) : undefined
+  if (game)
+    return (
+      <VilaSheet
+        game={game.game}
+        tier={game.tier}
+        attempt={open?.attemptId}
+        back={back.href}
+        pending={busy}
+        locked={variantPending || (!open && (!license || sheet.withdrawn))}
+        message={
+          message ??
+          (!open && (!license || sheet.withdrawn)
+            ? 'Esta missão não está disponível agora. Volte ao mapa.'
+            : null)
+        }
+        start={(level) =>
+          open ? router.push(activityAttemptHref(open.attemptId, origin, level)) : void start(level)
+        }
+      />
+    )
+  if (
+    mechanic &&
+    mechanic !== 'vila' &&
+    mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_realizador' &&
+    mechanic !== 'fin_visionario' &&
+    mechanic !== 'fin_arquiteto' &&
+    mechanic !== 'fin_inventor'
+  )
+    return (
+      <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(content.title, mechanic).cores}>
+        <FaiscaJogoAbertura
+          back={{
+            label: origin ? back.label : 'Voltar ao mapa da trilha',
+            onExit: () => router.push(back.href),
+          }}
+          content={content}
+          mechanic={mechanic}
+          withdrawn={sheet.withdrawn}
+          message={message}
+          acao={
+            open
+              ? {
+                  kind: 'continue',
+                  onContinue: () => router.push(activityAttemptHref(open.attemptId, origin)),
+                }
+              : license && !sheet.withdrawn
+                ? { kind: 'start', busy: busy || variantPending, onStart: () => void start() }
+                : { kind: 'locked' }
+          }
+        />
+      </FaiscaTelaDeJogo>
+    )
+
+  return (
+    <PaginaComum back={back}>
+      <article className="flex flex-col gap-4">
+        <PedagogicalDifficultyBadges
+          classifications={content.pedagogicalClassifications}
+          ageBand={content.ageBand}
+        />
+        <h2 className="text-2xl font-semibold">{content.title}</h2>
+        {sheet.withdrawn && faisca ? (
+          <FaiscaVazio frase={FAISCA_ATIVIDADE_MUDOU} adulto />
+        ) : sheet.withdrawn ? (
+          <p role="status" className="rounded-2xl border border-border p-3 text-sm">
+            Esta versão foi substituída. Quem já começou continua; para começar, abra a atividade de
+            novo pela biblioteca.
           </p>
-        )}
-      </div>
-    </article>
+        ) : null}
+        <p>{content.startingInstructions}</p>
+        <ul className="flex flex-wrap gap-2 text-sm">
+          <li className="rounded-full border border-border px-3 py-1">
+            Cerca de {content.estimatedMinutes} minutos
+          </li>
+          <li className="rounded-full border border-border px-3 py-1">
+            Para {content.devices.map((device) => DEVICE[device] ?? device).join(', ')}
+          </li>
+          <li className="rounded-full border border-border px-3 py-1">
+            {content.steps.length} etapas
+          </li>
+        </ul>
+        {sheet.variants.length > 1 ? (
+          <fieldset className="flex flex-col gap-2">
+            <legend className="font-semibold">Como você quer fazer</legend>
+            {sheet.variants.map((variant) => (
+              <label key={variant.id} className="flex min-h-11 items-center gap-2">
+                <input
+                  type="radio"
+                  name="variante"
+                  checked={(variantId ?? content.variantId) === variant.id}
+                  disabled={busy}
+                  onChange={() => setVariant({ scope, id: variant.id })}
+                />
+                {variant.title}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
+        {variantPending ? <p role="status">Conferindo essa forma de fazer...</p> : null}
+        <section aria-labelledby="objetivos-titulo">
+          <h3 id="objetivos-titulo" className="font-semibold">
+            O que você vai fazer
+          </h3>
+          <ul className="list-disc pl-5">
+            {content.objectives.map((objective) => (
+              <li key={objective.id}>{objective.observableResult}</li>
+            ))}
+          </ul>
+        </section>
+        {message ? (
+          <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
+            {message}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          {open ? (
+            <Button onClick={() => router.push(activityAttemptHref(open.attemptId, origin))}>
+              Continuar de onde parei
+            </Button>
+          ) : license && !sheet.withdrawn ? (
+            <Button disabled={busy || variantPending} onClick={() => void start()}>
+              Começar
+            </Button>
+          ) : faisca && !sheet.withdrawn ? (
+            <FaiscaVazio frase={FAISCA_ATIVIDADE_FECHADA} adulto className="w-full" />
+          ) : faisca ? null : (
+            <p role="status" className="text-sm">
+              Esta biblioteca não está liberada para você agora.
+            </p>
+          )}
+        </div>
+      </article>
+    </PaginaComum>
   )
 }

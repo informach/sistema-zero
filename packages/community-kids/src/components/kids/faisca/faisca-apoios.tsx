@@ -8,6 +8,6 @@ import { ApoiosDaPagina } from '../apoios-da-pagina'
  * palavras junto aos ícones e botão para ouvir), as mesmas de dentro das ferramentas. O nome fica
  * porque as telas da faixa já o importam.
  */
-export function FaiscaApoios() {
-  return <ApoiosDaPagina />
+export function FaiscaApoios({ className }: { className?: string } = {}) {
+  return <ApoiosDaPagina className={className} />
 }

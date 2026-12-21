@@ -1,0 +1,176 @@
+{
+  "computacao-arquiteto-aula-1": [
+    {
+      "code": "EF08CO02",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de listas para descrever suas informações e automatizá-las usando uma linguagem de programação, empregando ou não a recursão como uma técnica de resolver o problema."
+    },
+    {
+      "code": "EF08CO04",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-2": [
+    {
+      "code": "EF08CO02",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de listas para descrever suas informações e automatizá-las usando uma linguagem de programação, empregando ou não a recursão como uma técnica de resolver o problema."
+    },
+    {
+      "code": "EF08CO03",
+      "text": "Utilizar algoritmos clássicos de manipulação sobre listas."
+    }
+  ],
+  "computacao-arquiteto-aula-3": [
+    {
+      "code": "EF08CO01",
+      "text": "Construir soluções de problemas usando a técnica de recursão e automatizar tais soluções usando uma linguagem de programação."
+    },
+    {
+      "code": "EF08CO04",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-4": [
+    {
+      "code": "EF09CO01",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de árvores e grafos para descrever suas informações e automatizá-las usando uma linguagem de programação."
+    },
+    {
+      "code": "EF09CO02",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-5": [
+    {
+      "code": "EF09CO03",
+      "text": "Usar autômatos para descrever comportamentos de forma abstrata automatizando-os através de uma linguagem de programação baseada em eventos."
+    },
+    {
+      "code": "EF09CO02",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-6": [
+    {
+      "code": "EF08CO05",
+      "text": "Compreender os conceitos de paralelismo, concorrência e armazenamento/ processamento distribuídos."
+    },
+    {
+      "code": "EF08CO04",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-7": [
+    {
+      "code": "EF08CO06",
+      "text": "Entender como é a estrutura e funcionamento da internet."
+    },
+    {
+      "code": "EF08CO05",
+      "text": "Compreender os conceitos de paralelismo, concorrência e armazenamento/ processamento distribuídos."
+    }
+  ],
+  "computacao-arquiteto-aula-8": [
+    {
+      "code": "EF09CO04",
+      "text": "Compreender o funcionamento de malwares e outros ataques cibernéticos."
+    },
+    {
+      "code": "EF08CO10",
+      "text": "Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais."
+    }
+  ],
+  "computacao-arquiteto-aula-9": [
+    {
+      "code": "EF09CO05",
+      "text": "Analisar técnicas de criptografia para armazenamento e transmissão de dados."
+    },
+    {
+      "code": "EF08CO10",
+      "text": "Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais."
+    }
+  ],
+  "computacao-arquiteto-aula-10": [
+    {
+      "code": "EF08CO08",
+      "text": "Distinguir os tipos de dados pessoais que são solicitados em espaços digitais e os riscos associados."
+    },
+    {
+      "code": "EF08CO09",
+      "text": "Analisar criticamente as políticas de termos de uso das redes sociais e demais plataformas."
+    },
+    {
+      "code": "EF08CO10",
+      "text": "Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais."
+    }
+  ],
+  "computacao-arquiteto-aula-11": [
+    {
+      "code": "EF08CO11",
+      "text": "Avaliar a precisão, relevância, adequação, abrangência e vieses que ocorrem em fontes de informação eletrônica."
+    },
+    {
+      "code": "EF09CO10",
+      "text": "Avaliar a veracidade, credibilidade e relevância da informação em seus diferentes formatos, sendo capaz de identificar o propósito pelo qual foi disseminada."
+    }
+  ],
+  "computacao-arquiteto-aula-12": [
+    {
+      "code": "EF08CO07",
+      "text": "Compartilhar informações por meio de redes sociais, compreendendo a sua dinâmica de funcionamento, de forma responsável e avaliando sua confiabilidade, considerando o respeito e a ética."
+    },
+    {
+      "code": "EF09CO09",
+      "text": "Criar ou utilizar conteúdo em meio digital, compreendendo questões éticas relacionadas a direitos autorais e de uso de imagem."
+    },
+    {
+      "code": "EF08CO11",
+      "text": "Avaliar a precisão, relevância, adequação, abrangência e vieses que ocorrem em fontes de informação eletrônica."
+    }
+  ],
+  "computacao-arquiteto-aula-13": [
+    {
+      "code": "EF09CO06",
+      "text": "Analisar problemas sociais de sua cidade e estado a partir de ambientes digitais, propondo soluções."
+    },
+    {
+      "code": "EF09CO08",
+      "text": "Discutir como a distribuição desigual de recursos de computação em uma economia global levanta questões de equidade, acesso e poder."
+    },
+    {
+      "code": "EF09CO02",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ],
+  "computacao-arquiteto-aula-14": [
+    {
+      "code": "EF09CO07",
+      "text": "Avaliar aplicações e implicações políticas, socioambientais e culturais das tecnologias digitais para propor alternativas aos desafios do mundo contemporâneo, incluindo aqueles relativos ao mundo do trabalho."
+    },
+    {
+      "code": "EF09CO06",
+      "text": "Analisar problemas sociais de sua cidade e estado a partir de ambientes digitais, propondo soluções."
+    },
+    {
+      "code": "EF09CO08",
+      "text": "Discutir como a distribuição desigual de recursos de computação em uma economia global levanta questões de equidade, acesso e poder."
+    }
+  ],
+  "computacao-arquiteto-aula-15": [
+    {
+      "code": "EF09CO01",
+      "text": "Criar soluções de problemas para os quais seja adequado o uso de árvores e grafos para descrever suas informações e automatizá-las usando uma linguagem de programação."
+    },
+    {
+      "code": "EF09CO02",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    },
+    {
+      "code": "EF09CO03",
+      "text": "Usar autômatos para descrever comportamentos de forma abstrata automatizando-os através de uma linguagem de programação baseada em eventos."
+    },
+    {
+      "code": "EF08CO04",
+      "text": "Construir soluções computacionais de problemas de diferentes áreas do conhecimento, de forma individual e colaborativa, selecionando as estruturas de dados e técnicas adequadas, aperfeiçoando e articulando saberes escolares."
+    }
+  ]
+}

@@ -1,0 +1,3054 @@
+[
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "571ca483-8992-5e1a-80cd-873119b98e9f",
+    "atividade": "Organizar para não repetir",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "d7c02285-5454-558b-9783-e63b22b22ae3",
+    "atividade": "Contagem organizada: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d7c02285-5454-558b-9783-e63b22b22ae3",
+    "atividade": "Contagem organizada: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d7c02285-5454-558b-9783-e63b22b22ae3",
+    "atividade": "Contagem organizada: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "5f512a7a-8f41-58a7-a419-0ad82d529ef8",
+    "atividade": "Uma escolha em cada etapa",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "5f512a7a-8f41-58a7-a419-0ad82d529ef8",
+    "atividade": "Uma escolha em cada etapa",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "66dca6ba-1de3-5556-8edd-58053a07d450",
+    "atividade": "Combine camisetas e bonés",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "66dca6ba-1de3-5556-8edd-58053a07d450",
+    "atividade": "Combine camisetas e bonés",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "1ce35020-aa79-5137-9a65-53af57c1095c",
+    "atividade": "Uma lista sem duplicatas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "1ce35020-aa79-5137-9a65-53af57c1095c",
+    "atividade": "Uma lista sem duplicatas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "dff37df0-e602-5e7d-8554-10e62826f37a",
+    "atividade": "Intermediário · Desafio 55",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "52dd046d-52a5-5215-bed5-91da06974cc4",
+    "atividade": "Intermediário · Desafio 56",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6f4055ad-4921-59bc-8d8d-228975e0ce1f",
+    "atividade": "Intermediário · Desafio 57",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ff14e3fa-b628-517b-9fd4-01c4fe8ecafe",
+    "atividade": "Intermediário · Desafio 58",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4a44c73c-9523-56e9-8512-0369f6f2ed72",
+    "atividade": "Contar pelo que falta",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "b098c0d0-4f2b-54c7-bb06-060382dae1fc",
+    "atividade": "Contagem organizada: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b098c0d0-4f2b-54c7-bb06-060382dae1fc",
+    "atividade": "Contagem organizada: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b098c0d0-4f2b-54c7-bb06-060382dae1fc",
+    "atividade": "Contagem organizada: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d4041cb6-f810-5881-b262-24bc8bfa452f",
+    "atividade": "Conte e retire os proibidos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d4041cb6-f810-5881-b262-24bc8bfa452f",
+    "atividade": "Conte e retire os proibidos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "c35b9db5-3f42-5acb-a4f2-dba1c8df8eea",
+    "atividade": "Todos os objetos em uma fila",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "c35b9db5-3f42-5acb-a4f2-dba1c8df8eea",
+    "atividade": "Todos os objetos em uma fila",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "83a54d20-6018-53cb-bf7b-88f014ed477f",
+    "atividade": "Todos os casos permitidos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "83a54d20-6018-53cb-bf7b-88f014ed477f",
+    "atividade": "Todos os casos permitidos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "8a02d854-6fd2-5584-b3f1-3872e998b640",
+    "atividade": "Intermediário · Desafio 93",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e1965f47-5cd4-5227-a2cf-2a32bb5b7341",
+    "atividade": "Intermediário · Desafio 94",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "87d1b3d3-2e19-5ca7-b443-477b0398ed9a",
+    "atividade": "Intermediário · Desafio 95",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "96e612d4-0653-5f94-aa75-493cf72fbd46",
+    "atividade": "Intermediário · Desafio 96",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "315e3243-173d-5741-b55f-956468978906",
+    "atividade": "Listar sem perder casos",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d3a4d402-e4e0-50e4-8e38-0d426c51e5d5",
+    "atividade": "Uma árvore de três decisões",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d3a4d402-e4e0-50e4-8e38-0d426c51e5d5",
+    "atividade": "Uma árvore de três decisões",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "f83ad5cc-2f2a-5f2f-b597-5cff761393f3",
+    "atividade": "Uma opção ou duas etapas?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "f83ad5cc-2f2a-5f2f-b597-5cff761393f3",
+    "atividade": "Uma opção ou duas etapas?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "d8988e66-ebef-5b99-b89c-9e80d3eb290a",
+    "atividade": "Incluir ou não cada elemento",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d8988e66-ebef-5b99-b89c-9e80d3eb290a",
+    "atividade": "Incluir ou não cada elemento",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "d8b81229-9de0-56eb-8a54-45098a4be5f6",
+    "atividade": "Intermediário · Desafio 59",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "96513538-ece0-57cd-be5a-b11fb75af70e",
+    "atividade": "Intermediário · Desafio 60",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d5a26b85-15c8-53af-b593-c0763f90c238",
+    "atividade": "Intermediário · Desafio 61",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "78331af4-2153-558a-ba84-dabdf210620e",
+    "atividade": "Quando uma repetição é certa",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fd444806-6a3d-501a-9aa6-87f3ee51d745",
+    "atividade": "Princípio das gavetas: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fd444806-6a3d-501a-9aa6-87f3ee51d745",
+    "atividade": "Princípio das gavetas: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fd444806-6a3d-501a-9aa6-87f3ee51d745",
+    "atividade": "Princípio das gavetas: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "24fa0763-36e5-5228-89f3-a31ffde9a0cb",
+    "atividade": "Princípio das gavetas: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "24fa0763-36e5-5228-89f3-a31ffde9a0cb",
+    "atividade": "Princípio das gavetas: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "24fa0763-36e5-5228-89f3-a31ffde9a0cb",
+    "atividade": "Princípio das gavetas: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "dfe26c89-8647-50fa-81d9-c998899a4f08",
+    "atividade": "Adie a primeira repetição",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "dfe26c89-8647-50fa-81d9-c998899a4f08",
+    "atividade": "Adie a primeira repetição",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5c2f4ec0-d06b-52bf-868d-3540117f28db",
+    "atividade": "Intermediário · Desafio 31",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e99acaac-4e51-5a64-9280-c032d215ef14",
+    "atividade": "Intermediário · Desafio 32",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "aad7aff4-0e0b-57a2-aa69-6d49b18d11f0",
+    "atividade": "Intermediário · Desafio 33",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c8244718-5258-5cd5-bc32-5ce410fef7ce",
+    "atividade": "Intermediário · Desafio 34",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "753bda32-b5f5-506b-b9c8-4b18f3d5847b",
+    "atividade": "Intermediário · Desafio 117",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6e3f212e-3222-5e47-9fd7-023d5b3cd648",
+    "atividade": "Intermediário · Desafio 118",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e331fae1-c792-5b8c-8e62-b30cadc899d3",
+    "atividade": "Intermediário · Desafio 119",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "51c0e67e-82b0-5167-a01a-197908120bea",
+    "atividade": "Intermediário · Desafio 120",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
+    "atividade": "O que as pistas permitem concluir",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "a561872b-1ef0-55a7-8214-43592454029d",
+    "atividade": "Lógica e argumentos: novo encontro 1",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "a561872b-1ef0-55a7-8214-43592454029d",
+    "atividade": "Lógica e argumentos: novo encontro 1",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "a561872b-1ef0-55a7-8214-43592454029d",
+    "atividade": "Lógica e argumentos: novo encontro 1",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "28d7ce75-07f0-520e-b7b2-f02ba375aed6",
+    "atividade": "Lógica e argumentos: novo encontro 2",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "28d7ce75-07f0-520e-b7b2-f02ba375aed6",
+    "atividade": "Lógica e argumentos: novo encontro 2",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "28d7ce75-07f0-520e-b7b2-f02ba375aed6",
+    "atividade": "Lógica e argumentos: novo encontro 2",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "42450acc-cee4-53ba-ac4a-d919b29dbb61",
+    "atividade": "Quando uma implicação falha?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "42450acc-cee4-53ba-ac4a-d919b29dbb61",
+    "atividade": "Quando uma implicação falha?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "923b1569-2d98-53cf-ace8-583ace99fa02",
+    "atividade": "E, ou e negação",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "923b1569-2d98-53cf-ace8-583ace99fa02",
+    "atividade": "E, ou e negação",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "2b439ef7-03d1-5837-85d1-c013fd963ab7",
+    "atividade": "Intermediário · Desafio 67",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aaa5f457-0bfd-52db-a01d-8c18b1875b10",
+    "atividade": "Inteiros diferentes",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4b29785e-dc37-59a1-844c-eac68beb87e3",
+    "atividade": "Quatro jeitos de mostrar uma ideia",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4b29785e-dc37-59a1-844c-eac68beb87e3",
+    "atividade": "Quatro jeitos de mostrar uma ideia",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4b29785e-dc37-59a1-844c-eac68beb87e3",
+    "atividade": "Quatro jeitos de mostrar uma ideia",
+    "etapa": 2,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "4b29785e-dc37-59a1-844c-eac68beb87e3",
+    "atividade": "Quatro jeitos de mostrar uma ideia",
+    "etapa": 3,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "9618292d-4552-52f5-9553-cb1bc99967bd",
+    "atividade": "Comparar duas quantidades",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "9618292d-4552-52f5-9553-cb1bc99967bd",
+    "atividade": "Comparar duas quantidades",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "3baec098-3a13-50af-a11b-c61c1a12d78f",
+    "atividade": "Metades de inteiros diferentes",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "3baec098-3a13-50af-a11b-c61c1a12d78f",
+    "atividade": "Metades de inteiros diferentes",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e0352b5b-8944-5d46-88ee-db18e84456ac",
+    "atividade": "A mesma fração em outra divisão",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e0352b5b-8944-5d46-88ee-db18e84456ac",
+    "atividade": "A mesma fração em outra divisão",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "2b34ab48-7dab-5fa5-b7c0-d30c25a94e48",
+    "atividade": "Metade do inteiro",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2b34ab48-7dab-5fa5-b7c0-d30c25a94e48",
+    "atividade": "Metade do inteiro",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "ddaafd47-8cc4-55c8-bc17-003b94e10390",
+    "atividade": "Frações em relações",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
+    "atividade": "Frações em várias etapas",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7a79ab79-43a7-5751-b50f-ce9a0035f877",
+    "atividade": "Uma fração de uma coleção",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "7a79ab79-43a7-5751-b50f-ce9a0035f877",
+    "atividade": "Uma fração de uma coleção",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "089c4483-a66a-5fec-9f7e-f3406f18d10a",
+    "atividade": "Conhecer a parte, descobrir o todo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "089c4483-a66a-5fec-9f7e-f3406f18d10a",
+    "atividade": "Conhecer a parte, descobrir o todo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "92ce9fa2-f6ab-51fa-998e-80fa401bc086",
+    "atividade": "Intermediário · Desafio 01",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fde2f8e5-ca80-5dd8-9aa7-0754a28ef85f",
+    "atividade": "Intermediário · Desafio 02",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b4d916ab-8b9c-505b-b44a-a57e0446ccd3",
+    "atividade": "Intermediário · Desafio 03",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "40357b86-e383-5463-bc3a-b9ec7c73a0af",
+    "atividade": "Intermediário · Desafio 04",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8ff5292e-1e56-543c-9906-0ebf83f04d1c",
+    "atividade": "Quando a metade não é a metade",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "8ff5292e-1e56-543c-9906-0ebf83f04d1c",
+    "atividade": "Quando a metade não é a metade",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "8ff5292e-1e56-543c-9906-0ebf83f04d1c",
+    "atividade": "Quando a metade não é a metade",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "4d27fbb0-01f1-5697-b21d-b05226a7d9d7",
+    "atividade": "Quantas medidas cabem?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "4d27fbb0-01f1-5697-b21d-b05226a7d9d7",
+    "atividade": "Quantas medidas cabem?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e27db533-6619-55b6-9ca2-ae7fe02c3d32",
+    "atividade": "Juntar medidas de uma receita",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e27db533-6619-55b6-9ca2-ae7fe02c3d32",
+    "atividade": "Juntar medidas de uma receita",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "87975900-1b57-5dc2-9604-f78b24405303",
+    "atividade": "Intermediário · Desafio 09",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ad3af6e7-d310-5604-9f11-6f49ddf03a32",
+    "atividade": "Intermediário · Desafio 10",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a79f86fc-ccab-5c50-a61b-811b24cc051a",
+    "atividade": "Intermediário · Desafio 11",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4d83fcb5-3a6c-5c45-853a-b5445d5e8998",
+    "atividade": "Intermediário · Desafio 12",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c93ef8a5-66c7-5ba3-81fe-26950617658f",
+    "atividade": "Cem partes, uma referência",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "9bc30370-7d98-5b4e-94f6-2d57a5e26a73",
+    "atividade": "Porcentagem: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9bc30370-7d98-5b4e-94f6-2d57a5e26a73",
+    "atividade": "Porcentagem: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9bc30370-7d98-5b4e-94f6-2d57a5e26a73",
+    "atividade": "Porcentagem: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ae30e433-0d03-5fd2-89c1-776f913bcaa7",
+    "atividade": "Porcentagem: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ae30e433-0d03-5fd2-89c1-776f913bcaa7",
+    "atividade": "Porcentagem: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ae30e433-0d03-5fd2-89c1-776f913bcaa7",
+    "atividade": "Porcentagem: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ed2506bd-c40f-5c71-b0ed-eacb9e936a0e",
+    "atividade": "Voltar ao valor inicial",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "ed2506bd-c40f-5c71-b0ed-eacb9e936a0e",
+    "atividade": "Voltar ao valor inicial",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e70a3a86-4dd4-50e0-990a-c604e3dfe376",
+    "atividade": "A parte conhecida revela o todo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e70a3a86-4dd4-50e0-990a-c604e3dfe376",
+    "atividade": "A parte conhecida revela o todo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3ce05e00-d696-5fb2-b7b3-d1b98969c884",
+    "atividade": "Quando a base muda",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e71d2b24-a5ff-5c63-9568-db127fdd7ca6",
+    "atividade": "Cada mudança tem uma base",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e71d2b24-a5ff-5c63-9568-db127fdd7ca6",
+    "atividade": "Cada mudança tem uma base",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "29efc863-ae3a-59ee-80c8-de38157b636a",
+    "atividade": "Intermediário · Desafio 05",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "2999b0ee-3a1d-5d15-9221-f4cd2ad9ad48",
+    "atividade": "Intermediário · Desafio 06",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ba32453a-27fd-5e82-96b7-180644e49992",
+    "atividade": "Intermediário · Desafio 07",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ec6d0b82-89c7-52dc-976a-566f3493820f",
+    "atividade": "Intermediário · Desafio 08",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "141239fb-e2ee-5757-b68e-981e600fcfd4",
+    "atividade": "Do desenho à generalização",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3abd24ba-51fb-52ea-9da1-3138ddedadec",
+    "atividade": "O bloco pode repetir a mesma figura",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "3abd24ba-51fb-52ea-9da1-3138ddedadec",
+    "atividade": "O bloco pode repetir a mesma figura",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "648b4691-a362-5329-8861-b6e93d0dede8",
+    "atividade": "Intermediário · Desafio 105",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "daf3be87-0196-5b38-a564-ee8a05f56901",
+    "atividade": "Intermediário · Desafio 106",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "c0fbac25-3cbf-564a-8024-29225c513602",
+    "atividade": "Intermediário · Desafio 107",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "45022672-7c07-5263-83b4-2fbb703be1f4",
+    "atividade": "Intermediário · Desafio 108",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "58c01569-fd4f-521d-b2eb-669a49219e0b",
+    "atividade": "Padrões e generalização: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "58c01569-fd4f-521d-b2eb-669a49219e0b",
+    "atividade": "Padrões e generalização: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "58c01569-fd4f-521d-b2eb-669a49219e0b",
+    "atividade": "Padrões e generalização: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d854aa2b-84c5-5b0a-8ac7-b538c9985629",
+    "atividade": "Padrões e generalização: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d854aa2b-84c5-5b0a-8ac7-b538c9985629",
+    "atividade": "Padrões e generalização: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d854aa2b-84c5-5b0a-8ac7-b538c9985629",
+    "atividade": "Padrões e generalização: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "58ed13f6-ab6e-52fc-b8ca-860030951b51",
+    "atividade": "Posições, regras e termos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "58ed13f6-ab6e-52fc-b8ca-860030951b51",
+    "atividade": "Posições, regras e termos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "59a34fc0-dba8-588c-83c1-a91512dd2bf4",
+    "atividade": "Quadrados, faixas e peças fixas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "59a34fc0-dba8-588c-83c1-a91512dd2bf4",
+    "atividade": "Quadrados, faixas e peças fixas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "2b4bf554-94bc-547d-97b8-9e997a87ffb1",
+    "atividade": "Descubra o número que entrou",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2b4bf554-94bc-547d-97b8-9e997a87ffb1",
+    "atividade": "Descubra o número que entrou",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "7e17c973-19ca-5d53-b1ea-64dfdee3028c",
+    "atividade": "Intermediário · Desafio 89",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "84cb70e5-374a-56a5-8ff9-4ad2f78c9f01",
+    "atividade": "Intermediário · Desafio 90",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "5eb5e40d-7f3a-55ff-87e1-1f5235f52760",
+    "atividade": "Intermediário · Desafio 91",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8a31670b-0d3c-548d-bcae-4ccffd0178db",
+    "atividade": "Intermediário · Desafio 92",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "027edc6a-a8b0-5a5b-ad9f-de5053729a7f",
+    "atividade": "O que sobra ao formar pares",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "5d93a423-df91-5d1a-ad81-21300789e5f3",
+    "atividade": "Paridade e restos: novo encontro 1",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "5d93a423-df91-5d1a-ad81-21300789e5f3",
+    "atividade": "Paridade e restos: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "5d93a423-df91-5d1a-ad81-21300789e5f3",
+    "atividade": "Paridade e restos: novo encontro 1",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "61081386-7cb2-5e31-8fbf-5d4523496ec1",
+    "atividade": "Paridade e restos: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "61081386-7cb2-5e31-8fbf-5d4523496ec1",
+    "atividade": "Paridade e restos: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "61081386-7cb2-5e31-8fbf-5d4523496ec1",
+    "atividade": "Paridade e restos: novo encontro 2",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "844723f6-b9a4-5ebc-9cc5-2def5056cb16",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "844723f6-b9a4-5ebc-9cc5-2def5056cb16",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5cd25cdc-79c6-54c9-a2f9-22f80b65c20d",
+    "atividade": "Intermediário · Desafio 25",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "30896361-80ed-57b2-a68e-aa054ab51919",
+    "atividade": "Intermediário · Desafio 30",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "e98f73f1-72d9-5cba-a7ec-f25dad1f6a31",
+    "atividade": "Intermediário · Desafio 66",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "59f5c153-1708-5cc0-b0e1-34a06c0a2b68",
+    "atividade": "Intermediário · Desafio 80",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fe95e792-fc7c-592d-8e5e-b9f9caa96f5d",
+    "atividade": "Intermediário · Desafio 81",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6b2408fb-6349-5ea5-ae17-602feb0d9ff1",
+    "atividade": "Intermediário · Desafio 82",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4f119d56-47d9-5d26-8b76-5ed83abfd8f8",
+    "atividade": "Intermediário · Desafio 83",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "33a78429-8456-58d9-ba88-e8cc80e149b6",
+    "atividade": "Intermediário · Desafio 26",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "098f295f-ecbb-5a5b-b10b-7820c3f3bfd7",
+    "atividade": "Intermediário · Desafio 27",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "71f418c7-ca7b-524c-955f-3129df2f5729",
+    "atividade": "Intermediário · Desafio 28",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9704d0c5-100e-538e-9d39-aa7372a20b3f",
+    "atividade": "Intermediário · Desafio 29",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "76093f64-3ee6-567a-9ebc-99689edae023",
+    "atividade": "Intermediário · Desafio 35",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "3cf92656-4001-5d37-98b1-013e0b9ac571",
+    "atividade": "Intermediário · Desafio 36",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "bcc3807f-face-5729-9ce3-073ca8254eb6",
+    "atividade": "Intermediário · Desafio 37",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "11e12914-b68d-56b7-af4f-16d3ec5843dd",
+    "atividade": "Intermediário · Desafio 38",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ecd14e90-0ce3-5b1d-b18c-65af19337703",
+    "atividade": "Intermediário · Desafio 39",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "16db5fa8-0d4a-5a48-ace5-72a9ce52137a",
+    "atividade": "Intermediário · Desafio 40",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ef744571-b4ec-5fe4-95e1-206262a791d7",
+    "atividade": "Intermediário · Desafio 41",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "93e8c736-9281-54cd-a598-409062d5f9f4",
+    "atividade": "Intermediário · Desafio 42",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c76c3508-0fcc-59e6-b3f1-5b8d34885ee9",
+    "atividade": "Intermediário · Desafio 97",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8a0b9567-5912-5d18-9cf8-7fa9d383a75a",
+    "atividade": "Intermediário · Desafio 98",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4023d205-8274-5367-9dc1-5d58d2fcc991",
+    "atividade": "Intermediário · Desafio 99",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "babc9697-2710-58cb-afb4-eadd216d9663",
+    "atividade": "Intermediário · Desafio 100",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
+    "atividade": "Pistas e conclusões",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "db0c2238-f4cf-56cd-b39d-1a5edd23df07",
+    "atividade": "Uma exceção entre primos e ímpares",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "db0c2238-f4cf-56cd-b39d-1a5edd23df07",
+    "atividade": "Uma exceção entre primos e ímpares",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a54ea760-0bb4-520e-81a4-675d56d02802",
+    "atividade": "Negar com uma testemunha",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a54ea760-0bb4-520e-81a4-675d56d02802",
+    "atividade": "Negar com uma testemunha",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5823e6a1-b1d3-5d02-8f88-48db804c2af2",
+    "atividade": "Quem vem antes?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "5823e6a1-b1d3-5d02-8f88-48db804c2af2",
+    "atividade": "Quem vem antes?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "8b4e7054-e592-5b6c-9cfe-6861e0a82b2e",
+    "atividade": "Eliminar com uma razão",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "8b4e7054-e592-5b6c-9cfe-6861e0a82b2e",
+    "atividade": "Eliminar com uma razão",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a6846dc2-b2fc-52cf-9326-081bf2bcba95",
+    "atividade": "Intermediário · Desafio 101",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "09b14d0b-c5d5-550b-8a48-a485e47b19d0",
+    "atividade": "Intermediário · Desafio 102",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a6cc2a9d-2e16-5209-ae43-e7a1952e5164",
+    "atividade": "Intermediário · Desafio 103",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f11c6bdc-95ed-56f4-a565-e56421e14976",
+    "atividade": "Intermediário · Desafio 104",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "12917e35-c6b2-5e3d-9cfd-042ed1c0e8a5",
+    "atividade": "Por dentro e pela borda",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "def15dcd-0cd3-5ebc-b4d5-50e042efc78b",
+    "atividade": "Área e perímetro: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "def15dcd-0cd3-5ebc-b4d5-50e042efc78b",
+    "atividade": "Área e perímetro: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "def15dcd-0cd3-5ebc-b4d5-50e042efc78b",
+    "atividade": "Área e perímetro: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4f691176-a29c-51ab-936e-457ea177776e",
+    "atividade": "Dentro e em volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "4f691176-a29c-51ab-936e-457ea177776e",
+    "atividade": "Dentro e em volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "3f051e5a-945d-5e9c-9729-96fc083dbaa4",
+    "atividade": "O lado que ficou escondido",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "3f051e5a-945d-5e9c-9729-96fc083dbaa4",
+    "atividade": "O lado que ficou escondido",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "817fe874-ccd8-50c4-a272-4f757be5034b",
+    "atividade": "Uma unidade para cada medida",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "817fe874-ccd8-50c4-a272-4f757be5034b",
+    "atividade": "Uma unidade para cada medida",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "19c96e39-8a99-5963-9ee0-9012fd5ec18f",
+    "atividade": "Intermediário · Desafio 13",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d67e192e-e965-50ac-b2e4-41b4bb658d85",
+    "atividade": "Intermediário · Desafio 14",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a64b0efa-7e82-5cb2-892c-70ab79321d7b",
+    "atividade": "Intermediário · Desafio 15",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ab7eba29-83a0-5c43-b85d-8c14e26e1b6e",
+    "atividade": "Intermediário · Desafio 16",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "666065c9-f1b3-5fe9-9be6-ae600bfad23d",
+    "atividade": "Intermediário · Desafio 129",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
+    "atividade": "Contorno e cobertura",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
+    "atividade": "Compor e recortar áreas",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "53eac052-d82d-56b0-89c2-0e606ef67ac5",
+    "atividade": "Duas cores, uma condição",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "53eac052-d82d-56b0-89c2-0e606ef67ac5",
+    "atividade": "Duas cores, uma condição",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e06d1828-f658-52b1-9559-687153de9c95",
+    "atividade": "Tirar uma peça muda o contorno?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e06d1828-f658-52b1-9559-687153de9c95",
+    "atividade": "Tirar uma peça muda o contorno?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "890d4ff2-fd99-5599-8b71-51e4d6c51891",
+    "atividade": "Intermediário · Desafio 17",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e9229dab-2240-5333-8831-edb6d8fa4228",
+    "atividade": "Intermediário · Desafio 18",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "80576632-12c1-5df0-8bb1-dca8c4893d15",
+    "atividade": "Intermediário · Desafio 19",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6cf3f417-5903-59c0-b216-4c028ea01dbb",
+    "atividade": "Intermediário · Desafio 20",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e973b78e-62b4-5a7d-981e-1b522f648e8a",
+    "atividade": "Transformar sem deformar",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
+    "atividade": "Refletir sem deformar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "53cf4078-0bca-57d0-b84d-6391d52d3825",
+    "atividade": "Simetria e transformações: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "53cf4078-0bca-57d0-b84d-6391d52d3825",
+    "atividade": "Simetria e transformações: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "53cf4078-0bca-57d0-b84d-6391d52d3825",
+    "atividade": "Simetria e transformações: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "efe45b87-50a8-5f3d-8822-4c3bf68cc1ad",
+    "atividade": "Simetria e transformações: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "efe45b87-50a8-5f3d-8822-4c3bf68cc1ad",
+    "atividade": "Simetria e transformações: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "efe45b87-50a8-5f3d-8822-4c3bf68cc1ad",
+    "atividade": "Simetria e transformações: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e71a2bdf-d3e1-50ac-855c-9fc3c84f6f49",
+    "atividade": "Construir o ponto espelhado",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e71a2bdf-d3e1-50ac-855c-9fc3c84f6f49",
+    "atividade": "Construir o ponto espelhado",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "6e18aec0-bfab-5aff-987d-10fec94a2795",
+    "atividade": "Reflexão no plano",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "6e18aec0-bfab-5aff-987d-10fec94a2795",
+    "atividade": "Reflexão no plano",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "724a24fd-2ed2-5dc3-a32e-4484a0b4bb7b",
+    "atividade": "Um quarto de volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "724a24fd-2ed2-5dc3-a32e-4484a0b4bb7b",
+    "atividade": "Um quarto de volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "405b10e6-119a-5b5a-a571-0775fb4a228c",
+    "atividade": "O eixo realmente divide em espelhos?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "405b10e6-119a-5b5a-a571-0775fb4a228c",
+    "atividade": "O eixo realmente divide em espelhos?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "72c4683a-0f24-53ac-81bb-0bceac616f17",
+    "atividade": "Girar e voltar a coincidir",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "72c4683a-0f24-53ac-81bb-0bceac616f17",
+    "atividade": "Girar e voltar a coincidir",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e572f777-b384-5f8e-b0eb-0babf030d7c3",
+    "atividade": "Intermediário · Desafio 43",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "50010449-8ca3-5625-bb85-bbc9c9d7e1c7",
+    "atividade": "Intermediário · Desafio 44",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "726857b2-8dec-5413-88e1-a7f4de8050ca",
+    "atividade": "Intermediário · Desafio 45",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c85a01df-6f95-5f5a-8b5f-2bebd92d438b",
+    "atividade": "Intermediário · Desafio 46",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "dcbc9da7-7bb0-52a3-a491-9a247212be25",
+    "atividade": "Intermediário · Desafio 47",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d54947e4-4f39-5364-860a-ff032d8faa13",
+    "atividade": "Intermediário · Desafio 48",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f0168139-c1c3-5e9f-a94d-65e5360ec15c",
+    "atividade": "Intermediário · Desafio 49",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f31d3a56-3de2-5015-9191-11ba92995c32",
+    "atividade": "Intermediário · Desafio 50",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "0bf3484b-473e-5986-9dc1-84c622a0a7ab",
+    "atividade": "Intermediário · Desafio 84",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b7366e90-48c7-582c-a0c5-21312419be47",
+    "atividade": "Intermediário · Desafio 85",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "847e1d95-2070-577b-8de3-c18519a67984",
+    "atividade": "Intermediário · Desafio 86",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9fead676-3c78-5b01-9fa5-8d09b61c0dcc",
+    "atividade": "Intermediário · Desafio 87",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "63bf24c6-d684-5a1a-aea3-4e958a0652d7",
+    "atividade": "Intermediário · Desafio 51",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "991da8f8-06e1-50e6-94a3-41f1061aeba0",
+    "atividade": "Intermediário · Desafio 52",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cd5bc4f4-2789-5146-b232-6a1e451b6b11",
+    "atividade": "Intermediário · Desafio 53",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fb3e0808-b3fa-51d4-abc9-ef12298e1ff2",
+    "atividade": "Intermediário · Desafio 54",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "439b278c-2c49-5481-b4a7-b71cb7dc1b5d",
+    "atividade": "Intermediário · Desafio 121",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "843e5b42-f286-5f35-99ed-177160b2c78c",
+    "atividade": "Intermediário · Desafio 122",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "254aa44b-98c0-5fba-9986-0ff90816054f",
+    "atividade": "Intermediário · Desafio 123",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ff037777-2eeb-5cf6-8257-bfeb04a914dd",
+    "atividade": "Intermediário · Desafio 124",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8a4c7442-d799-5569-804d-bdfeef9b1ffd",
+    "atividade": "Intermediário · Desafio 125",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "64c165a5-2144-595d-82b3-ab0b09cbd9f3",
+    "atividade": "Intermediário · Desafio 126",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "326f17f0-bc00-59d0-982b-57a2c55a61d8",
+    "atividade": "Intermediário · Desafio 127",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c294f277-d114-5e6a-948a-bf09ebee592d",
+    "atividade": "Intermediário · Desafio 128",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f6ef7526-0649-5953-a992-a9960fba1f84",
+    "atividade": "Duas escolhas, novos casos",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "48d4612c-0c22-5576-bede-3f6ef40253a9",
+    "atividade": "Probabilidade: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "48d4612c-0c22-5576-bede-3f6ef40253a9",
+    "atividade": "Probabilidade: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "48d4612c-0c22-5576-bede-3f6ef40253a9",
+    "atividade": "Probabilidade: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e2c9aa21-29d1-5aa9-8889-d0b41f4291d5",
+    "atividade": "Mais fichas não é a mesma coisa que mais chance",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e2c9aa21-29d1-5aa9-8889-d0b41f4291d5",
+    "atividade": "Mais fichas não é a mesma coisa que mais chance",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a1d0f7c3-d928-5298-9713-c308affd6bd7",
+    "atividade": "A segunda retirada depende da primeira?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a1d0f7c3-d928-5298-9713-c308affd6bd7",
+    "atividade": "A segunda retirada depende da primeira?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "f9f99fd8-1514-5be4-af8a-86d2d3b5d799",
+    "atividade": "Intermediário · Desafio 62",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "7c9b2059-38c6-563e-a49f-eafd71eed236",
+    "atividade": "Intermediário · Desafio 63",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a7e98352-6e46-53c5-81f0-f8a526651d04",
+    "atividade": "Intermediário · Desafio 64",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "46bbf4e2-7994-5c4a-8ed3-6d0dec3044e5",
+    "atividade": "Intermediário · Desafio 65",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 7,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "6bdd4221-225b-50c7-81f0-133816189cdb",
+    "atividade": "Eventos em sequência",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d57921e0-7d14-5c77-9d11-c7f3c9efec75",
+    "atividade": "Probabilidade: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d57921e0-7d14-5c77-9d11-c7f3c9efec75",
+    "atividade": "Probabilidade: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d57921e0-7d14-5c77-9d11-c7f3c9efec75",
+    "atividade": "Probabilidade: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b575bdbf-4d71-507e-ab52-8db90bd6c725",
+    "atividade": "Contar o que não acontece",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "b575bdbf-4d71-507e-ab52-8db90bd6c725",
+    "atividade": "Contar o que não acontece",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a617c3db-7ebf-5bbd-8587-d7f514823fac",
+    "atividade": "Uma amostra não é uma promessa",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a617c3db-7ebf-5bbd-8587-d7f514823fac",
+    "atividade": "Uma amostra não é uma promessa",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a65fd2cc-f1a2-521a-b521-4188000af17a",
+    "atividade": "Quantidade esperada não é garantia",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a65fd2cc-f1a2-521a-b521-4188000af17a",
+    "atividade": "Quantidade esperada não é garantia",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "0a25928d-b647-52a5-be31-965099849c41",
+    "atividade": "Intermediário · Desafio 68",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "6102f663-ba87-59f2-8527-a5f8e9eef70d",
+    "atividade": "Intermediário · Desafio 69",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c35af66b-cee7-5244-ad99-057cb31f878e",
+    "atividade": "Intermediário · Desafio 70",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "b3632cac-af05-58eb-9ff7-7fc8260605a9",
+    "atividade": "Intermediário · Desafio 71",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "346f9986-deab-54a1-8a23-3abfef32957c",
+    "atividade": "Intermediário · Desafio 72",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e1f32046-880f-5fbc-8d36-731e15239fc7",
+    "atividade": "Intermediário · Desafio 73",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "718cf3c8-b93f-5858-bf77-834ced7b1964",
+    "atividade": "Intermediário · Desafio 74",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "37784dcb-b9a9-58c5-923c-84deacaf22ff",
+    "atividade": "Intermediário · Desafio 75",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9859e2d6-b07b-516d-be87-0799583a1b91",
+    "atividade": "Intermediário · Desafio 76",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "377f60d0-7cd1-5526-8551-b538706db7d0",
+    "atividade": "Intermediário · Desafio 77",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "0381b0b0-37da-59df-8655-abddcd80be20",
+    "atividade": "Intermediário · Desafio 78",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "06b1b668-2d21-564a-b04a-6d7e14f6d5f9",
+    "atividade": "Intermediário · Desafio 79",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "7971945a-d664-5a4c-b6a5-303cb1e4fc75",
+    "atividade": "Intermediário · Desafio 88",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "4a34a2c7-63f2-55d2-a8be-9039a7e8d879",
+    "atividade": "Intermediário · Desafio 113",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "5a439375-1d7b-5faf-a71b-6c3aa808d4eb",
+    "atividade": "Intermediário · Desafio 114",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "2a4f5934-54db-5953-9338-892e5e21f6e7",
+    "atividade": "Intermediário · Desafio 115",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fb287aea-48fa-5690-a22b-f19773a61ffb",
+    "atividade": "Intermediário · Desafio 116",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9e02f730-af85-591b-a419-9c421dfd09b0",
+    "atividade": "Intermediário · Desafio 21",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a2130844-ef60-5b10-97f4-6e2c950c419c",
+    "atividade": "Intermediário · Desafio 22",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "aa390993-5257-5179-8472-3ba5e877de22",
+    "atividade": "Intermediário · Desafio 23",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8276678a-bfc0-5dc9-b032-7278e35e5246",
+    "atividade": "Intermediário · Desafio 24",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fdc1c43a-1636-5259-93f2-6c16c189958a",
+    "atividade": "Intermediário · Desafio 109",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "705c2e47-2852-5f1a-9241-71218485bbdb",
+    "atividade": "Intermediário · Desafio 110",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "1e728019-ce1d-54c5-9f01-c9635981fa2e",
+    "atividade": "Intermediário · Desafio 111",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c53d1768-b432-535a-826f-1d16885baa99",
+    "atividade": "Intermediário · Desafio 112",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "42344332-4829-5c79-a444-0b852defd5f6",
+    "atividade": "Oficina de peças · Intermediário",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "42344332-4829-5c79-a444-0b852defd5f6",
+    "atividade": "Oficina de peças · Intermediário",
+    "etapa": 1,
+    "tipo": "pieces",
+    "transferencia": false
+  },
+  {
+    "id": "42344332-4829-5c79-a444-0b852defd5f6",
+    "atividade": "Oficina de peças · Intermediário",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  }
+]

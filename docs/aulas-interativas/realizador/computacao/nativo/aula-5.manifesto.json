@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-5",
+  "title": "Escolher uma ferramenta",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quanto trabalho a lista dá?\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Sinal interrompido\n\nComparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Uma passagem visita cada linha uma vez. Comparar todos os pares exige uma passagem inteira para cada linha.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a rotina com menos operações para oito linhas e estime a contagem.",
+                "hints": [
+                  "Some uma visita por linha em cada passagem.",
+                  "Duas passagens por oito linhas usam oito mais oito operações."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "historia": "Duas rotinas entregam o mesmo resultado nesta simulação. Uma compara cada linha com todas as linhas, inclusive ela mesma. A outra percorre a lista duas vezes. Vamos observar quatro e depois oito registros. Conte operações, sem transformar essa medida em segundos.",
+                  "titulo": "Quanto trabalho a lista dá?",
+                  "quadro": "Cada comparação ou visita custa 1 operação neste modelo. Compare todas com todas ou faça duas passagens. As duas rotinas já foram verificadas.",
+                  "grupos": [
+                    {
+                      "nome": "Rotina",
+                      "opcoes": ["Todas com todas", "Duas passagens"]
+                    },
+                    {
+                      "nome": "Operações com 8",
+                      "opcoes": ["8", "16", "64"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Ao dobrar de quatro para oito linhas, por quanto se multiplica o custo de todas com todas?",
+                    "opcoes": ["2", "4", "8"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "custo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Comparar cada linha com todas cria uma grade de oito por oito.",
+                  "tente": "Confira a quantidade de vezes que a lista é percorrida.",
+                  "explanation": "Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Cronometre também o trabalho que precisa ser refeito. Uma ferramenta rápida na abertura pode ser lenta na retomada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha a opção que recupera o trabalho e um teste que comprove isso.",
+                "hints": [
+                  "O tempo de abertura é apenas uma parte da tarefa.",
+                  "Provoque a mesma interrupção e conte os campos recuperados."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "historia": "A associação usa uma conexão instável. Uma ferramenta abre mais rápido e perde o preenchimento quando a rede cai. Outra demora um pouco mais e recupera o rascunho. Faça o mesmo teste nas duas e avalie o que importa para terminar o atendimento.",
+                  "titulo": "Sinal interrompido",
+                  "quadro": "X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.",
+                  "grupos": [
+                    {
+                      "nome": "Ferramenta",
+                      "opcoes": ["X", "Y"]
+                    },
+                    {
+                      "nome": "Teste",
+                      "opcoes": ["Interromper e reabrir", "Só medir a abertura"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "retomada",
+                  "planos": [[1, 0]],
+                  "ajuste": "Qual versão guarda um rascunho?",
+                  "tente": "Sem interromper, a recuperação fica sem teste.",
+                  "explanation": "Y recuperou dois campos. A equipe só precisou concluir o último."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quanto trabalho a lista dá?",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Sinal interrompido",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar custos de processamento e testar se uma ferramenta permite retomar uma tarefa interrompida.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

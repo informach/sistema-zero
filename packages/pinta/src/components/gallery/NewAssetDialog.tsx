@@ -9,12 +9,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../core/copy'
 import {
   type AnyTilesetAsset,
+  assetRole,
   assetStyle,
   BACKGROUND_SIZES,
   isTilesetKind,
   normalizeAssetName,
   type PintaAsset,
   type PintaAssetKind,
+  type PintaAssetRole,
   type PintaAssetStyle,
   resolveAssetPalette,
   SPRITE_FRAME_SIZES,
@@ -44,7 +46,7 @@ import { TemplatePicker } from './TemplatePicker'
 /** Primeiro nome livre por sufixo (`heroi` → `heroi-2`) para o passo de nome. */
 function firstFreeName(base: string, taken: ReadonlySet<string>): string {
   if (!taken.has(base)) return base
-  for (let n = 2; n <= 99; n += 1) {
+  for (let n = 2; n <= taken.size + 1; n += 1) {
     const candidate = `${base}-${n}`
     if (!taken.has(candidate)) return candidate
   }
@@ -89,7 +91,14 @@ const STYLE_RING_CLASSES: Record<PintaAssetStyle, string> = {
 }
 
 /** Papel sugerido pela missão de arte do Pensa (a criança ainda escolhe o estilo). */
-export type NewAssetRole = 'sprite' | 'background' | 'tileset' | 'tilemap'
+export type NewAssetRole = PintaAssetRole
+
+const ROLE_NAME_BASE: Record<NewAssetRole, string> = {
+  sprite: 'heroi',
+  background: 'cenario',
+  tileset: 'pecas',
+  tilemap: 'mapa',
+}
 
 const KIND_FOR_ROLE: Record<PintaAssetStyle, Record<NewAssetRole, PintaAssetKind>> = {
   pixel: {
@@ -283,7 +292,7 @@ export function NewAssetDialog({
   creating,
   initialStyle = 'pixel',
   initialRole = null,
-  initialName = '',
+  suggestName = false,
   projectName = null,
   onClose,
   onCreate,
@@ -291,6 +300,7 @@ export function NewAssetDialog({
   onCreateRegionMap,
   nativeWriterVersion = 0,
   onlyTemplates = false,
+  templateStyle = null,
 }: {
   open: boolean
   /** Tilesets existentes de QUALQUER estilo (habilitam o Mapa + seletor). */
@@ -301,8 +311,8 @@ export function NewAssetDialog({
   initialStyle?: PintaAssetStyle
   /** Papel pré-escolhido (missão de arte do Pensa): escolher o estilo PULA o passo de tipo. */
   initialRole?: NewAssetRole | null
-  /** Nome sugerido (a criança pode trocar). */
-  initialName?: string
+  /** No Explorador e nas missões do Pensa, a criança pode começar sem digitar. */
+  suggestName?: boolean
   /** Nome do jogo do Pensa — mostra o selo "Desenho para o jogo: ..." no topo. */
   projectName?: string | null
   onClose: () => void
@@ -324,6 +334,8 @@ export function NewAssetDialog({
    * direto na escolha do modelo, sem o passo técnico de pixel/vetor; voltar dali fecha.
    */
   onlyTemplates?: boolean
+  /** Só os modelos deste estilo (a Faísca, 16/12/2026: só vetor, o editor da faixa). */
+  templateStyle?: PintaAssetStyle | null
 }): JSX.Element | null {
   const [step, setStep] = useState<Step>(onlyTemplates ? 'template' : 'style')
   const [style, setStyle] = useState<PintaAssetStyle>(initialStyle)
@@ -332,7 +344,12 @@ export function NewAssetDialog({
   const [customValues, setCustomValues] = useState<CustomSizeValues>(EMPTY_CUSTOM_VALUES)
   const [tilesetId, setTilesetId] = useState<string>('')
   const [templateId, setTemplateId] = useState<string | null>(null)
-  const [name, setName] = useState(initialName)
+  // Só o nome escrito é persistido entre os passos. Até a primeira edição,
+  // voltar e escolher outro tipo de desenho também troca a sugestão.
+  const [editedName, setName] = useState<string | null>(null)
+  const name =
+    editedName ??
+    (suggestName && kind ? firstFreeName(ROLE_NAME_BASE[assetRole(kind)], takenNames) : '')
 
   // Tamanho personalizado: `sizeKey` fica na sentinela 'custom' e a chave REAL
   // ("300x200"/"96"/"50x40") é derivada dos campos — inválida ⇒ null ⇒ o
@@ -358,7 +375,7 @@ export function NewAssetDialog({
     setCustomValues(EMPTY_CUSTOM_VALUES)
     setTilesetId('')
     setTemplateId(null)
-    setName(initialName)
+    setName(null)
   }
 
   /** Com papel pré-escolhido, escolher o estilo já resolve o tipo → tamanho. */
@@ -480,6 +497,7 @@ export function NewAssetDialog({
       {step === 'template' ? (
         <TemplatePicker
           role={initialRole}
+          style={templateStyle}
           onPick={(template) => {
             setTemplateId(template.id)
             setName(firstFreeName(template.suggestedName, takenNames))

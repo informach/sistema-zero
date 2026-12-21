@@ -7,6 +7,7 @@ import { type ProExample, proAssetExample } from '../../core/proExamples'
 import { pythonProAssetExample } from '../../python/proExamples'
 import { useProjectStore } from '../../state/projectStore'
 import type { AssetsTab } from '../../state/uiStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioPintaLibrary } from '../../studio/pinta-library'
@@ -36,6 +37,8 @@ const PintaImportDialog = lazy(() =>
 const MoldaImportDialog = lazy(() =>
   import('./MoldaImportDialog').then((module) => ({ default: module.MoldaImportDialog })),
 )
+// Do Arquiteto em diante (16/12/2026), a janela única "Trazer materiais" no lugar das duas.
+const TrazerMateriais = lazy(() => import('./trazer/TrazerMateriais'))
 
 /**
  * Os Materiais do jogo no painel do Pro (redesenho de 11/2026): o "Trazer" (abre a janela
@@ -68,6 +71,7 @@ export function ProAssetPaths({
   const pintaLibrary = useStudioPintaLibrary()
   const moldaLibrary = useStudioMoldaLibrary()
   const [library, setLibrary] = useState<'pinta' | 'molda' | null>(null)
+  const arquiteto = useStudioConfig().arquiteto
   // Os ids de antes da importação: o material novo (o que não estava aqui) fica escolhido.
   const before = useRef<Set<string> | null>(null)
   const projectId = useProjectStore((state) => state.project?.id)
@@ -331,7 +335,9 @@ export function ProAssetPaths({
       </div>
       {library ? (
         <Suspense fallback={null}>
-          {library === 'pinta' ? (
+          {arquiteto && language === 'javascript' ? (
+            <TrazerMateriais fonteInicial={library} onClose={() => setLibrary(null)} />
+          ) : library === 'pinta' ? (
             <PintaImportDialog onClose={() => setLibrary(null)} />
           ) : (
             <MoldaImportDialog onClose={() => setLibrary(null)} />

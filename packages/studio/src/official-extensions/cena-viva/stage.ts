@@ -12,6 +12,8 @@ export { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS }
  */
 /** Teto defensivo de personagens em cena (bem acima do que uma criança da faixa usa). */
 export const CENA_MAX_CAST = 12
+/** Teto defensivo dos cenários tirados da fileira (`fora`). */
+export const CENA_MAX_HIDDEN_SCENES = 32
 
 export type CenaStageKind = '2d' | '3d'
 
@@ -39,6 +41,11 @@ export interface CenaStage {
   elenco: CenaCastMember[]
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
+  /**
+   * Os cenários que a criança tirou da fileira do Estúdio (17/12/2026). O motor não lê: viaja na
+   * IR e no código só para a ida e volta pela Ponte não os devolver. Nunca contém o `inicio`.
+   */
+  fora?: string[]
 }
 
 /** Uma casa guardada: a que a criança escolheu, ou a que o Estúdio deu (`auto`). */
@@ -52,6 +59,8 @@ export interface CenaStageData {
   casas: CenaStoredMember[]
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
+  /** Os cenários tirados da fileira (sem o `inicio`, sem repetir); a chave some vazia. */
+  fora?: string[]
 }
 
 export function defaultCenaStageData(): CenaStageData {
@@ -99,7 +108,25 @@ export function normalizeCenaStageData(raw: unknown): CenaStageData {
     })
   }
   const escolhido = isCenaName(record.escolhido) ? record.escolhido : undefined
-  return { palco, inicio, casas, ...(escolhido ? { escolhido } : {}) }
+  const fora = normalizeHiddenScenes(record.fora, inicio)
+  return {
+    palco,
+    inicio,
+    casas,
+    ...(escolhido ? { escolhido } : {}),
+    ...(fora.length > 0 ? { fora } : {}),
+  }
+}
+
+/** Os cenários tirados: nomes válidos, sem repetir, sem o do começo (que sempre está à vista). */
+function normalizeHiddenScenes(raw: unknown, inicio: string): string[] {
+  if (!Array.isArray(raw)) return []
+  const fora: string[] = []
+  for (const item of raw) {
+    if (fora.length >= CENA_MAX_HIDDEN_SCENES) break
+    if (isCenaName(item) && item !== inicio && !fora.includes(item)) fora.push(item)
+  }
+  return fora
 }
 
 /**
@@ -116,6 +143,28 @@ const DEFAULT_CELLS: readonly [number, number][] = [
   [5, 0],
   [0, 0],
 ]
+
+/**
+ * A primeira casa livre para quem entra (a mesma ordem de quem entra sozinho), ou null com o palco
+ * cheio. Determinística: o mesmo palco dá sempre a mesma casa.
+ */
+export function firstFreeCenaCell(
+  taken: ReadonlySet<string> | readonly { coluna: number; linha: number }[],
+): [number, number] | null {
+  const busy =
+    taken instanceof Set
+      ? (taken as ReadonlySet<string>)
+      : new Set(
+          (taken as readonly { coluna: number; linha: number }[]).map(
+            (m) => `${m.coluna},${m.linha}`,
+          ),
+        )
+  for (const cell of DEFAULT_CELLS) if (!busy.has(cell.join(','))) return [cell[0], cell[1]]
+  for (let linha = 0; linha < CENA_ROWS; linha++)
+    for (let coluna = 0; coluna < CENA_COLUMNS; coluna++)
+      if (!busy.has(`${coluna},${linha}`)) return [coluna, linha]
+  return null
+}
 
 /** Os atores que os blocos citam (quem faz, com quem encosta, até quem vai), em ordem. */
 export function actorsReferenced(
@@ -150,16 +199,9 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     .slice(0, CENA_MAX_CAST)
     .map((m) => castMember(m.quem, m.coluna, m.linha, m.auto === true))
   const taken = new Set(elenco.map((m) => `${m.coluna},${m.linha}`))
-  const free = (): [number, number] | null => {
-    for (const cell of DEFAULT_CELLS) if (!taken.has(cell.join(','))) return cell
-    for (let linha = 0; linha < CENA_ROWS; linha++)
-      for (let coluna = 0; coluna < CENA_COLUMNS; coluna++)
-        if (!taken.has(`${coluna},${linha}`)) return [coluna, linha]
-    return null
-  }
   for (const quem of referenced) {
     if (elenco.length >= CENA_MAX_CAST || elenco.some((m) => m.quem === quem)) continue
-    const cell = free()
+    const cell = firstFreeCenaCell(taken)
     if (!cell) break
     taken.add(cell.join(','))
     elenco.push(castMember(quem, cell[0], cell[1], true))
@@ -169,6 +211,7 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     inicio: data.inicio,
     elenco,
     ...(data.escolhido ? { escolhido: data.escolhido } : {}),
+    ...(data.fora?.length ? { fora: [...data.fora] } : {}),
   }
 }
 
@@ -182,6 +225,7 @@ export function cenaStageToData(stage: CenaStage): CenaStageData {
     inicio: stage.inicio,
     casas: stage.elenco,
     escolhido: stage.escolhido,
+    fora: stage.fora,
   })
 }
 

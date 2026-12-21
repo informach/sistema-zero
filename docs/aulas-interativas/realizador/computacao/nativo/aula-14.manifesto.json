@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-14",
+  "title": "Um aviso que pode circular",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Escolher o que entra no aviso\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Corrigir o horário\n\nProduzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Verifique a autorização antes do crédito. Uma licença pode exigir o nome da obra, de quem criou e a origem do material.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um recurso autorizado e indique a autoria correspondente.",
+                "hints": [
+                  "Quais dois materiais têm uma permissão conhecida?",
+                  "Confirme que a ficha descreve a obra escolhida."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "historia": "A associação tem um gráfico próprio, um ícone com licença aberta que exige crédito e uma fotografia de visitantes sem autorização. Antes de montar o aviso, confira se o material pode ser usado e se a identificação corresponde à obra escolhida.",
+                  "titulo": "Escolher o que entra no aviso",
+                  "quadro": "O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.",
+                  "grupos": [
+                    {
+                      "nome": "Recurso",
+                      "opcoes": ["Foto dos visitantes", "Gráfico próprio", "Ícone Banco"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Associação", "Banco, Iara, fonte e CC BY 4.0", "Sem autoria"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "autoria",
+                  "planos": [[1, 0], [2, 1]],
+                  "ajuste": "A fotografia exige autorização antes da publicação.",
+                  "tente": "Uma obra da associação e uma obra externa precisam de créditos diferentes.",
+                  "explanation": "O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma correção precisa alcançar quem recebeu o horário anterior. Confira o que a pessoa consegue entender sem ouvir o áudio.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o aviso no canal de origem e permita consultar a informação sem som.",
+                "hints": [
+                  "Comece pela ata atualizada.",
+                  "Confira se o texto funciona sem áudio e se o destino é o correto."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "historia": "O primeiro aviso dizia que a oficina começaria às nove horas. A ata mais recente confirma dez horas. A atualização deve chegar ao mesmo grupo, com fonte e data. Quem não ouve uma mensagem de voz também precisa receber o conteúdo completo.",
+                  "titulo": "Corrigir o horário",
+                  "quadro": "A ata de hoje confirma 10 h. A versão anterior, de 9 h, foi enviada ao grupo de inscritos. A autorização cobre apenas esse grupo.",
+                  "grupos": [
+                    {
+                      "nome": "Horário",
+                      "opcoes": ["9 h", "10 h"]
+                    },
+                    {
+                      "nome": "Formato",
+                      "opcoes": ["Voz e texto com fonte e data", "Só voz"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Rede aberta", "Grupo original"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "boletim",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O primeiro horário foi substituído na ata.",
+                  "tente": "A informação precisa estar acessível sem som e chegar ao público original.",
+                  "explanation": "O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Escolher o que entra no aviso",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Corrigir o horário",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Produzir um aviso acessível, creditar recursos autorizados e comunicar uma correção.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

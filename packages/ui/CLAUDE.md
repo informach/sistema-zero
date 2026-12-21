@@ -1,5 +1,52 @@
 # CLAUDE.md — @sistemazero/ui
 
+## `EditorFrameNav`: só a seta e o menu (18/12/2026)
+
+`editor-frame.tsx` exporta `EditorFrameNav({frame, back})`: o cabeçalho azul-marinho
+(`.sz-ed-top--nav`) só com a seta (`FrameBack`) e o `ToolSwitcher`, sem título nem ações. O Família
+o põe por cima do Pinta, do Molda e do Estúdio originais; o `EditorFrameHeader` completo segue no
+Pensa.
+
+## `faixa-faisca.css`: as primitivas da Faísca (18/12/2026)
+
+`./faixa-faisca.css` (`src/styles/faixa-faisca.css`): `fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`
+(`--g`, `--amarelo`, `--branco`), `fx-ouvir`, `fx-carta` e a espera (`fx-espera`, `fx-pontos`), com
+os MESMOS nomes e regras que estavam no `faisca.css` do Kids, para a galeria do Estúdio da Faísca
+(pacote) usar as peças das páginas. Quem usa importa este arquivo antes do `faisca.css` do Kids e
+do `studio.css` (o Kids e o playground do Estúdio). Mudou aqui, muda nas páginas da Faísca também.
+
+
+## A moldura dos editores do Família: `editor-frame` (17/12/2026, Pensa do Família, lote D)
+
+`src/components/ui/editor-frame.tsx` (`@sistemazero/ui/editor-frame`) é a moldura comum do Pensa,
+Pinta, Molda e Estúdio na conta adulta do Família (canvas "Pensa do Família · proposta"). Só dados
+entram nela: o host não passa ReactNode pelo contrato do chrome.
+- **Tipos:** `EditorFrameToolKey` (`pensa|pinta|molda|estudio`), `EditorFrameTool` (`nome`,
+  `descricao`, `href`, `colecao`, `acao: {nome, icone: 'plano'|'olho'|'jogar'}`), `EditorFrameInfo`
+  (`tool`, `tools`, `onNavigate?`), `EditorFrameSave` (`state`: `saved|saving|pending|failed|local`,
+  e o texto em palavras).
+- **Peças:** `EditorFrameHeader` (faixa marinho: Voltar, o menu do host, o ladrilho e o nome da
+  ferramenta com a seta que abre "Ferramentas do Família" (`role="menu"`, setas, Home/End, Esc, Tab
+  fecha, clique fora fecha, "O que está aberto fica guardado."), o título com o lápis "Mudar o
+  nome" (Enter ou sair do campo grava, Esc desiste, 120 letras), o selo de salvar, o botão da
+  coleção (Meus desenhos, Meus modelos, Meus jogos) e as Preferências); `EditorFrameBar` (barra
+  branca `role="group"`, os comandos do editor em `__main` e Desfazer/Refazer em `__end`);
+  `EditorFrameFooter` (vistas e zoom à esquerda, a ação principal à direita, `.sz-ed-go`; troca
+  de texto e ícone por `actionLabel`/`actionIcon`, e `actionHint` escreve por que a ação está
+  desligada, `.sz-ed-hint`, ligado ao botão por `aria-describedby`);
+  `EditorFrameSep`, `EditorFrameIcon`, `EditorFrameTile` e `frameTool`.
+- **CSS:** o bloco "A MOLDURA DOS EDITORES DO FAMÍLIA" de `tool-chrome.css`, DENTRO da única
+  `@layer components`. Os `--sz-ed-*` leem os papéis `--sz-familia-*` com reserva literal; a cor de
+  cada ferramenta vem de `[data-sz-ed-tool=pensa|pinta|molda|estudio]` (Pensa #D97A00 com o ladrilho
+  #FFBB32, Pinta #6B3FD1, Molda #0E7C86, Estúdio #1B5CF3). Foco: contorno branco no marinho e na cor
+  da ação no branco; alvos de 44 px. Abaixo de 768 px os nomes são RECORTADOS (nunca
+  `display: none`: o botão perderia o nome) e o botão da coleção fica só com o ícone; abaixo de
+  480 px a ação principal ocupa a linha.
+- **Quem usa:** o Família pelo `HostChrome.frame` do member-shell (CLAUDE.md de lá). Sem `frame`, os
+  editores ficam como eram: o Kids e as aulas não mudam.
+- Teste: `tests/editor-frame.test.tsx` (marcação e o contrato do CSS: só seletores `sz-ed-` no bloco,
+  as cores das quatro ferramentas, nada de `display:none` nos nomes).
+
 ## Marca por área: Família, Kids e Escola (03/12/2026)
 
 - **`assets/marca/`** guarda a cópia canônica dos 21 SVGs oficiais: para cada área, horizontal e

@@ -25,8 +25,12 @@ import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import {
   accountDeletionFences,
+  activityAssessmentGrades,
+  activityAssessmentPlans,
   activityGuardianDemoRevisions,
   activityGuardianDemos,
+  adultCourseHomeIdeas,
+  adultCourseNextSteps,
   adultJourneyGrants,
   adultJourneyReached,
   adultProfiles,
@@ -47,6 +51,7 @@ import {
   entitlements,
   galleryCopyAttempts,
   gamificationProfiles,
+  guardianCreationDrops,
   kidsJourneyEarned,
   kidsJourneyPreparationOwners,
   leagueMembership,
@@ -96,6 +101,7 @@ import {
   studioBlockGrants,
   studioBuilderJobs,
   studioBuilderProjectDeletions,
+  studioGameMarks,
   studioLessonBindings,
   studioSealedHeads,
   studioSealedObjects,
@@ -460,6 +466,37 @@ export class DrizzleUserDataPurgeRepository
       await tx
         .delete(lessonLearnerInvestigations)
         .where(inArray(lessonLearnerInvestigations.profileId, userIds))
+      // Os arquivos que o responsável mandou para a criança (a linha; o arquivo sai com
+      // `creations/<perfil>/`) e os que esta conta mandou como responsável.
+      await tx
+        .delete(guardianCreationDrops)
+        .where(
+          or(
+            inArray(guardianCreationDrops.profileId, userIds),
+            eq(guardianCreationDrops.createdBy, accountId),
+          ),
+        )
+      // As marcas dos jogos do Estúdio das crianças da conta e os nomes novos que esta conta pediu
+      // como responsável (o nome é autoria do adulto).
+      await tx
+        .delete(studioGameMarks)
+        .where(
+          or(inArray(studioGameMarks.profileId, userIds), eq(studioGameMarks.createdBy, accountId)),
+        )
+      // A nota do item c da 2ª fase da OBMEP: a das crianças da conta e a que esta conta deu como
+      // responsável (a nota é autoria do adulto).
+      await tx
+        .delete(activityAssessmentGrades)
+        .where(
+          or(
+            inArray(activityAssessmentGrades.profileId, userIds),
+            eq(activityAssessmentGrades.gradedBy, accountId),
+          ),
+        )
+      // O plano da prova do Arquiteto das crianças da conta (a FK também o levaria com a tentativa).
+      await tx
+        .delete(activityAssessmentPlans)
+        .where(inArray(activityAssessmentPlans.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)
@@ -588,6 +625,10 @@ export class DrizzleUserDataPurgeRepository
             eq(learningSavedCourses.subjectId, accountId),
           ),
         )
+      // O próximo passo do adulto (Realizador, 12/12/2026): a frase de retomada de cada curso.
+      await tx.delete(adultCourseNextSteps).where(eq(adultCourseNextSteps.accountId, accountId))
+      // A ideia para casa de cada curso (Mesa da família, lote 4, 16/12/2026).
+      await tx.delete(adultCourseHomeIdeas).where(eq(adultCourseHomeIdeas.accountId, accountId))
       // "Experimentar como adulto": a demonstração é só desta conta (as revisões antes, pela FK).
       await eraseActivityDemoLedgersOn(tx, accountId, privateBudget)
       const demoIds = tx

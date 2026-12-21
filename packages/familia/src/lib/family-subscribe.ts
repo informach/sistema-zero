@@ -349,7 +349,19 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
  * O que o pedido compra: o pacote (`/conta/assinar`), uma biblioteca avulsa (`/conta/biblioteca`)
  * ou o ingresso de uma oficina (`/conta/oficina`).
  */
-export type OrderKind = 'subscription' | 'library' | 'workshop' | 'workshop-group'
+export type OrderKind = 'subscription' | 'library' | 'workshop' | 'workshop-group' | 'extra'
+
+/** A criança extra depois de assinar (Mesa da família, lote 6: Compras › Crianças extras). */
+const EXTRA_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
+  activating: {
+    title: 'Pagamento confirmado',
+    text: 'Estamos incluindo a criança extra na assinatura da família. Pode deixar esta tela aberta.',
+  },
+  done: {
+    title: 'Criança extra incluída',
+    text: 'Tudo certo. Já dá para cadastrar a criança em Minha família.',
+  },
+}
 
 const WORKSHOP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
   activating: {
@@ -400,7 +412,9 @@ export function phaseCopy(kind: OrderKind, phase: OrderPhase): { title: string; 
         ? WORKSHOP_PHASE_COPY[phase]
         : kind === 'workshop-group'
           ? WORKSHOP_GROUP_PHASE_COPY[phase]
-          : undefined
+          : kind === 'extra'
+            ? EXTRA_PHASE_COPY[phase]
+            : undefined
   return own ?? PHASE_COPY[phase]
 }
 

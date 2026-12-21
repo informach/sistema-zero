@@ -1,0 +1,126 @@
+{
+  "version": 5,
+  "courseSlug": "pensar-tambem-se-treina",
+  "lessonSlug": "pensar-tambem-se-treina-aula-4",
+  "title": "Resolver o que nunca viu e persistir",
+  "blocks": [
+    {
+      "key": "video-a4-nunca-viu",
+      "plannedVideo": "Título: \"Não aprendi isso\"\n\nConferir a solução contando cabeças e patas."
+    },
+    {
+      "key": "video-a4-testar",
+      "plannedVideo": "Título: Testar e corrigir\n\nPrever o segundo ponto do placar e testar uma mudança por vez."
+    },
+    {
+      "key": "video-a4-persistir",
+      "plannedVideo": "Título: Persistir sem se diminuir\n\nCombinar como oferecer ajuda e quando retomar um problema."
+    },
+    {
+      "key": "atividade-a4",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para fazer em casa\n\n**Uma pista de cada vez**\n\nEm um cercado há só galinhas e vacas. São seis cabeças e dezesseis patas. Quantas vacas há? Tentem com seis tampinhas e palitos. Parem antes do cansaço.\n\n- Comece com uma pergunta. “O que já sabemos?”\n- Se faltar um caminho, mostre como colocar duas patas no primeiro bicho. Façam o próximo juntos e devolva a vez.\n- Se for demais, use três bichos e oito patas ou combine uma pausa.\n\n**Para conferir depois**\n\nSeis galinhas teriam doze patas. Faltam quatro. Duas trocas acrescentam dois pares. Duas vacas e quatro galinhas dão seis cabeças e dezesseis patas. Na versão menor, uma vaca e duas galinhas dão três cabeças e oito patas. Qual ajuda vale repetir?"
+      }
+    },
+    {
+      "key": "adaptar-a4",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Outras idades, outras escolhas\n\n**Com os menores**\n\nUse duas galinhas e uma vaca de brinquedo. Monte os pares de patas com a criança e conte até oito.\n\n**Com adolescentes mais velhos**\n\nUma prova vale o dobro da outra. Com notas 6 e 9, qual é a média se a segunda pesa mais? Represente as três parcelas. A média de 6, 9 e 9 é 8. Se a primeira pesar mais, a média será 7. O que mudou?"
+      }
+    },
+    {
+      "key": "quiz-a4",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "q1",
+            "prompt": "A criança ainda não sabe representar as cabeças. Que ajuda oferece um começo?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Modelar a primeira com uma tampa e convidar a fazer a seguinte."
+              },
+              {
+                "id": "b",
+                "label": "Repetir a pergunta até que ela acerte."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "Uma demonstração breve pode permitir a próxima tentativa."
+          },
+          {
+            "id": "q2",
+            "prompt": "O placar foi de zero a um. Como saber se soma um ponto a cada coleta?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Recomeçar e pegar só a primeira moeda."
+              },
+              {
+                "id": "b",
+                "label": "Pegar uma segunda moeda na mesma partida e prever dois pontos."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Se o programa só escreve 1, a segunda coleta revela a falha."
+          }
+        ]
+      }
+    },
+    {
+      "key": "resumo-a4",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "## Para consultar\n\n- Desenhe o que sabe e confira todas as pistas.\n- Mude uma coisa de cada vez e preveja o que deve acontecer.\n- Mostre um passo se necessário. Persistir pode incluir uma pausa e um pedido de ajuda."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "nunca-viu",
+      "title": "\"Não aprendi isso\"",
+      "objective": "Conferir a solução contando cabeças e patas.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-nunca-viu"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-nunca-viu"]
+      }
+    },
+    {
+      "key": "testar",
+      "title": "Testar e corrigir",
+      "objective": "Prever o segundo ponto do placar e testar uma mudança por vez.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-testar"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-testar"]
+      }
+    },
+    {
+      "key": "persistir",
+      "title": "Persistir sem se diminuir",
+      "objective": "Combinar como oferecer ajuda e quando retomar um problema.",
+      "intent": "explanation",
+      "blockKeys": ["video-a4-persistir", "atividade-a4", "adaptar-a4", "quiz-a4", "resumo-a4"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-a4-persistir"]
+      }
+    }
+  ]
+}

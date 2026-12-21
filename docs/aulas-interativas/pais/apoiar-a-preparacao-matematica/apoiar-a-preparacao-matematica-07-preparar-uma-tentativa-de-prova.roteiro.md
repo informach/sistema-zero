@@ -46,14 +46,24 @@
 [engaging, energetic, conversational voice] Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos. Confira sua proposta por este critério: Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Interpretar o que a criança já mostrou e escolher uma intervenção que preserve sua autonomia.
 
-**Referência para quem acompanha:** Diferencia prática apoiada de avaliação independente e não transfere regras de uma olimpíada para outra.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Prepare uma lista com nível, formato, materiais, regras e apoios formalmente previstos.
+Na véspera de uma prova, família e criança querem revisar o combinado. O que fazer primeiro?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Os horários e materiais permitidos são publicados pela organização, e a criança já praticou questões.
+
+**Resposta e devolutiva.** Conferir as regras oficiais e combinar a logística. Conhecer horário, materiais e deslocamento libera atenção para resolver a prova.
+
+### Aplique em outro caso
+
+A criança encontra uma questão difícil durante um ensaio com tempo. Que estratégia vale ensaiar?
+
+**Apoio.** Ela tem outras questões disponíveis e pode voltar dentro do tempo previsto.
+
+**Resposta e devolutiva.** Marcar a questão, avançar e reservar tempo para voltar. Gerenciar o tempo faz parte da tentativa e permite voltar com mais informação.

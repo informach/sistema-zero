@@ -4,7 +4,11 @@ import type {
   CreatorPedagogicalPresentation,
   CreatorPresentationResolution,
 } from '@sistemazero/core/creator-tools'
-import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import {
+  creatorBandArquitetoMais,
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+} from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -12,6 +16,7 @@ import type {
   StudioHandle,
   StudioMoldaLibraryAdapter,
   StudioMultiplayerOnline,
+  StudioPensaIdea,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -33,7 +38,7 @@ import { useFocusMode } from './focus-mode'
 import { openCreationInMolda, openDrawingInPinta } from './open-creation-tab'
 import { useStudioActivity } from './use-studio-activity'
 
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof import('./studio-gallery')
 // "Editar no Pinta/Molda": aba nova já na criação (ver `open-creation-tab.ts`).
 type EditorState =
   | { status: 'loading' }
@@ -54,6 +59,7 @@ export function StudioFullEditor({
   tier,
   extensionPresentation,
   pedagogicalPresentation,
+  creatorBand = null,
   presentationControls,
   showExamples,
   multiplayerLab,
@@ -61,6 +67,7 @@ export function StudioFullEditor({
   recordedSpeechAllowed = false,
   professional,
   taskSession,
+  pensaIdea,
   pintaLibrary,
   moldaLibrary,
   teamLibrary,
@@ -78,6 +85,11 @@ export function StudioFullEditor({
   theme: 'light' | 'dark'
   tier: StudioTier
   pedagogicalPresentation?: CreatorPedagogicalPresentation
+  /**
+   * A faixa de quem cria. Na Realizador não há apresentação (o Estúdio original), mas a janela
+   * "Trazer materiais" (13+, decisão de 16/12/2026) e o resumo dos testes seguem pela faixa.
+   */
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   extensionPresentation?: Pick<
     CreatorPresentationResolution,
@@ -91,6 +103,8 @@ export function StudioFullEditor({
   recordedSpeechAllowed?: boolean
   professional: boolean
   taskSession: StudioTaskSession | undefined
+  /** A faixa "Minha ideia" do Pensa Faísca (o projeto aberto por "Fazer no Estúdio"). */
+  pensaIdea?: StudioPensaIdea
   pintaLibrary: StudioPintaLibraryAdapter | undefined
   moldaLibrary: StudioMoldaLibraryAdapter | undefined
   /**
@@ -108,7 +122,7 @@ export function StudioFullEditor({
   const reportTests = studentTestRunReporter({
     kind: 'free',
     viewerId,
-    band: pedagogicalPresentation?.band ?? null,
+    band: pedagogicalPresentation?.band ?? creatorBand,
   })
   const adapter = useMemo(() => mod.createLocalPersistenceAdapter(), [mod])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
@@ -346,6 +360,7 @@ export function StudioFullEditor({
               // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
               construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
               inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
+              arquiteto: creatorBandArquitetoMais(pedagogicalPresentation?.band ?? creatorBand),
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}
@@ -361,6 +376,7 @@ export function StudioFullEditor({
             multiplayerOnline={multiplayerOnline}
             recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
+            {...(pensaIdea ? { pensaIdea } : {})}
           />
         )}
       </div>

@@ -13,7 +13,7 @@
  */
 
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
+import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { colorNameFor } from '../../../core/colorName'
 import { COPY } from '../../../core/copy'
@@ -43,7 +43,7 @@ import {
 } from '../../../vector/gradient'
 import { gridSpacingFor, snapPoint, snapValue } from '../../../vector/grid'
 import { clampGuidePos, type GuideAxis, type StageGuide } from '../../../vector/guides'
-import { hitMovableShapeAt, shapeHitAt } from '../../../vector/hitTest'
+import { hitMovableShapeAt, isClosedShape, shapeHitAt } from '../../../vector/hitTest'
 import {
   clearImageSampleCache,
   type ImageSample,
@@ -236,6 +236,9 @@ type Gesture =
       base: PintaAsset
     }
   | { kind: 'pan'; pointerId: number; startClient: Vec2; startScroll: Vec2 }
+  // A Borracha da Faísca: passar o dedo apaga cada forma tocada no caminho. As formas saem sem
+  // desfazer a cada passo e o solto fecha UMA entrada de desfazer sobre a `base`.
+  | { kind: 'erase'; pointerId: number; base: PintaAsset }
   // Mover uma GUIA (só com a Selecionar): posição de partida + delta em px de TELA, como
   // mover forma. Sem undo: guia não é edição do desenho (vive na sessão).
   | {
@@ -262,6 +265,8 @@ interface StagePointer {
   altKey: boolean
   ctrlKey: boolean
   metaKey: boolean
+  /** `mouse`, `touch` ou `pen` (o ímã de 45° do Construtor só vale com o mouse). */
+  pointerType?: string
 }
 
 /** Um laço mais fino que isto, em px de TELA, é toque parado (limpa), não laço. */
@@ -312,8 +317,41 @@ const HANDLES: Array<{ id: ResizeHandleId; fx: number; fy: number }> = [
   { id: 'w', fx: 0, fy: 0.5 },
 ]
 
-export function VectorStage(): JSX.Element {
-  const [paper, setPaper] = useState<VectorPaper>('transparent')
+export function VectorStage({
+  layout = 'default',
+  behind = null,
+  overlay = null,
+  rotationSnap = 0,
+  baldePinta = 'fundo',
+  onlyGroup = null,
+}: {
+  /**
+   * `faisca` (16/12/2026, o editor da Faísca e, desde 17/12, o do Explorador): sem réguas, sem a
+   * escolha do fundo (a folha é sempre branca), sem a barra flutuante da seleção (a carta do
+   * Mexer é quem muda) e o desenho sempre inteiro à vista, ao abrir e quando a tela muda de
+   * tamanho.
+   */
+  layout?: 'default' | 'faisca'
+  /**
+   * O Construtor (17/12/2026): o que fica ATRÁS do desenho, só de vista (o "Ver no cenário"), em
+   * unidades do desenho. Nunca entra no documento nem nas exportações e não recebe o ponteiro.
+   */
+  behind?: ReactNode
+  /** O Construtor: o que fica NA FRENTE, só de vista (o original tracejado, o personagem). */
+  overlay?: ReactNode
+  /**
+   * O Construtor: a alça de girar para a cada `rotationSnap` graus, só com o MOUSE (o dedo e a
+   * caneta seguem livres). `0` = livre (as outras faixas).
+   */
+  rotationSnap?: number
+  /** O Construtor: o Balde pinta o fundo da forma (o de sempre) ou o contorno dela. */
+  baldePinta?: 'fundo' | 'contorno'
+  /** O Construtor: a Borracha e o Balde só alcançam as formas deste grupo (a camada escolhida). */
+  onlyGroup?: string | null
+} = {}): JSX.Element {
+  const faiscaLayout = layout === 'faisca'
+  const [paperChoice, setPaper] = useState<VectorPaper>('transparent')
+  const paper: VectorPaper = faiscaLayout ? 'white' : paperChoice
   const { editor, session } = useEditorStores()
   const { showToast } = useToast()
   const {
@@ -365,6 +403,7 @@ export function VectorStage(): JSX.Element {
     endMaskEdit,
     releaseMaskSelected,
     centerSelectionPivot,
+    zoomToFit,
   } = useVectorEditor()
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
@@ -373,7 +412,9 @@ export function VectorStage(): JSX.Element {
   const showRulers = useSession((state) => state.showRulers)
   // Na Faísca o palco não mostra réguas (proposta visual de 11/12/2026): números de posição
   // não são do repertório da faixa. Elas continuam valendo nas outras faixas.
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  const band = useCreatorPresentation()?.band
+  const faisca = band === 'faisca' || faiscaLayout
+  const interior = !faiscaLayout ? 'ignore' : band === 'faisca' ? 'topmost' : 'fallback'
   const guides = useSession((state) => state.guides)
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
@@ -498,6 +539,20 @@ export function VectorStage(): JSX.Element {
   useLayoutEffect(() => {
     if (!maskEditId && gestureRef.current?.kind === 'move') endGestureRef.current()
   }, [maskEditId])
+
+  // Faísca: o desenho inteiro à vista ao abrir e sempre que o palco muda de tamanho (girar o
+  // tablet, abrir a barra do navegador). Sem `ResizeObserver` (happy-dom), só ao abrir.
+  const zoomToFitRef = useRef(zoomToFit)
+  zoomToFitRef.current = zoomToFit
+  useLayoutEffect(() => {
+    if (!faiscaLayout) return
+    zoomToFitRef.current()
+    const stage = stageRef.current
+    if (!stage || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => zoomToFitRef.current())
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [faiscaLayout, stageRef])
 
   // Trocar de ferramenta descarta os pontos pendentes da Caneta.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a dep é o GATILHO (trocou de ferramenta), não leitura
@@ -944,6 +999,24 @@ export function VectorStage(): JSX.Element {
     return toolToastFor(sample)
   }
 
+  /** A Borracha: tira a forma de cima sob o ponto, sem desfazer próprio (o gesto fecha um). */
+  /** As formas que a Borracha e o Balde alcançam (no Construtor, só as da camada escolhida). */
+  function reachableShapes(): VectorShape[] {
+    const shapes = currentShapes()
+    return onlyGroup ? shapes.filter((shape) => shape.groupId === onlyGroup) : shapes
+  }
+
+  function eraseAt(at: Vec2): void {
+    const reach = Math.max(6 / zoom, (style.stroke?.width ?? 0) / 2)
+    const hit = hitMovableShapeAt(reachableShapes(), at, reach)
+    if (!hit) return
+    commitShapes(
+      currentShapes().filter((shape) => shape.id !== hit.id),
+      false,
+    )
+    setSelectedIds((current) => current.filter((id) => id !== hit.id))
+  }
+
   function handleCanvasPointerDown(event: PointerEvent<SVGSVGElement>): void {
     if (gradientAdjustShapeId) return
     if (!event.isPrimary || gestureStillActive()) return
@@ -992,25 +1065,37 @@ export function VectorStage(): JSX.Element {
       // Borracha e Balde do vetor agem na forma TOCADA (a de cima, com a folga do toque). A forma
       // trancada ou escondida não é alcançada (`hitMovableShapeAt`), e o `commitShapes` é o
       // mesmo das outras mudanças: um passo de desfazer por toque.
-      const hit = hitMovableShapeAt(currentShapes(), at, 6 / zoom)
-      if (!hit) return
       if (tool === 'eraser') {
-        commitShapes(currentShapes().filter((shape) => shape.id !== hit.id))
-        setSelectedIds(selectedIds.filter((id) => id !== hit.id))
+        // Passar o dedo apaga (16/12/2026, "Passe o dedo para apagar."): o gesto abre aqui e
+        // cada forma tocada no caminho sai; o solto fecha UM desfazer. A grossura escolhida é o
+        // alcance da borracha.
+        beginGesture({ kind: 'erase', pointerId: event.pointerId, base: editor.getState().asset })
+        eraseAt(at)
         return
       }
+      const hit = hitMovableShapeAt(reachableShapes(), at, 6 / zoom, interior)
+      if (!hit) return
       const color = typeof style.fill === 'string' ? style.fill : null
       // A figura (imagem importada) não tem tinta para trocar.
       if (!color || color === 'none' || hit.type === 'image') return
+      // Nas faixas, a forma fechada sem cor ganha o miolo (tocada no meio ou no fio); o traço do
+      // pincel e a linha seguem pintando o fio.
+      const encheMiolo = faiscaLayout && hit.fill === 'none' && isClosedShape(hit)
       commitShapes(
-        currentShapes().map((shape) =>
-          shape.id !== hit.id
-            ? shape
-            : // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
-              shape.fill === 'none' && shape.stroke
-              ? { ...shape, stroke: { ...shape.stroke, color } }
-              : { ...shape, fill: color },
-        ),
+        currentShapes().map((shape) => {
+          if (shape.id !== hit.id) return shape
+          // O Balde do Construtor no "O contorno": pinta o fio (e cria um, se não havia).
+          if (baldePinta === 'contorno')
+            return {
+              ...shape,
+              stroke: { ...(shape.stroke ?? { width: style.stroke?.width ?? 2 }), color },
+            } as VectorShape
+          if (encheMiolo) return { ...shape, fill: color } as VectorShape
+          // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
+          return shape.fill === 'none' && shape.stroke
+            ? { ...shape, stroke: { ...shape.stroke, color } }
+            : { ...shape, fill: color }
+        }),
       )
       rememberColor(color)
       return
@@ -1022,7 +1107,7 @@ export function VectorStage(): JSX.Element {
       // traço, de um círculo sem cor ou de uma polilinha abre o laço, e a
       // trancada nunca bloqueia a forma livre embaixo dela. Folga pequena (4px):
       // grande demais e o laço que começa PERTO de uma forma viraria mover.
-      const hit = hitMovableShapeAt(currentShapes(), at, 4 / zoom)
+      const hit = hitMovableShapeAt(currentShapes(), at, 4 / zoom, interior)
       if (hit) {
         startMoveGesture(hit, event, at)
         return
@@ -1458,6 +1543,11 @@ export function VectorStage(): JSX.Element {
 
     const at = svgPoint(event)
 
+    if (gesture.kind === 'erase') {
+      eraseAt(at)
+      return
+    }
+
     if (gesture.kind === 'marquee') {
       setMarquee({
         x: Math.min(gesture.start.x, at.x),
@@ -1589,7 +1679,12 @@ export function VectorStage(): JSX.Element {
       const angle = Math.atan2(point.y - gesture.center.y, point.x - gesture.center.x)
       // Delta TOTAL sobre a base (nunca acumulado): mesma régua do mover e do
       // redimensionar, e é o que mantém o arredondamento honesto.
-      const degrees = ((angle - gesture.startAngle) * 180) / Math.PI
+      const livre = ((angle - gesture.startAngle) * 180) / Math.PI
+      // O Construtor: com o mouse, a alça para a cada ⅛ de volta (45°); o dedo segue livre.
+      const degrees =
+        rotationSnap > 0 && event.pointerType === 'mouse'
+          ? Math.round(livre / rotationSnap) * rotationSnap
+          : livre
       // Mesma régua do mover: giro zero com nada pintado é ficar como está.
       if (degrees === 0 && editor.getState().asset === gesture.base) return
       const rotated = new Map(
@@ -1880,7 +1975,7 @@ export function VectorStage(): JSX.Element {
 
   return (
     <div className="pin-stage relative flex min-h-0 min-w-0 flex-1 flex-col">
-      <VectorPaperPicker value={paper} onChange={setPaper} />
+      {faiscaLayout ? null : <VectorPaperPicker value={paper} onChange={setPaper} />}
       {/* As réguas (em cima e à esquerda) embrulham a CÉLULA do palco: as barras flutuantes
           abaixo são absolutas em relação a ela, então nascem abaixo da régua de cima. Na tela
           estreita não há régua: cada px vertical conta e a tira de 24 px é pouco para o dedo. */}
@@ -1974,6 +2069,7 @@ export function VectorStage(): JSX.Element {
         {tool !== 'reshape' &&
         selected.length > 0 &&
         !wide &&
+        !faiscaLayout &&
         !colorPick &&
         !gradientAdjustShapeId &&
         !maskEditId ? (
@@ -2091,9 +2187,15 @@ export function VectorStage(): JSX.Element {
               <SceneDefs shapes={doc.shapes} />
               {onionShapes ? <SceneDefs shapes={onionShapes} idPrefix="onion-" /> : null}
               {preview ? <GradientDefs shapes={[preview]} /> : null}
-              {/* Onion skin: o quadro ANTERIOR, apagadinho e sem eventos. */}
+              {behind ? (
+                <g pointerEvents="none" data-pin-vista="atras">
+                  {behind}
+                </g>
+              ) : null}
+              {/* Onion skin: o quadro ANTERIOR, apagadinho e sem eventos. Na tela da faixa é o
+                  "Papel de seda" do Explorador, com os 28% do canvas. */}
               {onionShapes ? (
-                <g opacity={0.3} pointerEvents="none">
+                <g opacity={faiscaLayout ? 0.28 : 0.3} pointerEvents="none" data-pin-onion="">
                   {onionScene.painted.map((shape) => (
                     <ShapeElement
                       key={`onion-${shape.id}`}
@@ -2125,6 +2227,11 @@ export function VectorStage(): JSX.Element {
                 </g>
               ) : null}
               {preview ? <ShapeElement shape={preview} /> : null}
+              {overlay ? (
+                <g pointerEvents="none" data-pin-vista="frente">
+                  {overlay}
+                </g>
+              ) : null}
 
               {/* Prévia da CANETA: contorno elástico até o cursor + os pontos já
                 marcados (o 1º maior = o alvo de fechar). O estilo de verdade

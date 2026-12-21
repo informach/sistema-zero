@@ -1,6 +1,6 @@
 # Produção do curso • Faísca
 
-Formato aprovado na conversa: teórico, no estilo dos cursos dos pais; prática curta apenas quando acrescenta compreensão. Curso primeiro na trilha; bibliotecas básica, intermediária e avançada depois; simulado ao final quando elegível.
+Cada aula tem dois vídeos curtos e uma prática obrigatória com dois momentos. A biblioteca básica, a intermediária e a avançada continuam disponíveis para aprofundar o percurso.
 
 **Ponto de partida:** Participar por fala, gesto, apontar, desenho ou comunicação assistida. Contagem e reconhecimento de numerais são observados e ensinados, sem exigência de leitura.
 
@@ -10,7 +10,7 @@ Formato aprovado na conversa: teórico, no estilo dos cursos dos pais; prática 
 
 **Evidência:** Indicar uma escolha, mostrar o que saiu ou ficou e reconhecer o efeito numa pequena variação. Registrar separadamente a decisão da criança e a operação do adulto.
 
-A conclusão do curso registra percurso de vídeos; as experiências são recomendadas, sem nota de personalidade ou requisito financeiro real. A prontidão é observada nas bibliotecas e na aplicação em outra situação. As durações são estimativas de produção pela extensão do texto, não limites de atenção definidos pela idade.
+A conclusão reúne o percurso dos vídeos e os dois momentos de prática. A criança pode refazer e receber ajuda sem limite de tempo. O registro indica a realização da tarefa. Para observar a compreensão, varie a situação com fichas de papel e deixe a criança explicar por gestos.
 
 ## Aula 01. O dinheiro nas trocas
 
@@ -50,6 +50,6 @@ Um valor que pode mudar (MA03/MT01); O lugar da negociação (MA03/MT02 a 03).
 
 ## Produção e conferência
 
-A fala integral de cada aula está no TXT correspondente. Direção visual e atividade recomendada ficam fora do áudio. Não foram introduzidos personagens com frases substituídas. Os arquivos de edição registram os clipes e a ausência de intervenções. Não há áudio gerado, vídeo gravado ou publicação nestes arquivos.
+A fala integral de cada aula está no TXT correspondente. Direção visual e prática ficam fora do áudio. Não foram introduzidos personagens com frases substituídas. Os arquivos de edição registram os clipes e a ausência de intervenções. Não há áudio gerado, vídeo gravado ou publicação nestes arquivos.
 
 Conferir: exemplos numéricos; sincronia entre palavra e representação; nenhuma instrução de compra real; legendas e alternativa de acesso; números falados com clareza; uma representação nova por vez. Ensaiar com pessoas da faixa e registrar apoios e compreensão antes da gravação em lote.

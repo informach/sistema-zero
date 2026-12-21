@@ -28,7 +28,5 @@ export default async function AcompanhamentoPage({
   const profiles = profilesRes.value
   const pedido = (await searchParams).crianca
   const alvo = profiles.find((entry) => parentDirectoryProfileId(entry) === pedido) ?? profiles[0]
-  redirect(
-    alvo ? childHref(parentDirectoryProfileId(alvo), 'progresso') : '/minha-familia/criancas',
-  )
+  redirect(alvo ? childHref(parentDirectoryProfileId(alvo), 'semana') : '/minha-familia/criancas')
 }

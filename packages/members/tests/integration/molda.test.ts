@@ -184,7 +184,8 @@ describe('bloco Molda — entrega', () => {
   test('modelo de outra geração recebe a frase que manda atualizar a página', async () => {
     const { app, courses, lessonId } = cenario()
     const blockId = seedMoldaBlock(courses, lessonId)
-    const res = await enviar(app, lessonId, blockId, { scene: { ...MODELO, formatVersion: 3 } })
+    // 6 = o Visionário (18/12/2026): o futuro passou a ser o 7.
+    const res = await enviar(app, lessonId, blockId, { scene: { ...MODELO, formatVersion: 7 } })
     expect(res.status).toBe(400)
     expect((await readJson(res)).error.message).toBe(
       'Atualize a página e abra o modelo no Molda antes de enviar.',

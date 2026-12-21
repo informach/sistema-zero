@@ -1,0 +1,215 @@
+[warm, playful voice] Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?
+
+[warm, clear voice, reading options slowly] A, 542. B, 524. C, 452. D, 11. E, 5042.
+
+[warm, playful voice] Que número falta? 5 mais o número escondido dá 9.
+
+[warm, clear voice, reading options slowly] A, 14. B, 9. C, 4. D, 3. E, 5.
+
+[warm, playful voice] As contas se repetem: estrela, lua, sol. Qual é a conta número 11?
+
+[warm, clear voice, reading options slowly] A, estrela. B, lua. C, sol. D, nuvem. E, coração.
+
+[warm, playful voice] O lápis está em cima da régua. Quantos centímetros ele mede?
+
+[warm, clear voice, reading options slowly] A, 11. B, 3. C, 14. D, 7. E, 8.
+
+[warm, playful voice] Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?
+
+[warm, clear voice, reading options slowly] A, 2. B, 4. C, 8. D, 10. E, 6.
+
+[warm, playful voice] Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?
+
+[warm, clear voice, reading options slowly] A, 6. B, 3. C, 12. D, 10. E, 9.
+
+[warm, playful voice] A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?
+
+[warm, clear voice, reading options slowly] A, para cima. B, para a direita. C, para baixo. D, para a esquerda. E, torta, na diagonal.
+
+[warm, playful voice] Há 4 sabores de sorvete e 2 tipos de casquinha. Quantos sorvetes diferentes dá para montar, com um sabor e uma casquinha?
+
+[warm, clear voice, reading options slowly] A, 8. B, 6. C, 4. D, 2. E, 16.
+
+[warm, playful voice] Duas caixas iguais e 2 bolinhas pesam o mesmo que 8 bolinhas. Quantas bolinhas há em cada caixa?
+
+[warm, clear voice, reading options slowly] A, 4. B, 6. C, 2. D, 5. E, 3.
+
+[warm, playful voice] Da casa até a escola, andando só para a direita ou para cima, quantos caminhos diferentes existem?
+
+[warm, clear voice, reading options slowly] A, 4. B, 9. C, 3. D, 6. E, 5.
+
+[warm, playful voice] O sino toca a cada 3 minutos e a buzina, a cada 6. Agora tocaram juntos. Nos próximos 12 minutos, quantas vezes vão tocar juntos de novo?
+
+[warm, clear voice, reading options slowly] A, 4. B, 2. C, 6. D, 1. E, 3.
+
+[warm, playful voice] Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?
+
+[warm, clear voice, reading options slowly] A, 4. B, 2. C, 6. D, 8. E, 5.
+
+[warm, playful voice] Na gaveta há meias azuis, vermelhas e verdes. Sem olhar, quantas meias você precisa tirar para ter certeza de pegar duas da mesma cor?
+
+[warm, clear voice, reading options slowly] A, 2. B, 3. C, 6. D, 5. E, 4.
+
+[warm, playful voice] Na fila, a Debinha é a 4ª da frente e a 3ª de trás. Quantas crianças há na fila?
+
+[warm, clear voice, reading options slowly] A, 6. B, 7. C, 5. D, 4. E, 12.
+
+[warm, playful voice] Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?
+
+[warm, clear voice, reading options slowly] A, quarta. B, sexta. C, sábado. D, quinta. E, segunda.
+
+[warm, playful voice] Com as três cartas 4, 0 e 7, usando todas, qual é o maior número que dá para formar?
+
+[warm, clear voice, reading options slowly] A, 704. B, 740. C, 470. D, 407. E, 74.
+
+[warm, playful voice] As contas se repetem: estrela, lua, sol, coração. Qual é a conta número 18?
+
+[warm, clear voice, reading options slowly] A, estrela. B, sol. C, coração. D, lua. E, nuvem.
+
+[warm, playful voice] Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?
+
+[warm, clear voice, reading options slowly] A, 3. B, 6. C, 5. D, 2. E, 4.
+
+[warm, playful voice] Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?
+
+[warm, clear voice, reading options slowly] A, 7. B, 8. C, 10. D, 11. E, 9.
+
+[warm, playful voice] A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?
+
+[warm, clear voice, reading options slowly] A, 3. B, 10. C, 13. D, 27. E, 87.
+
+[warm, playful voice] O robô olha para baixo. Ele anda 2 casas, vira à direita dele e anda mais 2 casas. Em que figura ele para?
+
+[warm, clear voice, reading options slowly] A, estrela. B, lua. C, sol. D, coração. E, nuvem.
+
+[warm, playful voice] A Bia monta o lanche com um suco, um pão e uma fruta. Há 2 sucos, 3 pães e 2 frutas. Quantos lanches diferentes ela pode montar?
+
+[warm, clear voice, reading options slowly] A, 7. B, 6. C, 4. D, 12. E, 3.
+
+[warm, playful voice] A tabela mostra os votos da turma. Quantas crianças a mais escolheram cachorro do que gato?
+
+[warm, clear voice, reading options slowly] A, 2. B, 4. C, 9. D, 13. E, 22.
+
+[warm, playful voice] Uma estrela pesa o mesmo que 3 bolas. Uma bola pesa o mesmo que 2 corações. Quantos corações pesam o mesmo que uma estrela?
+
+[warm, clear voice, reading options slowly] A, 3. B, 5. C, 2. D, 4. E, 6.
+
+[warm, playful voice] Da casa até a escola, andando só para a direita ou para cima, quantos caminhos não passam pela esquina fechada?
+
+[warm, clear voice, reading options slowly] A, 10. B, 6. C, 4. D, 5. E, 3.
+
+[warm, playful voice] Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?
+
+[warm, clear voice, reading options slowly] A, 2. B, 4. C, 1. D, 8. E, 3.
+
+[warm, playful voice] Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?
+
+[warm, clear voice, reading options slowly] A, 18. B, 12. C, 11. D, 15. E, 13.
+
+[warm, playful voice] Na gaveta há 3 meias vermelhas e 6 azuis. Sem olhar, quantas você precisa tirar para ter certeza de pegar 2 vermelhas?
+
+[warm, clear voice, reading options slowly] A, 2. B, 3. C, 9. D, 8. E, 7.
+
+[warm, playful voice] Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?
+
+[warm, clear voice, reading options slowly] A, 6. B, 3. C, 5. D, 4. E, 9.
+
+[warm, playful voice] A aula de natação começa às 9h45 e dura 40 minutos. A que horas ela termina?
+
+[warm, clear voice, reading options slowly] A, 9h85. B, 10h45. C, 10h25. D, 9h25. E, 10h15.
+
+[warm, playful voice] Um número tem 3 centenas, 12 dezenas e 5 unidades. Qual é esse número?
+
+[warm, clear voice, reading options slowly] A, 3125. B, 325. C, 425. D, 20. E, 415.
+
+[warm, playful voice] Os enfeites se repetem: estrela, estrela, lua. Nos 15 primeiros enfeites, quantas estrelas há?
+
+[warm, clear voice, reading options slowly] A, 10. B, 5. C, 15. D, 8. E, 7.
+
+[warm, playful voice] Na régua, a fita azul vai do 2 ao 9 e a amarela vai do 4 ao 13. Quantos centímetros a amarela tem a mais que a azul?
+
+[warm, clear voice, reading options slowly] A, 4. B, 2. C, 9. D, 7. E, 11.
+
+[warm, playful voice] O gráfico mostra quantos livros cada criança leu. Quem leu o dobro de livros da Debinha?
+
+[warm, clear voice, reading options slowly] A, Dedé. B, Bia. C, ninguém. D, Debinha. E, Ana.
+
+[warm, playful voice] Olhando esta construção bem de cima, quantos quadrados você vê?
+
+[warm, clear voice, reading options slowly] A, 8. B, 3. C, 6. D, 5. E, 4.
+
+[warm, playful voice] O robô olha para a direita. Ele vira à esquerda, vira à esquerda de novo e depois vira à direita. Para onde ele olha agora?
+
+[warm, clear voice, reading options slowly] A, para cima. B, para a direita. C, para baixo. D, para a esquerda. E, torto, na diagonal.
+
+[warm, playful voice] Com as cartas 1, 3 e 5, a Debinha forma números de dois algarismos, sem repetir carta. Quantos números diferentes ela pode formar?
+
+[warm, clear voice, reading options slowly] A, 3. B, 9. C, 6. D, 4. E, 5.
+
+[warm, playful voice] Um pacote e um peso de 2 quilos equilibram pesos de 5 e de 4 quilos. Quantos quilos pesa o pacote?
+
+[warm, clear voice, reading options slowly] A, 11. B, 9. C, 3. D, 5. E, 7.
+
+[warm, playful voice] Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola passando pela padaria?
+
+[warm, clear voice, reading options slowly] A, 10. B, 6. C, 5. D, 3. E, 2.
+
+[warm, playful voice] A luz vermelha pisca a cada 4 segundos e a verde, a cada 6. Agora piscaram juntas. Daqui a quantos segundos vão piscar juntas de novo?
+
+[warm, clear voice, reading options slowly] A, 24. B, 10. C, 2. D, 12. E, 8.
+
+[warm, playful voice] Há 40 ovos para guardar em caixas de 6. Quantas caixas são necessárias para guardar todos os ovos?
+
+[warm, clear voice, reading options slowly] A, 7. B, 6. C, 34. D, 4. E, 10.
+
+[warm, playful voice] Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?
+
+[warm, clear voice, reading options slowly] A, 2. B, 3. C, 5. D, 8. E, 4.
+
+[warm, playful voice] Na fila de 12 crianças, o Dedé é o 2º da frente e a Debinha é a 2ª de trás. Quantas crianças há entre os dois?
+
+[warm, clear voice, reading options slowly] A, 9. B, 10. C, 2. D, 11. E, 8.
+
+[warm, playful voice] O mês começou numa quarta-feira. Em que dia da semana cai o dia 20 desse mês?
+
+[warm, clear voice, reading options slowly] A, terça. B, segunda. C, quarta. D, domingo. E, sexta.
+
+[warm, playful voice] A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?
+
+[warm, clear voice, reading options slowly] A, 3. B, 6. C, 8. D, 12. E, 4.
+
+[warm, playful voice] Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?
+
+[warm, clear voice, reading options slowly] A, 20. B, 24. C, 4. D, 22. E, 10.
+
+[warm, playful voice] Cada cartão tem um símbolo numa moldura. Há 3 símbolos e 4 molduras. A lua não pode ir na moldura vermelha. Quantos cartões diferentes dá para fazer?
+
+[warm, clear voice, reading options slowly] A, 12. B, 11. C, 7. D, 9. E, 8.
+
+[warm, playful voice] Um número de dois algarismos tem algarismos que somam 12. Qual é o menor número assim?
+
+[warm, clear voice, reading options slowly] A, 93. B, 48. C, 39. D, 66. E, 29.
+
+[warm, playful voice] Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?
+
+[warm, clear voice, reading options slowly] A, 6. B, 4. C, 3. D, 5. E, 7.
+
+[warm, playful voice] Da 1ª à 3ª badalada do sino passam 4 segundos, sempre com o mesmo intervalo. Quantos segundos passam da 1ª à 6ª badalada?
+
+[warm, clear voice, reading options slowly] A, 8. B, 12. C, 6. D, 10. E, 5.
+
+[warm, playful voice] Figuras iguais valem números iguais. Três luas valem 12. Uma lua e dois sóis valem 10. Quanto vale um sol?
+
+[warm, clear voice, reading options slowly] A, 3. B, 6. C, 4. D, 5. E, 7.
+
+[warm, playful voice] A escada cresce: a 1ª figura tem 1 quadradinho, a 2ª tem 3 e a 3ª tem 6. Quantos quadradinhos tem a 6ª figura?
+
+[warm, clear voice, reading options slowly] A, 12. B, 21. C, 15. D, 28. E, 20.
+
+[warm, playful voice] Na vista de cima, cada número diz quantos cubos há na torre. Olhando a construção de frente, quantos quadrados você vê?
+
+[warm, clear voice, reading options slowly] A, 11. B, 6. C, 8. D, 5. E, 3.
+
+[warm, playful voice] O Dedé tem 6 figurinhas a mais que a Debinha. Juntos, eles têm 20. Quantas figurinhas tem o Dedé?
+
+[warm, clear voice, reading options slowly] A, 7. B, 14. C, 10. D, 13. E, 26.

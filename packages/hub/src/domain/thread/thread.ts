@@ -24,7 +24,10 @@ export type ContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'reje
  * na borda) — por isso NUNCA vira fronteira de segurança.
  */
 export type ThreadStudioMeta =
-  import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata
+  import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata & {
+    /** Gravado exclusivamente pelo Hub após consultar a identidade atual. Nunca vem do DTO. */
+    teamGame?: true
+  }
 
 /**
  * A autoria do projeto publicado no Mural (proposta visual do Arquiteto, 11/12/2026, pranchas G4,
@@ -140,6 +143,11 @@ export interface Comment {
    * já tinham moderação preservam motivo e recurso, sem poder voltar ao ar no outro contexto.
    */
   hiddenByMove: boolean
+  /**
+   * O AUTOR apagou a resposta (Mesa da família, lote 5): `status = 'deleted'` e a leitura mostra
+   * só "Resposta apagada" (sem texto, anexos ou reações). Ausente/`null` = não foi o autor.
+   */
+  authorDeletedAt?: Date | null
   createdAt: Date
   editedAt: Date | null
 }

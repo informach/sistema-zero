@@ -1,0 +1,1561 @@
+{
+  "biblioteca": "matematica-inventor-basico",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Fitas e frações",
+      "rodadas": [
+        [
+          {
+            "chave": "fracoes-1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-1",
+            "etapa": 2,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-1",
+            "etapa": 3,
+            "caso": 2,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "fracoes-1",
+            "etapa": 4,
+            "caso": 3,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-1",
+            "etapa": 5,
+            "caso": 4,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-1",
+            "etapa": 6,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.fracoes.basic.1",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.fracoes.basic.2",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.fracoes.basic.3",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.fracoes.basic.4",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se a fita dobrar de comprimento e o número de cortes continuar igual, o que muda em cada parte?"
+    },
+    {
+      "numero": 2,
+      "titulo": "O que falta?",
+      "rodadas": [
+        [
+          {
+            "chave": "fracoes-recuperacao-1",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-recuperacao-1",
+            "etapa": 2,
+            "caso": 11,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-recuperacao-1",
+            "etapa": 3,
+            "caso": 12,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "fracoes-recuperacao-2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "fracoes-recuperacao-2",
+            "etapa": 2,
+            "caso": 14,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "fracoes-recuperacao-2",
+            "etapa": 3,
+            "caso": 15,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l02.complemento-do-inteiro",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l02.complemento-do-inteiro",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Uma bateria perdeu 1/4 e outra perdeu 2/8. Quando as cargas restantes são iguais?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Escalas da régua",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l02.equivalencia-e-razao",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l02.equivalencia-e-razao",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l02.fracao-decimal-unidade",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l02.fracao-decimal-unidade",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.inventor.medidas-unidades.basic.1",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.medidas-unidades.basic.2",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.medidas-unidades.basic.3",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.medidas-unidades.basic.4",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Como você mostraria meio metro usando centímetros e uma fração de metro?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Razões e descontos",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l03.percentual-como-fracao",
+            "etapa": 1,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l03.percentual-como-fracao",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.inventor.porcentagem.basic.1",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.porcentagem.basic.2",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.porcentagem.basic.3",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.porcentagem.basic.4",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.proporcao.basic.1",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.proporcao.basic.2",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.proporcao.basic.3",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.proporcao.basic.4",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um desconto de 25% vale sempre a mesma quantia? Compare duas etiquetas."
+    },
+    {
+      "numero": 5,
+      "titulo": "Pares e grupos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.conjuntos.basic.1",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.conjuntos.basic.2",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.conjuntos.basic.3",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.conjuntos.basic.4",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.operacoes.basic.1",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.operacoes.basic.2",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.operacoes.basic.3",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.operacoes.basic.4",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.contagem.basic.1",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.contagem.basic.2",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.contagem.basic.3",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.contagem.basic.4",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quando faz sentido multiplicar as opções e quando você apenas soma os grupos?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Casas e trocas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.decimal.basic.1",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.decimal.basic.2",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.decimal.basic.3",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.decimal.basic.4",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.extremos.basic.1",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.extremos.basic.2",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.extremos.basic.3",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.extremos.basic.4",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.trocas-posicionais.basic.1",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.trocas-posicionais.basic.2",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.trocas-posicionais.basic.3",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.trocas-posicionais.basic.4",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Como uma única troca de posição pode mudar o valor de um algarismo?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Dividir e decompor",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.multiplicar-decompor.basic.1",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.multiplicar-decompor.basic.2",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.multiplicar-decompor.basic.3",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.multiplicar-decompor.basic.4",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisao-euclidiana.basic.1",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.divisao-euclidiana.basic.2",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisao-euclidiana.basic.3",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisao-euclidiana.basic.4",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Como a multiplicação permite conferir o quociente e o resto?"
+    },
+    {
+      "numero": 8,
+      "titulo": "O que sobra?",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.divisibilidade.basic.1",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisibilidade.basic.2",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisibilidade.basic.3",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.divisibilidade.basic.4",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.paridade.basic.1",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.paridade.basic.2",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.paridade.basic.3",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.paridade.basic.4",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.pares-e-restos",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.pares-e-restos",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.inventor.invariante.basic.1",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Tirar dois objetos funciona como tirar quatro para testar a paridade? Por quê?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Caixas e divisores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.mdc.basic.1",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.mdc.basic.2",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.mdc.basic.3",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.mdc.basic.4",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.gavetas.basic.1",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.gavetas.basic.2",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.gavetas.basic.3",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.gavetas.basic.4",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quando é possível fazer grupos iguais sem que sobre uma peça?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Ciclos e potências",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.ciclo.basic.1",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.ciclo.basic.2",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.ciclo.basic.3",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.ciclo.basic.4",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.calendario.basic.1",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.calendario.basic.2",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.calendario.basic.3",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.calendario.basic.4",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.potencias.basic.1",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.potencias.basic.2",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.potencias.basic.3",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.potencias.basic.4",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Compare somar dois a cada passo com dobrar. Em que momento as duas previsões se separam?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Ache a regra",
+      "rodadas": [
+        [
+          {
+            "chave": "padroes-1",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "padroes-1",
+            "etapa": 2,
+            "caso": 100,
+            "transferencia": false
+          },
+          {
+            "chave": "padroes-1",
+            "etapa": 3,
+            "caso": 101,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "padroes-1",
+            "etapa": 4,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "padroes-1",
+            "etapa": 5,
+            "caso": 103,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "padroes-1",
+            "etapa": 6,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.regra-com-exemplos",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.regra-com-exemplos",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Duas regras podem começar com o mesmo termo? Que teste separaria as duas?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Balança de valores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.igualdade.basic.1",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.igualdade.basic.2",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.igualdade.basic.3",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.igualdade.basic.4",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.equacao.basic.1",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.equacao.basic.2",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.equacao.basic.3",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.equacao.basic.4",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se acrescentar cinco aos dois pratos da balança, o valor escondido muda?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Máquinas e somas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.quadrados-magicos.basic.1",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.quadrados-magicos.basic.2",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.quadrados-magicos.basic.3",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.quadrados-magicos.basic.4",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.algoritmos.basic.1",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.algoritmos.basic.2",
+            "etapa": 1,
+            "caso": 120,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.algoritmos.basic.3",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.algoritmos.basic.4",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Como desfazer as duas operações da máquina na ordem certa?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Pistas e conclusões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.fila.basic.1",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.fila.basic.2",
+            "etapa": 1,
+            "caso": 124,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.fila.basic.3",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.fila.basic.4",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.logica.basic.1",
+            "etapa": 1,
+            "caso": 127,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se todo triângulo tem listras, todo cartão listrado precisa ser triangular?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Pontos no plano",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.coordenadas.basic.1",
+            "etapa": 1,
+            "caso": 128,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.coordenadas.basic.2",
+            "etapa": 1,
+            "caso": 129,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.coordenadas.basic.3",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.coordenadas.basic.4",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l06.mover-e-preservar",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.mover-e-preservar",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Qual coordenada permanece igual quando você só se desloca na horizontal?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Rotas e giros",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.caminhos.basic.1",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.caminhos.basic.2",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.caminhos.basic.3",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.giros",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.giros",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l07.mapas",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.mapas",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Dois caminhos diferentes podem terminar no mesmo ponto e ter comprimentos diferentes?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Contorno e área",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.perimetro.basic.1",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.perimetro.basic.2",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.perimetro.basic.3",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.perimetro.basic.4",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.area.basic.1",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.area.basic.2",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.area.basic.3",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.area.basic.4",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": false
+          },
+          {
+            "chave": "medidas-recuperacao-2",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "medidas-recuperacao-2",
+            "etapa": 2,
+            "caso": 150,
+            "transferencia": false
+          },
+          {
+            "chave": "medidas-recuperacao-2",
+            "etapa": 3,
+            "caso": 151,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.cobrir-regiao",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.cobrir-regiao",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Desenhe dois retângulos de mesma área. Eles têm o mesmo perímetro?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Cortes e ângulos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.angulos.basic.1",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.angulos.basic.2",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.angulos.basic.3",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.angulos.basic.4",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.poligonos.basic.1",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.poligonos.basic.2",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.poligonos.basic.3",
+            "etapa": 1,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.poligonos.basic.4",
+            "etapa": 1,
+            "caso": 161,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O que acontece com o número de triângulos quando você acrescenta um lado ao polígono?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Círculos e eixos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.circulo.basic.1",
+            "etapa": 1,
+            "caso": 162,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.circulo.basic.2",
+            "etapa": 1,
+            "caso": 163,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.circulo.basic.3",
+            "etapa": 1,
+            "caso": 164,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.circulo.basic.4",
+            "etapa": 1,
+            "caso": 165,
+            "transferencia": false
+          },
+          {
+            "chave": "simetria-1",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          },
+          {
+            "chave": "simetria-1",
+            "etapa": 2,
+            "caso": 167,
+            "transferencia": false
+          },
+          {
+            "chave": "simetria-1",
+            "etapa": 3,
+            "caso": 168,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "simetria-1",
+            "etapa": 4,
+            "caso": 169,
+            "transferencia": false
+          },
+          {
+            "chave": "simetria-1",
+            "etapa": 5,
+            "caso": 170,
+            "transferencia": false
+          },
+          {
+            "chave": "simetria-1",
+            "etapa": 6,
+            "caso": 171,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Compare os eixos de simetria de um círculo com os de um quadrado."
+    },
+    {
+      "numero": 20,
+      "titulo": "Espelhos",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l06.espelhos",
+            "etapa": 1,
+            "caso": 172,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l06.espelhos",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l06.refletir",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l06.refletir",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Em qual eixo você refletiria uma figura para trocar somente o sinal de y?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Chance em jogo",
+      "rodadas": [
+        [
+          {
+            "chave": "probabilidade-1",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-1",
+            "etapa": 2,
+            "caso": 177,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "probabilidade-1",
+            "etapa": 3,
+            "caso": 178,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-1",
+            "etapa": 4,
+            "caso": 179,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "probabilidade-1",
+            "etapa": 5,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-1",
+            "etapa": 6,
+            "caso": 181,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Como construir duas roletas com números de setores diferentes e a mesma chance de ganhar?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Dentro da urna",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l13.favoraveis-e-possiveis",
+            "etapa": 1,
+            "caso": 182,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.favoraveis-e-possiveis",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.probabilidade.basic.1",
+            "etapa": 1,
+            "caso": 184,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.probabilidade.basic.2",
+            "etapa": 1,
+            "caso": 185,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.probabilidade.basic.3",
+            "etapa": 1,
+            "caso": 186,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.probabilidade.basic.4",
+            "etapa": 1,
+            "caso": 187,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dobre as duas quantidades da urna. A chance de cada cor muda?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Dados e amostras",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.dados.basic.1",
+            "etapa": 1,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.dados.basic.2",
+            "etapa": 1,
+            "caso": 189,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.dados.basic.3",
+            "etapa": 1,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.dados.basic.4",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l13.frequencia-relativa",
+            "etapa": 1,
+            "caso": 192,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.frequencia-relativa",
+            "etapa": 1,
+            "caso": 193,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Se repetir a experiência, a frequência será idêntica? Compare com a chance teórica."
+    },
+    {
+      "numero": 24,
+      "titulo": "Camadas de cubos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.cubos.basic.1",
+            "etapa": 1,
+            "caso": 194,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.cubos.basic.2",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.cubos.basic.3",
+            "etapa": 1,
+            "caso": 196,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.cubos.basic.4",
+            "etapa": 1,
+            "caso": 197,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.espacial.basic.1",
+            "etapa": 1,
+            "caso": 198,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.espacial.basic.2",
+            "etapa": 1,
+            "caso": 199,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.espacial.basic.3",
+            "etapa": 1,
+            "caso": 200,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.inventor.espacial.basic.4",
+            "etapa": 1,
+            "caso": 201,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois blocos com a mesma base podem ter volumes diferentes? Mostre como."
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina de peças",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.inventor.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 202,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.oficina-pecas.basic",
+            "etapa": 2,
+            "caso": 203,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.inventor.oficina-pecas.basic",
+            "etapa": 3,
+            "caso": 204,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual informação se perde ao olhar a montagem apenas de frente?"
+    }
+  ]
+}

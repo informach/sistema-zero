@@ -10,6 +10,7 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import {
   ProfileForm,
   type ProfileFormValues,
@@ -27,7 +28,7 @@ import { ParentAgeRegularization } from './parent-age-regularization'
 import { ParentShell } from './parent-shell'
 import { archiveProfile, RemoveProfileDialog, showProfileActionError } from './remove-profile'
 
-/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `child-client`). */
+/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `crianca-pagina`). */
 function comAviso(href: string, aviso: 'fala-entrar' | 'fala-nao-gravou'): string {
   return `${href}${href.includes('?') ? '&' : '?'}aviso=${aviso}`
 }
@@ -94,6 +95,7 @@ function ProfileEditorForTarget({
   // Mesmo pedido canônico (versões + mudanças) repete o mesmo requestId: retry após rede perdida.
   const canonicalRequest = useRef<{ key: string; id: string } | null>(null)
   const [busy, setBusy] = useState(false)
+  const confirmar = useConfirmarQueEVoce()
   // Edição: a leitura canônica decide o editor. `undefined` = conferindo; `null` = perfil antigo.
   const [canonical, setCanonical] = useState<ParentProfileDetails | null | undefined>(
     profile || guardedProfile ? undefined : null,
@@ -140,8 +142,11 @@ function ProfileEditorForTarget({
       await action()
     } catch (error) {
       if (!current.current) return
-      // O login recente que arquivar, o nascimento, o perfil público e a fala pedem tem atalho.
-      showProfileActionError(error)
+      // O login recente que arquivar, o nascimento, o perfil público e a fala pedem tem atalho:
+      // o "Confirme que é você" por cima da tela; confirmado, a pessoa salva de novo.
+      showProfileActionError(error, () =>
+        confirmar.pedir({ tipo: 'mudar-perfil', crianca: profileLabel ?? null }),
+      )
       setBusy(false)
     }
   }
@@ -232,7 +237,7 @@ function ProfileEditorForTarget({
             setBusy(false)
             return
           }
-          navigate(comAviso(childHref(criado.profile.id, 'aparelhos'), 'fala-entrar'))
+          navigate(comAviso(childHref(criado.profile.id, 'limites'), 'fala-entrar'))
           return
         }
         if (!current.current) return
@@ -261,7 +266,7 @@ function ProfileEditorForTarget({
           return
         }
         // Criança nova: o passo seguinte é o acesso nos aparelhos. Edição: fica no perfil.
-        const destino = childHref(result.profile.id, existing ? 'perfil' : 'aparelhos')
+        const destino = childHref(result.profile.id, existing ? 'perfil' : 'limites')
         navigate(falaNaoGravou ? comAviso(destino, 'fala-nao-gravou') : destino)
       } catch (error) {
         if (error instanceof StudyRequestError && error.code === 'PROFILE_AGE_RESTRICTED')
@@ -319,6 +324,7 @@ function ProfileEditorForTarget({
         busy={busy}
         showGuideHint={showGuideHint}
         voiceAvailable={voiceAvailable}
+        embedded={embedded}
         onCancel={() => navigate(back)}
         onSave={save}
         onArchive={() => setRemoving(true)}
@@ -332,7 +338,13 @@ function ProfileEditorForTarget({
       />
     </>
   )
-  if (embedded) return form
+  if (embedded)
+    return (
+      <>
+        {form}
+        {confirmar.dialogo}
+      </>
+    )
   return (
     <ParentShell active="familia" activeChildId={profileId} parentName={parentName}>
       <Link
@@ -342,6 +354,7 @@ function ProfileEditorForTarget({
         <ArrowLeft className="size-4" aria-hidden="true" /> {profileLabel ?? 'Família'}
       </Link>
       {form}
+      {confirmar.dialogo}
     </ParentShell>
   )
 }

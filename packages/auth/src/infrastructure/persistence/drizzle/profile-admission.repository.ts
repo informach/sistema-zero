@@ -30,6 +30,7 @@ const JobSchema = z
     accountUserId: IdentityUuidSchema,
     leaseId: IdentityUuidSchema,
     attempts: z.number().int().positive(),
+    authCreatedAtUTC6: z.iso.datetime({ precision: 6 }).optional(),
     institution: InstitutionSchema.optional(),
     originUnavailable: z.literal(true).optional(),
   })
@@ -165,7 +166,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
                 authCreatedAtUTC6: provenance.authCreatedAtUTC6,
               },
             }
-          : job,
+          : { ...job, authCreatedAtUTC6: provenance.authCreatedAtUTC6 },
       )
     } catch {
       return JobSchema.parse({ ...job, originUnavailable: true })

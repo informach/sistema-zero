@@ -1,0 +1,258 @@
+import {
+  type InventorConfig,
+  type InventorPlay,
+  type InventorSolution,
+  inventorGames,
+  inventorIntermediateGames,
+  inventorScene,
+} from './inventor-financas'
+
+// Somente o avaliador recebe a solução da revisão da tentativa.
+export function orientarInventor(c: InventorConfig, p: InventorPlay, s: InventorSolution) {
+  const scene = inventorScene(c)
+  const { kind, h } = scene,
+    v = p.values,
+    [x = 0, y = 0] = v,
+    target = s.accepted[0] ?? [],
+    [a = 0, b = 0] = target
+  const i = v.findIndex((k, j) => k !== target[j])
+  const total = (values: readonly number[]) => values.reduce((acc, t) => acc + t, 0)
+  if (c.tier === 'avancado') {
+    if (kind === 'review')
+      return total(v) === 2
+        ? 'Reveja a frase destacada. ' + h
+        : 'Marque duas frases. Para remover uma, toque nela de novo.'
+    if (kind === 'link' && !v.includes(-1)) return 'Confira o bilhete ' + (i + 1) + '. ' + h
+    if (kind === 'lab') {
+      const second = c.round === 2
+      switch (c.game) {
+        case 1: {
+          const amount = 5 * x + 10 * y,
+            goal = second ? 30 : 20
+          return amount === goal
+            ? 'O valor bateu. Agora confira a quantidade de notas.'
+            : amount > goal
+              ? 'Passou do valor. Retire uma nota e confira.'
+              : 'Ainda falta dinheiro. Compare o que cada nota acrescenta.'
+        }
+        case 3:
+          return !x
+            ? 'Ainda falta o kit.'
+            : second && !y && x === 1
+              ? 'Falta o estojo no pedido.'
+              : second && x === 1
+                ? 'O kit e o estojo avulso passam R$ 3 do limite. Compare com o conjunto.'
+                : second
+                  ? 'Você incluiu dois estojos. Um já basta.'
+                  : 'Lu já tem estojo. Quanto sobra se levar apenas o kit?'
+        case 5: {
+          const need = c.round
+          return x + 2 * y < need
+            ? 'Ainda faltam canecas.'
+            : x + 2 * y > need
+              ? 'Há caneca sem uso. Teste outra combinação.'
+              : 'O pedido está completo. Outra oferta reduz o custo?'
+        }
+        case 9:
+        case 10:
+          return !second && y !== b
+            ? 'O prazo precisa ser de três meses.'
+            : second && x !== a
+              ? 'Compare o ganho do primeiro mês com R$ 20.'
+              : 'Compare o montante ao alvo. Mude só um controle por vez.'
+        case 11:
+          return x === 1
+            ? second
+              ? 'A entrada chega tarde demais para cobrir amanhã.'
+              : 'Depois de pagar R$ 85, faltam R$ 15 para a despesa de amanhã.'
+            : x === 2
+              ? 'A segunda parcela também precisa de dinheiro.'
+              : second
+                ? 'Experimente uma forma de comprar que proteja amanhã.'
+                : 'Compare as datas antes de confirmar.'
+        case 22:
+        case 35:
+          return x + y !== a + b
+            ? 'A soma precisa incluir todo o valor, uma única vez.'
+            : 'Confira quantos grupos independentes há e aplique o limite em cada um.'
+        case 23:
+        case 38:
+          return y !== b
+            ? 'Confira quanto foi distribuído neste período.'
+            : 'O valor da venda ainda precisa de ajuste.'
+        case 41:
+          return y < b
+            ? 'O plano precisa manter o lazer combinado.'
+            : s.accepted.every((t) => x > (t[0] ?? 0))
+              ? 'O saldo mensal ficou negativo. Reduza o depósito.'
+              : 'Falta dinheiro para a meta. Aumente o depósito sem estourar o mês.'
+        case 42:
+          return x < a
+            ? 'O prazo ainda não terminou. Avance mais um pouco.'
+            : 'O prazo já passou. Volte até o mês indicado.'
+        case 45:
+          return x < a
+            ? 'A ainda não rende o pedido completo.'
+            : y < b
+              ? 'B ainda não rende o pedido completo.'
+              : 'Retire pacotes extras. Cada oferta deve ter só o necessário.'
+        default:
+          return h
+      }
+    }
+  }
+  if (c.tier) {
+    switch (kind) {
+      case 'trade':
+        return x === 2
+          ? 'Faltou R$ 1. Desfaça a venda e compare as propostas.'
+          : x
+            ? 'O dinheiro entrou. Falta comprar a bola.'
+            : 'Quem quer a pipa? Experimente vender à banca.'
+      case 'basket':
+        return v[3]
+          ? 'O cupom já venceu. Retire o desconto.'
+          : v[2] !== target[2]
+            ? target[2]
+              ? 'Inclua o compromisso com a assinatura.'
+              : 'B já tem sua própria coluna. Retire B da soma de A.'
+            : !x || !y
+              ? 'Junte etiqueta e entrega em A.'
+              : 'Compare os totais dos dois pedidos e marque o menor.'
+      case 'weeks':
+        return x < a
+          ? 'Compare o saldo com a meta. Ainda falta dinheiro.'
+          : 'Volte uma semana. A meta já era possível?'
+      case 'fraction':
+        return total(v) > 2
+          ? 'Você passou de 50%. Retire uma parte.'
+          : 'Compare a seleção com 50% da barra.'
+      case 'bill':
+        return x > a
+          ? 'Retire as parcelas que passaram do contrato.'
+          : 'Ainda falta uma parte do compromisso.'
+      case 'test':
+        return !x
+          ? 'Arraste o controle ou toque no sinal de mais.'
+          : (x < a ? 'Ainda falta. ' : 'Você passou do ponto. ') + h
+      case 'time':
+        return v.some((k, i) => k && !target[i])
+          ? 'Um plano marcado libera depois da data de uso.'
+          : 'Confira se falta um plano que já liberou.'
+      case 'growth':
+        return c.round === 2 && (y & (y - 1)) === 0
+          ? 'Teste outra base antes de decidir.'
+          : (inventorIntermediateGames[c.game - 1]?.rounds[2]?.h ?? h)
+      case 'discount':
+        return !x
+          ? 'Faça a primeira mudança.'
+          : y < 0
+            ? 'Escolha uma base.'
+            : 'A etiqueta já mudou. O desconto usa a nova etiqueta.'
+      case 'result':
+        return x !== 3
+          ? 'Falta abrir um preço.'
+          : 'div' in scene.visual && y === b - (scene.visual.div ?? 0)
+            ? 'Você considerou só a venda. Inclua a distribuição.'
+            : 'Compare o total recebido em A com o valor de compra.'
+      case 'review':
+        if (total(v) === 2) return 'Reveja a frase destacada. ' + h
+    }
+  }
+  switch (kind) {
+    case 'kit':
+      if (x + y !== 1) return 'A cesta precisa de um motor. Confira quantos você colocou.'
+      if (total(v) === 1) return 'O motor já está na cesta. Acrescente uma luz e confira a reserva.'
+      return total(v) !== 2
+        ? 'Use apenas uma das duas luzes no robô.'
+        : 'As peças cabem nos R$ 35, mas sobra menos que R$ 5. Troque uma delas.'
+    case 'measure':
+      return x + 2 * y === 9
+        ? 'O total está certo. Troque duas de cinco por uma de dez.'
+        : x + 2 * y < 9
+          ? 'Ainda falta dinheiro. Experimente outra nota.'
+          : 'Você passou do valor da troca. Retire uma nota e compare.'
+    case 'compare':
+      return v.includes(-1)
+        ? 'Complete os dois quadros.'
+        : (x === a ? 'Revise o segundo cálculo. ' : 'Revise o primeiro cálculo. ') + h
+    case 'payPix':
+      return x < a
+        ? 'A loja ainda recebeu menos de R$ 18.'
+        : 'O pedido custa menos. Devolva parte do valor.'
+    case 'link': {
+      const empty = v.indexOf(-1)
+      if (empty >= 0)
+        return 'Falta o bilhete ' + (empty + 1) + '. Toque na ficha e depois no bilhete.'
+      const row = 'rows' in scene ? scene.rows?.[v[i] ?? -1] : undefined
+      return row ? 'Reveja o bilhete ' + (i + 1) + '. ' + row[1] + '. ' + row[2] + '.' : h
+    }
+    case 'review':
+      return total(v) === 2
+        ? 'Você marcou uma suposição. Compare as frases com o caso.'
+        : c.round === 3
+          ? 'Escolha exatamente duas afirmações. Toque de novo para retirar.'
+          : 'Marque duas frases. Para retirar, toque de novo.'
+    case 'inspect':
+      return x < 3
+        ? 'Abra os dois cartões para comparar as pistas.'
+        : y < 0
+          ? 'Escolha um dos cartões.'
+          : h
+    case 'ledger': {
+      const k = v.findIndex((on, j) => on && !target[j])
+      const row = 'arr' in scene.visual ? scene.visual.arr?.[k] : undefined
+      return row ? 'Confira se “' + row[1] + '” deve entrar na conta.' : h
+    }
+    case 'shop':
+      return i < 2
+        ? 'Na loja ' +
+            (i ? 'B' : 'A') +
+            ((v[i] ?? 0) < (target[i] ?? 0) ? ' falta produto.' : ' dá para tirar um pacote.')
+        : 'Compare os totais com a entrega e marque uma loja.'
+    case 'weeks':
+      return x < a
+        ? 'Ainda falta R$ ' + (a - x) * (c.round === 1 ? 40 : 35) + '. Avance uma semana.'
+        : 'Você já podia pagar antes. Volte uma semana.'
+    case 'fraction':
+      return total(v) < total(target)
+        ? 'Ainda falta uma parte ou mais.'
+        : 'Você marcou além do pedido. Retire uma parte.'
+    case 'discount':
+      return !x
+        ? 'Faça a primeira mudança.'
+        : y < 0
+          ? 'Escolha uma base.'
+          : 'A etiqueta já mudou. Procure o preço atualizado.'
+    case 'test':
+      return x === 0 ? 'Use o sinal de mais ou deslize o controle para testar.' : h
+    case 'growth':
+      return c.round === 2 && (y & (y - 1)) === 0
+        ? 'Teste outra base antes de decidir.'
+        : (inventorGames[c.game - 1]?.rounds[2]?.h ?? h)
+    case 'bill':
+      return x < a ? 'Ainda faltam parcelas no calendário.' : 'Há parcelas além do contrato.'
+    case 'power':
+      return x > a ? 'O custo passou do limite. Retire um livro.' : 'Ainda cabe outro livro.'
+    case 'pair':
+      return v.includes(-1)
+        ? 'Falta uma escolha.'
+        : (x === a ? 'Reveja a segunda linha. ' : 'Reveja a primeira linha. ') + h
+    case 'result':
+      return x !== 3
+        ? 'Abra os dois finais.'
+        : (y < b ? 'Aumente' : 'Diminua') + ' o resultado. Confira o sinal dos custos.'
+    case 'rent':
+      return total(v.slice(0, 3)) === 2
+        ? 'Compare a renda atual com os R$ 30 iniciais.'
+        : 'Mantenha duas salas ocupadas e uma vazia.'
+    case 'race':
+      return x < a ? 'Avance até o terceiro mês.' : 'Volte ao mês 2 e confira o saldo composto.'
+    case 'time':
+      return c.round === 2 && x
+        ? 'A só libera depois da data de uso.'
+        : 'Veja se algum plano que chega a tempo ficou de fora.'
+    default:
+      return h
+  }
+}

@@ -1,0 +1,4115 @@
+{
+  "biblioteca": "matematica-visionario-intermediario",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Códigos e cálculos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.decimal.intermediate.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.intermediate.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.intermediate.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.decimal.intermediate.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.digitos-bases",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.digitos-bases",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.trocas-posicionais.intermediate.1",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.intermediate.2",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.intermediate.3",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trocas-posicionais.intermediate.4",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.multiplicar-decompor.intermediate.1",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.intermediate.2",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.intermediate.3",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.multiplicar-decompor.intermediate.4",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-1",
+            "etapa": 3,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-2",
+            "etapa": 3,
+            "caso": 15,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma etiqueta tem três algarismos diferentes. Com 0, 6 e 9, qual é o maior número possível?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Fatores e restos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.divisao-euclidiana.intermediate.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.intermediate.2",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.intermediate.3",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisao-euclidiana.intermediate.4",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.divisibilidade.intermediate.1",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l10.primos-divisores",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.primos-divisores",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": true
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 2,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 3,
+            "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 4,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-1",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 5,
+            "caso": 28,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 6,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 7,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-1",
+            "etapa": 8,
+            "caso": 31,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-2",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-2",
+            "etapa": 2,
+            "caso": 33,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma gráfica reúne 360 folhas em pacotes iguais, sem sobra. Quantos tamanhos inteiros de pacote são possíveis, incluindo 1 e 360?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Ciclos e invariantes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.ciclo.intermediate.1",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.intermediate.2",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.intermediate.3",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.ciclo.intermediate.4",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.mdc.intermediate.1",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.intermediate.2",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.intermediate.3",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.mdc.intermediate.4",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.mdc-mmc",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.mdc-mmc",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": true
+          },
+          {
+            "chave": "estruturas-numericas-recuperacao-1",
+            "etapa": 2,
+            "caso": 44,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.invariante.intermediate.1",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.quadrados-magicos.intermediate.1",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois alertas tocam juntos às 9h e se repetem a cada 18 e 24 minutos. Quando voltam a coincidir pela primeira vez?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Escalas e medidas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.fracoes.intermediate.1",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.intermediate.2",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.intermediate.3",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fracoes.intermediate.4",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.intermediate.1",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.intermediate.2",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.intermediate.3",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.operacoes.intermediate.4",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.medidas-unidades.intermediate.1",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.intermediate.2",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.intermediate.3",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.medidas-unidades.intermediate.4",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.intermediate.1",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.intermediate.2",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.intermediate.3",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.calendario.intermediate.4",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.proporcao.intermediate.1",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.intermediate.2",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.intermediate.3",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.proporcao.intermediate.4",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Em uma planta de escala 1 para 250, uma parede mede 3,6 cm. Um cabo de 8 m alcança toda a parede?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Progressões",
+      "rodadas": [
+        [
+          {
+            "chave": "recorrencias-2",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 2,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 3,
+            "caso": 69,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 4,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 5,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 6,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 7,
+            "caso": 73,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-2",
+            "etapa": 8,
+            "caso": 74,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l09.modelos-crescimento",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.modelos-crescimento",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l09.pg-termo-soma",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.pg-termo-soma",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": true
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 2,
+            "caso": 80,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 3,
+            "caso": 81,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 4,
+            "caso": 82,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "recorrencias-3",
+            "etapa": 5,
+            "caso": 83,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 6,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 7,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 8,
+            "caso": 86,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 9,
+            "caso": 87,
+            "transferencia": false
+          },
+          {
+            "chave": "recorrencias-3",
+            "etapa": 10,
+            "caso": 88,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um canal começa com 200 inscritos e dobra o total a cada semana. Qual é o total após quatro semanas completas?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Recorrência e indução",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.recorrencia.intermediate.1",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.intermediate.2",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.intermediate.3",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.recorrencia.intermediate.4",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.processos",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.processos",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l09.recorrencia",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.recorrencia",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": true
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 2,
+            "caso": 98,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 3,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 4,
+            "caso": 100,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "inducao-1",
+            "etapa": 5,
+            "caso": 101,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 6,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 7,
+            "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-1",
+            "etapa": 8,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-recuperacao-2",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-recuperacao-2",
+            "etapa": 2,
+            "caso": 106,
+            "transferencia": false
+          },
+          {
+            "chave": "inducao-recuperacao-2",
+            "etapa": 3,
+            "caso": 107,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.inducao.intermediate.1",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rotina foi testada para n = 1 e o passo prova que funcionar em k garante funcionar em k + 2. O que já se pode afirmar?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Potências e raízes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.potencias.intermediate.1",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.intermediate.2",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.intermediate.3",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.potencias.intermediate.4",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.intermediate.1",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.intermediate.2",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.intermediate.3",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.radicais.intermediate.4",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l08.exponenciais-logaritmos",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.exponenciais-logaritmos",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": true
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 2,
+            "caso": 120,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 3,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 4,
+            "caso": 122,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 5,
+            "caso": 123,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 6,
+            "caso": 124,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 7,
+            "caso": 125,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 8,
+            "caso": 126,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 9,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-4",
+            "etapa": 10,
+            "caso": 128,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-recuperacao-2",
+            "etapa": 3,
+            "caso": 129,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma amostra com 250 células dobra a cada hora. Em quantas horas completas atinge pela primeira vez 8.000 células?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Sistemas lineares",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.igualdade.intermediate.1",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.intermediate.2",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.intermediate.3",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.igualdade.intermediate.4",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.intermediate.1",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.intermediate.2",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.intermediate.3",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.equacao.intermediate.4",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.sistemas.intermediate.1",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.intermediate.2",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.intermediate.3",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.sistemas.intermediate.4",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.sistemas",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.sistemas",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 2,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 3,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 4,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 5,
+            "caso": 148,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 6,
+            "caso": 149,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 7,
+            "caso": 150,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-2",
+            "etapa": 8,
+            "caso": 151,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois ingressos comuns e um social custam R$ 39. Um comum e um social custam R$ 24. Quanto custa o social?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Relações e domínio",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.algoritmos.intermediate.1",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.intermediate.2",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.intermediate.3",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.algoritmos.intermediate.4",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.relacoes-e-funcoes",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.relacoes-e-funcoes",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-1",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 2,
+            "caso": 159,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 3,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 4,
+            "caso": 161,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 5,
+            "caso": 162,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 6,
+            "caso": 163,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 7,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-1",
+            "etapa": 8,
+            "caso": 165,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.relacao-dominio-imagem",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.relacao-dominio-imagem",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-recuperacao-1",
+            "etapa": 1,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-recuperacao-1",
+            "etapa": 2,
+            "caso": 169,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-recuperacao-1",
+            "etapa": 3,
+            "caso": 170,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.intermediate.1",
+            "etapa": 1,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.intermediate.2",
+            "etapa": 1,
+            "caso": 172,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.intermediate.3",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.intermediate.4",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um sensor registra duas temperaturas diferentes no mesmo instante. O registro bruto define uma função do instante para a temperatura?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Retas e sinais",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l11.afim",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.afim",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.funcao.intermediate.1",
+            "etapa": 1,
+            "caso": 177,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.intermediate.2",
+            "etapa": 1,
+            "caso": 178,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.intermediate.3",
+            "etapa": 1,
+            "caso": 179,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcao.intermediate.4",
+            "etapa": 1,
+            "caso": 180,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-2",
+            "etapa": 1,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 2,
+            "caso": 182,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 3,
+            "caso": 183,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 4,
+            "caso": 184,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 5,
+            "caso": 185,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.inequacoes",
+            "etapa": 1,
+            "caso": 186,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.inequacoes",
+            "etapa": 1,
+            "caso": 187,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-2",
+            "etapa": 6,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 7,
+            "caso": 189,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-2",
+            "etapa": 8,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.intersecoes-sistemas",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.intersecoes-sistemas",
+            "etapa": 1,
+            "caso": 192,
+            "transferencia": true
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-1",
+            "etapa": 2,
+            "caso": 193,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-2",
+            "etapa": 2,
+            "caso": 194,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas gráficas cobram 18 + 2x e 6 + 3x reais por x cópias. Com 13 cópias, qual é mais barata?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Parábolas",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l11.ler-transformar-graficos",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.ler-transformar-graficos",
+            "etapa": 1,
+            "caso": 196,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l11.quadratica",
+            "etapa": 1,
+            "caso": 197,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.quadratica",
+            "etapa": 1,
+            "caso": 198,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l11.raizes-graficas",
+            "etapa": 1,
+            "caso": 199,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.raizes-graficas",
+            "etapa": 1,
+            "caso": 200,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-3",
+            "etapa": 1,
+            "caso": 201,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 2,
+            "caso": 202,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 3,
+            "caso": 203,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 4,
+            "caso": 204,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 5,
+            "caso": 205,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 6,
+            "caso": 206,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.vertice-e-extremos",
+            "etapa": 1,
+            "caso": 207,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.vertice-e-extremos",
+            "etapa": 1,
+            "caso": 208,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "funcoes-3",
+            "etapa": 7,
+            "caso": 209,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 8,
+            "caso": 210,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 9,
+            "caso": 211,
+            "transferencia": false
+          },
+          {
+            "chave": "funcoes-3",
+            "etapa": 10,
+            "caso": 212,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.quadraticas-e-substituicao",
+            "etapa": 1,
+            "caso": 213,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.quadraticas-e-substituicao",
+            "etapa": 1,
+            "caso": 214,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l11.intersecoes",
+            "etapa": 1,
+            "caso": 215,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.intersecoes",
+            "etapa": 1,
+            "caso": 216,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l11.intervalos-sinais",
+            "etapa": 1,
+            "caso": 217,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.intervalos-sinais",
+            "etapa": 1,
+            "caso": 218,
+            "transferencia": true
+          },
+          {
+            "chave": "equacoes-em-recuperacao-2",
+            "etapa": 1,
+            "caso": 219,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-em-recuperacao-2",
+            "etapa": 2,
+            "caso": 220,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "A altura em metros de um jato é h(t) = −t² + 6t entre 0 e 6 segundos. Quando a altura é máxima?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Raízes e restos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.polinomio.intermediate.1",
+            "etapa": 1,
+            "caso": 221,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.intermediate.2",
+            "etapa": 1,
+            "caso": 222,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.intermediate.3",
+            "etapa": 1,
+            "caso": 223,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.intermediate.4",
+            "etapa": 1,
+            "caso": 224,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.divisao-e-resto",
+            "etapa": 1,
+            "caso": 225,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.divisao-e-resto",
+            "etapa": 1,
+            "caso": 226,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l08.potencias-e-restos-polinomiais",
+            "etapa": 1,
+            "caso": 227,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.potencias-e-restos-polinomiais",
+            "etapa": 1,
+            "caso": 228,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l08.girard",
+            "etapa": 1,
+            "caso": 229,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.girard",
+            "etapa": 1,
+            "caso": 230,
+            "transferencia": true
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 1,
+            "caso": 231,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 2,
+            "caso": 232,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 3,
+            "caso": 233,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 4,
+            "caso": 234,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 5,
+            "caso": 235,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-1",
+            "etapa": 2,
+            "caso": 236,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "polinomios-4",
+            "etapa": 6,
+            "caso": 237,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 7,
+            "caso": 238,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 8,
+            "caso": 239,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 9,
+            "caso": 240,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-4",
+            "etapa": 10,
+            "caso": 241,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-1",
+            "etapa": 1,
+            "caso": 242,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-2",
+            "etapa": 1,
+            "caso": 243,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-2",
+            "etapa": 2,
+            "caso": 244,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rotina só aceita P(x) = x³ − 4x + k se a divisão por x − 2 for exata. Qual valor de k deve usar?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Identidades",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l08.identidades",
+            "etapa": 1,
+            "caso": 245,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l08.identidades",
+            "etapa": 1,
+            "caso": 246,
+            "transferencia": true
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 1,
+            "caso": 247,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 2,
+            "caso": 248,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 3,
+            "caso": 249,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "polinomios-5",
+            "etapa": 4,
+            "caso": 250,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 5,
+            "caso": 251,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 6,
+            "caso": 252,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 7,
+            "caso": 253,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-1",
+            "etapa": 3,
+            "caso": 254,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "polinomios-5",
+            "etapa": 8,
+            "caso": 255,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 9,
+            "caso": 256,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-5",
+            "etapa": 10,
+            "caso": 257,
+            "transferencia": false
+          },
+          {
+            "chave": "polinomios-recuperacao-2",
+            "etapa": 3,
+            "caso": 258,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para conferir uma estimativa, a equipe calcula 504 × 496. O produto fica quanto abaixo de 500²?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Encontro de retas",
+      "rodadas": [
+        [
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 1,
+            "caso": 259,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 2,
+            "caso": 260,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 3,
+            "caso": 261,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 4,
+            "caso": 262,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 5,
+            "caso": 263,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 6,
+            "caso": 264,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 7,
+            "caso": 265,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 8,
+            "caso": 266,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 9,
+            "caso": 267,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-3",
+            "etapa": 10,
+            "caso": 268,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-1",
+            "etapa": 3,
+            "caso": 269,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-2",
+            "etapa": 3,
+            "caso": 270,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.circunferencia",
+            "etapa": 1,
+            "caso": 271,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l11.circunferencia",
+            "etapa": 1,
+            "caso": 272,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Dois robôs seguem y = 2x + 1 e y = 10 − x. Em qual ponto os trajetos se cruzam?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Valores lógicos",
+      "rodadas": [
+        [
+          {
+            "chave": "logica-em-1",
+            "etapa": 1,
+            "caso": 273,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 2,
+            "caso": 274,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 3,
+            "caso": 275,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 4,
+            "caso": 276,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 5,
+            "caso": 277,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 6,
+            "caso": 278,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 7,
+            "caso": 279,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-1",
+            "etapa": 8,
+            "caso": 280,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.conectivos-tabela-verdade",
+            "etapa": 1,
+            "caso": 281,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.conectivos-tabela-verdade",
+            "etapa": 1,
+            "caso": 282,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "logica-em-2",
+            "etapa": 1,
+            "caso": 283,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 2,
+            "caso": 284,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 3,
+            "caso": 285,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 4,
+            "caso": 286,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 5,
+            "caso": 287,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-1",
+            "etapa": 1,
+            "caso": 288,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-1",
+            "etapa": 2,
+            "caso": 289,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-1",
+            "etapa": 3,
+            "caso": 290,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "logica-em-2",
+            "etapa": 6,
+            "caso": 291,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 7,
+            "caso": 292,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-2",
+            "etapa": 8,
+            "caso": 293,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-2",
+            "etapa": 1,
+            "caso": 294,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-2",
+            "etapa": 2,
+            "caso": 295,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-recuperacao-2",
+            "etapa": 3,
+            "caso": 296,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O alarme toca quando a porta está aberta e o código está errado. Qual é a negação dessa condição?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Provas e falhas",
+      "rodadas": [
+        [
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 1,
+            "caso": 297,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 2,
+            "caso": 298,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 3,
+            "caso": 299,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 4,
+            "caso": 300,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 5,
+            "caso": 301,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 6,
+            "caso": 302,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 7,
+            "caso": 303,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-1",
+            "etapa": 8,
+            "caso": 304,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.logica.intermediate.1",
+            "etapa": 1,
+            "caso": 305,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "argumentacao-em-recuperacao-1",
+            "etapa": 1,
+            "caso": 306,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-recuperacao-1",
+            "etapa": 2,
+            "caso": 307,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-recuperacao-1",
+            "etapa": 3,
+            "caso": 308,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-recuperacao-2",
+            "etapa": 1,
+            "caso": 309,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-recuperacao-2",
+            "etapa": 2,
+            "caso": 310,
+            "transferencia": false
+          },
+          {
+            "chave": "argumentacao-em-recuperacao-2",
+            "etapa": 3,
+            "caso": 311,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 1,
+            "caso": 312,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 2,
+            "caso": 313,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 3,
+            "caso": 314,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "logica-em-5",
+            "etapa": 4,
+            "caso": 315,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 5,
+            "caso": 316,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 6,
+            "caso": 317,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 7,
+            "caso": 318,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 8,
+            "caso": 319,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 9,
+            "caso": 320,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-5",
+            "etapa": 10,
+            "caso": 321,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se um arquivo está corrompido, o teste falha. O teste falhou. Isso prova que o arquivo está corrompido?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Pistas e garantias",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.fila.intermediate.1",
+            "etapa": 1,
+            "caso": 322,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.intermediate.2",
+            "etapa": 1,
+            "caso": 323,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.intermediate.3",
+            "etapa": 1,
+            "caso": 324,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.fila.intermediate.4",
+            "etapa": 1,
+            "caso": 325,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.associacoes-por-pistas",
+            "etapa": 1,
+            "caso": 326,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.associacoes-por-pistas",
+            "etapa": 1,
+            "caso": 327,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l15.tabela-deducao",
+            "etapa": 1,
+            "caso": 328,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l15.tabela-deducao",
+            "etapa": 1,
+            "caso": 329,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "logica-em-4",
+            "etapa": 1,
+            "caso": 330,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 2,
+            "caso": 331,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 3,
+            "caso": 332,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 4,
+            "caso": 333,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 5,
+            "caso": 334,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 6,
+            "caso": 335,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.categorias-e-repeticao",
+            "etapa": 1,
+            "caso": 336,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.categorias-e-repeticao",
+            "etapa": 1,
+            "caso": 337,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "logica-em-4",
+            "etapa": 7,
+            "caso": 338,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 8,
+            "caso": 339,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 9,
+            "caso": 340,
+            "transferencia": false
+          },
+          {
+            "chave": "logica-em-4",
+            "etapa": 10,
+            "caso": 341,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.intermediate.1",
+            "etapa": 1,
+            "caso": 342,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.intermediate.2",
+            "etapa": 1,
+            "caso": 343,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.intermediate.3",
+            "etapa": 1,
+            "caso": 344,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.intermediate.4",
+            "etapa": 1,
+            "caso": 345,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual é o menor número de reservas que garante pelo menos três no mesmo turno, seja qual for a distribuição entre os cinco turnos?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Escolhas e códigos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.contagem.intermediate.1",
+            "etapa": 1,
+            "caso": 346,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.intermediate.2",
+            "etapa": 1,
+            "caso": 347,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.intermediate.3",
+            "etapa": 1,
+            "caso": 348,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.contagem.intermediate.4",
+            "etapa": 1,
+            "caso": 349,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.soma-produto",
+            "etapa": 1,
+            "caso": 350,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.soma-produto",
+            "etapa": 1,
+            "caso": 351,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-1",
+            "etapa": 1,
+            "caso": 352,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 2,
+            "caso": 353,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 3,
+            "caso": 354,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 4,
+            "caso": 355,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 5,
+            "caso": 356,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.arranjo-combinacao",
+            "etapa": 1,
+            "caso": 357,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.arranjo-combinacao",
+            "etapa": 1,
+            "caso": 358,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-1",
+            "etapa": 6,
+            "caso": 359,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 7,
+            "caso": 360,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-1",
+            "etapa": 8,
+            "caso": 361,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.multiplas-restricoes",
+            "etapa": 1,
+            "caso": 362,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.multiplas-restricoes",
+            "etapa": 1,
+            "caso": 363,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Uma equipe escolhe líder e suplente entre seis pessoas, sem acúmulo. Quantas listas pode formar?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Equipes e rotas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.caminhos.intermediate.1",
+            "etapa": 1,
+            "caso": 364,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.caminhos.intermediate.2",
+            "etapa": 1,
+            "caso": 365,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.caminhos.intermediate.3",
+            "etapa": 1,
+            "caso": 366,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 1,
+            "caso": 367,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 2,
+            "caso": 368,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 3,
+            "caso": 369,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-2",
+            "etapa": 4,
+            "caso": 370,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 5,
+            "caso": 371,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 6,
+            "caso": 372,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 7,
+            "caso": 373,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-2",
+            "etapa": 8,
+            "caso": 374,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-recuperacao-1",
+            "etapa": 1,
+            "caso": 375,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-recuperacao-1",
+            "etapa": 2,
+            "caso": 376,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-recuperacao-1",
+            "etapa": 3,
+            "caso": 377,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-recuperacao-2",
+            "etapa": 1,
+            "caso": 378,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-recuperacao-2",
+            "etapa": 2,
+            "caso": 379,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-recuperacao-2",
+            "etapa": 3,
+            "caso": 380,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quantos trajetos mínimos usam três passos à direita e dois para cima, sem obstáculos?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Restrições",
+      "rodadas": [
+        [
+          {
+            "chave": "combinacoes-3",
+            "etapa": 1,
+            "caso": 381,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 2,
+            "caso": 382,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 3,
+            "caso": 383,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 4,
+            "caso": 384,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 5,
+            "caso": 385,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 6,
+            "caso": 386,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-3",
+            "etapa": 7,
+            "caso": 387,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 8,
+            "caso": 388,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 9,
+            "caso": 389,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-3",
+            "etapa": 10,
+            "caso": 390,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 1,
+            "caso": 391,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 2,
+            "caso": 392,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 3,
+            "caso": 393,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "combinacoes-5",
+            "etapa": 4,
+            "caso": 394,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 5,
+            "caso": 395,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 6,
+            "caso": 396,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 7,
+            "caso": 397,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 8,
+            "caso": 398,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 9,
+            "caso": 399,
+            "transferencia": false
+          },
+          {
+            "chave": "combinacoes-5",
+            "etapa": 10,
+            "caso": 400,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um código de três dígitos admite zero inicial e repetição. Quantos códigos incluem ao menos um 7?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Distribuições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.combinatoria.intermediate.1",
+            "etapa": 1,
+            "caso": 401,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.intermediate.2",
+            "etapa": 1,
+            "caso": 402,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.intermediate.3",
+            "etapa": 1,
+            "caso": 403,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.combinatoria.intermediate.4",
+            "etapa": 1,
+            "caso": 404,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.intermediate.1",
+            "etapa": 1,
+            "caso": 405,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.intermediate.2",
+            "etapa": 1,
+            "caso": 406,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.intermediate.3",
+            "etapa": 1,
+            "caso": 407,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.intermediate.4",
+            "etapa": 1,
+            "caso": 408,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.conjuntos.intermediate.1",
+            "etapa": 1,
+            "caso": 409,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.intermediate.2",
+            "etapa": 1,
+            "caso": 410,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.intermediate.3",
+            "etapa": 1,
+            "caso": 411,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.conjuntos.intermediate.4",
+            "etapa": 1,
+            "caso": 412,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.dados.intermediate.1",
+            "etapa": 1,
+            "caso": 413,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.intermediate.2",
+            "etapa": 1,
+            "caso": 414,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.intermediate.3",
+            "etapa": 1,
+            "caso": 415,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.dados.intermediate.4",
+            "etapa": 1,
+            "caso": 416,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Três equipes identificadas dividem quatro sensores idênticos. É permitido que uma ou duas equipes não recebam sensores. Quantas distribuições existem?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Dados e eventos",
+      "rodadas": [
+        [
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 1,
+            "caso": 417,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 2,
+            "caso": 418,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 3,
+            "caso": 419,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 4,
+            "caso": 420,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.dados-somas",
+            "etapa": 1,
+            "caso": 421,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.dados-somas",
+            "etapa": 1,
+            "caso": 422,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 5,
+            "caso": 423,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 6,
+            "caso": 424,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 7,
+            "caso": 425,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-1",
+            "etapa": 8,
+            "caso": 426,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.condicional.intermediate.1",
+            "etapa": 1,
+            "caso": 427,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.dados-condicional",
+            "etapa": 1,
+            "caso": 428,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.dados-condicional",
+            "etapa": 1,
+            "caso": 429,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l13.cartas-eventos-condicionais",
+            "etapa": 1,
+            "caso": 430,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.cartas-eventos-condicionais",
+            "etapa": 1,
+            "caso": 431,
+            "transferencia": true
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-2",
+            "etapa": 1,
+            "caso": 432,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-2",
+            "etapa": 2,
+            "caso": 433,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-2",
+            "etapa": 3,
+            "caso": 434,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois dados justos deram soma 8. Qual é a chance de um deles mostrar 6?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Sorteios e urnas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.probabilidade.intermediate.1",
+            "etapa": 1,
+            "caso": 435,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.intermediate.2",
+            "etapa": 1,
+            "caso": 436,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.intermediate.3",
+            "etapa": 1,
+            "caso": 437,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.intermediate.4",
+            "etapa": 1,
+            "caso": 438,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.espaco-amostral",
+            "etapa": 1,
+            "caso": 439,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.espaco-amostral",
+            "etapa": 1,
+            "caso": 440,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 1,
+            "caso": 441,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 2,
+            "caso": 442,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 3,
+            "caso": 443,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 4,
+            "caso": 444,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 5,
+            "caso": 445,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.condicional-arvore-tabela",
+            "etapa": 1,
+            "caso": 446,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.condicional-arvore-tabela",
+            "etapa": 1,
+            "caso": 447,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 6,
+            "caso": 448,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 7,
+            "caso": 449,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-2",
+            "etapa": 8,
+            "caso": 450,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.contagem-combinatoria",
+            "etapa": 1,
+            "caso": 451,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l13.contagem-combinatoria",
+            "etapa": 1,
+            "caso": 452,
+            "transferencia": true
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-1",
+            "etapa": 1,
+            "caso": 453,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-1",
+            "etapa": 2,
+            "caso": 454,
+            "transferencia": false
+          },
+          {
+            "chave": "probabilidade-em-recuperacao-1",
+            "etapa": 3,
+            "caso": 455,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há quatro fichas verdes e duas roxas. A primeira sorteada foi verde e ficou fora da urna. Qual a chance de a próxima ser verde?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Distâncias no plano",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.coordenadas.intermediate.1",
+            "etapa": 1,
+            "caso": 456,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.intermediate.2",
+            "etapa": 1,
+            "caso": 457,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.intermediate.3",
+            "etapa": 1,
+            "caso": 458,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.coordenadas.intermediate.4",
+            "etapa": 1,
+            "caso": 459,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.coordenadas",
+            "etapa": 1,
+            "caso": 460,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.coordenadas",
+            "etapa": 1,
+            "caso": 461,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 1,
+            "caso": 462,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 2,
+            "caso": 463,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 3,
+            "caso": 464,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 4,
+            "caso": 465,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 5,
+            "caso": 466,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-1",
+            "etapa": 1,
+            "caso": 467,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 6,
+            "caso": 468,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 7,
+            "caso": 469,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-1",
+            "etapa": 8,
+            "caso": 470,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-em-recuperacao-2",
+            "etapa": 1,
+            "caso": 471,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma trilha liga (−2, 1) a (4, 9). Quanto se economiza em linha reta, comparando com o caminho que vai primeiro na horizontal até (4, 1) e depois na vertical?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Semelhança",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.semelhanca.intermediate.1",
+            "etapa": 1,
+            "caso": 472,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.intermediate.2",
+            "etapa": 1,
+            "caso": 473,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.intermediate.3",
+            "etapa": 1,
+            "caso": 474,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.semelhanca.intermediate.4",
+            "etapa": 1,
+            "caso": 475,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.tales",
+            "etapa": 1,
+            "caso": 476,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.tales",
+            "etapa": 1,
+            "caso": 477,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 1,
+            "caso": 478,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 2,
+            "caso": 479,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 3,
+            "caso": 480,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 4,
+            "caso": 481,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 5,
+            "caso": 482,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 6,
+            "caso": 483,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 7,
+            "caso": 484,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-2",
+            "etapa": 8,
+            "caso": 485,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.intermediate.1",
+            "etapa": 1,
+            "caso": 486,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.intermediate.2",
+            "etapa": 1,
+            "caso": 487,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.intermediate.3",
+            "etapa": 1,
+            "caso": 488,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.pitagoras.intermediate.4",
+            "etapa": 1,
+            "caso": 489,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma imagem de 24 cm² é ampliada com fator linear 1,5. Qual é a área ampliada?"
+    },
+    {
+      "numero": 26,
+      "titulo": "Recortes e áreas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.area.intermediate.1",
+            "etapa": 1,
+            "caso": 490,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.intermediate.2",
+            "etapa": 1,
+            "caso": 491,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.intermediate.3",
+            "etapa": 1,
+            "caso": 492,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.area.intermediate.4",
+            "etapa": 1,
+            "caso": 493,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.extremos.intermediate.1",
+            "etapa": 1,
+            "caso": 494,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 1,
+            "caso": 495,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 2,
+            "caso": 496,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 3,
+            "caso": 497,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 4,
+            "caso": 498,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 5,
+            "caso": 499,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 6,
+            "caso": 500,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 7,
+            "caso": 501,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 8,
+            "caso": 502,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 9,
+            "caso": 503,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-3",
+            "etapa": 10,
+            "caso": 504,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um painel triangular tem base 12 e altura 5. A ponta desliza paralela à base. A área muda?"
+    },
+    {
+      "numero": 27,
+      "titulo": "Polígonos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.angulos.intermediate.1",
+            "etapa": 1,
+            "caso": 505,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.intermediate.2",
+            "etapa": 1,
+            "caso": 506,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.intermediate.3",
+            "etapa": 1,
+            "caso": 507,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.angulos.intermediate.4",
+            "etapa": 1,
+            "caso": 508,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l18.poligonos-angulos",
+            "etapa": 1,
+            "caso": 509,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.poligonos-angulos",
+            "etapa": 1,
+            "caso": 510,
+            "transferencia": true
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 7,
+            "caso": 511,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 9,
+            "caso": 512,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 10,
+            "caso": 513,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma placa tem oito lados e é convexa. Qual é a soma dos ângulos internos?"
+    },
+    {
+      "numero": 28,
+      "titulo": "Arcos e tangentes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.circulo.intermediate.1",
+            "etapa": 1,
+            "caso": 514,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.intermediate.2",
+            "etapa": 1,
+            "caso": 515,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.intermediate.3",
+            "etapa": 1,
+            "caso": 516,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.intermediate.4",
+            "etapa": 1,
+            "caso": 517,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.circulos-medidas-e-angulos",
+            "etapa": 1,
+            "caso": 518,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.circulos-medidas-e-angulos",
+            "etapa": 1,
+            "caso": 519,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 1,
+            "caso": 520,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 2,
+            "caso": 521,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 3,
+            "caso": 522,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 4,
+            "caso": 523,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l18.circulos-e-tangentes",
+            "etapa": 1,
+            "caso": 524,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.circulos-e-tangentes",
+            "etapa": 1,
+            "caso": 525,
+            "transferencia": true
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 5,
+            "caso": 526,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 6,
+            "caso": 527,
+            "transferencia": false
+          },
+          {
+            "chave": "geometria-plana-4",
+            "etapa": 8,
+            "caso": 528,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma pista circular de raio 12 m terá uma faixa em um arco de 120°. Qual é o comprimento da faixa?"
+    },
+    {
+      "numero": 29,
+      "titulo": "Razões e alturas",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l18.angulos-notaveis",
+            "etapa": 1,
+            "caso": 529,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.angulos-notaveis",
+            "etapa": 1,
+            "caso": 530,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l18.razoes-triangulo",
+            "etapa": 1,
+            "caso": 531,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.razoes-triangulo",
+            "etapa": 1,
+            "caso": 532,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l18.alturas-distancias-navegacao",
+            "etapa": 1,
+            "caso": 533,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.alturas-distancias-navegacao",
+            "etapa": 1,
+            "caso": 534,
+            "transferencia": true
+          },
+          {
+            "chave": "trigonometria-recuperacao-2",
+            "etapa": 1,
+            "caso": 535,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-recuperacao-2",
+            "etapa": 2,
+            "caso": 536,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-recuperacao-2",
+            "etapa": 3,
+            "caso": 537,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.trigonometria.intermediate.1",
+            "etapa": 1,
+            "caso": 538,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.intermediate.2",
+            "etapa": 1,
+            "caso": 539,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.intermediate.3",
+            "etapa": 1,
+            "caso": 540,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.intermediate.4",
+            "etapa": 1,
+            "caso": 541,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rampa sobe 1,5 m em 6 m na horizontal. Qual é a inclinação percentual?"
+    },
+    {
+      "numero": 30,
+      "titulo": "Senos e cossenos",
+      "rodadas": [
+        [
+          {
+            "chave": "trigonometria-3",
+            "etapa": 1,
+            "caso": 542,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 2,
+            "caso": 543,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 3,
+            "caso": 544,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 4,
+            "caso": 545,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l18.lei-senos-cossenos",
+            "etapa": 1,
+            "caso": 546,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.lei-senos-cossenos",
+            "etapa": 1,
+            "caso": 547,
+            "transferencia": true
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 5,
+            "caso": 548,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 6,
+            "caso": 549,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 7,
+            "caso": 550,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "trigonometria-3",
+            "etapa": 8,
+            "caso": 551,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 9,
+            "caso": 552,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-3",
+            "etapa": 10,
+            "caso": 553,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas hastes de 5 m e 8 m formam 60°. Qual é a distância entre as pontas livres?"
+    },
+    {
+      "numero": 31,
+      "titulo": "Construções",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l18.construcoes",
+            "etapa": 1,
+            "caso": 554,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.construcoes",
+            "etapa": 1,
+            "caso": 555,
+            "transferencia": true
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 1,
+            "caso": 556,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 2,
+            "caso": 557,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 3,
+            "caso": 558,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l18.area-seno",
+            "etapa": 1,
+            "caso": 559,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.area-seno",
+            "etapa": 1,
+            "caso": 560,
+            "transferencia": true
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 4,
+            "caso": 561,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 5,
+            "caso": 562,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 6,
+            "caso": 563,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 7,
+            "caso": 564,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "trigonometria-4",
+            "etapa": 8,
+            "caso": 565,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 9,
+            "caso": 566,
+            "transferencia": false
+          },
+          {
+            "chave": "trigonometria-4",
+            "etapa": 10,
+            "caso": 567,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas armações têm hastes de 6 e 10 cm. O ângulo entre elas é 30° numa e 150° na outra. Qual triângulo tem maior área?"
+    },
+    {
+      "numero": 32,
+      "titulo": "Superfícies",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.cubos.intermediate.1",
+            "etapa": 1,
+            "caso": 568,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.2",
+            "etapa": 1,
+            "caso": 569,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.3",
+            "etapa": 1,
+            "caso": 570,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.4",
+            "etapa": 1,
+            "caso": 571,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "espaco-2",
+            "etapa": 1,
+            "caso": 572,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 2,
+            "caso": 573,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 3,
+            "caso": 574,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 4,
+            "caso": 575,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 5,
+            "caso": 576,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l19.planificacoes-area",
+            "etapa": 1,
+            "caso": 577,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.planificacoes-area",
+            "etapa": 1,
+            "caso": 578,
+            "transferencia": true
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 6,
+            "caso": 579,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 7,
+            "caso": 580,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-2",
+            "etapa": 8,
+            "caso": 581,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma embalagem cúbica fechada passa de 3 cm para 6 cm de aresta. Por quanto se multiplica o papel necessário, sem abas?"
+    },
+    {
+      "numero": 33,
+      "titulo": "Volumes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.espacial.intermediate.1",
+            "etapa": 1,
+            "caso": 582,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.2",
+            "etapa": 1,
+            "caso": 583,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.3",
+            "etapa": 1,
+            "caso": 584,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.4",
+            "etapa": 1,
+            "caso": 585,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.volumes",
+            "etapa": 1,
+            "caso": 586,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.volumes",
+            "etapa": 1,
+            "caso": 587,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "espaco-3",
+            "etapa": 1,
+            "caso": 588,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 2,
+            "caso": 589,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 3,
+            "caso": 590,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 4,
+            "caso": 591,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 5,
+            "caso": 592,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "espaco-3",
+            "etapa": 6,
+            "caso": 593,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 7,
+            "caso": 594,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 8,
+            "caso": 595,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 9,
+            "caso": 596,
+            "transferencia": false
+          },
+          {
+            "chave": "espaco-3",
+            "etapa": 10,
+            "caso": 597,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quantos cones cheios de areia enchem um cilindro de mesma base e mesma altura, sem perdas?"
+    },
+    {
+      "numero": 34,
+      "titulo": "Cortes e encaixes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.analitica3d.intermediate.1",
+            "etapa": 1,
+            "caso": 598,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.analitica3d.intermediate.2",
+            "etapa": 1,
+            "caso": 599,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.analitica3d.intermediate.3",
+            "etapa": 1,
+            "caso": 600,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.analitica3d.intermediate.4",
+            "etapa": 1,
+            "caso": 601,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l19.coordenadas-capacidade-embalagem",
+            "etapa": 1,
+            "caso": 602,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.coordenadas-capacidade-embalagem",
+            "etapa": 1,
+            "caso": 603,
+            "transferencia": true
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l19.cortes-obliquos",
+            "etapa": 1,
+            "caso": 604,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l19.cortes-obliquos",
+            "etapa": 1,
+            "caso": 605,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Uma caixa de 5 × 4 × 6 cm recebe cubos inteiros de aresta 2 cm alinhados às faces. Quantos cabem?"
+    },
+    {
+      "numero": 35,
+      "titulo": "Oficina 3D",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.intermediate",
+            "etapa": 1,
+            "caso": 606,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.intermediate",
+            "etapa": 2,
+            "caso": 607,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.oficina-pecas.intermediate",
+            "etapa": 3,
+            "caso": 608,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma equipe fotografou só a frente de um bloco. A foto mostra um quadrado cheio de 3 por 3. Isso prova que há 27 cubos?"
+    }
+  ]
+}

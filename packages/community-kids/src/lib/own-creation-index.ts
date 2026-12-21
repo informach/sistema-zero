@@ -114,6 +114,7 @@ export async function causalCreationIndex(
         name: entry.name,
         itemUpdatedAt: entry.itemUpdatedAt,
         bytes: entry.bytes,
+        thumb: entry.thumb ?? null,
       })),
       nextCursor: nextCursor
         ? `pinta-causal.${Buffer.from(JSON.stringify({ source, epoch, cursor: nextCursor })).toString('base64url')}`
@@ -121,4 +122,37 @@ export async function causalCreationIndex(
       restarted,
     },
   }
+}
+
+/** O maior `limit` que a lista da conta aceita (legado e transporte canônico). */
+export const OWN_CREATION_INDEX_MAX_LIMIT = 500
+
+/**
+ * Quantos itens pedir para ainda mostrar `limit` depois de tirar os escondidos: cada tirado pode
+ * estar na página, então pede-se a mais o número deles (no teto da lista).
+ */
+export function limitWithHidden(limit: number, hidden: ReadonlySet<string>): number {
+  return Math.min(limit + hidden.size, Math.max(limit, OWN_CREATION_INDEX_MAX_LIMIT))
+}
+
+/**
+ * Tira da página os itens que a criança tirou da galeria ("Tirar daqui", 30 dias guardados). A
+ * página não é cortada de volta ao `limit`: cortar perderia itens entre esta página e o cursor.
+ */
+export function withoutHiddenCreations(reply: IndexReply, hidden: ReadonlySet<string>): IndexReply {
+  if (hidden.size === 0 || reply.status !== 200) return reply
+  const body = reply.body
+  if (!body || typeof body !== 'object' || !('items' in body) || !Array.isArray(body.items))
+    return reply
+  const items = body.items.filter(
+    (item: unknown) =>
+      !(
+        item &&
+        typeof item === 'object' &&
+        'itemId' in item &&
+        typeof item.itemId === 'string' &&
+        hidden.has(item.itemId)
+      ),
+  )
+  return items.length === body.items.length ? reply : { ...reply, body: { ...body, items } }
 }

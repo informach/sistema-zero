@@ -12,6 +12,7 @@ import {
 } from 'three'
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { prepareSceneBounds, sceneBounds } from '../scene/bounds'
+import { SceneQuadView } from './SceneQuadView'
 import { ViewportThumbnail } from './viewportThumbnail'
 
 /** Mesmo papel claro do editor antigo: a galeria mostra as duas gerações lado a lado. */
@@ -68,6 +69,7 @@ import type { SceneSkinPaintPreview } from '../state/sceneSkinPaintGesture'
 import { CapturedPaintInput } from './CapturedPaintInput'
 import { DemandRenderLoop } from './demandRenderLoop'
 import { paintPointerPath } from './paintPointerPath'
+import { corteMantem, planoDoCorte, type SceneSection } from './planoDoCorte'
 import { SceneAreaSelection, type SceneAreaTool } from './SceneAreaSelection'
 import { SceneAxisHandles } from './SceneAxisHandles'
 import { SceneBodyMove } from './SceneBodyMove'
@@ -79,10 +81,16 @@ import { SceneGuideAnnotation } from './SceneGuideAnnotation'
 import { SceneMoldeGuide, type SceneMoldeGuideState } from './SceneMoldeGuide'
 import { ScenePaintInput } from './ScenePaintInput'
 import { ScenePreviewGuide, type ScenePreviewGuideState } from './ScenePreviewGuide'
+import {
+  SceneCotaLabels,
+  SceneReferenceGuide,
+  type SceneReferenceGuideState,
+} from './SceneReferenceGuide'
 import { SceneSelectionOutline } from './SceneSelectionOutline'
 import { SceneSkinWeightOverlay, type SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import { SceneSupportOverlay } from './SceneSupportOverlay'
 import { SceneTransformGizmo } from './SceneTransformGizmo'
+import { SceneTurntableTable } from './SceneTurntableTable'
 import { SceneComponentPicker } from './sceneComponentPicking'
 import { SceneCutPicker } from './sceneCutPicking'
 import { pickSceneKnifePoint } from './sceneKnifePicking'
@@ -102,7 +110,7 @@ import type {
   SceneViewportPort,
 } from './sceneViewportTypes'
 import type { CameraView } from './types'
-import { ViewportCamera } from './viewportCamera'
+import { type SceneTurntableStop, turntableTable, ViewportCamera } from './viewportCamera'
 import { createViewportOrbit } from './viewportNavigation'
 import { workshopLights } from './workshopLights'
 
@@ -111,7 +119,17 @@ export type SceneRenderer = Pick<
   WebGLRenderer,
   'setPixelRatio' | 'setClearColor' | 'setSize' | 'render' | 'dispose'
 > &
-  Partial<Pick<WebGLRenderer, 'forceContextLoss' | 'shadowMap'>>
+  Partial<
+    Pick<
+      WebGLRenderer,
+      | 'forceContextLoss'
+      | 'shadowMap'
+      | 'setScissor'
+      | 'setViewport'
+      | 'setScissorTest'
+      | 'localClippingEnabled'
+    >
+  >
 
 /** Browser owner only: navigation, picking, context lifecycle and demand scheduling. */
 export class SceneViewport implements SceneViewportPort {
@@ -130,8 +148,26 @@ export class SceneViewport implements SceneViewportPort {
   private readonly poseGuide = new SceneSupportOverlay(4)
   private readonly previewGuide = new ScenePreviewGuide()
   private readonly moldeGuide = new SceneMoldeGuide()
+  /** O boneco e o Medir do Construtor: ajudantes de tela, fora do toque e da foto. */
+  private readonly referenceGuide = new SceneReferenceGuide()
+  /** A mesa presa da Faísca: `null` = a câmera de sempre. */
+  private turntable: SceneTurntableStop | null = null
+  private readonly turntableTable = new SceneTurntableTable()
+  private turntableFrame: string | null = null
+  /**
+   * O Explorador (17/12/2026) olha a MESMA mesa presa também de frente, de lado e de cima
+   * (`setView` com a mesa ligada): `null` = a diagonal da parada.
+   */
+  private turntableView: Exclude<CameraView, 'free'> | null = null
+  /** As "4 vistas" do Inventor (`setQuadView`): quatro câmeras no mesmo WebGL; `null` = uma. */
+  private quad: SceneQuadView | null = null
+  /** O Corte do Visionário (`setSection`): só na tela e só no palco principal; `null` = inteiro. */
+  private section: SceneSection | null = null
+  private gridWanted = true
   private guideAnnotation: SceneGuideAnnotation | null = null
   private groundLabels: SceneGroundLabels | null = null
+  /** Os rótulos das cotas do Visionário (HTML por cima do canvas, fora das fotos). */
+  private cotaLabels: SceneCotaLabels | null = null
   private groundLabelsWanted = false
   private readonly weightPoints = new SceneSkinWeightOverlay()
   private readonly brushCursor = new SceneBrushCursor()
@@ -226,6 +262,8 @@ export class SceneViewport implements SceneViewportPort {
         this.brushCursor.root,
         this.ground.root,
         this.moldeGuide.root,
+        this.referenceGuide.root,
+        this.turntableTable.root,
         this.outline.root,
         this.pivot,
         ...this.lights,
@@ -286,6 +324,7 @@ export class SceneViewport implements SceneViewportPort {
       }
       this.guideAnnotation = new SceneGuideAnnotation(canvas)
       this.groundLabels = new SceneGroundLabels(canvas)
+      this.cotaLabels = new SceneCotaLabels(canvas)
       this.pivotHandles = new SceneAxisHandles(
         canvas,
         () => this.rig.camera,
@@ -357,9 +396,11 @@ export class SceneViewport implements SceneViewportPort {
           )
         }
         this.guideAnnotation?.draw(this.rig.camera, this.previewGuide.ghostLabelPoints)
-        this.groundLabels?.draw(this.rig.camera, this.rig.target)
+        if (!this.quad) this.groundLabels?.draw(this.rig.camera, this.rig.target)
+        this.cotaLabels?.draw(this.rig.camera, this.referenceGuide.cotaLabels(), !this.quad)
         this.paint?.draw()
-        this.renderer.render(this.scene, this.rig.camera)
+        if (this.quad) this.renderQuad()
+        else this.renderer.render(this.scene, this.rig.camera)
         return moving
       })
       if (callbacks.paint)
@@ -399,6 +440,8 @@ export class SceneViewport implements SceneViewportPort {
         (event) => {
           const pointer = { x: event.clientX, y: event.clientY }
           if (this.bodyMoving || this.bodySelection) return { ...pointer }
+          // Nas 4 vistas o toque só escolhe (pelo `onUp`, na área sob o ponteiro): nada se arrasta.
+          if (this.quad) return null
           const guide = this.callbacks.guideInput?.()
           if (guide?.cut || guide?.knife || guide?.pivot || guide?.rig) return null
           if (guide && !this.contextLost && this.paintMode !== 'look') {
@@ -694,7 +737,11 @@ export class SceneViewport implements SceneViewportPort {
     this.updateEditingEnabled()
     this.updateVisibility(supports, weights)
     if (first) this.frame()
-    else {
+    else if (this.turntable !== null) {
+      // A mesa só reenquadra quando cresce, e nunca no meio de um arrasto (o plano do gesto
+      // depende da câmera de quando ele começou).
+      if (!this.bodyMoving) this.applyTurntable(false)
+    } else {
       if (this.rig.keepBoundsInDepth(this.bounds(false)) && this.orbit)
         this.orbit.maxDistance = Math.max(
           this.orbit.maxDistance,
@@ -872,6 +919,12 @@ export class SceneViewport implements SceneViewportPort {
       this.onCameraChange,
     )
     orbit.enableDamping = !this.reducedMotion && this.paintMode !== 'paint'
+    if (this.turntable !== null) {
+      // Mesa presa: nada de girar, arrastar a vista ou aproximar com o dedo ou a roda.
+      orbit.enableRotate = false
+      orbit.enablePan = false
+      orbit.enableZoom = false
+    }
     return orbit
   }
 
@@ -935,7 +988,10 @@ export class SceneViewport implements SceneViewportPort {
       )
     }
     const bounds = this.bounds(true)
-    this.ground.update(this.bounds(false))
+    const whole = this.bounds(false)
+    this.ground.update(whole)
+    // O plano do corte acompanha as medidas do modelo visível (mover, isolar, outro documento).
+    this.applySection(whole)
     this.outline.update(
       this.resource,
       this.componentSelection?.mode === 'edge' ? new Set() : this.covered(this.selected),
@@ -945,7 +1001,8 @@ export class SceneViewport implements SceneViewportPort {
       this.selected.length === 1
         ? this.index?.scene.worldMatrices.get(this.selected[0] ?? '')
         : undefined
-    this.pivot.visible = Boolean(world && bounds)
+    // Na mesa da Faísca não há eixos nem alças: só o contorno da peça escolhida.
+    this.pivot.visible = Boolean(world && bounds) && this.turntable === null
     const selectedNode =
       this.selected.length === 1 ? this.index?.scene.nodes.get(this.selected[0]!) : null
     const localBounds =
@@ -1124,6 +1181,14 @@ export class SceneViewport implements SceneViewportPort {
 
   setView(view: CameraView): void {
     if (this.disposed) return
+    if (this.turntable !== null) {
+      // Na mesa presa a vista reta continua presa (sem girar, arrastar ou aproximar), com a mesa
+      // e as casas dela; `setTurntableStop` volta para a diagonal.
+      this.cancelGesture()
+      this.turntableView = view === 'free' ? null : view
+      this.applyTurntable(true)
+      return
+    }
     this.cancelGesture()
     this.orbit?.dispose()
     this.rig.setView(view, this.bounds(false))
@@ -1156,12 +1221,37 @@ export class SceneViewport implements SceneViewportPort {
       this.boundsCache ?? undefined,
     )
     if (!bounds) return null
+    // A foto é sempre do modelo INTEIRO: o Corte sai só durante a foto (e a sombra é refeita
+    // sem ele) e volta logo depois.
+    const cut = this.resource.sectionPlane !== null
+    if (cut) {
+      this.renderer.localClippingEnabled = false
+      this.ground.invalidateShadow()
+    }
+    try {
+      return this.takePhoto(bounds, capture)
+    } finally {
+      if (cut) {
+        this.renderer.localClippingEnabled = true
+        this.ground.invalidateShadow()
+        this.request()
+      }
+    }
+  }
+
+  private takePhoto(
+    bounds: NonNullable<ReturnType<typeof sceneBounds>>,
+    capture?: { size: number; angle: number; elevation?: number },
+  ): string | null {
+    if (!this.thumbnail) return null
     return this.thumbnail.render(
       this.scene,
       bounds,
       [
         this.ground.root,
         this.moldeGuide.root,
+        this.referenceGuide.root,
+        this.turntableTable.root,
         this.outline.root,
         this.pivot,
         this.faces.root,
@@ -1177,8 +1267,61 @@ export class SceneViewport implements SceneViewportPort {
     )
   }
 
+  /**
+   * A mesa da Faísca (16/12/2026): a câmera fica na diagonal, presa em uma das quatro paradas
+   * (0, 90, 180 e 270 graus em volta da mesa), sem girar, arrastar ou aproximar, sempre
+   * enquadrando a mesa com a criação. A grade e os eixos saem; entram a mesa e a bandeirinha.
+   * `null` devolve a câmera de sempre.
+   */
+  setTurntableStop(stop: SceneTurntableStop | null): void {
+    if (this.disposed || (stop === this.turntable && this.turntableView === null)) return
+    this.cancelGesture()
+    const leaving = stop === null
+    this.turntable = stop
+    this.turntableView = null
+    if (leaving) {
+      this.turntableFrame = null
+      this.turntableTable.update(null)
+      this.groundLabels?.setTable(null)
+      this.ground.grid.visible = this.gridWanted
+      this.groundLabels?.setEnabled(this.gridWanted && this.groundLabelsWanted)
+      this.orbit?.dispose()
+      this.orbit = this.contextLost ? null : this.makeOrbit()
+      this.updateEditingEnabled()
+      this.updateVisibility()
+      return
+    }
+    this.ground.grid.visible = false
+    // As casas do chão de sempre somem; com os rótulos pedidos (Explorador), entram as da mesa.
+    this.groundLabels?.setEnabled(this.groundLabelsWanted)
+    this.applyTurntable(true)
+    this.updateEditingEnabled()
+    this.updateVisibility()
+  }
+
+  private applyTurntable(force: boolean): void {
+    if (this.turntable === null) return
+    const table = turntableTable(this.bounds(false))
+    const key = JSON.stringify([this.turntable, this.turntableView, table.bounds])
+    if (!force && key === this.turntableFrame) return
+    this.turntableFrame = key
+    this.turntableTable.update(table.half)
+    this.groundLabels?.setTable({ half: table.half, view: this.turntableView ?? 'mesa' })
+    this.orbit?.dispose()
+    if (this.turntableView) this.rig.setView(this.turntableView, table.bounds)
+    else this.rig.setTurntableStop(this.turntable, table.bounds)
+    this.gizmo?.setCamera(this.rig.camera)
+    this.orbit = this.contextLost ? null : this.makeOrbit()
+    this.request()
+  }
+
   frame(selectionOnly = false): void {
     if (this.disposed) return
+    if (this.turntable !== null) {
+      this.cancelGesture()
+      this.applyTurntable(true)
+      return
+    }
     this.cancelGesture()
     this.rig.frame(this.bounds(selectionOnly) ?? this.bounds(false))
     this.orbit?.update()
@@ -1282,7 +1425,17 @@ export class SceneViewport implements SceneViewportPort {
     this.request()
   }
 
+  /** O boneco e a linha do Medir do Construtor: ajudantes de tela, fora do toque e da foto. */
+  setReferenceGuide(guide: SceneReferenceGuideState | null): void {
+    if (this.disposed) return
+    this.referenceGuide.update(guide)
+    this.request()
+  }
+
   setGridVisible(visible: boolean): void {
+    this.gridWanted = visible
+    // Na mesa da Faísca a grade fica escondida; a escolha vale ao sair dela.
+    if (this.turntable !== null) return
     if (this.disposed || visible === this.ground.grid.visible) return
     this.ground.grid.visible = visible
     // Sem a grade não há casas para dar nome: os rótulos somem junto.
@@ -1293,7 +1446,72 @@ export class SceneViewport implements SceneViewportPort {
   setGroundLabels(visible: boolean): void {
     if (this.disposed) return
     this.groundLabelsWanted = visible
-    this.groundLabels?.setEnabled(visible && this.ground.grid.visible)
+    // Na mesa presa a grade fica escondida, mas a mesa tem as casas dela. Nas 4 vistas, nada.
+    this.groundLabels?.setEnabled(
+      visible && !this.quad && (this.turntable !== null || this.ground.grid.visible),
+    )
+    this.request()
+  }
+
+  /**
+   * ⭐ As "4 vistas" do Inventor (17/12/2026): a diagonal da mesa e as vistas de frente, de lado e
+   * de cima JUNTAS, ao vivo, no mesmo WebGL (`SceneQuadView`, com `setScissor`/`setViewport`).
+   * O toque escolhe a peça pela área sob o ponteiro; nada se arrasta nas 4 vistas. Abaixo de 30
+   * quadros por segundo seguidos, as três pequenas viram fotos refeitas ao soltar.
+   */
+  setQuadView(on: boolean): void {
+    if (this.disposed || on === !!this.quad) return
+    this.cancelGesture()
+    if (on) {
+      this.quad = new SceneQuadView(this.renderer, this.scene, this.request)
+      this.groundLabels?.setEnabled(false)
+    } else {
+      this.quad?.dispose()
+      this.quad = null
+      this.setGroundLabels(this.groundLabelsWanted)
+    }
+    // As 4 vistas não cortam: o corte sai com elas e volta quando o palco é um só de novo.
+    this.applySection(this.bounds(false))
+    this.request()
+  }
+
+  /** O modo das 4 vistas (`null` desligadas): ao vivo ou com as três pequenas em fotos. */
+  get quadViewMode(): 'live' | 'photos' | null {
+    return this.quad?.mode ?? null
+  }
+
+  /** O que as 4 vistas enquadram: a mesa presa inteira (ou a criação, sem a mesa). */
+  private quadBounds() {
+    return this.turntable !== null ? turntableTable(this.bounds(false)).bounds : this.bounds(false)
+  }
+
+  private renderQuad(): void {
+    const quad = this.quad
+    if (!quad) return
+    const parent = this.canvas.parentElement ?? this.canvas
+    const width = parent.clientWidth || this.canvas.clientWidth
+    const height = parent.clientHeight || this.canvas.clientHeight
+    quad.frame(this.quadBounds(), this.turntable ?? 0, width, height)
+    quad.render(width, height, typeof performance === 'undefined' ? Date.now() : performance.now())
+  }
+
+  /**
+   * A "Cônica" do Visionário (18/12/2026): a diagonal (da mesa presa ou da vista livre) com a câmera
+   * em perspectiva, na mesma direção, enquadrando a mesa e o modelo. O padrão segue ortográfico; as
+   * vistas retas não mudam. O toque, a foto e as camadas leem `rig.camera`, então seguem a ativa.
+   */
+  setProjection(projection: 'perspective' | 'orthographic'): void {
+    if (this.disposed || projection === this.rig.freeProjection) return
+    this.cancelGesture()
+    this.rig.setFreeProjection(projection)
+    if (this.turntable !== null) {
+      this.applyTurntable(true)
+      return
+    }
+    this.rig.setView(this.rig.view, this.bounds(false))
+    this.gizmo?.setCamera(this.rig.camera)
+    this.orbit?.dispose()
+    this.orbit = this.contextLost ? null : this.makeOrbit()
     this.request()
   }
 
@@ -1301,6 +1519,30 @@ export class SceneViewport implements SceneViewportPort {
     if (this.disposed) return
     this.resource.setXray(on)
     this.request()
+  }
+
+  /**
+   * O Corte do Visionário (18/12/2026, "Corte aberto"): um plano por eixo (`planoDoCorte`, das
+   * medidas do modelo visível) corta SÓ os materiais do modelo, na tela; o verso escuro vira o lado
+   * de dentro. Guias, mesa, Guardiã, cotas e pivô não são cortados; o toque ignora o lado cortado;
+   * a foto sai inteira; o documento e o .glb nunca mudam. Só no palco principal (as 4 vistas não
+   * cortam). `null` devolve tudo como era.
+   */
+  setSection(corte: SceneSection | null): void {
+    if (this.disposed) return
+    this.section = corte ? { ...corte } : null
+    this.applySection(this.bounds(false))
+    this.request()
+  }
+
+  private applySection(bounds: ReturnType<typeof sceneBounds> | null): void {
+    const plane = this.section && !this.quad ? planoDoCorte(bounds, this.section) : null
+    const before = this.resource.sectionPlane
+    const changed = plane ? !before?.equals(plane) : before !== null
+    this.resource.setSection(plane)
+    this.renderer.localClippingEnabled = plane !== null
+    // A sombra é guardada (não refeita a cada quadro): o corte novo pede a dele.
+    if (changed) this.ground.invalidateShadow()
   }
 
   setMovementStep(step: number | null): void {
@@ -1411,7 +1653,8 @@ export class SceneViewport implements SceneViewportPort {
     const enabled = !this.contextLost && !this.pose
     this.body?.setEnabled(!this.contextLost && (!this.pose || this.animationEditing))
     this.gizmo?.setEnabled(
-      !this.contextLost &&
+      this.turntable === null &&
+        !this.contextLost &&
         (!this.pose || this.animationEditing) &&
         !this.painting &&
         !this.skinPaintEnabled,
@@ -1667,9 +1910,15 @@ export class SceneViewport implements SceneViewportPort {
           this.rig.camera,
         )
         const covered = this.covered(this.selected)
+        const section = this.resource.sectionPlane
         const hit = ray.intersectObjects(this.resource.root.children, false).find((hit) => {
           const instance = this.resource.instanceFor(hit.object)
-          return hit.object.visible && instance && !covered.has(instance.sourceNodeId)
+          return (
+            hit.object.visible &&
+            corteMantem(section, hit.point) &&
+            instance &&
+            !covered.has(instance.sourceNodeId)
+          )
         })
         this.callbacks.hover(
           hit ? (this.resource.instanceFor(hit.object)?.sourceNodeId ?? null) : null,
@@ -1710,6 +1959,14 @@ export class SceneViewport implements SceneViewportPort {
       return
     const rect = this.canvas.getBoundingClientRect()
     if (rect.width <= 0 || rect.height <= 0) return
+    if (this.quad) {
+      this.quad.frame(this.quadBounds(), this.turntable ?? 0, rect.width, rect.height)
+      const picked =
+        this.index &&
+        this.quad.pick(event.clientX - rect.left, event.clientY - rect.top, this.resource)
+      if (picked) this.callbacks.select(picked.id, event.shiftKey || event.ctrlKey || event.metaKey)
+      return
+    }
     const rig = this.callbacks.guideInput?.()?.rig
     if (rig) {
       if (!rig.enabled) return
@@ -1790,7 +2047,7 @@ export class SceneViewport implements SceneViewportPort {
       // travada não muda nada (quem arrastou girou a câmera). A peça travada à frente encobre.
       const hit = ray
         .intersectObjects(this.resource.root.children, false)
-        .find((h) => h.object.visible)
+        .find((h) => h.object.visible && corteMantem(this.resource.sectionPlane, h.point))
       const instance = hit ? this.resource.instanceFor(hit.object) : null
       if (!hit || !instance || instance.locked) return
       const faceId = hit.faceIndex == null ? null : this.resource.faceFor(hit.object, hit.faceIndex)
@@ -1812,7 +2069,12 @@ export class SceneViewport implements SceneViewportPort {
     }
     const hit = ray
       .intersectObjects(this.resource.root.children, false)
-      .find((hit) => hit.object.visible && !this.resource.instanceFor(hit.object)?.locked)
+      .find(
+        (hit) =>
+          hit.object.visible &&
+          corteMantem(this.resource.sectionPlane, hit.point) &&
+          !this.resource.instanceFor(hit.object)?.locked,
+      )
     const instance = hit ? this.resource.instanceFor(hit.object) : null
     this.callbacks.select(
       instance?.sourceNodeId ?? null,
@@ -1871,9 +2133,12 @@ export class SceneViewport implements SceneViewportPort {
     if (this.disposed) return
     this.disposed = true
     this.loop?.dispose()
+    this.quad?.dispose()
+    this.quad = null
     this.gizmo?.dispose()
     this.guideAnnotation?.dispose()
     this.groundLabels?.dispose()
+    this.cotaLabels?.dispose()
     this.area?.dispose()
     this.paint?.dispose()
     this.body?.dispose()
@@ -1898,6 +2163,8 @@ export class SceneViewport implements SceneViewportPort {
     this.poseGuide.dispose()
     this.previewGuide.dispose()
     this.moldeGuide.dispose()
+    this.referenceGuide.dispose()
+    this.turntableTable.dispose()
     this.pivotHandles?.dispose()
     this.weightPoints.dispose()
     this.brushCursor.dispose()

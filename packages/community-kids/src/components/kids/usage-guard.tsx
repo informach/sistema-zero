@@ -7,7 +7,7 @@ import {
   type UsageStatus,
 } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsMascot } from './mascot'
 
@@ -76,7 +76,20 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     [profileId],
   )
 
+  // Uma pausa ou retomada pode chegar antes da resposta do batimento anterior.
+  const sequence = useRef(0)
+  const applied = useRef(0)
+  useEffect(
+    () => () => {
+      applied.current = ++sequence.current
+    },
+    [],
+  )
   const send = useCallback((action: UsageBeatAction) => {
+    const request = ++sequence.current
+    // Uma pausa invalida os batimentos anteriores. Entre batimentos lentos, vale
+    // o mais novo já respondido, mesmo se outro ainda estiver na rede.
+    if (action === 'pause') applied.current = request - 1
     fetch('/api/usage/heartbeat', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -86,7 +99,9 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     })
       .then(async (res) => (res.ok ? ((await res.json()) as unknown) : null))
       .then((body) => {
-        if (isUsageStatus(body)) applyRef.current(body)
+        if (request <= applied.current || !isUsageStatus(body)) return
+        applied.current = request
+        applyRef.current(body)
       })
       .catch(() => {
         // Rede fora: o próximo batimento acerta. O relógio do servidor não conta o buraco.
@@ -120,18 +135,36 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
   useEffect(() => {
     if (blocked) return
     const visible = () => document.visibilityState === 'visible'
-    if (visible()) send('beat')
+    // Na saída, pagehide e visibilitychange podem chegar em qualquer ordem.
+    // Uma única pausa encerra o período visível e preserva a cota de batimentos.
+    let paused = !visible()
+    const onPageHide = () => {
+      if (paused) return
+      paused = true
+      send('pause')
+    }
+    const onVisibility = () => {
+      if (!visible()) return onPageHide()
+      // pageshow e visibilitychange também podem anunciar a mesma retomada.
+      if (!paused) return
+      paused = false
+      send('beat')
+    }
+    const onPageShow = () => {
+      if (paused && visible()) onVisibility()
+    }
+    if (!paused) send('beat')
     const beat = window.setInterval(() => {
-      if (visible()) send('beat')
+      if (visible() && !paused) send('beat')
     }, USAGE_HEARTBEAT_MS)
-    const onVisibility = () => send(visible() ? 'beat' : 'pause')
-    const onPageHide = () => send('pause')
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onPageShow)
     return () => {
       window.clearInterval(beat)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
     }
   }, [blocked, send])
 
@@ -148,7 +181,8 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
 
   // Fechada: um diálogo do topo (acima de qualquer janela aberta, com o resto da página inerte),
   // que sai da tela cheia e confere o dia a cada minuto e na volta da aba (a pausa não conta tempo).
-  useEffect(() => {
+  // Aplique e retire inert na mesma atualização visual do diálogo, antes da pintura.
+  useLayoutEffect(() => {
     if (!blocked) return
     const dialog = dialogRef.current
     const open = () => {

@@ -1,4 +1,4 @@
-import type { CourseLearner } from '@sistemazero/core/course/learner'
+import { type CourseLearner, isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { type CourseAudience, isCourseAccessible } from '../../domain/course/course'
@@ -23,7 +23,12 @@ import { computeProgress, resolveContinueLesson } from '../../domain/progress/pr
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
-import { type MyCourseView, resolveSalesPageUrl, toMyCourseView } from '../mappers/views'
+import {
+  type MyCourseView,
+  presenterNameField,
+  resolveSalesPageUrl,
+  toMyCourseView,
+} from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
@@ -36,6 +41,8 @@ export interface CourseCollectionPreviewEntry {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); `null` = sem. */
+  presenterName?: string | null
   audience: CourseAudience
   level: string
   track: string
@@ -60,6 +67,7 @@ export class LearnerCoursesService {
         | 'findCoursesByIds'
         | 'adultJourneyReading'
       >
+      parentSchool?: import('../access/parent-school').ParentSchoolAccess
       facts: LearningCourseCollectionReader
       /** Lote FC1: o perfil Kids precisa estar admitido na conta (no lugar do currículo da Jornada). */
       kidsRegistry: KidsProfileRegistry
@@ -90,6 +98,7 @@ export class LearnerCoursesService {
           subtitle: course.subtitle,
           description: course.description,
           coverImageUrl: course.coverImageUrl,
+          ...presenterNameField(course),
           audience: course.audience,
           level: course.level,
           track: course.track,
@@ -129,7 +138,11 @@ export class LearnerCoursesService {
         sharedForAdult(course)
           ? adultSharedJourneyEntitlement(course.slug, active, reading)
           : selection.forCourse(course.slug)
-    let deadline = window.deadline,
+    const family =
+      parents && ownAccountId && !commercialExempt && !selection.master
+        ? await this.deps.parentSchool?.(ownAccountId)
+        : null
+    let deadline = Math.min(window.deadline, family?.validUntil ?? Infinity),
       last = window.started.getTime(),
       closed = false
     const assertCurrent = () => {
@@ -148,16 +161,25 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     const profileLicense = recorded?.profileLicense
-    if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
+    if (
+      !family &&
+      !commercialExempt &&
+      !selection.master &&
+      !selection.bySlug.size &&
+      !profileLicense
+    )
       return { viewMode: 'study', courses: [] }
     const candidates =
-      commercialExempt || selection.master || profileLicense
+      family ||
+      commercialExempt ||
+      selection.master ||
+      (profileLicense && (!recorded?.supplemental || recorded.includesJourney))
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],
             learner,
           )
-    if (selection.master && selection.bySlug.size) {
+    if ((family || selection.master) && selection.bySlug.size) {
       const present = new Set(candidates.map((course) => course.slug)),
         missing = [...selection.bySlug.keys()].filter((slug) => !present.has(slug))
       if (missing.length)
@@ -173,7 +195,10 @@ export class LearnerCoursesService {
         (course) =>
           course.modality === 'recorded' &&
           isCourseAccessible(course.status) &&
-          (!profileLicense || profileLicense(course) !== null) &&
+          (!recorded?.supplemental || !isParentsCourse(course)) &&
+          (!profileLicense ||
+            (recorded?.supplemental && entitlementFor(course)) ||
+            profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||
             (sharedForAdult(course) && (commercialExempt || entitlementFor(course) !== null))),
@@ -210,11 +235,14 @@ export class LearnerCoursesService {
     for (const course of courses) {
       const state = facts.courses.get(course.id),
         entitlement = entitlementFor(course),
-        license = profileLicense?.(course)
+        license = entitlement && recorded?.supplemental ? null : profileLicense?.(course)
       if (
         !state ||
         state.course.version !== course.version ||
-        (!entitlement && !license && !commercialExempt)
+        (!entitlement &&
+          !license &&
+          !commercialExempt &&
+          !(family && isParentsCourse(course) && course.status === 'published'))
       )
         throw new LearningConflictError()
       const direct = license?.independent
@@ -241,8 +269,9 @@ export class LearnerCoursesService {
           course,
           entitlement ?? {
             accessType: license?.resource.kind === 'journey' ? 'journey' : 'course',
-            expiresAt:
-              license?.coverage.validUntil == null
+            expiresAt: family
+              ? new Date(family.endsAt).toISOString()
+              : license?.coverage.validUntil == null
                 ? null
                 : new Date(license.coverage.validUntil).toISOString(),
           },

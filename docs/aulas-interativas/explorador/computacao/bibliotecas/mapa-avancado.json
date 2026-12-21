@@ -1,0 +1,78 @@
+{
+  "biblioteca": "computacao-explorador-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-explorador-avancado-sino",
+      "titulo": "Pare no sino",
+      "bncc": ["EF03CO02", "EF03CO03"],
+      "rodadas": ["Qual é a parada?", "O sino mudou de lugar", "E se já chegou?"],
+      "evidencias": [
+        "Escolhe a figura que interrompe a caminhada.",
+        "Substitui uma contagem fixa por uma condição que funciona em outra distância.",
+        "Verifica a condição na partida, dá zero passos e toca uma vez."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-explorador-avancado-dupla",
+      "titulo": "Caminho e som",
+      "bncc": ["EF03CO03", "EF03CO02"],
+      "rodadas": ["Duas partes, uma missão", "Junte os dois planos", "O sino mudou"],
+      "evidencias": [
+        "Separa deslocamento e toque e ordena as partes.",
+        "Testa a direção separadamente e programa o momento do toque.",
+        "Revê a direção e usa as duas partes em outra posição."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-explorador-avancado-tucano",
+      "titulo": "A história do tucano",
+      "bncc": ["EF03CO05"],
+      "rodadas": ["Qual arquivo guarda a fala?", "Crie três versões", "Abra sua história"],
+      "evidencias": [
+        "Abre arquivos diferentes e identifica o que reproduz a fala.",
+        "Representa a cena escolhida em áudio, imagem e texto.",
+        "Abre a imagem para ver a cor, altera o verbo no texto e compara o resultado com a gravação original."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-explorador-avancado-busca",
+      "titulo": "Busca no acervo",
+      "bncc": ["EF03CO07"],
+      "rodadas": ["O que o tucano come?", "Outra ferramenta", "Confirme em duas fontes"],
+      "evidencias": [
+        "Combina palavras-chave, abre uma página e localiza o dado.",
+        "Usa a navegação por assunto para obter a mesma informação.",
+        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-explorador-avancado-album",
+      "titulo": "Antes de compartilhar",
+      "bncc": ["EF03CO09"],
+      "rodadas": ["Quem vai ver a foto?", "O Leo pediu para não aparecer", "E se alguém repassar?"],
+      "evidencias": [
+        "Compara quem pode ver o álbum e limita o público.",
+        "Respeita a recusa de um colega e protege a foto do colega.",
+        "Protege o endereço e indica o que ainda pode ser visto se a foto sair da família."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-explorador-avancado-show",
+      "titulo": "O show das luzes",
+      "bncc": ["EF03CO02", "EF03CO03"],
+      "rodadas": ["Até a estrela", "O caminho ficou maior", "Grande final"],
+      "evidencias": [
+        "Transfere a regra de parada do sino para a estrela.",
+        "Combina a condição de parada com a iluminação final.",
+        "Reorienta o percurso e coordena três decisões sem ajuda obrigatória."
+      ]
+    }
+  ]
+}

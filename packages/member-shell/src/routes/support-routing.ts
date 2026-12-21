@@ -4,6 +4,7 @@ import { createLogger } from '@sistemazero/core/logging'
 import {
   GuardianConversationSchema,
   GuardianConversationSummarySchema,
+  GuardianConversationWithdrawCommandSchema,
   HelpRequestResultSchema,
   HelpRequestViewSchema,
 } from '@sistemazero/core/support-routing'
@@ -173,7 +174,7 @@ export function createChildHelpRoutes(deps: { session: Session; gateway: Gateway
 /**
  * Responsável lendo os recados do filho e os pedidos guardados (P1-14). Sessão própria do
  * responsável; o Members confere `communicate` no Auth a cada pedido. Somente leitura, exceto
- * cancelar um pedido guardado.
+ * cancelar um pedido guardado e (lote 6) o pedido já entregue que a equipe ainda não respondeu.
  */
 export function createGuardianHelpRoutes(deps: { session: Session; gateway: Gateway }) {
   async function parent(write: boolean) {
@@ -296,6 +297,39 @@ export function createGuardianHelpRoutes(deps: { session: Session; gateway: Gate
             return parsed.success ? reply(parsed.data) : UNAVAILABLE()
           },
           'guardian.help.cancel_unavailable',
+        ),
+    },
+    /**
+     * Cancelar o pedido JÁ ENTREGUE à equipe (Mesa da família, lote 6). O corpo leva o estado que
+     * o responsável viu (`expected`); o Members confere `communicate`, a criança e que a equipe
+     * ainda não respondeu. Mudou desde a leitura: 409 com o código do Members.
+     */
+    withdraw: {
+      POST: (request: Request, context: Params<{ id: string; threadId: string }>) =>
+        guarded(
+          request,
+          async () => {
+            const refused = await parent(true)
+            if (refused) return refused
+            const params = await context.params
+            const profileId = IdentityUuidSchema.safeParse(params.id)
+            const threadId = IdentityUuidSchema.safeParse(params.threadId)
+            const command = GuardianConversationWithdrawCommandSchema.safeParse(
+              await request.json().catch(() => null),
+            )
+            if (!profileId.success || !threadId.success || !command.success)
+              return failure('VALIDATION_ERROR', 'Pedido inválido.', 400)
+            const result = await deps.gateway(
+              `/members/parents/children/${profileId.data}/conversations/${threadId.data}/withdraw`,
+              { method: 'POST', signal: request.signal, timeoutMs: 15_000, body: command.data },
+            )
+            if (result.status !== 200) return upstreamError(result)
+            const parsed = GuardianConversationSummarySchema.safeParse(result.body)
+            return parsed.success && parsed.data.id === threadId.data
+              ? reply(parsed.data)
+              : UNAVAILABLE()
+          },
+          'guardian.help.withdraw_unavailable',
         ),
     },
   }

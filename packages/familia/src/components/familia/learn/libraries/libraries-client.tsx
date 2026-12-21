@@ -2,8 +2,8 @@
 
 import {
   type ActivityCatalogueCursor,
-  type ActivityCatalogueLibraryPage,
-  type ActivityCataloguePage,
+  type GuardianActivityCataloguePage,
+  type GuardianCatalogueLibraryPage,
   GuardianCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
@@ -12,7 +12,7 @@ import {
   GuardianActivitySuggestionListSchema,
   GuardianActivitySuggestionSchema,
 } from '@sistemazero/core/activity-guidance'
-import { activityLevelsLabel, activityLevelsReference } from '@sistemazero/core/activity-library'
+import { activityLevelsReference } from '@sistemazero/core/activity-library'
 import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import {
@@ -20,8 +20,9 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
+import { useChildTone } from '@/components/familia/child-tone'
 import {
   demoHref,
   type LibraryChild,
@@ -31,24 +32,37 @@ import {
   suggestionDayLabel,
   suggestionProgressLabel,
 } from '@/lib/activity-libraries'
+import {
+  acessoNaFicha,
+  andamentoDaCrianca,
+  etiquetaDoAcesso,
+  idadeSugerida,
+  nivelCurto,
+  tomDaBiblioteca,
+} from '@/lib/aprender-bibliotecas'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { GuidePanel } from './guide-panel'
 import { libraryFetch } from './library-fetch'
 import { OwnedDemos } from './owned-demos'
 
-type Library = ActivityCatalogueLibraryPage['items'][number]
-type Activity = ActivityCataloguePage['items'][number]
+type Library = GuardianCatalogueLibraryPage['items'][number]
+type Activity = GuardianActivityCataloguePage['items'][number]
 const libraryKey = (item: Library) => item.libraryId
 const activityKey = (item: Activity) => item.activityId
 const suggestionKey = (item: GuardianActivitySuggestion) => item.suggestionId
+/** A ficha fechada pela pessoa (no computador, sem ela a primeira atividade abre sozinha). */
+const FICHA_FECHADA = '-'
 
 /**
- * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3). O responsável consulta as
- * bibliotecas que a licença atual da criança cobre, abre o guia de mediação, experimenta a
- * atividade na própria conta ("Experimentar como adulto", sem concluir pelo filho) e sugere.
- * A sugestão não concede licença, não começa tentativa e não é tarefa obrigatória: a criança a
- * encontra no Kids, em Atividades › Para fazer. Toda autoridade é do servidor.
+ * Bibliotecas de atividades de UM filho (proposta Família, Etapa 3; Mesa da família, lote 4,
+ * prancha Bibliotecas). O responsável escolhe a criança pelos chips na cor dela, vê as bibliotecas
+ * que a licença atual cobre (com "Incluído na sua assinatura" ou "Avulsa"), as atividades em tabela
+ * (nível, idade sugerida e o andamento da criança) e, ao lado, a ficha da atividade escolhida: o
+ * guia de mediação, "Sugerir para <nome>" e "Experimentar como adulto" (na própria conta, sem
+ * concluir pelo filho). A sugestão não concede licença, não começa tentativa e não é tarefa
+ * obrigatória: a criança a encontra no Kids, em Atividades › Para fazer. Toda autoridade é do
+ * servidor.
  */
 type Props = {
   viewerId: string
@@ -56,6 +70,8 @@ type Props = {
   child: LibraryChild
   /** Os nomes das áreas das trilhas (slug → nome), para as etiquetas das atividades. */
   areaNames?: Readonly<Record<string, string>>
+  /** A faixa de cada criança (a cor do chip); sem ela, o chip fica no marinho. */
+  bands?: Readonly<Record<string, AgeBand | null>>
 }
 
 /** Trilhas por faixa (U2, prancha Fam-Sugerir): o filtro das atividades pela faixa do filho. */
@@ -86,6 +102,7 @@ function ViewerLibrariesClient({
   kids,
   child,
   areaNames = {},
+  bands = {},
   isCurrent,
 }: Props & { isCurrent(): boolean }) {
   const names = useBandNames()
@@ -102,7 +119,10 @@ function ViewerLibrariesClient({
   // seguinte). As atividades esperam a faixa, para a lista não encolher quando ela chegar.
   const [band, setBand] = useState<AgeBand | null | 'loading'>('loading')
   const bandRead = useRef<Promise<AgeBand | null> | null>(null)
+  // A faixa que a página já leu (`children-bands`, a mesma do resumo) dispensa o resumo.
+  const knownFromPage = bands[child.id] ?? null
   const readBand = useCallback(() => {
+    if (knownFromPage) bandRead.current ??= Promise.resolve(knownFromPage)
     bandRead.current ??= libraryFetch(
       `/api/familia/children/${child.id}/dashboard`,
       ParentDashboardSchema,
@@ -114,7 +134,7 @@ function ViewerLibrariesClient({
       () => null,
     )
     return bandRead.current
-  }, [child.id, viewerId])
+  }, [child.id, viewerId, knownFromPage])
   useLayoutEffect(() => {
     void readBand().then((known) => {
       if (current()) setBand(known)
@@ -125,7 +145,17 @@ function ViewerLibrariesClient({
   const [filter, setFilter] = useState<BandFilter>('faixa')
   const shownFilter: BandFilter = knownBand ? filter : 'todas'
   const [library, setLibrary] = useState<Library | null>(null)
-  const [guideOf, setGuideOf] = useState<string | null>(null)
+  // A atividade da ficha. Do `lg` para cima a ficha mora na coluna ao lado (e abre a primeira da
+  // tabela); no celular, só a escolhida, logo abaixo da tabela.
+  const [fichaDe, setFichaDe] = useState<string | null>(null)
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)')
+    const update = () => setWide(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
   const [message, setMessage] = useState<{ tone: 'error' | 'info'; text: string } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -162,6 +192,11 @@ function ViewerLibrariesClient({
     [base, viewerId],
   )
   const libraries = useCataloguePage<Library>(child.id, loadLibraries, libraryKey)
+  // Como na prancha: a primeira biblioteca já vem aberta.
+  const firstLibrary = libraries.page?.items[0] ?? null
+  useEffect(() => {
+    if (!library && firstLibrary) setLibrary(firstLibrary)
+  }, [library, firstLibrary])
 
   const libraryId = library?.libraryId ?? null
   const loadActivities = useCallback(
@@ -190,6 +225,17 @@ function ViewerLibrariesClient({
     loadActivities,
     activityKey,
   )
+  const items = activities.page?.items ?? []
+  const ficha =
+    fichaDe === FICHA_FECHADA
+      ? null
+      : (items.find((item) => item.activityId === fichaDe) ??
+        (wide && library ? items[0] : null) ??
+        null)
+  const comAndamento = items.some(
+    (item) => item.learnerProgress !== undefined || openSuggestionFor(suggestions, item.activityId),
+  )
+  const comIdade = items.some((item) => item.suggestedAges !== undefined)
 
   async function suggest(activity: Activity) {
     if (!current()) return
@@ -236,297 +282,492 @@ function ViewerLibrariesClient({
     }
   }
 
-  return (
-    <div className="flex flex-col gap-6">
-      {kids.length > 1 ? (
-        <nav aria-label="Escolher a criança" className="flex flex-wrap gap-2">
-          {kids.map((kid) => (
-            <Link
-              key={kid.id}
-              href={libraryChildHref(FAMILIA_ROUTES.bibliotecas, kid.id)}
-              prefetch={false}
-              aria-current={kid.id === child.id ? 'page' : undefined}
-              className={cn('sz-chip min-h-11 px-4', kid.id === child.id && 'sz-chip-acao')}
+  const sugestoes = (
+    <section aria-labelledby="sugestoes-crianca" className="flex flex-col gap-2.5">
+      <h3 id="sugestoes-crianca" className="sz-h3">
+        Sugestões para {child.name}
+      </h3>
+      {suggestionsError ? <p role="alert">{suggestionsError}</p> : null}
+      {suggestions === null ? (
+        suggestionsError ? null : (
+          <p role="status">Lendo as sugestões...</p>
+        )
+      ) : suggestions.length === 0 && !suggestionPage.page?.hasMore ? (
+        <p className="text-[0.9rem] text-muted-foreground">Nenhuma sugestão aberta.</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col p-0">
+          {suggestions.map((suggestion) => (
+            <li
+              key={suggestion.suggestionId}
+              className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-border border-b py-2 last:border-b-0"
             >
-              {kid.name}
-            </Link>
+              <div className="flex min-w-0 flex-1 basis-[12rem] flex-col">
+                <span className="font-bold [overflow-wrap:anywhere]">
+                  {suggestion.activityTitle}
+                </span>
+                <span className="text-[0.85rem] text-muted-foreground">
+                  {suggestionProgressLabel(suggestion.progress)} ·{' '}
+                  {suggestionAuthorLabel(suggestion)} em{' '}
+                  {suggestionDayLabel(suggestion.suggestedAt)}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="sz-btn-quiet sz-btn-sm min-h-11 text-[0.85rem]"
+                disabled={busy !== null}
+                onClick={() => void withdraw(suggestion)}
+              >
+                Retirar sugestão
+              </button>
+            </li>
           ))}
-        </nav>
+        </ul>
+      )}
+      {suggestionPage.page?.hasMore ? (
+        <button
+          type="button"
+          className="sz-btn-outline min-h-11 self-start"
+          disabled={suggestionPage.loading}
+          onClick={() => void suggestionPage.more()}
+        >
+          Ver mais sugestões
+        </button>
       ) : null}
+    </section>
+  )
 
-      {message ? (
-        <p role={message.tone === 'error' ? 'alert' : 'status'} className="sz-card-sm p-3 text-sm">
-          {message.text}
-        </p>
-      ) : null}
+  const fichaDaAtividade =
+    ficha && library ? (
+      <Ficha
+        key={ficha.activityId}
+        activity={ficha}
+        library={library}
+        child={child}
+        viewerId={viewerId}
+        open={openSuggestionFor(suggestions, ficha.activityId)}
+        canSuggest={busy === null && suggestions !== null}
+        onSuggest={() => void suggest(ficha)}
+        onClose={() => setFichaDe(wide ? FICHA_FECHADA : null)}
+      />
+    ) : null
 
-      <OwnedDemos viewerId={viewerId} child={child} />
-
-      <section aria-labelledby="bibliotecas-crianca" className="flex flex-col gap-3">
-        <h2 id="bibliotecas-crianca" className="sz-h3">
-          Bibliotecas de {child.name}
-        </h2>
-        {libraries.error ? <p role="alert">{libraries.error}</p> : null}
-        {!libraries.page ? (
-          libraries.error ? null : (
-            <p role="status">Conferindo as bibliotecas...</p>
-          )
-        ) : libraries.page.items.length === 0 && !libraries.page.hasMore ? (
-          <div className="sz-card flex flex-col items-start gap-3 p-6">
-            <p>Nenhuma biblioteca de atividades liberada para {child.name} agora.</p>
-            <p className="text-muted-foreground text-sm">
-              A assinatura do pacote inclui todas as bibliotecas para as crianças da família. Quem
-              não assina pode comprar uma biblioteca avulsa.
-            </p>
-            <Link href="/pacote" prefetch={false} className="sz-btn-outline">
-              Ver o pacote
-            </Link>
-          </div>
-        ) : (
-          <ul className="grid gap-3 md:grid-cols-2">
-            {libraries.page.items.map((item) => {
-              const active = item.libraryId === libraryId
-              return (
-                <li key={item.libraryId}>
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="font-extrabold text-[0.9rem] text-muted-foreground">Olhando para</span>
+          <nav aria-label="Escolher a criança" className="contents">
+            {kids.map((kid) => (
+              <ChildChip
+                key={kid.id}
+                kid={kid}
+                band={bands[kid.id] ?? null}
+                on={kid.id === child.id}
+              />
+            ))}
+          </nav>
+          {knownBand && library ? (
+            <>
+              <span aria-hidden className="h-7 w-px bg-border max-sm:hidden" />
+              <div
+                role="group"
+                aria-label="Quais atividades mostrar"
+                className="flex flex-wrap gap-2"
+              >
+                {(
+                  [
+                    ['faixa', `Da faixa de ${child.name}`],
+                    ...(challengeBand ? [['desafio', 'Desafios'] as const] : []),
+                    ['todas', 'Todas as atividades'],
+                  ] as const
+                ).map(([value, label]) => (
                   <button
+                    key={value}
                     type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      setLibrary(active ? null : item)
-                      setGuideOf(null)
-                    }}
-                    className={cn(
-                      'sz-card flex w-full flex-col gap-1 p-5 text-left',
-                      active && 'outline-3 outline-(--menu-ativo)',
-                    )}
+                    aria-pressed={shownFilter === value}
+                    onClick={() => setFilter(value)}
+                    className="sz-filtro min-h-11 text-[0.85rem]"
                   >
-                    <span className="sz-h4">{item.title}</span>
-                    {item.description ? (
-                      <span className="text-muted-foreground text-sm">{item.description}</span>
-                    ) : null}
+                    {label}
                   </button>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-        {libraries.page?.hasMore ? (
-          <button
-            type="button"
-            className="sz-btn-outline self-start"
-            disabled={libraries.loading}
-            onClick={() => void libraries.more()}
-          >
-            Ver mais bibliotecas
-          </button>
-        ) : null}
-      </section>
+                ))}
+              </div>
+            </>
+          ) : null}
+        </div>
 
-      {library ? (
-        <section aria-labelledby="atividades-biblioteca" className="flex flex-col gap-3">
-          <h2 id="atividades-biblioteca" className="sz-h3">
-            Atividades de {library.title}
+        {message ? (
+          <p
+            role={message.tone === 'error' ? 'alert' : 'status'}
+            className="sz-card-sm p-3 text-[0.9rem]"
+          >
+            {message.text}
+          </p>
+        ) : null}
+
+        <section aria-labelledby="bibliotecas-crianca" className="flex flex-col gap-3">
+          <h2 id="bibliotecas-crianca" className="sr-only">
+            Bibliotecas de {child.name}
           </h2>
-          {activities.error ? <p role="alert">{activities.error}</p> : null}
-          {!activities.page && !activities.error ? (
-            <p role="status">Abrindo as atividades...</p>
-          ) : null}
-          {knownBand ? (
-            <div
-              role="group"
-              aria-label="Quais atividades mostrar"
-              className="flex flex-wrap gap-2"
-            >
-              {(
-                [
-                  ['faixa', `Da faixa de ${child.name}`],
-                  ...(challengeBand ? [['desafio', 'Desafios'] as const] : []),
-                  ['todas', 'Todas as atividades'],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={shownFilter === value}
-                  onClick={() => setFilter(value)}
-                  className={cn(
-                    'inline-flex min-h-[2.4rem] items-center rounded-full px-4 font-bold text-[0.9rem]',
-                    shownFilter === value
-                      ? 'bg-primary text-primary-foreground'
-                      : 'border-2 border-border bg-card text-foreground',
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
+          {libraries.error ? <p role="alert">{libraries.error}</p> : null}
+          {!libraries.page ? (
+            libraries.error ? null : (
+              <p role="status">Conferindo as bibliotecas...</p>
+            )
+          ) : libraries.page.items.length === 0 && !libraries.page.hasMore ? (
+            <div className="sz-card flex flex-col items-start gap-3 p-6">
+              <p>Nenhuma biblioteca de atividades liberada para {child.name} agora.</p>
+              <p className="text-[0.9rem] text-muted-foreground">
+                A assinatura do pacote inclui todas as bibliotecas para as crianças da família. Quem
+                não assina pode comprar uma biblioteca avulsa.
+              </p>
+              <Link href="/pacote" prefetch={false} className="sz-btn-outline min-h-11">
+                Ver o pacote
+              </Link>
             </div>
-          ) : null}
-          <ul className="flex flex-col gap-3">
-            {activities.page?.items.map((activity) => {
-              const challenge = challengeBand !== null && activity.ageBand === challengeBand
-              const open = openSuggestionFor(suggestions, activity.activityId)
-              const guideOpen = guideOf === activity.activityId
-              return (
-                <li
-                  key={activity.activityId}
-                  className={cn(
-                    'sz-card flex flex-col gap-3 p-5',
-                    challenge && 'border-2 border-[#c98c00] border-dashed bg-[#fffaf0]',
-                  )}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <span className="sz-kicker">Atividade {activity.number}</span>
-                      {activity.levels ? (
-                        <span className="text-sm font-bold">
-                          {activityLevelsLabel(activity.levels)} · referência BNCC:{' '}
-                          {activityLevelsReference(activity.levels)}
-                        </span>
-                      ) : null}
-                      <h3 className="sz-h4">{activity.title}</h3>
-                      {activity.ageBand || challenge ? (
-                        <span className="flex flex-wrap gap-2">
-                          {challenge ? (
-                            <span className="rounded-full bg-(--sz-kids-amarelo,#ffc02e) px-2.5 py-0.5 font-extrabold text-[#0f1a33] text-xs">
-                              Desafio
-                            </span>
-                          ) : null}
-                          {activity.ageBand ? (
-                            <span className="rounded-full bg-(--acao-tint) px-2.5 py-0.5 font-bold text-xs">
-                              {[
-                                activity.learningArea ? areaNames[activity.learningArea] : null,
-                                names.label(activity.ageBand),
-                              ]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </span>
-                          ) : null}
-                        </span>
-                      ) : null}
-                      <p className="text-muted-foreground text-sm">
-                        {open
-                          ? `Sugerida para ${child.name} · ${suggestionProgressLabel(open.progress)}`
-                          : `Disponível para sugerir a ${child.name}`}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        className="sz-btn-outline sz-btn-sm"
-                        aria-expanded={guideOpen}
-                        onClick={() => setGuideOf(guideOpen ? null : activity.activityId)}
-                      >
-                        Guia de mediação
-                      </button>
-                      <Link
-                        href={demoHref(FAMILIA_ROUTES.experimentar, {
-                          childId: child.id,
-                          revisionId: activity.revisionId,
-                        })}
-                        prefetch={false}
-                        className="sz-btn-outline sz-btn-sm"
-                      >
-                        Experimentar como adulto
-                      </Link>
-                      {open ? null : (
-                        <button
-                          type="button"
-                          className="sz-btn sz-btn-sm"
-                          disabled={busy !== null || suggestions === null}
-                          onClick={() => void suggest(activity)}
-                        >
-                          Sugerir para {child.name}
-                        </button>
+          ) : (
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-4 p-0 max-sm:gap-3">
+              {libraries.page.items.map((item, index) => {
+                const on = item.libraryId === libraryId
+                const etiqueta = etiquetaDoAcesso(item.access)
+                return (
+                  <li key={item.libraryId} className="flex">
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        if (on) return
+                        setLibrary(item)
+                        setFichaDe(null)
+                      }}
+                      className={cn(
+                        'sz-card flex w-full flex-col overflow-hidden p-0 text-left',
+                        tomDaBiblioteca(index),
+                        on && 'shadow-[0_0_0_3px_var(--parte-aprender)]',
                       )}
-                    </div>
-                  </div>
-                  {guideOpen ? (
-                    <GuidePanel
-                      viewerId={viewerId}
-                      childId={child.id}
-                      libraryId={library.libraryId}
-                      activityId={activity.activityId}
-                    />
-                  ) : null}
-                </li>
-              )
-            })}
-          </ul>
-          {activities.page && !activities.page.items.length && !activities.page.hasMore ? (
-            <p role="status">
-              {shownFilter === 'todas'
-                ? 'Nenhuma atividade publicada nesta biblioteca ainda.'
-                : shownFilter === 'desafio'
-                  ? 'Nenhum desafio da faixa seguinte nesta biblioteca. Veja em Todas as atividades.'
-                  : `Nenhuma atividade da faixa de ${child.name} nesta biblioteca. Veja em Todas as atividades.`}
-            </p>
-          ) : null}
-          {activities.page?.hasMore ? (
+                    >
+                      <span
+                        aria-hidden
+                        className="block h-[3.9rem] w-full bg-(--parte) max-sm:h-9"
+                      />
+                      <span className="flex flex-col items-start gap-2 px-4 py-3.5 max-sm:px-3 max-sm:py-3">
+                        <b className="text-[0.95rem] [overflow-wrap:anywhere]">{item.title}</b>
+                        {etiqueta ? (
+                          <span
+                            className={cn(
+                              'sz-tag max-w-full whitespace-normal py-0.5',
+                              etiqueta.tom === 'ok' && 'sz-tag-ok',
+                            )}
+                          >
+                            {etiqueta.texto}
+                          </span>
+                        ) : null}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+          {libraries.page?.hasMore ? (
             <button
               type="button"
-              className="sz-btn-outline self-start"
-              disabled={activities.loading}
-              onClick={() => void activities.more()}
+              className="sz-btn-outline min-h-11 self-start"
+              disabled={libraries.loading}
+              onClick={() => void libraries.more()}
             >
-              Ver mais atividades
+              Ver mais bibliotecas
             </button>
           ) : null}
         </section>
-      ) : null}
 
-      <section aria-labelledby="sugestoes-crianca" className="flex flex-col gap-3">
-        <h2 id="sugestoes-crianca" className="sz-h3">
-          Sugestões para {child.name}
-        </h2>
-        <p className="text-muted-foreground text-sm">
-          {child.name} encontra as sugestões no Kids, em Atividades › Para fazer. Sugerir não
-          obriga: a criança escolhe quando fazer.
-        </p>
-        {suggestionsError ? <p role="alert">{suggestionsError}</p> : null}
-        {suggestions === null ? (
-          suggestionsError ? null : (
-            <p role="status">Lendo as sugestões...</p>
-          )
-        ) : suggestions.length === 0 && !suggestionPage.page?.hasMore ? (
-          <p className="text-sm">Nenhuma sugestão aberta.</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {suggestions.map((suggestion) => (
-              <li
-                key={suggestion.suggestionId}
-                className="sz-card-sm flex flex-wrap items-center justify-between gap-3 p-4"
-              >
-                <div className="flex min-w-0 flex-col">
-                  <span className="font-bold">{suggestion.activityTitle}</span>
-                  <span className="text-muted-foreground text-sm">
-                    {suggestionProgressLabel(suggestion.progress)} ·{' '}
-                    {suggestionAuthorLabel(suggestion)} em{' '}
-                    {suggestionDayLabel(suggestion.suggestedAt)}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="sz-btn-quiet sz-btn-sm"
-                  disabled={busy !== null}
-                  onClick={() => void withdraw(suggestion)}
-                >
-                  Retirar sugestão
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {suggestionPage.page?.hasMore ? (
-          <button
-            type="button"
-            className="sz-btn-outline self-start"
-            disabled={suggestionPage.loading}
-            onClick={() => void suggestionPage.more()}
+        {library ? (
+          <section
+            aria-labelledby="atividades-biblioteca"
+            className="@container sz-card flex min-w-0 flex-col gap-2.5 p-5 max-md:p-4"
           >
-            Ver mais sugestões
-          </button>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 id="atividades-biblioteca" className="sz-h3 [overflow-wrap:anywhere]">
+                {library.title}
+                {knownBand && shownFilter === 'faixa' ? ` · faixa ${names.label(knownBand)}` : ''}
+                {challengeBand && shownFilter === 'desafio'
+                  ? ` · faixa ${names.label(challengeBand)}`
+                  : ''}
+              </h2>
+              <span className="text-[0.85rem] text-muted-foreground">
+                Organizada por faixa e nível
+              </span>
+            </div>
+            {library.description ? (
+              <p className="text-[0.9rem] text-muted-foreground">{library.description}</p>
+            ) : null}
+            {activities.error ? <p role="alert">{activities.error}</p> : null}
+            {!activities.page && !activities.error ? (
+              <p role="status">Abrindo as atividades...</p>
+            ) : null}
+            {items.length ? (
+              <table className="sz-tabela @max-lg:block">
+                <thead className="@max-lg:sr-only">
+                  <tr>
+                    <th scope="col">Atividade</th>
+                    <th scope="col">Nível</th>
+                    {comIdade ? <th scope="col">Idade sugerida</th> : null}
+                    {comAndamento ? <th scope="col">Para {child.name}</th> : null}
+                  </tr>
+                </thead>
+                <tbody className="@max-lg:flex @max-lg:flex-col">
+                  {items.map((activity) => {
+                    const challenge = challengeBand !== null && activity.ageBand === challengeBand
+                    const open = openSuggestionFor(suggestions, activity.activityId)
+                    const on = ficha?.activityId === activity.activityId
+                    const idade = idadeSugerida(activity.suggestedAges)
+                    // Na faixa da criança o título da tabela já diz a faixa: a etiqueta só aparece
+                    // quando a lista mistura faixas (desafios e todas).
+                    const etiqueta =
+                      activity.ageBand &&
+                      (shownFilter !== 'faixa' || activity.ageBand !== knownBand)
+                    return (
+                      <tr
+                        key={activity.activityId}
+                        className={cn(
+                          '@max-lg:flex @max-lg:flex-wrap @max-lg:items-center @max-lg:gap-x-3 @max-lg:gap-y-1 @max-lg:border-border @max-lg:border-b @max-lg:px-2 @max-lg:py-3',
+                          on && 'bg-(--parte-aprender-suave)',
+                        )}
+                      >
+                        <td className="@max-lg:block @max-lg:w-full @max-lg:border-0 @max-lg:p-0">
+                          <button
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => setFichaDe(on ? FICHA_FECHADA : activity.activityId)}
+                            className="-my-2 inline-block min-h-11 py-2 text-left font-extrabold [overflow-wrap:anywhere] hover:text-(--link)"
+                          >
+                            {activity.title}
+                          </button>
+                          {etiqueta || challenge ? (
+                            <span className="mt-1 flex flex-wrap gap-1.5">
+                              {challenge ? (
+                                <span className="sz-tag sz-tag-estrela">Desafio</span>
+                              ) : null}
+                              {etiqueta && activity.ageBand ? (
+                                <span className="sz-tag">
+                                  {[
+                                    activity.learningArea ? areaNames[activity.learningArea] : null,
+                                    names.label(activity.ageBand),
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                </span>
+                              ) : null}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="@max-lg:border-0 @max-lg:p-0 @max-lg:text-[0.85rem] @max-lg:text-muted-foreground">
+                          <span className="sr-only @max-lg:not-sr-only">Nível </span>
+                          {nivelCurto(activity.levels) ?? '—'}
+                        </td>
+                        {comIdade ? (
+                          <td className="@max-lg:border-0 @max-lg:p-0 @max-lg:text-[0.85rem] @max-lg:text-muted-foreground">
+                            {idade ?? '—'}
+                          </td>
+                        ) : null}
+                        {comAndamento ? (
+                          <td className="@max-lg:border-0 @max-lg:p-0">
+                            {open ? (
+                              <span className="sz-tag sz-tag-azul">Sugerida</span>
+                            ) : activity.learnerProgress ? (
+                              <span className="text-[0.85rem] text-muted-foreground">
+                                {andamentoDaCrianca(activity.learnerProgress)}
+                              </span>
+                            ) : null}
+                          </td>
+                        ) : null}
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            ) : null}
+            {activities.page && !activities.page.items.length && !activities.page.hasMore ? (
+              <p role="status">
+                {shownFilter === 'todas'
+                  ? 'Nenhuma atividade publicada nesta biblioteca ainda.'
+                  : shownFilter === 'desafio'
+                    ? 'Nenhum desafio da faixa seguinte nesta biblioteca. Veja em Todas as atividades.'
+                    : `Nenhuma atividade da faixa de ${child.name} nesta biblioteca. Veja em Todas as atividades.`}
+              </p>
+            ) : null}
+            {activities.page?.hasMore ? (
+              <button
+                type="button"
+                className="sz-btn-outline min-h-11 self-start"
+                disabled={activities.loading}
+                onClick={() => void activities.more()}
+              >
+                Ver mais atividades
+              </button>
+            ) : null}
+          </section>
         ) : null}
-      </section>
+
+        {!wide && fichaDaAtividade ? (
+          <div className="sz-card flex flex-col gap-3.5 p-5 max-md:p-4">{fichaDaAtividade}</div>
+        ) : null}
+
+        <OwnedDemos
+          viewerId={viewerId}
+          child={child}
+          libraryNames={Object.fromEntries(
+            (libraries.page?.items ?? []).map((item) => [item.libraryId, item.title]),
+          )}
+        />
+
+        {wide ? null : (
+          <div className="sz-card flex flex-col gap-3 p-5 max-md:p-4">{sugestoes}</div>
+        )}
+      </div>
+      {wide ? (
+        <aside
+          aria-label="Ficha da atividade"
+          className="sz-card sticky top-4 flex flex-col gap-3.5 p-5"
+        >
+          {fichaDaAtividade ?? (
+            <p className="text-[0.9rem] text-muted-foreground">
+              Escolha uma atividade na tabela para ver a ficha aqui, sem sair da lista.
+            </p>
+          )}
+          <hr className="m-0 h-px border-0 bg-border" />
+          {sugestoes}
+        </aside>
+      ) : null}
     </div>
+  )
+}
+
+/** O chip da criança na cor da faixa dela (o nome sempre junto: a cor nunca é a única pista). */
+function ChildChip({ kid, band, on }: { kid: LibraryChild; band: AgeBand | null; on: boolean }) {
+  const tone = useChildTone(band)
+  return (
+    <Link
+      href={libraryChildHref(FAMILIA_ROUTES.bibliotecas, kid.id)}
+      prefetch={false}
+      aria-current={on ? 'page' : undefined}
+      className="sz-filtro min-h-11 text-[0.85rem]"
+      style={tone}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          'size-2 shrink-0 rounded-full',
+          on ? 'bg-(--pen-cartao)' : 'bg-(--faixa,var(--parte-conta))',
+        )}
+      />
+      {kid.name}
+    </Link>
+  )
+}
+
+/**
+ * A ficha da atividade escolhida (prancha Bibliotecas, coluna da direita): nível, referência BNCC,
+ * idade sugerida e a biblioteca, o guia de mediação (lido só aqui), "Sugerir para <nome>" e
+ * "Experimentar como adulto".
+ */
+function Ficha({
+  activity,
+  library,
+  child,
+  viewerId,
+  open,
+  canSuggest,
+  onSuggest,
+  onClose,
+}: {
+  activity: Activity
+  library: Library
+  child: LibraryChild
+  viewerId: string
+  open: GuardianActivitySuggestion | null
+  canSuggest: boolean
+  onSuggest(): void
+  /** A ficha fecha e a tabela continua. */
+  onClose(): void
+}) {
+  const idade = idadeSugerida(activity.suggestedAges)
+  const acesso = acessoNaFicha(library.access)
+  return (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <span className="sz-kicker">Atividade {activity.number}</span>
+        <button
+          type="button"
+          className="sz-btn-quiet sz-btn-sm min-h-11 text-[0.85rem]"
+          aria-label="Fechar a ficha"
+          onClick={onClose}
+        >
+          Fechar
+        </button>
+      </div>
+      <h2 className="sz-h2 [overflow-wrap:anywhere]">{activity.title}</h2>
+      <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 gap-y-1.5 text-[0.9rem]">
+        {activity.levels ? (
+          <>
+            <dt className="font-extrabold text-muted-foreground">Nível</dt>
+            <dd className="m-0">{nivelCurto(activity.levels)}</dd>
+            <dt className="font-extrabold text-muted-foreground">BNCC</dt>
+            <dd className="m-0">{activityLevelsReference(activity.levels)}</dd>
+          </>
+        ) : null}
+        {idade ? (
+          <>
+            <dt className="font-extrabold text-muted-foreground">Idade sugerida</dt>
+            <dd className="m-0">{idade}</dd>
+          </>
+        ) : null}
+        <dt className="font-extrabold text-muted-foreground">Biblioteca</dt>
+        <dd className="m-0 [overflow-wrap:anywhere]">
+          {library.title}
+          {acesso ? ` · ${acesso}` : ''}
+        </dd>
+      </dl>
+      <section aria-labelledby="guia-da-ficha" className="sz-flat flex flex-col gap-2 p-4">
+        <h3 id="guia-da-ficha" className="font-extrabold">
+          Guia de mediação
+        </h3>
+        <GuidePanel
+          viewerId={viewerId}
+          childId={child.id}
+          libraryId={library.libraryId}
+          activityId={activity.activityId}
+          semResumo
+        />
+      </section>
+      {open ? (
+        <p className="sz-flat p-3 font-bold text-[0.9rem]">
+          Sugerida para {child.name} · {suggestionProgressLabel(open.progress)}
+        </p>
+      ) : (
+        <button
+          type="button"
+          className="sz-btn min-h-11"
+          disabled={!canSuggest}
+          onClick={onSuggest}
+        >
+          Sugerir para {child.name}
+        </button>
+      )}
+      <Link
+        href={demoHref(FAMILIA_ROUTES.experimentar, {
+          childId: child.id,
+          revisionId: activity.revisionId,
+        })}
+        prefetch={false}
+        className="sz-btn-outline min-h-11"
+      >
+        Experimentar como adulto
+      </Link>
+      <p className="text-[0.85rem] text-muted-foreground">
+        Sugerir não vira tarefa: {child.name} vê a sugestão no Kids, em Atividades, e escolhe se
+        quer fazer. Experimentar fica na sua conta e nada conta como trabalho de {child.name}.
+      </p>
+    </>
   )
 }

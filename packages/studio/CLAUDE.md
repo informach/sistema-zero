@@ -1,5 +1,554 @@
 # @sistemazero/studio
 
+## A galeria do Estúdio da Faísca (18/12/2026)
+
+Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"
+(https://claude.ai/artifact/PwyWKV3JH8E9KFaq5tyPkD); ela aceitou as cinco recomendações. Só a
+Faísca muda; as outras faixas seguem com a lista de sempre (e os nomes dos e2e).
+- **Onde:** `ProjectList` com `bandVisual === 'faisca'` carrega `projects/faisca/FaiscaGamesGallery.tsx`
+  SOB DEMANDA (a lista está no teto do `initialBundleBudget`). A lógica fica na `ProjectList` (a
+  leitura, `refreshProject`, `openCreation`, a criação); a galeria só desenha. `reload` agora marca
+  `loadFailed` (o cartão "Seus jogos não vieram agora") e lança; quem chama engole.
+- **Peças:** as primitivas da Faísca (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`,
+  `fx-carta`, a espera) vêm de `@sistemazero/ui/faixa-faisca.css`, as MESMAS do Kids; o arranjo é
+  `.sz-fx-*` no fim do `studio.css`. ⚠️ No Kids o `studio.css` vem ANTES das primitivas: regra que
+  muda um `.fx-*` precisa de duas classes (`.fx-bloco.sz-fx-comeco--branco`).
+- **Tela:** título "Meus jogos" com Ouvir (lê a tela, nunca nome de jogo), o selo de guardar e os
+  Apoios; o Zappy; "Continuar" (o mais recente); "Criar um jogo" e "Começar de um modelo" (só com a
+  Cena Viva oferecida); "Todos os meus jogos" em ladrilhos 4:3, do mais novo ao mais antigo, "Ver
+  mais jogos" depois de 6. Saem Importar, Procurar, chips, ordem, faixa lilás, KitGallery, etiquetas,
+  data e o "Abrir" separado. Projeto preservado/migração pendente segue com o `ProjectCard` de sempre.
+- **Ladrilho:** a foto é o botão (`aria-label` = nome); sem foto, a figura do palco ou da mesa
+  (`StageFigure`/`TableFigure`, exportadas da janela de escolha); selo "No palco"/"Na mesa 3D"/"Outro
+  jogo" (`faiscaPlace.ts`: lê `szCenaViva.palco` da partição de blocos, inclusive no armazenamento
+  regional, sem campo novo no formato); "Minha ideia" para `ideia-<32 hex>`; nome com Ouvir
+  `textoLivre`; "⋯" de 56 px com "Fazer uma cópia" e "Tirar daqui" (segurar 550 ms diz o nome).
+- **Tirar daqui:** some na hora, aviso com "Desfazer" por 6 s (`FAISCA_UNDO_MS`); o `deleteProject`
+  só ao vencer, ao tirar outro, ao abrir um jogo, ao fechar o aviso ou ao desmontar. O apagado fica
+  escondido até a lista reler. "Fazer uma cópia": `duplicateProject(id, {name})` (opção nova da
+  store) com `faiscaCopyName` ("Nave 2", nunca "(cópia)").
+- **Nome que nasce** (`faiscaNames.ts`): Cena Viva 2D "Zappy na praia", 3D "Zappy na mesa", modelo =
+  o nome dele; número se repetir, sem diferença de maiúsculas. Só na Faísca (`createCenaViva`).
+- **Escolha do palco** (`CenaVivaStartDialog`, `mode === 'faisca'`): a caixa `sz-fx-janela` com
+  blocos `fx-bloco`, Ouvir em cada escolha e "Voltar" grande; nomes, falas e `data-sz-start` iguais.
+- **Modelos** (`faiscaModels.ts`, `FaiscaModelsDialog.tsx`): "Pula com a luz", "Dança dos sinos",
+  "Acende e apaga" e "Monte seu céu", achados PELO NOME nos exemplos da Cena Viva, com a fala de cada
+  um para a criança. Decisão dela: só aparecem os que cabem no repertório (`grantedBlockIds`);
+  com o pacote essencial, só os dois primeiros. Cria por `buildProjectFromIR` + `persistProject`
+  (`handleCreateFromModel`), com a oferta, o `authorizeJavaScript('classic')` e a conferência dos blocos.
+- **Voz:** `StudioHostChrome.listen` (novo): o host desenha o Ouvir (o Kids passa o
+  `renderZappyPlatformListen`, a voz do Zappy). Sem ele, a voz do aparelho (`FaiscaListen`).
+- Testes: `projects/__tests__/ProjectList.hostChrome.cases.tsx` ("ProjectList × faixa", os casos da
+  Faísca reescritos: peças, selo, ⋯, cópia, Tirar com Desfazer) e `projects/faisca/*.test.ts`.
+- **Marcas do host** (lote 2, `projects/gameMarks.ts`, `ProjectListProps.gameMarks`, tipo
+  `StudioGameMarksAdapter`): o host (Kids) lê as marcas UMA vez por lista montada, depois da
+  primeira leitura. Os tirados somem da lista (todas as faixas; os nomes em uso seguem contando
+  eles); os tirados há mais de 30 dias que estão neste aparelho são apagados de vez
+  (`deleteProject`, que leva a lápide à nuvem) e confirmados (`deleted`); o nome novo do
+  responsável é aplicado como dono (`renameProject`) e confirmado (`applied`). Com o adaptador, o
+  "Tirar daqui" da Faísca grava a marca (`onRemove` da galeria) no lugar de apagar; se não gravou,
+  o jogo volta com "Não deu para tirar agora. O jogo continua aqui.". Sem o adaptador, apaga como
+  antes. ⚠️ O gancho entra no pacote da lista (`initialBundleBudget`): o store vem por `import()`.
+  Teste: o caso "Faísca com as marcas do host" em `ProjectList.hostChrome.cases.tsx`.
+
+
+## Tirar um cenário do palco da Cena Viva (17/12/2026)
+
+Pedido dela: só dava para tirar personagem. Decisão: qualquer cenário (pronto ou trazido do Pinta)
+sai da fileira Cenários, com Desfazer; o desenho continua nos materiais do jogo.
+- **Dado**: `CenaStageData.fora?` / `CenaStage.fora?` (`stage.ts`): nomes válidos, sem repetir,
+  nunca o `inicio`, teto `CENA_MAX_HIDDEN_SCENES`; a chave some vazia. Viaja no esquema da IR
+  (`ir.ts`) e no código (`fora: ["…"]`, só com a lista; o leitor da Ponte a aceita como chave
+  opcional, e lista vazia/repetida/com o começo deixa a cena como código avançado). O motor não lê.
+  Projetos sem a lista geram o MESMO código.
+- **Pedidos** (só da fila `uiStore.cenaArrumacao`, nunca do iframe): `tirarCenario {cena, inicio?}`
+  (o do começo só sai com outro no lugar; `hideCenaScene`) e `porCenario {cena}` (volta já como o
+  do começo; `showCenaScene`). Escolher como começo um tirado (`inicio`, inclusive pela gaveta do
+  Pinta) também o devolve. Gravados com `{undoable: true}`: um Desfazer.
+- **Tela** (`CenaArrumacao.tsx`, `.sz-cena-scene*`): o cenário do começo tem a lixeira no canto
+  ("Tirar o cenário <nome>"), só para quem edita e só com outro à vista. O + dos Cenários, com algum
+  tirado, abre a bandeja "Qual cenário" (os tirados e o Trazer do Pinta); sem tirados, o de antes.
+- **Menu de cenário dos blocos** (`blocks.ts`): esconde os tirados, menos o valor do próprio bloco
+  (`ActorPickerContext.current`, passado pelo `FieldActorPicker`; sem ele o valor fora da lista
+  viraria "quem?").
+- Testes: `CenaArrumacao.test.tsx` ("tirar um cenário"), `__tests__/arrumacao.test.ts` (pedidos e
+  Desfazer), `__tests__/codec.test.ts` (Ponte com `fora`) e `__tests__/sceneAssets.test.ts`.
+
+## Contato só no corpo: a caixa de contato dos modelos 3D (17/12/2026)
+
+Plano "Pinta e Molda do Inventor", seção 3. O Molda do Inventor marca peças sem contato (a
+bandeira, a antena); no .glb elas saem com `extras: { szSemContato: true }` no NÓ, que o
+GLTFLoader copia para `userData.szSemContato`.
+- **Carregador comum** (`three3dModelsRuntime.ts`): o `measure` (uma vez por molde) devolve em
+  `bounds.contact` a caixa só dos nós sem a marca (nem neles nem num ancestral). Sem marca, ou com
+  tudo marcado, `bounds.contact === bounds`. O `fit` escala e posiciona pela caixa INTEIRA (como
+  antes) e devolve também `contact: {hw, hh, hd, x, y, z}` (meias-medidas e centro do contato, no
+  espaço do pai da raiz).
+- **Só a colisão troca**: Jogo 3D (`runtimeModelAssets.ts`) leva o centro do contato para o objeto e
+  grava `hw/hh/hd` do contato; o toque, o sólido e o chão (`boxOf`, `solidParts`) pulam a peça
+  marcada como pulam a `szSemCaixa` (`outOfBox`). Avançado: a `partBox` do molde usa as
+  meias-medidas do contato e soma o centro (`cx/cy/cz`) na união. Mundo 3D: o raio do colisor do
+  "Pôr" e do espalhado sai do contato (o círculo continua no meio do modelo).
+- Catraca: +~1,1 mil caracteres nas oito entradas (`runtimePayloadBudget.test.ts`). Testes:
+  "caixa de contato" em `three3dModelsRuntime.test.ts` e o caso `szSemContato` em
+  `game-3d/__tests__/beginner.test.ts`.
+
+## A moldura do Família (17/12/2026)
+
+Lote D do Pensa do Família (canvas "Pensa do Família · proposta", prancha "Um padrão, quatro
+editores"). O desenho é compartilhado: `@sistemazero/ui/editor-frame` (`EditorFrameHeader`,
+`EditorFrameBar`, `EditorFrameFooter`) e as `.sz-ed-*` do `tool-chrome.css`.
+- **Quando**: `StudioHostChrome.frame?: EditorFrameInfo | null` (`studio/host-chrome.ts`, espelho
+  do `HostChrome.frame` do member-shell). Só a conta adulta do Família manda (`/estudio` →
+  `StudioFullClient` → `useHostChrome`). `components/layout/frame/useStudioFrame.ts` devolve o
+  `frame`, menos na Faísca (barra própria, `null`). Sem `frame` a `Topbar` e o `Shell` são os de
+  sempre, com o mesmo DOM (o Zappy, o ⋯ e o Compartilhar viraram variáveis usadas nos dois ramos).
+- **Cabeçalho marinho** (no lugar da `.sz-bar`): menu do host, `back` do chrome ("Voltar para
+  Criar"), o seletor das quatro ferramentas, o título = nome do projeto com o lápis (o `rename` da
+  store, o mesmo do `ProjectNameField`), o guardar em palavras (`frameSaveState`: "Guardado na
+  conta", "Guardando…", "Alteração ainda não guardada", "Não deu para guardar", "Guardado neste
+  aparelho"; nunca "Salvo", por causa do `smoke.spec.ts`), o `HostStatusSeal` só com a nuvem fora
+  do `ok`, "Meus jogos" (= `exitToProjects`, o antigo `BackBrand`) e os Apoios
+  (`CreatorPresentationControls`).
+- **Barra branca** (`EditorFrameBar`, "Comandos do Estúdio"): Rodar/Parar (`ProRunControls`, com
+  os `data-live-target`, nas mesmas condições do meio da barra), Zappy, Versões, ⋯ e Compartilhar;
+  Desfazer e Refazer no `end`, sempre (a barra quebra linha, então nunca vão para o ⋯).
+- **Rodapé** (`frame/StudioFrameFooter.tsx`, montado pelo `Shell` depois do corpo, nos três
+  layouts): à esquerda o segmentado Blocos/Ponte/Código (sai da barra); à direita "Testar jogo",
+  que chama o MESMO `proRun` do Rodar (`actions.run()` + `revealStage()`). É sempre "Testar jogo":
+  rodando, testa de novo do começo (a prévia clássica roda sozinha; um "Parar o teste" ficaria
+  quase sempre no lugar do nome da ação); o Parar é o da barra. Desligado, o motivo vem pelo
+  `actionHint` da ui (escrito ao lado e no `aria-describedby`; `frameActionReason`: prévia
+  desligada pelo host, navegador sem suporte, jogo ainda abrindo). Sem `data-live-target`.
+- CSS do Estúdio (`studio.css`, bloco final): as peças `.sz-bar-*` leem `--sz-bar-*`, que só a
+  `.sz-bar` define; na moldura elas vêm das `--sz-ed-*` (44px). No Estúdio estreito
+  (`data-sz-frame="narrow"` na raiz do `Shell`) o cabeçalho quebra linha e o título tem base de
+  8rem: a 320px o nome aparece numa segunda linha e nada corta (conferido no navegador).
+- Playground: `?familia=1` (`playground/familiaFrameDemo.tsx`) põe o chrome do Família com as
+  quatro ferramentas e `data-sz-system="familia"` no `<html>`; `/editor/familia-demo?familia=1`
+  cria e abre um projeto de demonstração. Sem a paleta do Família (que mudaria o kids do
+  playground), as cores são as reservas do `tool-chrome.css`, que são as do canvas.
+- Teste: `components/layout/frame/StudioFrame.test.tsx` (cabeçalho, renomear, "Meus jogos",
+  Desfazer/Refazer no fim, modos no rodapé, "Testar jogo" parado e rodando, motivo do desligado ligado ao botão,
+  Faísca e a `.sz-bar` sem moldura, as frases do guardar).
+
+## As janelas "Trazer do Pinta / do Molda" do Construtor ao Realizador (16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq),
+a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou no Pinta" só quando o
+desenho do jogo ainda é diferente.
+- **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
+  `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
+  As janelas antigas usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
+  `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
+  contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
+  das últimas 24 h, tamanho e data curtos).
+- **Construtor e Inventor** (`config.construtor`, o Inventor liga os dois): `trazer/TrazerPagina.tsx`
+  (sob demanda) TROCA o conteúdo da "Materiais do jogo" (sem modal por cima): Voltar e o caminho,
+  busca, Ordem, Grade/Lista, fichas com o número, prévia grande com a dica do tipo e um botão
+  ("Adicionar ao projeto", "Atualizar no jogo" ou "Usar como cenário"). Trazido, volta à aba certa
+  com "<nome> entrou no jogo." (`role=status`); o `pinta-cenario` fecha como antes. Inventor: lista
+  de saída, 6 por linha e "Nome no código". Esc e o fundo voltam aos materiais.
+- **Arquiteto, Visionário e Realizador** (`features.arquiteto`, desligado se faisca, explorador ou
+  construtor estiver ligado): `trazer/TrazerMateriais.tsx`, uma janela com as fontes que o host dá
+  (Pinta, Molda, Equipe), "Tamanho do projeto", filtros TIPO e USADO EM ("Este jogo" e "Fora deste
+  jogo": só o jogo aberto), grade de 7 (o "7 por linha" some quando a janela tira colunas), marcar
+  vários (Espaço, `/`, Ctrl+A nos visíveis, Enter) e trazer um por vez: erro num não para os
+  outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
+  pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
+  (`ProAssetPaths`, só JavaScript).
+- Python, adultos, aulas sem faixa e Admin: as janelas de sempre.
+- ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
+  `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
+- ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
+- Resumos com dados do cartão, opcionais: `StudioPintaDrawingSummary` ganhou `frames`, `width`,
+  `height`, `tiles`, `cols`, `rows` (o Pinta os preenche); `StudioMoldaCreationSummary`, `bytes`.
+- Testes: `trazer/trazerModel.test.ts`, `__tests__/TrazerJanelas.cases.tsx` (runner
+  `TrazerJanelas.test.tsx`), o caso do Arquiteto em `ProAssetPaths.test.tsx`, `config.test.ts`.
+  Playground: `?faixa=construtor|inventor|arquiteto`, "Mais opções" → Imagens → Trazer do Pinta.
+
+## A gaveta "Trazer do Pinta / do Molda" da Cena Viva (Faísca e Explorador, 16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq);
+decisão dela: "Implementar as duas". `cena-viva/CenaTrazer.tsx` (sob demanda, do `CenaArrumacao`).
+- **Quando**: com `features.faisca` ou `explorador` E a galeria do host (Pinta no palco 2D, Molda
+  na mesa 3D). O "Trazer do Pinta"/"Trazer do Molda" da bandeja e o + dos Cenários abrem a gaveta
+  no lugar da janela dos materiais. As outras faixas e o host sem galeria seguem pela janela de
+  sempre (`libraryImportPending`), com os testes de antes.
+- **Onde**: portal no `.sz-pro-stage` (o `ClassicStage` ganha `relative` só com a Cena Viva): sobe
+  de baixo por cima do palco, com um véu que fecha no toque; Esc e o X também fecham.
+- **O que entra**: Personagens = papel `sprite` do Pinta; Cenários = só `background` (mapas e peças
+  são do Jogo 2D); na mesa só `kind: 'model'` do Molda. O desenho que já está no projeto (o
+  `personalIdOf`) não é trazido de novo: em cena ganha o visto e tocar só escolhe; num cenário só
+  ganha a marca `background`. Trazer usa as mesmas funções da janela (`addPintaCreationToProject`
+  com `background` nos cenários, `importRegionalPintaMaterial`, `addMoldaCreationToProject`); a
+  revisão do Molda (`needs-review`) é aceita sem perguntar, como o modelo da aula. Depois, o painel
+  pede `colocar` (ou `inicio` no cenário) pelas filas de sempre; cena cheia deixa o desenho nos
+  materiais e diz isso.
+- **Faísca**: escura, sem texto (o nome é só o `aria-label`), 4 colunas; a pergunta falada ao abrir
+  ("Quem vai entrar?", "Qual cenário?", "Quem vai entrar na mesa?"); um toque traz e a gaveta desce.
+  Galeria vazia: o + grande e "Vamos desenhar no Pinta?". **Explorador**: clara, nome com o hífen
+  virando espaço (`nomeFalado`), botão "Trazer"/"Usar como cenário"/"No jogo", filtros Personagens
+  e Cenários (o de saída é o do +), busca só com mais de 12 no filtro; fica aberta com a linha
+  "<nome> entrou no jogo. A gaveta fica aberta para trazer mais.".
+- **Voz**: o título é fala fixa (Zappy); segurar um cartão 600 ms diz o nome na voz do aparelho e
+  não traz (o clique seguinte é engolido); "<nome> entrou na cena" também vai ao aparelho (nome da
+  criança).
+- **"Desenhar um novo"**: `openEditor?()` OPCIONAL nos dois adaptadores (o member-shell abre
+  `/pinta` ou `/molda` numa aba nova); sem ele o + some. Depois de abrir, a gaveta relê a galeria
+  quando a janela volta ao foco.
+- Testes: `cena-viva/CenaTrazer.test.tsx` (as duas faixas, cenário, mesa 3D com a revisão, segurar,
+  já no jogo, busca, galeria vazia, erro). Conferido no playground (`?faixa=faisca` e
+  `?faixa=explorador`, palco e mesa), que ganhou desenhos de demonstração e o `openEditor`.
+
+## As falas na voz do Zappy (16/12/2026)
+
+Pedido dela: "As vozes tem que ser no Zappy do elevenlabs." Desenho e privacidade:
+`docs/voz-do-zappy.md`, "As falas da Cena Viva no Estúdio".
+- **O encaixe** (`core/deviceSpeech.ts`, subpath `./zappy-voice`): o host registra um
+  `StudioZappyVoice` (`ready(texto)`: as URLs já conhecidas, `null` = sem voz, `undefined` = falta
+  perguntar; `resolve(texto, signal)`) com `setStudioZappyVoice`, que devolve quem o tira. O
+  registro mora em `globalThis[Symbol.for('sz.studio.zappy-voice')]` (o host e o editor carregado
+  sob demanda veem o mesmo) e é uma PILHA de cópias: vale a última, e tirar uma não tira a de outro
+  bloco do Estúdio na mesma página. Sem registro, tudo é a voz do aparelho, como antes.
+- **`speak(texto, {fixa})`**: só a fala FIXA vai ao Zappy. URLs conhecidas tocam na hora; senão
+  pergunta (prazo de 4 s) e toca os MP3 em sequência num `Audio` só. `null`, falha, `play()`
+  recusado ou prazo vencido: a fala INTEIRA na voz do aparelho. Uma fala nova cancela a anterior
+  (resposta atrasada não toca). `stopSpeech()` para as duas vozes; `speechAvailable()` vale também
+  só com o encaixe.
+- ⚠️ **iPhone**: `primeSpeech()` toca um silêncio no mesmo `Audio`, DENTRO do gesto (o `onDown` do
+  segurar para ouvir, do menu e do fantasma), só com o encaixe e até o primeiro som.
+- ⚠️ **Quem diz se a fala é fixa é quem fala**, e nome que a criança escreveu (desenho ou som do
+  projeto) nunca é fixo: `cenaBlockSpeechIsFixed` (`cena-viva/faisca.ts`), `isCenaPlatformWord`
+  (`pills.ts`, o menu) e `isCenaPlatformName` (`assetPicture.ts`, as miniaturas do
+  `CenaArrumacao`). O `blockText` do `holdToHear` pode devolver `{text, fixa}`. Fala nova com nome
+  do projeto: sem `fixa`.
+- Testes: `core/__tests__/deviceSpeech.test.ts`, as réguas em `cena-viva/__tests__/faisca.test.ts`
+  e `pills.test.ts`; o host em `community-kids/tests/studio-zappy-voice.test.tsx`. Conferido no
+  playground com um encaixe de teste: "Qual cenário?" e segurar a gaveta tocam o MP3; a miniatura
+  de um cenário do Pinta fala na voz do aparelho.
+
+## O Zappy é o personagem do começo da Cena Viva (16/12/2026)
+
+Decisões dela: "Zappy nos dois palcos" (o gato continua entre os personagens prontos) e "um Zappy
+só" (o mesmo modelo do Arquipélago).
+- **É um material do projeto, não arte pronta** (`CENA_STARTER_ACTOR = 'zappy'`, `cena-viva/zappy.ts`):
+  a criação nova nasce com o asset `zappy` (`cenaVivaStarterAssets(palco)`, passado por
+  `createProjectFromIR(…, {assets})` → `buildProjectFromIR`). Assim o motor não leva o Zappy e a
+  catraca do 2D (72.252, teto 73.150) não mudou. A reserva do Pensa sem "Quem" conhecido é
+  `CENA_READY_FALLBACK_ACTOR` (`pronta:gato`).
+- **2D**: folha SVG 512×256 com as duas poses do Zappy feliz do ediSVG (`zappyArt.ts`, sem import;
+  quadro 2 = "Trocar pose"). **3D**: o modelo da biblioteca dos cursos (`modelo-curso:<sha>`,
+  `courseModelStub`; o módulo `core/course-models/m-ed0fdf9e…generated.ts`), o MESMO `zappy.glb`
+  do Arquipélago: `__tests__/zappy.test.ts` compara o sha com o arquivo de lá. Trocou o GLB do
+  Arquipélago? Publique de novo na biblioteca (`scripts/course-models.ts`) e troque
+  `CENA_ZAPPY_MODEL_SHA`.
+- ⚠️ Todo import do Zappy passa pelo `art.ts` (reexporta `zappyArt.ts`): importar o `zappyArt`
+  direto criava um pedaço a mais e o `initialBundleBudget` (Blocos e Ponte, 20 arquivos) reprovava.
+- **A figura do material** (`assetPicture.ts`, `cenaAssetPicture`): o Zappy mostra a pose 1, a
+  folha mostra só o 1º quadro, outra peça do Molda a MINIATURA do modelo. Usada no painel de
+  arrumação, no seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e
+  no "Começar" fantasma.
+- **Miniatura das peças do Molda** (16/12/2026, pedido dela: "fica um cubo"): `cenaModelPicture`
+  (`assetPicture.ts`) devolve a imagem pronta de `miniaturasDosModelos` (`three/modelThumbnails.ts`)
+  e, sem ela, pede o desenho e mostra o `MOLDA_PIECE_ICON` enquanto isso (e para sempre sem WebGL 2).
+  Quando a miniatura fica pronta, `miniaturasDosModelos.aoFicarPronta(ouvinte)` avisa: o
+  `CenaArrumacao` redesenha e o `FieldActorPicker` redesenha os campos vivos (um `Set` de módulo,
+  assinado só com campo vivo). O three.js continua por `import()`. Teste:
+  `cena-viva/__tests__/modelPicture.test.ts`.
+- ⚠️ O `initialBundleBudget` da lista (380.000 bytes) conta o `core/deviceSpeech.ts` (a fala do
+  "Novo projeto"): o encaixe da voz do Zappy o levou a 380.013 e o CI reprovou. Ele foi enxugado
+  (o `stopSpeech` é a própria função, sem embrulho). Fala nova ali pesa na lista.
+- **Mesa 3D** (`runtimeView3D.ts`): toda peça do Molda gira para a câmera (`AZIMUTH`, num grupo
+  próprio por fora do `fit`); sem isso o Zappy olhava para o lado e as asas ficavam de perfil.
+  Peça com os clipes `parado` e `voar` anima pelo `models.animator`: `voar` enquanto anda,
+  `parado` no lugar (o mixer é solto no `viewDispose`). Camada 3D maior; o 2D não mudou.
+- Playground: `?blocos=todos` dá o catálogo inteiro (sem ele, só o pacote essencial da faixa).
+
+## O bloco Virar da Cena Viva (16/12/2026)
+
+Pedido dela ("um bloco de flip pro personagem"). `sz_cv_virar` na gaveta Jeito (depois do Trocar
+pose), figura das duas setas trocando de lado (`CENA_ICONS.virar` no core), sem escolha: cada
+Virar espelha o personagem e o seguinte desfaz. Direto, sem animação. Motor: `a.flip` e o método
+de palco `flip`; o Começo e o Rodar desviram; `estado().personagens[].virado`. Vista 2D: o
+desenho espelhado em volta do próprio meio. Mesa 3D: a figura em pé com a escala x negativa e a
+peça do Molda pelo grupo `facing` (`scale.x = -1`, de frente para a câmera). Sem figura no balão de
+quem age (como o Trocar pose). Entrou no pacote essencial da Faísca e do Explorador sem subir a
+versão: o congelamento do members une as listas da mesma versão (`onConflictDoUpdate`), então
+bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. Catraca do 2D: 72.589
+(teto 73.150). Teste: "virar espelha o personagem" em `runtime.test.ts`.
+- **Olhos para o lado** (decisão dela, mesmo dia): de frente e simétricos, o Zappy e as artes
+  prontas ficavam iguais depois do Virar. Agora todos olham para a DIREITA: no core
+  (`cena-art/index.ts`) o olhar, o focinho e a boca puxados para a direita, olhos na estrela e na
+  lâmpada, o peixe virado e o foguete inclinado; no Zappy 2D (`zappyArt.ts`) as pupilas e os
+  brilhos dos dois olhos. Mesa 3D: a peça do Molda gira `TURN` (0,6 rad) para a direita da tela e,
+  virada, para a esquerda (`facing.rotation.y = AZIMUTH ± TURN`, com o espelho): o modelo do Zappy
+  é simétrico, e só o espelho não mudava nada.
+- **Endereço curto da arte no motor** (`cenaRuntimeArtUrl`, `runtime.ts`): aspas simples e só
+  `%#<>` e o espaço em código, no lugar do `svgDataUrl`. A arte maior passava do teto (73.378); com
+  o endereço curto a catraca ficou em **69.984** (teto 73.150 mantido). O teste confere que o
+  endereço volta à mesma imagem. O `svgDataUrl` do core não mudou (o Pensa e as telas usam).
+
+## Trazer um cenário: o + da fileira Cenários (16/12/2026)
+
+Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, só para quem edita.
+- **`ProjectAsset.background?: true`** marca um desenho FUNDO (só em imagem; o saneador de lista
+  fechada a preserva, o `addAsset`/`updateAssetImage` a aceitam, `addPintaCreationToProject(…,
+  {background})`). Nasce quando o Pinta traz um desenho com o papel `background` (por qualquer
+  caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
+  `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
+  cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
+- **O caminho** (desde a gaveta, só fora da Faísca e do Explorador, ou sem a galeria do host): o +
+  (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+  guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
+  abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
+  papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem
+  trazer de novo). Trazido, a janela do Pinta e a dos materiais fecham juntas, e o painel põe o
+  cenário NOVO como o do começo (`{acao: 'inicio'}` na fila de sempre). Fechar sem trazer desiste
+  (um desenho de depois não troca o começo).
+- Os Cenários quebram linha com 5 por linha (os 4 prontos e o +): um cenário a mais não alarga a
+  coluna nem empurra o + dos personagens para baixo.
+- ⚠️ Como o `capture`: um Estúdio de antes desta versão descarta a marca ao sanear (o cenário volta
+  a aparecer como personagem lá). Só a marca some; a imagem fica.
+- Testes: `CenaArrumacao.test.tsx` (o +, a escolha, a desistência), `PintaImportDialog.cases.tsx`
+  (o filtro, a marca, o já no projeto), `__tests__/sceneAssets.test.ts` (os menus dos blocos),
+  `projectAssets.test.ts` e `editableProjectValidation.test.ts` (ida e volta do disco).
+
+## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
+
+Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e
+palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz).
+
+- **A palavra do bloco** mora no catálogo (`CenaBlockEntry.label`, `\n` quebra a linha, como
+  "Trocar\npose"). `blocklyWords.ts` põe um `FieldCenaWord` (rótulo SEM nome, `cv-palavra`, 28 px Baloo
+  branco; mede cada linha com `getComputedTextLength`) depois das figuras, com Faísca OU Explorador.
+  Mostrar, tamanho e luz trocam a palavra pela escolha (`WORD_FROM_CHOICE`); o "em" do Encostar é
+  outro rótulo sem nome. `blocks.ts` monta o `message0` com as figuras primeiro
+  (`cenaMessageOrder`): ⚠️ só muda a ORDEM dos `%N`; nenhum campo com nome novo, então valores,
+  serialização, IR e código são os de sempre (provado em `pills.test.ts`, "a ordem do bloco").
+- **Pílulas** (`pills.ts`): branco sem borda, número azul-escuro `#0f1a33` com as marcas na cor da
+  gaveta (`cenaCountIcon`: barras no Andar, bolinhas no Repetir, estrelas), o Esperar com o
+  cronômetro e a palavra (Pouco 0,5 s, Mais 1 s, Bastante 2 s: os tempos do motor), o sino com a nota,
+  seta "V" azul-escura (`navyChevron`, `<image>` com a classe `sz-cv-seta`). O seletor de ator
+  (`FieldActorPicker`) não troca de opções: só o menu ganha a grade. Menu em grade de 88 px com
+  palavra embaixo; no `SETA`, a cruz com o personagem do chapéu no meio (`markMenu`).
+- **Figuras novas no core** (`core/src/cena-art/icons.ts`): o relógio (Esperar), as duas setas
+  (Repetir), o losango com "?" (Se), pegadas (Andar), poses (Trocar pose) e o cronômetro.
+- **CSS** (`faisca.ts`, `cenaDrawerCss`): o bloco sem contorno, com uma sombra interna embaixo
+  (filtro `#sz-cv-fundo`, posto num `<svg>` escondido por `ensureCenaDrawerStyle`); amarelo dos
+  chapéus `#e0960a`. Na Faísca: bancada `#eaf0f8` com pontinhos (no fundo do `.blocklySvg`, o
+  `.blocklyMainBackground` fica transparente, então os pontos não andam com a rolagem), a coluna
+  das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
+  redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
+  (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (o Explorador
+  segue com o cartão: o desenho redondo é escondido fora da Faísca).
+- **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
+  (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
+  desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
+  pílulas; o Compartilhar amarelo com degrau. As classes não mudaram (os testes conferem a
+  `className` exata dos botões).
+- **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
+  degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
+  cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
+  parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
+  Cabeçalho do palco (`sz-pro-stage__head--cena`): título maior, pílula com bolinha, traço antes do
+  "Jogo maior". Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+- **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
+  (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
+  rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
+  `--cheio` (4+ personagens) põe os cenários em 2 × 2; `--lotado` (9+) diminui as miniaturas
+  (`--sz-cena-thumb` 4rem → 3,5rem). Pelo contêiner: abaixo de 42rem os cenários são sempre 2 × 2;
+  abaixo de 30rem as fileiras empilham e o cartão do escolhido fica numa linha só, compacto (em
+  duas linhas o "Tirar da cena" caía abaixo da dobra). Conferido no navegador com 1 a 9 personagens
+  em 1600, 1280 e 1024 px.
+- **Trocar pose mostra o personagem** (16/12/2026, pedido dela): o campo `QUADRO` vira um gerador
+  (`dressPoseField` em `pills.ts`) com o personagem do `QUEM` do chapéu nas duas poses
+  (`cenaActorPoseArt`): arte pronta = `svg`/`svg2`; desenho do projeto = o 1º ou o 2º quadro da
+  folha (`asset.sprite.frameW/frameH`, a mesma conta do `frameRect` do palco 2D), e sem 2º quadro
+  a mesma figura com o "2" no canto; peça do Molda = `MOLDA_PIECE_ICON`; na paleta ou sem
+  personagem, as figuras `desenho1/2` de antes. Os valores seguem '1'/'2' (salvo igual). O
+  `render_` do campo escolhe a figura do personagem de agora, e o `setOnChange` do bloco redesenha
+  quando o bloco muda de "Quando" ou o `QUEM` troca. O centro da cruz do Andar usa o mesmo
+  resolvedor (antes só arte pronta).
+- **Mesa 3D no jeito do palco 2D** (16/12/2026, `runtimeView3D.ts`): em volta da mesa o
+  azul-escuro do painel (`0x1b2547`; o desenho do Pinta como fundo continua), casas encostadas com
+  o xadrez suave, a grade tracejada branca (`dashedGrid`: traços como retângulos numa malha só,
+  com `raycast` vazio para não roubar o toque) e o miolo dourado translúcido dentro da moldura do
+  escolhido. O motor 3D não tem catraca própria (a de `runtime.test.ts` mede o 2D, que não mudou:
+  72.252); a camada 3D foi de 109.728 para 111.186. Prova: `stage3d.test.ts`.
+- **O Molda na mesa 3D** (16/12/2026, achado conferindo no navegador): o "Trazer do Molda" do
+  painel de arrumação abria a janela com o modelo DESLIGADO ("Instale o Jogo 3D…"), porque a régua
+  `projectHas3DConsumer` (`components/assets/has3DConsumer.ts`) não conhecia a Cena Viva. Agora a
+  Cena Viva instalada com `blocksState.szCenaViva.palco === '3d'` conta como quem consome modelos
+  (no palco 2D, não: a peça vira cubo). Conferido no playground: a nave do Molda entra na bandeja e
+  fica de pé na mesa. Teste: `has3DConsumer.test.ts`.
+- ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
+  chegar (sem isso a conferência fotografa o CSS antigo).
+- Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste
+  "Faísca: os apoios moram na direita" de `Topbar.test.tsx` e a catraca de `runtime.test.ts`.
+
+## O palco da Cena Viva arrumado no Estúdio (proposta do canvas da Faísca, L1 a L4, 15/12/2026)
+
+- **A arrumação saiu do jogo.** A fileira de personagens, o + e as cenas não moram mais no
+  documento do iframe (`runtimeStage.ts` não tem `renderStrip`; `VIEW` é só `{kind}`), então o
+  player e o site exportado também não têm botões de arrumar. No jogo ficam Rodar, Parar, Começo,
+  placar, palco e arrastar, numa barra de altura fixa (`CENA_STAGE_BAR_PX`, 100 px).
+- **O painel** `cena-viva/CenaArrumacao.tsx` (sob demanda, no `ClassicStage`, só num jogo em
+  JavaScript com a extensão): fileiras "Personagens" e "Cenários" (só no 2D), o + com a bandeja dos
+  prontos que não estão em cena e depois "Desenhar no Pinta" / "Trazer do Molda", e o cartão do
+  escolhido (Ouvir, "Tirar da cena"). Faísca: figura e voz, sem palavras nas miniaturas;
+  Explorador: a palavra embaixo da figura. Quem só assiste vê, sem pôr nem tirar. O palco ocupa a
+  largura toda na proporção 1180×600 + a barra; o painel rola (base 0, mínimo 140 px) e nunca
+  aperta o palco.
+- **Escreve só por filas** que o `BlocklyPanel` consome com as cercas de sempre (projeto aberto,
+  blocos carregados): `uiStore.cenaStageRequests` (escolhido, cenário do começo: os mesmos pedidos
+  do palco), `uiStore.cenaArrumacao` (`colocar`/`tirar`, `readCenaArrumacaoRequest`, NUNCA aceitos
+  de mensagem do iframe: o `inputBridge` só deixa passar casa, escolhido, início, rodar e parar) e
+  `uiStore.cenaVerBlocos` ("Ver os blocos": `showCenaActorBlocks` rola e põe `sz-cv-ver` por 2 s).
+- **Tirar tudo, com Desfazer** (`applyCenaArrumacaoToWorkspace`): os chapéus cujo QUEM é o
+  personagem e o palco mudam num grupo de eventos só. Para o palco entrar no desfazer,
+  `setExtensionWorkspaceData(…, {undoable: true})` grava um `ExtensionDataChange` com o antes e o
+  depois (o `run` do desfazer reemite uma mudança SEM desfazer, para o Estúdio regerar).
+  Personagem citado em EM/ATÉ de outro programa (`cenaActorUsage(...).citado`) não sai: o
+  `settleCenaStageData` o traria de volta como `auto`; o cartão oferece só "Ver os blocos".
+- **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
+  `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
+  Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
+- **Controles do Blockly** (A6): na Faísca e no Explorador, zoom e lixeira num cartão
+  (`DockCard`, `.sz-dock-card`); a Faísca sem o botão de centralizar. **Tocar para pôr** (F5):
+  `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
+- **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
+  não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
+- Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
+  depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
+  do canvas (casa de origem tracejada) e 69.047 depois da mudança do `runtimeStage.ts` que veio da
+  staging no mesmo dia; teto de 67.800 para 69.250 (+1,5%, decisão dela: "subir com medição").
+  Os itens que faltavam do canvas (halo e balão, tremor, "encaixou") levaram a **72.053**; teto
+  **73.150** (+1,5%, mesma decisão).
+- **O guia da Faísca** (L4, F6): `CENA_VIVA_FAISCA_HINT` (`window.__szCenaVivaJeito = "faisca"`,
+  `stageHint.ts`) entra na prévia com `features.faisca` num projeto da Cena Viva (o Explorador
+  tem a dele; o player e o site exportado, nenhuma). O motor grava as linhas (`TRACE`) e o palco
+  (`P.guia`) mostra o Começo e o Parar que deixa tudo onde está, SEM os textos do Explorador (sem
+  nomes, número das estrelas ou "vez N de M"); com três botões eles têm 58 px, senão a terceira
+  estrela some na prévia estreita. O bloco aceso (`sz-cv-aceso`) vale nos dois escopos e o
+  `BlocklyPanel` acende com Faísca OU Explorador. **Rastro**: `stage.move` guarda as últimas 6
+  casas de cada um (`a.trail`, só com o guia; limpo no Começo e a cada partida). A vista 2D as
+  pinta como pontinhos; a mesa 3D, como discos brancos com contorno escuro no chão (`V.dots`, um
+  conjunto que cresce e esconde as sobras), porque o branco sozinho sumia na areia.
+- **Trocar o escolhido** (F7, Faísca e Explorador): `applyCenaStageRequestToWorkspace` devolve se
+  o palco mudou; com `escolhido` mudado, `showCenaActorBlocks(…, {onlyHats: true})` rola até os
+  "Quando" do personagem (`cenaActorHats`, campo `QUEM` do chapéu) e os destaca por 2 s; no mesmo
+  instante os outros programas esmaecem (`sz-cv-vendo` na injeção, só o último pedido a tira).
+- **Festa** (A7, no palco do jogo, também no player): a estrela ganha voa do meio do palco ao
+  placar, que pula (`flyStar`, só quando o número SOBE); o fim (`fim`) mostra a estrela grande
+  (`data-sz-cena-festa`, até 30% do palco, some em 2,2 s); arrastando na vista 2D, a casa de
+  destino acende em verde (vermelha se ocupada) e a de onde saiu fica tracejada, e o personagem cresce 15%; na mesa 3D também (`V.alvo` verde, um
+  quadrado no chão da casa sob o dedo, nada fora da mesa; o anel do escolhido some enquanto
+  arrasta). Prova com o three de verdade e só a GPU trocada: `__tests__/stage3d.test.ts` (o falso
+  renderer atualiza as matrizes, como o de verdade, senão o raio do toque erra). Movimento pelo
+  `element.animate`, nada com `prefers-reduced-motion` (a estrela grande aparece parada).
+- **Quem age** (F6, só com o guia): o motor chama `stage.agindo(quem, método, escolha)` a cada
+  passo (só com `TRACE`); o palco guarda `P.agindo` e as duas vistas chamam `drawActing` (halo
+  amarelo e balão escuro com a figura do bloco por 700 ms; na mesa 3D, na camada 2D de cima, pelo
+  ponto projetado da figura). As figuras vêm do mapa `__SZ_CENA_ACTS__` (`runtime.ts`): o cabeçalho
+  do SVG uma vez (`h`) e o miolo de cada figura (`b`), pelo método ou pela escolha do passo e do som.
+- **Casa ocupada treme; casa livre "encaixa"** (A7): soltar sobre alguém marca `a.treme` e a
+  vista soma `shake(a, t)` ao x por 350 ms (nada com `prefers-reduced-motion`); soltar numa casa
+  livre toca `G.playSound(880, 70)` (o som do Jogo 2D, que obedece ao mudo).
+- **Pílulas brancas e menus em grade** (L3, A1/F9, Faísca e Explorador): `cena-viva/pills.ts`.
+  Segurar um item do menu aberto 600 ms diz o nome (`holdMenuToHear`: o `alt` da figura) e engole
+  o `pointerup` seguinte, porque o menu do Blockly escolhe no soltar.
+  O editor marca o workspace com `__szCenaPills` (como a `__szBlockWords`) e a extensão de palavras
+  dos blocos (`blocklyWords.ts`) chama `applyCenaPills` no nascimento do bloco: a figura branca é
+  tingida com a cor da gaveta (`tintCenaIcon`), a quantidade vira número com barras
+  (`cenaCountIcon`, no lugar das bolinhas de `CENA_DOTS`) e o menu aberto ganha `sz-cv-menu`
+  (grade de 72 px; `sz-cv-menu--cruz` no campo `SETA`). Só a figura muda: valores, IR e código
+  iguais, e o mesmo projeto abre como sempre nas outras faixas. ⚠️ O Blockly refaz as classes do
+  menu ao mostrar: a classe entra DEPOIS do `showEditor_` original, e o
+  `.blocklyDropDownContent` precisa de `height:auto` (o Blockly grava a altura antiga inline).
+  O numeral usa Arial (a "Baloo 2" sem aspas dentro do SVG caía em serifa).
+- **Encaixe** (A3, só Faísca): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
+  (`isUserSnap`: `BLOCK_MOVE` com `connect` e `recordUndo`; classe `sz-encaixe`, animação com
+  `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
+  Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha
+  `sz-lixeira-perto` pelos ganchos `onDragEnter/onDragExit/onDrop` da própria instância.
+  ⚠️ O Blockly 12 arrasta o bloco numa camada própria POR CIMA do workspace
+  (`svg.blocklyBlockDragSurface`, z-index 80): a lixeira nunca fica à frente dele. Por isso os mesmos
+  ganchos põem `sz-sobre-lixeira` na injeção, e o CSS deixa a camada translúcida (0,4) e acende o
+  cartão do canto. ⚠️ Nada de `scale` no grupo `.blocklyTrash`: no SVG ele escalava em volta da
+  origem errada e a lixeira saía do cartão justo com o bloco chegando; o retorno é só o brilho.
+- **"Começar" fantasma** (F8, só Faísca): na bancada vazia, editável e com o chapéu na paleta
+  (`starterGhostWanted`), um botão tracejado sobre a bancada (abaixo da paleta aberta); o toque
+  põe o `sz_frame_cv_comecar` com o escolhido do palco num gesto com Desfazer
+  (`placeCenaStarterHat`, que reusa `placeNewRoot` do `tapToAdd`). Some com qualquer bloco.
+  Ao lado da bandeira, a figura do escolhido (arte pronta; desenho do projeto: só a bandeira); a
+  mãozinha (`__mao`, o ícone `toque`) sai da paleta até ele (parada sem movimento). Ao aparecer
+  diz "Comece pela bandeira" (`CENA_GHOST_SPEECH`; o iOS pode recusar sem um toque antes) e
+  segurá-lo 600 ms diz de novo, sem pôr o bloco (`attachCenaStarterGhost`, `speak`/`place`
+  trocáveis nos testes).
+- As gavetas do Explorador ganharam `height:auto` (a altura de 22 px do Blockly as empilhava umas
+  sobre as outras) e o ícone escondido da categoria passou a `display:none!important` (o Blockly
+  põe `display` inline). O playground liga `features.explorador` como o host
+  (`?faixa=explorador`, só num projeto da Cena Viva).
+- Testes: `cena-viva/__tests__/arrumacao.test.ts` (pôr, tirar, Desfazer dos blocos e do palco,
+  citado), `cena-viva/CenaArrumacao.test.tsx`, `stageRequests.test.ts`, `stage2d.test.ts`,
+  `blockly/__tests__/tapToAdd.test.ts`, o "Parado" de `PreviewIframe.test.tsx`,
+  `cena-viva/__tests__/pills.test.ts`, o encaixe e o fantasma de `components/blocks/faiscaEditor.test.ts`,
+  o guia da Faísca em `explorador.test.ts` e `PreviewIframe.test.tsx`, F7 em `arrumacao.test.ts` e a
+  festa em `stage2d.test.ts`.
+
+## A ponte do Pensa Faísca: "Minha ideia" (15/12/2026)
+
+- `official-extensions/cena-viva/pensaStory.ts`: a história do quadro (`PensaFaiscaStory`, só ids)
+  vira o palco da Cena Viva (`cenaStageFromPensaStory`: o cenário do Onde, o personagem do Quem já
+  escolhido, a figura dos passos numa casa) e a IR (`cenaVivaIRFromPensaStory`). ⭐ Nenhum bloco vem
+  colocado: programar é da criança. `pensaStepMethod`/`pensaStepDone(ir, passo, ator)` dizem se o
+  bloco da ação do passo já está num "Quando" do personagem.
+- Subpath `@sistemazero/studio/pensa-cena` (`projects/pensaCenaProject.ts`):
+  `openCenaProjectFromPensaStory(story, {boardId, namespace})` cria e PERSISTE o projeto com o id
+  estável `ideia-<32 hex>` (`pensaIdeaProjectId`, do core) ou acha o que já existe. O palco nunca é
+  sobrescrito depois (mudar o quadro não apaga os blocos; por isso não há "Trocar o palco?").
+  `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
+  têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
+- Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
+  `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
+  pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
+  "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
+- Leitura que falhou (16/12/2026, Estados da Faísca parte 2): `story: null` com `retry` mostra a
+  faixa no estado `data-idea-state="failed"`, com "Sua ideia não veio agora" (`IDEIA_NAO_VEIO`,
+  `.sz-idea-failed`) e "Tentar de novo". Quadro que não é dela continua sem faixa (o host não passa
+  `pensaIdea`).
+- Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
+  `studio/IdeaStrip.test.tsx`.
+
+## A importação do Pinta e do Molda na Faísca (16/12/2026)
+
+`components/assets/FaiscaImportFailure.tsx`: com `useStudioConfig().faisca`, o `PintaImportDialog`
+e o `MoldaImportDialog` trocam a frase pequena de erro por um cartão laranja com frase grande ("Seus
+desenhos não vieram agora", "O desenho não entrou no jogo", "Seu jogo continua aqui."), "Tentar de
+novo" (a lista que não veio relê pelo `reloadKey`) e "Voltar ao jogo"; o texto técnico fica num
+`<details>` "Para um adulto". Fora da Faísca, nada muda. Teste: o caso Faísca de
+`PintaImportDialog.cases.tsx`.
+
+## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
+
+- `cena-viva/art.ts` e `cena-viva/icons.ts` só reexportam `@sistemazero/core/cena-art` e
+  `@sistemazero/core/cena-art/icons` (módulos puros, sem import). O Pensa desenha as mesmas figuras e
+  não pode depender do studio. Figura nova entra no core e vale para os dois.
+- Figuras novas: sapo, cachorro, pássaro, robô, foguete e o cenário lagoa. O motor da Cena Viva leva
+  toda a arte pronta, por isso a catraca subiu para 67.800 (`__tests__/runtime.test.ts`).
+- `components/projects/cenaVivaStartSpeech.test.ts` confere que o `art.ts` só importa o core.
+
+## Build e prontidão do WebKit em CI (revisão Família, 12/12/2026)
+
+O build de produção roda em uma etapa anterior ao Playwright, no mesmo runner. Os modos
+`serve-e2e.ts --build-only/--preview-only` são exclusivos do checkout de CI: o recibo do build
+confere SHA, execução, tentativa e porta, e exige o index gerado. Não há fallback para um
+artefato de outra execução. `E2E_PREBUILT=1` escolhe a fase de preview; a prontidão continua
+com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo comando.
+
 ## Versões nomeadas dentro do projeto de blocos (Explorador e Construtor, 11/12/2026)
 
 - `blockVersions` no documento (`@sistemazero/core/studio/block-versions`, só no clássico em
@@ -114,7 +663,8 @@
   "Mostrar o bloco" apontavam errado). O código gerado não mudou.
 - **Palco**: nome embaixo dos botões, Começo (volta casas e estrelas), Parar que deixa tudo onde está,
   "Estrelas" com o número (`data-sz-cena-estrelas`) e o selo "Repetindo: vez N de M"
-  (`data-sz-cena-repetindo`). Catraca do motor: 59.500 (medido 58.681).
+  (`data-sz-cena-repetindo`). Catraca do motor: 67.800 (medido 66.947 em 15/12/2026, com as
+  figuras novas do Pensa Faísca; era 59.500).
 - **"Uma mudança, um teste"** (`components/preview/UmaMudancaUmTeste.tsx`, no `ClassicStage`) e
   **Versões** (`components/layout/ExploradorVersoes.tsx`, na `Topbar`, só com `config.extensions`):
   `uiStore.cenaRodadas` (a prévia soma a cada Rodar) e `uiStore.versoesAbertas`. A versão é cópia

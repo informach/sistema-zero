@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Multiplicar automaticamente sem conferir se todas as combinações são permitidas. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 16 pares totais menos um proibido: 15.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de possibilidades com marcação de casos visitados; montagem por camadas e comparação de vistas.
+Três modelos de camiseta podem ser combinados com quatro estampas. Quantas combinações há?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Monte uma tabela de linhas para modelos e colunas para estampas.
+
+**Resposta e devolutiva.** 12. Cada um dos três modelos tem quatro opções, totalizando 3 × 4.
+
+### Aplique em outro caso
+
+A loja oferece 3 modelos e 4 estampas, mas proíbe duas combinações distintas. Quantas sobram?
+
+**Apoio.** Conte as células da tabela completa e risque somente as duas proibidas.
+
+**Resposta e devolutiva.** 10. Há 12 combinações na tabela e duas saem, então restam 10.

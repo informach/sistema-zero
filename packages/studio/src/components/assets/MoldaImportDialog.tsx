@@ -1,17 +1,16 @@
-import { type JSX, useEffect, useMemo, useState } from 'react'
-import { useShallow } from 'zustand/react/shallow'
-import type { ProjectAsset } from '#core'
+import { type JSX, useEffect, useState } from 'react'
 import { Button, Modal } from '#ui'
-import { personalIdOf } from '../../asset-library/personalSync'
-import { isPythonProject } from '../../core/editableProject'
-import { projectUsesRaylib } from '../../core/raylibMediaPaths'
 import { normalizeSearchText } from '../../core/searchText'
-import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
-import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
-import { type StudioMoldaCreationSummary, useStudioMoldaLibrary } from '../../studio/molda-library'
-import { addMoldaCreationToProject, raylibReadyCreation } from './addCreationToProject'
-import { creation3DNoteKey, creationBlockedFor3D, projectHas3DConsumer } from './has3DConsumer'
+import type { StudioMoldaCreationSummary } from '../../studio/molda-library'
+import {
+  FAISCA_MODELO_NAO_ENTROU,
+  FAISCA_MODELOS_NAO_VIERAM,
+  FaiscaImportFailure,
+} from './FaiscaImportFailure'
+import { creation3DNoteKey, creationBlockedFor3D } from './has3DConsumer'
+import { useMoldaImporter } from './importers/useMoldaImporter'
 import { MoldaScenesPanel } from './MoldaScenesPanel'
 
 /**
@@ -59,64 +58,17 @@ const KIND_EMOJI: Record<StudioMoldaCreationSummary['kind'], string> = {
   sky: '🌤️',
 }
 
-const EMPTY_ASSETS: ProjectAsset[] = []
-
-type LoadState =
-  | { phase: 'loading' }
-  | { phase: 'error' }
-  | { phase: 'ready'; creations: StudioMoldaCreationSummary[] }
-
 export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProps): JSX.Element {
   const t = useT()
-  const adapter = useStudioMoldaLibrary()
-  const storeApi = useProjectStoreApi()
-  const { assets, has3D, raylib, projectId } = useProjectStore(
-    useShallow((s) => ({
-      assets: s.project?.assets ?? EMPTY_ASSETS,
-      projectId: s.project?.id,
-      has3D: projectHas3DConsumer(s.project),
-      raylib: !!s.project && isPythonProject(s.project) && projectUsesRaylib(s.project),
-    })),
-  )
-  const gate = { has3D, raylib }
-
-  const [load, setLoad] = useState<LoadState>({ phase: 'loading' })
-  const [reloadKey, setReloadKey] = useState(0)
+  // Faísca: a falha vira o cartão grande com "Tentar de novo" e "Voltar ao jogo" (canvas parte 2).
+  const faisca = useStudioConfig().faisca === true
   const [query, setQuery] = useState('')
-  const [busyId, setBusyId] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [review, setReview] = useState<{
-    creation: StudioMoldaCreationSummary
-    token: string
-    losses: string[]
-  } | null>(null)
   const [modo, setModo] = useState<'criacoes' | 'cenarios'>('criacoes')
+  const { adapter, has3D, gate, load, reload, busyId, error, review, setReview, inProject, add } =
+    useMoldaImporter({ onImported, enabled: modo === 'criacoes' })
   const [cenariosDisponiveis, setCenariosDisponiveis] = useState(false)
   const [erroDeAcesso, setErroDeAcesso] = useState<string | null>(null)
   const [tentativaDeAcesso, setTentativaDeAcesso] = useState(0)
-  const owner = useMemo(
-    () => ({
-      adapter,
-      projectId,
-      storeApi,
-      active: true,
-      busy: false,
-      controller: new AbortController(),
-    }),
-    [adapter, projectId, storeApi],
-  )
-  useEffect(() => {
-    owner.active = true
-    if (owner.controller.signal.aborted) owner.controller = new AbortController()
-    owner.busy = false
-    setBusyId(null)
-    setReview(null)
-    setError(null)
-    return () => {
-      owner.active = false
-      owner.controller.abort()
-    }
-  }, [owner])
   useEffect(() => {
     void tentativaDeAcesso
     const controller = new AbortController()
@@ -135,88 +87,11 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
     return () => controller.abort()
   }, [adapter, tentativaDeAcesso, t])
 
-  useEffect(() => {
-    if (!adapter || modo !== 'criacoes') return
-    // `reloadKey` re-dispara a listagem no "Tentar de novo".
-    void reloadKey
-    // StrictMode monta→limpa→monta: a flag descarta a resposta da montagem morta.
-    let cancelled = false
-    const controller = new AbortController(),
-      signal = AbortSignal.any([controller.signal, owner.controller.signal])
-    setLoad({ phase: 'loading' })
-    adapter
-      .list({ signal })
-      .then((creations) => {
-        if (!cancelled) setLoad({ phase: 'ready', creations })
-      })
-      .catch(() => {
-        if (!cancelled) setLoad({ phase: 'error' })
-      })
-    return () => {
-      cancelled = true
-      controller.abort()
-    }
-  }, [adapter, reloadKey, modo, owner])
-
-  // Quais criações já estão NESTE projeto (o elo é o libId `personal:<id>`).
-  const inProject = new Set(assets.map((a) => personalIdOf(a)).filter(Boolean))
-
   const handleAdd = async (
     creation: StudioMoldaCreationSummary,
     acceptedReview?: string,
   ): Promise<void> => {
-    if (!adapter || owner.busy || !owner.active) return
-    owner.busy = true
-    const lifetime = owner.controller.signal,
-      scope = captureProjectStorageScope(),
-      signal = AbortSignal.any([lifetime, ...(scope.signal ? [scope.signal] : [])])
-    const current = () =>
-      owner.active &&
-      !signal.aborted &&
-      scope === captureProjectStorageScope() &&
-      owner.storeApi.getState().project?.id === owner.projectId
-    setBusyId(creation.id)
-    setError(null)
-    setReview(null)
-    try {
-      const result = await adapter.import(creation.id, {
-        signal,
-        ...(acceptedReview ? { acceptedReview } : {}),
-      })
-      if (!current()) return
-      if (!result.ok) {
-        if (result.code === 'needs-review' && result.review) {
-          setReview({ creation, ...result.review })
-          return
-        }
-        setError(result.error)
-        if (result.code === 'not-found' && load.phase === 'ready') {
-          // Apagada no Molda entre listar e importar → o card sai da lista.
-          setLoad({
-            phase: 'ready',
-            creations: load.creations.filter((c) => c.id !== creation.id),
-          })
-        }
-        return
-      }
-      // O MESMO "adicionar ao projeto" do Pinta e da equipe (o elo `personal:<id>` + a origem
-      // Molda, e a validação do store cruzando extensão × MIME × assinatura).
-      const ready = await raylibReadyCreation(result.asset, raylib)
-      if (!current()) return
-      const err = addMoldaCreationToProject(owner.storeApi.getState(), ready)
-      if (err) {
-        setError(err)
-        return
-      }
-      onImported?.()
-    } catch {
-      if (current()) setError(t('moldaImport.importError'))
-    } finally {
-      if (owner.controller.signal === lifetime) {
-        owner.busy = false
-        if (owner.active) setBusyId(null)
-      }
-    }
+    await add(creation, acceptedReview)
   }
 
   const visible = load.phase === 'ready' ? filterMoldaCreations(load.creations, query) : []
@@ -281,7 +156,13 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
               className="h-9 min-w-0 rounded-md border border-sz-border bg-sz-bg px-3 text-sm font-normal text-sz-fg outline-none focus:border-sz-accent"
             />
 
-            {error ? (
+            {error && faisca ? (
+              <FaiscaImportFailure
+                titulo={FAISCA_MODELO_NAO_ENTROU}
+                tecnico={error}
+                onBack={onClose}
+              />
+            ) : error ? (
               <p
                 role="alert"
                 className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
@@ -330,10 +211,16 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
               </p>
             ) : null}
 
-            {load.phase === 'error' ? (
+            {load.phase === 'error' && faisca ? (
+              <FaiscaImportFailure
+                titulo={FAISCA_MODELOS_NAO_VIERAM}
+                onRetry={reload}
+                onBack={onClose}
+              />
+            ) : load.phase === 'error' ? (
               <div role="alert" className="flex flex-wrap items-center gap-2">
                 <p className="text-sm text-sz-fg-soft">{t('moldaImport.loadError')}</p>
-                <Button variant="subtle" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
+                <Button variant="subtle" size="sm" onClick={reload}>
                   {t('moldaImport.retry')}
                 </Button>
               </div>

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Pause para preparar sua ideia. Depois continue para conferir. São 7 triângulos de 180°: 1260°. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** São 7 triângulos de 180°: 1260°.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Polígonos com vértices marcados, giro e diagonais; a medida permanece associada à mesma parte.
+Qual é a soma dos ângulos internos de um polígono convexo de 9 lados?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Faça uma decomposição em triângulos a partir de um vértice.
+
+**Resposta e devolutiva.** 1.260 graus. São 9 − 2 = 7 triângulos, com 180 graus cada.
+
+### Aplique em outro caso
+
+Um polígono convexo foi dividido em 8 triângulos a partir de um vértice. Quantos lados ele tem?
+
+**Apoio.** Desfaça a regra número de triângulos = lados menos 2.
+
+**Resposta e devolutiva.** 10. O número de lados é dois a mais que o de triângulos.

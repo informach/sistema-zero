@@ -14,7 +14,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ArrowLeft, Flag, Lock, MessageCircle, MessagesSquare, Plus, Send } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
@@ -32,35 +32,12 @@ import type {
 } from '@/lib/types'
 import { ChannelTile, CommunityAgreements, channelSubtitle, hasChannelLook } from './channel-look'
 import { CommunityAgreementPanel } from './community-agreement-panel'
+import { ReadOnlyNote } from './read-only-note'
 import { useCommunityAgreement } from './use-community-agreement'
 
 const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
 
-/**
- * Leitura sem interação (20/10/2026): quem recebeu o presente adulto fica, depois dos 7 dias, com a
- * chave de visitante do Mural (`adult-mural-dos-criadores-visitante`). O hub devolve
- * `canInteract: false` e recusa comentário, reação e publicação com 403; a tela esconde esses
- * controles (como o Kids) e diz o que segue aberto, com a oferta de continuidade.
- */
-export const MURAL_VISITOR_NOTE =
-  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, o pacote da família abre tudo de novo.'
-
-export function ReadOnlyNote({ origem }: { origem: 'mural' | 'community' }) {
-  return (
-    <p role="note" className="sz-soft flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
-      <span className="min-w-0 flex-1 basis-[16rem] text-muted-foreground">
-        {MURAL_VISITOR_NOTE}
-      </span>
-      <Link
-        href={packageLockHref({ kind: origem })}
-        prefetch={false}
-        className="sz-link inline-flex min-h-[2.4rem] items-center"
-      >
-        Ver o pacote da família
-      </Link>
-    </p>
-  )
-}
+export { MURAL_VISITOR_NOTE, ReadOnlyNote } from './read-only-note'
 
 function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime()
@@ -101,20 +78,18 @@ export function SpaceViewClient({
   remixCapability = null,
   showcaseFilter,
   initialChannel = null,
-  embedded = null,
 }: {
   slug: string
   viewerId: string
   showcase?: boolean
   remixCapability?: StudioRemixCapability | null
-  showcaseFilter?: { sort: 'recent' | 'plays'; challengeKey: string | null }
+  showcaseFilter?: {
+    origin?: 'team' | 'community'
+    sort: 'recent' | 'plays'
+    challengeKey: string | null
+  }
   /** Slug do canal que abre primeiro (`?canal=`, das linhas de canal da Comunidade). */
   initialChannel?: string | null
-  /**
-   * O fórum como a própria página (a Comunidade do Família, `/comunidade`): o título e a frase são
-   * da página, sem o "voltar".
-   */
-  embedded?: { title: string; lead: string; tabs?: ReactNode } | null
 }) {
   const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
   const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
@@ -157,7 +132,7 @@ export function SpaceViewClient({
       .then(async (sp) => {
         // Bloqueado: o Hub devolve só a vitrine e recusa os canais; a tela diz que está fechado.
         const none: { items: HubChannelView[] } = { items: [] }
-        if (sp.locked && !showcase) return { sp, ch: none }
+        if (sp.locked) return { sp, ch: none }
         return {
           sp,
           ch: await apiGet<{ items: HubChannelView[] }>(`/api/hub/spaces/${slug}/channels`),
@@ -186,6 +161,7 @@ export function SpaceViewClient({
     showcaseFilter
       ? {
           sort: showcaseFilter.sort,
+          ...(showcaseFilter.origin ? { origin: showcaseFilter.origin } : {}),
           ...(showcaseFilter.challengeKey ? { challenge: showcaseFilter.challengeKey } : {}),
         }
       : {},
@@ -467,19 +443,6 @@ export function SpaceViewClient({
   if (!space) {
     if (showcase)
       return <p className="sz-card p-6 text-muted-foreground">Comunidade não encontrada.</p>
-    if (embedded)
-      return (
-        <>
-          <PageBand title={embedded.title} lead={embedded.lead}>
-            {embedded.tabs}
-          </PageBand>
-          <PageBody className="pt-7">
-            <p role="status" className="sz-card p-6 text-muted-foreground">
-              Não foi possível abrir a Comunidade agora. Tente de novo em instantes.
-            </p>
-          </PageBody>
-        </>
-      )
     return (
       <PageBody className="gap-6">
         <BackLink href="/comunidade" label="Comunidade" />
@@ -520,15 +483,38 @@ export function SpaceViewClient({
 
   // ── O Mural: a grade de jogos; "Comentários e reações" abre a conversa no lugar da grade ──
   if (showcase) {
+    if (space.locked)
+      return (
+        <section className="sz-card flex flex-col gap-3 p-6" aria-labelledby="mural-fechado">
+          <h2 id="mural-fechado" className="sz-h3">
+            O Mural de adultos não está aberto para a sua conta
+          </h2>
+          <p>
+            Confira seus acessos em{' '}
+            <Link className="sz-link" href="/conta/compras">
+              Compras e assinatura
+            </Link>
+            . Se esperava ter acesso,{' '}
+            <Link className="sz-link" href="/ajuda">
+              fale com o suporte
+            </Link>
+            .
+          </p>
+        </section>
+      )
     if (detail) return <div className="mx-auto w-full max-w-[46rem]">{detail}</div>
     return (
       <>
         {space.canInteract ? null : <ReadOnlyNote origem="mural" />}
         {threads.length === 0 ? (
           <p className="sz-card p-6 text-center text-muted-foreground">
-            {showcaseFilter?.challengeKey
-              ? 'Nenhum jogo no desafio deste mês ainda. Publique o seu pelo Estúdio.'
-              : 'Nenhum jogo no Mural ainda. Publique o seu pelo Estúdio.'}
+            {showcaseFilter?.origin === 'team'
+              ? 'Ainda não há jogos da equipe nesta seleção.'
+              : showcaseFilter?.origin === 'community'
+                ? 'Ainda não há jogos da comunidade nesta seleção.'
+                : showcaseFilter?.challengeKey
+                  ? 'Nenhum jogo no desafio deste mês ainda. Publique o seu pelo Estúdio.'
+                  : 'Nenhum jogo no Mural ainda. Publique o seu pelo Estúdio.'}
           </p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -569,11 +555,9 @@ export function SpaceViewClient({
 
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
-  const band = embedded ? (
-    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />}>
-      {embedded.tabs}
-    </PageBand>
-  ) : (
+  // Os outros espaços (`/comunidade/[slug]`). O fórum dos adultos é a própria Comunidade, lida no
+  // servidor (`ComunidadeConversas`, Mesa da família, lote 5).
+  const band = (
     <PageBand
       compact
       back={{ href: '/comunidade', label: 'Comunidade' }}

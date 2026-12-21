@@ -204,7 +204,18 @@ export function buildInterceptorScript(targetOrigin = '*'): string {
   console.warn = function () { if (admitConsole()) { send('warn', arguments); origWarn.apply(console, arguments); } };
   console.error = function () { if (admitConsole()) { send('error', arguments); origError.apply(console, arguments); } };
   console.info = function () { if (admitConsole()) { send('info', arguments); origInfo.apply(console, arguments); } };
+  // Erro de uma extensão do navegador (o script dela roda dentro do quadro do jogo) não é do
+  // jogo da criança: não para o jogo nem aparece como erro dela.
+  function fromBrowserExtension(src, err) {
+    var re = /(?:moz|chrome|safari-web)-extension:/;
+    try {
+      if (src && re.test(String(src))) return true;
+      if (err && err.stack && re.test(String(err.stack))) return true;
+    } catch (e) {}
+    return false;
+  }
   window.onerror = function (msg, src, line, col, err) {
+    if (fromBrowserExtension(src, err)) return true;
     if (isLoopGuard(err)) {
       var loopMsg = String((err && err.message) || msg);
       send('loopStopped', [truncateText(loopMsg)], { message: truncateErrorText(loopMsg) });
@@ -221,6 +232,7 @@ export function buildInterceptorScript(targetOrigin = '*'): string {
   };
   window.addEventListener('unhandledrejection', function (ev) {
     var reason = ev && ev.reason;
+    if (fromBrowserExtension(null, reason)) return;
     if (isLoopGuard(reason)) {
       var loopMsg = String(reason.message || 'Laço interrompido pela guarda de tempo.');
       send('loopStopped', [truncateText(loopMsg)], { message: truncateErrorText(loopMsg) });
@@ -236,8 +248,13 @@ export function buildInterceptorScript(targetOrigin = '*'): string {
   // tentaria ir para "about:srcdoc#secao" e RECARREGA a página em branco. Em vez
   // disso, interceptamos o clique e rolamos suavemente até o alvo.
   document.addEventListener('click', function (ev) {
-    var t = ev.target;
-    var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    // Ler o alvo pode lançar no Firefox ("Permission denied to access property target") quando o
+    // evento vem de outro compartimento, como uma extensão do navegador: esse clique é ignorado.
+    var a = null;
+    try {
+      var t = ev.target;
+      a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    } catch (e) { a = null; }
     if (!a) return;
     var href = a.getAttribute('href') || '';
     if (href.charAt(0) !== '#') return;

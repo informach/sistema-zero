@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Somar os perímetros das peças incluindo bordas internas ou usar a fórmula da área quando se pede o contorno. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Área total 42, menos 6: 36.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Malha de recorte e recomposição: área e contorno destacados separadamente, com previsão antes da medição.
+Qual o perímetro de um retângulo 6 por 4?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Some os quatro lados do contorno, agrupando lados iguais.
+
+**Resposta e devolutiva.** 20. O contorno tem dois lados de 6 e dois de 4, total 20.
+
+### Aplique em outro caso
+
+Um retângulo 8 por 3 e outro 6 por 4 têm a mesma área. Qual tem menor perímetro?
+
+**Apoio.** Compare os contornos pelas somas dos lados vizinhos dobradas.
+
+**Resposta e devolutiva.** O de 6 por 4. Os perímetros são 22 e 20. Áreas iguais podem ter perímetros diferentes.

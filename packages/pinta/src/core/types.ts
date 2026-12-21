@@ -1,4 +1,5 @@
 import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 /**
  * Contrato público entre o <PintaApp> e o HOST (community-kids). O Pinta não
  * conhece o Estúdio nem faz rede: capabilities entram por callbacks opcionais
@@ -211,6 +212,7 @@ export interface PintaHostAdapter {
    * ainda não conhece); desenho apagado cai na galeria com um recado gentil.
    */
   initialAssetId?: string
+  poseDrawingId?: string
   /** Tela com molde (Arquipélago): cria ou reabre o desenho e abre o editor, 1x no mount. */
   initialCanvas?: PintaInitialCanvas
   /** Sessão desacoplada do Pensa, restaurada pelo host a partir de `?missao=`. */
@@ -238,6 +240,87 @@ export interface PintaHostAdapter {
    * os metadados, o pacote da cena) não avisam. Best-effort: falha do host não atrapalha o download.
    */
   onImageExported?: (asset: { id: string; name: string }, format: PintaImageExportFormat) => void
+  /**
+   * O "Ouvir" da Faísca (16/12/2026, o mesmo contrato do Pensa): o host desenha o botão que lê na
+   * voz do Zappy os `textos` (frases FIXAS da plataforma, nunca texto da criança, para o cache de
+   * voz servir a todos). Ausente (playground, aula, adulto), o balão usa a voz do aparelho.
+   * ⚠️ O tipo vem por `import('react')` inline: este arquivo é alcançável do barril `/assets`, que
+   * não pode importar React (`assets/purity.test.ts`).
+   */
+  renderPlatformListen?: (props: {
+    textos: readonly string[]
+    rotulo?: string
+  }) => import('react').ReactNode
+  /**
+   * O tamanho da folha NOVA do "Desenhar" da Faísca, escolhido pelo responsável na área dele.
+   * Ausente ou fora dos limites do cenário vetorial (16 a 2048, inteiro): 480 x 360.
+   */
+  newDrawingSize?: { width: number; height: number }
+  /**
+   * Os desenhos que o responsável mandou para a criança pela área dele. Ao abrir a galeria (em
+   * qualquer faixa), cada arquivo entra pelo MESMO caminho do "Trazer de volta" e, só depois de
+   * guardado, o Pinta confirma com `ack(id)`. Falha não confirma (o arquivo volta na próxima).
+   */
+  guardianInbox?: PintaGuardianInbox
+  /**
+   * As marcas dos desenhos guardadas pelo host (galeria do Pinta da Faísca, 19/12/2026). Com elas,
+   * o "Tirar daqui" ESCONDE o desenho por 30 dias (o responsável pode trazer de volta no Família) e
+   * só depois este aparelho o apaga de vez; o nome novo do responsável vale na próxima vez que a
+   * galeria abre (o aparelho renomeia como dono). Ausente = o "Tirar daqui" apaga, como antes.
+   */
+  drawingMarks?: PintaDrawingMarks
+  /**
+   * O Plano do Construtor (proposta de 17/12/2026): as partes que a missão do Pensa pediu (os
+   * `assetSlots` de arte da missão aberta). Com elas, o Plano mostra uma linha por parte (Fazer,
+   * Fazendo, Feito, guardado neste aparelho); sem elas, a criança escreve a própria lista.
+   */
+  planParts?: readonly { id: string; name: string }[]
+  /**
+   * O botão "Falar" do Registro do Inventor (17/12/2026): o host desenha o botão de voz (o Falar
+   * do Kids) e entrega o texto transcrito em `onTexto`; o texto vai para o campo, a criança confere
+   * e guarda. Ausente = sem o botão. O tipo vem por `import('react')` inline, como o
+   * `renderPlatformListen`.
+   */
+  renderVoiceInput?: (props: PintaVoiceInputProps) => import('react').ReactNode
+  /**
+   * O apelido PÚBLICO da criança, para a autoria no Arquivo do Inventor (nunca o nome). Ausente ou
+   * `null` = a ficha diz que ainda não há apelido.
+   */
+  authorNickname?: string | null
+}
+
+/** O que o Pinta passa ao botão "Falar" do host (`PintaHostAdapter.renderVoiceInput`). */
+export interface PintaVoiceInputProps {
+  /** O rótulo do botão ("Falar a hipótese"). */
+  rotulo: string
+  /** O texto transcrito: vai para o campo; a criança confere e guarda. */
+  onTexto: (texto: string) => void
+}
+
+/** As marcas dos desenhos (`PintaHostAdapter.drawingMarks`), o mesmo contrato do Estúdio. */
+export interface PintaDrawingMarks {
+  list(): Promise<{
+    /** Instante da consulta no servidor. Sem ele só escondemos (nunca o relógio do aparelho). */
+    checkedAt?: string
+    removed: readonly { id: string; itemId: string; expiresAt: string }[]
+    renames: readonly { id: string; itemId: string; name: string }[]
+  }>
+  /** Guarda a marca do desenho tirado. Lança quando não gravou (o desenho volta à galeria). */
+  remove(itemId: string, name: string): Promise<void>
+  /** O aparelho apagou de vez (`deleted`) ou aplicou o nome novo (`applied`). */
+  resolve(markId: string, resolution: 'deleted' | 'applied'): Promise<void>
+}
+
+/** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */
+export interface PintaGuardianInboxItem {
+  id: string
+  name: string
+  file: Blob
+}
+
+export interface PintaGuardianInbox {
+  list: () => Promise<PintaGuardianInboxItem[]>
+  ack: (id: string) => Promise<void>
 }
 
 /** O formato da imagem baixada (o mesmo vocabulário da conta, `core/creations/exportacoes`). */
@@ -321,4 +404,32 @@ export interface PintaHostChrome {
   back: PintaHostChromeBack | null
   account: PintaHostChromeAccount | null
   help?: PintaHostChromeHelp | null
+  /**
+   * O "Me ajuda" amarelo da barra da Faísca (16/12/2026): um link para a página de ajuda do host
+   * (`/como-fazer` no kids). Ausente ou `null`, o botão não aparece.
+   */
+  askHelp?: PintaHostChromeAskHelp | null
+  /**
+   * "Pedir orientação à equipe" do painel Apoios do Visionário (18/12/2026): um link para onde a
+   * equipe responde (os Recados no Kids). O mesmo dado do `askHelp`. Ausente ou `null`, o botão
+   * não aparece.
+   */
+  askGuidance?: PintaHostChromeAskHelp | null
+  /**
+   * A moldura do Família (17/12/2026): as quatro ferramentas com nome, coleção e ação principal
+   * (a fonte única é `familia/src/lib/criar.ts`). Com ela, o editor comum veste o cabeçalho
+   * marinho, a barra branca e o rodapé de `@sistemazero/ui/editor-frame`. Só a conta adulta do
+   * Família manda; ausente ou `null` (Kids, aulas, playground), a barra de sempre.
+   */
+  frame?: EditorFrameInfo | null
+}
+
+export interface PintaHostChromeAskHelp {
+  href: string
+  label: string
+  /**
+   * A navegação do host (sem recarregar). Como na seta da galeria: o clique simples chama esta e o
+   * com Ctrl/Cmd/Shift/Alt ou o botão do meio fica com o navegador. Ausente, o link navega sozinho.
+   */
+  onNavigate?: () => void
 }

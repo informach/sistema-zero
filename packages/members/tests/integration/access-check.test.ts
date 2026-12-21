@@ -139,6 +139,69 @@ function post(body: unknown, headers: Record<string, string> = {}): Request {
 }
 
 describe('POST /members/internal/access-check', () => {
+  test('publicação no Mural usa a base paga atual só para o Estúdio adulto', async () => {
+    const now = new Date()
+    const userId = randomUUID()
+    const familyId = randomUUID()
+    let active = true
+    let checks = 0
+    const { app } = buildApp({
+      internalToken: TOKEN,
+      now,
+      internalFamily: {
+        authority: {
+          async adultCommunityScope(accountId) {
+            checks++
+            return {
+              op: 'adult_community_scope',
+              accountId,
+              familyIds: accountId === userId ? [familyId] : [],
+              checkedAt: now.toISOString(),
+              validUntil: new Date(now.getTime() + 1000).toISOString(),
+            }
+          },
+        },
+        reader: {
+          async read(window, work) {
+            window.assertCurrent()
+            return work({
+              access: {
+                executeQualified: async () => {
+                  throw new Error('consulta inesperada')
+                },
+              },
+              controls: {
+                forChild: async () => {
+                  throw new Error('perfil inesperado')
+                },
+              },
+              async adultCommunityUntil(ids) {
+                expect(ids).toEqual([familyId])
+                return active ? now.getTime() + 60000 : null
+              },
+            })
+          },
+        },
+      },
+    })
+    const studio = 'adult-estudio-completo'
+    const check = async (courseRefs: string[], profileId?: string, account = userId) => {
+      const res = await app.handle(
+        post({ userId: account, courseRefs, profileId }, { 'x-internal-token': TOKEN }),
+      )
+      expect(res.status).toBe(200)
+      return (await res.json()).communities
+    }
+    expect(await check(['estudio-completo'])).toEqual([])
+    expect(await check([studio], randomUUID())).toEqual([])
+    expect(await check(['adult-pinta'])).toEqual([])
+    expect(checks).toBe(0)
+    expect(await check([studio, 'adult-clube-dos-criadores'])).toEqual([studio])
+    expect(await check([studio], undefined, randomUUID())).toEqual([])
+    active = false
+    expect(await check([studio])).toEqual([])
+  })
+
   test('devolve grants específicos + hasMaster', async () => {
     const { app, entitlements } = buildApp({ internalToken: TOKEN })
     const userId = randomUUID()

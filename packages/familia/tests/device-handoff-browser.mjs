@@ -32,7 +32,7 @@ await runFamiliaComponentBrowser(
   async ({ page, origin: base, artifacts, assertFonts }) => {
     origin = base
     const other = await page.context().newPage()
-    await other.goto(`${base}/minha-familia/recados`)
+    await other.goto(`${base}/minha-familia`)
     await other.getByRole('heading', { name: 'Minha família' }).waitFor()
 
     await page.setViewportSize({ width: 390, height: 844 })
@@ -40,7 +40,7 @@ await runFamiliaComponentBrowser(
     await assertFonts()
     await page.getByRole('button', { name: 'Abrir o Kids de Theo' }).click()
     const dialog = page.getByRole('dialog')
-    await dialog.getByText('Entregar este aparelho a Theo?').waitFor()
+    await dialog.getByText('Entregar este aparelho para Theo?').waitFor()
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       true,
@@ -52,7 +52,7 @@ await runFamiliaComponentBrowser(
 
     await Promise.all([
       page.waitForURL((url) => url.pathname === '/login/aluno'),
-      dialog.getByRole('button', { name: 'Abrir o Kids' }).click(),
+      dialog.getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }).click(),
     ])
     assert.deepEqual(posts, [
       { body: { profileId: child, next: '/cursos/farol' }, session: sessionId },

@@ -5,7 +5,7 @@ realizada.
 
 ## 1. O que é
 
-Fonte no currículo ([`creator-journey-curriculum.json`](../../../../packages/members/src/infrastructure/config/creator-journey-curriculum.json),
+Fonte no currículo ([histórico da configuração de trilhas](../../../jornada-criador-seed.md),
 extras do Construtor): "Primeiro contato opcional com Python: ler, prever, alterar e criar
 desenhos. Sua linguagem é ensinada do início." Origem: os exemplos Turtle Race, Starry e Spinner
 da galeria do Estúdio. Extra opcional: não conta para subir de posto, e o Explorador não o

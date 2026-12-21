@@ -1,9 +1,11 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   STUDY_DURATIONS,
   type StudyDuration,
   type StudyGrantView,
+  studyDurationSchema,
   studyGrantSchema,
 } from '@sistemazero/member-shell/lib/study-access'
 import {
@@ -14,32 +16,27 @@ import {
 } from '@sistemazero/member-shell/lib/study-request'
 import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
-import {
-  Ban,
-  CalendarX,
-  ChevronRight,
-  Clock,
-  Monitor,
-  Pencil,
-  Plus,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react'
-import Link from 'next/link'
+import { Ban, Check, Info, Pencil, Plus, Tablet } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
+import { OptionsMenu } from '@/app/(app)/minha-familia/_components/parent-ui'
+import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
 import {
-  OptionsMenu,
-  PRIMARY_ACTION,
-  SECONDARY_ACTION,
-  StatusChip,
-} from '@/app/(app)/minha-familia/_components/parent-ui'
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { SalvoComDesfazer, SucessoCalmo, useSalvoComDesfazer } from '@/components/familia/estados'
+import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { cn } from '@/lib/cn'
+import { type AcaoDeConfirmar, confirmarHref } from '@/lib/confirmar'
+import { fraseDoAcessoPreparado } from '@/lib/estados'
+import type { Read } from '@/lib/home-data'
 import {
   accessEndPreviewPhrase,
-  formatAccessDate,
   formatAccessEnd,
-  GRANT_STATE_LABEL,
+  formatAccessShortDate,
   type GrantState,
   grantIsLive,
   grantState,
@@ -51,18 +48,10 @@ import {
   RevokeAccessDialog,
 } from './study-access-dialogs'
 import { AccessCodeResult, ChildJoinedNotice } from './study-access-result'
+import { StudyPin } from './study-pin'
 
 type CodeView = { code: string; codeExpiresAt: string }
-
-const STATE_STYLE: Record<
-  GrantState,
-  { tone: 'ok' | 'attention' | 'neutral'; icon: typeof ShieldCheck }
-> = {
-  active: { tone: 'ok', icon: ShieldCheck },
-  expiring: { tone: 'attention', icon: Clock },
-  expired: { tone: 'neutral', icon: CalendarX },
-  revoked: { tone: 'neutral', icon: Ban },
-}
+type Aparelhos = { grants: StudyGrantView[]; pinRequired: boolean | null }
 
 /**
  * No Família o aparelho da criança é autorizado só por código: este navegador é o do responsável, e
@@ -71,48 +60,72 @@ const STATE_STYLE: Record<
  */
 const GRANT_MODE = 'code'
 
-export function GrantStateChip({ state }: { state: GrantState }) {
-  const { tone, icon } = STATE_STYLE[state]
+/** O que muda quando um código é usado (o último uso fica de fora: muda a cada entrada). */
+function grantSignature(grant: StudyGrantView): string {
+  return `${grant.continuous ? 'continuous' : grant.expiresAt}|${grant.revokedAt ?? ''}`
+}
+
+/** O prazo na tabela: a etiqueta com o estado escrito (nunca só cor). */
+function Prazo({ grant, state }: { grant: StudyGrantView; state: GrantState }) {
+  if (state === 'revoked') return <span className="sz-tag">Acesso encerrado</span>
+  if (state === 'expired') return <span className="sz-tag sz-tag-erro">Acesso terminou</span>
+  if (grant.continuous) return <span className="sz-tag sz-tag-ok">Contínuo</span>
   return (
-    <StatusChip tone={tone} icon={icon}>
-      {GRANT_STATE_LABEL[state]}
-    </StatusChip>
+    <span className={cn('sz-tag', state === 'expiring' ? 'sz-tag-atencao' : 'sz-tag-ok')}>
+      {state === 'expiring' ? 'Vence' : 'Até'} {formatAccessEnd(grant.expiresAt)}
+    </span>
   )
 }
 
-/** O que muda quando um código é usado (o último uso fica de fora: muda a cada entrada). */
-function grantSignature(grant: StudyGrantView): string {
-  return `${grant.expiresAt}|${grant.revokedAt ?? ''}`
-}
+const PASSOS = ['Dar um nome', 'Digitar o código', 'Pronto'] as const
 
-function grantLine(grant: StudyGrantView, state: GrantState): string {
-  if (state === 'revoked') return 'Para usar de novo, clique em Autorizar aparelho outra vez.'
-  if (state === 'expired') return `O acesso terminou em ${formatAccessEnd(grant.expiresAt)}.`
-  if (state === 'expiring')
-    return `Pode entrar até ${formatAccessEnd(grant.expiresAt)}. Renove para não interromper.`
-  return `Pode entrar até ${formatAccessEnd(grant.expiresAt)}.`
-}
-
+/**
+ * Os aparelhos de casa da criança (Mesa da família, lote 3, 16/12/2026; pranchas CriancaLimites e
+ * CriancaAparelhos): o cartão "Aparelhos" com a tabela (aparelho, desde, último uso, prazo e
+ * ações; no celular, cada linha vira um bloco) e "Autorizar aparelho", que abre o diálogo em três
+ * passos (dar um nome, digitar o código, pronto). Os tablets da escola entram na tabela como uma
+ * linha que a família só vê (`escola`). O PIN do perfil fica no cartão de baixo.
+ *
+ * Com `inicial`, a lista veio do servidor; sem ele, a tela lê sozinha ao abrir.
+ */
 export function StudyDeviceManager({
   profileId,
   name,
   accountId,
   onGrants,
+  inicial,
+  escola = false,
+  band = null,
+  photoUrl = null,
 }: {
   profileId: string
   name: string
   accountId: string
   /** A lista real a cada leitura: o cartão da criança e o guia dos pais seguem ela. */
   onGrants?: (profileId: string, grants: StudyGrantView[]) => void
+  inicial?: Read<Aparelhos>
+  /** A criança tem matrícula ativa: os tablets da escola aparecem na tabela. */
+  escola?: boolean
+  band?: AgeBand | null
+  photoUrl?: string | null
 }) {
-  const [grants, setGrants] = useState<StudyGrantView[] | null>(null)
+  const tone = useChildTone(band)
+  const [grants, setGrants] = useState<StudyGrantView[] | null>(
+    inicial?.state === 'ok' ? inicial.value.grants : null,
+  )
+  const [pinRequired, setPinRequired] = useState<boolean | null>(
+    inicial?.state === 'ok' ? inicial.value.pinRequired : null,
+  )
+  const [readFailed, setReadFailed] = useState(inicial?.state === 'falhou')
+  const [prepared, setPrepared] = useState(inicial?.state === 'ok')
   const [adding, setAdding] = useState(false)
   const [label, setLabel] = useState('Computador de casa')
   const [duration, setDuration] = useState<StudyDuration>(90)
-  const [prepared, setPrepared] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [reauth, setReauth] = useState(false)
+  // A ação que pediu o login recente (o "Você pediu" do diálogo); `null` sem esse pedido.
+  const [reauth, setReauth] = useState<AcaoDeConfirmar | null>(null)
+  const confirmar = useConfirmarQueEVoce()
   const [code, setCode] = useState<CodeView | null>(null)
   const [codeExpired, setCodeExpired] = useState(false)
   const [checkedWithoutEntry, setCheckedWithoutEntry] = useState(false)
@@ -120,6 +133,10 @@ export function StudyDeviceManager({
   const [revoking, setRevoking] = useState<StudyGrantView | null>(null)
   const [renewing, setRenewing] = useState<StudyGrantView | null>(null)
   const [renaming, setRenaming] = useState<StudyGrantView | null>(null)
+  // Mesa da família, lote 7: o "salvo" com o Desfazer de 8 s. Encerrar o acesso não se desfaz no
+  // servidor (o acesso encerrado fica fechado): o aviso oferece "Autorizar de novo", que abre o
+  // código com o mesmo nome. Mudar o nome se desfaz de verdade; renovar só avisa.
+  const salvo = useSalvoComDesfazer()
   /**
    * Como estavam as autorizações quando o código foi gerado. A da criança é a que aparece OU
    * muda de prazo: reautorizar o mesmo perfil no mesmo navegador conserva o id no Auth.
@@ -139,9 +156,13 @@ export function StudyDeviceManager({
       undefined,
       'GET',
     )
-    const view = z.object({ grants: z.array(studyGrantSchema) }).safeParse(result)
+    const view = z
+      .object({ grants: z.array(studyGrantSchema), pinRequired: z.boolean().optional() })
+      .safeParse(result)
     if (!view.success) throw new StudyRequestError('INVALID_RESPONSE', CONNECTION_MESSAGE)
+    setPinRequired(view.data.pinRequired ?? null)
     setGrants(view.data.grants)
+    setReadFailed(false)
     onGrants?.(profileId, view.data.grants)
     const baseline = codeBaseline.current
     if (!baseline) return false
@@ -156,15 +177,17 @@ export function StudyDeviceManager({
     setJoined(entered)
     return true
   }, [profileId, onGrants])
+  const readOnOpen = useRef(inicial === undefined)
   useEffect(() => {
     let cancelled = false
-    void load()
-      .then(() => {
-        if (!cancelled) setPrepared(true)
-      })
-      .catch(() => {
-        if (!cancelled) setError('Não conseguimos buscar os aparelhos. Tente novamente.')
-      })
+    if (readOnOpen.current)
+      void load()
+        .then(() => {
+          if (!cancelled) setPrepared(true)
+        })
+        .catch(() => {
+          if (!cancelled) setReadFailed(true)
+        })
     try {
       // O rascunho existe para sobreviver ao "entre novamente como responsável".
       const draft = z
@@ -172,7 +195,7 @@ export function StudyDeviceManager({
           // Só o código: um rascunho antigo do "Neste aparelho" é ignorado.
           mode: z.literal(GRANT_MODE),
           label: z.string(),
-          duration: z.union([z.literal(0), z.literal(7), z.literal(30), z.literal(90)]),
+          duration: studyDurationSchema,
         })
         .safeParse(JSON.parse(sessionStorage.getItem(draftKey) ?? 'null'))
       if (draft.success) {
@@ -194,18 +217,22 @@ export function StudyDeviceManager({
     const timer = window.setInterval(check, 1_000)
     return () => window.clearInterval(timer)
   }, [code])
-  async function run(action: () => Promise<void>) {
+  async function run(action: () => Promise<void>, pedido: AcaoDeConfirmar = 'mudar-aparelho') {
     setBusy(true)
     setError('')
-    setReauth(false)
+    setReauth(null)
     try {
       await action()
+      return true
     } catch (err) {
       setRevoking(null)
       setRenewing(null)
       setRenaming(null)
       setError(studyErrorMessage(err))
-      setReauth(err instanceof StudyRequestError && err.code === 'PARENT_REAUTH_REQUIRED')
+      setReauth(
+        err instanceof StudyRequestError && err.code === 'PARENT_REAUTH_REQUIRED' ? pedido : null,
+      )
+      return false
     } finally {
       setBusy(false)
     }
@@ -232,85 +259,163 @@ export function StudyDeviceManager({
       }
       clearDraft()
       await load()
-    })
+    }, 'autorizar-aparelho')
   }
-  function change(grant: StudyGrantView, body: Record<string, unknown>, after: () => void) {
-    void run(async () => {
+  function change(
+    grant: StudyGrantView,
+    body: Record<string, unknown>,
+    after: () => void,
+    aviso?: Parameters<typeof salvo.mostrar>[0],
+  ) {
+    return run(async () => {
       await studyRequest(`/api/study/grants/${grant.id}`, body, 'PATCH')
       after()
+      if (aviso) salvo.mostrar(aviso)
       await load()
     })
+  }
+  function open(withLabel?: string) {
+    if (withLabel !== undefined) {
+      setLabel(withLabel)
+      setDuration(0)
+    }
+    setAdding(true)
+    setCode(null)
+    setJoined(null)
+    setError('')
+    setCheckedWithoutEntry(false)
+    codeBaseline.current = null
+  }
+  function close() {
+    // Fechar descarta o rascunho: ele não pode reabrir o formulário depois.
+    clearDraft()
+    codeBaseline.current = null
+    setAdding(false)
+    setCode(null)
+    setCheckedWithoutEntry(false)
   }
   const durationLabel = STUDY_DURATIONS.find((option) => option.value === duration)?.label ?? ''
   const endPhrase = accessEndPreviewPhrase(duration)
   const liveCount = grants?.filter((grant) => grantIsLive(grant)).length ?? 0
+  const step = joined && adding ? 2 : code ? 1 : 0
+  const errorBox = error ? (
+    <div role="alert" className="rounded-[14px] bg-(--erro-suave) p-4 text-[0.9rem]">
+      <p>{error}</p>
+      {reauth ? (
+        // Mesa da família, lote 7: o diálogo abre no lugar; o link fica como reserva sem JS.
+        // Confirmado, o aviso sai e a pessoa repete o pedido (o formulário continua como estava).
+        <ConfirmarLink
+          href={confirmarHref(childHref(profileId, 'limites'), reauth)}
+          onAbrir={() =>
+            confirmar.pedir({ tipo: reauth, crianca: name }, () => {
+              setError('')
+              setReauth(null)
+            })
+          }
+          className="mt-1 inline-flex min-h-11 items-center font-bold underline"
+        />
+      ) : null}
+    </div>
+  ) : null
   return (
-    <section
-      className="grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]"
-      aria-labelledby="device-title"
-    >
-      <div className="flex min-w-0 flex-col gap-4">
-        <div>
-          <h2 id="device-title" tabIndex={-1} className="sz-display text-[1.375rem] outline-none">
-            Acesso de {name} nos aparelhos
+    <>
+      <section
+        aria-labelledby="device-title"
+        // A tabela vira blocos pela largura do CARTÃO (na coluna de Limites ele é estreito mesmo
+        // no computador): as ações do aparelho não passam da borda.
+        className="@container sz-card flex min-w-0 flex-col gap-3 p-5 max-md:p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <h2 id="device-title" tabIndex={-1} className="sz-h2 outline-none">
+            Aparelhos
           </h2>
-          <p className="mt-1 text-muted-foreground text-sm">
-            Escolha onde e por quanto tempo {name} pode entrar sem pedir sua senha ou o código do
-            seu e-mail.
-          </p>
+          <button
+            type="button"
+            className="sz-btn sz-btn-sm min-h-11 text-[0.85rem] gap-2"
+            disabled={!prepared || busy}
+            onClick={() => open()}
+          >
+            <Plus aria-hidden="true" />
+            Autorizar aparelho
+          </button>
         </div>
-        {grants === null && !error ? (
-          <p role="status" className="text-muted-foreground text-sm">
+        {grants === null && !readFailed ? (
+          <p role="status" className="text-[0.85rem] text-muted-foreground">
             Buscando aparelhos…
           </p>
         ) : null}
-        {grants?.length === 0 ? (
-          <div className="flex flex-col items-start gap-2 rounded-2xl border-2 border-(--border) border-dashed p-6">
-            <Monitor className="size-7 text-muted-foreground" aria-hidden="true" />
-            <p className="font-extrabold">Ainda não há aparelho autorizado para {name}.</p>
-            <p className="text-muted-foreground text-sm">
-              O perfil já está pronto. Falta preparar onde {name} vai criar.
-            </p>
-          </div>
+        {readFailed && grants === null ? (
+          <NaoDeuParaLer
+            retrying={busy}
+            onRetry={() =>
+              void run(async () => {
+                await load()
+                setPrepared(true)
+              }).then((ok) => {
+                if (!ok) setReadFailed(true)
+              })
+            }
+          >
+            Os aparelhos autorizados continuam entrando.
+          </NaoDeuParaLer>
         ) : null}
-        {grants?.length ? (
-          <ul className="flex flex-col gap-3">
-            {grants.map((grant) => {
-              const state = grantState(grant)
-              const used = [
-                grant.isCurrentDevice ? 'Este navegador' : null,
-                grant.lastUsedAt ? `Último uso: ${formatAccessDate(grant.lastUsedAt)}` : null,
-              ].filter(Boolean)
-              return (
-                <li key={grant.id} className="sz-card flex flex-col gap-3 p-5">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <div className="flex min-w-0 flex-1 items-center gap-4">
-                      <span
-                        className={cn(
-                          'flex size-12 shrink-0 items-center justify-center rounded-2xl',
-                          state === 'revoked' || state === 'expired'
-                            ? 'bg-muted text-muted-foreground'
-                            : 'bg-(--acao-tint) text-primary',
-                        )}
-                      >
-                        <Monitor className="size-6" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="break-words font-extrabold">{grant.label}</h3>
-                        <p className="text-muted-foreground text-xs">
-                          {used.length ? used.join(' · ') : 'Ainda não usado'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <GrantStateChip state={state} />
-                      {state !== 'revoked' ? (
-                        <div className="ml-auto flex items-center gap-1">
+        {grants !== null && liveCount === 0 ? (
+          <p className="sz-cartao-parte flex items-start gap-2.5 rounded-[12px] px-3.5 py-3 text-[0.9rem]">
+            <Tablet className="mt-0.5 size-5 shrink-0 text-(--parte)" aria-hidden="true" />
+            <span>
+              <b>{name} ainda não tem aparelho de casa autorizado.</b> Gere um código e digite no
+              aparelho em que {name} vai criar.
+            </span>
+          </p>
+        ) : null}
+        {joined && !adding ? <ChildJoinedNotice name={name} label={joined.label} /> : null}
+        <SalvoComDesfazer controle={salvo} />
+        {grants?.length || (escola && grants !== null) ? (
+          <table className="sz-tabela @max-2xl:block">
+            <thead className="@max-2xl:sr-only">
+              <tr>
+                <th scope="col">Aparelho</th>
+                <th scope="col">Desde</th>
+                <th scope="col">Último uso</th>
+                <th scope="col">Prazo</th>
+                <th scope="col">
+                  <span className="sr-only">Ações</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="@max-2xl:flex @max-2xl:flex-col">
+              {grants?.map((grant) => {
+                const state = grantState(grant)
+                const live = state === 'active' || state === 'expiring'
+                return (
+                  <tr key={grant.id} className={LINHA}>
+                    <td className={cn(CELULA, '@max-2xl:col-span-2')}>
+                      <b className="[overflow-wrap:anywhere]">{grant.label}</b>
+                      {grant.isCurrentDevice ? (
+                        <span className="block text-[0.85rem] text-muted-foreground">
+                          Este navegador
+                        </span>
+                      ) : null}
+                    </td>
+                    <td className={CELULA} data-rotulo="Desde">
+                      {grant.createdAt ? formatAccessShortDate(grant.createdAt) : ''}
+                    </td>
+                    <td className={CELULA} data-rotulo="Último uso">
+                      {grant.lastUsedAt
+                        ? formatAccessShortDate(grant.lastUsedAt)
+                        : 'Ainda não usado'}
+                    </td>
+                    <td className={cn(CELULA, '@max-2xl:col-span-2')} data-rotulo="Prazo">
+                      <Prazo grant={grant} state={state} />
+                    </td>
+                    <td className={cn(CELULA, '@max-2xl:col-span-2')}>
+                      {live ? (
+                        <div className="flex items-center justify-end gap-1 @max-2xl:justify-start">
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => setRenewing(grant)}
-                            className={SECONDARY_ACTION}
+                            className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
                           >
                             Renovar prazo
                           </button>
@@ -333,191 +438,247 @@ export function StudyDeviceManager({
                             ]}
                           />
                         </div>
-                      ) : null}
-                    </div>
-                  </div>
-                  <p className="text-sm">{grantLine(grant, state)}</p>
-                </li>
-              )
-            })}
-          </ul>
+                      ) : (
+                        <button
+                          type="button"
+                          className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
+                          disabled={!prepared || busy}
+                          aria-label={`Autorizar de novo: ${grant.label}`}
+                          onClick={() => open(grant.label)}
+                        >
+                          Autorizar de novo
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+              {escola ? (
+                <tr className={LINHA}>
+                  <td className={cn(CELULA, '@max-2xl:col-span-2')}>
+                    <b>Tablets da escola</b>
+                    <span className="block text-[0.85rem] text-muted-foreground">
+                      Cuidados pela escola. {name} entra com o crachá, só na escola, e o tempo neles
+                      não entra no limite de casa.
+                    </span>
+                  </td>
+                  <td className={cn(CELULA, '@max-2xl:hidden')} />
+                  <td className={cn(CELULA, '@max-2xl:hidden')} />
+                  <td
+                    className={cn(CELULA, '@max-2xl:col-span-2 text-muted-foreground')}
+                    data-rotulo="Prazo"
+                  >
+                    A escola decide
+                  </td>
+                  <td className={cn(CELULA, '@max-2xl:hidden')} />
+                </tr>
+              ) : null}
+            </tbody>
+          </table>
         ) : null}
-        {joined ? <ChildJoinedNotice name={name} label={joined.label} /> : null}
-        {!adding ? (
-          <button
-            type="button"
-            className={`${PRIMARY_ACTION} self-start`}
-            disabled={!prepared || busy}
-            onClick={() => {
-              setAdding(true)
-              setCode(null)
-              setJoined(null)
-            }}
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            Autorizar aparelho
-          </button>
-        ) : (
-          <form
-            className="sz-card flex flex-col gap-5 border-2 border-primary p-6"
-            onSubmit={(event) => {
-              event.preventDefault()
-              void create()
-            }}
-          >
-            <h3 className="sz-display text-xl">Autorizar um aparelho</h3>
-            <p className="flex items-start gap-3 rounded-2xl bg-(--acao-tint) p-4 text-sm">
-              <Smartphone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-              <span>
-                Você gera um código e {name} digita no Sistema Zero Kids, no aparelho em que vai
-                criar.
-              </span>
-            </p>
-            <Field label="Nome do aparelho" htmlFor="device-label">
-              <Input
-                id="device-label"
-                value={label}
-                maxLength={60}
-                onChange={(event) => setLabel(event.target.value)}
-                placeholder="Ex.: notebook da sala"
-                disabled={busy}
-                className="min-h-11 rounded-full px-4"
-              />
-            </Field>
-            <DurationChips
-              legend="Por quanto tempo?"
-              value={duration}
-              onChange={setDuration}
-              disabled={busy}
-              describedBy="device-end"
-            />
-            <p id="device-end" className="font-bold text-sm">
-              {`Se o código for usado hoje, termina ${endPhrase}.`}
-            </p>
-            <p className="text-muted-foreground text-sm">
-              No computador de casa, 90 dias evita novos pedidos de ajuda por mais tempo. Em um
-              aparelho emprestado, prefira somente hoje. Você pode encerrar antes.
-            </p>
-            <div className="rounded-2xl bg-(--band-creme) p-4 text-sm" aria-live="polite">
-              <p className="font-bold">Resumo</p>
-              <dl className="mt-2 grid gap-1 sm:grid-cols-[auto_1fr] sm:gap-x-4">
-                <dt className="text-muted-foreground">Criança</dt>
-                <dd>{name}</dd>
-                <dt className="text-muted-foreground">Aparelho</dt>
-                <dd className="break-words">{label.trim() || 'Sem nome ainda'}</dd>
-                <dt className="text-muted-foreground">Prazo</dt>
-                <dd>
-                  {durationLabel}, termina {endPhrase} (contando a partir do uso do código)
-                </dd>
-              </dl>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="submit"
-                className={PRIMARY_ACTION}
-                disabled={busy || !prepared || label.trim().length < 2}
-              >
-                {busy ? 'Preparando…' : code ? 'Gerar outro código' : 'Gerar código'}
-              </button>
-              <button
-                type="button"
-                className={SECONDARY_ACTION}
-                disabled={busy}
-                onClick={() => {
-                  // Cancelar descarta o rascunho: ele não pode reabrir o formulário depois.
-                  clearDraft()
-                  codeBaseline.current = null
-                  setAdding(false)
-                  setCode(null)
-                  setCheckedWithoutEntry(false)
-                }}
-              >
+        {grants !== null ? (
+          <p className="text-[0.85rem] text-muted-foreground">
+            Cada navegador conta como um aparelho: limpar os cookies ou usar uma janela anônima pode
+            pedir outro código. A autorização de {name} não libera os irmãos, e o prazo não muda a
+            validade dos cursos.
+          </p>
+        ) : null}
+        {!adding ? errorBox : null}
+      </section>
+      {pinRequired !== null ? (
+        <StudyPin
+          key={profileId}
+          name={name}
+          enabled={pinRequired}
+          busy={busy}
+          save={(pin) =>
+            run(async () => {
+              await studyRequest('/api/study/grants', { profileId, pin }, 'PATCH')
+              setPinRequired(pin !== null)
+            })
+          }
+        />
+      ) : null}
+      <MesaDialogo
+        open={adding}
+        onClose={close}
+        tinted
+        wide
+        style={tone}
+        title={`Autorizar um aparelho para ${name}`}
+        icon={<ChildAvatar name={name} band={band} photoUrl={photoUrl} />}
+        footer={
+          step === 0 ? (
+            <>
+              <button type="button" className="sz-btn-quiet" disabled={busy} onClick={close}>
                 Cancelar
               </button>
-            </div>
-          </form>
-        )}
-        {code ? (
-          <AccessCodeResult
-            name={name}
-            code={code.code}
-            expired={codeExpired}
-            busy={busy}
-            checkedWithoutEntry={checkedWithoutEntry}
-            onCopyFailed={() => setError('Não deu para copiar sozinho. Selecione o texto e copie.')}
-            onCheck={() =>
-              void run(async () => {
-                setCheckedWithoutEntry(!(await load()))
-              })
-            }
-          />
-        ) : null}
-        {error ? (
-          <div role="alert" className="rounded-2xl bg-destructive/10 p-4 text-sm">
-            <p>{error}</p>
-            {reauth ? (
-              <Link
-                href={`/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=aparelhos`)}`}
-                className="mt-2 inline-flex min-h-11 items-center font-bold underline"
+              <button
+                type="submit"
+                form="device-form"
+                className="sz-btn"
+                disabled={busy || !prepared || label.trim().length < 2}
               >
-                Entrar novamente como responsável
-              </Link>
-            ) : !prepared || grants === null ? (
+                {busy ? 'Preparando…' : 'Gerar código'}
+              </button>
+            </>
+          ) : step === 1 ? (
+            <div className="flex w-full flex-wrap justify-between gap-3">
               <button
                 type="button"
-                className={`${SECONDARY_ACTION} mt-2`}
+                className="sz-btn-quiet"
                 disabled={busy}
+                onClick={() => void create()}
+              >
+                Gerar outro código
+              </button>
+              <button
+                type="button"
+                className="sz-btn"
+                disabled={busy || codeExpired}
                 onClick={() =>
                   void run(async () => {
-                    await load()
-                    setPrepared(true)
+                    setCheckedWithoutEntry(!(await load()))
                   })
                 }
               >
-                Tentar novamente
+                Pronto, já digitei
               </button>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-      <aside className="flex flex-col gap-4">
-        {liveCount > 0 ? (
-          <section className="flex gap-3 rounded-2xl bg-(--sucesso-tint) p-5 text-sm">
-            <ShieldCheck
-              className="mt-0.5 size-5 shrink-0 text-(--success-foreground)"
-              aria-hidden="true"
+            </div>
+          ) : (
+            <button type="button" className="sz-btn" onClick={close}>
+              Voltar
+            </button>
+          )
+        }
+      >
+        <div className="flex flex-col gap-5">
+          <ol aria-label="Passos" className="flex flex-wrap gap-x-4.5 gap-y-2">
+            {PASSOS.map((passo, index) => (
+              <li
+                key={passo}
+                aria-current={index === step ? 'step' : undefined}
+                className={cn(
+                  'flex items-center gap-2 font-extrabold text-[0.85rem]',
+                  index <= step ? 'text-foreground' : 'text-muted-foreground',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'grid size-7 place-items-center rounded-full border-2 text-[0.85rem]',
+                    index < step
+                      ? 'border-(--ok) bg-(--ok) text-(--pen-cartao)'
+                      : index === step
+                        ? 'border-(--parte) bg-(--parte) text-(--pen-cartao)'
+                        : 'border-(--linha-forte)',
+                  )}
+                >
+                  {index < step ? <Check className="size-4" /> : index + 1}
+                </span>
+                {passo}
+                {index < step ? <span className="sr-only"> (feito)</span> : null}
+              </li>
+            ))}
+          </ol>
+          {step === 0 ? (
+            <form
+              id="device-form"
+              className="flex flex-col gap-4"
+              onSubmit={(event) => {
+                event.preventDefault()
+                void create()
+              }}
+            >
+              <Field label="Nome do aparelho" htmlFor="device-label">
+                <Input
+                  id="device-label"
+                  value={label}
+                  maxLength={60}
+                  onChange={(event) => setLabel(event.target.value)}
+                  placeholder="Ex.: notebook da sala"
+                  disabled={busy}
+                  className="min-h-11 rounded-[12px] px-4"
+                />
+              </Field>
+              <DurationChips
+                legend="Por quanto tempo?"
+                value={duration}
+                onChange={setDuration}
+                disabled={busy}
+                describedBy="device-end"
+              />
+              <p id="device-end" className="font-bold text-[0.9rem]">
+                {duration === 365
+                  ? `${durationLabel}: o acesso expira após 365 dias sem entrar.`
+                  : `Se o código for usado hoje, termina ${endPhrase}.`}
+              </p>
+              <p className="text-[0.85rem] text-muted-foreground">
+                Em casa, você pode escolher o acesso contínuo. Em um aparelho emprestado, prefira
+                somente hoje. Você pode encerrar antes.
+              </p>
+            </form>
+          ) : step === 1 && code ? (
+            <>
+              <p className="text-[0.9rem]">
+                <span className="text-muted-foreground">Nome do aparelho: </span>
+                <b className="[overflow-wrap:anywhere]">{label}</b>
+              </p>
+              <AccessCodeResult
+                name={name}
+                code={code.code}
+                expired={codeExpired}
+                onCopyFailed={() =>
+                  setError('Não deu para copiar sozinho. Selecione o texto e copie.')
+                }
+              />
+              {checkedWithoutEntry ? (
+                <p role="status" className="text-[0.9rem]">
+                  Ainda não. Quando {name} digitar o código, o aparelho aparece na lista.
+                </p>
+              ) : null}
+            </>
+          ) : joined ? (
+            <SucessoCalmo
+              cartao={false}
+              titulo="Acesso preparado"
+              texto={fraseDoAcessoPreparado({
+                aparelho: joined.label,
+                nome: name,
+                ate: joined.expiresAt,
+                continuo: joined.continuous,
+              })}
             />
-            <p>
-              <strong>Acesso preparado.</strong> No aparelho autorizado, {name} escolhe Eu sou
-              criador(a) e clica no próprio perfil para continuar até o prazo terminar.
-            </p>
-          </section>
-        ) : null}
-        <section className="sz-card flex flex-col gap-2 p-5 text-sm">
-          <h3 className="font-extrabold">Bom saber</h3>
-          <p className="text-muted-foreground">
-            Cada navegador conta como um aparelho. Limpar os cookies ou usar uma janela anônima pode
-            exigir outro código. A autorização deste filho não libera os irmãos.
-          </p>
-          <p className="text-muted-foreground">
-            Este prazo permite entrar sem pedir um código. Ele não altera a validade dos cursos ou
-            da assinatura.
-          </p>
-          <Link
-            href="/ajuda"
-            className="mt-1 inline-flex min-h-11 items-center gap-1 self-start font-bold text-primary"
-          >
-            Precisa de ajuda? <ChevronRight className="size-4" aria-hidden="true" />
-          </Link>
-        </section>
-      </aside>
+          ) : null}
+          {step < 2 ? (
+            <div className="sz-flat flex items-start gap-2.5 text-[0.85rem]">
+              <Info className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <p>
+                O aparelho fica ligado só a {name}. O prazo aparece em Limites e aparelhos, onde
+                você renova ou encerra o acesso quando quiser.
+              </p>
+            </div>
+          ) : null}
+          {errorBox}
+        </div>
+      </MesaDialogo>
       <RevokeAccessDialog
         grant={revoking}
         name={name}
         busy={busy}
         onCancel={() => setRevoking(null)}
         onConfirm={() => {
-          if (revoking) change(revoking, { action: 'revoke' }, () => setRevoking(null))
+          if (revoking) {
+            const encerrado = revoking
+            void change(encerrado, { action: 'revoke' }, () => setRevoking(null), {
+              mensagem: `Acesso encerrado: ${encerrado.label}.`,
+              rotulo: 'Autorizar de novo',
+              desfazer: () => {
+                open(encerrado.label)
+                return true
+              },
+            })
+          }
         }}
       />
       <RenewAccessDialog
@@ -527,7 +688,10 @@ export function StudyDeviceManager({
         busy={busy}
         onCancel={() => setRenewing(null)}
         onConfirm={(durationDays) => {
-          if (renewing) change(renewing, { action: 'renew', durationDays }, () => setRenewing(null))
+          if (renewing)
+            void change(renewing, { action: 'renew', durationDays }, () => setRenewing(null), {
+              mensagem: `Prazo renovado: ${renewing.label}.`,
+            })
         }}
       />
       <RenameAccessDialog
@@ -536,10 +700,23 @@ export function StudyDeviceManager({
         busy={busy}
         onCancel={() => setRenaming(null)}
         onConfirm={(newLabel) => {
-          if (renaming)
-            change(renaming, { action: 'rename', label: newLabel }, () => setRenaming(null))
+          if (renaming) {
+            const antes = renaming
+            void change(antes, { action: 'rename', label: newLabel }, () => setRenaming(null), {
+              mensagem: `Nome mudado para ${newLabel}.`,
+              desfazer: () =>
+                change(antes, { action: 'rename', label: antes.label }, () => undefined),
+            })
+          }
         }}
       />
-    </section>
+      {confirmar.dialogo}
+    </>
   )
 }
+
+/** No celular, a linha da tabela vira um bloco de duas colunas com o rótulo de cada dado. */
+const LINHA =
+  '@max-2xl:grid @max-2xl:grid-cols-2 @max-2xl:gap-x-3 @max-2xl:gap-y-1.5 @max-2xl:border-border @max-2xl:border-b @max-2xl:py-3'
+const CELULA =
+  '@max-2xl:block @max-2xl:border-0 @max-2xl:p-0 @max-2xl:before:block @max-2xl:before:font-extrabold @max-2xl:before:text-[0.85rem] @max-2xl:before:text-muted-foreground @max-2xl:before:uppercase @max-2xl:before:content-[attr(data-rotulo)]'

@@ -3,7 +3,9 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
 
-// A aba Limites da página do filho (Famílias e Escolas, lote 2): a chave da conversa com o Zappy.
+// A aba Limites e aparelhos da página da criança (Famílias e Escolas, lote 2; Mesa da família,
+// lote 3): as chaves (interruptores `role="switch"` com `aria-checked`), o tempo por dia em botões,
+// o "Outro" e o "Limite salvo" com "Desfazer".
 
 const originalFetch = globalThis.fetch
 const PERFIL = '11111111-1111-4111-8111-111111111111'
@@ -11,6 +13,9 @@ const PERFIL = '11111111-1111-4111-8111-111111111111'
 afterEach(() => {
   globalThis.fetch = originalFetch
 })
+
+const ligada = (el: HTMLElement) => el.getAttribute('aria-checked') === 'true'
+const ocupada = (el: HTMLElement) => (el as HTMLButtonElement).disabled
 
 function serve(handler: (url: string, init?: RequestInit) => Response | Promise<Response>) {
   const calls: { url: string; init?: RequestInit }[] = []
@@ -36,7 +41,7 @@ describe('aba Limites', () => {
     const chave = await screen.findByRole('switch', {
       name: /Deixar Gabriel gravar a própria voz nos projetos/,
     })
-    expect((chave as HTMLInputElement).checked === false).toBe(true)
+    expect(ligada(chave) === false).toBe(true)
     fireEvent.click(chave)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
@@ -61,13 +66,13 @@ describe('aba Limites', () => {
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} multiplayerControls />)
     const entrar = await screen.findByRole('switch', {
-      name: /Deixar Gabriel entrar nas salas de jogo de outras pessoas/,
+      name: /Deixar Gabriel entrar em salas de jogo de outras pessoas/,
     })
     const abrir = screen.getByRole('switch', {
       name: /Deixar Gabriel abrir salas com os jogos que criou/,
     })
-    expect((entrar as HTMLInputElement).checked === false).toBe(true)
-    expect((abrir as HTMLInputElement).checked === false).toBe(true)
+    expect(ligada(entrar) === false).toBe(true)
+    expect(ligada(abrir) === false).toBe(true)
     fireEvent.click(abrir)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
@@ -123,14 +128,14 @@ describe('aba Limites', () => {
     const chave = await screen.findByRole('switch', {
       name: /Deixar Gabriel conversar com o Zappy/,
     })
-    expect((chave as HTMLInputElement).checked).toBe(true)
+    expect(ligada(chave)).toBe(true)
     expect(document.body.textContent).toContain('As falas do Zappy dentro das aulas não dependem')
     fireEvent.click(chave)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(put?.url).toBe(`/api/familia/children/${PERFIL}/controls`)
     expect(JSON.parse(String(put?.init?.body))).toEqual({ aiChat: false })
-    await waitFor(() => expect((chave as HTMLInputElement).checked === false).toBe(true))
+    await waitFor(() => expect(ligada(chave) === false).toBe(true))
   })
 
   test('se não gravar, a chave volta ao que era', async () => {
@@ -142,8 +147,8 @@ describe('aba Limites', () => {
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const chave = await screen.findByRole('switch', { name: /conversar com o Zappy/ })
     fireEvent.click(chave)
-    await waitFor(() => expect((chave as HTMLInputElement).disabled === false).toBe(true))
-    expect((chave as HTMLInputElement).checked).toBe(true)
+    await waitFor(() => expect(ocupada(chave) === false).toBe(true))
+    expect(ligada(chave)).toBe(true)
   })
 
   test('ranking (lote 12): desliga ao tocar, uma gravação por vez, e volta se não gravar', async () => {
@@ -160,8 +165,8 @@ describe('aba Limites', () => {
     const ranking = await screen.findByRole('switch', {
       name: /Deixar Gabriel aparecer no ranking/,
     })
-    expect((ranking as HTMLInputElement).checked).toBe(true)
-    expect(document.body.textContent).toContain('o XP continua contando')
+    expect(ligada(ranking)).toBe(true)
+    expect(document.body.textContent).toContain('Ligado: o apelido de Gabriel aparece no ranking')
     expect(document.body.textContent).toContain('vale o padrão pela idade: desligada até os 6 anos')
 
     fireEvent.click(ranking)
@@ -170,15 +175,15 @@ describe('aba Limites', () => {
     expect(put?.url).toBe(`/api/familia/children/${PERFIL}/controls`)
     expect(JSON.parse(String(put?.init?.body))).toEqual({ ranking: false })
     // Enquanto grava, as outras chaves esperam (uma gravação por vez).
-    const zappy = screen.getByRole('switch', { name: /conversar com o Zappy/ }) as HTMLInputElement
-    expect(zappy.disabled).toBe(true)
+    const zappy = screen.getByRole('switch', { name: /conversar com o Zappy/ })
+    expect(ocupada(zappy)).toBe(true)
     fireEvent.click(zappy)
     expect(calls.filter((call) => call.init?.method === 'PUT')).toHaveLength(1)
 
     // O servidor recusa: a chave volta a ligada.
     resolvePut(Response.json({ error: { code: 'X' } }, { status: 503 }))
-    await waitFor(() => expect((ranking as HTMLInputElement).disabled === false).toBe(true))
-    expect((ranking as HTMLInputElement).checked).toBe(true)
+    await waitFor(() => expect(ocupada(ranking) === false).toBe(true))
+    expect(ligada(ranking)).toBe(true)
   })
 
   test('ranking desligado na leitura aparece desligado e liga ao tocar', async () => {
@@ -189,9 +194,9 @@ describe('aba Limites', () => {
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const ranking = await screen.findByRole('switch', { name: /aparecer no ranking/ })
-    expect((ranking as HTMLInputElement).checked).toBe(false)
+    expect(ligada(ranking)).toBe(false)
     fireEvent.click(ranking)
-    await waitFor(() => expect((ranking as HTMLInputElement).checked === true).toBe(true))
+    await waitFor(() => expect(ligada(ranking)).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(JSON.parse(String(put?.init?.body))).toEqual({ ranking: true })
   })
@@ -199,7 +204,7 @@ describe('aba Limites', () => {
   test('sem conseguir ler, diz que não abriu (não finge uma chave)', async () => {
     serve(() => Response.json({ error: { code: 'X' } }, { status: 503 }))
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    await screen.findByText(/Não foi possível abrir os limites agora/)
+    await screen.findByText('Não deu para ler os limites agora.')
     expect(screen.queryByRole('switch') === null).toBe(true)
   })
 })
@@ -218,6 +223,114 @@ describe('aba Limites: perfil não encontrado', () => {
     const ranking = await screen.findByRole('switch', {
       name: /Deixar Gabriel aparecer no ranking/,
     })
-    expect((ranking as HTMLInputElement).checked).toBe(false)
+    expect(ligada(ranking)).toBe(false)
+  })
+})
+
+describe('aba Limites: o tempo por dia', () => {
+  function servirLimite(inicial: number | null, falhaNoPut = false) {
+    return serve((_url, init) => {
+      if (init?.method === 'PUT') {
+        if (falhaNoPut) return Response.json({ error: { code: 'X' } }, { status: 503 })
+        const patch = JSON.parse(String(init.body)) as Record<string, unknown>
+        return Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, ...patch } })
+      }
+      return Response.json({
+        controls: { ...DEFAULT_PARENT_CONTROLS, dailyLimitMinutes: inicial },
+      })
+    })
+  }
+  const puts = (calls: { init?: RequestInit }[]) =>
+    calls
+      .filter((call) => call.init?.method === 'PUT')
+      .map((call) => JSON.parse(String(call.init?.body)))
+
+  test('os botões marcam o limite atual e gravam ao tocar, com "Limite salvo" e "Desfazer"', async () => {
+    const calls = servirLimite(60)
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    const umaHora = await screen.findByRole('button', { name: '1 h' })
+    expect(umaHora.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: 'Sem limite' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    )
+    fireEvent.click(screen.getByRole('button', { name: '1 h 30' }))
+    const salvo = await screen.findByRole('status')
+    await waitFor(() =>
+      expect(salvo.textContent).toContain('Limite de Gabriel salvo: 1 h 30 por dia.'),
+    )
+    expect(screen.getByRole('button', { name: '1 h 30' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: '1 h' }).getAttribute('aria-pressed')).toBe('true'),
+    )
+    expect(puts(calls)).toEqual([{ dailyLimitMinutes: 90 }, { dailyLimitMinutes: 60 }])
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Desfazer' }) === null).toBe(true),
+    )
+  })
+
+  test('um limite fora dos botões abre o "Outro" com o valor escolhido', async () => {
+    const calls = servirLimite(45)
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    const outro = await screen.findByRole('button', { name: 'Outro' })
+    expect(outro.getAttribute('aria-pressed')).toBe('true')
+    const escolha = screen.getByLabelText('Outro limite por dia') as HTMLSelectElement
+    expect(escolha.value).toBe('45')
+    fireEvent.change(escolha, { target: { value: '150' } })
+    await waitFor(() => expect(puts(calls)).toEqual([{ dailyLimitMinutes: 150 }]))
+    expect(await screen.findByText(/2 h 30 por dia/)).toBeTruthy()
+  })
+
+  test('sem limite também se escolhe com um toque, e a recusa volta ao que era sem "Limite salvo"', async () => {
+    servirLimite(120, true)
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    const semLimite = await screen.findByRole('button', { name: 'Sem limite' })
+    fireEvent.click(semLimite)
+    await waitFor(() => expect(ocupada(semLimite) === false).toBe(true))
+    expect(screen.getByRole('button', { name: '2 h' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.queryByRole('button', { name: 'Desfazer' }) === null).toBe(true)
+  })
+
+  test('com a leitura do servidor, não lê de novo e mostra o tempo de hoje', async () => {
+    const calls = serve(() => Response.json({}))
+    render(
+      <ChildLimits
+        profileId={PERFIL}
+        name="Gabriel"
+        inicial={{
+          controles: {
+            state: 'ok',
+            value: {
+              controls: { ...DEFAULT_PARENT_CONTROLS, dailyLimitMinutes: 90 },
+              rankingDefault: true,
+              zappyInTools: true,
+              school: null,
+            },
+          },
+          uso: {
+            state: 'ok',
+            value: { todaySeconds: 54 * 60, weekSeconds: 4 * 48 * 60, activeDays: 4, days: [] },
+          },
+        }}
+      />,
+    )
+    expect(screen.getByText('Hoje 54 min · média de 48 min nos dias de uso')).toBeTruthy()
+    expect(screen.getByRole('button', { name: '1 h 30' }).getAttribute('aria-pressed')).toBe('true')
+    expect(calls).toHaveLength(0)
+  })
+
+  test('a leitura que falhou no servidor oferece ler de novo só os limites', async () => {
+    const calls = serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
+    render(
+      <ChildLimits
+        profileId={PERFIL}
+        name="Gabriel"
+        inicial={{ controles: { state: 'falhou' }, uso: null }}
+      />,
+    )
+    expect(screen.getByText('Não deu para ler os limites agora.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await screen.findByRole('switch', { name: /conversar com o Zappy/ })
+    expect(calls.map((call) => call.url)).toEqual([`/api/familia/children/${PERFIL}/controls`])
   })
 })

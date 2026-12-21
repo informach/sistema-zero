@@ -16,7 +16,7 @@
  */
 export const cenaView3DSource = `
   var W = 1180, H = 600;
-  var VIEW = { kind: '3d', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
+  var VIEW = { kind: '3d' };
   var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
@@ -40,15 +40,19 @@ export const cenaView3DSource = `
     getCamera: function () { return V.camera; }
   });
 
+  // O lado de onde a câmera olha a mesa (45 graus): as peças do Molda viram para ela.
+  var AZIMUTH = Math.PI / 4;
+  // Quanto a peça do Molda gira para o lado em que olha.
+  var TURN = 0.6;
   function cellCenter(col, row) { return { x: col - COLS / 2 + 0.5, z: row - ROWS / 2 + 0.5 }; }
 
-  // As cores das cenas prontas: o céu e as duas cores do chão em casas (a prancha P2 é o campo).
+  // As cores das cenas prontas: as duas cores do chão em casas e a da borda (a prancha P2 é o campo).
   var SCENES = {
-    'pronta:praia': { sky: 0xbfe6ff, a: 0xf3d9a0, b: 0xe6c788, edge: 0xcaa865 },
-    'pronta:floresta': { sky: 0xcdeccf, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a },
-    'pronta:noite': { sky: 0x1b2350, a: 0x3d4f8a, b: 0x334379, edge: 0x24305e }
+    'pronta:praia': { a: 0xf3d9a0, b: 0xe6c788, edge: 0xcaa865 },
+    'pronta:floresta': { a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a },
+    'pronta:noite': { a: 0x3d4f8a, b: 0x334379, edge: 0x24305e }
   };
-  var FIELD = { sky: 0xbfe6ff, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
+  var FIELD = { a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
 
   function createViewRenderer(canvas) {
     // O Three registra a restauração antes de inicializar a GPU. Se o contexto se perder no
@@ -150,7 +154,7 @@ export const cenaView3DSource = `
     // Câmera fixa, de cima e de lado (isométrica): a mesa inteira à vista, sem girar nem aproximar.
     var viewH = 4.9, viewW = viewH * W / H;
     V.camera = new THREE.OrthographicCamera(-viewW / 2, viewW / 2, viewH / 2, -viewH / 2, 0.1, 100);
-    var elevation = Math.PI / 6, azimuth = Math.PI / 4, distance = 30;
+    var elevation = Math.PI / 6, azimuth = AZIMUTH, distance = 30;
     V.camera.position.set(
       distance * Math.cos(elevation) * Math.sin(azimuth),
       distance * Math.sin(elevation),
@@ -172,8 +176,19 @@ export const cenaView3DSource = `
     var frameGeometry = new THREE.ShapeGeometry(frame);
     frameGeometry.rotateX(-Math.PI / 2);
     V.ring = new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffc02e, side: THREE.DoubleSide }));
+    var glow = new THREE.PlaneGeometry(0.9, 0.9);
+    glow.rotateX(-Math.PI / 2);
+    V.ring.add(new THREE.Mesh(glow, new THREE.MeshBasicMaterial({ color: 0xffc02e, transparent: true, opacity: 0.16, depthWrite: false })));
     V.ring.visible = false;
     V.scene.add(V.ring);
+    // A7 e F6 como no 2D: a casa de destino do arraste (branca, vermelha se ocupada) e o rastro.
+    var spot = new THREE.PlaneGeometry(0.86, 0.86);
+    spot.rotateX(-Math.PI / 2);
+    V.alvo = new THREE.Mesh(spot, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+    V.alvo.add(new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })));
+    V.alvo.visible = false;
+    V.scene.add(V.alvo);
+    V.dots = [];
     // A camada segue o canvas: a fileira de baixo entra depois e muda o tamanho e o lugar dele.
     if (typeof ResizeObserver === 'function') {
       V.observer = new ResizeObserver(placeOverlay);
@@ -193,7 +208,8 @@ export const cenaView3DSource = `
 
   function buildBoard() {
     V.board = new THREE.Group();
-    var geometry = new THREE.BoxGeometry(0.98, 0.14, 0.98);
+    // As casas encostadas (sem vão), como o chão liso do palco 2D: quem divide é a grade tracejada.
+    var geometry = new THREE.BoxGeometry(1, 0.14, 1);
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var tile = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: 0xffffff }));
@@ -208,7 +224,36 @@ export const cenaView3DSource = `
     base.position.y = -0.2;
     V.base = base;
     V.board.add(base);
+    V.board.add(dashedGrid());
     V.scene.add(V.board);
+  }
+
+  // A grade tracejada branca do palco 2D (drawGrid de runtimeView2D.ts), deitada na mesa: um
+  // traço é um retângulo fino no chão (a linha do WebGL tem sempre 1 px), tudo numa malha só.
+  function dashedGrid() {
+    var points = [], DASH = 0.07, GAP = 0.07, HALF = 0.016, Y = 0.004;
+    function dash(x1, z1, x2, z2) {
+      var horizontal = z1 === z2, a = horizontal ? x1 : z1, b = horizontal ? x2 : z2;
+      for (var t = a; t < b - 0.001; t += DASH + GAP) {
+        var e = Math.min(t + DASH, b);
+        var q = horizontal
+          ? [t, z1 - HALF, e, z1 - HALF, e, z1 + HALF, t, z1 + HALF]
+          : [x1 - HALF, t, x1 + HALF, t, x1 + HALF, e, x1 - HALF, e];
+        points.push(q[0], Y, q[1], q[2], Y, q[3], q[4], Y, q[5], q[0], Y, q[1], q[4], Y, q[5], q[6], Y, q[7]);
+      }
+    }
+    var x0 = -COLS / 2, z0 = -ROWS / 2, edge = 0.03;
+    for (var c = 1; c < COLS; c++) dash(x0 + c, z0, x0 + c, -z0);
+    for (var r = 1; r < ROWS; r++) dash(x0, z0 + r, -x0, z0 + r);
+    dash(x0 + edge, z0 + edge, -x0 - edge, z0 + edge);
+    dash(x0 + edge, -z0 - edge, -x0 - edge, -z0 - edge);
+    dash(x0 + edge, z0 + edge, x0 + edge, -z0 - edge);
+    dash(-x0 - edge, z0 + edge, -x0 - edge, -z0 - edge);
+    var grid = new THREE.BufferGeometry();
+    grid.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    var lines = new THREE.Mesh(grid, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+    lines.raycast = function () {};
+    return lines;
   }
 
   /** O céu e o chão da cena atual (as prontas por cor; um desenho do Pinta vira o fundo). */
@@ -219,11 +264,12 @@ export const cenaView3DSource = `
     var look = SCENES[P.scene] || FIELD;
     var dim = P.light ? 1 : 0.45;
     function tint(hex) { return new THREE.Color(hex).multiplyScalar(dim); }
+    // O chão liso, na cor da cena (o xadrez forte saiu: quem marca as casas é a grade).
     V.tiles.forEach(function (tile) {
       var cell = tile.userData.szCell;
-      tile.material.color.copy(tint((cell.col + cell.row) % 2 === 0 ? look.a : look.b));
+      tile.material.color.copy(tint(look.a)).lerp(tint(look.b), (cell.col + cell.row) % 2 === 0 ? 0 : 0.35);
     });
-    V.base.material.color.copy(tint(look.edge));
+    V.base.material.color.copy(tint(look.edge)).multiplyScalar(0.85);
     V.ambient.intensity = P.light ? 1.6 : 0.6;
     V.sun.intensity = P.light ? 1.5 : 0.4;
     var handle = !SCENES[P.scene] && imageUrl(P.scene) ? picture(P.scene, 1, 1024) : null;
@@ -232,7 +278,8 @@ export const cenaView3DSource = `
       V.scene.background = handle.texture;
       V.pictureBackground = true;
     } else {
-      V.scene.background = tint(look.sky);
+      // Em volta da mesa, o mesmo azul-escuro do painel do palco (canvas de 15/12/2026).
+      V.scene.background = new THREE.Color(0x1b2547);
       // O desenho do fundo ainda está chegando: pinta de novo quando chegar.
       if (handle) V.sceneKey = '';
     }
@@ -252,13 +299,9 @@ export const cenaView3DSource = `
   }
   function pictureReady(name, frame, hit) {
     if (hit.texture || !hit.handle || !hit.handle.loaded || !hit.handle.img) return !!hit.texture;
-    var img = hit.handle.img, meta = META[name] && META[name].sprite;
-    var sx = 0, sy = 0, sw = img.naturalWidth || 256, sh = img.naturalHeight || 256;
-    if (meta && meta.frameW && meta.frameH) {
-      var cols = Math.max(1, Math.floor(sw / meta.frameW)), rows = Math.max(1, Math.floor(sh / meta.frameH));
-      var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
-      sx = (index % cols) * meta.frameW; sy = Math.floor(index / cols) * meta.frameH; sw = meta.frameW; sh = meta.frameH;
-    }
+    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img);
+    var sx = rect ? rect.sx : 0, sy = rect ? rect.sy : 0;
+    var sw = rect ? rect.sw : img.naturalWidth || 256, sh = rect ? rect.sh : img.naturalHeight || 256;
     var side = hit.side || 256, scale = side / Math.max(sw, sh);
     var canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(sw * scale));
@@ -277,6 +320,9 @@ export const cenaView3DSource = `
     it = V.items[a.quem] = { root: new THREE.Group(), sprite: null, frame: 0, model: null, face: null, faceKey: '' };
     it.root.userData.szActor = a.quem;
     V.scene.add(it.root);
+    it.shadow = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24), new THREE.MeshBasicMaterial({ color: 0x342d50, transparent: true, opacity: 0.35, depthWrite: false }));
+    it.shadow.rotation.x = -Math.PI / 2;
+    V.scene.add(it.shadow);
     if (isModel(a.quem)) {
       // Um cubo no lugar enquanto a peça chega (e se ela não chegar), como a miniatura da fileira.
       it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
@@ -290,7 +336,18 @@ export const cenaView3DSource = `
         models.fit(clone, hit, { mode: 'longest', anchor: 'floor', size: 0.9 });
         clone.traverse(function (node) { node.userData.szActor = a.quem; });
         it.model = clone;
-        it.root.add(clone);
+        // A peça olha para a câmera, como as figuras em pé (o Zappy com as asas à vista, não de
+        // perfil). O giro fica num grupo próprio: o encaixe do fit não sai do centro da casa.
+        var facing = new THREE.Group();
+        facing.rotation.y = AZIMUTH;
+        facing.add(clone);
+        it.root.add(facing);
+        it.facing = facing;
+        // Uma peça com os movimentos parado e voar (o Zappy) bate as asas na mesa: parado no
+        // lugar, voar enquanto anda. Sem esses nomes, a peça fica como veio.
+        var anim = models.animator(clone, hit, { owner: 'o personagem "' + a.quem + '"' });
+        if (anim && hit.clipNames && hit.clipNames.indexOf('parado') >= 0) it.anim = anim;
+        else if (anim) anim.dispose();
         if (it.reserve) {
           it.root.remove(it.reserve);
           it.reserve.geometry.dispose();
@@ -310,6 +367,12 @@ export const cenaView3DSource = `
     }
     return it;
   }
+  /** A peça tem este movimento? (sem o aviso do "não tem a animação"). */
+  function hasClip(it, clip) {
+    var list = it.anim.clips;
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].name === clip) return true;
+    return false;
+  }
   function updateSprite(a, it) {
     if (!it.sprite) return;
     var hit = picture(a.quem, a.frame);
@@ -319,7 +382,12 @@ export const cenaView3DSource = `
       it.sprite.material.map = hit.texture;
       it.sprite.material.needsUpdate = true;
     }
+    it.sprite.material.rotation = -poseTilt(a, hit.rect);
     var tall = 1.1;
+    // O shader de Sprite usa o comprimento da escala e perde o sinal.
+    // Espelha a textura do personagem e do quadro atual, sem recriar a imagem.
+    hit.texture.repeat.x = a.flip ? -1 : 1;
+    hit.texture.offset.x = a.flip ? 1 : 0;
     it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
     it.sprite.visible = true;
   }
@@ -380,10 +448,12 @@ export const cenaView3DSource = `
   function viewDraw(t) {
     if (!V.renderer || V.disposed) return;
     paintScene();
-    var dark = !P.light;
+    // Reserva espaço acima da mesa quando alguém voa. Mantém a borda de baixo fixa.
+    var dark = !P.light, extra = 0;
     P.order.forEach(function (name) {
       var a = P.actors[name], it = item(a);
-      var dragging = P.drag && P.drag.quem === name;
+      // Sem arrasto, null não esconde o grupo: o Three.js exige visible === false.
+      var dragging = !!P.drag && P.drag.quem === name;
       var pos;
       if (dragging) {
         var f = floorPoint(P.drag);
@@ -391,13 +461,29 @@ export const cenaView3DSource = `
       }
       if (!pos) {
         var at = actorCell(a, t), c = cellCenter(at.col, at.row);
-        pos = { x: c.x, z: c.z, y: at.hop * 0.9 };
+        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.level * 0.32 + at.hop * 0.9 };
       }
+      if (a.visible && !dragging) extra = Math.max(extra, at.level * 0.32 * 0.87);
+      it.shadow.visible = a.visible && !dragging && pos.y > 0.01;
+      if (it.shadow.visible) it.shadow.position.set(pos.x, 0.014, pos.z);
       it.root.position.set(pos.x, pos.y, pos.z);
-      it.root.scale.setScalar(a.size || 1);
+      it.root.scale.setScalar((a.size || 1) * (dragging ? 1.15 : 1));
       it.root.visible = a.visible || P.parado || dragging;
       updateSprite(a, it);
       updateFace(a, it);
+      // A peça do Molda olha um pouco para a direita da tela (16/12/2026, "olhos para o lado"):
+      // virada, o espelho de frente para a câmera e o giro para a esquerda. Sem o giro, o Zappy
+      // (simétrico, de frente) ficava igual depois do Virar.
+      if (it.facing) {
+        it.facing.scale.x = a.flip ? -1 : 1;
+        it.facing.rotation.z = -poseTilt(a);
+        it.facing.rotation.y = AZIMUTH + (a.flip ? -TURN : TURN);
+      }
+      if (it.anim) {
+        var moving = a.dur > 0 && t - a.t0 < a.dur && hasClip(it, 'voar');
+        it.anim.play(moving ? 'voar' : 'parado');
+        it.anim.update(V.lastT ? Math.max(0, Math.min(0.1, (t - V.lastT) / 1000)) : 0);
+      }
       if (it.face && !it.face.userData.szPainted) it.face.userData.szPainted = it.face.userData.szPaint();
       // Apagada, a cena escurece e as figuras ficam na sombra, ainda à vista; escondido e parado,
       // a figura aparece clarinha para a criança poder arrastar.
@@ -407,14 +493,61 @@ export const cenaView3DSource = `
         it.sprite.material.opacity = opacity;
       }
     });
-    var chosen = P.parado && P.actors[P.escolhido];
+    V.lastT = t;
+    if (V.camera.top !== 2.45 + extra) {
+      V.camera.top = 2.45 + extra;
+      V.camera.right = (4.9 + extra) * W / H / 2;
+      V.camera.left = -V.camera.right;
+      V.camera.updateProjectionMatrix();
+    }
+    var chosen = P.parado && !P.drag && P.actors[P.escolhido];
     V.ring.visible = !!chosen;
     if (chosen) {
       var spot = cellCenter(chosen.col, chosen.row);
       V.ring.position.set(spot.x, 0.01, spot.z);
     }
+    var aim = P.drag && viewCellAt(P.drag);
+    V.alvo.visible = !!aim;
+    if (aim) {
+      var mid = cellCenter(aim.col, aim.row), busy = occupant(aim.col, aim.row, P.actors[P.drag.quem]);
+      V.alvo.position.set(mid.x, 0.012, mid.z);
+      V.alvo.material.color.setHex(busy ? 0xdc2626 : 0x22c55e);
+      V.alvo.material.opacity = busy ? 0.35 : 0.5;
+    }
+    var used = 0;
+    P.order.forEach(function (name) {
+      (P.actors[name].trail || []).forEach(function (q, i, all) {
+        var dot = V.dots[used++];
+        if (!dot) {
+          var disc = new THREE.CircleGeometry(0.13, 20), edge = new THREE.RingGeometry(0.13, 0.17, 20);
+          disc.rotateX(-Math.PI / 2);
+          edge.rotateX(-Math.PI / 2);
+          dot = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+          // Um contorno escuro: o branco sozinho sumia no chão claro da mesa.
+          dot.add(new THREE.Mesh(edge, new THREE.MeshBasicMaterial({ color: 0x0d1426, transparent: true, depthWrite: false })));
+          V.dots.push(dot);
+          V.scene.add(dot);
+        }
+        var c = cellCenter(q.col, q.row);
+        dot.position.set(c.x, 0.015, c.z + 0.3);
+        dot.material.color.setScalar(dark ? 0.55 : 1);
+        dot.material.opacity = 0.3 + 0.5 * (i + 1) / all.length;
+        dot.children[0].material.opacity = dot.material.opacity * 0.6;
+        dot.visible = true;
+      });
+    });
+    for (var d = used; d < V.dots.length; d++) V.dots[d].visible = false;
     V.renderer.render(V.scene, V.camera);
     drawParticles(t);
+    // F6: o halo e o balão de quem age, na camada de cima, sobre o meio da figura.
+    P.order.forEach(function (name) {
+      var a = P.actors[name], it = V.items[name];
+      if (!a.visible || !it) return;
+      var v = it.root.position.clone();
+      v.y += 0.5 * (a.size || 1);
+      v.project(V.camera);
+      drawActing(V.octx, a, (v.x + 1) / 2 * W, (1 - v.y) / 2 * H, 70 * (a.size || 1));
+    });
   }
 
   function viewCelebrate() {
@@ -459,7 +592,7 @@ export const cenaView3DSource = `
     var cell = viewCellAt(e);
     if (!cell) return null;
     var who = occupant(cell.col, cell.row, null);
-    return who && (who.visible || P.parado) ? who.quem : null;
+    return who && !who.level && (who.visible || P.parado) ? who.quem : null;
   }
   function viewCellAt(point) {
     var f = floorPoint(point);
@@ -475,6 +608,7 @@ export const cenaView3DSource = `
     if (V.cancelRecovery) V.cancelRecovery();
     window.removeEventListener('resize', placeOverlay);
     if (V.observer) V.observer.disconnect();
+    Object.keys(V.items).forEach(function (key) { if (V.items[key].anim) V.items[key].anim.dispose(); });
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
     Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
     if (V.scene) {

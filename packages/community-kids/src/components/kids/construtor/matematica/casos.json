@@ -1,0 +1,687 @@
+[
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 1,
+    "tipo": "choice"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 3,
+    "tipo": "choice"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 4,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 6,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar sem esquecer e sem repetir",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Contar com organização: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 1",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 1",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 1",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 2",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 2",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Ler tabelas: novo encontro 2",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Organize para contar",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Repartir sem perder",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Caixas completas",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Pulos do mesmo tamanho",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Quem ficou de fora?",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Uma unidade adequada",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Gramas e quilogramas",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Monte uma figura",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Girar a peça",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Onde está o ponto?",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Qual prato pesa mais?",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Do mais leve ao mais pesado",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "O encontro da linha com a coluna",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "atividade": "Básico · Desafio 01",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 02",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 03",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 04",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 05",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 06",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 07",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 08",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 09",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 10",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 11",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 12",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 13",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 14",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 15",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 16",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 17",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 18",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 19",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 20",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 21",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 22",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 23",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 24",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 25",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 26",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 27",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 28",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 29",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 30",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 31",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 32",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 33",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 34",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 35",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 36",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 37",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 38",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 39",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 40",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 41",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 42",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 43",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 44",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 45",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 46",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 47",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 48",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 49",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 50",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 51",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 52",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 53",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 54",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 55",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 56",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 57",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 58",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 59",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 60",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 61",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "atividade": "Básico · Desafio 62",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 63",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 64",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 65",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 66",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 67",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 68",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 69",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 70",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 71",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 72",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 73",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 74",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 75",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 76",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 77",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 78",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 79",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 80",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 81",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 82",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 83",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 84",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 85",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 86",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 87",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 88",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 89",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 90",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 91",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 92",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 93",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 94",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 95",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 96",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 97",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 98",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 99",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 100",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Básico · Desafio 101",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Oficina de peças · Básico",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "atividade": "Oficina de peças · Básico",
+    "etapa": 1,
+    "tipo": "pieces"
+  },
+  {
+    "atividade": "Oficina de peças · Básico",
+    "etapa": 2,
+    "tipo": "justification"
+  }
+]

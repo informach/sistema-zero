@@ -2,8 +2,15 @@
 
 import type { StudioMoldaLibraryAdapter, StudioPintaLibraryAdapter } from '@sistemazero/studio'
 import { useLayoutEffect, useMemo } from 'react'
+import type { MoldaHiddenModels } from '../../lib/molda-hidden-models'
+import type { PintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { sessionFetch } from '../../lib/session-fetch'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
+
+/** Abre a ferramenta de criação do próprio app numa aba nova, sem dar acesso a esta janela. */
+function openCreationTool(path: '/pinta' | '/molda'): void {
+  window.open(path, '_blank', 'noopener')
+}
 
 /** Same ownership, validation and namespace rules for classic and Pro hosts. */
 export function useStudioCreationLibraries(
@@ -11,6 +18,10 @@ export function useStudioCreationLibraries(
   pintaOwned: boolean,
   moldaOwned: boolean,
   pessoaId?: string | null,
+  /** Os desenhos que a criança tirou da galeria do Pinta (19/12/2026): a gaveta não os mostra. */
+  hiddenPinta?: PintaHiddenDrawings,
+  /** As criações tiradas da galeria do Molda (19/12/2026): a gaveta também não as mostra. */
+  hiddenMolda?: MoldaHiddenModels,
 ) {
   const pintaOwner = useMemo(
     () => ({
@@ -54,29 +65,43 @@ export function useStudioCreationLibraries(
         ? AbortSignal.any([pintaOwner.controller.signal, signal])
         : pintaOwner.controller.signal
     return {
+      // A gaveta da Cena Viva: "Desenhar um novo" abre o Pinta numa aba nova (a gaveta relê ao voltar).
+      openEditor: () => openCreationTool('/pinta'),
       async list(options) {
         const signal = operationSignal(options?.signal)
         const includeImageSelection = options?.includeImageSelection === true
         signal.throwIfAborted()
         const lib = await import('@sistemazero/pinta/studio-library')
         signal.throwIfAborted()
-        const drawings = await lib.listGalleryForStudio({
-          namespace,
-          signal,
-          ...(includeImageSelection ? { includeImageSelection: true } : {}),
-        })
+        const [drawings, hidden] = await Promise.all([
+          lib.listGalleryForStudio({
+            namespace,
+            signal,
+            ...(includeImageSelection ? { includeImageSelection: true } : {}),
+          }),
+          hiddenPinta ? hiddenPinta() : null,
+        ])
         signal.throwIfAborted()
-        return drawings.map((d) => ({
-          id: d.id,
-          name: d.name,
-          role: d.role,
-          style: d.style ?? undefined,
-          updatedAt: d.updatedAt,
-          thumbDataUrl: d.thumbDataUrl,
-          ...(d.projectName ? { projectName: d.projectName } : {}),
-          ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
-          ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
-        }))
+        return drawings
+          .filter((d) => !hidden?.has(d.id))
+          .map((d) => ({
+            id: d.id,
+            name: d.name,
+            role: d.role,
+            style: d.style ?? undefined,
+            updatedAt: d.updatedAt,
+            thumbDataUrl: d.thumbDataUrl,
+            ...(d.projectName ? { projectName: d.projectName } : {}),
+            ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
+            ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
+            // Os números do cartão das janelas por faixa (opcionais: só os que se aplicam).
+            ...(d.frames !== undefined ? { frames: d.frames } : {}),
+            ...(d.width !== undefined ? { width: d.width } : {}),
+            ...(d.height !== undefined ? { height: d.height } : {}),
+            ...(d.tiles !== undefined ? { tiles: d.tiles } : {}),
+            ...(d.cols !== undefined ? { cols: d.cols } : {}),
+            ...(d.rows !== undefined ? { rows: d.rows } : {}),
+          }))
       },
       async importDrawings(input, options) {
         const signal = operationSignal(options?.signal)
@@ -199,7 +224,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [pintaOwner])
+  }, [pintaOwner, hiddenPinta])
 
   // "Trazer do Molda" (fluxo pull, irmão do de cima): lista a galeria 3D e importa uma
   // criação por id. O `exportAssetForStudio` já devolve o binário validado pelos tetos
@@ -281,21 +306,29 @@ export function useStudioCreationLibraries(
         }
       : undefined
     return {
+      // A gaveta da Cena Viva: "Modelar um novo" abre o Molda numa aba nova (a gaveta relê ao voltar).
+      openEditor: () => openCreationTool('/molda'),
       ...(cenarios ? { cenarios } : {}),
       async list(options) {
         const signal = signalFor(options?.signal)
         signal.throwIfAborted()
         const lib = await import('@sistemazero/molda/studio-library')
         signal.throwIfAborted()
-        const items = await lib.listGalleryForStudio({ namespace, signal })
+        const [items, hidden] = await Promise.all([
+          lib.listGalleryForStudio({ namespace, signal }),
+          hiddenMolda ? hiddenMolda() : null,
+        ])
         signal.throwIfAborted()
-        return items.map((item) => ({
-          id: item.id,
-          name: item.name,
-          kind: item.kind,
-          updatedAt: item.updatedAt,
-          thumbDataUrl: item.thumbDataUrl,
-        }))
+        return items
+          .filter((item) => !hidden?.has(item.id))
+          .map((item) => ({
+            id: item.id,
+            name: item.name,
+            kind: item.kind,
+            updatedAt: item.updatedAt,
+            thumbDataUrl: item.thumbDataUrl,
+            ...(Number.isFinite(item.bytes) ? { bytes: item.bytes } : {}),
+          }))
       },
       async import(creationId, options) {
         const signal = signalFor(options?.signal),
@@ -379,7 +412,7 @@ export function useStudioCreationLibraries(
         }
       },
     }
-  }, [moldaOwner])
+  }, [moldaOwner, hiddenMolda])
 
   return { pintaLibrary, moldaLibrary }
 }

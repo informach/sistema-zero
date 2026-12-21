@@ -6,13 +6,17 @@ import {
   type LearningIndicators,
 } from '@sistemazero/core/learning-indicators'
 import { type SQL, sql } from 'drizzle-orm'
+import { TRIAL_POLICY } from '../../../domain/access-rights/family-trial'
+import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
 import { canonicalLessonIndicatorFact } from './canonical-lesson-indicators'
 import type { Database } from './db'
 import {
+  accessGrants,
   activityAttempts,
   canonicalLearnerProfiles,
   courses,
   entitlements,
+  familyTrials,
   gamificationProfiles,
   kidsJourneyEarned,
   learnerBandSnapshots,
@@ -27,6 +31,8 @@ import {
   lessonSectionProgress,
   lessons,
   modules,
+  profileAllocations,
+  purchaseSourcePeriods,
   usageTimeDays,
 } from './schema'
 
@@ -205,6 +211,7 @@ export class DrizzleLearningIndicatorsRepository {
       topics,
       asked,
       diagnostics,
+      trials,
     ] = await Promise.all([
       // Adultos cujo PRIMEIRO acesso a curso da Família começou no período (quem já tinha e
       // ganhou de novo não é novo); ativou quem abriu ou concluiu uma aula de curso da Família em
@@ -350,6 +357,30 @@ export class DrizzleLearningIndicatorsRepository {
           union all
           select lc.subject_kind,lc.user_id from ${lessonCompletions} lc where lc.completed_at between ${from} and ${to} and not (${canonicalLessonIndicatorFact('lc', [])}) ${withoutTestPeople(sql`lc.user_id`, ids)} ${onlyCourses(sql`lc.course_id`)}
         ) pending`),
+      !platformWide
+        ? none
+        : db.execute<{ activated: number; used: number; subscribed: number }>(sql`
+        with cohort as (
+          select distinct t.family_id, t.started_at, t.ends_at, a.profile_id
+          from ${familyTrials} t left join ${profileAllocations} a on a.beneficiary_id=t.family_id
+            and a.beneficiary_kind='family' and a.source_kind='manual'
+          and exists(select 1 from ${accessGrants} g where g.source_kind=a.source_kind
+             and g.source_id=a.source_id and g.policy_version=${TRIAL_POLICY})
+          where t.started_at between ${from} and ${to} and t.ends_at <= ${now}
+          ${withoutTestPeople(sql`coalesce(a.profile_id, t.family_id)`, ids)}
+        )
+        select count(distinct family_id)::int as activated,
+          count(distinct family_id) filter(where exists(
+            select 1 from ${usageTimeDays} u where u.user_id=c.profile_id and u.seconds>0
+            and u.updated_at>=c.started_at and u.updated_at<c.ends_at))::int as used,
+          count(distinct family_id) filter(where exists(
+            select 1 from ${accessGrants} g join ${purchaseSourcePeriods} p
+              on p.source_id=g.source_id and p.source_kind=g.source_kind and p.base_source_id is null
+            where g.beneficiary_kind='family' and g.beneficiary_id=c.family_id
+            and g.source_kind='purchase' and g.policy_version=${PURCHASE_FULFILLMENT_POLICY}
+            and g.resource='{"kind":"digital_catalog","audience":"family"}'::jsonb
+            and p.period_starts_at>=c.started_at and p.period_starts_at<c.ends_at
+          ))::int as subscribed from cohort c`),
     ])
 
     const activationRow = [...activation][0]
@@ -363,6 +394,15 @@ export class DrizzleLearningIndicatorsRepository {
     return {
       window,
       scope: platformWide ? 'tudo' : 'meus_cursos',
+      ...(platformWide && trials[0]
+        ? {
+            familyTrial: {
+              activated: indicatorCount(trials[0].activated),
+              used: indicatorActivation(trials[0].activated, trials[0].used).activated,
+              subscribed: indicatorActivation(trials[0].activated, trials[0].subscribed).activated,
+            },
+          }
+        : {}),
       coverage: {
         version: 2,
         lessonFacts: 'canonical_namespace',

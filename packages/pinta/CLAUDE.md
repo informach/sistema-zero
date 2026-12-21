@@ -1,5 +1,764 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## A galeria "Meus desenhos" da Faísca (19/12/2026)
+
+Canvas "Galeria do Pinta da Faísca (5–6 anos): proposta" (https://claude.ai/artifact/Sywifu1ChSZM3WeJjM9x1k);
+decisões dela: modelos com as figuras da Cena Viva, cenário nasce `meu-cenario`, "Tirar daqui"
+guarda 30 dias (o host, lote 2), nome novo só pelo Família. Só a Faísca muda.
+- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as três faixas pela
+  `gallery/faisca/FaiscaDrawingsGallery.tsx`, carregada SOB DEMANDA. Leitura, criação, nuvem, caixa
+  do responsável, avisos (`avisos`, formato novo e recuperação) e janelas (`dialogs`) seguem na
+  `GalleryScreen`; a galeria só desenha. O arranjo é o da galeria do Estúdio da Faísca (`.pin-fx-*`
+  no fim do `pinta.css`, sem camada e com `[data-pinta-theme]`), sobre as peças `fx-*` de
+  `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
+- **Tela:** "Meus desenhos" com o Ouvir da página (nunca nome de desenho), o selo de guardar e os
+  Apoios (`FaiscaApoios`); o Zappy; "Continuar" (o mais novo); "Desenhar" (a janela personagem ou
+  cenário, `JanelaDesenhar`) e "Começar de um modelo"; ladrilhos 4:3, "Ver mais desenhos" depois
+  de 6. Saem busca, filtros, cartão lilás e as três ações à vista.
+- **Ladrilho:** a miniatura é o botão (`GalleryEntryThumb`, exportada do `AssetCard`), selo pelo
+  papel (`faiscaTipoDoDesenho`: personagem e cenário vetoriais; o resto "Outro desenho"), o nome
+  como a criança lê (`core/displayName.ts`: hífen vira espaço, acento só nas palavras da
+  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
+  (`gallery.duplicate`, o número vem do `uniqueName`) e "Tirar daqui" (some na hora, Desfazer por
+  6 s; ao vencer, ao abrir outro, ao fechar o aviso ou ao desmontar chama `onRemove`, que hoje é o
+  `gallery.remove`). Peças usadas por um mapa recusam antes (`drawingInUse`).
+- **Modelos** (`faisca/faiscaModelos.ts`, `FaiscaModelosDialog.tsx`): fantasminha e céu com sol do
+  catálogo + gato, sapo, peixe, estrela, praia e lagoa da Cena Viva, criados por
+  `gallery.createPrepared`. ⭐ As figuras são lidas NA HORA do `@sistemazero/core/cena-art`
+  (`templates/cenaViva.ts`, `svgParaFormas`): `circle`/`ellipse`/`rect`/`path` (M/L/H/V/C/Q/T/Z) e
+  `g` com scale/rotate/translate viram formas do Pinta, caminho só com M/L/C/Z absolutos; elemento
+  desconhecido LANÇA (o teste pega a arte nova). Personagem 128 com os dois desenhos do palco
+  (animação "mexer"), cenário 590 x 300 (o palco à metade). Ficam FORA do `PINTA_TEMPLATES`.
+- **Estados:** espera (`fx-espera` com o pincel), primeira vez ("Vamos fazer o seu primeiro
+  desenho?"), leitura que falha ("Seus desenhos não vieram agora…", "Tentar de novo", "Desenhar
+  mesmo assim"; nunca o vazio) e o desenho do responsável ("Chegou um desenho que um adulto mandou
+  para você.", com "Ver" no primeiro que chegou; o toast antigo segue nas outras faixas).
+- **Marcas do host (lote 2):** `PintaHostAdapter.drawingMarks?` (`PintaDrawingMarks`, o contrato do
+  Estúdio) e `state/drawingMarks.ts` (`usePintaDrawingMarks`): lido uma vez por galeria, depois da
+  primeira leitura; os tirados somem em TODA faixa (os nomes seguem em uso: `takenNames` sai de
+  `allAssets`), os vencidos neste aparelho são apagados pelo relógio do SERVIDOR (`checkedAt`; sem
+  ele, só esconde) e o nome novo é aplicado com `uniqueName`. Com o adaptador, o "Tirar daqui" grava
+  a marca em vez de apagar. Teste: o bloco "as marcas do host" de `faiscaGalleryUi.test.tsx`.
+- Frases em `faisca/faiscaGaleriaCopy.ts`, FORA do `COPY` (o player regional gerado não muda).
+- Testes: `gallery/faisca/faiscaGalleryUi.test.tsx`, `templates/cenaViva.test.ts`,
+  `core/displayName.test.ts`; ajustados `galleryHeaderUi`, `faiscaEditorUi` e
+  `pedagogicalPresentationUi` (o cenário nasce `meu-cenario`).
+
+
+## A Faísca no celular (19/12/2026)
+
+O editor da Faísca (vetor e pixel, raiz `.pin-faisca[data-pin-faixa="faisca"]`) no celular: bloco
+"A Faísca no celular" no FIM do `pinta.css` (lá, sem avisos de especificidade). Em pé
+(< 48rem) empilha como o Explorador: a folha com altura própria (`clamp(16rem, min(52dvh, 100vw -
+1rem), 32rem)`), a raiz rola, a carta no fluxo acima da folha, cores e Zappy embaixo, e a barra
+com as ações em cima e o nome com o "Guardado" na linha de baixo. Deitado (altura < 35rem e largura
+de 48rem ou mais) ficam as três colunas, compactas e sem rolar (toque 48, trilho de 6rem, coluna
+de 11,5rem, carta no fluxo). Antes a folha sumia em pé (altura 0) e ficava com 135 px, coberta pela
+carta, deitado. Conferido no Chrome sem janela (390 x 844, 360 x 640 e 844 x 390), com um traço de
+dedo que desenha sem rolar a tela; não há teste automático de layout.
+- **Sem faixa vazia no cenário (em pé):** a raiz recebe `--pfx-proporcao` (largura ÷ altura do
+  desenho) e `--pfx-folga` (a margem do encaixe: 24 no vetor, 32 no pixel) por
+  `faisca/proporcaoDaFolha.ts`, e a folha tem a altura do desenho na largura da tela, entre 10rem e
+  o teto de antes (metade da tela, 32rem). Cenário 480 x 360: folha de 287 (era 374, papel 263).
+
+## Sem as "Dicas rápidas" de primeiro uso (18/12/2026)
+
+Decisão dela: a faixa de dicas que abria no editor mais atrapalhava. Saíram o `CoachMarks`, o
+teste dele e o `COPY.coach`; o editor abre direto. As provas que clicavam em "Entendi!" já tratavam
+a dica como opcional. As regras `[data-band]` do `pinta.css` leem `var(--fx-*, <Realizador>)`: o
+Família marca a raiz com a faixa sem o `faixa-tokens.css` do Kids.
+## O Pinta do Visionário (18/12/2026)
+
+Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` (§2, §5), prancha 3 do canvas
+"Pinta e Molda para o Visionário". O personagem e o cenário VETORIAIS do Visionário (15–17) abrem no
+`FaiscaVectorEditor` com `band="visionario"`, que só monta o `VisionarioEditor` (partes em
+`faisca/Visionario*.tsx`, `visionario.ts` puro, `visionarioCopy.ts` fora do `COPY`). Portão no
+`EditorScreen`: `creationEditorBand('visionario')` (pede `VISIONARIO_FORMATO.grava` e os do Arquiteto
+e do Inventor) + `naAulaVale`, só `vector-sprite`/`vector-background`. Desligado = editor comum.
+O pixel do Visionário é outra frente (`faisca/pixel/**`).
+
+- **O Arquiteto por baixo**: o trabalho do Arquiteto (`arquiteto`: critérios, comparação, decisões,
+  referências, cores com nome, setas) segue igual; o que é só do Visionário mora em `visionario`
+  (`@sistemazero/core/creations/visionario-work`), sempre por `comVisionario(asset, parte)`, que passa
+  pelo `sanitizeVisionarioWork` do núcleo (vazio tira o campo). ⭐ O critério da Proposta da pessoa é
+  o critério do Arquiteto com o MESMO id (`novoCriterioNaProposta`): o Comparar vota e os Contextos
+  conferem o mesmo critério. Na tela, `ajuda` = "Contribuição", `zappy` = "Sugestão de IA",
+  `reuso` = "Referência"; licença e "como entrou e o que mudei" por id de referência.
+- **Trilho em grupos** (`VISIONARIO_TOOLS`, `GRUPOS_DO_TRILHO`): Escolher (Escolher V, Pontos A, Mão
+  H), Desenhar (Lápis B, Caneta P, Linha L, Formas U = Retângulo e Círculo, Polígono Y, Estrela S,
+  Texto T), Cor (Balde G, Degradê, Pegar cor I), Combinar (Misturar, Apagar E). Polígono e Estrela
+  são novos: marca #A3271F e a `CartaNova` do Arquiteto (ganhou `info?`) até a primeira vez
+  (`sz:pinta:visionario:usadas`, que também guarda o "alinhar"); lados/pontas 3 a 12 na carta.
+  Degradê e Misturar seguem sem letra (o dicionário comum não tem D/M).
+- **Desenhar**: "Protótipo | Arte final" (`faseDe`: sem fase escrita = protótipo). No protótipo a
+  paleta da tela são 4 cinzas (`CinzasDoPrototipo`, também na carta da ferramenta) e o cartão "o que
+  este protótipo quer verificar" (os critérios da Proposta e o resumo dos testes). "Passar para a
+  arte final" = `passarParaArte`: `saveVectorVersion("Protótipo")` + `fase`/`prototipoVersao` num
+  commit. Composição: "Alinhar e distribuir" (novo) pelo `alignSelected`/`distributeSelected` do
+  escopo (`alignSelectedUnits`/`distributeSelectedUnits` com máscara), um commit cada.
+- **Comparar**: o do Arquiteto. O critério com "N KB" (`metaDePeso`) é MEDIDO, não votado: o peso
+  dos dois retratos (`pesoDoRetrato`) contra a meta vira a nota (`notaDoPeso`) só na tela
+  (`ColunaComparar` ganhou `medidos?`); "Ficar com" grava essa nota junto, no mesmo commit.
+- **Testar**: Contextos (o `ColunaConferir`/`PalcoConferir` do Arquiteto; critério novo vai para a
+  Proposta), Pessoas e Custo. Pessoas: "A pessoa topou ajudar" e "Ela sabe que pode parar" são só
+  estado da tela (NUNCA gravados) e liberam "Mostrar por 5 s" (`MOSTRAR_POR.ms`; o desenho no tamanho
+  do jogo, sem nome; com menos movimento nada anima); a intenção do desenho fica em
+  `intencoes[asset.id]`; pergunta aberta, tarefa ou escrita (com o aviso de `perguntaInduz`; o
+  registro dela sai como `induz`, fora da conta do `resumoDosTestes`); registros sem dado pessoal
+  (rótulo ≤ 40); "Virar decisão" (`decisaoDosTestes`) escreve no diário do Arquiteto num commit. Na
+  aula a aba Pessoas só existe com `proposta.pedirTeste`. Custo: formas, pontos (`custoDoDesenho`) e
+  peso do `.pinta.json` (`pesoDoArquivo`), calculados só com a aba montada; a meta da Proposta;
+  "Simplificar num estudo" = `abrirEstudo` + `simplificarDesenho` (o `smoothPath` do pincel nos
+  traços) num commit, "Voltar ao desenho" pelo `sairDoEstudo` do Arquiteto.
+- **Estados**: os do Arquiteto (setas no documento; SEM a migração das setas do aparelho, que é só
+  do Arquiteto) + a intenção por animação (`IntencaoDoEstado`, `intencoes[animId]`).
+- **Painéis** (um por vez, Esc fecha): Proposta (objetivo/público; critérios com "Pessoas: n de m";
+  primeira versão e fora; marcos com Começar/Terminar, o real ±1, Renegociar com recado obrigatório;
+  a nota de `folgaDasEstimativas`; as contas dos marcos e do `novoAprender` delegam ao núcleo,
+  `visionarioNovoMarco` e irmãs em `core/creations/visionario-work.ts`, comuns ao Molda), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
+  como usar, créditos com licença e "o que mudei", limites com "Trazer do que registrei", Baixar,
+  Exportar, Usar no jogo pelo `prontoParaOJogo`, "Trazer de volta"; "entregar não publica") e Apoios
+  (Começar por aqui = estudos numa cópia; Aprofundar = critério novo na Proposta; "O que eu quero
+  aprender" com o "Como fazer" do `askHelp`; "Pedir orientação à equipe" pelo
+  `PintaHostChrome.askGuidance?` novo em `core/types.ts`, ausente = some; as chaves).
+- **Rodapé**: linha de estado (`role=status`); o Zappy só com "Pedir uma dica" (o apoio "O Zappy só
+  quando eu pedir" desligado volta ao rodapé do Arquiteto). O Ouvir só lê frase fixa da plataforma.
+- **Aula**: `useFaixaNaAula` (some o não liberado; sem estudo, Voltar, "Trazer de volta" nem "Usar no
+  jogo"; "Pronto!" envia o bloco). A Proposta da aula mostra objetivo/público/critérios da parte
+  (`proposta` do `<PintaLesson lessonBrief>`) só para ler; objetivo e público nunca são gravados.
+  ⭐ Os critérios da parte entram no documento como no Molda (`comCriteriosDaParte` em
+  `visionario.ts`, comum ao vetor e ao pixel): ids `parte-N`, na Proposta com origem `parte` e no
+  Arquiteto como hipótese sem contexto, na PRIMEIRA gravação da Proposta ou de um teste (as duas
+  cascas dão ao painel Proposta e ao Pessoas o documento com eles, `assetDaProposta`, e o critério
+  novo dos Contextos/Aprofundar também os leva). Daí em diante são votados no Comparar, conferidos
+  nos Contextos e ligados aos testes; na Proposta seguem só para ler (no bloco da aula, nunca na
+  lista da pessoa: sem apagar nem renomear). Os que a pessoa acrescenta entram com origem `meu`.
+- CSS no bloco "O PINTA DO VISIONÁRIO" do fim do `pinta.css` (toque 44, raio 12, contorno 1, degrau
+  2, ladrilho 28, chão #F4F6FB; #A3271F só nas marcas de novo).
+
+Testes: `faisca/visionarioEditorUi.test.tsx` (portão nas duas posições, trilho e letras, carta nova,
+protótipo → arte num desfazer, alinhar num desfazer, Pessoas com consentimento/induz/registro/"Virar
+decisão", Custo com o estudo, Comparar medido, Estados, Proposta, Entrega, Apoios, rodapé, aula) e
+`faisca/visionario.test.ts` (puros).
+
+## O formato do Visionário (18/12/2026)
+
+`core/visionarioFormat.ts` (molde do `core/arquitetoFormat.ts`): o campo `visionario`
+(`@sistemazero/core/creations/visionario-work`, saneado pelo núcleo; vazio some) no vetor leva o
+carimbo `PINTA_VECTOR_VISIONARIO_SCHEMA` (4, vence o 3, também com o `arquiteto` ao lado);
+`PINTA_VECTOR_MAX_SCHEMA` = 4, o 5 é recusado. O pixel lê o campo pelo `sanitizePixelWork`
+(`PIXEL_FAIXA_KEYS` ganhou `visionario`). Envelope `.pinta.json` 13 (`assetNeedsV13`) com o campo
+no vetor ou no pixel; `MAX_PINTA_BACKUP_ENVELOPE_VERSION` (e o `MAX_LESSON_GALLERY_VERSION` da aula)
+= 13. Gravadores pelo `withPintaWriterGates`: sem `VISIONARIO_FORMATO.grava` o campo sai do vetor e
+do pixel (no pixel também sem `FAIXA_NO_PIXEL.liga`), byte a byte como antes. As impressões o
+ignoram (`semTrabalhoDoArquiteto` tira os dois campos; `conteudoDoPixelParaConferir` também) e o
+retrato das versões nunca o guarda. Teste: `core/vectorVisionarioFormat.test.ts` (os testes de
+"futuro" dos outros formatos passaram a usar o carimbo 5 e o envelope 14).
+
+**Versões no pixel (18/12/2026, plano `implemmente-a-proposta-transient-spindle.md` §A)**: decisão
+dela, as versões do pixel moram NO DESENHO (viajam com a conta, como as do vetor). `versions?:
+PintaPixelVersion[]` no `pixel-sprite` e no `pixel-background` (`core/project.ts`). O retrato
+(`PintaPixelVersionSnapshot`) guarda paleta (`paletteId`, `customPalette`, `extraColors`), camadas e
+quadros (sprite: `frameWidth`/`frameHeight` + animações com os cels por camada; cenário:
+`width`/`height` + `cels`), com os bitmaps CODIFICADOS (`EncodedBitmap` do `core/bitmapCodec.ts`,
+RLE em base64): o retrato é JSON puro e passa pela nuvem (o `pintaAssetToWire` espalha o asset), pelo
+`.pinta.json` (o `encodeAsset`/`decodeAsset` também) e pelo IndexedDB sem codec novo. Nunca guarda
+trabalho de faixa (plano, conferências, créditos, Arquiteto, Visionário). Funções puras em
+`core/pixelVersions.ts` (`snapshotPixelAsset`, `savePixelVersion`, `restorePixelVersion` com
+"Antes de voltar a …", `quadroDoRetratoDoPixel` para a miniatura), sobre o
+`appendNamedVersion`/`restoreNamedVersion` do núcleo (medida padrão: o JSON). Leitor
+`sanitizePixelVersions` (tetos `CREATION_VERSION_LIMITS`, saem as mais antigas): o retrato é
+ESTRITO (tamanho, nº de camadas = cels por quadro, e o RLE tem de cobrir exatamente o quadro,
+conferido por `sanitizeEncodedBitmap` SEM alocar o bitmap); retrato torto tira só a versão, nunca o
+desenho. O tamanho do retrato é o dele (voltar a um retrato de outro tamanho troca o tamanho, como
+no vetor). Gravadores: `withVisionarioWriterGate` tira as `versions` do pixel sem
+`VISIONARIO_FORMATO.grava`, e `withPintaWriterGates` sem `FAIXA_NO_PIXEL.liga`; com elas,
+envelope 13 (`assetNeedsVisionarioEnvelope`). As impressões (`conteudoDoPixelParaConferir`, logo
+`impressaoDoPixel`) ignoram as versões; a do bloco de aula (`assets/lessonFingerprint.ts`) as
+CONTA, como já conta as do vetor (nenhuma das duas tira `versions`). Histórico: o
+`retainedAssetBytes` conta o JSON das versões do pixel e o `sharedAssetParts` as entrega como parte
+compartilhada (chave = a lista, que passa igual entre passos). ⚠️ O pixel NÃO tem carimbo: um
+leitor anterior apaga `versions` calado ao regravar. A produção precisa receber este leitor no
+MESMO passo A do Visionário, antes do `grava` ligado (com o `grava` já ligado nesta branch, o
+leitor e o gravador sobem juntos; uma aba antiga aberta ainda pode regravar sem as versões).
+Testes: `core/pixelVersions.test.ts` e `core/pixelVisionarioFormat.test.ts`.
+
+## O Pinta do Arquiteto (17/12/2026)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1, §4), prancha 3 do canvas
+"Pinta e Molda para o Arquiteto". O personagem e o cenário VETORIAIS do Arquiteto (13–14) abrem no
+`FaiscaVectorEditor` com `band="arquiteto"`, que só monta o `ArquitetoEditor` (partes em
+`faisca/Arquiteto*.tsx`, `arquiteto.ts`, `arquitetoCopy.ts`, `arquitetoContextos.ts`). Portão no
+`EditorScreen` (`faixaDoEditor`): `band === 'arquiteto' && naAulaVale && ARQUITETO_FORMATO.grava`,
+só `vector-sprite`/`vector-background`. Desligado = editor comum. Faixa EXATA.
+
+- **Formato** (`core/arquitetoFormat.ts`): o campo `arquiteto` (`@sistemazero/core/creations/
+  arquiteto-work`, saneado pelo núcleo; vazio some) no vetor leva o carimbo
+  `PINTA_VECTOR_ARQUITETO_SCHEMA` (3, vence o 2); `PINTA_VECTOR_MAX_SCHEMA` = 3, o 4 é recusado. O
+  pixel lê `plan`, `testLog`, `checks` e `arquiteto` (`sanitizePixelWork`; os `credits` seguem no
+  11). Envelope `.pinta.json` 12 (`assetNeedsV12`) com o trabalho do Arquiteto no vetor ou qualquer
+  campo das telas de faixa no pixel; o teto de leitura é `MAX_PINTA_BACKUP_ENVELOPE_VERSION`
+  (`export/projectJson.ts`), que o bloco de aula usa (`MAX_LESSON_GALLERY_VERSION`). Leitores no
+  passo A; gravadores por `withPintaWriterGates` (dentro do `withPintaSchemaStamp`): sem
+  `ARQUITETO_FORMATO.grava` o vetor sai sem `arquiteto`, sem `FAIXA_NO_PIXEL.liga` o pixel sai sem
+  os campos novos, byte a byte como antes. ⚠️ As versões (`core/vectorVersions.ts`) também passam
+  pelo carimbo: com o gravador desligado, salvar/voltar versão tira o trabalho do Arquiteto já da
+  memória (coerente com o arquivo; a tela só existe com ele ligado). O retrato das versões nunca o
+  guarda; as impressões (`conteudoParaConferir`, `semTrabalhoDoArquiteto`) o ignoram.
+- **Trilho** (`ARQUITETO_TOOLS`, nomes e letras de `PINTA_VECTOR_TOOL_NAMES`): Escolher V, Pontos
+  A, Lápis B, Caneta P, Linha L, Formas U, Texto T, Balde G, Degradê, Misturar, Apagar E, Pegar cor
+  I, Mão H. As novas (Pontos, Caneta, Texto, Degradê, Misturar) têm o ponto verde até a primeira vez
+  (`sz:pinta:arquiteto:usadas`) e abrem a `CartaNova` ("Experimentar num estudo" = `abrirEstudo`,
+  uma versão temporária; "Voltar ao desenho" = `sairDoEstudo`). Degradê e Misturar agem na escolha
+  (`applyGradientPreset`/`clearGradient`, `pathfinderSelected`).
+- **Tarefas**: Desenhar (o `PainelDesenhar` do Inventor, guias em terços só de vista e as cores do
+  projeto: trocar uma cor com nome recolore as formas dela em TODOS os quadros num commit,
+  `trocarCorComNome`; a variação troca a paleta inteira); Comparar ("Fazer uma alternativa" guarda
+  a A, a B é o desenho; votos A/Empate/B por critério; "Ficar com" volta a versão e escreve a
+  decisão; "Testar as duas no jogo"); Conferir (contextos dia, noite, ícone 32, sem cor,
+  deuteranopia, protanopia, silhueta, de longe; tritanopia só pelo apoio; o selo e a nota de cada
+  um por `lerContexto`, contraste WCAG; critérios Hipótese/Conferido/Mudou depois/Não passou por
+  `conferirCriterio`: o contexto precisa estar ligado, o medido decide sozinho, a impressão é a do
+  Inventor); Estados (as animações com nome, as setas e a continuidade por `saltosDaAnimacao`).
+- **Painéis** (`ArquitetoPaineis.tsx`): Decisões (diário: decidi, critério, o que vi, ainda não
+  sei; "Outro critério" cria a hipótese no mesmo commit; pendências mínima/depois e as partes do
+  plano), Versões (`PainelVersoes` do Inventor com "Fazer uma alternativa"), Arquivo (referências
+  com tipo, inclusive "Sugestão do Zappy", e "como informou"; os arquivos do Inventor), Apoios.
+- **Aula**: `useFaixaNaAula` (some o não liberado via `arquitetoLiberada`; Degradê segue `fill`,
+  Misturar segue `select`), sem estudo, sem arquivos sem `podeExportar`, sem "Trazer de volta",
+  sem Voltar, "Pronto!" no fim da barra (`useProntoDaFaixa`/`Festa`).
+- **Rodapé**: dica com `fixa`; o Ouvir lê a frase da tarefa quando a dica tem texto da criança.
+  Frases em `arquitetoCopy.ts` (fora do `COPY`). CSS no bloco "O PINTA DO ARQUITETO" do fim do
+  `pinta.css`.
+- **Pendências da rodada 2 (18/12/2026)**:
+  - "Usar no jogo" no fim do Conferir (fora da aula), o caminho do Inventor (flush, impressão de
+    agora, `buildStudioMapBundle` + `sendToStudio` com `projectRef`; sem ele, `semJogo`). A prancha
+    não diz quando libera; decisão: `prontoParaOJogo` = pelo menos um critério e TODOS "Conferido"
+    com a impressão de agora (o "Não passou" segura e diz o nome com `fixa: false`; "Hipótese" e
+    "Mudou depois" contam como falta).
+  - Falar nas Decisões: o `renderVoiceInput` do host ao lado de Guardar (ausente = some); o texto
+    ouvido vai para o ÚLTIMO campo tocado (de início "Decidi"), nunca para a voz.
+  - "Suavizar o quadro N" (prancha 3) na Continuidade: `quadroParaSuavizar` escolhe o quadro fora
+    do lugar (o que salta dos dois lados; senão o depois do primeiro salto); `suavizarQuadro` leva
+    só as partes que saltam (mesmas chaves dos saltos) ao meio do caminho entre o anterior e o
+    seguinte, um commit. Com 2 quadros não aparece (o meio seria o outro quadro).
+  - Setas no DOCUMENTO (`arquiteto.setas`, `ArquitetoSeta` do núcleo, teto 24, carimbo 3/envelope
+    12): `novaSeta`/`setasValidas`/`comSetas`, cada mudança um commit; seta cuja animação sumiu some
+    da tela e do documento no próximo commit das setas (desfazer o estado apagado a traz de volta).
+    Migração da chave antiga `sz:pinta:arquiteto:setas:<id>`: ao abrir sem setas no documento, a
+    tela mostra as do aparelho e as leva no PRIMEIRO commit (o `commit` da tela as junta no mesmo
+    passo; um commit fora da tela, como um traço, as junta por `replace` num microtask, sem entrada
+    nova de desfazer). A chave sai quando o documento com elas fica salvo (`!dirty`). ⚠️ Desfazer
+    esse primeiro commit tira as setas junto (refazer devolve).
+  - Critério com contexto de vista do Molda (`frente`...) é de olhar no Pinta (não pede "ligar").
+
+Testes: `faisca/arquitetoEditorUi.test.tsx` (portão, trilho, carta nova, tarefas, Misturar e
+Degradê, Comparar, Estados com Suavizar, setas no documento e a migração do aparelho, contextos com
+contraste e tritanopia, critérios, Usar no jogo, cores com nome num desfazer, Decisões com o Falar,
+Arquivo, aula), `faisca/arquiteto.test.ts` (puros) e
+`core/vectorArquitetoFormat.test.ts` (formato).
+
+## O pixel de cada faixa (17/12/2026)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§3). Com `FAIXA_NO_PIXEL.liga`
+(`@sistemazero/core/creations/named-versions`, passo B), o personagem e o cenário de PIXEL
+(`pixel-sprite`/`pixel-background`) abrem a casca da faixa `faisca/pixel/FaiscaPixelEditor`; mapas e
+peças seguem no editor comum. Portão no `EditorScreen` (`faixaNoPixel`): faixa EXATA; Construtor,
+Inventor e Arquiteto também pedem o `*_FORMATO.grava` da faixa; na aula só com `naAulaVale`
+(`FAIXA_NA_AULA.liga`), em toda faixa. Desligado = tudo como antes. Motivo: o Admin cria o bloco do
+Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
+
+- **Mesmo motor**: o `PixelCanvas` de sempre (sem props, pelo contexto do editor, com a barra do
+  pedaço da seleção) e as ações das stores de sessão e de editor. Cada ação = um commit = um
+  Desfazer. Raiz com os modificadores das cascas de vetor (`.pin-faisca--explorador`, `--construtor`,
+  `--inventor`) e `.pin-pixel`; o Arquiteto ganha `.pin-pixel--arquiteto` (toque 44, raio 14). CSS
+  no bloco "O PIXEL DE CADA FAIXA" no fim do `pinta.css`.
+- **Por faixa** (`pixel/pixelFaixa.ts`, nomes e letras de `PINTA_PIXEL_TOOL_NAMES`): Faísca Lápis
+  (grossura 2), Apagar, Balde, 9 cores, Grade; Explorador + Linha, Retângulo, Círculo, Pegar cor,
+  Espelho, Cheia, grossura e até 4 quadros com Ver mexer; Construtor + Escolher, Camadas com nome
+  (teto do formato, `PINTA_LIMITS.maxPixelLayers`, sem subir), 8 quadros e Plano; Inventor + Trocar
+  cor, Espelhar/Girar (o pedaço escolhido; sem pedaço, o QUADRO por `withActiveCels`, recusa com
+  camada trancada), 12 quadros com papel de seda (nasce ligado) e Conferir no jogo; Arquiteto +
+  Contextos (dia, noite, ícone 32, sem cor, deuteranopia, protanopia, silhueta, de longe;
+  tritanopia pelo painel Apoios dele) com critérios, Comparar, cores com nome, Decisões, Estados,
+  Arquivo e "Usar no jogo". Zappy na coluna até o Construtor, no rodapé no Inventor/Arquiteto.
+- **Trabalho no documento**: `plan`, `checks` e `arquiteto` do pixel só por `comTrabalhoNoPixel`, que
+  devolve o MESMO asset com `FAIXA_NO_PIXEL` desligado. A impressão das conferências
+  (`impressaoDoPixel`) é o wire sem trabalho do Inventor/Arquiteto e sem nome/cadeado das camadas.
+  ⚠️ Quem lê/grava esses campos no arquivo (saneador, envelope 12) é a frente do formato; sem o
+  saneador eles não voltam de uma recarga.
+- **Aula** (`useFaixaNaAula`): ferramenta e ajuste não liberados somem; sem Voltar; sem o reenvio
+  ao Estúdio (`useStudioResync` sem `send`) nem "Usar no jogo"; o Arquivo do Arquiteto só com
+  `podeExportar`; a casca não redimensiona; "Pronto!"
+  é o `useProntoDaFaixa` (grava, `aoTerminar`, festa só com `true`, sem "Meus desenhos" e com a
+  frase de enviado). A festa é a MESMA `Festa` das cascas de vetor (`ProntoDaFaixa.tsx`), que
+  ganhou `obra?`/`obraClassName?`/`fala?` (sem `obra`, o quadro do `VectorEditorScope`).
+- **Girar e espelhar o pedaço (18/12/2026)**: `PixelCanvas` ganhou props OPCIONAIS (o editor comum
+  não passa nada e não muda): `control` (ref com `flip(eixo)`/`rotate()`, devolvem `ok | nada |
+  travada | naoCabe`) e `onSelectionChange`. O giro é `rotateFloatingInside` (`pixel/selection.ts`):
+  um quarto de volta em volta do centro, troca largura e altura, preso dentro do quadro, `null`
+  quando girado não cabe. O pedaço fica levantado (flutuante, como o espelhar da barra) e assenta
+  num commit só ao sair do Escolher/tocar fora. Na casca, com pedaço os giros dizem "o pedaço"
+  (`P.girosPedaco`) e o Girar vale mesmo no personagem não quadrado; sem pedaço, o quadro como
+  antes. ⚠️ O `fieldset` dos giros leva `data-pin-mantem-selecao` (`PIXEL_KEEP_SELECTION_ATTR`): sem
+  ele o `pointerdown` de "tocar fora" carimbava a seleção antes do clique e o Girar girava o quadro.
+- **Arquiteto: critérios, Comparar, Arquivo, Usar no jogo (18/12/2026)** (`pixel/contasDoArquiteto.ts`
+  puro, `PixelArquiteto.tsx`, `PixelComparar.tsx`): critérios no painel Contextos (Hipótese,
+  Conferido, Mudou depois, Não passou pelos `estadoDoCriterio`/`novoCriterio`/`marcarCriterio` do
+  vetor; `conferirCriterioNoPixel` é a régua do `conferirCriterio` com a leitura nos pixels,
+  `lerContextoDoPixel`; o "ligado" é o contexto escolhido no painel; as vistas do Molda viram
+  critério de olhar; impressão `impressaoDoPixel`). Comparar: "Fazer uma alternativa" abre
+  `arquiteto.comparacao` no documento e guarda a A ⚠️ NESTE APARELHO
+  (`sz:pinta:pixel:alternativa:<assetId>`, só a última, e na memória da aba): o pixel não tem
+  versões no formato. Em outro aparelho a A não aparece e "Ficar com a A" fica desligado. "Ficar
+  com" (`ficarComNoPixel`/`comArteDe`: a arte da A com a identidade e o trabalho de agora) escreve
+  a decisão, num commit. Arquivo (pílula só com `podeExportar`): `.pinta.json` por
+  `workshopAssetBundleToJson` e o PNG do quadro achatado (`bitmapToPngDataUrl`). "Usar no jogo" no
+  Conferir no jogo, só fora da aula com `projectRef` + `sendToStudio`, pede as três conferências
+  (flush + `buildStudioMapBundle` + `sendToStudio`, como o Inventor). As falas destes passos nunca
+  levam o nome do critério nem do desenho (o Ouvir do rodapé as lê).
+- **Visionário no pixel (18/12/2026)** (plano `implemmente-a-proposta-transient-spindle.md` §3,
+  `pixel/PixelVisionario.tsx`): portão `creationEditorBand('visionario')` (pede
+  `VISIONARIO_FORMATO.grava` e os do Arquiteto/Inventor) + `FAIXA_NO_PIXEL.liga` + `naAulaVale`. É o
+  Arquiteto inteiro (`faixaChega(band, 'arquiteto')`: mesmas ferramentas e letras, 12 quadros, cores
+  com nome, Comparar, Decisões, Estados, Plano, Conferir no jogo) com: Proposta, Entrega (no lugar
+  do Arquivo: ficha, créditos com licença, limites, `.pinta.json`/PNG só com `podeExportar` e "Usar
+  no jogo" só fora da aula com `projectRef` + `sendToStudio`, liberado pelas três conferências) e os
+  Apoios do Visionário (só `zappySoQuandoPedir`, `ouvir`, `menosMovimento`, `tritanopia` pelo
+  `chaves`, e o papel de seda como `children`), todos os painéis do VETOR por import. Para isso os
+  tipos foram ALARGADOS sem mudar o vetor: `comArquiteto` aceita `{arquiteto?}`;
+  `novoCriterioNaProposta`/`decisaoDosTestes` aceitam `DocumentoDaFaixa` (`visionario.ts`);
+  `PainelProposta`/`PainelEntrega`/`PainelApoiosDoVisionario`/`ColunaPessoas` são genéricos no
+  documento; `IntencaoDoEstado` aceita qualquer personagem com `animations`; `FaseDoDesenhoBloco`
+  ganhou `arteNota?`. Testar (pílula, `PainelTestarDoPixel`): Contextos = `CorpoDosContextos` (o miolo
+  do `PainelContextos`, que virou casca dele) com `naProposta` (o critério novo entra no Arquiteto e
+  na Proposta com o MESMO id); Pessoas = `PalcoMostrarPixel` (o quadro achatado no tamanho do jogo,
+  sem nome) + `ColunaPessoas` (consentimento só na tela; na aula só com `proposta.pedirTeste`);
+  Custo = `ColunaCustoDoPixel` (`custoDoPixel`: quadradinhos pintados e cores usadas nos quadros
+  achatados, quadros; `pesoDoPixel` = `.pinta.json`, com as versões, como o do vetor; meta da
+  Proposta; sem "Simplificar"). Protótipo | Arte final: a paleta mostrada vira as 4 cores DA PALETA
+  mais perto do cinza (`cinzasDaPaleta`, do claro ao escuro; a cor na mão é puxada para elas).
+  Rodapé: linha de estado e o Zappy só com "Pedir uma dica" (a dica do painel aberto); o Ouvir lê a
+  frase da ferramenta quando o recado tem texto da pessoa (`setRecado(texto, fixa)`).
+  - **Versões no desenho (18/12/2026)** (formato em "O formato do Visionário"): "Passar para a
+    arte final" = `passarParaArteNoPixel` (`pixel/versoesDoPixel.ts`): a versão "Protótipo" +
+    `fase`/`prototipoVersao` num commit (a nota da arte é a do vetor, `V.arteNota`; volta ao
+    protótipo = só a fase). Pílula Versões (só no Visionário, depois de Decisões):
+    `PainelVersoesDoPixel` (`pixel/PixelVersoes.tsx`, as classes do `PainelVersoes` do vetor, sem o
+    lado a lado): miniatura do primeiro quadro achatado do retrato com a paleta DELE, "Guardar
+    versão" com o porquê e "Voltar a esta" (guarda "Antes de voltar a …"), um commit cada; voltar
+    acerta a sessão (animação/camada que sumiram, quadro 0). Apoios: "Começar por aqui" com os
+    `V.estudos` do vetor (`onEstudo` do `PainelApoiosDoVisionario`): `abrirEstudoNoPixel` guarda a
+    versão temporária "Antes do estudo de …", a faixa "Voltar ao desenho" (`.pin-arquiteto-estudo`)
+    chama `sairDoEstudoNoPixel` (o desenho volta, o estudo fica em Versões como "Estudo de …").
+    Entrega: "Trazer de volta" (`onTrazer`) pelo `faisca/useTrazerDeVolta.ts`, o hook comum que saiu
+    do `useArquivoVetorial` (mesmo caminho da galeria: `readPintaBackupFile`, o leitor da oficina,
+    `gallery.importAssets`). Na aula: sem estudo e sem "Trazer de volta". O Comparar do pixel
+    (Arquiteto e Visionário) segue guardando a A no aparelho.
+  Raiz `.pin-pixel--arquiteto.pin-pixel--visionario` (CSS no bloco "O PIXEL DE CADA FAIXA": toque 44,
+  raio 12, contorno 1, degrau 2, ladrilho 28).
+- ⚠️ Fora do escopo: "Ajustar o quadro" no pixel; "Usar no jogo" do Inventor no pixel (só o
+  Arquiteto tem); "Testar as duas no jogo" e o "caso em que a escolhida perde" do Comparar do
+  vetor; os contextos ligados ao mesmo tempo (no pixel, um por vez). Frases em
+  `pixel/pixelFaixaCopy.ts` (nunca no `COPY`: o player regional o embute).
+- Testes: `faisca/pixel/faiscaPixelEditorUi.test.tsx` (portão por faixa e formato, tileset no
+  comum, ferramentas e letras por faixa, um Desfazer por ação, teto das camadas, Plano, Conferir com
+  "Mudou depois", Arquiteto, Estados, aula com curadoria e `onFinish`; pedaço girado e espelhado
+  num Desfazer, critérios, Comparar com "Ficar com a A", Arquivo e "Usar no jogo"; o Visionário:
+  portão nas duas posições, trilho, Protótipo | Arte final guardando o protótipo num Desfazer,
+  Versões com miniatura, guardar e voltar, o estudo que abre e volta, "Trazer de volta" fora da aula
+  e ausente nela, Proposta, Testar com Contextos, Pessoas e Custo, Entrega, rodapé e aula com
+  Pessoas a pedido),
+  `pixel/pixelFaixa.test.ts` (com as contas do Arquiteto) e `pixel/selection.test.ts`
+  (`rotateFloatingInside`).
+
+## A tela da faixa no bloco de aula (17/12/2026)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2), prancha 5 ("Na aula") do
+canvas do Arquiteto. Com `FAIXA_NA_AULA.liga` (`@sistemazero/core/creations/named-versions`, passo
+B) o bloco de aula do vetor abre a tela da faixa de quem estuda (Faísca, Explorador, Construtor e
+Inventor; o portão é o `faixaDoEditor` do `EditorScreen`, `naAulaVale`). Desligado, a aula do
+Explorador/Construtor/Inventor segue no editor comum, como antes. Fora da aula NADA muda.
+
+- **Uma régua para toda casca** (`faisca/faixaNaAula.ts`, `useFaixaNaAula()`): `liberada(id)` (a
+  curadoria `allowTools` com os ids de `core/toolCuration.ts`), `podeExportar`,
+  `podeRedimensionar` e `aoTerminar` (o `onFinish` do `<PintaLesson>`). ⚠️ Fora da aula
+  `liberada` é sempre verdadeiro: o Pinta livre do Kids também manda `allowTools`
+  (`essencialDaFaixa`) e a tela da faixa fora da aula não pode perder as Formas por isso.
+- **Ferramenta não liberada SOME** (nunca cadeado): `instrumentoLiberado(band, info, liberada)`
+  (`faiscaEditor.ts`) filtra o trilho pela ferramenta do escopo de cada instrumento; Formas pede
+  alguma de `rect|ellipse|polygon|star` (na Faísca e no Explorador também o `select`, porque a forma
+  entra pronta e o trilho vai para o Mexer/Escolher); Peças pede o `select`. Na carta, cada forma
+  segue a ferramenta que desenha (`formaLiberada`; coração e nuvem seguem o instrumento). O
+  instrumento de partida que sumiu vira o primeiro liberado, e o atalho de teclado para uma
+  ferramenta não liberada volta para a do instrumento.
+- **Sem exportar**: somem "Fazer imagem" e "Baixar arquivo" (Versões do Construtor) e o
+  `.pinta.json`/PNG do Arquivo do Inventor. **Sem redimensionar**: some "Ajustar o quadro ao
+  desenho". **Sempre na aula**: sem "Trazer de volta" (trocaria o desenho do bloco), sem "Usar no
+  jogo" e sem o reenvio ao Estúdio (`useStudioResync` sem `send`), sem Voltar (`onBack` nulo). Os
+  painéis ganharam props opcionais (`onFazerImagem?`, `onBaixarArquivo?`, `onBaixar?`,
+  `onImagem?`, `onTrazer?`, `onAjustar?`, `onUsar?`): ausente = o botão some.
+- **"Pronto!" envia o bloco** (`faisca/ProntoDaFaixa.tsx`: `useProntoDaFaixa` + a `Festa`, que
+  saiu do `FaiscaVectorEditor`): grava (`flush`), chama `aoTerminar` e só com `true` abre a festa,
+  SEM "Meus desenhos"; `false` = sem festa (o bloco já mostrou o porquê). Bloco sem envio
+  (experimentar) = grava e faz a festa. Faísca e Explorador usam o "Pronto!" de sempre; o
+  Construtor mantém o Conferir (vira pílula) e ganha o "Pronto!" no fim da barra; o Inventor ganha
+  o "Pronto!" no fim da barra (a prancha: o fim da barra envia). O rótulo é o `COPY.faisca.done`.
+- O envio, a impressão do conteúdo e o "envio em dia" são do bloco (`member-shell`
+  `pinta-block.tsx`); a voz do Zappy no Ouvir chega pelo `renderPlatformListen` do `<PintaLesson>`
+  (só o Kids passa).
+
+Testes (as duas posições do interruptor): `faisca/exploradorEditorUi.test.tsx`,
+`faisca/construtorEditorUi.test.tsx` e `faisca/inventorEditorUi.test.tsx` (desligado = comum;
+ligado = a casca, ferramenta e forma não liberadas sumindo, sem Baixar/arquivo/Trazer de volta/Usar
+no jogo, com exportar e redimensionar de volta, "Pronto!" chamando o `onFinish` com festa sem "Meus
+desenhos" e sem festa no `false`) e `vector/faiscaVector.test.tsx` (a montagem simplificada só com
+o interruptor desligado).
+
+## Ajustes das faixas (17/12/2026, pedidos dela com as telas da Faísca)
+
+- **A carta flutua**: `.pin-faisca-opcoes` é `position: absolute` dentro do `.pin-faisca-centro`
+  (`relative`), na altura do padding (`--pfx-centro-y/x`, por faixa). A folha ocupa o centro
+  inteiro (o `zoomToFit` do `ResizeObserver` a refaz). A faixa não pega toque
+  (`pointer-events: none`), só a carta. Empilhado (Faísca abaixo de 48rem) e no retrato/janela
+  baixa do Explorador/Construtor (a folha de altura fixa), a carta volta ao fluxo
+  (`position: static`). As alturas fixas de 118/100/86 px saíram.
+- **Formas só com o contorno**: `construirForma` (`faisca/pecas.ts`) nasce com `fill: 'none'` e o
+  contorno NA COR escolhida; o Quadrado com `rx: 0`. As peças prontas não mudaram. O Explorador
+  começa em "Contorno" (a "Cheia" é a forma cheia com o contorno escuro); Construtor e Inventor
+  começam em "Contorno". `IconeForma` desenha como vai nascer (`cheia`).
+- **O miolo vazio** em `vector/hitTest.ts` considera retângulos, elipses, polígonos e caminhos
+  fechados. Para o Balde e o Mexer da Faísca, `hitMovableShapeAt` usa `topmost` para respeitar a
+  sobreposição mesmo sobre um fundo pintado. As outras faixas com `layout="faisca"` usam
+  `fallback` e só escolhem o miolo se o toque não acertar tinta. O editor comum usa `ignore`.
+- **"Desenhar" pergunta** (`GalleryScreen`, Faísca): um `Dialog` "O que você vai desenhar?" com o
+  Ouvir (`FaiscaOuvir`) e duas figuras: Personagem (`vector-sprite` 128 x 128,
+  `FAISCA_CHARACTER_SIZE`, `meu-personagem-N`) ou Cenário (o de antes). Antes tudo nascia
+  cenário, e no Estúdio a Cena Viva só lista personagem em "Quem vai entrar?". Frases em
+  `COPY.faisca.draw*` (o `regionPlayer.generated.ts` foi regenerado).
+- Testes: `faiscaEditorUi.test.tsx` (contorno, Quadrado reto, Balde e Mexer no miolo, traço do
+  Lápis, a pergunta), `exploradorEditorUi.test.tsx`, `pecas.test.ts`, `vector/hitTest.test.ts` e
+  `pedagogicalPresentationUi.test.tsx`.
+
+## O Pinta do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§0, §1, §4). O personagem e o
+cenário VETORIAIS do Inventor (11–12) abrem no `FaiscaVectorEditor` com `band="inventor"`, que só
+monta o `InventorEditor` (as partes do Inventor moram em `faisca/Inventor*.tsx`, `inventor.ts` e
+`inventorGrupos.ts`; as outras faixas viraram o `EditorDasFaixas` interno, sem mudança). Portão no
+`EditorScreen` (`faixaDoEditor`): `band === 'inventor' && !lesson && INVENTOR_FORMATO.grava`
+(`@sistemazero/core/creations/named-versions`), só `vector-sprite`/`vector-background`. Pixel,
+mapas, peças e aula seguem no comum. Faixa EXATA, nunca `creatorBandLayout`.
+
+- **Formato (passo A, o leitor)**: `PintaVectorLayer.groupId?` e `vectorLayerGroups?`
+  (`PintaVectorLayerGroup` `{id, name, hidden?: true, locked?: true}`, até 8, nome até 40; `groupId`
+  sem grupo existente some), `plan?`, `testLog?`, `credits?`, `checks?` pelos saneadores do núcleo
+  (`@sistemazero/core/creations/inventor-work`) e `PintaVectorVersion.why?` ("o que mudou e por
+  quê", até 80). O leitor aceita 12 camadas (`PINTA_VECTOR_LAYER_LIMITS.maxLayers`; a tela do
+  Construtor segue em 6 pelo `CAMADAS_MAX`). Carimbo: `PINTA_VECTOR_INVENTOR_SCHEMA` (2) com
+  qualquer campo do Inventor (`vectorNeedsInventorFormat`, inclusive mais de 6 camadas ou um retrato
+  de versão com grupos); 1 continua para o que só tem campos do Construtor; acima de
+  `PINTA_VECTOR_MAX_SCHEMA` (2) o sanitizador recusa. Envelope `.pinta.json` 11 (`assetNeedsV11`).
+  Sem os campos, o documento é o de sempre. O retrato das versões guarda os grupos, nunca o trabalho
+  do Inventor: voltar a uma versão não apaga plano, registro, créditos nem conferências.
+- ⚠️ **Créditos no pixel**: o "Trazer foto" do Inventor cria pixel; `credits?` também é lido no
+  `pixel-sprite`/`pixel-background` (`pixelNeedsInventorFormat`, envelope 11). O pixel não tem
+  carimbo: a proteção é a ordem A→B do rollout e o envelope. O conjunto de peças trazido por foto
+  fica sem crédito (não tem onde guardar).
+- **Camadas em grupos** (`inventorGrupos.ts` puro + `InventorCamadas.tsx`): a camada é a do
+  Construtor (`camadas.ts`, que ganhou `max` e preserva o `groupId`); o grupo junta camadas, aparece
+  no lugar da camada mais da frente; olho e cadeado do grupo marcam as formas das camadas dele
+  (mostrar o grupo mostra todas). Subir/Descer: a camada troca com a vizinha DO MESMO GRUPO; o grupo
+  troca de bloco (normaliza as camadas dele juntas). "Novo grupo" leva a escolhida; "Nova camada"
+  num desenho sem camadas leva as formas soltas. Tudo em todos os quadros, num commit.
+- **Desenhar** (`InventorDesenhar.tsx`): "Só a camada | O grupo todo"; Mover (passo
+  `passoDeMover`), Tamanho (1,2; sem "Manter a proporção", largura e altura separadas), Girar ⅛
+  (`rotateShapesAround` ±45, alça com ímã de 45° no mouse), Espelhar em volta do centro do
+  escolhido. O "Comparar a mudança" conta os toques (`MudancaLiquida`, não a caixa: girar muda a
+  caixa sem mudar o tamanho) desde a PRIMEIRA mudança do escolhido; Desfazer ou edição por fora
+  desfaz a comparação. Números e "como era antes" pelo `VectorStage overlay`.
+- **Conferir no jogo** (`InventorConferir.tsx`): prévia de 640 x 360 com herói de 48 px; contraste
+  WCAG da cor principal (a forma cheia de maior área) com o céu; "Contorno claro" e "Ajustar o
+  quadro ao desenho" (`resizeAsset` depois de levar o desenho ao canto, folga 4) são commits. ⭐
+  Cada conferência guarda `impressaoParaConferir`: `pintaContentFingerprint` do `pintaAssetToWire`
+  SEM trabalho do Inventor, versões, camadas/grupos (nomes e ordem), carimbo e cadeado das formas.
+  Mexer no desenho → "Mudou depois" (`inventorCheckState`). "Usar no jogo" recalcula a impressão e
+  só envia com as três conferidas (flush + `buildStudioMapBundle` + `sendToStudio`, com `projectRef`).
+- **Painéis** (`InventorPaineis.tsx`, o `Painel` do Construtor): Plano (`planoDoInventor`: as
+  `planParts` da missão entram no documento quando a criança mexe; espera por
+  `inventorPartWaitsFor`), Versões (o "por quê", duas lado a lado, critérios só da tela), Registro
+  (`renderVoiceInput` do host), Arquivo (autoria pelo `authorNickname`, créditos, `.pinta.json`, PNG
+  e o "Trazer de volta" da galeria), Apoios, atalhos ("?") e a Referência (só de vista).
+- **Rodapé**: a dica com o Ouvir. Quando a dica tem texto da criança (`fixa: false`), o Zappy
+  lê a orientação da tarefa. Só as frases da plataforma chegam ao `renderPlatformListen`.
+- **Contrato novo** (`core/types.ts`, exportado): `PintaHostAdapter.renderVoiceInput?(props:
+  PintaVoiceInputProps)` e `authorNickname?: string | null`.
+- **Frases**: `COPY.inventor`. ⚠️ Gerado: `regionPlayer.generated.ts` regenerado (só entrou o bloco).
+- CSS: `.pin-faisca--inventor` e `.pin-inventor-*` no fim do `pinta.css` (a raiz leva também os
+  modificadores do Explorador e do Construtor e reaproveita as peças `.pin-construtor-*`).
+
+Testes: `faisca/inventorEditorUi.test.tsx` (portão ligado/desligado, pixel e aula no comum,
+Construtor intacto, tarefas, trilho com letras, transformar com e sem proporção e o comparar,
+grupos em todos os quadros com um Desfazer, Animar com 12 quadros e ritmo, Conferir com "Mudou
+depois", ajustar e usar no jogo, Plano, Registro com Falar, Arquivo com apelido e crédito, Versões
+com "por quê", Apoios e atalhos), `faisca/inventor.test.ts` (puros), `core/vectorInventorFormat.test.ts`
+(formato) e `gallery/inventorFotoCredito.test.tsx`. Ajustado: `core/vectorConstrutorFormat.test.ts`
+(12 camadas lidas, carimbo 2 conhecido, envelope 11 legível).
+
+## A moldura do Família (17/12/2026)
+
+A conta adulta do Família manda `frame` no chrome (`PintaHostChrome.frame?: EditorFrameInfo |
+null`, tipo de `@sistemazero/ui/editor-frame`; a fonte única é `familia/src/lib/criar.ts`). Com ele,
+o editor COMUM veste as peças compartilhadas `EditorFrameHeader`/`EditorFrameBar`/`EditorFrameFooter`
+(CSS `.sz-ed-*` no `tool-chrome.css`). Sem ele (Kids, aulas, playground), DOM e comportamento de
+sempre. `useEditorFrame()` (`components/editor/EditorFrame.tsx`) devolve `null` numa aula mesmo que
+o host mande; o `FaiscaVectorEditor` (Faísca/Explorador) nunca lê a moldura.
+
+- **Cabeçalho marinho** (montado no `EditorTopbar`): `menu` = `HostMenuButton`; `back` = o
+  `chrome.back` ("Voltar para Criar"); título = o nome do desenho, com o lápis ligado ao MESMO
+  `gallery.rename` do "Renomear" da galeria (depois de um `flush`; o nome volta ao editor por um
+  `commit`, então a autogravação não traz o nome antigo e o Ctrl+Z desfaz a troca; sem lápis no
+  cenário regional e no mapa projetado, que gravam pela autoridade de revisões); `save` =
+  `frameSaveOf` (erro "Não deu para guardar", gravando "Guardando…", pendente "Alteração ainda não
+  guardada"; gravado: nuvem subindo "Guardando…", nuvem com aviso ou sem conta "Guardado neste
+  aparelho", senão "Guardado na conta"); `status` = a região viva de antes (`FrameSaveAnnouncer`,
+  `sr-only`) + o `HostCloudStatus` só com tom warn/danger; "Meus desenhos" = o Voltar de sempre
+  (`onBack`, o flush e a galeria); `prefs` = `CreatorPresentationControls`.
+- **Barra branca**: os comandos de sempre, na mesma ordem (tamanho, o aviso do reenvio, atalhos,
+  Baixar, Jogar meu mapa, Usar no Estúdio); Desfazer e Refazer no `end`. Saíram dela o Voltar, o
+  menu, os Apoios, o ícone do papel com o nome e o `SaveBadge`. Os diálogos (tamanho, baixar,
+  atalhos) são os mesmos.
+- **Rodapé** (`FramedEditorFooter`): à esquerda o zoom, só quando o corpo é o `EditorBody`
+  (pixel e vetor; `FRAME_ZOOM_KINDS`): o `EditorFooter` deixa de pôr o zoom na faixa azul (a faixa
+  fica com os quadros ou as peças; o cenário fica sem faixa). Os mapas (tilemap, regional, projetado,
+  conjunto) guardam o zoom na faixa deles, junto das medidas. À direita a ação principal "Ver
+  desenho": não havia prévia grande, então abre um `Dialog` do Pinta (foco, Esc, trap) com o
+  `AssetThumb` do desenho aberto e "Fechar".
+- ⚠️ As frases moram em `FRAME_COPY` (`EditorFrame.tsx`), não no `COPY`: o
+  `regionPlayer.generated.ts` embute o `COPY` inteiro.
+- CSS: `pinta.css` só garante 44px aos `.pin-icon-btn`/`.pin-bar-btn` dentro de `.sz-ed-bar`/
+  `.sz-ed-foot` e o fio da `.pin-zoom` no rodapé branco.
+- Playground: `?familia=1` embrulha o app no chrome com `frame` (as quatro ferramentas), a seta para
+  Criar, a conta ligada e `data-sz-system="familia"` no `<html>` (o `styles.css` importa o
+  `system-familia.css` depois do `tool-chrome.css`); sem `?desenho=`, semeia o cenário vetorial
+  `quarto-da-ana` e abre o editor direto nele.
+- Testes: `components/editor/editorFrameUi.test.tsx` (Pinta e o nome no cabeçalho, comandos na
+  barra com Desfazer/Refazer no fim, zoom no rodapé, "Meus desenhos" volta à galeria, "Ver desenho"
+  abre e fecha, o lápis renomeia e grava, os estados de guardar, sem moldura a `.pin-bar`) e
+  `lesson/pintaLessonFrame.test.tsx` (a aula ignora a moldura).
+
+## O Pinta do Construtor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Construtor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2). O personagem e o cenário
+VETORIAIS do Construtor (9–10) abrem no MESMO `FaiscaVectorEditor`, com `band="construtor"`. O
+`EditorScreen` escolhe a faixa EXATA (`faixaDoEditor`): `construtor` só fora da aula, só com
+`CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout) e
+só em `vector-sprite`/`vector-background` (as peças vetoriais seguem no comum). Pixel, mapa, aula
+e o Inventor seguem no editor comum. Nunca `creatorBandLayout` nem `creatorBandDeProjeto`.
+
+- **Régua**: a raiz leva `.pin-faisca--explorador` (a arrumação compacta) e `.pin-faisca--construtor`
+  (fim do `pinta.css`): toque 52, item de lista 44 (`--pfx-lista`), raio 16, degrau 4, trilho 104
+  com instrumentos de 88 x 66, coluna 300. As peças novas são `.pin-construtor-*`.
+- **Barra**: Voltar, miniatura, nome e "Guardado", Desfazer, Refazer, Plano, Versões, Apoios,
+  "Como fazer" (o `askHelp` do host, o mesmo link da Faísca) e Conferir no lugar do "Pronto!".
+  Os painéis (`ConstrutorPaineis.tsx`) são cartões por cima da tela, um por vez, com Fechar e Esc.
+- ⭐ **Reenvio ao Estúdio em TODA faixa**: a tela da faixa não monta o `EditorTopbar`, então o
+  `useStudioResync` passou a ser montado no `FaiscaVectorEditor` (Faísca, Explorador e Construtor).
+  Antes um desenho da Faísca/Explorador já levado a um jogo não chegava ao jogo depois de mudar.
+- **Trilho** (`CONSTRUTOR_TOOLS`, `construtorToolFor`): Escolher `select` (abre nele, com o desenho
+  todo escolhido), Lápis `brush`, Linha `line`, Formas (a ferramenta de ARRASTAR da forma:
+  `rect`/`ellipse`/`polygon` de 3 lados/`star`; Cheia, Contorno ou Os dois pelo `adoptStyle`),
+  Balde `fill` (O fundo ou O contorno: `VectorStage baldePinta`), Apagar `eraser` (só alcança a
+  camada escolhida: `VectorStage onlyGroup`) e Pegar cor `picker` (até 4 "cores do projeto").
+  Na primeira sincronização o escopo segue o trilho (o escopo nasce no pincel).
+- **Escolher** (`ConstrutorEscolher.tsx`): a etiqueta "Escolhido: o desenho todo (N camadas)",
+  "só a camada X" ou "N formas" (`alvoDaSelecao`), com a troca num toque. O desenho todo são as
+  formas visíveis e destrancadas (`idsDoDesenhoTodo`); a camada é o grupo. Três jeitos, um por
+  vez: Mover (passo fixo `passoDeMover` = lado menor / 20, pelo `nudgeSelected`, agora no contexto
+  do escopo), Tamanho (Menor/Maior, `PASSO_DE_TAMANHO` 1,25 em volta do centro) e Girar (⅛ ↺/↻ =
+  `rotateShapesAround` ±45°, Espelhar e De ponta pelo `flipSelected`). Camada travada (ou, no
+  desenho todo, qualquer travada) recusa com frase. Copiar põe a cópia numa camada NOVA (um grupo
+  novo) e deixa a seleção no original; Tirar no desenho todo só explica. A alça de girar para a
+  cada 45° só com o MOUSE (`VectorStage rotationSnap`, `pointerType`).
+- **Original**: o retrato do escolhido antes da PRIMEIRA mudança (a chave é quadro + ids) aparece
+  tracejado em roxo pelo `VectorStage overlay`, só de vista.
+- ⭐ **Prever** (`prever.ts`, puro; apoio ligado ao abrir): antes de ⅛, Espelhar e Maior, o cartão
+  na folha pergunta (2–3 respostas + "Não sei, mostra") e só depois aplica; o Zappy compara
+  (`falaDepois`). O desenho não tem "cabeça": a régua são duas setas do escolhido, a PARTE DE
+  CIMA e a FRENTE (`Orientacao`), giradas/espelhadas a cada mudança, então a pergunta seguinte
+  conta os giros de antes. Maior: `cabeDepoisDeCrescer` pela caixa. De ponta e Menor não perguntam.
+- ⭐ **Camadas** (`camadas.ts` puro + `ConstrutorCamadas.tsx`; até 6): a camada é o GRUPO
+  (`groupId` = `PintaVectorLayer.id`), o nome e o cadeado moram em `vectorLayers` (ordem = do fundo
+  para a frente), o olho é o `hidden` das formas. Desenho sem `vectorLayers` mostra um grupo por
+  linha, "Camada N", e a lista só é GRAVADA por uma ação (nome, olho, cadeado, Subir/Descer,
+  Tirar, Nova). Toda ação vale para todos os quadros de todas as animações num commit
+  (`acaoNasCamadas`, molde do `withAnimation`); a ordem reordena cada quadro por "vagas" (as soltas
+  ficam no lugar). A travada não sai; a única fica. A escolhida recebe as formas novas
+  (`setNewShapesGroupId`). Formas soltas (sem grupo) não são camada e ficam onde estão.
+- **Quadros** (`ConstrutorQuadros.tsx`, só personagem): até 8, o novo copia o ÚLTIMO; várias
+  animações (lista, nome digitado, "Nova animação"); "O que muda" escolhido (as camadas, o lugar, o
+  tamanho, a pose); Papel de seda (`onion`, ligado ao abrir); Velocidade em palavras (Devagar 4,
+  Normal 8, Rápido 12 fps); Ver mexer (`ExploradorTocador`; "menos movimento" mostra o seguinte).
+- **Ver no cenário**: escolhe um cenário VETORIAL da própria galeria (os do mesmo `projectRef`
+  primeiro) e o desenha atrás (`VectorStage behind`, cobrindo a folha); no cenário o botão vira
+  "Ver com o personagem" (o personagem na frente, do tamanho de verdade). Nunca entra no documento.
+- **Plano**: as partes vêm de `PintaHostAdapter.planParts` (o host passa os `assetSlots` da missão
+  do Pensa) ou a criança escreve; Fazer → Fazendo → Feito.
+- **Versões** (`core/vectorVersions.ts`, do formato): nome, Guardar versão, "N de 12", Comparar
+  (o retrato ao lado da folha) e "Voltar a esta" (guarda "Antes de voltar a …"). Embaixo, "Fazer
+  imagem para mostrar" (PNG do quadro pelo `vectorPngDataUrl` + `onImageExported('png')`) e
+  "Baixar arquivo" (o `.pinta.json` editável pelo `workshopAssetBundleToJson`, o do Baixar).
+- **Conferir**: a ferramenta marca camadas com nome, versão guardada HOJE e (personagem) "a
+  animação volta ao começo" (`animacaoVoltaAoComeco`: em toda animação de 2+ quadros, o centro do
+  que aparece no último fica a até 1/8 do lado menor do centro do primeiro; uma pose passa). A
+  criança marca o contraste no cenário e "alguém de fora entendeu". A prévia mostra o desenho no
+  cenário escolhido, do tamanho do jogo. Tudo marcado e com `projectRef` + `sendToStudio`: "Usar
+  no jogo" (flush, `buildStudioMapBundle`, `sendToStudio`).
+- ⭐ **Neste aparelho, sem formato novo** (`construtor.ts`, `localStorage`):
+  `sz:pinta:cores-projeto:<projectRef.id|asset.id>`, `sz:pinta:plano:<assetId>`,
+  `sz:pinta:conferir:<assetId>` e `sz:pinta:o-que-muda:<assetId>` (por animação).
+- **Galeria do Construtor** (faixa exata e `grava`): saem Trazer foto, Trazer de volta e Trazer
+  mapa; Selecionar e Baixar tudo ficam. O Inventor (mesma galeria) não muda.
+- **Frases**: `COPY.construtor` (as do canvas; o "herói" virou "o desenho" e o "braço", a camada).
+  ⚠️ Gerado: regenerar o `regionPlayer.generated.ts` (o `COPY` inteiro vai nele).
+
+Testes: `editor/faisca/construtorEditorUi.test.tsx` (portão com `grava` ligado e desligado,
+Inventor e aula no comum, galeria; Escolher com alvo e três jeitos; ⅛ = 45° com o Prever; a alça
+com ímã; Copiar; camadas em todos os quadros com um Desfazer; Nova camada recebendo formas;
+Quadros; Ver no cenário fora do documento; Plano; Versões; imagem e arquivo; Conferir e Usar no
+jogo; o reenvio ligado), `faisca/camadas.test.ts` e `faisca/prever.test.ts` (puros). Ajustados:
+`pedagogicalPresentationUi.test.tsx` e `vector/faiscaVector.test.tsx` (o vetor da caixa comum
+passou do Construtor para o Inventor).
+
+## O Pinta do Explorador (17/12/2026, prancha 2 do canvas do Explorador)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1). O vetor do Explorador
+(7–8) abre no MESMO `FaiscaVectorEditor`, com `band="explorador"` (nunca uma terceira cópia). O
+`EditorScreen` escolhe a faixa EXATA (`faixaDoEditor`): `faisca` sempre, `explorador` só fora da
+aula (`!lesson`). ⚠️ O bloco de aula do Explorador segue no editor comum (a montagem simplificada
+de 16/12, testada pelo `PintaLesson` em `faiscaVector.test.tsx`). Nunca `creatorBandLayout`.
+
+- **Régua**: `.pin-faisca--explorador` no fim do `pinta.css` (toque 58, raio 18, relevo 5 pelos
+  `--fx-*` da faixa; trilho 120, instrumento 96 x 78, ladrilho 40, carta numa faixa de 100, coluna
+  280, rótulos 13–15 px em `.pin-faisca-rotulo`). A Faísca não muda.
+- **Barra**: a da Faísca mais **Refazer** (`redo`/`canRedo`).
+- **Trilho** (`EXPLORADOR_TOOLS`, `exploradorToolFor`): Lápis `brush`, Linha `line`, Formas,
+  Balde `fill`, Escolher `select`, Apagar `eraser`. Sem Peças. `toolsDaFaixa`/`trilhoToolFor`
+  escolhem pela faixa; `TrilhoTool` é a união dos dois trilhos.
+- **Cartas** (`CartaDoExplorador`): grossura 4/8/16 com rótulo (Lápis, Linha, Apagar); Formas =
+  Quadrado, Bola, Triângulo, Estrela, Coração + Cheia/Contorno (a forma escolhida entra ONDE a
+  criança toca: `onPointerDownCapture` na `.pin-faisca-folha` pega o toque antes do palco, centra
+  a forma no dedo, um commit, e o trilho vai para o Escolher); Escolher = Copiar, Maior, Menor,
+  **Girar (90° por toque, `rotateShapesAround` no pivô da seleção)**, Espelhar (`flipSelected('h')`),
+  Na frente, Atrás, Tirar, todos com rótulo.
+- ⭐ **Partes sem formato novo** (`partes.ts`, `ExploradorPartes.tsx`): o vetor NÃO tem camadas
+  (o painel Camadas é uma linha por forma). A parte é o GRUPO `parte-<ceu|chao|personagem|coisa|
+  detalhe>`: viaja no arquivo, tocar numa forma escolhe a parte inteira, e o olho é o `hidden`
+  (some de todo export, como a camada escondida do pixel; mostrar TIRA a chave). Até 4, nomes
+  prontos (sem digitar). A parte escolhida recebe as formas NOVAS pelo
+  `VectorEditorScope.setNewShapesGroupId` → `groupNewShapes` no `commitShapes` (mesmo commit, sem
+  desfazer a mais; formas que já têm grupo, como a cópia de outra parte, ficam no grupo delas).
+  Uma cópia de parte nasce num grupo novo (fora das Partes), então "Tirar" tira só a cópia.
+- **Quadros** (`ExploradorQuadros.tsx`): só no `vector-sprite`. Até 4; "Novo quadro" =
+  `duplicateFrame` do quadro de agora. "Papel de seda" = o `onion` da sessão (nasce ligado), a 28%
+  no palco da faixa (`VectorStage` com `layout="faisca"`, `data-pin-onion`), nunca no documento.
+  "Ver mexer" = `ExploradorTocador` por cima da folha com o `useAnimationPlayer`; com "menos
+  movimento" (apoio `supports.reducedMotion` ou `prefers-reduced-motion`) cada toque mostra o
+  quadro seguinte.
+- **Coluna**: as 12 cores (com a legenda "Cores"), as Partes e o Zappy compacto
+  (`FaiscaZappyFala compacto`: 54 px, o Ouvir redondo do aparelho ou o `renderPlatformListen`).
+- **Frases**: `COPY.explorador` (as do canvas; o "gato" do exemplo virou "o primeiro desenho").
+  Uma ação, parte ou quadro põe um `recado` por cima da frase do instrumento; trocar de
+  instrumento volta para a dele. A Faísca nunca usa o `recado`.
+- **Galeria do Explorador**: `semArquivos` (Faísca ou Explorador) tira Trazer foto, Trazer de
+  volta, Trazer mapa, Baixar tudo e Selecionar. O `guardianInbox` vale em toda faixa.
+- ⚠️ **Gerado**: o `export/phaser/regionPlayer.generated.ts` embute o `COPY` inteiro; mexer no
+  `copy.ts` pede `bun packages/pinta/scripts/generate-region-phaser.ts` com o Bun do CI (1.3.11)
+  ou o `check:region-phaser` reprova.
+
+Testes: `editor/faisca/exploradorEditorUi.test.tsx` (barra e Refazer, trilho, cartas, frases,
+Linha, forma no toque e Contorno, Girar 90°, Espelhar, Partes com limite/nomes/olho/grupo,
+Quadros com limite/papel de seda/Ver mexer/menos movimento, Faísca sem mudança, aula do
+Explorador no editor comum, galeria, `partes.ts`). Ajustados: `faiscaEditorUi.test.tsx` (o
+Explorador agora abre aqui), `faiscaVector.test.tsx` (a montagem de 16/12 testada na aula; a caixa
+sem Borracha/Balde no Construtor) e `pedagogicalPresentationUi.test.tsx` (o vetor no Construtor).
+
+## O Pinta da Faísca (16/12/2026, prancha 2 do canvas aprovado)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2). O desenho VETORIAL da Faísca
+abre no `FaiscaVectorEditor` (`components/editor/faisca/`). O `EditorScreen` o escolhe com
+`presentation.band === 'faisca'` e o asset vetorial (nem regional nem projetado). ⚠️ Nunca
+`creatorBandLayout`: ele inclui o Explorador, que desde 17/12 tem a seção própria acima (o mesmo
+editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
+
+- **Por baixo é o mesmo editor**: `VectorEditorScope` + `VectorStage layout="faisca"`. O palco fica
+  sem réguas, sem o `VectorPaperPicker` (folha branca), sem a barra flutuante da seleção e com
+  `zoomToFit()` ao montar e no `ResizeObserver`. Mesmo documento, mesmo desfazer, mesmo autosave.
+- **Barra** (96 px): Voltar (o mesmo flush do `EditorTopbar`; some numa aula), miniatura, nome e
+  "Guardado", Desfazer, Apoios (`FaiscaApoios`: o `ApoiosMenu` da ui com a régua de gravar do
+  `CreatorPresentationControls`, sem o Ouvir), "Me ajuda" (só com `hostChrome.askHelp`) e "Pronto!".
+  Saíram Tamanho, nuvem, atalhos, Baixar, Usar no Estúdio e Refazer.
+- **Trilho**: Lápis `brush`, Balde `fill`, Formas, Peças, Mexer `select`, Apagar `eraser`
+  (`faiscaEditor.ts`). Formas e Peças também ligam `select`. Uma ferramenta trocada por fora (atalho)
+  move o trilho (`faiscaToolFor`) ou volta para a do instrumento.
+- **Cartas** (flutuam por cima da folha desde 17/12/2026; antes, faixa fixa de 118 px): grossura 3/8/16 (abre no médio 8), formas e peças
+  (`pecas.ts`), Mexer (Maior/Menor com `FAISCA_SCALE_STEP`, Copiar, Na frente/Atrás = `moveOrder(±1)`,
+  Tirar). Forma e peça nascem no meio (um terço do lado menor), num commit só, escolhidas, e o trilho
+  vai para o Mexer. A segunda igual nasce deslocada (`offsetInsideDoc`). Peça de várias partes nasce
+  num grupo.
+- ⚠️ **`pecas.ts`**: desenhadas na caixa de 24 do ícone e só com M/L/C/Z absolutos. Um `a` ou um
+  relativo seria ignorado por `parsePathD`, e mover ou redimensionar deixaria a peça para trás.
+  `makePath` nasce sem preenchimento (é o pincel): coração, nuvem e boca reacendem o `fill`.
+- **Cores**: as 12 do canvas. A cor e a grossura moram no editor da Faísca e são re-armadas no estilo
+  do escopo (`adoptStyle`) ao voltar para Lápis, Balde ou Apagar. Assim o estilo da forma escolhida
+  no Mexer não vaza para o próximo traço. No Mexer, a cor pinta a seleção pela régua do Balde
+  (`paintShape`).
+- **Borracha**: passar o dedo apaga. O gesto `erase` do `VectorStage` tira cada forma tocada sem
+  desfazer próprio e o solto fecha um desfazer. O alcance é a grossura escolhida.
+- **Frases** (`COPY.faisca.fala`, fixas, sem texto da criança): o balão do Zappy (`/zappy/happy.webp`)
+  as mostra com o Ouvir. "Pronto!" faz `flush()` e abre a festa (`Dialog`): a criação grande, a
+  frase da festa, "Continuar" e "Meus desenhos" (o mesmo caminho do Voltar).
+- **Galeria da Faísca**: sem Trazer foto, Trazer de volta, Trazer mapa, Baixar tudo e Selecionar
+  (nem no erro de leitura). "Começar de um modelo" só mostra modelos vetoriais
+  (`templateStyle` → `TemplatePicker style`).
+
+**Contrato novo** (`core/types.ts`, exportado no index):
+- `PintaHostAdapter.renderPlatformListen?({ textos, rotulo? })`: o Ouvir do host (voz do Zappy). Sem
+  ele, a pílula lê com a voz do aparelho e some onde o aparelho não fala. O tipo usa
+  `import('react').ReactNode` inline, porque `types.ts` é alcançável do barril puro `/assets`.
+- `PintaHostAdapter.newDrawingSize?: {width, height}`: a folha nova do "Desenhar"
+  (`newDrawingSizeOf` em `GalleryScreen`). Fora de 16 a 2048 inteiros (os limites do cenário vetorial
+  em `customSizeSpecFor`), ou ausente, fica 480 x 360.
+- `PintaHostAdapter.guardianInbox?: { list(), ack(id) }` (`PintaGuardianInbox`): ao carregar a
+  galeria, em qualquer faixa, cada arquivo entra por `importBackupFile`, o mesmo caminho do "Trazer de
+  volta". `ack` só depois de entrar. Falha não confirma, só vai para o `console.warn`. Depois vem um
+  aviso: `COPY.faisca.inboxOne` ou `inboxMany`. ⚠️ O Blob vira `File` pelos BYTES
+  (`arrayBuffer`): no happy-dom, `new File([blob])` grava "[object Blob]".
+- `PintaHostChrome.askHelp?: { href, label, onNavigate? }` (`PintaHostChromeAskHelp`): só dados. O
+  clique simples chama `onNavigate`; com modificador, quem navega é o navegador (`isPlainClick`, agora
+  exportado de `hostChrome.tsx`).
+
+CSS: as receitas `.pin-faisca*` no fim do `pinta.css`. Elas usam `--fx-toque`, `--fx-raio` e
+`--fx-relevo`, com os números do canvas como reserva. As cartas e as cores são `<fieldset>` (o lint
+pede o elemento semântico), por isso a moldura do navegador é zerada.
+
+Testes:
+- `editor/faisca/faiscaEditorUi.test.tsx`: a barra, Me ajuda, as cartas, as frases, formas e peças
+  com um desfazer, o Mexer, as cores, o `renderPlatformListen`, a festa, a galeria, o tamanho da
+  folha, o `guardianInbox`, e Explorador e pixel sem mudança.
+- `editor/faisca/pecas.test.ts`: cada forma e peça volta igual do sanitize; os caminhos passam no
+  `parsePathD`.
+- Ajustados: `vector/faiscaVector.test.tsx` e `pedagogicalPresentationUi.test.tsx`. Neles o vetor da
+  Faísca não tem mais caixa nem "Mais ferramentas", e o vetor desse teste passou para o Explorador.
+
+## Os números do cartão do Estúdio (16/12/2026)
+
+`listGalleryForStudio` (`export/studioLibrary.ts`) devolve, opcionais, `frames`/`width`/`height`
+(personagem: soma dos quadros e o quadro; cenário: o tamanho), `tiles` (peças) e `cols`/`rows`
+(mapa; o conjunto lê o mapa de dentro), por `galleryCardFacts`, só do registro: nada é desenhado
+nem exportado. Mapa regional não traz números. É o "Personagem · 4 quadros" das janelas "Trazer" do
+Estúdio. Teste: "traz os números do cartão" em `studioLibrary.test.ts`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

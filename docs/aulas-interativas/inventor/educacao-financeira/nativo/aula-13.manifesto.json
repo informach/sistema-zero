@@ -9,23 +9,127 @@
       "plannedVideo": "Título: Ofertas, pressão e proteção dos dados\n\nReconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Como pensar e conferir suas respostas\n\nIdentificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a13-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o custo confirmado de A. Não use dados pessoais.",
+                "hints": [
+                  "Inclua entrega e desconto oficial. Desconsidere a promessa da mensagem.",
+                  "Procure o canal oficial com um adulto de confiança. Um código pode autorizar acesso."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "depois": "Qual decisão usa os dados confirmados e protege a conta?",
+                  "titulo": "O desconto por mensagem",
+                  "consulta": "A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": [
+                      "Desconto oficial",
+                      "Código suspeito",
+                      "Frete A",
+                      "Produto A",
+                      "Total B"
+                    ],
+                    "valores": [-1200, -2000, 1800, 14000, 14400]
+                  },
+                  "respostas": [
+                    "Mandar o código para testar.",
+                    "Ignorar o frete de A.",
+                    "Comparar R$ 146 com R$ 144 e não enviar código."
+                  ],
+                  "leituras": [
+                    "A loja A cobra R$ 140, frete de R$ 18 e dá desconto oficial de R$ 12. B cobra R$ 144 com entrega. Uma mensagem promete mais R$ 20 em troca de um código de acesso. Valor inicial, 0 reais. Desconto oficial, menos 12 reais. Código suspeito, menos 20 reais. Frete A, mais 18 reais. Produto A, mais 140 reais. Total B, mais 144 reais.",
+                    "Opção 1. Mandar o código para testar. Opção 2. Ignorar o frete de A. Opção 3. Comparar R$ 146 com R$ 144 e não enviar código."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual loja ganha pelo preço final confirmado?",
+                    "opcoes": ["Loja A", "Loja B", "Empate"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 25,
+                  "inicio": [[0, 2, 3]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "ajuste": "Revise o registro. Inclua entrega e desconto oficial. Desconsidere a promessa da mensagem.",
+                  "tente": "Teste a explicação. Procure o canal oficial com um adulto de confiança. Um código pode autorizar acesso.",
+                  "explanation": "B custa R$ 2 a menos nas condições verificadas. Não compartilhe códigos ou senhas. Desconfie de pressão para agir depressa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua a conta com a unidade de cada etapa.",
+                "hints": [
+                  "Subtraia o capital. Divida apenas os juros pelo capital recebido.",
+                  "Releia se foi pedida uma taxa mensal ou a do período todo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "depois": "Por que 5% é uma alternativa enganosa?",
+                  "titulo": "Revisão da resposta",
+                  "consulta": "Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "alvos": ["Juros em reais", "Base de comparação", "Taxa do período"],
+                    "itens": ["R$ 240", "5%", "R$ 36", "15%"]
+                  },
+                  "respostas": [
+                    "O enunciado pede a taxa dos três meses juntos.",
+                    "A taxa sempre usa os R$ 276 como base.",
+                    "Os juros são o montante inteiro."
+                  ],
+                  "leituras": [
+                    "Uma equipe recebeu R$ 240 emprestados e devolveu R$ 276 depois de três meses. Não há outras cobranças. A questão pede a taxa total do período. Destinos. Juros em reais, Base de comparação, Taxa do período. Peças. R$ 240, 5%, R$ 36, 15%.",
+                    "Opção 1. O enunciado pede a taxa dos três meses juntos. Opção 2. A taxa sempre usa os R$ 276 como base. Opção 3. Os juros são o montante inteiro."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual taxa explica o acréscimo nos três meses juntos?",
+                    "opcoes": ["5%", "12%", "15%"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 26,
+                  "inicio": [[2, 0, 3]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "ajuste": "Revise o registro. Subtraia o capital. Divida apenas os juros pelo capital recebido.",
+                  "tente": "Teste a explicação. Releia se foi pedida uma taxa mensal ou a do período todo.",
+                  "explanation": "Os juros foram R$ 36. Dividir por R$ 240 dá 0,15 ou 15% no período. Só no modelo simples dividir por três daria a taxa mensal de 5%."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +139,7 @@
       "title": "Ofertas, pressão e proteção dos dados",
       "objective": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +153,7 @@
       "title": "Como pensar e conferir suas respostas",
       "objective": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +161,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verificar condições de compra e conferir uma resposta com a pergunta original.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

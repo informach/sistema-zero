@@ -1,4 +1,18 @@
+import {
+  creationEditorBand,
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+} from '@sistemazero/core/creations/named-versions'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
+import {
+  FRAME_COPY,
+  FramedEditorFooter,
+  FrameSaveAnnouncer,
+  frameSaveOf,
+  useEditorFrame,
+} from './EditorFrame'
 import { SaveBadge } from './EditorSaveBadge'
 /**
  * Tela do editor de UM asset: cria as stores (editor + sessão), liga o flush
@@ -83,8 +97,10 @@ import {
 } from '../ui/icons'
 import { PanelLook } from '../ui/Panel'
 import { useToast } from '../ui/Toast'
-import { CoachMarks } from './CoachMarks'
 import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
+import { FaiscaVectorEditor } from './faisca/FaiscaVectorEditor'
+import type { FaixaDoEditor } from './faisca/faiscaEditor'
+import { FaiscaPixelEditor } from './faisca/pixel/FaiscaPixelEditor'
 import { LayerPanel } from './LayerPanel'
 import { MapSetEditor, RegionalSetEditor } from './MapSetEditor'
 import { PaletteBar } from './PaletteBar'
@@ -110,6 +126,16 @@ import { VectorStage } from './vector/VectorStage'
 import { VectorToolbox } from './vector/VectorToolbox'
 import { TOOLS as VECTOR_TOOLS } from './vector/vectorTools'
 import { ZoomControls } from './ZoomControls'
+
+/** Os desenhos cujo corpo é o `EditorBody`: com a moldura, o zoom deles sai da faixa para o rodapé. */
+const FRAME_ZOOM_KINDS: ReadonlySet<PintaAsset['kind']> = new Set<PintaAsset['kind']>([
+  'pixel-sprite',
+  'pixel-background',
+  'tileset',
+  'vector-sprite',
+  'vector-background',
+  'vector-tileset',
+])
 
 /** O ícone de linha de cada PAPEL (os mesmos dos filtros da galeria), na cor do papel. */
 const ROLE_ICON: Record<PintaAssetRole, LucideIcon> = {
@@ -243,9 +269,12 @@ function EditorFooter({
 }: {
   asset: PintaAsset
   stacked?: boolean
-}): JSX.Element {
+}): JSX.Element | null {
   const hasFrames = asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite'
   const hasTiles = asset.kind === 'tileset' || asset.kind === 'vector-tileset'
+  // Com a moldura do Família o zoom mora no rodapé dela (`FramedEditorFooter`); a faixa fica só
+  // com o que é dela (quadros ou peças), e o cenário fica sem faixa.
+  const framed = useEditorFrame() !== null
   const band = stacked
     ? 'pin-band shrink-0 rounded-2xl border border-pin-border px-2 py-2'
     : 'pin-band shrink-0 px-3 py-2'
@@ -253,8 +282,20 @@ function EditorFooter({
     return (
       <div className={band}>
         <PanelLook value="band">
-          <SpriteSheetPanel zoomSlot={<ZoomControls />} />
+          <SpriteSheetPanel zoomSlot={framed ? undefined : <ZoomControls />} />
         </PanelLook>
+      </div>
+    )
+  }
+  if (framed) {
+    if (!hasTiles) return null
+    return stacked ? (
+      <div className={band}>
+        <TileStrip />
+      </div>
+    ) : (
+      <div className={`${band} flex items-center gap-2`}>
+        <TileStrip className="min-w-0 flex-1" />
       </div>
     )
   }
@@ -366,6 +407,7 @@ function EditorTopbar({
 }): JSX.Element {
   const { adapter, gallery, lesson } = usePintaApp()
   const hostChrome = usePintaHostChrome()
+  const frame = useEditorFrame()
   const { showToast } = useToast()
   const editorState = useStore(editor, (state) => state)
   const { asset, savedAsset, canUndo, canRedo } = editorState
@@ -465,39 +507,33 @@ function EditorTopbar({
     }
   }
 
-  return (
-    <header className="pin-bar shrink-0">
-      {/* Numa aula não há para onde voltar (nem menu da comunidade a esconder): o desenho é
-          a tela inteira do bloco. Fora dela, o botão do menu do HOST vem primeiro — é o
-          canto mais perto do painel que ele controla. */}
-      {lesson ? null : (
-        <div className="flex shrink-0 items-center gap-1">
-          {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-          <CreatorPresentationControls />
-          <IconButton
-            tone="quiet"
-            aria-label={COPY.editor.back}
-            title={COPY.editor.back}
-            disabled={closing}
-            aria-busy={closing}
-            onClick={onBack}
-          >
-            <ArrowLeft aria-hidden="true" className="size-5" />
-          </IconButton>
-        </div>
-      )}
-      <span className="pin-bar-name">
-        <RoleIcon aria-hidden="true" className={ROLE_ICON_TONE[role]} />
-        <span className="pin-bar-name__text" title={asset.name}>
-          {asset.name}
-        </span>
-      </span>
-      {resizeTarget ? (
-        <Button variant="barQuiet" onClick={() => setResizeOpen(true)}>
-          <Scaling aria-hidden="true" />
-          {COPY.editor.resize.button(resizeTarget.width, resizeTarget.height)}
-        </Button>
-      ) : null}
+  // O lápis do título (só na moldura do Família): o MESMO caminho do "Renomear" da galeria
+  // (`gallery.rename`: o nome normalizado, o recado de nome repetido e a gravação), depois de
+  // guardar o que está pendente. O editor recebe o nome por um commit, então a autogravação não
+  // volta o nome antigo e o Ctrl+Z desfaz a troca como qualquer outra edição. Cenário regional e
+  // mapa projetado gravam pela autoridade de revisões: lá o lápis não aparece.
+  const canRename = !isWorkshopProjectedMap(asset) && !isLocalRegionAsset(asset)
+  async function renameDrawing(name: string): Promise<void> {
+    const id = asset.id
+    const flushed = await editor.getState().flush()
+    if (!flushed.ok) {
+      showToast(flushed.error)
+      return
+    }
+    const ok = await gallery.getState().rename(id, name)
+    if (!ok) {
+      const error = gallery.getState().mutateError
+      if (error) showToast(error)
+      return
+    }
+    const renamed = gallery.getState().assets.find((item) => item.id === id)?.name
+    const current = editor.getState()
+    if (renamed && current.asset.id === id && current.asset.name !== renamed)
+      current.commit({ ...current.asset, name: renamed })
+  }
+
+  const undoRedo = (
+    <>
       <IconButton
         aria-label={COPY.editor.undo}
         title={`${COPY.editor.undo} (Ctrl+Z)`}
@@ -514,51 +550,58 @@ function EditorTopbar({
       >
         <Redo2 aria-hidden="true" className="size-5" />
       </IconButton>
-      <SaveBadge saveState={editorState.saveState} saveError={editorState.saveError} />
-      {/* "Guardado na sua conta" do host, ao lado do "Salvo" local (07/09/2026). */}
-      {!lesson && hostChrome?.status ? (
-        <HostCloudStatus status={hostChrome.status} variant="bar" />
-      ) : null}
-      {resynced ? (
-        <span className="text-pin-text-soft text-xs" role="status">
-          {COPY.sendToStudio.resynced}
-        </span>
-      ) : null}
-      <div className="ml-auto flex flex-wrap items-center gap-2">
-        <IconButton
-          tone="quiet"
-          aria-label={COPY.shortcuts.button}
-          title={`${COPY.shortcuts.button} (?)`}
-          aria-haspopup="dialog"
-          onClick={() => setShortcutsOpen(true)}
+    </>
+  )
+  const resizeButton = resizeTarget ? (
+    <Button variant="barQuiet" onClick={() => setResizeOpen(true)}>
+      <Scaling aria-hidden="true" />
+      {COPY.editor.resize.button(resizeTarget.width, resizeTarget.height)}
+    </Button>
+  ) : null
+  const resyncedNote = resynced ? (
+    <span className="text-pin-text-soft text-xs" role="status">
+      {COPY.sendToStudio.resynced}
+    </span>
+  ) : null
+  const commands = (
+    <>
+      <IconButton
+        tone="quiet"
+        aria-label={COPY.shortcuts.button}
+        title={`${COPY.shortcuts.button} (?)`}
+        aria-haspopup="dialog"
+        onClick={() => setShortcutsOpen(true)}
+      >
+        <Keyboard aria-hidden="true" className="size-5" />
+      </IconButton>
+      {canExport ? (
+        <Button
+          variant={sendsToStudio ? 'barOutline' : 'barPrimary'}
+          onClick={() => setExportOpen(true)}
         >
-          <Keyboard aria-hidden="true" className="size-5" />
-        </IconButton>
-        {canExport ? (
-          <Button
-            variant={sendsToStudio ? 'barOutline' : 'barPrimary'}
-            onClick={() => setExportOpen(true)}
-          >
-            <Download aria-hidden="true" />
-            {COPY.editor.download}
-          </Button>
-        ) : null}
-        {asset.kind === 'tilemap' && adapter.sendGameToStudio ? (
-          <Button variant="barOutline" disabled={sending} onClick={() => void handlePlayMap()}>
-            <Gamepad2 aria-hidden="true" />
-            {COPY.tiles.playMap}
-          </Button>
-        ) : null}
-        {/* O foguete só existe em desenho DE UM JOGO do Pensa (projectRef): é
-            onde ele marca o progresso da missão. Desenho avulso chega ao
-            Estúdio pelo "Trazer do Pinta" de lá (decisão da dona, 08/2026). */}
-        {sendsToStudio ? (
-          <Button variant="barPrimary" disabled={sending} onClick={() => void handleSendToStudio()}>
-            <Rocket aria-hidden="true" />
-            {sending ? COPY.sendToStudio.sending : COPY.editor.sendToStudio}
-          </Button>
-        ) : null}
-      </div>
+          <Download aria-hidden="true" />
+          {COPY.editor.download}
+        </Button>
+      ) : null}
+      {asset.kind === 'tilemap' && adapter.sendGameToStudio ? (
+        <Button variant="barOutline" disabled={sending} onClick={() => void handlePlayMap()}>
+          <Gamepad2 aria-hidden="true" />
+          {COPY.tiles.playMap}
+        </Button>
+      ) : null}
+      {/* O foguete só existe em desenho DE UM JOGO do Pensa (projectRef): é
+          onde ele marca o progresso da missão. Desenho avulso chega ao
+          Estúdio pelo "Trazer do Pinta" de lá (decisão da dona, 08/2026). */}
+      {sendsToStudio ? (
+        <Button variant="barPrimary" disabled={sending} onClick={() => void handleSendToStudio()}>
+          <Rocket aria-hidden="true" />
+          {sending ? COPY.sendToStudio.sending : COPY.editor.sendToStudio}
+        </Button>
+      ) : null}
+    </>
+  )
+  const dialogs = (
+    <>
       {resizeTarget && !isWorkshopProjectedMap(asset) && !isLocalRegionAsset(asset) ? (
         <ResizeAssetDialog
           open={resizeOpen}
@@ -591,6 +634,88 @@ function EditorTopbar({
         tools={shortcutTools}
         allowTools={allowTools}
       />
+    </>
+  )
+
+  // A moldura do Família (17/12/2026): o cabeçalho marinho leva o menu, a seta para Criar, o nome
+  // com o lápis, o estado de guardar em palavras, o selo da nuvem com aviso, "Meus desenhos" (o
+  // mesmo Voltar de sempre) e os Apoios; a barra branca leva os comandos de sempre, na mesma
+  // ordem, com Desfazer e Refazer no fim. Ver `EditorFrame.tsx`.
+  if (frame) {
+    const attention =
+      hostChrome?.status &&
+      (hostChrome.status.tone === 'warn' || hostChrome.status.tone === 'danger')
+        ? hostChrome.status
+        : null
+    return (
+      <>
+        <EditorFrameHeader
+          frame={frame}
+          menu={hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+          back={hostChrome?.back ?? null}
+          title={asset.name}
+          {...(canRename ? { onRename: (name: string) => void renameDrawing(name) } : {})}
+          renameLabel={FRAME_COPY.renameLabel}
+          save={frameSaveOf(editorState, hostChrome)}
+          status={
+            <>
+              <FrameSaveAnnouncer
+                saveState={editorState.saveState}
+                saveError={editorState.saveError}
+              />
+              {attention ? <HostCloudStatus status={attention} variant="bar" /> : null}
+            </>
+          }
+          onCollection={onBack}
+          prefs={<CreatorPresentationControls />}
+        />
+        <EditorFrameBar label={FRAME_COPY.bar} end={undoRedo}>
+          {resizeButton}
+          {resyncedNote}
+          {commands}
+        </EditorFrameBar>
+        {dialogs}
+      </>
+    )
+  }
+
+  return (
+    <header className="pin-bar shrink-0">
+      {/* Numa aula não há para onde voltar (nem menu da comunidade a esconder): o desenho é
+          a tela inteira do bloco. Fora dela, o botão do menu do HOST vem primeiro — é o
+          canto mais perto do painel que ele controla. */}
+      {lesson ? null : (
+        <div className="flex shrink-0 items-center gap-1">
+          {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+          <CreatorPresentationControls />
+          <IconButton
+            tone="quiet"
+            aria-label={COPY.editor.back}
+            title={COPY.editor.back}
+            disabled={closing}
+            aria-busy={closing}
+            onClick={onBack}
+          >
+            <ArrowLeft aria-hidden="true" className="size-5" />
+          </IconButton>
+        </div>
+      )}
+      <span className="pin-bar-name">
+        <RoleIcon aria-hidden="true" className={ROLE_ICON_TONE[role]} />
+        <span className="pin-bar-name__text" title={asset.name}>
+          {asset.name}
+        </span>
+      </span>
+      {resizeButton}
+      {undoRedo}
+      <SaveBadge saveState={editorState.saveState} saveError={editorState.saveError} />
+      {/* "Guardado na sua conta" do host, ao lado do "Salvo" local (07/09/2026). */}
+      {!lesson && hostChrome?.status ? (
+        <HostCloudStatus status={hostChrome.status} variant="bar" />
+      ) : null}
+      {resyncedNote}
+      <div className="ml-auto flex flex-wrap items-center gap-2">{commands}</div>
+      {dialogs}
     </header>
   )
 }
@@ -708,6 +833,8 @@ export function EditorScreen({
   } = usePintaApp()
   const catalog = usePintaGallery((state) => state.assets)
   const { showToast } = useToast()
+  const band = useCreatorPresentation()?.band
+  const frame = useEditorFrame()
   const [stores] = useState(() => {
     const asset = gallery.getState().assets.find((a) => a.id === assetId)
     if (!asset) return null
@@ -927,6 +1054,62 @@ export function EditorScreen({
         gallery: catalog.filter(isPintaMemoryAsset),
       }
     : null
+  const back = (): void => {
+    if (closing) return
+    setClosing(true)
+    void stores.editor
+      .getState()
+      .flush()
+      .then((result) => {
+        if (result.ok) {
+          closeEditor()
+          return
+        }
+        setClosing(false)
+        showToast(result.error)
+      })
+  }
+  // Na aula, o vetor da Faísca já usava a tela da faixa antes do rollout das demais.
+  const naAulaVale = !lesson || FAIXA_NA_AULA.liga
+  const faixa = creationEditorBand(band)
+  const faixaDoEditor: FaixaDoEditor | null = naAulaVale || faixa === 'faisca' ? faixa : null
+  const faixaAsset = stores.editor.getState().asset
+  // O Construtor e o Inventor só no personagem e no cenário vetoriais (as camadas e as versões
+  // são deles); as peças vetoriais seguem no editor comum.
+  const faiscaVector =
+    faixaDoEditor !== null &&
+    editorContext !== null &&
+    assetStyle(faixaAsset.kind) === 'vector' &&
+    ((faixaDoEditor !== 'construtor' &&
+      faixaDoEditor !== 'inventor' &&
+      faixaDoEditor !== 'arquiteto' &&
+      faixaDoEditor !== 'visionario') ||
+      faixaAsset.kind === 'vector-sprite' ||
+      faixaAsset.kind === 'vector-background')
+  // Mapas e peças de pixel continuam no editor comum.
+  const faixaNoPixel: FaixaDoEditor | null =
+    FAIXA_NO_PIXEL.liga &&
+    naAulaVale &&
+    editorContext !== null &&
+    (faixaAsset.kind === 'pixel-sprite' || faixaAsset.kind === 'pixel-background')
+      ? faixa
+      : null
+  // A moldura do Família veste o editor comum (nunca a faixa da Faísca/Explorador nem a aula). O
+  // zoom vai para o rodapé dela só quando o corpo é o editor de desenho (`EditorBody`, pixel e
+  // vetor); os mapas seguem com o zoom na faixa deles.
+  const framedFooter =
+    frame && !faiscaVector && !faixaNoPixel ? (
+      <FramedEditorFooter
+        frame={frame}
+        editor={stores.editor}
+        session={stores.session}
+        zoom={
+          !stores.projected &&
+          !region &&
+          FRAME_ZOOM_KINDS.has(stores.editor.getState().asset.kind as PintaAsset['kind'])
+        }
+      />
+    ) : null
   const screen = (
     <>
       <AssetOpenMarker editor={stores.editor} />
@@ -936,27 +1119,25 @@ export function EditorScreen({
         <AssetChangeReporter onChange={adapter.onChange} />
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col">
-        <EditorTopbar
-          editor={stores.editor}
-          session={stores.session}
-          closing={closing}
-          onBack={() => {
-            if (closing) return
-            setClosing(true)
-            void stores.editor
-              .getState()
-              .flush()
-              .then((result) => {
-                if (result.ok) {
-                  closeEditor()
-                  return
-                }
-                setClosing(false)
-                showToast(result.error)
-              })
-          }}
-        />
-        {stores.projected ? (
+        {faiscaVector ? (
+          <VectorEditorScope>
+            <FaiscaVectorEditor
+              onBack={lesson ? null : back}
+              closing={closing}
+              band={faixaDoEditor ?? 'faisca'}
+            />
+          </VectorEditorScope>
+        ) : faixaNoPixel ? (
+          <FaiscaPixelEditor onBack={lesson ? null : back} closing={closing} band={faixaNoPixel} />
+        ) : (
+          <EditorTopbar
+            editor={stores.editor}
+            session={stores.session}
+            closing={closing}
+            onBack={back}
+          />
+        )}
+        {faiscaVector || faixaNoPixel ? null : stores.projected ? (
           <ProjectedMapWorkspace
             editor={stores.editor}
             catalog={catalog}
@@ -971,6 +1152,7 @@ export function EditorScreen({
         ) : (
           <EditorBodyBound />
         )}
+        {framedFooter}
       </div>
     </>
   )
@@ -988,13 +1170,7 @@ export function EditorScreen({
 
 function EditorBodyBound(): JSX.Element {
   const asset = useEditor((state) => state.asset)
-  // Dicas de 1º uso por ESTILO (pixel/vetor/mapa).
-  const coach = assetStyle(asset.kind) ?? 'map'
-  const coachCopy = COPY.coach[coach]
-  return (
-    <>
-      <CoachMarks id={coach} title={coachCopy.title} tips={coachCopy.tips} />
-      <EditorBody key={asset.id} asset={asset} />
-    </>
-  )
+  // Sem as "Dicas rápidas" de primeiro uso (18/12/2026, decisão dela: mais atrapalhavam do que
+  // ajudavam). As dicas de cada ferramenta continuam no "Como fazer".
+  return <EditorBody key={asset.id} asset={asset} />
 }

@@ -45,6 +45,7 @@ import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
   type FamilyPackageCatalog,
+  FamilyQuoteExpiredError,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -93,9 +94,17 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
     },
     async claim(quoteId, input) {
       // A reserva devolve `{quote, claim}`; o preço vem da cotação persistida no Catalog.
+      const result = await gateway.claimFamilyQuote(quoteId, input)
+      // Cotação vencida tem nome próprio (a criança extra devolve o motivo à família); continua
+      // sendo um conflito para os outros pedidos.
+      if (
+        result.status === 409 &&
+        CatalogRefusalSchema.safeParse(result.body).data?.error.code === 'FAMILY_QUOTE_EXPIRED'
+      )
+        throw new FamilyQuoteExpiredError()
       return read(
         'catalog',
-        await gateway.claimFamilyQuote(quoteId, input),
+        result,
         z.object({ quote: FamilyPricingQuoteSchema }).transform((value) => value.quote),
       )
     },
@@ -558,7 +567,7 @@ const PaymentPix = z.object({
     .nullish(),
 })
 const CanonicalPaymentLookup = PaymentWithOrigin.extend({
-  consumerId: z.literal('funnel'),
+  consumerId: z.enum(['gateway', 'funnel']),
   currency: z.literal('BRL'),
   amountInCents: z.string().regex(/^[1-9]\d{0,11}$/),
   status: z.enum(['PENDING', 'PAID', 'FAILED', 'EXPIRED', 'CANCELED', 'REFUNDED']),
@@ -570,13 +579,16 @@ function customer({ address, ...payer }: PayerData) {
   return { ...payer, address: complement ? { ...required, complement } : required }
 }
 
-export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
+export function gatewayPayments(
+  gateway: GatewayClient,
+  expectedConsumer: 'gateway' | 'funnel',
+): PaymentsPort {
   return {
     async lookupPaidOneTime(idempotencyKey) {
       const result = await gateway.postSigned('/payments/lookup', { idempotencyKey })
       if (result.status === 404) return null
       const parsed = result.status === 200 ? CanonicalPaymentLookup.safeParse(result.body) : null
-      if (!parsed?.success)
+      if (!parsed?.success || parsed.data.consumerId !== expectedConsumer)
         throw new OrderDependencyUnavailableError(
           'payments',
           'Fonte do pagamento não pôde ser conferida.',

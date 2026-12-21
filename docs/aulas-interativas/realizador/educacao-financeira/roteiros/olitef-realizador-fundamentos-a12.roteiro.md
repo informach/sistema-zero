@@ -1,6 +1,6 @@
 # Participação e mercado
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, o estudante participa da seção Faça você.
 
 ## Parte 1. Emprestar e ser sócio são papéis diferentes
 
@@ -8,20 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-realizador-fundamentos-a12-p01`
 
-**Na tela:** No "Uma ação representa participação numa empresa", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O preço de uma ação pode subir ou cair", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Imagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Oscilação não permite prever sozinho o próximo movimento", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos contar os movimentos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Um título de dívida cria uma obrigação de pagamento", compare os papéis de credor e acionista e marque onde aparecem as distribuições aos sócios. No "A posição custou seiscentos e quarenta reais", mostre a curva com a máxima e registre no caixa apenas os valores da compra e da venda. No "Entraram quarenta e oito reais em dividendos", some os quatro fluxos e altere apenas o valor do dividendo, preservando os sinais das operações.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Uma ação representa participação numa empresa. O acionista participa dos riscos e dos resultados conforme as características de sua posição. Não tem um acordo de que receberá sempre um juro fixo, como numa regra de dívida.
+[curious] Um título de dívida cria uma obrigação de pagamento. Uma ação representa uma participação na empresa. O acionista pode receber dividendos e está exposto a mudanças de preço. Nenhum desses resultados é assegurado.
 
-[engaging, conversational voice] O preço de uma ação pode subir ou cair. Dividendos são distribuições de resultados quando realizadas; não são pagamentos fixos garantidos em todo mês. Para analisar o retorno de uma situação simplificada, precisamos considerar tanto a variação do preço quanto as distribuições recebidas.
+[engaging, conversational voice] A posição custou seiscentos e quarenta reais. Chegou a valer setecentos e vinte, mas foi vendida por seiscentos e dez. A máxima da cotação não entrou na conta. Que outros fluxos ainda faltam?
 
-[engaging, conversational voice] Imagine que uma ação custou cem reais, pagou seis de distribuição e foi vendida por noventa e oito. O resultado bruto foi quatro reais positivos: noventa e oito mais seis menos cem. Olhar só a venda mostraria uma perda de dois e deixaria de fora o que foi recebido. Em outros casos pode haver perda mesmo após dividendos.
-
-[engaging, conversational voice] Oscilação não permite prever sozinho o próximo movimento. Um investimento ter subido no passado não garante repetição. Diversificação pode reduzir a dependência de uma única empresa, mas não assegura lucro. Aqui vamos compreender os mecanismos e as informações do enunciado; não vamos escolher ações nem criar uma competição para ganhar dinheiro real.
-
-[engaging, conversational voice] Vamos contar os movimentos. Uma participação custa cinquenta reais, distribui quatro e é vendida por quarenta e oito. O resultado bruto é dois reais positivos: quarenta e oito mais quatro menos cinquenta. Sem a distribuição, a venda produziria perda de dois. Todos os fluxos precisam ser contados uma vez.
+[engaging, conversational voice] Entraram quarenta e oito reais em dividendos. Saíram oito em custos. O ganho final é de dez reais, ignorando impostos. Se a distribuição fosse menor, o resultado poderia mudar de sinal. Calcule o tamanho da perda no novo caso.
 ```
 
 ## Parte 2. Bolsa, índices e diferentes fundos
@@ -30,18 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-realizador-fundamentos-a12-p02`
 
-**Na tela:** No "A bolsa organiza a negociação de ativos", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Um índice acompanha uma carteira definida por metodologia", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Fundos imobiliários investem em ativos ligados ao setor imobiliário", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Nenhum desses nomes assegura renda mensal fixa ou lucro", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Organize os cartões", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Onde se negocia e o que se mede", separe a bolsa do índice e apresente uma carteira fictícia de dois ativos para estudar pesos. No "Sessenta por cento da carteira sobem dez por cento", mostre as duas contribuições opostas e altere a distribuição inicial sem mudar as taxas. No "Os instrumentos têm funções distintas", associe cada sigla ao tipo de instrumento e diferencie o certificado das cotas de fundos.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A bolsa organiza a negociação de ativos. No Brasil, a B3 reúne estruturas que se formaram por integrações institucionais. Bovespa e BM&F se uniram em dois mil e oito; a integração com a Cetip originou a B3 em dois mil e dezessete. O Ibovespa é um índice de referência do mercado de ações, não uma instituição nem uma garantia de desempenho de cada empresa.
+[curious] Onde se negocia e o que se mede? A B3 organiza negociações de ativos no Brasil. Sua história inclui a Bovespa e a bolsa de mercadorias e futuros. O Ibovespa mede uma carteira teórica segundo regras próprias.
 
-[engaging, conversational voice] Um índice acompanha uma carteira definida por metodologia. Ele não é uma média simples de todas as empresas do país. Um ETF é um fundo de índice: busca acompanhar uma referência. Existem ETFs ligados a ações e também a índices de renda fixa. É preciso ler o que está dentro, não concluir a categoria apenas pela forma de negociação.
+[engaging, conversational voice] Sessenta por cento da carteira sobem dez por cento. A contribuição é de seis pontos percentuais. Os outros quarenta por cento caem quinze por cento, retirando seis pontos. No conjunto, há estabilidade. E se os pesos mudarem?
 
-[engaging, conversational voice] Fundos imobiliários investem em ativos ligados ao setor imobiliário. Fiagros se ligam às cadeias do agronegócio. BDRs são certificados negociados no Brasil que representam ativos do exterior. As características e riscos dependem do produto representado.
-
-[engaging, conversational voice] Nenhum desses nomes assegura renda mensal fixa ou lucro. Quando uma questão simplifica a categoria, identifique qual exemplo ela descreve. Para entender, faça duas perguntas: o que estou adquirindo e de que ativos depende o resultado? Nome, emissor, referência e ambiente de negociação são informações diferentes.
-
-[engaging, conversational voice] Organize os cartões. Separe quatro cartões: imóvel, agronegócio, carteira que segue índice e ativo do exterior representado no Brasil. Relacione FII, Fiagro, ETF e BDR. Depois acrescente B3 como ambiente institucional e Ibovespa como índice. Não confunda o lugar da negociação com o investimento.
+[engaging, conversational voice] Os instrumentos têm funções distintas. Um ETF pode acompanhar um índice. Um FII investe no setor imobiliário e um Fiagro se relaciona às cadeias do agronegócio. Um BDR é um certificado representativo de valores mobiliários emitidos no exterior.
 ```

@@ -9,6 +9,7 @@ import {
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { createStudioRuntimeRegistry } from '../../../runtime/registry'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../../studio/config'
 import { StudioRuntimeEnvironmentProvider } from '../../../studio/runtime-environment'
 import { fakeUseStore } from '../../../testing/fakeIdbStore'
 
@@ -381,6 +382,85 @@ describe('PintaImportDialog', () => {
     expect(screen.getAllByRole('button', { name: 'Adicionar ao projeto' })).toHaveLength(1)
   })
 
+  it('um fundo do Pinta entra marcado como fundo (background); um sprite, não (16/12/2026)', async () => {
+    const adapter = fakeAdapter()
+    await openDialog(adapter)
+    // Um de cada vez: enquanto um chega, os outros botões esperam.
+    for (const count of [1, 2]) {
+      const [add] = await screen.findAllByRole('button', { name: 'Adicionar ao projeto' })
+      if (!add) throw new Error('botão esperado')
+      fireEvent.click(add)
+      await waitFor(() => {
+        expect(useProjectStore.getState().project?.assets?.length).toBe(count)
+      })
+    }
+    const assets = useProjectStore.getState().project?.assets ?? []
+    expect(assets.find((asset) => asset.name === 'ceu-azul')?.background).toBe(true)
+    expect(assets.find((asset) => asset.name === 'dragao-pintado')?.background).toBeUndefined()
+  })
+
+  it('o + dos Cenários: só os fundos, "Usar como cenário" traz marcado e fecha as duas janelas', async () => {
+    const adapter = fakeAdapter()
+    let panelClosed = 0
+    let handled = 0
+    render(
+      <StudioPintaLibraryProvider value={adapter}>
+        <AssetsPanel
+          open
+          onClose={() => {
+            panelClosed++
+          }}
+          libraryImportPending="pinta-cenario"
+          onLibraryImportHandled={() => {
+            handled++
+          }}
+        />
+      </StudioPintaLibraryProvider>,
+    )
+    expect(await screen.findByText('Trazer um cenário do Pinta')).toBeTruthy()
+    expect(handled).toBe(1)
+    await screen.findByText('ceu-azul')
+    expect(screen.queryByText('dragao-pintado')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Usar como cenário' }))
+    await waitFor(() => {
+      expect(panelClosed).toBe(1)
+    })
+    expect(adapter.importCalls).toEqual(['d2'])
+    const assets = useProjectStore.getState().project?.assets ?? []
+    expect(assets).toHaveLength(1)
+    expect(assets[0]).toMatchObject({ name: 'ceu-azul', background: true, libId: 'personal:d2' })
+    expect(screen.queryByText('Trazer um cenário do Pinta')).toBeNull()
+  })
+
+  it('o + dos Cenários com o desenho já no projeto só põe a marca de fundo, sem trazer de novo', async () => {
+    const project = createEmptyProject('p1', 'Meu Jogo')
+    project.assets = [
+      {
+        id: 'a2',
+        name: 'ceu-azul',
+        kind: 'image',
+        dataUrl: PNG,
+        source: 'library',
+        libId: 'personal:d2',
+      },
+    ]
+    useProjectStore.setState({ project, isDirty: false, saveError: null })
+    const adapter = fakeAdapter()
+    let closed = 0
+    render(
+      <StudioPintaLibraryProvider value={adapter}>
+        <PintaImportDialog purpose="cenario" onClose={() => closed++} />
+      </StudioPintaLibraryProvider>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Usar como cenário' }))
+    await waitFor(() => {
+      expect(closed).toBe(1)
+    })
+    expect(adapter.importCalls).toEqual([])
+    const [asset] = useProjectStore.getState().project?.assets ?? []
+    expect(asset).toMatchObject({ id: 'a2', name: 'ceu-azul', background: true })
+  })
+
   it('já no projeto ao abrir: SÓ o selinho, sem botão de adicionar naquele card', async () => {
     const project = createEmptyProject('p1', 'Meu Jogo')
     project.assets = [
@@ -438,6 +518,33 @@ describe('PintaImportDialog', () => {
         'Não consegui abrir a sua galeria do Pinta agora.',
       )
     })
+    fail = false
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => {
+      expect(screen.getByText('dragao-pintado')).toBeTruthy()
+    })
+  })
+  it('Faísca: a lista que não veio vira o cartão grande, com "Tentar de novo" e "Voltar ao jogo"', async () => {
+    let fail = true
+    const adapter = fakeAdapter({
+      list: async () => {
+        if (fail) throw new Error('offline')
+        return DRAWINGS
+      },
+    })
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca: true }}>
+        <StudioPintaLibraryProvider value={adapter}>
+          <AssetsPanel open onClose={() => {}} />
+        </StudioPintaLibraryProvider>
+      </StudioConfigProvider>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: /Trazer do Pinta/ }))
+    await waitFor(() => {
+      expect(screen.getByRole('alert').textContent).toContain('Seus desenhos não vieram agora')
+    })
+    expect(screen.getByRole('alert').textContent).toContain('Seu jogo continua aqui.')
+    expect(screen.queryByRole('button', { name: 'Voltar ao jogo' }) !== null).toBe(true)
     fail = false
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() => {

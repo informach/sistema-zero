@@ -13,40 +13,245 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 29-inteiros-racionais.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "10.0"
-              },
-              {
-                "id": "b",
-                "label": "6.0"
-              },
-              {
-                "id": "c",
-                "label": "7.0"
-              },
-              {
-                "id": "d",
-                "label": "8.0"
-              },
-              {
-                "id": "e",
-                "label": "9.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: somando as equações, duas vezes o maior é 12; o maior é 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 11; o maior tem o pedaço 1 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 11,
+                  "diferenca": 1,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 11, diferença 1: os dois números são quase iguais?",
+                    "opcoes": ["Quase iguais", "Bem diferentes"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Com soma e diferença inteiras, os dois números são inteiros.",
+                    "casos": [
+                      "soma 10, diferença 1",
+                      "soma 11, diferença 1",
+                      "soma 12, diferença 0"
+                    ],
+                    "pergunta": "Quando os dois números saem inteiros?",
+                    "condicoes": [
+                      "Quando a soma é maior que a diferença.",
+                      "Quando a diferença é 1.",
+                      "Quando soma e diferença são as duas pares ou as duas ímpares."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 6,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Tire o pedaço: 11 menos 1, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: 11 menos o pedaço."
+                    },
+                    {
+                      "certo": 5,
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é o menor. O maior tem o pedaço 1 a mais."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "1 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 5,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 1,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "10 − 1 = 9, e 9 ÷ 2 = 4,5: os números são 5,5 e 4,5. A afirmação cai!",
+                      "11 − 1 = 10, e 10 ÷ 2 = 5: os números são 6 e 5. Este caso só confirma.",
+                      "Diferença 0: os dois são 6. Este caso também só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "10 é maior que 1, e mesmo assim saem 5,5 e 4,5.",
+                      "Soma 10 e diferença 1 dá 5,5 e 4,5: não são inteiros.",
+                      "Isso! O maior é 6: 6 + 5 = 11 e 6 − 5 = 1."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 14 e a diferença é 4. Tire o pedaço e descubra o maior.",
+                "hints": ["Tire o pedaço, reparta o resto e junte o pedaço ao maior."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 14,
+                  "diferenca": 4,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Soma 14, diferença 4. O maior passa de 7?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Metade da soma é sempre o maior dos dois números.",
+                    "casos": [
+                      "soma 8, diferença 0",
+                      "soma 14, diferença 4",
+                      "soma 14, sem a diferença"
+                    ],
+                    "pergunta": "Quando metade da soma é mesmo o maior?",
+                    "condicoes": [
+                      "Quando a diferença é 0.",
+                      "Quando a soma é par.",
+                      "Quando a soma passa de 10."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 9,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a metade da soma; o maior tem 4 a mais que o menor."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 são as duas barras iguais juntas."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é o menor."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "14 é a soma dos dois."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a diferença, o pedaço."
+                        }
+                      ],
+                      "outro": "Reparta as barras iguais e junte o pedaço ao maior."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 5,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Metade de 8 é 4, e os dois são 4. Este caso só confirma.",
+                      "Metade de 14 é 7, mas o maior é 9: 9 + 5 = 14 e 9 − 5 = 4. A afirmação cai!",
+                      "Sem a diferença, o maior pode ser 8, 10, 13… Nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "O maior é 9: 9 + 5 = 14 e 9 − 5 = 4.",
+                      "14 é par, e metade dá 7; o maior é 9.",
+                      "14 passa de 10, e metade dá 7; o maior é 9."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +285,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

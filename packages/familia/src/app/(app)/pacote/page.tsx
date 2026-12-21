@@ -1,15 +1,18 @@
+import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { PackageLockView } from '@/components/familia/package/package-lock-view'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { assinarHref, cursoHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   courseBackLink,
   creditCourseNames,
   creditLine,
   muralOpen,
+  otherAdultFirstName,
   type PackageLockOrigin,
+  packageLockHref,
   readPackageLockOrigin,
 } from '@/lib/package-lock'
 import { CREATIVE_TOOLS, toolLockReason } from '@/lib/tool-lock'
@@ -25,6 +28,19 @@ import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Pacote da família' }
+
+/**
+ * Os adultos da família, pela leitura de Compras (`/payments/my/family-subscriptions`), em melhor
+ * esforço: só dão o nome do outro adulto ao texto. Qualquer falha, até síncrona, vira `null` e a
+ * página segue com "o outro adulto da casa".
+ */
+async function readFamilyAdults() {
+  try {
+    return await shell.payments.listFamilySubscriptions()
+  } catch {
+    return null
+  }
+}
 
 function titleFor(origin: PackageLockOrigin): string {
   if (origin.kind === 'course') return 'Este curso faz parte do pacote da família'
@@ -48,7 +64,7 @@ export default async function PackageLockPage({
   searchParams: Promise<{ curso?: string; ferramenta?: string; de?: string }>
 }) {
   const origin = readPackageLockOrigin(await searchParams)
-  const [catalog, parentCatalog, mine, credits, mural, tools] = await Promise.all([
+  const [catalog, parentCatalog, mine, credits, mural, tools, adults] = await Promise.all([
     origin.kind === 'course' ? listCatalog().catch(() => null) : null,
     // O curso para pais (catálogo Kids, `learner: parents`) também leva ao pacote.
     origin.kind === 'course' ? listParentCatalog().catch(() => null) : null,
@@ -56,6 +72,8 @@ export default async function PackageLockPage({
     readOwnCourseCredits(),
     shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
     origin.kind === 'tool' ? getCreativeToolsState() : null,
+    // "para você e para Rafael": o outro adulto, só no texto do cadeado de um curso.
+    origin.kind === 'course' ? readFamilyAdults() : null,
   ])
 
   const findIn = (read: typeof catalog) =>
@@ -74,11 +92,16 @@ export default async function PackageLockPage({
   const parentCourse = adultCourse ? null : findIn(parentCatalog)
   const course = adultCourse ?? parentCourse
   if (course?.hasAccess) redirect(`/cursos/${encodeURIComponent(course.courseSlug)}`)
-  // O curso para pais tem compra própria, pela oferta de venda dele (produto do Kids, #32). Sem
-  // oferta à venda agora, só o pacote: nunca preço inventado.
-  const parentOffer = parentCourse?.salesOfferRef
-    ? await getSaleOfferReadonly(parentCourse.salesOfferRef, 'kids').catch(() => null)
+  // O curso à venda sozinho, pela oferta de venda dele: o curso para pais (produto do Kids, #32)
+  // e, desde o lote 6 da Mesa da família, o curso do adulto. Sem oferta à venda agora, só o
+  // pacote: nunca preço inventado.
+  const school = parentCourse && course ? parentSchoolCourse(course.courseSlug) : null
+  // O checkout só aceita a referência vinculada no cadastro publicado do curso.
+  const saleRef = course?.salesOfferRef
+  const resolved = saleRef
+    ? await getSaleOfferReadonly(saleRef, parentCourse ? 'kids' : 'adult').catch(() => null)
     : null
+  const saleOffer = school && resolved?.product.sku !== school.slug ? null : resolved
   if (
     origin.kind === 'tool' &&
     tools?.kind === 'ready' &&
@@ -88,26 +111,42 @@ export default async function PackageLockPage({
   if (origin.kind === 'mural' && muralOpen(mural)) redirect(FAMILIA_ROUTES.mural)
 
   const myCourses = mine?.status === 200 ? studyCoursesOf(mine.body) : null
-  const back = courseBackLink(myCourses)
+  // "Voltar ao curso" (prancha `Pacote`): quem chegou pelo cadeado de um curso volta a ele.
+  const back =
+    origin.kind === 'course' && course
+      ? { href: cursoHref(course.courseSlug), label: 'Voltar ao curso' }
+      : courseBackLink(myCourses)
   const ownsCourse = (myCourses ?? []).some((entry) => entry.accessReason === 'direct-purchase')
 
   return (
     <PackageLockView
       title={titleFor(origin)}
       courseTitle={course?.title ?? null}
-      courseSalesUrl={course?.salesPageUrl ?? null}
-      courseOffer={
-        parentCourse && parentOffer?.pricingMode === 'one_time'
+      course={
+        course
           ? {
-              offer: parentOffer,
-              courseSlug: parentCourse.courseSlug,
-              coverImageUrl: parentCourse.coverImageUrl ?? null,
+              lessonsCount: course.lessonsCount ?? null,
+              presenterName: course.presenterName ?? null,
+              coverImageUrl: course.coverImageUrl ?? null,
             }
           : null
       }
+      courseSalesUrl={course?.salesPageUrl ?? null}
+      courseOffer={
+        course && saleOffer?.pricingMode === 'one_time'
+          ? {
+              offer: saleOffer,
+              courseSlug: course.courseSlug,
+              coverImageUrl: course.coverImageUrl ?? null,
+              creditoNoPacote: !parentCourse,
+            }
+          : null
+      }
+      assinarHref={assinarHref(packageLockHref(origin))}
       credit={creditLine(creditCourseNames(credits, new Date()))}
       back={back}
       muralShortcut={ownsCourse && muralOpen(mural) && origin.kind !== 'mural'}
+      outroAdulto={otherAdultFirstName(adults)}
     />
   )
 }

@@ -13,40 +13,70 @@
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 06-caminho.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma peça começa no lugar 1 de uma fila. Avança 5 espaços. Em que lugar chega?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "7.0"
-              },
-              {
-                "id": "b",
-                "label": "8.0"
-              },
-              {
-                "id": "c",
-                "label": "9.0"
-              },
-              {
-                "id": "d",
-                "label": "10.0"
-              },
-              {
-                "id": "e",
-                "label": "6.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: este é o começo, ainda não dei nenhum passo. Avancei dois espaços e cheguei ao terceiro lugar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance dois espaços: leve a Debinha até onde ela chega.",
+                "hints": [
+                  "A Debinha está no começo. Pule uma pedra de cada vez: um passo, dois passos.",
+                  "A pedra do começo não é passo."
+                ],
+                "config": {
+                  "mechanic": "aula_passos",
+                  "momento": 1,
+                  "pedras": 6,
+                  "inicio": 0,
+                  "passos": 2
+                },
+                "solution": {
+                  "mechanic": "aula_passos",
+                  "chegada": 2,
+                  "explanation": "Isso! Dois passos: ela chegou na terceira pedra."
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "A partida é o lugar 1; depois de 5 movimentos, chega a 6."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a pedra do começo não conta. Cada pulo para a pedra vizinha é um passo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance cinco espaços: leve a Debinha até onde ela chega.",
+                "hints": [
+                  "Comece a contar no primeiro pulo, não na pedra do começo.",
+                  "Cada pulo para a pedra vizinha é um passo."
+                ],
+                "config": {
+                  "mechanic": "aula_passos",
+                  "momento": 2,
+                  "pedras": 7,
+                  "inicio": 0,
+                  "passos": 5
+                },
+                "solution": {
+                  "mechanic": "aula_passos",
+                  "chegada": 5,
+                  "explanation": "Cinco passos! A pedra do começo não conta. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +110,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

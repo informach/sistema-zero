@@ -1,0 +1,332 @@
+{
+  "key": "olitef-realizador-simulado-autoral",
+  "publicName": "Simulado de educação financeira",
+  "internalLevel": "Percurso adulto",
+  "ageBand": "realizador",
+  "state": "autoria-local-nao-publicada",
+  "version": 3,
+  "durationMinutes": 100,
+  "questions": [
+    {
+      "prompt": "Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
+      "options": [
+        "Contar como recebido todo orçamento enviado a clientes.",
+        "Comprar tudo parcelado para neutralizar a variação.",
+        "Assumir que o melhor mês vai se repetir.",
+        "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
+        "Somar o limite do cartão à renda mensal."
+      ],
+      "correctAnswer": "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
+      "explanation": "Separar dinheiro recebido de valores esperados ajuda a ajustar compromissos quando a renda oscila.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q01",
+      "family": "avaliacao-reservada-realizador-v3-1",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias. Como registrar o valor no controle de caixa de hoje?",
+      "options": [
+        "Como limite de crédito sem juros.",
+        "Como desconto sobre os impostos já pagos.",
+        "Como despesa fixa do mês.",
+        "Como valor a receber, separado do saldo disponível.",
+        "Como dinheiro já recebido e pronto para gastar."
+      ],
+      "correctAnswer": "Como valor a receber, separado do saldo disponível.",
+      "explanation": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q02",
+      "family": "avaliacao-reservada-realizador-v3-2",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?",
+      "options": ["R$ 230,00", "R$ 570,00", "R$ 800,00", "R$ 685,00", "R$ 115,00"],
+      "correctAnswer": "R$ 570,00",
+      "explanation": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q03",
+      "family": "avaliacao-reservada-realizador-v3-3",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?",
+      "options": ["6%", "10%", "28%", "8%", "5%"],
+      "correctAnswer": "5%",
+      "explanation": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q04",
+      "family": "avaliacao-reservada-realizador-v3-4",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?",
+      "options": ["16%", "25%", "20%", "10%", "40%"],
+      "correctAnswer": "20%",
+      "explanation": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q05",
+      "family": "avaliacao-reservada-realizador-v3-5",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?",
+      "options": ["R$ 96,00", "R$ 880,00", "R$ 960,00", "R$ 816,00", "R$ 896,00"],
+      "correctAnswer": "R$ 896,00",
+      "explanation": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q06",
+      "family": "avaliacao-reservada-realizador-v3-6",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?",
+      "options": ["R$ 124,00", "R$ 120,00", "R$ 80,00", "R$ 40,00", "R$ 924,00"],
+      "correctAnswer": "R$ 124,00",
+      "explanation": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q07",
+      "family": "avaliacao-reservada-realizador-v3-7",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma pessoa recebe R$ 3.200 líquidos no mês. Aluguel e contas somam R$ 1.460, comida e transporte somam R$ 920 e a reserva planejada é de R$ 400. Quanto fica livre depois das três separações?",
+      "options": ["R$ 1.740,00", "R$ 820,00", "R$ 420,00", "R$ 1.340,00", "R$ 400,00"],
+      "correctAnswer": "R$ 420,00",
+      "explanation": "Some 1.460 + 920 + 400 = 2.780. Subtraia do rendimento de 3.200 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q08",
+      "family": "avaliacao-reservada-realizador-v3-8",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 360 e duas parcelas de R$ 350. Quanto a mais custa parcelar, considerando só esses pagamentos?",
+      "options": ["R$ 700,00", "R$ 70,00", "R$ 10,00", "R$ 360,00", "R$ 60,00"],
+      "correctAnswer": "R$ 70,00",
+      "explanation": "O parcelamento soma 360 + 350 + 350 = 1.060 reais. A diferença é de 70 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q09",
+      "family": "avaliacao-reservada-realizador-v3-9",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?",
+      "options": ["R$ 800,00", "R$ 200,00", "R$ 1.000,00", "R$ 1.200,00", "R$ 600,00"],
+      "correctAnswer": "R$ 800,00",
+      "explanation": "Divida R$ 1.000,00 pelo fator correspondente a 100% + 25%.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q10",
+      "family": "avaliacao-reservada-realizador-v3-10",
+      "reservedForAssessment": true,
+      "macro": "MA01",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal. Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?",
+      "options": [
+        "No maior saldo aplicado.",
+        "Só no saldo de prazo maior que um ano.",
+        "No menor saldo aplicado.",
+        "Só no saldo que superar o CDI.",
+        "Nos dois na mesma proporção."
+      ],
+      "correctAnswer": "No menor saldo aplicado.",
+      "explanation": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q11",
+      "family": "avaliacao-reservada-realizador-v3-11",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
+      "options": [
+        "Se o anúncio menciona “reserva” em alguma parte.",
+        "Se o nome da segunda aplicação parece mais seguro.",
+        "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
+        "Se a aplicação cobra uma taxa mensal.",
+        "Se o investimento de seis meses é anunciado com taxa maior."
+      ],
+      "correctAnswer": "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
+      "explanation": "O recurso precisa estar disponível quando a despesa vence. A data de resgate é uma condição diferente da taxa.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q12",
+      "family": "avaliacao-reservada-realizador-v3-12",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa. Qual cenário afeta as duas fontes ao mesmo tempo?",
+      "options": [
+        "Uma troca de banco para receber o salário.",
+        "Uma crise na empresa que reduza empregos e o valor das ações.",
+        "A atualização do aplicativo da corretora.",
+        "Uma mudança na data de emissão do extrato.",
+        "O desdobramento das ações sem mudança de valor total."
+      ],
+      "correctAnswer": "Uma crise na empresa que reduza empregos e o valor das ações.",
+      "explanation": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q13",
+      "family": "avaliacao-reservada-realizador-v3-13",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Um CDB do mesmo emissor foi comprado por duas corretoras. Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?",
+      "options": [
+        "Os créditos do mesmo emissor continuam somados para esse limite.",
+        "A segunda corretora cria um segundo limite para o emissor.",
+        "Toda a cobertura é perdida por haver duas compras.",
+        "O limite passa a ser definido pelo prazo dos títulos.",
+        "Apenas a compra de maior valor é considerada."
+      ],
+      "correctAnswer": "Os créditos do mesmo emissor continuam somados para esse limite.",
+      "explanation": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q14",
+      "family": "avaliacao-reservada-realizador-v3-14",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Um título prefixado paga um único valor fixo daqui a três anos. Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?",
+      "options": [
+        "Cai para oferecer ao novo comprador uma taxa maior.",
+        "Fica igual ao valor a receber no vencimento.",
+        "Sobe na mesma proporção da taxa.",
+        "Passa a acompanhar diariamente a inflação.",
+        "Dobra porque o prazo é superior a um ano."
+      ],
+      "correctAnswer": "Cai para oferecer ao novo comprador uma taxa maior.",
+      "explanation": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q15",
+      "family": "avaliacao-reservada-realizador-v3-15",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero. O que o fluxo por data revela?",
+      "options": [
+        "Um crédito já disponível no dia 5.",
+        "Um saldo positivo em todos os dias do mês.",
+        "Uma perda anual inevitável.",
+        "Uma falta de caixa antes da entrada do dia 20.",
+        "Uma redução automática do aluguel."
+      ],
+      "correctAnswer": "Uma falta de caixa antes da entrada do dia 20.",
+      "explanation": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q16",
+      "family": "avaliacao-reservada-realizador-v3-16",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "médio",
+      "points": 4
+    },
+    {
+      "prompt": "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento. Quanto desse ganho ficou com a pessoa?",
+      "options": ["R$ 360,00", "R$ 300,00", "R$ 60,00", "R$ 280,00", "R$ 240,00"],
+      "correctAnswer": "R$ 240,00",
+      "explanation": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q17",
+      "family": "avaliacao-reservada-realizador-v3-17",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000. Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?",
+      "options": [
+        "Um ganho de R$ 940.",
+        "Uma perda de R$ 940.",
+        "Resultado zero por ser renda fixa.",
+        "Um ganho de R$ 60.",
+        "Uma perda de R$ 60."
+      ],
+      "correctAnswer": "Uma perda de R$ 60.",
+      "explanation": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q18",
+      "family": "avaliacao-reservada-realizador-v3-18",
+      "reservedForAssessment": true,
+      "macro": "MA02",
+      "targetDifficulty": "difícil",
+      "points": 5
+    },
+    {
+      "prompt": "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual. Sem outros movimentos, quanto a carteira perde em percentual?",
+      "options": ["10%", "20%", "50%", "5%", "0%"],
+      "correctAnswer": "5%",
+      "explanation": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q19",
+      "family": "avaliacao-reservada-realizador-v3-19",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    },
+    {
+      "prompt": "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado total por ação?",
+      "options": [
+        "Perda de R$ 5.",
+        "Ganho de R$ 1.",
+        "Perda de R$ 2.",
+        "Ganho de R$ 3.",
+        "Resultado zero."
+      ],
+      "correctAnswer": "Ganho de R$ 1.",
+      "explanation": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+      "responseType": "choice",
+      "key": "olitef-realizador-simulado-autoral-v3-q20",
+      "family": "avaliacao-reservada-realizador-v3-20",
+      "reservedForAssessment": true,
+      "macro": "MA03",
+      "targetDifficulty": "fácil",
+      "points": 3
+    }
+  ],
+  "maximumPoints": 74
+}

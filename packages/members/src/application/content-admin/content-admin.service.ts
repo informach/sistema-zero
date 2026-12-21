@@ -6,12 +6,17 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import { type CourseModality, LIVE_COHORT_ELIGIBLE_KEY } from '@sistemazero/core/course/modality'
+import {
+  coursePresenterNameIssue,
+  isCoursePresenterPhotoUrl,
+} from '@sistemazero/core/course/presenter'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   artSlotCourseIssues,
   conhecaBlockIssue,
   isInteractiveBlock,
   isPdfAttachment,
+  lessonBriefIssue,
   moldaLessonBlockIssue,
   newArtSlotCourseIssues,
   pensaLessonBlockIssue,
@@ -29,6 +34,7 @@ import {
   type SceneId,
   sceneUnknownSetupGoals,
 } from '@sistemazero/core/learning/scene'
+import { isFaiscaGameActivityCompleta } from '@sistemazero/core/learning/servidor'
 import { isStudioProTemplateId, STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
@@ -213,6 +219,7 @@ export class CourseAdminService {
     assertParentsCourse(normalized)
     assertPrimeirosPassosIn2d(normalized)
     assertWorkloadHours(normalized.workloadHours)
+    assertCoursePresenter(normalized)
     const refusal = normalized.distribution
       ? distributionChoiceRefusal(normalized, normalized.distribution)
       : null
@@ -267,6 +274,8 @@ export class CourseAdminService {
       modality,
       learner,
       distribution,
+      presenterName,
+      presenterPhotoUrl,
       version: _version,
       ...rest
     } = fields
@@ -340,6 +349,10 @@ export class CourseAdminService {
       modality: nextModality,
       // `learner` AUSENTE preserva o atual (régua do audience).
       learner: nextLearner,
+      // Quem apresenta: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      presenterName: presenterName === undefined ? (existing.presenterName ?? null) : presenterName,
+      presenterPhotoUrl:
+        presenterPhotoUrl === undefined ? (existing.presenterPhotoUrl ?? null) : presenterPhotoUrl,
       metadata: withCourseMetadata(existing.metadata, {
         salesPageUrl,
         salesOfferRef,
@@ -353,6 +366,7 @@ export class CourseAdminService {
     assertParentsCourse(merged)
     assertPrimeirosPassosIn2d(merged)
     assertWorkloadHours(merged.workloadHours)
+    assertCoursePresenter(merged)
     // A escolha nova, a Jornada compartilhada e o Escola continuam conferidos depois de trocar o
     // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
     // regra do banco da J4).
@@ -384,6 +398,19 @@ export class CourseAdminService {
 }
 
 /** Carga horária do certificado: horas inteiras de 1 a 200 (padrão e mínimo 1). */
+/** Quem apresenta (Mesa da família, lote 4): nome até 80 e foto com a régua da capa. */
+function assertCoursePresenter(course: {
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
+}): void {
+  const issue = coursePresenterNameIssue(course.presenterName)
+  if (issue) throw new InvalidContentCommandError(issue)
+  if (course.presenterPhotoUrl && !isCoursePresenterPhotoUrl(course.presenterPhotoUrl))
+    throw new InvalidContentCommandError(
+      'A foto de quem apresenta precisa ser um endereço de imagem começando com https://.',
+    )
+}
+
 function assertWorkloadHours(hours: number): void {
   if (!isWorkloadHours(hours))
     throw new InvalidContentCommandError(
@@ -693,10 +720,20 @@ export function assertBlockCoherent(
       throw new InvalidContentCommandError(
         `Este caso cita ${semNaCena.length === 1 ? 'um objetivo que não existe' : 'objetivos que não existem'} nesta cena: ${semNaCena.join(', ')}. Confira se a cena certa está escolhida e tire do caso.`,
       )
+    const atividade = (content as { activity?: { type?: unknown } }).activity
+    if (atividade?.type === 'faisca-game') throw new InvalidContentCommandError(FAISCA_INVALIDO)
     throw new InvalidContentCommandError(
       'Configure a atividade e sua verificação. Experimentos e HTML essenciais precisam de uma pergunta de verificação.',
     )
   }
+  // A forma passou acima; a régua completa do motor (config e solução de cada rodada) só existe no
+  // servidor, e roda aqui antes de publicar.
+  if (
+    content.kind === 'interactive' &&
+    content.activity.type === 'faisca-game' &&
+    !isFaiscaGameActivityCompleta(content.activity)
+  )
+    throw new InvalidContentCommandError(FAISCA_INVALIDO)
   // ⚠⚠ A voz do Zappy do BALÃO passa pela MESMA régua da cena (`isSceneVozes`): chave normalizada,
   // endereço `https://` ou do próprio site, teto de entradas. Na cena quem cobra é o
   // `isInteractiveBlock` acima; aqui o `dialogue` não tem guard de core, e sem esta linha o DTO
@@ -711,6 +748,12 @@ export function assertBlockCoherent(
     throw new InvalidContentCommandError(
       'Experimentos não podem continuar uma cadeia ou publicar no Mural.',
     )
+  // A Proposta da parte (Visionário, 18/12/2026): a régua do core. O Molda passa pela mesma
+  // função dentro do `moldaLessonBlockIssue`.
+  if (content.kind === 'pinta') {
+    const issue = lessonBriefIssue(content.brief)
+    if (issue) throw new InvalidContentCommandError(issue)
+  }
   // Vaga de arte (29/10/2026). O Pinta que a preenche precisa de uma ENTREGA do próprio desenho:
   // a galeria entrega criações de fora da aula e o experimento não entrega nada.
   if (content.kind === 'pinta' && content.artSlot !== undefined) {
@@ -1220,3 +1263,6 @@ export class AttachmentAdminService {
 }
 
 import { isGalleryDeliveryConfig } from '@sistemazero/core/learning'
+
+const FAISCA_INVALIDO =
+  'Confira o jogo da Faísca: cada momento precisa de uma rodada válida, com a solução, e o bloco não leva pergunta anexa.'

@@ -1,21 +1,13 @@
-[curious] A palavra poupança pode aparecer em dois sentidos. Poupar é guardar parte dos recursos para depois. Caderneta de poupança é um produto financeiro com regras específicas. É possível poupar usando outros produtos e é possível ter uma conta sem manter um plano de poupança.
+[curious] Guardar é uma ação. A caderneta de poupança é um produto que tem regras de remuneração. Para pessoa física, o aniversário mensal de cada depósito ajuda a entender por que dois valores na mesma conta recebem créditos em datas diferentes.
 
-[engaging, conversational voice] Para depósitos sujeitos à regra nova, a remuneração combina TR e uma parcela adicional. Se a meta Selic supera oito vírgula cinco por cento ao ano, a parcela adicional é meio por cento ao mês. Se a meta é igual ou inferior ao limite, a parcela adicional corresponde a setenta por cento da meta anual, mensalizada.
+[engaging, conversational voice] Nos depósitos novos, a regra soma a taxa referencial a uma parcela adicional. Acima de oito e meio por cento ao ano de meta Selic, a parcela é meio por cento ao mês. Até esse limite, corresponde a setenta por cento da meta anual, mensalizada.
 
-[engaging, conversational voice] Para pessoas físicas, o crédito do rendimento ocorre na data de aniversário, sobre o menor saldo do período. Retirar antes pode impedir o rendimento daquele ciclo sobre o valor retirado. Liquidez e momento do rendimento são coisas diferentes. Depósitos antigos podem seguir regra anterior.
-
-[engaging, conversational voice] Não vamos comparar produtos apenas pela fama ou por uma taxa solta. Precisamos do mesmo prazo, das condições de acesso e dos custos. Uma alternativa render diariamente não basta para demonstrar que sempre terá o maior resultado líquido em qualquer situação. Nas questões, identifique qual regra e qual cenário foram informados.
-
-[engaging, conversational voice] Veja o que muda com a data. Um depósito é retirado antes do aniversário de rendimento. Perguntamos duas coisas: foi possível retirar? Houve rendimento desse ciclo sobre o valor retirado? Uma resposta positiva à primeira não determina a segunda. A linha do tempo deixa o intervalo visível.
+[engaging, conversational voice] Use taxa referencial zero e meio por cento ao mês. Quinhentos reais rendem dois reais e cinquenta centavos no primeiro aniversário. Ao consultar no dia doze, qual depósito ainda está no meio do ciclo?
 
 [long pause]
 
-[curious] No título público federal, o credor empresta ao Tesouro Nacional. Tesouro Direto é o programa de acesso de pessoas físicas a esses títulos. Não é uma empresa que vende participação societária ao investidor.
+[curious] O Tesouro Nacional emite títulos públicos federais. O Tesouro Direto é uma via de acesso para pessoas físicas. Há títulos prefixados, ligados à Selic ou ao IPCA. O preço para vender antes do vencimento pode variar.
 
-[engaging, conversational voice] Tesouro Selic acompanha uma referência ligada à Selic. Tesouro Prefixado tem taxa definida na contratação. Tesouro IPCA mais combina inflação e taxa real. Em títulos vendidos antes do vencimento, o preço pode variar, inclusive em renda fixa. A maior previsibilidade da regra não elimina essa possibilidade.
+[engaging, conversational voice] Alguns títulos têm fases distintas. Depois de acumular, o Educa+ paga renda mensal por cinco anos e o RendA+ por vinte. Estamos falando de sessenta e duzentos e quarenta pagamentos. O último mês é parte importante da escolha.
 
-[engaging, conversational voice] Tesouro Educa mais e Tesouro Renda mais organizam uma fase de acumulação e outra de pagamentos mensais. No desenho desses produtos, Educa mais paga durante cinco anos; Renda mais, durante vinte. Esses pagamentos envolvem devolução do investimento e rendimentos; não são juros perpétuos. O nome educação não garante vaga numa faculdade nem obriga o uso do dinheiro numa instituição específica.
-
-[engaging, conversational voice] O caderno de dois mil e vinte e seis também inclui Tesouro Reserva. A fonte oficial consultada o apresenta com remuneração de cem por cento da Selic e operações praticamente contínuas, sujeitas a condições e janelas de manutenção. Não devemos atribuir suas condições automaticamente ao Tesouro Selic ou aos demais títulos. Para cada objetivo, leia regra, prazo, fluxo e disponibilidade.
-
-[engaging, conversational voice] Compare os objetivos. Uma personagem quer renda futura por um período ligado aos estudos; outra procura renda complementar por vinte anos. Educa+ e RendA+ aparecem como desenhos diferentes de fluxo. Os títulos não garantem ingresso na faculdade nem renda eterna. O objetivo e as datas precisam ser conhecidos.
+[engaging, conversational voice] Considere valores em reais de hoje. Oitocentos reais por sessenta meses somam quarenta e oito mil. Que renda mensal durante vinte anos igualaria essa soma? Compare depois quais meses ficam cobertos e o que falta saber para calcular o valor presente.

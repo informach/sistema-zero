@@ -1,5 +1,76 @@
 # CLAUDE.md — @sistemazero/payments
 
+## A cobrança da família (16/12/2026, Mesa da família, lote 6)
+
+Qualquer adulto CONFIRMADO e ATUAL vê a assinatura do pacote e o histórico e pausa ou cancela a
+RENOVAÇÃO; trocar o cartão e cobrança nova seguem só com quem paga (`manage_billing`). A família
+vem SEMPRE do Auth (`billing_view_scope`, cliente `infrastructure/gateways/family-billing.client.ts`
+pela borda, HMAC `payments`), nunca do corpo nem da query. Serviço:
+`application/family-billing/family-billing.service.ts`; domínio `domain/family-billing/`.
+- **Rotas** (antes do `/:id`; sessão própria do adulto: perfil, suporte, desktop e Kids = 403;
+  `x-auth-user-id` uuid): `GET /payments/my/family-subscriptions` → `{items (MySubscriptionView +
+  payerFirstName, isMine, canManageCard), adults[{firstName, isYou}], principalFirstName,
+  callerCanManageBilling}`; `POST …/:id/pause` `{reminderDays: 30|60}`; `DELETE …/:id`
+  `{reason?}`; `GET /payments/my/family-payments` (`limit`, `offset`, `kind`). Outra família ou
+  assinatura comum = 404; ex-membro = 403 `FAMILY_BILLING_SCOPE_REQUIRED`; Auth fora = 503
+  `FAMILY_BILLING_UNAVAILABLE`. Na borda, as duas leituras têm 30 por minuto por usuário. Os
+  serviços de sempre ganharam `executeForFamily` (o registro guarda a conta real do adulto,
+  origem `CUSTOMER`).
+- **Quem paga saiu da família:** a assinatura com `metadata.familyId` da família continua visível e
+  pausável/cancelável, mas com `card: null` e `payerFirstName: null` (o pagador precisa ser adulto
+  ATUAL, conferido pelos contatos do Auth).
+- **Uma ação só** (migration `0043_friendly_the_professor`, tabela `family_subscription_actions`,
+  PK na assinatura, CHECK pause/cancel, `reminder_days` e `notices_enqueued_at`): a primeira ação
+  aceita vence (`INSERT … ON CONFLICT DO NOTHING`); a outra recebe 409
+  `FAMILY_SUBSCRIPTION_ACTION_TAKEN`, a mesma repete idempotente. A trava sai se o pedido falhar
+  antes de ser gravado. Vale também nas rotas `my` antigas quando a assinatura é do pedido
+  familiar (`guardMyAction`).
+- **Aviso aos adultos, durável** (tabela `family_subscription_notices`, um registro por
+  assinatura + conta, estados PENDING/SENT/SKIPPED/FAILED, tentativas, próximo horário e posse):
+  depois do aceite, o pedido grava um aviso por adulto atual (`enqueue`, só para a ação gravada na
+  trava) e acorda o `FamilySubscriptionNoticeWorker` (60 s, lote 20, posse 60 s, `FOR UPDATE SKIP
+  LOCKED`). O `FamilySubscriptionNoticeService.process` lê e-mail e primeiro nome no Auth na hora
+  (`/auth/internal/users/emails`) e manda os modelos `family-subscription-paused`/`-canceled` com a
+  chave `<modelo>:<assinatura>:<conta>` (reenviar não duplica), `quem` = "Você" ou o primeiro nome
+  de quem pediu primeiro. Falha espera 1 min, 5 min, 15 min, 1 h, 6 h, 24 h e então FAILED (log
+  ERROR `family_subscription.notice_failed`, só ids); conta sem e-mail = SKIPPED. Se a gravação
+  falhar no pedido (Auth ou banco fora), a varredura (`FamilySubscriptionNoticeSweeper`) grava
+  depois de 2 min a ação aceita sem aviso (até 30 dias), com os adultos atuais da família de quem
+  pediu (outra família: sem aviso). Liga com `GATEWAY_URL`, `PAYMENTS_HMAC_SECRET` e
+  `RECOVERY_ADULT_BILLING_URL` (o link); sem eles, aviso no boot e nada sai.
+- **Login recente** (`interfaces/http/recent-guardian.ts`): pausar e cancelar (família e `my`), `POST
+  card-intents` e `POST retry-intents` pedem `x-auth-regular-session-id` + `x-auth-session-auth-time`
+  dos últimos 15 min; sem isso, 403 `PARENT_REAUTH_REQUIRED` com `maxAgeSeconds: 900` no envelope.
+  Pela família vale também a hora do AUTH: a leitura do escopo leva o `regularSessionId` e o Auth
+  devolve `session.authenticatedAt` da sessão viva desta conta (morta, de outra conta, 0 ou mais
+  de 15 min = o mesmo 403). As rotas `my` antigas seguem só com o cabeçalho.
+- **Histórico da família** (`listPayments` → `ListMyPaymentsService.executeForFamily`,
+  `DrizzlePaymentMyReadRepository.listForFamily`): as compras de quem vê (e-mail da sessão) vêm
+  completas, como em "minhas compras", com `kind`, `payerFirstName` e `isMine: true`; as do OUTRO
+  adulto atual só quando são da família (`metadata.familyId` desta família, ou o ciclo/pedido de
+  uma assinatura do pacote desta família por `subscription_id` ou `familyOrderId`) e na visão
+  mínima `{id, status, method, amountInCents, createdAt, paidAt, kind, payerFirstName, offerId,
+  isMine: false}`: nada de Pix, boleto, cartão, descrição nem metadata. Compra pessoal do outro
+  adulto não aparece. `GET /payments/my` aceita `kind` e todo item ganhou `kind`
+  (`paymentKindOf`, repetido no SQL `paymentKindSql`); `scope` não existe mais ali.
+- **Cache curto** (`cacheFamilyBillingReads`, 5 s, 1000 entradas): escopo por conta e contatos por
+  conjunto de contas, para as leituras da tela não esgotarem o balde do consumidor `payments` no
+  Gateway. Leitura com a sessão regular (pausar, cancelar) nunca usa o cache; erro não fica
+  guardado. A varredura dos avisos lê sem cache.
+- **Índices de tabela grande** (`payments_customer_email_created_idx` em `(lower(customer->>'email'),
+  created_at)` e o parcial `subscriptions_family_order_family_idx`): estão no `schema.ts` e no
+  snapshot, mas NÃO no SQL da 0043. O `db:migrate` agora é `scripts/migrate.ts` (molde do Auth:
+  trava de implantação `payments-deployment-migrations-v1`, migrations do Drizzle no mesmo journal
+  e depois `scripts/online-indexes.ts`, com `CREATE INDEX CONCURRENTLY IF NOT EXISTS` fora de
+  transação; índice inválido é apagado e refeito, mesmo nome com outra definição para o deploy).
+  Índice novo de tabela grande: tirar do SQL gerado e pôr na lista `PAYMENTS_ONLINE_INDEXES`.
+- Rollout: Auth e Gateway antes do Payments; Messaging (seed) antes de ligar os avisos; o Família
+  depois (a tela precisa tratar `card: null` e o item mínimo do histórico). Testes:
+  `tests/application/family-billing.test.ts`, `tests/unit/family-billing-client.test.ts`,
+  `tests/unit/payment-kind.test.ts`, o caso "login recente" em `tests/integration/http-server.test.ts`
+  e `tests/db/family-billing.test.ts` (banco real: migration, índices online, escopo, corrida da
+  trava, avisos com posse, histórico da família e `kind` do SQL).
+
 ## Valor recorrente da base mensal: a extra entra na mensalidade (proposta Família, 04/12/2026)
 
 `POST /payments/subscriptions/:id/recurring-amount` `{key, amountCents, itemName}` (só o funil pela

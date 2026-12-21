@@ -1,0 +1,2291 @@
+{
+  "biblioteca": "matematica-construtor-intermediario",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "A feira das trocas",
+      "rodadas": [
+        [
+          {
+            "chave": "balancas-2",
+            "etapa": 1,
+            "caso": 0
+          },
+          {
+            "chave": "balancas-2",
+            "etapa": 2,
+            "caso": 1
+          },
+          {
+            "chave": "balancas-2",
+            "etapa": 4,
+            "caso": 3
+          },
+          {
+            "chave": "balancas-2",
+            "etapa": 8,
+            "caso": 7
+          }
+        ],
+        [
+          {
+            "chave": "balancas-2",
+            "etapa": 3,
+            "caso": 2
+          },
+          {
+            "chave": "balancas-recuperacao-1",
+            "etapa": 2,
+            "caso": 29
+          },
+          {
+            "chave": "balancas-2",
+            "etapa": 6,
+            "caso": 5
+          },
+          {
+            "chave": "balancas-2",
+            "etapa": 5,
+            "caso": 4
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 10,
+            "caso": 17
+          }
+        ],
+        [
+          {
+            "chave": "balancas-2",
+            "etapa": 7,
+            "caso": 6
+          },
+          {
+            "chave": "balancas-recuperacao-2",
+            "etapa": 2,
+            "caso": 32
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "O peso escondido",
+      "rodadas": [
+        [
+          {
+            "chave": "balancas-4",
+            "etapa": 1,
+            "caso": 8
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 2,
+            "caso": 9
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 4,
+            "caso": 11
+          },
+          {
+            "chave": "balancas-recuperacao-1",
+            "etapa": 1,
+            "caso": 28
+          },
+          {
+            "chave": "balancas-recuperacao-2",
+            "etapa": 1,
+            "caso": 31
+          },
+          {
+            "chave": "investigacao.balancas",
+            "etapa": 1,
+            "caso": 128
+          }
+        ],
+        [
+          {
+            "chave": "balancas-4",
+            "etapa": 3,
+            "caso": 10
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 5,
+            "caso": 12
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 9,
+            "caso": 16
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 10,
+            "caso": 27
+          },
+          {
+            "chave": "investigacao.balancas",
+            "etapa": 2,
+            "caso": 129
+          }
+        ],
+        [
+          {
+            "chave": "balancas-4",
+            "etapa": 7,
+            "caso": 14
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 6,
+            "caso": 13
+          },
+          {
+            "chave": "balancas-4",
+            "etapa": 8,
+            "caso": 15
+          },
+          {
+            "chave": "balancas-recuperacao-1",
+            "etapa": 3,
+            "caso": 30
+          },
+          {
+            "chave": "balancas-recuperacao-2",
+            "etapa": 3,
+            "caso": 33
+          },
+          {
+            "chave": "investigacao.balancas",
+            "etapa": 3,
+            "caso": 130
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "O segredo da caixa",
+      "rodadas": [
+        [
+          {
+            "chave": "balancas-5",
+            "etapa": 1,
+            "caso": 18
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 2,
+            "caso": 19
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 3,
+            "caso": 20
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 7,
+            "caso": 24
+          },
+          {
+            "chave": "laboratorio.l08.numero-escondido",
+            "etapa": 1,
+            "caso": 282
+          }
+        ],
+        [
+          {
+            "chave": "balancas-5",
+            "etapa": 5,
+            "caso": 22
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 4,
+            "caso": 21
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 6,
+            "caso": 23
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 9,
+            "caso": 26
+          },
+          {
+            "chave": "laboratorio.l08.peso-desconhecido",
+            "etapa": 1,
+            "caso": 283
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.igualdade.intermediate.1",
+            "etapa": 1,
+            "caso": 297
+          },
+          {
+            "chave": "mo.construtor.igualdade.intermediate.2",
+            "etapa": 1,
+            "caso": 298
+          },
+          {
+            "chave": "mo.construtor.igualdade.intermediate.3",
+            "etapa": 1,
+            "caso": 299
+          },
+          {
+            "chave": "mo.construtor.igualdade.intermediate.4",
+            "etapa": 1,
+            "caso": 300
+          },
+          {
+            "chave": "balancas-5",
+            "etapa": 8,
+            "caso": 25
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "A fábrica de pares",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 1,
+            "caso": 118
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 2,
+            "caso": 119
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 7,
+            "caso": 124
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.intermediate.1",
+            "etapa": 1,
+            "caso": 349
+          },
+          {
+            "chave": "mo.construtor.contagem.intermediate.2",
+            "etapa": 1,
+            "caso": 350
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 3,
+            "caso": 120
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 4,
+            "caso": 121
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 6,
+            "caso": 123
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 9,
+            "caso": 126
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.intermediate.3",
+            "etapa": 1,
+            "caso": 351
+          },
+          {
+            "chave": "mo.construtor.contagem.intermediate.4",
+            "etapa": 1,
+            "caso": 352
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 5,
+            "caso": 122
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 8,
+            "caso": 125
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "A última viagem",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 1,
+            "caso": 110
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 2,
+            "caso": 111
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 3,
+            "caso": 112
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 5,
+            "caso": 114
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 6,
+            "caso": 115
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 8,
+            "caso": 117
+          },
+          {
+            "chave": "investigacao.contagem-inicial",
+            "etapa": 1,
+            "caso": 131
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.operacoes.intermediate.1",
+            "etapa": 1,
+            "caso": 361
+          },
+          {
+            "chave": "mo.construtor.operacoes.intermediate.2",
+            "etapa": 1,
+            "caso": 362
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 4,
+            "caso": 113
+          },
+          {
+            "chave": "contagem-inicial-2",
+            "etapa": 7,
+            "caso": 116
+          },
+          {
+            "chave": "investigacao.contagem-inicial",
+            "etapa": 2,
+            "caso": 132
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.operacoes.intermediate.3",
+            "etapa": 1,
+            "caso": 363
+          },
+          {
+            "chave": "mo.construtor.operacoes.intermediate.4",
+            "etapa": 1,
+            "caso": 364
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.intermediate.1",
+            "etapa": 1,
+            "caso": 373
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.intermediate.2",
+            "etapa": 1,
+            "caso": 374
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.intermediate.3",
+            "etapa": 1,
+            "caso": 375
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.intermediate.4",
+            "etapa": 1,
+            "caso": 376
+          },
+          {
+            "chave": "investigacao.contagem-inicial",
+            "etapa": 3,
+            "caso": 133
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "Ruas e atalhos",
+      "rodadas": [
+        [
+          {
+            "chave": "caminhos-1",
+            "etapa": 1,
+            "caso": 34
+          },
+          {
+            "chave": "caminhos-1",
+            "etapa": 2,
+            "caso": 35
+          },
+          {
+            "chave": "caminhos-1",
+            "etapa": 4,
+            "caso": 37
+          },
+          {
+            "chave": "caminhos-1",
+            "etapa": 7,
+            "caso": 40
+          },
+          {
+            "chave": "caminhos-recuperacao-1",
+            "etapa": 1,
+            "caso": 80
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-3",
+            "etapa": 4,
+            "caso": 53
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 5,
+            "caso": 54
+          },
+          {
+            "chave": "caminhos-recuperacao-1",
+            "etapa": 3,
+            "caso": 82
+          },
+          {
+            "chave": "caminhos-recuperacao-2",
+            "etapa": 1,
+            "caso": 83
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 10,
+            "caso": 59
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-1",
+            "etapa": 5,
+            "caso": 38
+          },
+          {
+            "chave": "caminhos-1",
+            "etapa": 8,
+            "caso": 41
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 7,
+            "caso": 56
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo": "Caminhos na malha",
+      "rodadas": [
+        [
+          {
+            "chave": "caminhos-1",
+            "etapa": 3,
+            "caso": 36
+          },
+          {
+            "chave": "caminhos-1",
+            "etapa": 6,
+            "caso": 39
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 2,
+            "caso": 43
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 6,
+            "caso": 55
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-3",
+            "etapa": 1,
+            "caso": 50
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 2,
+            "caso": 51
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 8,
+            "caso": 57
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 9,
+            "caso": 58
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 10,
+            "caso": 69
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.caminhos.intermediate.1",
+            "etapa": 1,
+            "caso": 353
+          },
+          {
+            "chave": "mo.construtor.caminhos.intermediate.2",
+            "etapa": 1,
+            "caso": 354
+          },
+          {
+            "chave": "mo.construtor.caminhos.intermediate.3",
+            "etapa": 1,
+            "caso": 355
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 8,
+      "titulo": "Saída do labirinto",
+      "rodadas": [
+        [
+          {
+            "chave": "caminhos-4",
+            "etapa": 1,
+            "caso": 60
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 3,
+            "caso": 62
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 7,
+            "caso": 66
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 8,
+            "caso": 67
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l07.labirinto-e-retrocesso",
+            "etapa": 1,
+            "caso": 280
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 2,
+            "caso": 61
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 4,
+            "caso": 63
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 9,
+            "caso": 68
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 10,
+            "caso": 79
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-4",
+            "etapa": 6,
+            "caso": 65
+          },
+          {
+            "chave": "caminhos-4",
+            "etapa": 5,
+            "caso": 64
+          },
+          {
+            "chave": "caminhos-3",
+            "etapa": 3,
+            "caso": 52
+          },
+          {
+            "chave": "caminhos-recuperacao-2",
+            "etapa": 3,
+            "caso": 85
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 9,
+      "titulo": "A rota da entrega",
+      "rodadas": [
+        [
+          {
+            "chave": "caminhos-2",
+            "etapa": 1,
+            "caso": 42
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 3,
+            "caso": 44
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 4,
+            "caso": 45
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 6,
+            "caso": 47
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 7,
+            "caso": 48
+          },
+          {
+            "chave": "caminhos-2",
+            "etapa": 8,
+            "caso": 49
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-5",
+            "etapa": 2,
+            "caso": 71
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 1,
+            "caso": 70
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 3,
+            "caso": 72
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 4,
+            "caso": 73
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 5,
+            "caso": 74
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 7,
+            "caso": 76
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 8,
+            "caso": 77
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 9,
+            "caso": 78
+          },
+          {
+            "chave": "laboratorio.l07.distancia-total",
+            "etapa": 1,
+            "caso": 278
+          },
+          {
+            "chave": "laboratorio.l07.multiplos-criterios",
+            "etapa": 1,
+            "caso": 281
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-5",
+            "etapa": 6,
+            "caso": 75
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 10,
+      "titulo": "Comandos do robô",
+      "rodadas": [
+        [
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 1,
+            "caso": 145
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 2,
+            "caso": 146
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 4,
+            "caso": 148
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 6,
+            "caso": 150
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 7,
+            "caso": 151
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 8,
+            "caso": 152
+          },
+          {
+            "chave": "laboratorio.l07.instrucoes-malha",
+            "etapa": 1,
+            "caso": 279
+          }
+        ],
+        [
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 3,
+            "caso": 147
+          },
+          {
+            "chave": "orientacao-espacial-2",
+            "etapa": 5,
+            "caso": 149
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-1",
+            "etapa": 1,
+            "caso": 163
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-2",
+            "etapa": 1,
+            "caso": 166
+          },
+          {
+            "chave": "caminhos-recuperacao-1",
+            "etapa": 2,
+            "caso": 81
+          },
+          {
+            "chave": "caminhos-recuperacao-2",
+            "etapa": 2,
+            "caso": 84
+          }
+        ],
+        [
+          {
+            "chave": "caminhos-2",
+            "etapa": 5,
+            "caso": 46
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 11,
+      "titulo": "Entre vizinhos",
+      "rodadas": [
+        [
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 2,
+            "caso": 138
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 1,
+            "caso": 137
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 4,
+            "caso": 140
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 5,
+            "caso": 141
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 8,
+            "caso": 144
+          }
+        ],
+        [
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 7,
+            "caso": 143
+          },
+          {
+            "chave": "contagem-inicial-3",
+            "etapa": 10,
+            "caso": 127
+          },
+          {
+            "chave": "mo.construtor.fila.intermediate.1",
+            "etapa": 1,
+            "caso": 305
+          },
+          {
+            "chave": "mo.construtor.fila.intermediate.2",
+            "etapa": 1,
+            "caso": 306
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fila.intermediate.3",
+            "etapa": 1,
+            "caso": 307
+          },
+          {
+            "chave": "mo.construtor.fila.intermediate.4",
+            "etapa": 1,
+            "caso": 308
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 12,
+      "titulo": "Uma volta e mais um pouco",
+      "rodadas": [
+        [
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 1,
+            "caso": 153
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 2,
+            "caso": 154
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 4,
+            "caso": 156
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 8,
+            "caso": 160
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-2",
+            "etapa": 2,
+            "caso": 167
+          }
+        ],
+        [
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 3,
+            "caso": 155
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 5,
+            "caso": 157
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 6,
+            "caso": 158
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 7,
+            "caso": 159
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 9,
+            "caso": 161
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-1",
+            "etapa": 2,
+            "caso": 164
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 3,
+            "caso": 139
+          },
+          {
+            "chave": "orientacao-espacial-1",
+            "etapa": 6,
+            "caso": 142
+          },
+          {
+            "chave": "orientacao-espacial-3",
+            "etapa": 10,
+            "caso": 162
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.transformacoes.intermediate.1",
+            "etapa": 1,
+            "caso": 341
+          },
+          {
+            "chave": "mo.construtor.transformacoes.intermediate.2",
+            "etapa": 1,
+            "caso": 342
+          },
+          {
+            "chave": "mo.construtor.transformacoes.intermediate.3",
+            "etapa": 1,
+            "caso": 343
+          },
+          {
+            "chave": "mo.construtor.transformacoes.intermediate.4",
+            "etapa": 1,
+            "caso": 344
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 13,
+      "titulo": "A cerca e o piso",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 1,
+            "caso": 86
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 2,
+            "caso": 87
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 3,
+            "caso": 88
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 4,
+            "caso": 89
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 5,
+            "caso": 90
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 6,
+            "caso": 91
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 7,
+            "caso": 92
+          },
+          {
+            "chave": "composicao-de-figuras-2",
+            "etapa": 8,
+            "caso": 93
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-1",
+            "etapa": 2,
+            "caso": 105
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-2",
+            "etapa": 2,
+            "caso": 108
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.extremos.intermediate.1",
+            "etapa": 1,
+            "caso": 385
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-1",
+            "etapa": 1,
+            "caso": 104
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-1",
+            "etapa": 3,
+            "caso": 106
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-2",
+            "etapa": 1,
+            "caso": 107
+          },
+          {
+            "chave": "composicao-de-figuras-recuperacao-2",
+            "etapa": 3,
+            "caso": 109
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 10,
+            "caso": 103
+          },
+          {
+            "chave": "mo.construtor.area.intermediate.1",
+            "etapa": 1,
+            "caso": 333
+          },
+          {
+            "chave": "mo.construtor.area.intermediate.2",
+            "etapa": 1,
+            "caso": 334
+          },
+          {
+            "chave": "mo.construtor.area.intermediate.3",
+            "etapa": 1,
+            "caso": 335
+          },
+          {
+            "chave": "mo.construtor.area.intermediate.4",
+            "etapa": 1,
+            "caso": 336
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.perimetro.intermediate.1",
+            "etapa": 1,
+            "caso": 329
+          },
+          {
+            "chave": "mo.construtor.perimetro.intermediate.2",
+            "etapa": 1,
+            "caso": 330
+          },
+          {
+            "chave": "mo.construtor.perimetro.intermediate.3",
+            "etapa": 1,
+            "caso": 331
+          },
+          {
+            "chave": "mo.construtor.perimetro.intermediate.4",
+            "etapa": 1,
+            "caso": 332
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 14,
+      "titulo": "Dobras e ângulos",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 1,
+            "caso": 94
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 3,
+            "caso": 96
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 5,
+            "caso": 98
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 6,
+            "caso": 99
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 7,
+            "caso": 100
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 8,
+            "caso": 101
+          },
+          {
+            "chave": "laboratorio.l06.dobrar-cortar-abrir",
+            "etapa": 1,
+            "caso": 277
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 2,
+            "caso": 95
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 4,
+            "caso": 97
+          },
+          {
+            "chave": "composicao-de-figuras-3",
+            "etapa": 9,
+            "caso": 102
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.poligonos.intermediate.1",
+            "etapa": 1,
+            "caso": 386
+          },
+          {
+            "chave": "mo.construtor.poligonos.intermediate.2",
+            "etapa": 1,
+            "caso": 387
+          },
+          {
+            "chave": "mo.construtor.poligonos.intermediate.3",
+            "etapa": 1,
+            "caso": 388
+          },
+          {
+            "chave": "mo.construtor.poligonos.intermediate.4",
+            "etapa": 1,
+            "caso": 389
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 15,
+      "titulo": "Blocos e áreas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.cubos.intermediate.1",
+            "etapa": 1,
+            "caso": 337
+          },
+          {
+            "chave": "mo.construtor.cubos.intermediate.2",
+            "etapa": 1,
+            "caso": 338
+          },
+          {
+            "chave": "mo.construtor.cubos.intermediate.3",
+            "etapa": 1,
+            "caso": 339
+          },
+          {
+            "chave": "mo.construtor.cubos.intermediate.4",
+            "etapa": 1,
+            "caso": 340
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-1",
+            "etapa": 3,
+            "caso": 165
+          },
+          {
+            "chave": "orientacao-espacial-recuperacao-2",
+            "etapa": 3,
+            "caso": 168
+          },
+          {
+            "chave": "laboratorio.l19.pecas-e-faces-ocultas",
+            "etapa": 1,
+            "caso": 291
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.intermediate",
+            "etapa": 1,
+            "caso": 394
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.oficina-pecas.intermediate",
+            "etapa": 2,
+            "caso": 395
+          },
+          {
+            "chave": "laboratorio.l19.vistas",
+            "etapa": 1,
+            "caso": 292
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.intermediate",
+            "etapa": 3,
+            "caso": 396
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.multiplicar-decompor.intermediate.1",
+            "etapa": 1,
+            "caso": 369
+          },
+          {
+            "chave": "mo.construtor.multiplicar-decompor.intermediate.2",
+            "etapa": 1,
+            "caso": 370
+          },
+          {
+            "chave": "mo.construtor.multiplicar-decompor.intermediate.3",
+            "etapa": 1,
+            "caso": 371
+          },
+          {
+            "chave": "mo.construtor.multiplicar-decompor.intermediate.4",
+            "etapa": 1,
+            "caso": 372
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 16,
+      "titulo": "A máquina de padrões",
+      "rodadas": [
+        [
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 1,
+            "caso": 169
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 3,
+            "caso": 171
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 6,
+            "caso": 174
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 8,
+            "caso": 176
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 9,
+            "caso": 177
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 10,
+            "caso": 178
+          },
+          {
+            "chave": "padroes-iniciais-recuperacao-1",
+            "etapa": 2,
+            "caso": 180
+          },
+          {
+            "chave": "padroes-iniciais-recuperacao-2",
+            "etapa": 2,
+            "caso": 183
+          }
+        ],
+        [
+          {
+            "chave": "padroes-iniciais-recuperacao-1",
+            "etapa": 1,
+            "caso": 179
+          },
+          {
+            "chave": "padroes-iniciais-recuperacao-1",
+            "etapa": 3,
+            "caso": 181
+          },
+          {
+            "chave": "padroes-iniciais-recuperacao-2",
+            "etapa": 1,
+            "caso": 182
+          },
+          {
+            "chave": "padroes-iniciais-recuperacao-2",
+            "etapa": 3,
+            "caso": 184
+          },
+          {
+            "chave": "laboratorio.l09.crescer-diminuir",
+            "etapa": 1,
+            "caso": 284
+          },
+          {
+            "chave": "laboratorio.l09.posicao-e-quantidade",
+            "etapa": 1,
+            "caso": 285
+          },
+          {
+            "chave": "laboratorio.l09.prever-e-explicar",
+            "etapa": 1,
+            "caso": 286
+          },
+          {
+            "chave": "laboratorio.l09.quadros-e-figuras",
+            "etapa": 1,
+            "caso": 287
+          },
+          {
+            "chave": "laboratorio.l09.repetir-e-crescer",
+            "etapa": 1,
+            "caso": 288
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.ciclo.intermediate.1",
+            "etapa": 1,
+            "caso": 301
+          },
+          {
+            "chave": "mo.construtor.ciclo.intermediate.2",
+            "etapa": 1,
+            "caso": 302
+          },
+          {
+            "chave": "mo.construtor.ciclo.intermediate.3",
+            "etapa": 1,
+            "caso": 303
+          },
+          {
+            "chave": "mo.construtor.ciclo.intermediate.4",
+            "etapa": 1,
+            "caso": 304
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 4,
+            "caso": 172
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 7,
+            "caso": 175
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 17,
+      "titulo": "Livros e gráficos",
+      "rodadas": [
+        [
+          {
+            "chave": "tabelas-1",
+            "etapa": 1,
+            "caso": 185
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 2,
+            "caso": 186
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 3,
+            "caso": 187
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 4,
+            "caso": 188
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 5,
+            "caso": 189
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 6,
+            "caso": 190
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 7,
+            "caso": 191
+          },
+          {
+            "chave": "tabelas-1",
+            "etapa": 8,
+            "caso": 192
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l14.completar-valores",
+            "etapa": 1,
+            "caso": 289
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 1,
+            "caso": 201
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 2,
+            "caso": 202
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 3,
+            "caso": 203
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 4,
+            "caso": 204
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 5,
+            "caso": 205
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 6,
+            "caso": 206
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 7,
+            "caso": 207
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 8,
+            "caso": 208
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 9,
+            "caso": 209
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l14.tabela-barras",
+            "etapa": 1,
+            "caso": 290
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 18,
+      "titulo": "Pontos em disputa",
+      "rodadas": [
+        [
+          {
+            "chave": "tabelas-2",
+            "etapa": 1,
+            "caso": 193
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 2,
+            "caso": 194
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 3,
+            "caso": 195
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 4,
+            "caso": 196
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 5,
+            "caso": 197
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 6,
+            "caso": 198
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 7,
+            "caso": 199
+          },
+          {
+            "chave": "tabelas-2",
+            "etapa": 8,
+            "caso": 200
+          }
+        ],
+        [
+          {
+            "chave": "tabelas-5",
+            "etapa": 1,
+            "caso": 211
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 2,
+            "caso": 212
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 3,
+            "caso": 213
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 5,
+            "caso": 215
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 6,
+            "caso": 216
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 7,
+            "caso": 217
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 8,
+            "caso": 218
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 9,
+            "caso": 219
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 10,
+            "caso": 220
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 10,
+            "caso": 210
+          }
+        ],
+        [
+          {
+            "chave": "tabelas-5",
+            "etapa": 4,
+            "caso": 214
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 19,
+      "titulo": "O clube dos enigmas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.conjuntos.intermediate.1",
+            "etapa": 1,
+            "caso": 345
+          },
+          {
+            "chave": "mo.construtor.conjuntos.intermediate.2",
+            "etapa": 1,
+            "caso": 346
+          },
+          {
+            "chave": "mo.construtor.logica.intermediate.1",
+            "etapa": 1,
+            "caso": 356
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.dados.intermediate.1",
+            "etapa": 1,
+            "caso": 357
+          },
+          {
+            "chave": "mo.construtor.dados.intermediate.2",
+            "etapa": 1,
+            "caso": 358
+          },
+          {
+            "chave": "mo.construtor.dados.intermediate.3",
+            "etapa": 1,
+            "caso": 359
+          },
+          {
+            "chave": "mo.construtor.dados.intermediate.4",
+            "etapa": 1,
+            "caso": 360
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.conjuntos.intermediate.3",
+            "etapa": 1,
+            "caso": 347
+          },
+          {
+            "chave": "mo.construtor.conjuntos.intermediate.4",
+            "etapa": 1,
+            "caso": 348
+          },
+          {
+            "chave": "mo.construtor.gavetas.intermediate.1",
+            "etapa": 1,
+            "caso": 390
+          },
+          {
+            "chave": "mo.construtor.gavetas.intermediate.2",
+            "etapa": 1,
+            "caso": 391
+          },
+          {
+            "chave": "mo.construtor.gavetas.intermediate.3",
+            "etapa": 1,
+            "caso": 392
+          },
+          {
+            "chave": "mo.construtor.gavetas.intermediate.4",
+            "etapa": 1,
+            "caso": 393
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 20,
+      "titulo": "O cofre dos números",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.decimal.intermediate.1",
+            "etapa": 1,
+            "caso": 293
+          },
+          {
+            "chave": "mo.construtor.decimal.intermediate.2",
+            "etapa": 1,
+            "caso": 294
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.trocas-posicionais.intermediate.1",
+            "etapa": 1,
+            "caso": 365
+          },
+          {
+            "chave": "mo.construtor.trocas-posicionais.intermediate.2",
+            "etapa": 1,
+            "caso": 366
+          },
+          {
+            "chave": "mo.construtor.trocas-posicionais.intermediate.3",
+            "etapa": 1,
+            "caso": 367
+          },
+          {
+            "chave": "mo.construtor.trocas-posicionais.intermediate.4",
+            "etapa": 1,
+            "caso": 368
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.decimal.intermediate.3",
+            "etapa": 1,
+            "caso": 295
+          },
+          {
+            "chave": "mo.construtor.decimal.intermediate.4",
+            "etapa": 1,
+            "caso": 296
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 21,
+      "titulo": "A corrida dos ponteiros",
+      "rodadas": [
+        [
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 1,
+            "caso": 221
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 2,
+            "caso": 222
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 3,
+            "caso": 223
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 4,
+            "caso": 224
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 5,
+            "caso": 225
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 6,
+            "caso": 226
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 7,
+            "caso": 227
+          },
+          {
+            "chave": "tempo-e-medidas-1",
+            "etapa": 8,
+            "caso": 228
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 10,
+            "caso": 246
+          },
+          {
+            "chave": "laboratorio.l04.relogio-e-duracao",
+            "etapa": 1,
+            "caso": 276
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.relogio.intermediate.1",
+            "etapa": 1,
+            "caso": 309
+          },
+          {
+            "chave": "mo.construtor.relogio.intermediate.2",
+            "etapa": 1,
+            "caso": 310
+          },
+          {
+            "chave": "mo.construtor.relogio.intermediate.3",
+            "etapa": 1,
+            "caso": 311
+          },
+          {
+            "chave": "mo.construtor.relogio.intermediate.4",
+            "etapa": 1,
+            "caso": 312
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-1",
+            "etapa": 1,
+            "caso": 267
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-2",
+            "etapa": 1,
+            "caso": 270
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 5,
+            "caso": 261
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.calendario.intermediate.1",
+            "etapa": 1,
+            "caso": 381
+          },
+          {
+            "chave": "mo.construtor.calendario.intermediate.2",
+            "etapa": 1,
+            "caso": 382
+          },
+          {
+            "chave": "mo.construtor.calendario.intermediate.3",
+            "etapa": 1,
+            "caso": 383
+          },
+          {
+            "chave": "mo.construtor.calendario.intermediate.4",
+            "etapa": 1,
+            "caso": 384
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 22,
+      "titulo": "O calendário secreto",
+      "rodadas": [
+        [
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 1,
+            "caso": 229
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 2,
+            "caso": 230
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 3,
+            "caso": 231
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 4,
+            "caso": 232
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 5,
+            "caso": 233
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 6,
+            "caso": 234
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 8,
+            "caso": 236
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 2,
+            "caso": 170
+          },
+          {
+            "chave": "padroes-iniciais-3",
+            "etapa": 5,
+            "caso": 173
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l04.calendario",
+            "etapa": 1,
+            "caso": 273
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 10,
+            "caso": 266
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 2,
+            "caso": 258
+          }
+        ],
+        [
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 7,
+            "caso": 235
+          },
+          {
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 1,
+            "caso": 134
+          },
+          {
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 2,
+            "caso": 135
+          },
+          {
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 3,
+            "caso": 136
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 23,
+      "titulo": "A régua fora do zero",
+      "rodadas": [
+        [
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 1,
+            "caso": 237
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 2,
+            "caso": 238
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 3,
+            "caso": 239
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 4,
+            "caso": 240
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 5,
+            "caso": 241
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 6,
+            "caso": 242
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 7,
+            "caso": 243
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 8,
+            "caso": 244
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 9,
+            "caso": 245
+          },
+          {
+            "chave": "laboratorio.l04.regua-e-comprimentos",
+            "etapa": 1,
+            "caso": 275
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 7,
+            "caso": 263
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 8,
+            "caso": 264
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-1",
+            "etapa": 2,
+            "caso": 268
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-2",
+            "etapa": 2,
+            "caso": 271
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.regua.intermediate.1",
+            "etapa": 1,
+            "caso": 313
+          },
+          {
+            "chave": "mo.construtor.regua.intermediate.2",
+            "etapa": 1,
+            "caso": 314
+          },
+          {
+            "chave": "mo.construtor.regua.intermediate.3",
+            "etapa": 1,
+            "caso": 315
+          },
+          {
+            "chave": "mo.construtor.regua.intermediate.4",
+            "etapa": 1,
+            "caso": 316
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.proporcao.intermediate.1",
+            "etapa": 1,
+            "caso": 325
+          },
+          {
+            "chave": "mo.construtor.proporcao.intermediate.2",
+            "etapa": 1,
+            "caso": 326
+          },
+          {
+            "chave": "mo.construtor.proporcao.intermediate.3",
+            "etapa": 1,
+            "caso": 327
+          },
+          {
+            "chave": "mo.construtor.proporcao.intermediate.4",
+            "etapa": 1,
+            "caso": 328
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 24,
+      "titulo": "A bancada de medidas",
+      "rodadas": [
+        [
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 2,
+            "caso": 248
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 5,
+            "caso": 251
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 7,
+            "caso": 253
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 8,
+            "caso": 254
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-1",
+            "etapa": 3,
+            "caso": 269
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-2",
+            "etapa": 3,
+            "caso": 272
+          },
+          {
+            "chave": "laboratorio.l04.capacidade",
+            "etapa": 1,
+            "caso": 274
+          }
+        ],
+        [
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 3,
+            "caso": 249
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 1,
+            "caso": 247
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 4,
+            "caso": 250
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 6,
+            "caso": 252
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 9,
+            "caso": 255
+          },
+          {
+            "chave": "tempo-e-medidas-4",
+            "etapa": 10,
+            "caso": 256
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 1,
+            "caso": 257
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 3,
+            "caso": 259
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 4,
+            "caso": 260
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 6,
+            "caso": 262
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 9,
+            "caso": 265
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.medidas-unidades.intermediate.1",
+            "etapa": 1,
+            "caso": 377
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.intermediate.2",
+            "etapa": 1,
+            "caso": 378
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.intermediate.3",
+            "etapa": 1,
+            "caso": 379
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.intermediate.4",
+            "etapa": 1,
+            "caso": 380
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 25,
+      "titulo": "Partes que mudam",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.fracoes.intermediate.1",
+            "etapa": 1,
+            "caso": 317
+          },
+          {
+            "chave": "mo.construtor.fracoes.intermediate.2",
+            "etapa": 1,
+            "caso": 318
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.porcentagem.intermediate.1",
+            "etapa": 1,
+            "caso": 321
+          },
+          {
+            "chave": "mo.construtor.porcentagem.intermediate.2",
+            "etapa": 1,
+            "caso": 322
+          },
+          {
+            "chave": "mo.construtor.fracoes.intermediate.3",
+            "etapa": 1,
+            "caso": 319
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.porcentagem.intermediate.3",
+            "etapa": 1,
+            "caso": 323
+          },
+          {
+            "chave": "mo.construtor.porcentagem.intermediate.4",
+            "etapa": 1,
+            "caso": 324
+          },
+          {
+            "chave": "mo.construtor.fracoes.intermediate.4",
+            "etapa": 1,
+            "caso": 320
+          }
+        ]
+      ]
+    }
+  ]
+}

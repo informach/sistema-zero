@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { compileStatements } from '#generators'
 import type { JSStatement } from '#ir'
 import { parseJS } from '../../../parsers/js'
@@ -38,9 +38,11 @@ function withCanvas(): HTMLCanvasElement {
   return canvas
 }
 
-afterEach(() => {
+function clearStage() {
   for (const c of [...document.querySelectorAll('canvas')]) c.remove()
-})
+}
+beforeEach(clearStage)
+afterEach(clearStage)
 
 describe('Mostrar a borda da tela', () => {
   it('aplica a moldura no canvas, por dentro da caixa (sem empurrar o layout)', () => {

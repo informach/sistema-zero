@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minha família</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dec{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.tabbtn{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:64px}
+.tabbtn:hover{text-decoration:none;border-color:var(--ink-3)}
+.adult{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+
+  <main class="main" style="max-width:1240px">
+    <div style="background:var(--familia-50);border-radius:var(--r-lg);padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div class="col" style="gap:8px">
+        <div class="row" style="gap:10px"><span class="ico" style="background:var(--familia);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg></span><span class="kicker" style="color:var(--familia)">Minha família</span></div>
+        <h1>Theo, Sofia e os adultos da casa</h1>
+        <p class="muted">Cada criança tem a sua página: a semana, os limites e aparelhos, as autorizações e o perfil.</p>
+      </div>
+      <a class="btn btn-s" href="NovaCrianca.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 5v14M5 12h14"/></svg>Adicionar uma criança</a>
+    </div>
+
+    <section class="card" style="padding:0;overflow:hidden" aria-labelledby="pdv">
+      <div style="padding:18px 22px 4px;display:flex;justify-content:space-between;align-items:center">
+        <div class="col" style="gap:2px"><h2 id="pdv" style="color:var(--familia)">Precisa de você</h2><span class="small muted">Só o que depende de uma decisão sua.</span></div>
+        <span class="tag" style="background:var(--familia);color:#fff">3</span>
+      </div>
+      <div style="padding:4px 22px 10px">
+        <div class="dec">
+          <span class="av" style="background:var(--inventor)">S</span>
+          <div class="col" style="gap:2px"><p><b>Sofia</b> pediu para mostrar “Noite no farol” no Mural dos Criadores.</p><span class="small muted">Ela marcou os três combinados. Você vê a capa antes de decidir.</span></div>
+          <a class="btn btn-s btn-sm" href="PedidoMural.dc.html">Ver o pedido</a>
+        </div>
+        <div class="dec">
+          <span class="av" style="background:var(--explorador)">T</span>
+          <div class="col" style="gap:2px"><p><b>Theo</b> ainda não tem aparelho autorizado.</p><span class="small muted">Gere um código e digite no tablet dele. Leva um minuto.</span></div>
+          <a class="btn btn-s btn-sm" href="CriancaAparelhos.dc.html">Preparar acesso</a>
+        </div>
+        <div class="dec">
+          <span class="av" style="background:var(--explorador)">T</span>
+          <div class="col" style="gap:2px"><p>A autorização <b>Publicação de criações</b> do Theo mudou.</p><span class="small muted">Leia o que mudou e decida. Até lá, vale a sua escolha anterior.</span></div>
+          <a class="btn btn-s btn-sm" href="CriancaAutorizacoes.dc.html">Ler e decidir</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="col" style="gap:14px" aria-labelledby="cri">
+      <h2 id="cri">Crianças</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px">
+        <article class="card" style="padding:0;overflow:hidden">
+          <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:20px;display:flex;align-items:center;gap:16px">
+            <span class="av av-lg" style="background:var(--explorador)">T</span>
+            <div class="col" style="gap:4px;flex:1"><h3 style="font-size:22px">Theo</h3><span class="small" style="color:var(--explorador);font-weight:800">Explorador · 8 anos</span></div>
+            <a class="btn btn-s btn-sm" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids do Theo</a>
+          </div>
+          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+            <p>Nesta semana: 2 aulas concluídas em <b>Cadê Todo Mundo?</b> e 4 registros do que contou.</p>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="tag t-at">Sem aparelho autorizado</span><span class="tag t-nv">Limite de 1 h 30 por dia</span><span class="tag t-ok">Também na escola</span></div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <a class="tabbtn" href="CriancaSemana.dc.html"><b>Semana</b><span class="xs muted">O que fez e contou</span></a>
+              <a class="tabbtn" href="CriancaLimites.dc.html"><b>Limites e aparelhos</b><span class="xs muted">Tempo, tablets, conversas</span></a>
+              <a class="tabbtn" href="CriancaAutorizacoes.dc.html"><b>Autorizações</b><span class="xs muted">1 mudou, leia e decida</span></a>
+              <a class="tabbtn" href="CriancaPerfil.dc.html"><b>Perfil</b><span class="xs muted">Nome, apelido, faixa</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden">
+          <div style="background:color-mix(in oklab,var(--inventor) 12%,white);padding:20px;display:flex;align-items:center;gap:16px">
+            <span class="av av-lg" style="background:var(--inventor)">S</span>
+            <div class="col" style="gap:4px;flex:1"><h3 style="font-size:22px">Sofia</h3><span class="small" style="color:var(--inventor);font-weight:800">Inventor · 11 anos</span></div>
+            <a class="btn btn-s btn-sm" href="EntregarAparelho.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Abrir o Kids da Sofia</a>
+          </div>
+          <div style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+            <p>Nesta semana: publicou 1 jogo e anotou 2 testes no diário.</p>
+            <div class="row" style="flex-wrap:wrap;gap:8px"><span class="tag t-ok">2 aparelhos autorizados</span><span class="tag t-nv">Sem limite diário</span><span class="tag t-st">Pedido no Mural</span></div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <a class="tabbtn" href="CriancaSemana.dc.html"><b>Semana</b><span class="xs muted">O que fez e contou</span></a>
+              <a class="tabbtn" href="CriancaLimites.dc.html"><b>Limites e aparelhos</b><span class="xs muted">Tempo, tablets, conversas</span></a>
+              <a class="tabbtn" href="CriancaAutorizacoes.dc.html"><b>Autorizações</b><span class="xs muted">Tudo em dia</span></a>
+              <a class="tabbtn" href="CriancaPerfil.dc.html"><b>Perfil</b><span class="xs muted">Nome, apelido, faixa</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:16px;border-style:dashed;box-shadow:none;background:transparent">
+        <div class="row" style="gap:14px"><span class="ico" style="background:var(--familia-50);color:var(--familia)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="col" style="gap:2px"><b>Adicionar uma criança</b><span class="small muted">Seu plano tem 2 perfis. Você usa 2. Uma criança a mais custa R$ 49,90 por mês ou R$ 539 por 12 meses.</span></div></div>
+        <a class="btn btn-s" href="NovaCrianca.dc.html">Ver como adicionar</a>
+      </div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:20px;align-items:start">
+      <section class="card" aria-labelledby="adu" style="display:flex;flex-direction:column;gap:4px">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 id="adu">Adultos da casa</h2><a href="Responsaveis.dc.html">Gerenciar</a></div>
+        <div class="adult" style="border-top:0">
+          <span class="av" style="background:var(--star);color:var(--navy)">M</span>
+          <div class="col" style="gap:2px"><b>Mariana · você</b><span class="small muted">Responsável principal do Theo e da Sofia. Decide tudo, inclusive excluir um perfil.</span></div>
+          <span class="tag t-nv">Principal</span>
+        </div>
+        <div class="adult">
+          <span class="av" style="background:var(--navy-2)">R</span>
+          <div class="col" style="gap:2px"><b>Rafael</b><span class="small muted">Acompanha o Theo e a Sofia. Pode ver a semana e organizar atividades. Não muda autorizações.</span></div>
+          <a class="btn btn-s btn-sm" href="Responsaveis.dc.html">Mudar o que pode fazer</a>
+        </div>
+        <div class="row" style="padding-top:12px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <span class="small muted">O plano tem lugar para dois adultos. Os dois estão ocupados.</span>
+          <a class="btn btn-q btn-sm" href="Responsaveis.dc.html">Convidar outro adulto</a>
+        </div>
+      </section>
+
+      <div class="col" style="gap:20px">
+        <section class="card" aria-labelledby="fj" style="display:flex;flex-direction:column;gap:12px">
+          <div class="row" style="justify-content:space-between"><h2 id="fj">Fazer junto</h2><a href="FazerJunto.dc.html">Ver tudo</a></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+            <a class="tile" href="FazerJunto.dc.html" style="background:var(--aprender-50);min-height:118px;padding:14px;color:var(--ink)"><b>Oficinas ao vivo</b><span class="xs muted">Encontros em que a Sofia esteve</span></a>
+            <a class="tile" href="FazerJunto.dc.html" style="background:var(--criar-50);min-height:118px;padding:14px;color:var(--ink)"><b>Duplas</b><span class="xs muted">Uma atividade para os dois</span></a>
+            <a class="tile" href="FazerJunto.dc.html" style="background:var(--comunidade-50);min-height:118px;padding:14px;color:var(--ink)"><b>Sugestões</b><span class="xs muted">3 atividades sugeridas ao Theo</span></a>
+          </div>
+        </section>
+        <section class="card row" style="justify-content:space-between;gap:16px;flex-wrap:wrap" aria-labelledby="arq">
+          <div class="col" style="gap:2px"><h3 id="arq">Arquipélago: tempo livre por dia</h3><span class="small muted">Vale para o Theo e a Sofia. Hoje: 30 min.</span></div>
+          <div class="row" style="gap:8px"><button class="btn btn-s btn-sm" aria-label="Menos 15 minutos">−</button><b>30 min</b><button class="btn btn-s btn-sm" aria-label="Mais 15 minutos">+</button></div>
+        </section>
+        <p class="small muted" style="padding:0 4px">Exclusões marcadas: nenhuma. Quando você pedir para excluir um perfil, ele aparece aqui por 7 dias, com o botão para desistir.</p>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

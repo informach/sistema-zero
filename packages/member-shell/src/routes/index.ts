@@ -3,12 +3,17 @@ import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metric
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  MarkCourseIdeaDoneBodySchema,
+  PutCourseNextStepBodySchema,
+} from '@sistemazero/core/learning-identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
+import { createCourseHelpTranscriptsRoutes } from './course-help-transcripts'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
@@ -40,7 +45,7 @@ import {
 import { getEnv } from '../lib/env'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
-import { IMPERSONATION_MODES } from '../lib/types'
+import { IMPERSONATION_MODES, PAYMENT_KINDS } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
@@ -1125,6 +1130,71 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * O próximo passo do adulto num curso (redesenho do Família, 12/12/2026): "Parar e anotar onde
+   * parei" e "Leve uma ideia para casa". O members decide quem anota (só a conta adulta).
+   */
+  const courseNextStep = {
+    GET: async (_req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const { slug } = await ctx.params
+      const { status, body } = await members.getCourseNextStep(slug)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = PutCourseNextStepBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Revise a frase do próximo passo.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.putCourseNextStep(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /**
+   * Onde parei e ideia para casa (Mesa da família, lote 4): a lista da pessoa em todos os cursos
+   * (`GET`). A ideia é gravada pelo `courseNextStep` com `kind: 'ideia'`.
+   */
+  const courseNextSteps = {
+    GET: async () => {
+      const { status, body } = await members.listCourseNextSteps()
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /** "Marcar como feita" (e desfazer) da ideia para casa do curso (`PATCH {done}`). */
+  const courseIdeaDone = {
+    PATCH: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = MarkCourseIdeaDoneBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Diga se a ideia foi feita.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.markCourseIdeaDone(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
   /** Única mutação do player: marca a aula como concluída (idempotente no members). */
   const lessonComplete = {
     POST: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
@@ -1852,8 +1922,79 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const url = new URL(req.url)
       const limit = clampInt(url.searchParams.get('limit'), 20, 1, 100)
       const offset = clampInt(url.searchParams.get('offset'), 0, 0, 1_000_000)
-      const { status, body } = await payments.listMyPayments({ limit, offset })
+      // Mesa da família, lote 6: filtro por tipo e o histórico da família, ambos opcionais.
+      // Sem eles, a chamada é a de antes. Valor fora da lista = 400 (nunca ignorado).
+      const kindParam = url.searchParams.get('kind')
+      const scopeParam = url.searchParams.get('scope')
+      const kind = kindParam === null ? undefined : PAYMENT_KINDS.find((item) => item === kindParam)
+      if ((kindParam !== null && !kind) || (scopeParam !== null && scopeParam !== 'family'))
+        return invalidInput()
+      if (scopeParam === 'family') {
+        const denied = await requireOwnBillingSession()
+        if (denied) return denied
+      }
+      const { status, body } = await payments.listMyPayments({
+        limit,
+        offset,
+        ...(kind ? { kind } : {}),
+        ...(scopeParam === 'family' ? { scope: 'family' as const } : {}),
+      })
       return NextResponse.json(body, { status })
+    },
+  }
+
+  /**
+   * A cobrança da família (Mesa da família, lote 6): qualquer adulto ATUAL vê a assinatura do
+   * pacote e pausa ou cancela a renovação. A sessão própria do adulto (suporte e criança
+   * recusados aqui, como na troca de cartão); a família vem do Auth no payments. O 403
+   * `PARENT_REAUTH_REQUIRED` do payments passa com o código (o Família abre o "confirmar").
+   */
+  const paymentsMyFamilySubscriptions = {
+    GET: async () => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { status, body } = await payments.listFamilySubscriptions()
+      return NextResponse.json(body, { status })
+    },
+  }
+  const paymentsMyFamilySubscription = {
+    DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let reason: ExitReason | undefined
+      if (req.body && req.headers.get('content-length') !== '0') {
+        let input: unknown
+        try {
+          input = await readJsonBodyWithLimit(req, 1024, req.signal)
+        } catch {
+          return invalidInput()
+        }
+        const parsed = CancelReasonBody.safeParse(input)
+        if (!parsed.success) return invalidInput()
+        reason = parsed.data.reason
+      }
+      const { status, body } = await payments.cancelFamilySubscription(id, reason)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+  const paymentsMyFamilySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseFamilySubscription(id, parsed.data.reminderDays)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
 
@@ -1966,12 +2107,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   /**
    * Cancela a PRÓPRIA assinatura (o acesso segue até o fim do ciclo pago +
-   * carência). Escrita → sessão real (impersonação read-only).
+   * carência). Desde o lote 6 da Mesa da família, a régua da pausa: só a sessão própria do adulto
+   * (suporte em qualquer modo e criança recusados); o login recente é conferido no payments.
    */
   const paymentsMySubscriptionCancel = {
     DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
       // O motivo da saída é opcional (melhoria do admin, Lote 12): sem corpo, cancela como sempre.
@@ -2214,6 +2356,10 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     courseRating,
     savedCourses,
     savedCourse,
+    courseNextStep,
+    courseNextSteps,
+    courseIdeaDone,
+    ...createCourseHelpTranscriptsRoutes({ members, requireWritableSession }),
     lessonComplete,
     gamificationMe,
     gamificationRanking,
@@ -2303,6 +2449,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     paymentsMyRetryIntent,
     paymentsMySubscriptionCancel,
     paymentsMySubscriptionPause,
+    paymentsMyFamilySubscriptions,
+    paymentsMyFamilySubscription,
+    paymentsMyFamilySubscriptionPause,
     profilesList,
     profileCreate,
     profileUpdate,

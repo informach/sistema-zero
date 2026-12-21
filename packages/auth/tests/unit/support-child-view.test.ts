@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { sha256Hex } from '@sistemazero/core/security'
-import { SupportChildViewService } from '../../src/application/support-child-view/support-child-view.service'
+import {
+  type SupportChildViewEntry,
+  SupportChildViewService,
+  supportStaffName,
+} from '../../src/application/support-child-view/support-child-view.service'
 import { SupportChildViewNotAllowedError } from '../../src/domain/impersonation/impersonation.errors'
 
 const NOW = new Date('2026-12-08T12:00:00.000Z')
@@ -8,15 +12,42 @@ const ACCOUNT = '11111111-1111-4111-8111-111111111111'
 const ACTOR = '22222222-2222-4222-8222-222222222222'
 const CHILD = '33333333-3333-4333-8333-333333333333'
 
-function setup(options: { allowed?: boolean; familyExpiresAt?: Date; clock?: () => Date } = {}) {
+function setup(
+  options: {
+    allowed?: boolean
+    familyExpiresAt?: Date
+    clock?: () => Date
+    recordFails?: boolean
+  } = {},
+) {
   const issued: unknown[] = []
   const logs: unknown[] = []
+  const recorded: SupportChildViewEntry[] = []
   const account = { id: ACCOUNT, isActive: () => true }
-  const actor = { id: ACTOR, email: 'suporte@example.com', fullName: 'Ana Suporte' }
+  const actor = {
+    id: ACTOR,
+    email: 'suporte@example.com',
+    firstName: ' Ana ',
+    fullName: 'Ana Suporte',
+  }
   const service = new SupportChildViewService({
     authority: {
       allowed: async () => ({ ok: options.allowed ?? true }),
       guardedChildren: async () => [{ id: CHILD, name: 'Bia' }],
+    },
+    log: {
+      record: async (entry) => {
+        if (options.recordFails) throw new Error('banco fora')
+        recorded.push(entry)
+      },
+      recentForParent: async (_actor, profileId, limit) => ({
+        profileId,
+        views: recorded.slice(0, limit).map((entry) => ({
+          at: entry.enteredAt.toISOString(),
+          until: entry.expiresAt.toISOString(),
+          staffName: entry.staffName,
+        })),
+      }),
     },
     users: { findById: async (id: string) => (id === ACCOUNT ? account : null) } as never,
     profiles: {
@@ -58,7 +89,7 @@ function setup(options: { allowed?: boolean; familyExpiresAt?: Date; clock?: () 
     impersonatorUserId: ACTOR,
     refreshToken: 'refresh-suporte',
   }
-  return { service, issued, logs, command }
+  return { service, issued, logs, recorded, command }
 }
 
 describe('suporte na área da criança', () => {
@@ -108,5 +139,55 @@ describe('suporte na área da criança', () => {
       f.service.enter({ ...f.command, refreshToken: 'outro', profileId: CHILD }),
     ).rejects.toThrow()
     expect(f.issued).toEqual([])
+  })
+
+  test('lote 6: cada entrada fica registrada com a criança, a conta, quem entrou e até quando', async () => {
+    const f = setup()
+    await f.service.enter({ ...f.command, profileId: CHILD })
+    expect(f.recorded).toEqual([
+      {
+        id: expect.any(String),
+        profileId: CHILD,
+        accountUserId: ACCOUNT,
+        staffUserId: ACTOR,
+        staffName: 'Ana',
+        enteredAt: NOW,
+        expiresAt: new Date('2026-12-08T12:30:00.000Z'),
+      },
+    ])
+    const actor = {
+      actorId: ACCOUNT,
+      sessionId: ACTOR,
+      familyId: null,
+      kind: 'adult' as const,
+      effectiveProfileId: null,
+      supportCaseId: null,
+      authorizationVersion: 1,
+    }
+    expect(await f.service.recentForParent(actor, CHILD)).toEqual({
+      profileId: CHILD,
+      views: [{ at: NOW.toISOString(), until: '2026-12-08T12:30:00.000Z', staffName: 'Ana' }],
+    })
+  })
+
+  test('lote 6: sem o registro, a equipe não entra (falha fechada)', async () => {
+    const f = setup({ recordFails: true })
+    await expect(f.service.enter({ ...f.command, profileId: CHILD })).rejects.toThrow('banco fora')
+    expect(f.issued).toEqual([])
+  })
+
+  test('lote 6: sem autorização, nada é registrado', async () => {
+    const f = setup({ allowed: false })
+    await expect(f.service.enter({ ...f.command, profileId: CHILD })).rejects.toBeInstanceOf(
+      SupportChildViewNotAllowedError,
+    )
+    expect(f.recorded).toEqual([])
+  })
+
+  test('lote 6: o nome que a família vê é o primeiro nome, aparado e com teto', () => {
+    expect(supportStaffName('  Ana   Paula ')).toBe('Ana Paula')
+    expect(supportStaffName('   ')).toBeNull()
+    expect(supportStaffName(null)).toBeNull()
+    expect(supportStaffName('a'.repeat(150))).toHaveLength(100)
   })
 })

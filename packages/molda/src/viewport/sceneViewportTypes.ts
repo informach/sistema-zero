@@ -10,11 +10,14 @@ import type { SceneSkinPaintSample } from '../scene/skinPaint'
 import type { SceneCutPoint } from '../scene/solidCutPoints'
 import type { SceneSkinPaintPreview } from '../state/sceneSkinPaintGesture'
 import type { CapturedPaintActions } from './CapturedPaintInput'
+import type { SceneSection } from './planoDoCorte'
 import type { SceneAreaTool } from './SceneAreaSelection'
 import type { ScenePreviewGuideState } from './ScenePreviewGuide'
+import type { SceneReferenceGuideState } from './SceneReferenceGuide'
 import type { SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import type { SceneDrawIssue } from './sceneRenderResource'
 import type { CameraView } from './types'
+import type { SceneTurntableStop } from './viewportCamera'
 
 export interface SceneGuideInput {
   rig?: {
@@ -83,6 +86,11 @@ export interface SceneViewportPort {
   setGroundLabels?(visible: boolean): void
   /** O molde do host (28/10/2026): a caixa e a frente rosa, só na tela. */
   setMoldeGuide?(guide: { min: Vec3; max: Vec3 } | null): void
+  /**
+   * O boneco de comparar e a linha do Medir do Construtor (17/12/2026): só na tela, fora do
+   * toque, das fotos e da exportação; nunca no documento.
+   */
+  setReferenceGuide?(guide: SceneReferenceGuideState | null): void
   /** Raio-X: peças semitransparentes só na oficina; o material guardado não muda. */
   setXray?(on: boolean): void
   setMovementStep?(step: number | null): void
@@ -94,6 +102,36 @@ export interface SceneViewportPort {
   /** Ferramenta Puxar: as alças de mover puxam e se chamam pelo rótulo dado; `null` desliga. */
   setPullTool?(label: string | null): void
   frame(selectionOnly?: boolean): void
+  /**
+   * A mesa da Faísca (16/12/2026): câmera ortográfica na diagonal presa numa das quatro paradas
+   * (0 a 3, de 90 em 90 graus), sem girar, arrastar ou aproximar, enquadrando a mesa e a criação;
+   * sem grade nem eixos, com a mesa e a bandeirinha. `null` volta à câmera de sempre.
+   * Com a mesa ligada, `setView('front' | 'right' | 'top')` olha a MESMA mesa reto, ainda presa
+   * (o Olhar do Explorador, 17/12/2026), e `setTurntableStop(parada)` volta para a diagonal. Com
+   * `setGroundLabels(true)`, as casas da mesa presa (letras e números) aparecem na diagonal e de cima.
+   */
+  setTurntableStop?(stop: SceneTurntableStop | null): void
+  /**
+   * As "4 vistas" do Inventor (17/12/2026): a diagonal da mesa e as vistas de frente, de lado e de
+   * cima ao vivo no MESMO WebGL (uma câmera por área). O toque escolhe pela área sob o ponteiro;
+   * nada se arrasta nelas. Abaixo de 30 quadros por segundo, as três pequenas viram fotos.
+   */
+  setQuadView?(on: boolean): void
+  /**
+   * A projeção da diagonal (a mesa presa ou a vista livre): ortográfica por padrão; a "Cônica" do
+   * Visionário (18/12/2026) pede a perspectiva. As vistas retas seguem ortográficas. Toque, foto e
+   * guias usam a câmera ativa.
+   */
+  setProjection?(projection: 'perspective' | 'orthographic'): void
+  /**
+   * O Corte do Visionário (18/12/2026, "Corte aberto"): um plano no eixo `x`, `y` ou `z` que corta
+   * o modelo SÓ NA TELA, para ver dentro (`t` de 0 a 1 = onde o plano passa, do começo ao fim do
+   * modelo no eixo; `invertido` troca o lado que fica; ver `planoDoCorte`). O lado de dentro das
+   * peças aparece num tom escuro. Guias, Guardiã, cotas e pivô não são cortados; o toque ignora o
+   * lado cortado; a foto sai inteira; o documento e o .glb nunca mudam. Só o palco principal corta
+   * (as 4 vistas não). `null` tira o corte.
+   */
+  setSection?(corte: SceneSection | null): void
   zoom?(factor: number): void
   ensureVisible?(ids: readonly string[]): void
   setTransformTool(tool: SceneTransformTool): void

@@ -644,7 +644,7 @@ afterEach(() => {
 /** Só a casca compartilhada: o desenho 2D/WebGL tem seus próprios testes em navegador. */
 function attachHud(h: ReturnType<typeof harness>, kind: '2d' | '3d') {
   h.win.SZGame2D = { gameLoop: () => () => {}, resumeGame: () => {}, playFx: () => {} }
-  const view = `var VIEW = { kind: '${kind}', title: 'Cena Viva', scenes: false, addLabel: 'Trazer', addAction: 'trazer' };
+  const view = `var VIEW = { kind: '${kind}' };
     function viewBuild(box) { return el('div', '', box); }
     function viewDraw() {}
     function viewActorAt() { return null; }
@@ -695,6 +695,26 @@ describe('Cena Viva: observações concretas no HUD compartilhado', () => {
       h.api.restart()
       expect(panel.style.display).toBe('none')
       expect(h.api.estado().condicao).toBeNull()
+    })
+
+  for (const kind of ['2d', '3d'] as const)
+    test(`${kind}: Faísca vê só o placar, e o Se continua funcionando`, () => {
+      const h = harness(
+        [
+          on('tocar', (eu) => {
+            eu.iniciarEstrelas(2)
+            eu.se('estrelas-2', () => eu.cara('feliz'))
+          }),
+        ],
+        kind,
+      )
+      Object.assign(h.win, { __szCenaVivaJeito: 'faisca' })
+      attachHud(h, kind)
+      h.api.tocar(CAT)
+      h.advance(1800)
+      expect(face(h.api)).toBe('feliz')
+      expect(document.querySelector('[aria-label="Placar: 2 de 3 estrelas"]') !== null).toBe(true)
+      expect(document.querySelector('[data-sz-cena-observation]') === null).toBe(true)
     })
 
   test('limite mostra aviso no palco, e reiniciar o limpa', () => {

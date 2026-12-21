@@ -9,23 +9,140 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe as três medidas.",
+                "hints": [
+                  "Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
+                  "A base da volta é 12. Use a diferença de dois pontos percentuais.",
+                  "Observe o denominador usado em cada direção."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "Por que os movimentos de ida e volta diferem em termos relativos?",
+                  "titulo": "Taxas no noticiário",
+                  "consulta": "Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["5%", "11%", "2", "12%"],
+                    "alvos": [
+                      "Alta da meta em pontos percentuais",
+                      "Referência entre bancos",
+                      "Preços ao consumidor"
+                    ]
+                  },
+                  "respostas": [
+                    "A inflação foi de 5%.",
+                    "A base mudou, embora a diferença seja de dois pontos em cada sentido.",
+                    "A taxa DI decide a meta."
+                  ],
+                  "leituras": [
+                    "Boletim fictício. A meta Selic sobe de 10% para 12% ao ano. No ano, a taxa DI vinculada ao CDI acumula 11% e o IPCA, 5%. Destinos. Alta da meta em pontos percentuais, Referência entre bancos, Preços ao consumidor. Peças. 5%, 11%, 2, 12%.",
+                    "Opção 1. A inflação foi de 5%. Opção 2. A base mudou, embora a diferença seja de dois pontos em cada sentido. Opção 3. A taxa DI decide a meta."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta cresceu mais de 10% em termos relativos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a meta voltar de 12% a 10%, qual será a redução relativa em %, em valor positivo? Use duas casas decimais.",
+                    "unidade": "%",
+                    "modelo": "Redução relativa = (taxa anterior − taxa nova) ÷ taxa anterior × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[2, 1, 0]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 1667,
+                  "variacao": "Confira a conta. A base da volta é 12. Use a diferença de dois pontos percentuais.",
+                  "ajuste": "Confira o quadro. Na primeira linha subtraia as taxas. Nas outras, identifique a função da referência.",
+                  "tente": "Observe o denominador usado em cada direção.",
+                  "explanation": "A ida representa 2 sobre 10, ou 20%. A volta representa 2 sobre 12, cerca de 16,67%. O Copom define a meta. Um contrato não precisa mudar na mesma proporção."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Deflacione a variação nominal.",
+                "hints": [
+                  "Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
+                  "Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
+                  "Pergunte se o cálculo informa quem recebeu os valores."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Podemos dizer que cada habitante recebeu essa quantia?",
+                  "titulo": "Produção por pessoa",
+                  "consulta": "Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["1,20", "1,00", "500", "480"],
+                    "alvos": ["PIB anterior em milhões de reais", "Fator nominal", "Fator real"]
+                  },
+                  "respostas": [
+                    "Não. O quociente não mostra a distribuição de renda.",
+                    "Sim. O PIB é dividido igualmente.",
+                    "Sim. A população maior garante salários maiores."
+                  ],
+                  "leituras": [
+                    "Uma região produziu R$ 600 milhões em bens e serviços finais e tem 30 mil habitantes. O PIB nominal cresceu 20%, e o índice de preços da produção também cresceu 20%. Destinos. PIB anterior em milhões de reais, Fator nominal, Fator real. Peças. 1,20, 1,00, 500, 480.",
+                    "Opção 1. Não. O quociente não mostra a distribuição de renda. Opção 2. Sim. O PIB é dividido igualmente. Opção 3. Sim. A população maior garante salários maiores."
+                  ],
+                  "previsao": {
+                    "pergunta": "O volume real total cresceu?",
+                    "opcoes": ["Cresceu", "Caiu", "Ficou igual"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a população atual fosse de 32 mil pessoas com o mesmo PIB atual, quanto seria o PIB nominal por pessoa, em reais?",
+                    "unidade": "R$",
+                    "modelo": "PIB por pessoa = PIB total em reais ÷ habitantes."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 1875000,
+                  "variacao": "Confira a conta. Use 600000000 e 32000 na mesma conta, sem abreviar milhões ou milhares.",
+                  "ajuste": "Confira o quadro. Divida por 1,20 para voltar ao valor nominal anterior. Compare os dois fatores.",
+                  "tente": "Pergunte se o cálculo informa quem recebeu os valores.",
+                  "explanation": "Com 30 mil pessoas, a média é R$ 20 mil. Com 32 mil, cai para R$ 18.750. PIB por pessoa é uma média da produção, sem indicar a renda de cada habitante."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +152,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +166,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +174,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir taxa, variação relativa e pontos percentuais e avaliar os limites de uma média.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

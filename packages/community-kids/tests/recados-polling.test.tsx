@@ -71,3 +71,36 @@ test('a resposta tardia do perfil anterior não altera os dois selos do perfil a
   expect(view.queryByRole('link', { name: '7 recados novos da equipe' }) === null).toBe(true)
   expect(view.queryByRole('link', { name: '2 recados novos da equipe' }) !== null).toBe(true)
 })
+
+test('foco e visibilidade compartilham a leitura em andamento, mas ler um recado força nova consulta', async () => {
+  const first = Promise.withResolvers<Response>()
+  let reads = 0
+  let signal: AbortSignal | null | undefined
+  globalThis.fetch = Object.assign(
+    async (_input: RequestInfo | URL, init?: RequestInit) => {
+      if (++reads === 1) {
+        signal = init?.signal
+        return first.promise
+      }
+      return Response.json({ count: 2 })
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  const view = render(
+    <PathnameContext.Provider value="/criar">
+      <KidsTeacherUnreadProvider viewerId="perfil-a">
+        <RecadosBell />
+      </KidsTeacherUnreadProvider>
+    </PathnameContext.Provider>,
+  )
+  await act(async () => {
+    window.dispatchEvent(new Event('focus'))
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  expect(reads).toBe(1)
+  await act(async () => window.dispatchEvent(new Event('sz:teacher-unread')))
+  expect(reads).toBe(2)
+  expect(signal?.aborted).toBe(true)
+  await act(async () => first.resolve(Response.json({ count: 7 })))
+  expect(view.queryByRole('link', { name: '2 recados novos da equipe' }) !== null).toBe(true)
+})

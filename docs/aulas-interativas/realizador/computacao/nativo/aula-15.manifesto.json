@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-15",
+  "title": "Sua agenda de atendimento",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um acordo entre turnos\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma ferramenta para usar de novo\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um lugar livre à tarde só atende quem pode ir nesse turno. Confira a fila e as vagas livres separadamente.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.",
+                "hints": [
+                  "O total de vagas não indica se elas estão no horário necessário.",
+                  "Depois de reservar cinco lugares de manhã, quantos sobram?"
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acordo",
+                  "historia": "A equipe pode abrir oito lugares, distribuídos entre manhã e tarde. Há cinco pedidos de manhã e três à tarde. Cada turno tem sua lista. Compare duas distribuições e veja se sobra lugar em um horário enquanto alguém aguarda no outro.",
+                  "titulo": "Um acordo entre turnos",
+                  "quadro": "Há 8 vagas no dia. Cada pessoa só pode comparecer no turno pedido. A tarde recebe as vagas que restam depois de reservar as da manhã.",
+                  "grupos": [
+                    {
+                      "nome": "Vagas de manhã",
+                      "opcoes": ["3", "4", "5"]
+                    },
+                    {
+                      "nome": "Pedidos em espera",
+                      "opcoes": ["0", "1", "2"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se houver quatro vagas em cada turno, quantas pessoas ficarão em espera?",
+                    "opcoes": ["0", "1", "2"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acordo",
+                  "planos": [[2, 0]],
+                  "ajuste": "Compare a procura de cada turno com as vagas nesse horário.",
+                  "tente": "Oito lugares bem distribuídos permitem atender aos oito pedidos.",
+                  "explanation": "Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Mantenha a mesma divisão de vagas nos dois testes. Compare o maior número de pessoas em espera antes de escolher.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.",
+                "hints": [
+                  "Teste primeiro a maior procura de manhã e depois a maior procura da tarde.",
+                  "Com dez vagas, a manhã precisa de pelo menos cinco e a tarde de pelo menos quatro. Registre as duas filas."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "agenda",
+                  "historia": "Agora são dez vagas. A procura pode ser maior de manhã ou à tarde. Escolha uma distribuição para manter no máximo uma pessoa em espera em cada cenário. Depois experimente sua própria agenda, faça uma cópia e registre o que mudou. Não é preciso informar nomes.",
+                  "titulo": "Uma ferramenta para usar de novo",
+                  "quadro": "Cenário A • 6 pedidos de manhã e 3 à tarde. B • 4 de manhã e 5 à tarde. O turno não muda. A agenda deve mostrar a espera e preservar as duas simulações.",
+                  "grupos": [
+                    {
+                      "nome": "Vagas de manhã",
+                      "opcoes": ["4", "5", "6", "7"]
+                    },
+                    {
+                      "nome": "Excedente",
+                      "opcoes": ["Mostrar espera", "Omitir pedido"]
+                    },
+                    {
+                      "nome": "Comparação",
+                      "opcoes": ["Só último cenário", "Preservar os dois"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "agenda",
+                  "planos": [[1, 0, 1], [2, 0, 1]],
+                  "ajuste": "Uma distribuição extrema deixa duas pessoas em espera em um dos dias.",
+                  "tente": "Deixe a espera explícita e mantenha os dois resultados para comparação.",
+                  "explanation": "O plano limita a espera nos dois cenários. Compare agora o efeito de mudar uma vaga de turno."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um acordo entre turnos",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma ferramenta para usar de novo",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

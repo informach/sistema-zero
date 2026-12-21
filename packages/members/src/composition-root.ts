@@ -30,6 +30,7 @@ import { CenariosService } from './application/cenarios/cenarios.service'
 import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenarios'
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
+import { GetGuardianChildBandsService } from './application/children-stats/get-guardian-child-bands.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
 import { ClassRankingService } from './application/class-ranking/class-ranking.service'
 import {
@@ -44,6 +45,7 @@ import {
 } from './application/course-publication/course-promotion.service'
 import { CoursePublicationService } from './application/course-publication/course-publication.service'
 import { CoursePublicationWorker } from './application/course-publication/course-publication.worker'
+import { CreationDropsService } from './application/creations/creation-drops.service'
 import { CreationExportsService } from './application/creations/creation-exports.service'
 import {
   CommitCreationUploadService,
@@ -55,8 +57,10 @@ import {
 } from './application/creations/creations.service'
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
+import { PensaIdeaMarksService } from './application/creations/pensa-idea-marks.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { StudentTestRunsService } from './application/creations/student-test-runs.service'
+import { StudioGameMarksService } from './application/creations/studio-game-marks.service'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
 import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
@@ -89,6 +93,9 @@ import { GetGuardianCourseProgressService } from './application/guardians/get-gu
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { GetGuardianLessonNotesService } from './application/guardians/get-guardian-lesson-notes.service'
+import { GuardianCreationsService } from './application/guardians/guardian-creations.service'
+import { GuardianPensaIdeasService } from './application/guardians/guardian-pensa-ideas.service'
+import { GuardianStudioGamesService } from './application/guardians/guardian-studio-games.service'
 import { PedidosMuralDoResponsavelService } from './application/guardians/pedidos-mural-do-responsavel.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
@@ -103,6 +110,7 @@ import { LearningOwnIdentityService } from './application/learning/learning-own-
 import { LessonInvestigationsService } from './application/learning/lesson-learner-investigations.service'
 import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
+import { LessonTranscriptsService } from './application/learning/lesson-transcripts.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
@@ -211,6 +219,7 @@ import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateway
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
 import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub-subject-report-http.gateway'
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
+import { HttpLessonCaptionsReader } from './infrastructure/gateways/lesson-captions-http.reader'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
@@ -277,9 +286,15 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleFamilyProfileAllocationsRepository } from './infrastructure/persistence/drizzle/family-profile-allocations.repository'
 import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/drizzle/family-profile-sources.reader'
+import { createFamilyTrial } from './infrastructure/persistence/drizzle/family-trial'
 import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
+import {
+  DrizzleGuardianCreationDropRepository,
+  DrizzleGuardianCreationsReader,
+  DrizzleStudioGameMarksRepository,
+} from './infrastructure/persistence/drizzle/guardian-creations.repository'
 import { DrizzleGuardianDashboardReader } from './infrastructure/persistence/drizzle/guardian-dashboard.reader'
 import {
   DrizzleHelpCollectionRepository,
@@ -314,6 +329,7 @@ import { DrizzlePedidoMuralRepository } from './infrastructure/persistence/drizz
 import { DrizzlePensaBoardRepository } from './infrastructure/persistence/drizzle/pensa-board.repository'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
 import { DrizzlePensaFunnelRepository } from './infrastructure/persistence/drizzle/pensa-funnel.repository'
+import { DrizzlePensaIdeasGuardianReader } from './infrastructure/persistence/drizzle/pensa-ideas-guardian.reader'
 import { DrizzlePensaNarrationsRepository } from './infrastructure/persistence/drizzle/pensa-narrations.repository'
 import { DrizzlePensaOperationsRepository } from './infrastructure/persistence/drizzle/pensa-operations.repository'
 import { DrizzlePensaProjectCommands } from './infrastructure/persistence/drizzle/pensa-project.commands'
@@ -592,6 +608,11 @@ export async function createApplication(env: Env): Promise<Application> {
     courses,
     clock,
   })
+  const parentSchool = parentSchoolAccess(
+    familyCommerceAuthority({ env, clock }),
+    createHubAccessReader(db, clock),
+    clock,
+  )
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
@@ -604,6 +625,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // E6: a Jornada do professor no app Escola (fonte `institution_link` vigente).
     schoolAccessRepository,
     profileScopedAccess,
+    parentSchool,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
@@ -615,6 +637,10 @@ export async function createApplication(env: Env): Promise<Application> {
       forChild: (profileId) => parentControls.forChild(profileId),
     },
     profileScopedAccess,
+    {
+      authority: familyCommerceAuthority({ env, clock }),
+      reader: createHubAccessReader(db, clock),
+    },
   )
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
@@ -645,10 +671,18 @@ export async function createApplication(env: Env): Promise<Application> {
   const profileCapacity = new ProfileCapacityService(
     new DrizzleProfileCapacityRepository(db, clock),
   )
-  const studioUnlockRepo = new DrizzleStudioUnlockRepository(db)
+  const studioUnlockRepo = new DrizzleStudioUnlockRepository(db, clock)
   const getStudioUnlocks = new GetStudioUnlocksService(gamificationRepo, studioUnlockRepo, logger, {
     bands: learnerBands.service,
     grants: studioUnlockRepo,
+    adult: {
+      actors: createCurrentLearningActorHttpGateway({
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      clock,
+    },
   })
   const freeStudioAccess = new FreeStudioAccessService(accessCheck, getStudioUnlocks, toolAccess)
   const authorizeFreeRuntime = new AuthorizeFreeRuntimeService(
@@ -792,6 +826,13 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         })
       : undefined
+  // Mesa da família: o envio só existe com estes quatro; sem eles, a tela não promete um dia.
+  const parentReportSends = Boolean(
+    parentReportAcceptanceSource &&
+      env.GATEWAY_URL &&
+      env.MEMBERS_HMAC_SECRET &&
+      env.KIDS_COMMUNITY_URL,
+  )
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
       regular: createOwnRegularSessionHttpGateway({
@@ -802,6 +843,9 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     preferences: parentReports,
+    ...(parentReportSends
+      ? { schedule: { dow: env.PARENT_REPORT_DOW, hour: env.PARENT_REPORT_HOUR, clock } }
+      : {}),
   })
   // Auth S2S (nomes/flag-público das crianças) — reusado pelo report dos pais E pela
   // liga kids (rosto+nome dos colegas). `null` (dev/local sem envs) → ambos degradam.
@@ -815,6 +859,7 @@ export async function createApplication(env: Env): Promise<Application> {
         })
       : null
   const parentReportSender =
+    parentReportSends &&
     parentReportAcceptanceSource &&
     env.GATEWAY_URL &&
     env.MEMBERS_HMAC_SECRET &&
@@ -1184,6 +1229,56 @@ export async function createApplication(env: Env): Promise<Application> {
   const pedidosMural = new DrizzlePedidoMuralRepository(db)
   // O Meu acervo do Construtor (11/12/2026): as imagens que a criança baixou do Pinta.
   const creationExports = new DrizzleCreationExportRepository(db, clock)
+  // Criações na área do responsável (16/12/2026): a lista e a baixa pela fonte viva, e os envios.
+  const guardianCreationDrops = new DrizzleGuardianCreationDropRepository(db, clock)
+  const guardianCreationsReader = new DrizzleGuardianCreationsReader(db)
+  const guardianCreations = new GuardianCreationsService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    drops: guardianCreationDrops,
+    clock,
+  })
+  // Os jogos do Estúdio na área do responsável (galeria do Estúdio da Faísca, 18/12/2026).
+  const studioGameMarks = new DrizzleStudioGameMarksRepository(db, clock)
+  const guardianStudioGames = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: studioGameMarks,
+    clock,
+  })
+  // Os desenhos do Pinta (galeria do Pinta da Faísca, 19/12/2026): a mesma tabela, `tool: pinta`.
+  const pintaDrawingMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pinta')
+  const guardianPintaDrawings = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: pintaDrawingMarks,
+    clock,
+    tool: 'pinta',
+  })
+  // Os modelos do Molda e as ideias do Pensa (galerias da Faísca, 19/12/2026): a mesma tabela, com
+  // `tool: molda` e `tool: pensa`. As ideias moram em `pensa_boards`, com leitor próprio.
+  const moldaModelMarks = new DrizzleStudioGameMarksRepository(db, clock, 'molda')
+  const guardianMoldaModels = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: guardianCreationsReader,
+    marks: moldaModelMarks,
+    clock,
+    tool: 'molda',
+  })
+  const pensaIdeaMarks = new DrizzleStudioGameMarksRepository(db, clock, 'pensa')
+  const pensaIdeasReader = new DrizzlePensaIdeasGuardianReader(db)
+  const guardianPensaIdeas = new GuardianStudioGamesService({
+    authority: guardianAuthority,
+    creations: pensaIdeasReader,
+    marks: pensaIdeaMarks,
+    clock,
+    tool: 'pensa',
+  })
+  const guardianPensaIdeaDownload = new GuardianPensaIdeasService({
+    authority: guardianAuthority,
+    ideas: pensaIdeasReader,
+    clock,
+  })
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -1204,6 +1299,17 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
+  // Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família.
+  const guardianChildBands = new GetGuardianChildBandsService({
+    authority: guardianAuthority,
+    bands: {
+      bandsOf: async (profileIds) => {
+        const views = await learnerBands.service.ofProfiles(profileIds)
+        return new Map([...views].map(([id, view]) => [id, view.band]))
+      },
+    },
+    clock,
+  })
   const guardianGames = new GetGuardianGamesService({
     authority: guardianAuthority,
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
@@ -1427,6 +1533,8 @@ export async function createApplication(env: Env): Promise<Application> {
         return false
       }
     },
+    // O adulto sem a escolha do ranking não mostra a posição aos outros (16/12/2026).
+    rankingSelfOnly,
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)
@@ -1671,17 +1779,18 @@ export async function createApplication(env: Env): Promise<Application> {
     parentControls,
     usage: usageTime,
   })
+  const studyOrigin = createLearnerLegacyAccessOriginHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+    clock,
+  })
   const recordedLearningAccess = new LearnerLegacyRecordedAccessService({
     positive: {
       decisions: accessRights.decisions,
       rights: accessRights.rights,
       inventory: accessRights.rights,
     },
-    origin: createLearnerLegacyAccessOriginHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
+    origin: studyOrigin,
     entitlements,
     courses,
     kidsRegistry,
@@ -1701,6 +1810,11 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     })
   const learningExecution = createLearningExecution({
+    parentActors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
     bands: learnerBands.service,
     schoolSeats,
     // C2: the badge is admitted explicitly before its first lesson write (reads never admit).
@@ -1823,6 +1937,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
   })
   const courseExecution = createLearningCourseExecution({
+    parentSchool,
     schoolSeats,
     db,
     clock,
@@ -1930,6 +2045,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-11: player de atividades, dupla e Jornada (módulo próprio; ver activity-player.composition.ts).
   const activityPlayer = createActivityPlayer({
+    studyOrigin,
     db,
     env,
     clock,
@@ -1944,6 +2060,7 @@ export async function createApplication(env: Env): Promise<Application> {
     journeyAuthority: new LearningJourneyCourseAuthority(courseExecution.authorization),
     guardianAuthority,
     learnerSubject,
+    adultNames: authGateway,
   })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyAccessAuthority =
@@ -2034,6 +2151,23 @@ export async function createApplication(env: Env): Promise<Application> {
     // Revisão do C3: a régua do perfil da família segue o modo da fonte global das criações.
     creationSource: new DrizzleCreationSourceModeReader(db),
   })
+  // Os quadros do Pensa: as rotas do Pensa e o apagar de vez das ideias tiradas há mais de 30 dias
+  // (as marcas das ideias, 19/12/2026) usam o mesmo serviço.
+  const pensaBoardsService = new PensaBoardService({
+    access: new FreeToolAccessService({
+      actors: createCurrentLearningActorHttpGateway({
+        includeTeamAccess: true,
+        baseUrl: env.AUTH_BASE_URL,
+        internalToken: env.AUTH_INTERNAL_TOKEN,
+        clock,
+      }),
+      reader: new DrizzleFreeToolAccessReader(db, clock, familyCommerceAuthority({ env, clock })),
+      subjects: new DrizzleFreeToolAccessReader(db, clock),
+      shadow: accessRights.shadow,
+      clock,
+    }),
+    store: new DrizzlePensaBoardRepository(db, clock),
+  })
   const server = createServer({
     ...accessRightsHttpDeps(accessRights, env),
     multiplayerHosting: {
@@ -2074,6 +2208,12 @@ export async function createApplication(env: Env): Promise<Application> {
       dashboard: guardianDashboard,
       games: guardianGames,
       lessonNotes: guardianLessonNotes,
+      creations: guardianCreations,
+      studioGames: guardianStudioGames,
+      pintaDrawings: guardianPintaDrawings,
+      moldaModels: guardianMoldaModels,
+      pensaIdeas: guardianPensaIdeas,
+      pensaIdeaDownload: guardianPensaIdeaDownload,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     muralPedidos: {
@@ -2082,11 +2222,26 @@ export async function createApplication(env: Env): Promise<Application> {
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,
+        ...(authGateway ? { identidades: authGateway } : {}),
       }),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     creationExports: {
       service: new CreationExportsService({ exportacoes: creationExports }),
+      learner,
+      clock,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    creationDrops: {
+      service: new CreationDropsService({ drops: guardianCreationDrops }),
+      studioGameMarks: new StudioGameMarksService({ marks: studioGameMarks }),
+      pintaDrawingMarks: new StudioGameMarksService({ marks: pintaDrawingMarks }),
+      moldaModelMarks: new StudioGameMarksService({ marks: moldaModelMarks }),
+      pensaIdeaMarks: new PensaIdeaMarksService({
+        marks: pensaIdeaMarks,
+        boards: pensaBoardsService,
+        clock,
+      }),
       learner,
       clock,
       internalToken: env.INTERNAL_API_TOKEN,
@@ -2283,7 +2438,22 @@ export async function createApplication(env: Env): Promise<Application> {
         tracks: learnerTracks,
       }),
       execution: learningExecution,
+      familyTrial: createFamilyTrial(
+        db,
+        familyCommerceAuthority({ env, clock }),
+        createOwnRegularSessionHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+          clock,
+        }),
+        clock,
+      ),
       courseExecution,
+      // "Ler a transcrição" (Mesa da família, lote 4): a legenda do vídeo, sob demanda.
+      lessonTranscripts: new LessonTranscriptsService({
+        execution: learningExecution,
+        captions: new HttpLessonCaptionsReader(),
+      }),
       accessShadow: accessRights.shadow,
       adultTools,
       listMyCourses,
@@ -2314,6 +2484,7 @@ export async function createApplication(env: Env): Promise<Application> {
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,
+      guardianChildBands,
       parentReportPrefs,
       parentControls,
       usageTime,
@@ -2361,21 +2532,7 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     pensa: {
-      boards: new PensaBoardService({
-        access: new FreeToolAccessService({
-          actors: createCurrentLearningActorHttpGateway({
-            includeTeamAccess: true,
-            baseUrl: env.AUTH_BASE_URL,
-            internalToken: env.AUTH_INTERNAL_TOKEN,
-            clock,
-          }),
-          reader: new DrizzleFreeToolAccessReader(db, clock),
-          subjects: new DrizzleFreeToolAccessReader(db, clock),
-          shadow: accessRights.shadow,
-          clock,
-        }),
-        store: new DrizzlePensaBoardRepository(db, clock),
-      }),
+      boards: pensaBoardsService,
       adultTools,
       store: pensaRepo,
       projects: pensaProjects,
@@ -2958,6 +3115,7 @@ import { accessRightsHttpDeps, createAccessRights } from './access-rights.compos
 import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
+import { parentSchoolAccess } from './application/access/parent-school'
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { BandTrackService } from './application/band-tracks/band-track.service'
 import { LearnerTracksService } from './application/band-tracks/learner-tracks.service'
@@ -2981,6 +3139,7 @@ import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
 import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
+import { familyCommerceAuthority } from './family-commerce-coverage.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
@@ -2997,6 +3156,7 @@ import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
+import { createHubAccessReader } from './infrastructure/persistence/drizzle/hub-access.reader'
 import { DrizzleLearnerTrackReader } from './infrastructure/persistence/drizzle/learner-track.reader'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'

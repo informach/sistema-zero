@@ -7,6 +7,7 @@ import {
   type RecordActivityInteractionCommand,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { examDrawingKey, examVoiceKey } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import { createActivityLabState } from '@sistemazero/core/activity-labs'
 import { createActivityLabInteraction } from '@sistemazero/core/activity-labs/editorial'
@@ -16,6 +17,10 @@ import {
 } from '@sistemazero/core/activity-library'
 import { eq, sql } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
+import {
+  questionJustification,
+  questionNumeric,
+} from '../../../core/tests/support/activity-question-fixtures'
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
   ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES,
@@ -365,6 +370,77 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBe(400)
     })
 
+    test('só a entrega da avaliação pode registrar uma numérica em branco', async () => {
+      const blank = { kind: 'numeric', answer: '', blank: true } as const
+      for (const mode of ['practice', 'assessment'] as const) {
+        const base = modeContent(mode)
+        const publication = ActivityPublicationContentSchema.parse({
+          ...base,
+          variants: base.variants.map((variant) => ({
+            ...variant,
+            steps: variant.steps.map((step) => ({
+              ...step,
+              workspace: { kind: 'interactive', interaction: questionNumeric },
+            })),
+          })),
+        })
+        const { kid, view } = await startNew(publication)
+        const send = (change: Partial<RecordActivityInteractionCommand>) =>
+          action(kid, view, command(view, change))
+        expect((await send({ state: { ...blank, answer: '0,5' } })).status).toBe(400)
+        expect((await send({ state: blank, action: 'save' })).status).toBe(400)
+        expect(await rows(view)).toHaveLength(0)
+        const response = await send({ state: blank })
+        if (mode === 'practice') {
+          expect(response.status).toBe(400)
+          expect((await complete(kid, view)).body.error?.code).toBe('ATTEMPT_INCOMPLETE')
+        } else {
+          expect(response.status).toBe(200)
+          const submitted = ActivityPlayerViewSchema.parse(response.body)
+          expect(submitted).not.toHaveProperty('assessmentReview')
+          expect(submitted.interactions?.[0]?.result).toBe('pending')
+          const done = ActivityPlayerViewSchema.parse((await complete(kid, submitted)).body)
+          expect(done.assessmentReview?.[0]?.answerText).toBe('0,5 m')
+          expect(done.interactions?.[0]?.result).toBe('not_yet')
+        }
+      }
+    })
+
+    test('a resposta explicada leva o desenho e a fala só da própria tentativa, e só na prova', async () => {
+      for (const mode of ['practice', 'assessment'] as const) {
+        const base = modeContent(mode)
+        const publication = ActivityPublicationContentSchema.parse({
+          ...base,
+          variants: base.variants.map((variant) => ({
+            ...variant,
+            steps: variant.steps.map((step) => ({
+              ...step,
+              workspace: {
+                kind: 'interactive',
+                interaction: { ...questionJustification, hints: [] },
+              },
+            })),
+          })),
+        })
+        const { kid, view } = await startNew(publication)
+        const stepId = view.content.steps[0]?.id ?? ''
+        const owner = { profileId: kid.profileId, attemptId: view.attempt.id, stepId }
+        const drawing = { key: examDrawingKey(owner), width: 640, height: 400, bytes: 9_000 }
+        const voice = { key: examVoiceKey(owner, 'webm'), seconds: 8, bytes: 40_000 }
+        const alheio = {
+          ...drawing,
+          key: examDrawingKey({ ...owner, attemptId: randomUUID() }),
+        }
+        const send = (state: unknown) =>
+          action(kid, view, command(view, { action: 'save', state } as never))
+        expect((await send({ kind: 'justification', answer: '', drawing: alheio })).status).toBe(
+          400,
+        )
+        const response = await send({ kind: 'justification', answer: '', drawing, voice })
+        expect(response.status).toBe(mode === 'assessment' ? 200 : 400)
+      }
+    })
+
     test('prática aceita tentativa válida incorreta e não aceita envio vazio nem só salvamento', async () => {
       const f = await startNew(modeContent('practice'))
       const empty = await action(
@@ -400,8 +476,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const view = ActivityPlayerViewSchema.parse(submitted.body)
       expect(view.interactions?.[0]).toMatchObject({ result: 'pending', feedback: '', summary: '' })
       expect(view.interactions?.[0]).not.toHaveProperty('review')
+      expect(view).not.toHaveProperty('assessmentReview')
       const resumed = await get(f.kid, view)
       expect(resumed.interactions?.[0]?.result).toBe('pending')
+      expect(resumed).not.toHaveProperty('assessmentReview')
       const evidence = await rows(view)
       expect(evidence[0]?.result).toBe('not_yet')
       const done = await complete(f.kid, view)
@@ -409,6 +487,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const completed = ActivityPlayerViewSchema.parse(done.body)
       expect(completed.interactions?.[0]?.result).toBe('not_yet')
       expect(completed.interactions?.[0]?.feedback.length).toBeGreaterThan(0)
+      expect(Array.isArray(completed.assessmentReview)).toBe(true)
       expect((await action(f.kid, completed, command(completed))).body.error?.code).toBe(
         'ATTEMPT_CLOSED',
       )

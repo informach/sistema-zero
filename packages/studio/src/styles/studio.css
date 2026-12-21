@@ -222,7 +222,19 @@
  * utilitárias do cartão (`mt-2`, `flex-1`, `w-full`), que existem para o cartão de sempre.
  */
 [data-sz-theme] .sz-project-card--block {
-  contain-intrinsic-size: auto 240px 320px;
+  contain-intrinsic-size: auto 240px 368px;
+}
+/* Faísca: o nome numa linha (o ⋯ redondo ao lado), os selos logo abaixo e a capa grande. */
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name {
+  min-height: 0;
+  align-items: center;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__name .sz-tool-card-title {
+  -webkit-line-clamp: 1;
+}
+[data-sz-theme] .sz-project-card--block > .sz-project-card__cover {
+  margin-top: 0.75rem;
+  border-radius: 1rem;
 }
 [data-sz-theme] .sz-project-card--row {
   contain-intrinsic-size: auto 600px 88px;
@@ -820,6 +832,115 @@
   }
   .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
     background: color-mix(in oklab, var(--color-sz-joy) 86%, var(--color-sz-panel));
+  }
+
+  /* ── A barra da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
+     (15/12/2026, prancha B0): quadrados brancos de cantos 16 com fio e degrau cinza-azulado,
+     marca grande, nome e Salvo em pílulas, e o Compartilhar amarelo com degrau. Os botões da
+     direita são um pouco mais largos que altos (62 × 54). ── */
+  [data-sz-faisca] .sz-bar {
+    --sz-faisca-ink: #0f1a33;
+    --sz-faisca-edge: #dfe5f0;
+    gap: 0.875rem;
+    min-height: 5.5rem;
+    padding-inline: 1.375rem;
+    border-bottom: 2px solid #e3e8f2;
+    background: #fff;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-back__circle,
+  [data-sz-faisca] .sz-bar .sz-bar-icon-btn,
+  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon,
+  [data-sz-faisca] .sz-bar .sz-tool-btn-menu {
+    width: 3.875rem;
+    height: 3.375rem;
+    min-height: 3.375rem;
+    border: 0;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--sz-faisca-ink);
+    box-shadow:
+      0 0 0 2px var(--sz-faisca-edge),
+      0 3px 0 var(--sz-faisca-edge);
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-back__circle {
+    width: 3.375rem;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-back__circle > svg,
+  [data-sz-faisca] .sz-bar .sz-tool-btn-menu > svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+  [data-sz-faisca]
+    .sz-bar
+    :is(.sz-bar-icon-btn, .sz-bar-pill--soft.sz-bar-pill--icon, .sz-tool-btn-menu):hover:not(
+      :disabled
+    ),
+  [data-sz-faisca] .sz-bar .sz-bar-back:hover .sz-bar-back__circle {
+    background: #f1f5fc;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-icon-btn:disabled {
+    box-shadow: 0 0 0 2px var(--sz-faisca-edge);
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon[aria-pressed="true"] {
+    background: #fff4f4;
+    color: #b42b2b;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-brand {
+    margin-inline-start: 0.375rem;
+    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
+    font-size: 2rem;
+    color: var(--sz-faisca-ink);
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-divider {
+    width: 2px;
+    height: 2.5rem;
+    margin-inline: 0.375rem;
+    background: #e3e8f2;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-name {
+    min-height: 3.125rem;
+    padding-inline: 1.125rem;
+    background: #e9eef8;
+    color: var(--sz-faisca-ink);
+    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
+    font-size: 1.3125rem;
+    font-weight: 800;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-name > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-seal {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
+    font-size: 1.25rem;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-seal > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-seal--ok {
+    background: #dff5e6;
+    box-shadow: 0 0 0 2px #b8e6c8;
+    color: #1c7a42;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-pill--joy {
+    min-height: 3.625rem;
+    padding-inline: 1.375rem;
+    border-radius: 1.125rem;
+    background: #ffc02e;
+    color: var(--sz-faisca-ink);
+    box-shadow: 0 4px 0 #c98f00;
+    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
+    font-size: 1.375rem;
+  }
+  [data-sz-faisca] .sz-bar .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
+    background: #ffcb52;
+  }
+  [data-sz-faisca] .sz-bar .sz-tool-supports {
+    display: inline-flex;
+    gap: 0.875rem;
   }
 
   /*
@@ -2465,6 +2586,17 @@
   background: #bfdbfe;
   color: #0f2a5c;
 }
+/* Faísca: os selos numa linha própria abaixo do nome, um pouco maiores. */
+.sz-project-tags--inline {
+  position: static;
+  margin-top: 0.5rem;
+  gap: 6px;
+}
+.sz-project-tags--inline > .sz-project-tag {
+  padding: 3px 10px;
+  font-size: 13px;
+  border: 1px solid color-mix(in oklab, var(--color-sz-fg) 12%, transparent);
+}
 /* O passeio de primeiros passos: um balão azul-marinho perto da peça que ele apresenta. */
 .sz-tour {
   position: fixed;
@@ -2600,6 +2732,24 @@
 [data-sz-theme] .blocklyTrash {
   /* biome-ignore lint/complexity/noImportantStyles: o Blockly anima a opacidade da lixeira inline (0,4 parada). */
   opacity: 0.85 !important;
+}
+/* A6 da proposta do canvas da Faísca (15/12/2026): o cartão do canto, atrás do zoom e da lixeira
+   (`DockCard` em `blockly/workspaceControls.ts`). Só desenho: o toque passa para quem está embaixo. */
+[data-sz-theme] .sz-dock-card {
+  fill: var(--color-sz-panel);
+  stroke: var(--color-sz-border);
+  stroke-width: 2px;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.12));
+  pointer-events: none;
+}
+/* O desenho redondo do zoom e o traço até a lixeira são da Faísca (o CSS dela os mostra). */
+.sz-dock-botao,
+.sz-dock-traco {
+  display: none;
+  pointer-events: none;
+}
+[data-sz-theme] .injectionDiv[data-sz-controls="pending"] .sz-dock-card {
+  visibility: hidden;
 }
 /* Até a lixeira e o zoom irem para o lugar deles (mais altos, a lixeira por cima dos blocos, o
    desenho em vetor: `blockly/workspaceControls.ts`, baixado logo depois da injeção), eles ficam
@@ -2782,10 +2932,10 @@
  */
 @layer components {
   [data-band] .sz-bar {
-    --sz-bar-hit: var(--fx-toque);
+    --sz-bar-hit: var(--fx-toque, 2.5rem);
     --sz-bar-sec: var(--sz-tool-surface, var(--color-sz-panel));
     --sz-bar-linha: var(--sz-tool-line, var(--color-sz-border));
-    min-height: calc(var(--fx-toque) + 1.25rem);
+    min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
     gap: 0.5rem;
   }
   [data-band] .sz-bar :is(.sz-bar__start, .sz-bar__end) {
@@ -2795,11 +2945,11 @@
   [data-band] .sz-bar .sz-bar-back__circle {
     background: var(--sz-bar-sec);
     color: var(--color-sz-fg);
-    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-bar-linha);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--sz-bar-linha);
     font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
   }
   [data-band] .sz-bar :is(.sz-bar-pill, .sz-bar-mode) {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
   }
   [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) {
     color: var(--color-sz-fg);
@@ -2808,7 +2958,7 @@
     color: var(--color-sz-error);
   }
   [data-band] .sz-bar .sz-bar-modes {
-    padding: calc(max(var(--fx-contorno), 1.5px) + 3px);
+    padding: calc(max(var(--fx-contorno, 1px), 1.5px) + 3px);
   }
   [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"],
   [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"]:hover {
@@ -2817,8 +2967,8 @@
   }
   /* A única principal: o Rodar (Jogo 2D, Pro). */
   [data-band] .sz-bar .sz-bar-pill--primary {
-    min-height: var(--fx-toque);
-    box-shadow: 0 var(--fx-relevo) 0
+    min-height: var(--fx-toque, 2.5rem);
+    box-shadow: 0 var(--fx-relevo, 0px) 0
       var(--sz-tool-cta-degrau, color-mix(in oklab, var(--sz-bar-cta) 62%, black));
     font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
   }
@@ -2826,7 +2976,7 @@
   [data-band] .sz-bar[data-sz-cena-viva] .sz-bar-pill--joy {
     background: var(--color-sz-joy);
     color: var(--color-sz-on-joy);
-    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
+    box-shadow: 0 var(--fx-relevo, 0px) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
   }
   @media (min-width: 80rem) {
     [data-band] .sz-bar .sz-bar__start > .sz-bar-name:not(.sz-bar-name--icon) {
@@ -2840,11 +2990,11 @@
   }
   /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
   [data-band] :is(.sz-pro-stage, .sz-pro-dock, [data-sz-uma-mudanca]) .sz-pro-btn {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
     border: 0;
     background: var(--sz-tool-surface, var(--color-sz-panel));
     color: var(--color-sz-fg);
-    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px)
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px)
       var(--sz-tool-line, var(--color-sz-border));
   }
   [data-band] .sz-pro-dock .sz-pro-btn--primary {
@@ -2852,5 +3002,2238 @@
   }
   [data-band] .sz-pro-hard {
     box-shadow: none;
+  }
+}
+
+/* A faixa "Minha ideia" do Pensa Faísca (15/12/2026, `studio/IdeaStrip.tsx`): a casca é a do
+   painel da missão (`tool-chrome.css`); aqui só o palco e os cartões dos passos. As cores das
+   gavetas são as dos blocos da Cena Viva (`FAISCA_DRAWERS` do core). */
+@layer components {
+  .sz-idea-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .sz-idea-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.625rem;
+    border-radius: 1rem;
+    background: var(--sz-tool-surface-2, var(--color-sz-panel-soft));
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .sz-idea-figure img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .sz-idea-figure__empty {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px dashed var(--sz-tool-line, var(--color-sz-border));
+    border-radius: 0.875rem;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+    font-size: 1.5rem;
+  }
+  .sz-idea-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-idea-step {
+    --sz-idea-cor: var(--sz-tool-line, var(--color-sz-border));
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--sz-tool-line, var(--color-sz-border));
+    border-left: 6px solid var(--sz-idea-cor);
+    border-radius: 1rem;
+    background: var(--sz-tool-surface, var(--color-sz-panel));
+  }
+  .sz-idea-step[data-colour="mover"] {
+    --sz-idea-cor: #2f6fe0;
+  }
+  .sz-idea-step[data-colour="jeito"] {
+    --sz-idea-cor: #7b4fd6;
+  }
+  .sz-idea-step[data-colour="som"] {
+    --sz-idea-cor: #c93d78;
+  }
+  .sz-idea-step[data-colour="cena"] {
+    --sz-idea-cor: #15935a;
+  }
+  .sz-idea-step[data-done="true"] {
+    background: var(--sz-tool-sig-ok-tint, color-mix(in oklab, #15935a 14%, white));
+  }
+  .sz-idea-step__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--sz-idea-cor);
+  }
+  .sz-idea-step__icon img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .sz-idea-step__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sz-idea-step__title {
+    font-family: var(--sz-tool-font-display, inherit);
+    font-weight: 800;
+  }
+  .sz-idea-step__done {
+    flex: none;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: #15935a;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .sz-idea-hint {
+    margin: 0;
+    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
+  }
+  /* A leitura do quadro falhou: a frase grande, no lugar da faixa que sumia. */
+  .sz-idea-failed {
+    margin: 0;
+    font-family: var(--font-display, inherit);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+}
+
+/* A arrumação do palco da Cena Viva no Estúdio (L2 da proposta do canvas da Faísca, 15/12/2026,
+   `official-extensions/cena-viva/CenaArrumacao.tsx`): embaixo do palco, no MESMO painel escuro do
+   jogo (canvas "Cena Viva: blocos e palco redesenhados", 15/12/2026), as fileiras Personagens e
+   Cenários lado a lado e, depois de uma linha, o escolhido. Toques de 72px, figuras e voz. */
+@layer components {
+  .sz-cena-palco {
+    flex: 0 1 auto;
+  }
+  /* O cabeçalho do palco da Cena Viva no desenho do canvas: "Jogo" grande, a pílula redonda e um
+     separador antes do "Jogo maior". */
+  .sz-pro-stage__head--cena .sz-pro-stage__title {
+    font: 800 1.875rem / 1 var(--font-family-display);
+  }
+  .sz-pro-stage__head--cena .sz-pro-pill {
+    min-height: 2.125rem;
+    padding: 0 0.875rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--sz-pro-pill-tone) 12%, #ffffff);
+    color: #0f1a33;
+    font: 800 1rem / 1 var(--font-family-display);
+  }
+  .sz-pro-stage__head--cena .sz-pro-pill::before {
+    display: block;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--sz-pro-pill-tone);
+  }
+  .sz-pro-stage__head--cena .sz-pro-btn--sm {
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    color: #0f1a33;
+    font: 800 1.0625rem / 1 var(--font-family-display);
+  }
+  .sz-pro-stage__head--cena .sz-pro-btn--sm.sz-pro-btn--icon {
+    width: 3rem;
+    padding-inline: 0;
+    border-radius: 0.875rem;
+  }
+  .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .sz-pro-stage__sep {
+    width: 2px;
+    height: 2.125rem;
+    background: #e3e8f2;
+  }
+  /* Base zero: o que o painel tem dentro (a bandeja aberta) rola nele e não aperta o palco; o
+     palco só encolhe quando o painel não teria nem o mínimo (o `min-height` do componente). */
+  .sz-cena-arrumacao-slot {
+    flex: 1 1 0;
+    container-type: inline-size;
+    overflow: auto;
+    background: #1b2547;
+    color: #ffffff;
+  }
+  .sz-cena-arrumacao {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.375rem 1.125rem;
+  }
+  /* Duas colunas: Personagens (quebra linha dentro dela, nada escondido numa rolagem) e Cenários
+     (do tamanho dela, à direita, com o traço). Com muitos personagens (`--cheio`, quatro ou mais)
+     os cenários viram 2 × 2 para sobrar largura; com nove ou mais (`--lotado`) as miniaturas
+     diminuem. A bandeja do + ocupa a largura toda, embaixo. */
+  .sz-cena-arrumacao {
+    --sz-cena-thumb: 4rem;
+  }
+  .sz-cena-arrumacao--lotado {
+    --sz-cena-thumb: 3.5rem;
+  }
+  .sz-cena-arrumacao__rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem 1.375rem;
+    min-width: 0;
+  }
+  .sz-cena-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .sz-cena-row--cenas {
+    padding-left: 1.375rem;
+    border-left: 2px solid rgb(255 255 255 / 0.14);
+  }
+  .sz-cena-row__head {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: 800 1.3125rem / 1 var(--font-family-display);
+    cursor: pointer;
+  }
+  /* Sem rolagem de lado: as miniaturas quebram linha (com rolagem, o tracejado do "+" saía
+     cortado na direita e quem passava da largura ficava escondido). */
+  .sz-cena-row__items,
+  .sz-cena-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+  /* No máximo 5 por linha (os 4 prontos e o + de trazer, 16/12/2026): um cenário trazido a mais
+     quebra a linha em vez de alargar a coluna e empurrar o + dos personagens para baixo. */
+  .sz-cena-row--cenas .sz-cena-row__items {
+    max-width: calc(5 * (var(--sz-cena-thumb) + 0.5rem) + 4 * 0.625rem);
+  }
+  .sz-cena-arrumacao--cheio .sz-cena-row--cenas .sz-cena-row__items {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+  .sz-cena-tray {
+    order: 3;
+    grid-column: 1 / -1;
+    margin: 0;
+    border: 2px dashed #8f9bbd;
+    border-radius: 1.25rem;
+    padding: 0.5rem;
+  }
+  .sz-cena-thumb {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    width: var(--sz-cena-thumb);
+    height: var(--sz-cena-thumb);
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 1rem;
+    background: #2a3766;
+    color: #ffffff;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-thumb img {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .sz-cena-thumb--wide {
+    width: calc(var(--sz-cena-thumb) + 0.5rem);
+  }
+  .sz-cena-thumb--wide img {
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+  /* O cenário com a lixeira no canto (17/12/2026): só o do começo, e só com outro à vista. A
+     lixeira é irmã da miniatura (botão dentro de botão não pode). */
+  .sz-cena-scene {
+    position: relative;
+    display: flex;
+    flex: none;
+  }
+  .sz-cena-scene__out {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 2px solid #1b2547;
+    border-radius: 999px;
+    background: #ef4d4d;
+    color: #ffffff;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.3);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-scene__out:focus-visible {
+    outline: 3px solid #ffc02e;
+    outline-offset: 2px;
+  }
+  .sz-cena-thumb__word {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-cena-thumb[aria-pressed="true"] {
+    background: #323f72;
+    box-shadow: inset 0 0 0 3px #ffc02e;
+  }
+  .sz-cena-thumb--add,
+  .sz-cena-thumb--bring {
+    background: transparent;
+    color: #c4cce0;
+    box-shadow: inset 0 0 0 3px #8f9bbd;
+  }
+  .sz-cena-thumb--add {
+    border: 3px dashed #8f9bbd;
+    box-shadow: none;
+  }
+  .sz-cena-thumb--add.is-open {
+    background: #323f72;
+    color: #ffffff;
+    border-color: #ffc02e;
+  }
+  .sz-cena-thumb:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .sz-cena-thumb:focus-visible,
+  .sz-cena-btn:focus-visible,
+  .sz-cena-row__head:focus-visible {
+    outline: 3px solid #ffc02e;
+    outline-offset: 3px;
+  }
+  .sz-cena-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgb(255 255 255 / 0.14);
+  }
+  .sz-cena-card__figure {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .sz-cena-card__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .sz-cena-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    min-width: 0;
+  }
+  .sz-cena-card__name {
+    margin: 0;
+    overflow: hidden;
+    font: 800 1.875rem / 1 var(--font-family-display);
+    text-overflow: ellipsis;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  .sz-cena-card__actions {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .sz-cena-card__ask {
+    flex-basis: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-cena-card__ask p {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+  }
+  .sz-cena-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.875rem;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-btn--redondo {
+    justify-content: center;
+    width: 2.875rem;
+    padding: 0;
+  }
+  .sz-cena-btn--out {
+    gap: 0.625rem;
+    min-height: 3.625rem;
+    padding: 0 1.5rem;
+    background: #ffffff;
+    color: #e5383b;
+    font: 800 1.375rem / 1 var(--font-family-display);
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.3);
+  }
+  .sz-cena-card__actions > .sz-cena-btn--out {
+    margin-left: auto;
+  }
+  .sz-cena-card__ask .sz-cena-btn--out {
+    margin-left: 0;
+  }
+  /* Estreito, as duas fileiras ficam uma embaixo da outra, sem o separador. */
+  /* Palco mais estreito (o Estúdio numa tela de 1280): os cenários sempre em 2 × 2, para a coluna
+     dos personagens ter largura. */
+  @container (max-width: 42rem) {
+    .sz-cena-row--cenas .sz-cena-row__items {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+  /* Na Faísca a ação de tirar fica no cartão. Em um tablet, três cenários
+     por linha deixam o cartão visível mesmo depois de trazer um desenho. */
+  @container (min-width: 25rem) and (max-width: 42rem) {
+    .sz-cena-arrumacao--faisca {
+      --sz-cena-thumb: 3.25rem;
+      padding: 0.75rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+      padding-left: 0.75rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      grid-template-columns: repeat(3, auto);
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-card {
+      margin-top: 0.625rem;
+      padding-top: 0.625rem;
+    }
+  }
+  /* Com o plano do Pensa aberto, a bandeja pode ter só 140px de altura.
+     Reserve espaço para Personagens e use o restante para os fundos e o +. */
+  .sz-cena-arrumacao-slot:has(> .sz-cena-arrumacao--faisca) {
+    container-type: size;
+  }
+  @container (min-width: 31rem) and (max-height: 16rem) {
+    .sz-cena-arrumacao--faisca {
+      --sz-cena-thumb: 3rem;
+      padding: 0.25rem 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-arrumacao__rows {
+      column-gap: 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row {
+      gap: 0.25rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+      padding-left: 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row__items {
+      gap: 0.375rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      display: flex;
+      max-width: calc(100cqw - 10rem);
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-thumb--wide {
+      width: var(--sz-cena-thumb);
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-card {
+      margin-top: 0.25rem;
+      padding-top: 0.25rem;
+    }
+  }
+  /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão
+     fica numa linha só, mais compacto (figura, nome com reticências, Ouvir e "Tirar da cena"): em
+     duas linhas o "Tirar" caía abaixo da dobra com muitos personagens. */
+  @container (max-width: 30rem) {
+    .sz-cena-arrumacao__rows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sz-cena-row--cenas {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .sz-cena-row--cenas .sz-cena-row__items,
+    .sz-cena-arrumacao--cheio .sz-cena-row--cenas .sz-cena-row__items {
+      display: flex;
+    }
+  }
+  @container (min-width: 25rem) and (max-width: 30rem) {
+    .sz-cena-arrumacao--faisca .sz-cena-arrumacao__rows {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.625rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row__items {
+      gap: 0.375rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      display: grid;
+    }
+  }
+  @container (max-width: 42rem) {
+    .sz-cena-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.75rem;
+    }
+    .sz-cena-card__figure {
+      width: 3rem;
+      height: 3rem;
+    }
+    .sz-cena-card__body {
+      display: contents;
+    }
+    .sz-cena-card__name {
+      font-size: 1.375rem;
+    }
+    .sz-cena-card__body > .sz-cena-card__actions {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+    }
+    .sz-cena-card__ask {
+      grid-column: 1 / -1;
+    }
+    .sz-cena-card .sz-cena-btn--out {
+      min-height: 3rem;
+      padding: 0 1rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
+     cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
+  .sz-cena-gaveta {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    container-type: inline-size;
+  }
+  .sz-cena-gaveta__fundo {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgb(10 16 36 / 0.55);
+    cursor: default;
+  }
+  .sz-cena-gaveta__painel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 88%;
+    min-height: 0;
+    padding: 0.625rem 1.25rem 1.25rem;
+    border-radius: 30px 30px 0 0;
+    outline: none;
+    animation: sz-cena-gaveta-sobe 220ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sz-cena-gaveta__painel {
+      animation: none;
+    }
+  }
+  @keyframes sz-cena-gaveta-sobe {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .sz-cena-gaveta__alca {
+    align-self: center;
+    width: 4rem;
+    height: 0.375rem;
+    border-radius: 999px;
+  }
+  .sz-cena-gaveta__topo {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .sz-cena-gaveta__titulo {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .sz-cena-gaveta__ouvir,
+  .sz-cena-gaveta__fechar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__corpo {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.25rem 0.25rem 0.5rem;
+  }
+  .sz-cena-gaveta__grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container (max-width: 34rem) {
+    .sz-cena-gaveta__grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 24rem) {
+    .sz-cena-gaveta__grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .sz-cena-gaveta__item {
+    display: flex;
+    min-width: 0;
+  }
+  .sz-cena-gaveta__cartao,
+  .sz-cena-gaveta__novo {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .sz-cena-gaveta__cartao:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  .sz-cena-gaveta__cartao.is-trazendo {
+    animation: sz-cena-gaveta-pulsa 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes sz-cena-gaveta-pulsa {
+    to {
+      transform: scale(0.96);
+    }
+  }
+  .sz-cena-gaveta__figura {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    font-size: 2.5rem;
+  }
+  /* A miniatura cresce até o cartão: o desenho pequeno do Pinta não fica um pontinho. */
+  .sz-cena-gaveta__figura img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+  }
+  .sz-cena-gaveta__selo {
+    position: absolute;
+    top: -0.375rem;
+    right: -0.375rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #2fb36b;
+    color: #fff;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  }
+  .sz-cena-gaveta__nome {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-cena-gaveta__vazio,
+  .sz-cena-gaveta__aviso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.5rem 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .sz-cena-gaveta__vazio p,
+  .sz-cena-gaveta__aviso p {
+    margin: 0;
+  }
+  .sz-cena-gaveta__novo--grande {
+    flex: none;
+    width: 9rem;
+    height: 9rem;
+    justify-content: center;
+  }
+  .sz-cena-gaveta__tentar {
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #1b5cf3;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__erro {
+    margin: 0;
+    padding: 0.625rem 0.875rem;
+    border-radius: 14px;
+    background: #fde8e8;
+    color: #9b1c1c;
+    font-weight: 700;
+  }
+  .sz-cena-gaveta__status {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sz-cena-gaveta__ponto {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: #2fb36b;
+  }
+
+  /* Faísca: escura, figura grande, sem texto para ler. */
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__painel {
+    background: #24305a;
+    color: #fff;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.35);
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__alca {
+    background: #4a5a8c;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__titulo {
+    font-size: 2.5rem;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__ouvir {
+    background: #ffc21a;
+    color: #24305a;
+    box-shadow: 0 5px 0 #b8860b;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__fechar {
+    background: #3a4a7c;
+    color: #fff;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao {
+    padding: 0.75rem;
+    border-radius: 24px;
+    background: #31406f;
+    box-shadow: 0 6px 0 #141c38;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao.is-no-jogo {
+    box-shadow:
+      0 0 0 5px #ffc21a,
+      0 6px 0 #141c38;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__novo {
+    justify-content: center;
+    min-height: 100%;
+    aspect-ratio: 1;
+    border: 4px dashed #ffc21a;
+    border-radius: 24px;
+    background: rgb(255 194 26 / 0.08);
+    color: #ffc21a;
+  }
+  .sz-cena-gaveta--faisca.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+    border-color: #2ec4a6;
+    background: rgb(46 196 166 / 0.1);
+    color: #2ec4a6;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__aviso,
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio {
+    color: #c8d1ea;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio p {
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.75rem;
+    color: #fff;
+  }
+
+  /* Explorador: clara, com o nome escrito, o botão "Trazer" e os filtros. */
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__painel {
+    background: #eef3fb;
+    color: #1b2547;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.25);
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__alca {
+    background: #c9d4ea;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__titulo {
+    font-size: 2rem;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__ouvir {
+    background: #1b5cf3;
+    color: #fff;
+    box-shadow: 0 4px 0 #0f3aa3;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__fechar {
+    background: #dfe6f3;
+    color: #1b2547;
+  }
+  .sz-cena-gaveta__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-cena-gaveta__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 2px solid #c9d4ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b2547;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__chip[aria-pressed="true"] {
+    border-color: #1b2547;
+    background: #1b2547;
+    color: #fff;
+  }
+  .sz-cena-gaveta__busca {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid #c9d4ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b2547;
+    font: inherit;
+    font-size: 1.0625rem;
+    outline: none;
+  }
+  .sz-cena-gaveta__busca:focus {
+    border-color: #1b5cf3;
+  }
+  /* O nome escrito precisa de largura: cartões de pelo menos 9,5rem, o nome em até duas linhas. */
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__grade {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__nome {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__cartao {
+    padding: 0.75rem 0.75rem 0.875rem;
+    border-radius: 20px;
+    background: #fff;
+    color: #1b2547;
+    box-shadow: 0 5px 0 #c9d4ea;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__figura {
+    border-radius: 14px;
+    background: #f3f6fc;
+  }
+  .sz-cena-gaveta__acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    width: 100%;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: #1b5cf3;
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .sz-cena-gaveta--molda .sz-cena-gaveta__acao {
+    background: #127a66;
+  }
+  .sz-cena-gaveta .sz-cena-gaveta__acao--no-jogo {
+    background: #e2f6ea;
+    color: #1d6b42;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo {
+    justify-content: center;
+    min-height: 100%;
+    padding: 0.75rem;
+    border: 3px dashed #1b5cf3;
+    border-radius: 20px;
+    background: rgb(27 92 243 / 0.05);
+    color: #1b5cf3;
+  }
+  .sz-cena-gaveta--explorador.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+    border-color: #127a66;
+    background: rgb(18 122 102 / 0.06);
+    color: #127a66;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo .sz-cena-gaveta__nome {
+    white-space: normal;
+    text-align: center;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__vazio p {
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.5rem;
+  }
+  .sz-cena-gaveta__cartao:focus-visible,
+  .sz-cena-gaveta__novo:focus-visible,
+  .sz-cena-gaveta__chip:focus-visible,
+  .sz-cena-gaveta__ouvir:focus-visible,
+  .sz-cena-gaveta__fechar:focus-visible {
+    outline: 3px solid #ffc21a;
+    outline-offset: 3px;
+  }
+
+  /* Trazer do Pinta / do Molda por faixa (16/12/2026, canvas "janelas por faixa"): a página do
+     Construtor e do Inventor e a janela "Trazer materiais" do Arquiteto em diante. Só tokens. */
+  .sz-trazer {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__grupo {
+    margin: 0;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .sz-trazer__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer__voltar {
+    border-radius: 999px;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.35rem 0.85rem;
+    font-weight: 600;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__voltar:hover {
+    border-color: var(--color-sz-accent);
+  }
+  .sz-trazer__titulo {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .sz-trazer__contagem {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer__busca {
+    height: 2.5rem;
+    min-width: 12rem;
+    flex: 1;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.85rem;
+    color: var(--color-sz-fg);
+    outline: none;
+  }
+  .sz-trazer__busca:focus,
+  .sz-trazer__ordem:focus {
+    border-color: var(--color-sz-accent);
+  }
+  .sz-trazer__rotulo {
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__ordem {
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.6rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__vistas {
+    display: inline-flex;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    overflow: hidden;
+  }
+  .sz-trazer__vista {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-sz-fg-soft);
+    background: var(--color-sz-bg);
+  }
+  .sz-trazer__vista[aria-pressed="true"] {
+    background: var(--color-sz-accent);
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer__fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sz-trazer__ficha,
+  .sz-trazer-m__filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-sz-fg);
+  }
+  /* Escolhida = o azul chapado do "Grade": o `accent-soft` do tema kids é um azul escuro, e o
+     texto escuro sumia nele. */
+  .sz-trazer__ficha[aria-pressed="true"],
+  .sz-trazer-m__filtro[aria-pressed="true"] {
+    border-color: var(--color-sz-accent);
+    background: var(--color-sz-accent);
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer__numero {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-sz-fg-soft);
+  }
+  [aria-pressed="true"] > .sz-trazer__numero {
+    color: inherit;
+  }
+  .sz-trazer__corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    gap: 1rem;
+    align-items: start;
+  }
+  .sz-trazer__grade {
+    --sz-trazer-cols: 5;
+    display: grid;
+    grid-template-columns: repeat(var(--sz-trazer-cols), minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  [data-sz-trazer-inventor] .sz-trazer__grade {
+    --sz-trazer-cols: 6;
+  }
+  .sz-trazer__cartao {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-radius: 1rem;
+    border: 2px solid var(--color-sz-border-soft);
+    background: var(--color-sz-panel-soft);
+    padding: 0.5rem;
+    text-align: left;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__cartao:hover {
+    border-color: var(--color-sz-border);
+  }
+  .sz-trazer__cartao[aria-pressed="true"],
+  .sz-trazer__cartao[aria-checked="true"] {
+    border-color: var(--color-sz-accent);
+    box-shadow: 0 0 0 2px var(--color-sz-accent-soft);
+  }
+  .sz-trazer__cartao:focus-visible {
+    outline: 3px solid var(--color-sz-focus);
+    outline-offset: 2px;
+  }
+  .sz-trazer__figura {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.7rem;
+    background: var(--color-sz-bg);
+    object-fit: contain;
+  }
+  .sz-trazer__figura--emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+  .sz-trazer__figura--grande {
+    aspect-ratio: 4 / 3;
+    font-size: 3.5rem;
+  }
+  .sz-trazer__nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .sz-trazer__tipo,
+  .sz-trazer__tamanho,
+  .sz-trazer__data {
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__selo {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+  .sz-trazer__selo--novo {
+    border-radius: 999px;
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+    padding: 0.1rem 0.5rem;
+  }
+  .sz-trazer__selo--mudou,
+  .sz-trazer__selo--no {
+    color: var(--color-sz-success);
+  }
+  /* A lista: uma linha por desenho, com o tamanho e a data. */
+  .sz-trazer__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .sz-trazer__lista .sz-trazer__cartao {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1.4fr) minmax(0, 1fr) 6rem 6rem auto;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .sz-trazer__lista .sz-trazer__figura {
+    width: 3rem;
+  }
+  .sz-trazer__lista .sz-trazer__selo {
+    align-self: center;
+    justify-self: end;
+  }
+  .sz-trazer__previa {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 1rem;
+  }
+  .sz-trazer__previa-rotulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__previa-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .sz-trazer__previa-nome {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  .sz-trazer__fatos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  .sz-trazer__fatos dt {
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__fatos dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .sz-trazer__fatos dd[data-sz-trazer-estado="mudou"] {
+    color: var(--color-sz-success);
+  }
+  .sz-trazer__dica {
+    margin: 0;
+    border-radius: 0.75rem;
+    background: var(--color-sz-bg-soft);
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__erro {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-sz-error);
+  }
+  .sz-trazer__acao {
+    width: 100%;
+    justify-content: center;
+  }
+  .sz-trazer__revisao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-warn);
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+  }
+  /* A janela num notebook pequeno: menos colunas, para o nome e o selo caberem no cartão. */
+  @container (max-width: 70rem) {
+    .sz-trazer__grade {
+      --sz-trazer-cols: 4;
+    }
+    [data-sz-trazer-inventor] .sz-trazer__grade {
+      --sz-trazer-cols: 5;
+    }
+  }
+  @container (max-width: 52rem) {
+    .sz-trazer__corpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sz-trazer__previa {
+      position: static;
+      order: -1;
+    }
+    .sz-trazer__grade {
+      --sz-trazer-cols: 3;
+    }
+    [data-sz-trazer-inventor] .sz-trazer__grade {
+      --sz-trazer-cols: 4;
+    }
+    .sz-trazer__lista .sz-trazer__cartao {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+    }
+    .sz-trazer__lista .sz-trazer__tipo,
+    .sz-trazer__lista .sz-trazer__tamanho,
+    .sz-trazer__lista .sz-trazer__data {
+      display: none;
+    }
+  }
+
+  /* "Trazer materiais" (Arquiteto em diante). */
+  .sz-trazer-m {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer-m__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .sz-trazer-m__fontes {
+    display: inline-flex;
+    gap: 0.35rem;
+    border-radius: 999px;
+    background: var(--color-sz-bg-soft);
+    padding: 0.25rem;
+  }
+  .sz-trazer-m__fonte {
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 700;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__fonte[aria-selected="true"] {
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+  }
+  .sz-trazer-m__tamanho {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__corpo {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .sz-trazer-m__filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .sz-trazer-m__filtros [role="group"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sz-trazer-m__filtro {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 0.6rem;
+  }
+  .sz-trazer-m__filtro-titulo {
+    margin: 0.5rem 0 0;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__atalhos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 0.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__atalhos dd {
+    margin: 0;
+  }
+  .sz-trazer-m__atalhos kbd {
+    border-radius: 0.35rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.35rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+  }
+  .sz-trazer-m__principal {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .sz-trazer-m__grade {
+    --sz-trazer-cols: 7;
+  }
+  .sz-trazer-m__cartao .sz-trazer__nome {
+    font-family: var(--font-family-mono, ui-monospace, monospace);
+    font-weight: 600;
+  }
+  .sz-trazer-m__caixa {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    z-index: 1;
+    display: flex;
+    width: 1.35rem;
+    height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.4rem;
+    border: 2px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer-m__cartao[aria-pressed="true"] .sz-trazer-m__caixa {
+    border-color: var(--color-sz-accent);
+    background: var(--color-sz-accent);
+  }
+  .sz-trazer-m__lista .sz-trazer-m__caixa {
+    position: static;
+  }
+  .sz-trazer-m__lista .sz-trazer__cartao {
+    grid-template-columns: 1.35rem 3rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  }
+  .sz-trazer-m__nota {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__detalhe {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.5rem 0.75rem;
+  }
+  .sz-trazer-m__detalhe .sz-trazer__figura {
+    width: 3rem;
+  }
+  .sz-trazer-m__barra {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer-m__marcados {
+    margin-right: auto;
+  }
+  .sz-trazer-m__marcados p {
+    margin: 0;
+  }
+  .sz-trazer-m__pausa {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  @container (max-width: 60rem) {
+    .sz-trazer-m__grade {
+      --sz-trazer-cols: 4;
+    }
+    .sz-trazer-m__por-linha {
+      display: none;
+    }
+  }
+  @container (max-width: 40rem) {
+    .sz-trazer-m__corpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sz-trazer-m__filtros {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .sz-trazer-m__filtros [role="group"] {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .sz-trazer-m__filtro {
+      width: auto;
+    }
+    .sz-trazer-m__filtro-titulo,
+    .sz-trazer-m__atalhos {
+      display: none;
+    }
+    .sz-trazer-m__grade {
+      --sz-trazer-cols: 3;
+    }
+  }
+}
+
+/*
+ * A MOLDURA DO FAMÍLIA no Estúdio (17/12/2026). O cabeçalho marinho, a barra branca e o rodapé
+ * são as `.sz-ed-*` de `@sistemazero/ui/tool-chrome.css` (o Família importa); aqui só o que é do
+ * Estúdio: as peças da barra de sempre (`.sz-bar-pill`, `.sz-bar-icon-btn`, `.sz-bar-modes`) leem
+ * as variáveis `--sz-bar-*`, que a `.sz-bar` define e a moldura não tem. Dentro da moldura elas
+ * vêm dos papéis da moldura (`--sz-ed-*`), com alvos de 44px. Só existe com `frame` no chrome.
+ */
+@layer components {
+  .sz-ed-bar,
+  .sz-ed-foot {
+    --sz-bar-hit: var(--sz-ed-hit, 2.75rem);
+    --sz-bar-quiet: var(--sz-ed-paper, var(--color-sz-panel-soft));
+    --sz-bar-cta: var(--sz-ed-action, var(--color-sz-accent));
+    --sz-bar-on-cta: var(--sz-ed-on-action, var(--color-sz-bg));
+  }
+  .sz-ed-bar :is(.sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill),
+  .sz-ed-foot :is(.sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
+    touch-action: manipulation;
+  }
+  .sz-ed-bar .sz-bar-icon-btn,
+  .sz-ed-bar .sz-bar-pill:not(.sz-bar-pill--primary, .sz-bar-pill--joy, .sz-bar-pill--soft) {
+    color: var(--sz-ed-ink, var(--color-sz-fg));
+  }
+  .sz-ed-bar .sz-bar-pill--stop:not(:disabled) {
+    color: var(--color-sz-error);
+  }
+  .sz-ed-foot .sz-bar-mode {
+    min-width: var(--sz-bar-hit);
+    min-height: var(--sz-bar-hit);
+    color: var(--sz-ed-ink, var(--color-sz-fg));
+  }
+  .sz-ed-foot .sz-bar-mode[aria-pressed="true"] {
+    color: var(--sz-bar-on-cta);
+  }
+  /* O Estúdio estreito (pela largura dele, não da janela): o cabeçalho quebra linha em vez de
+     cortar; o título leva a linha dele e o resto vai para a de baixo. A 320px cabe. */
+  [data-sz-frame="narrow"] > .sz-ed-top {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  /* A base do título (o `flex: 1 1 0` do celular) o deixava encolher até sumir: com uma base
+     de verdade ele cede a linha e o resto desce, em vez de virar só o lápis. */
+  [data-sz-frame="narrow"] > .sz-ed-top .sz-ed-title {
+    flex: 1 1 8rem;
+    max-width: 100%;
+  }
+  [data-sz-frame="narrow"] > .sz-ed-top .sz-ed-r {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================
+   A GALERIA DO ESTÚDIO DA FAÍSCA (18/12/2026, canvas "Galeria do Estúdio da Faísca (5–6 anos):
+   proposta", quadros 2 a 6). A galeria usa as PRIMITIVAS da Faísca (`fx-bloco`, `fx-peca`,
+   `fx-balao`, `fx-botao`, `fx-ouvir`, `fx-carta`, a espera), que moram em
+   `@sistemazero/ui/faixa-faisca.css`, as mesmas das páginas do Kids. Aqui fica só o arranjo da
+   página (`sz-fx-*`). As cores são as da paleta (`--sz-*`, com reserva para o playground) e a do
+   Estúdio na plataforma (`#1b5cf3` com o degrau `#1343b8`, o `FAISCA_COR.estudio` do Kids).
+   ============================================================ */
+@layer components {
+  .sz-fx-galeria,
+  [data-sz-faisca-start] {
+    --sz-fx-estudio: #1b5cf3;
+    --sz-fx-estudio-degrau: #1343b8;
+  }
+  .sz-fx-galeria {
+    --sz-fx-pensa: #b55a00;
+    display: flex;
+    flex-direction: column;
+    gap: 1.875rem;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 2.75rem 3.5rem 5rem;
+    background: var(--sz-ground, #e9eef6);
+    color: var(--sz-ink, #0f1a33);
+    font-family: var(--font-nunito, sz-none), "Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (max-width: 760px) {
+    .sz-fx-galeria {
+      padding: 1.25rem 1rem 5rem;
+      gap: 1.5rem;
+    }
+  }
+  .sz-fx-display {
+    font-family: var(--font-baloo, sz-none), "Baloo 2", "Nunito", ui-rounded, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .sz-fx-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .sz-fx-titulo {
+    margin: 0;
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+  @media (max-width: 640px) {
+    .sz-fx-titulo {
+      font-size: 2.625rem;
+    }
+  }
+  .sz-fx-cabecalho__fim {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-inline-start: auto;
+  }
+  .sz-fx-voltar {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1.125rem;
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 4px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .sz-fx-voltar:focus-visible,
+  .sz-fx-mais:focus-visible,
+  .sz-fx-menu__item:focus-visible,
+  .sz-fx-jogo__foto:focus-visible,
+  .sz-fx-modelo__escolher:focus-visible {
+    outline: 4px solid var(--sz-ink, #0f1a33);
+    outline-offset: 4px;
+  }
+  .sz-fx-ouvir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  .sz-fx-ouvir--compacto {
+    flex: none;
+    width: 3rem;
+    min-height: 3rem;
+    height: 3rem;
+    padding: 0;
+  }
+  .sz-fx-selo-guardar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.125rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.125rem;
+    background: #dff3ea;
+    color: #005639;
+  }
+  .sz-fx-selo-guardar[data-tom="warn"],
+  .sz-fx-selo-guardar[data-tom="danger"] {
+    background: #fff4d6;
+    color: #7a3b00;
+  }
+  .sz-fx-selo-guardar[data-tom="muted"] {
+    background: #fff;
+    color: var(--sz-ink-muted, #46536e);
+    box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+  }
+  .sz-fx-zappy {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 54rem;
+  }
+  .sz-fx-zappy > img {
+    flex: none;
+    width: 7rem;
+    height: 7rem;
+  }
+  .sz-fx-zappy .fx-balao {
+    flex: 1;
+    min-width: 0;
+    margin-inline-start: 0.5rem;
+  }
+  .sz-fx-zappy .fx-balao > p {
+    flex: 1 1 14rem;
+    min-width: 0;
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+  @media (max-width: 640px) {
+    .sz-fx-zappy > img {
+      width: 5rem;
+      height: 5rem;
+    }
+    .sz-fx-zappy .fx-balao > p {
+      font-size: 1.25rem;
+    }
+  }
+  .sz-fx-continuar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+  .sz-fx-continuar__foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 11rem;
+    height: 7rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--sz-fx-estudio);
+    box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+  }
+  .sz-fx-continuar__foto > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sz-fx-continuar__texto {
+    display: flex;
+    flex: 1 1 12rem;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .sz-fx-continuar__rotulo {
+    font-weight: 900;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sz-fx-estudio);
+  }
+  .sz-fx-continuar__nome {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .sz-fx-continuar .fx-botao {
+    border: 0;
+    cursor: pointer;
+  }
+  .sz-fx-comecos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  @media (max-width: 640px) {
+    .sz-fx-comecos {
+      gap: 1rem;
+    }
+  }
+  .sz-fx-comeco {
+    min-height: 15.5rem;
+    border: 0;
+    padding: 0;
+    text-align: start;
+    cursor: pointer;
+    font: inherit;
+    --fx-cor: var(--sz-fx-estudio);
+    --fx-degrau: var(--sz-fx-estudio-degrau);
+  }
+  /* Duas classes: no Kids o `studio.css` vem antes das primitivas (`faixa-faisca.css`), e o
+     `.fx-bloco` sozinho venceria a cor do texto e o contorno. */
+  .fx-bloco.sz-fx-comeco--branco {
+    --fx-cor: #fff;
+    --fx-degrau: var(--sz-card-step, #b9c6d9);
+    color: var(--sz-ink, #0f1a33);
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 8px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .fx-bloco.sz-fx-comeco--branco:hover {
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 10px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .fx-bloco.sz-fx-comeco--branco:active {
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 2px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .sz-fx-comeco__arte {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 1.5rem 1.25rem 0;
+  }
+  .sz-fx-comeco__texto {
+    display: block;
+    padding: 1.125rem 1.625rem 1.5rem;
+  }
+  .sz-fx-comeco__titulo {
+    display: block;
+    font-size: 2.125rem;
+    line-height: 1.05;
+  }
+  .sz-fx-comeco__frase {
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 800;
+    font-size: 1.1875rem;
+    opacity: 0.95;
+  }
+  .sz-fx-comeco--branco .sz-fx-comeco__frase {
+    color: var(--sz-ink-muted, #46536e);
+    opacity: 1;
+  }
+  @media (max-width: 640px) {
+    .sz-fx-comeco {
+      min-height: 12rem;
+    }
+    .sz-fx-comeco__titulo {
+      font-size: 1.5rem;
+    }
+    .sz-fx-comeco__frase {
+      font-size: 1rem;
+    }
+    .sz-fx-comeco__arte {
+      zoom: 0.72;
+    }
+  }
+  .sz-fx-mais-um {
+    position: absolute;
+    right: -0.875rem;
+    bottom: -0.875rem;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: var(--sz-yellow, #ffc02e);
+    color: var(--sz-ink, #0f1a33);
+    box-shadow: 0 0 0 4px #fff;
+  }
+  .sz-fx-secao-titulo {
+    margin: 0.5rem 0 0;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .sz-fx-jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1.875rem 1.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-fx-jogo {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .sz-fx-jogo__foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    --fx-cor: var(--sz-fx-estudio);
+    --fx-degrau: var(--sz-fx-estudio-degrau);
+  }
+  .sz-fx-jogo__foto > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sz-fx-jogo__figura {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .sz-fx-jogo__figura > .fx-peca {
+    width: 6rem;
+    height: 6rem;
+    color: var(--sz-fx-estudio);
+  }
+  .sz-fx-selo {
+    position: absolute;
+    top: 0.625rem;
+    inset-inline-start: 0.625rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem 0.75rem 0.3125rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9375rem;
+    color: #fff;
+    background: var(--sz-fx-estudio);
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .sz-fx-selo[data-lugar="outro"] {
+    background: var(--sz-ink-muted, #46536e);
+  }
+  .sz-fx-selo--ideia {
+    inset-inline-start: auto;
+    inset-inline-end: 0.625rem;
+    background: var(--sz-fx-pensa);
+  }
+  .sz-fx-jogo__abrindo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(15 26 51 / 0.62);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.375rem;
+  }
+  .sz-fx-jogo__linha {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-fx-jogo__nome {
+    flex: 1;
+    min-width: 0;
+    padding-inline-start: 0.25rem;
+    font-weight: 800;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .sz-fx-mais {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: 1.125rem;
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    cursor: pointer;
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 4px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .sz-fx-menu {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 4.5rem;
+    z-index: 5;
+    display: flex;
+    width: 17rem;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.625rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 6px 0 2px var(--sz-card-step, #b9c6d9),
+      0 18px 40px rgb(15 26 51 / 0.18);
+  }
+  .sz-fx-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--sz-ink, #0f1a33);
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-fx-menu__item:hover {
+    background: var(--sz-over-action, #e2ebff);
+  }
+  .sz-fx-menu__icone {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--sz-over-action, #e2ebff);
+    color: var(--sz-fx-estudio);
+  }
+  .sz-fx-menu__item--tirar .sz-fx-menu__icone {
+    background: #fde8ef;
+    color: #a3134f;
+  }
+  .sz-fx-ver-mais {
+    align-self: center;
+    min-height: 4rem;
+    padding: 0 2.125rem;
+    border: 0;
+    border-radius: 1.375rem;
+    background: #fff;
+    color: var(--sz-fx-estudio);
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.375rem;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 6px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .sz-fx-aviso {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    max-width: calc(100vw - 2rem);
+    align-items: center;
+    gap: 1.125rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.625rem;
+    border-radius: 1.5rem;
+    background: var(--sz-ink, #0f1a33);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.3125rem;
+    translate: -50% 0;
+    box-shadow: 0 12px 30px rgb(15 26 51 / 0.3);
+  }
+  .sz-fx-aviso__desfazer {
+    min-height: 3.5rem;
+    padding: 0 1.625rem;
+    border: 0;
+    border-radius: 1.125rem;
+    background: var(--sz-yellow, #ffc02e);
+    color: var(--sz-ink, #0f1a33);
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b98100;
+  }
+  .sz-fx-aviso__fechar {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: 1.125rem;
+    background: #1b2540;
+    color: #fff;
+    cursor: pointer;
+  }
+  .sz-fx-nao-veio {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 40rem;
+    padding: 1.5rem;
+  }
+  .sz-fx-nao-veio__frase {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .sz-fx-nao-veio__frase > img {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .sz-fx-galeria .fx-botao {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sz-fx-espera {
+    display: flex;
+    min-height: 60vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+  }
+  .sz-fx-espera .fx-peca {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 2rem;
+    box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+  }
+  .sz-fx-espera__titulo {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  /* A janela "Começar de um modelo" (quadro 4 do canvas). */
+  .sz-fx-janela {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background: rgb(15 26 51 / 0.55);
+  }
+  .sz-fx-janela__caixa {
+    display: flex;
+    width: min(62rem, 100%);
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 1.375rem;
+    padding: 2.125rem 2.25rem 2.25rem;
+    border-radius: 2.25rem;
+    background: var(--sz-ground, #e9eef6);
+    color: var(--sz-ink, #0f1a33);
+    box-shadow: 0 24px 60px rgb(15 26 51 / 0.35);
+  }
+  @media (max-width: 640px) {
+    .sz-fx-janela {
+      padding: 0.75rem;
+    }
+    .sz-fx-janela__caixa {
+      padding: 1.25rem;
+      border-radius: 1.75rem;
+    }
+  }
+  .sz-fx-janela__titulo {
+    margin: 0;
+    font-size: 2.875rem;
+    line-height: 1;
+  }
+  @media (max-width: 640px) {
+    .sz-fx-janela__titulo {
+      font-size: 2rem;
+    }
+  }
+  .sz-fx-modelos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-fx-modelo {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line, #d6deea),
+      0 6px 0 2px var(--sz-card-step, #b9c6d9);
+  }
+  .sz-fx-modelo[data-escolhido="true"] {
+    box-shadow:
+      0 0 0 5px var(--sz-fx-estudio),
+      0 6px 0 5px var(--sz-fx-estudio-degrau);
+  }
+  .sz-fx-modelo__escolher {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .sz-fx-modelo__cena {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 11rem;
+    overflow: hidden;
+  }
+  .sz-fx-modelo__cena > img {
+    position: absolute;
+    display: block;
+  }
+  .sz-fx-modelo__linha {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.125rem 1.125rem;
+  }
+  .sz-fx-modelo__nome {
+    display: block;
+    font-size: 1.6875rem;
+    line-height: 1.1;
+  }
+  .sz-fx-modelo__frase {
+    display: block;
+    margin-top: 0.1875rem;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    color: var(--sz-ink-muted, #46536e);
+  }
+  .sz-fx-recado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1.25rem;
+    background: #fff4d6;
+    color: #7a3b00;
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sz-fx-jogo__foto,
+  .sz-fx-comeco {
+    transition: none;
   }
 }

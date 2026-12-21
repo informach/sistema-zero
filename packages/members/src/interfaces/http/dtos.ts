@@ -6,12 +6,14 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { COURSE_LEARNERS } from '@sistemazero/core/course/learner'
 import { COURSE_MODALITIES } from '@sistemazero/core/course/modality'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
 import {
   HELP_COLLECTION_ICONS,
   HELP_COLLECTION_TONES,
   HELP_SLUG_MAX,
   HELP_TOOL_REFS,
+  HELP_TUTORIAL_KINDS,
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
@@ -28,6 +30,7 @@ import {
   CENA_VIVA_PREVISAO_PERSONAGENS,
   CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
+  LESSON_BRIEF_LIMITS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
   MOLDA_LESSON_MAX_TRIANGLES,
@@ -587,6 +590,10 @@ export const ParentControlsBody = t.Object(
     /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas e abrir salas dos próprios jogos. */
     multiplayerParticipate: t.Optional(t.Boolean()),
     multiplayerHost: t.Optional(t.Boolean()),
+    /** Criações na área do responsável (16/12/2026): o tamanho da folha nova do Pinta. */
+    pintaPaperSize: t.Optional(
+      t.Union([t.Literal('pequena'), t.Literal('media'), t.Literal('grande')]),
+    ),
   },
   { additionalProperties: false, minProperties: 1 },
 )
@@ -964,6 +971,14 @@ const CourseBodyProperties = {
   subtitle: NULLABLE_TEXT,
   description: NULLABLE_TEXT,
   coverImageUrl: NULLABLE_URL,
+  // Quem apresenta o curso (Mesa da família, lote 4): o nome (até 80, aparado e com os espaços
+  // juntos na rota; vazio limpa) e a foto (a régua da capa). AUSENTE PRESERVA no PATCH (build
+  // antigo do Admin não apaga), `null` limpa. ⚠️ Declarados aqui: o `normalize` do Elysia descarta
+  // campo que o schema não conhece.
+  presenterName: t.Optional(
+    t.Union([t.String({ maxLength: MAX_COURSE_PRESENTER_NAME_LENGTH }), t.Null()]),
+  ),
+  presenterPhotoUrl: NULLABLE_URL,
   // Página de vendas (funil): vira `metadata.salesPageUrl` — é para onde o
   // cadeado do catálogo "Todos os cursos" leva quem não tem acesso.
   salesPageUrl: NULLABLE_URL,
@@ -1337,6 +1352,26 @@ const ArtSlotNameSchema = t.String({
   maxLength: ART_SLOT_NAME_MAX_CHARS,
   pattern: ART_SLOT_NAME_PATTERN.source,
 })
+/**
+ * A Proposta da parte (Visionário, 18/12/2026; `LessonBrief` em `core/src/learning/lesson-brief.ts`)
+ * nos blocos do Pinta e do Molda. Estrita aqui; a régua inteira (aparado, sem repetir, `pedirTeste`
+ * só `true`) é o `lessonBriefIssue` do core, no `assertBlockCoherent`. ⚠️ Sem declarar, o `normalize`
+ * do Elysia APAGARIA o campo em silêncio. O members com este esquema sobe antes de o Admin gravar.
+ */
+const LessonBriefSchema = t.Object(
+  {
+    publico: t.Optional(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.publico })),
+    criterios: t.Optional(
+      t.Array(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.criterio }), {
+        minItems: 1,
+        maxItems: LESSON_BRIEF_LIMITS.criterios,
+      }),
+    ),
+    pedirTeste: t.Optional(t.Literal(true)),
+  },
+  { additionalProperties: false },
+)
+
 /** Bloco Estúdio: editor pré-configurado embutido na aula (ver domain/course/lesson-block.ts). */
 const StudioBlockSchema = t.Object({
   // Retain only so legacy writers reject explicitly instead of silently stripping the field.
@@ -1417,6 +1452,8 @@ const PintaBlockSchema = t.Object({
   artSlot: t.Optional(
     t.Object({ name: ArtSlotNameSchema, replaces: t.Optional(ArtSlotNameSchema) }),
   ),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**
@@ -1446,6 +1483,8 @@ const MoldaBlockSchema = t.Object({
   maxTriangles: t.Optional(t.Integer({ minimum: 1, maximum: MOLDA_LESSON_MAX_TRIANGLES })),
   /** A vaga de arte que o modelo 3D preenche (só o nome: entra nos materiais do jogo). */
   artSlot: t.Optional(t.Object({ name: ArtSlotNameSchema })),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**
@@ -1940,6 +1979,7 @@ const HELP_SLUG = t.String({
 const HELP_COLLECTION_ICON = t.Union(HELP_COLLECTION_ICONS.map((icon) => t.Literal(icon)))
 const HELP_COLLECTION_TONE = t.Union(HELP_COLLECTION_TONES.map((tone) => t.Literal(tone)))
 const HELP_TOOL_REF = t.Union(HELP_TOOL_REFS.map((tool) => t.Literal(tool)))
+const HELP_TUTORIAL_KIND = t.Union(HELP_TUTORIAL_KINDS.map((kind) => t.Literal(kind)))
 const HELP_VIDEO_PROVIDER = t.Union(HELP_VIDEO_PROVIDERS.map((provider) => t.Literal(provider)))
 const HELP_STATUS = t.Union(HELP_TUTORIAL_STATUSES.map((status) => t.Literal(status)))
 const HELP_URL = t.String({ minLength: 1, maxLength: 2000, pattern: HTTP_URL_PATTERN })
@@ -1973,6 +2013,8 @@ export const HelpDocumentSchema = t.Object(
     ),
     steps: t.Array(HelpStepSchema, { maxItems: 60 }),
     related: t.Optional(t.Array(HELP_SLUG, { maxItems: 20 })),
+    // Lote 6 (16/12/2026): passo a passo ou pergunta. Ausente = passo a passo.
+    kind: t.Optional(HELP_TUTORIAL_KIND),
   },
   { additionalProperties: false },
 )

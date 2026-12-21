@@ -46,12 +46,15 @@ mock.module('@/server/auth', () => ({
     }
   },
 }))
-const page = (await import('../../src/app/(app)/conta/assinar/page')).default
-const renderPage = async (pedido?: string | string[]) =>
+let cabecalhos: Record<string, string> = {}
+mock.module('next/headers', () => ({ headers: async () => new Headers(cabecalhos) }))
+const page = (await import('../../src/app/(checkout)/conta/assinar/page')).default
+const renderPage = async (pedido?: string | string[], de?: string) =>
   renderToStaticMarkup(
     await page({
       searchParams: Promise.resolve({
         ...(pedido === undefined ? {} : { pedido }),
+        ...(de === undefined ? {} : { de }),
         plano: 'anual',
         porta: 'pais',
       }),
@@ -105,4 +108,25 @@ test('pedido na URL não ultrapassa a guarda regular própria da página', async
     expect(meReads).toBe(0)
     expect(network).toEqual([])
   }
+})
+
+test('fora da moldura: "Voltar sem assinar" vai ao `de`, ao Referer da mesma origem ou a Compras', async () => {
+  cabecalhos = {}
+  let html = await renderPage()
+  expect(html).toContain('Voltar sem assinar')
+  expect(html).toContain('href="/conta/compras"')
+  expect(html).not.toContain('Partes da conta')
+  html = await renderPage(undefined, '/pacote?curso=curso-x')
+  expect(html).toContain('href="/pacote?curso=curso-x"')
+  cabecalhos = {
+    host: 'familia.example',
+    'x-forwarded-proto': 'https',
+    referer: 'https://familia.example/aprender',
+  }
+  html = await renderPage()
+  expect(html).toContain('href="/aprender"')
+  cabecalhos = { host: 'familia.example', referer: 'https://outro.example/aprender' }
+  html = await renderPage(undefined, 'https://outro.example/x')
+  expect(html).toContain('href="/conta/compras"')
+  cabecalhos = {}
 })

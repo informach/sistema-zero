@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
-// 1.8 (proposta Família, tela "Comunidade"): o fórum dos adultos como a página da Comunidade, com
-// os quatro canais do seed do Hub, os combinados e a Ajuda. Dados fictícios.
+// Um espaço da Comunidade em `/comunidade/[slug]` (o `SpaceViewClient`): canais, tópicos, combinados,
+// a conversa ao lado, 390 px e fechado; e o Mural de adultos fechado. Desde a Mesa da família, lote 5,
+// o fórum dos adultos é a própria Comunidade, lida no servidor (`mesa-comunidade-browser.mjs`); aqui
+// fica o espaço genérico. Dados fictícios.
 const COMMUNITY_AGREEMENT = JSON.parse(
   execFileSync(
     'bun',
@@ -129,10 +131,8 @@ await runFamiliaComponentBrowser(
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`${origin}/?canal=telas-e-aparelhos`)
-    await page.getByRole('heading', { level: 1, name: 'Comunidade' }).waitFor()
-    await page
-      .getByText('Troque experiências com famílias que vivem desafios parecidos com os seus.')
-      .waitFor()
+    await page.getByRole('heading', { level: 1, name: 'Clube dos Criadores' }).waitFor()
+    await page.getByText('Troque ideias.').waitFor()
     const nav = page.getByRole('navigation', { name: 'Canais' })
     for (const name of [
       'Recados da equipe',
@@ -163,8 +163,14 @@ await runFamiliaComponentBrowser(
       .filter({ hasText: 'Você aceitou os combinados atuais.' })
       .waitFor()
     assert.equal(await newTopic.isEnabled(), true)
-    // Nenhum "voltar" na página da Comunidade.
-    assert.equal(await page.getByRole('link', { name: /Comunidade/ }).count(), 0)
+    // O espaço volta à Comunidade (a lista de conversas).
+    assert.equal(
+      await page
+        .getByRole('link', { name: /Comunidade/ })
+        .first()
+        .getAttribute('href'),
+      '/comunidade',
+    )
     await assertFonts()
     await page.screenshot({ path: `${artifacts}/comunidade-1280.png`, fullPage: true })
 
@@ -205,6 +211,15 @@ await runFamiliaComponentBrowser(
       '/pacote?de=comunidade',
     )
     await page.screenshot({ path: `${artifacts}/comunidade-fechada-1280.png` })
+    await page.goto(`${origin}/?mural=1`)
+    await page
+      .getByRole('heading', { name: 'O Mural de adultos não está aberto para a sua conta' })
+      .waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Compras e assinatura' }).getAttribute('href'),
+      '/conta/compras',
+    )
+    assert.equal(await page.getByText('Comunidade não encontrada.').count(), 0)
   },
 )
-console.log('Comunidade do Família: ok')
+console.log('Espaço da Comunidade do Família: ok')

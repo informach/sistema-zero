@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Aplicar a porcentagem à base errada ou supor que aumento e desconto iguais sempre se anulam. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 400×1,2×0,75=360.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Barra de cem partes vinculada a diferentes totais; previsão de mudanças sucessivas e conferência por fatores.
+Um preço de R$ 200 sobe 25%. Qual é o novo preço?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** O acréscimo é calculado sobre o preço de partida.
+
+**Resposta e devolutiva.** R$ 250. Um quarto de 200 vale 50. O novo preço é 250.
+
+### Aplique em outro caso
+
+Um preço de R$ 200 sobe 25% e depois cai 20% do novo valor. Onde termina?
+
+**Apoio.** Use o preço atualizado como base da redução.
+
+**Resposta e devolutiva.** R$ 200. Após subir vai a 250. Tirar 20% de 250, ou 50, volta a 200.

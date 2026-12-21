@@ -73,11 +73,11 @@ export function MuralHeader({
         subtitle={space.description || kidsPageCopy(space.audienceBand ?? null).community}
       />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5">
-        <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
-          {muralSortsFor(turma)
-            .filter((option) => space.audienceBand !== 'faisca' || option.value === 'activity')
-            .map((option) => (
+        {space.audienceBand !== 'faisca' ? (
+          <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
+            {muralSortsFor(turma).map((option) => (
               <KidsChip
+                className="max-sm:px-3"
                 key={option.value}
                 selected={sort === option.value}
                 onClick={() => onSortChange(option.value)}
@@ -85,7 +85,8 @@ export function MuralHeader({
                 {option.label}
               </KidsChip>
             ))}
-        </div>
+          </div>
+        ) : null}
         <ZappyOuvirButton
           textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
         />
@@ -345,26 +346,26 @@ export function EspacoTopoDaFaixa({
       )}
       <div className="flex flex-wrap items-center gap-3">
         {wall ? (
-          <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
-            {MURAL_SORTS.filter(
-              (option) => space.audienceBand !== 'faisca' || option.value === 'activity',
-            ).map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={sort === option.value}
-                onClick={() => onSortChange(option.value)}
-                className={cn(
-                  'fx-botao min-h-12 px-5 text-lg',
-                  tam,
-                  sort !== option.value && 'fx-botao--branco',
-                )}
-                style={sort === option.value ? corDa('rosa') : undefined}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+          space.audienceBand !== 'faisca' ? (
+            <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
+              {MURAL_SORTS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={sort === option.value}
+                  onClick={() => onSortChange(option.value)}
+                  className={cn(
+                    'fx-botao min-h-12 px-5 text-lg',
+                    tam,
+                    sort !== option.value && 'fx-botao--branco',
+                  )}
+                  style={sort === option.value ? corDa('rosa') : undefined}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          ) : null
         ) : (
           <>
             <ClubeActivityBell

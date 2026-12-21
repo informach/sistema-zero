@@ -70,3 +70,54 @@ export function ondeEstaNaMesa(bounds: Bounds | null, fallback?: Vec3): string |
   const ate = nomeDaCasa(fim[0], fim[1])
   return de === ate ? `Na casa ${de}` : `Da casa ${de} à ${ate}`
 }
+
+/**
+ * ⭐ A MESA PRESA do Explorador (17/12/2026, prancha 3 do canvas do Explorador): a mesa da Faísca
+ * (`turntableTable`, casas de 2 com as linhas nos ímpares) com nome em cada casa, como num
+ * tabuleiro: a LETRA pela coluna (eixo x, A na ponta −x) e o NÚMERO pela fileira (eixo z, 1 na
+ * ponta −z, o fundo da mesa na parada 0). É outra grade da de cima (casas de 1 na mesa toda, do
+ * Construtor e da oficina de sempre): a mesa presa tem 5 casas de lado e cresce com a criação.
+ * `half` é a meia-largura da mesa (`turntableTable(...).half`, sempre ímpar). Só mostra.
+ */
+export const CASA_DA_MESA_PRESA = 2
+
+/** Quantas casas a mesa presa tem de cada lado. */
+export function casasDaMesaPresa(half: number): number {
+  return Math.max(1, Math.round((half * 2) / CASA_DA_MESA_PRESA))
+}
+
+/** A casa (0 até `casasDaMesaPresa(half) - 1`) de uma coordenada, presa às bordas. */
+export function casaDaMesaPresa(value: number, half: number): number {
+  const casa = Math.floor((value + half) / CASA_DA_MESA_PRESA + 1e-6)
+  return Math.min(Math.max(casa, 0), casasDaMesaPresa(half) - 1)
+}
+
+/** O centro da casa `index` na coordenada da mesa presa. */
+export function centroDaCasaPresa(index: number, half: number): number {
+  return -half + CASA_DA_MESA_PRESA * (index + 0.5)
+}
+
+/** O nome da casa da mesa presa: a letra da coluna (x) e o número da fileira (z), "B3". */
+export function nomeDaCasaPresa(x: number, z: number, half: number): string {
+  return `${letraDaLinha(casaDaMesaPresa(x, half))}${casaDaMesaPresa(z, half) + 1}`
+}
+
+/**
+ * As casas que o contorno da peça (visto de cima) cobre na mesa presa: `de` e `ate` iguais quando
+ * cabe numa casa só. A folga tira a borda que só encosta na casa vizinha.
+ */
+export function casasDaPecaNaMesaPresa(bounds: Bounds, half: number): { de: string; ate: string } {
+  const folga = 0.02
+  const ini = [
+    Math.min(bounds.min[0] + folga, bounds.max[0]),
+    Math.min(bounds.min[2] + folga, bounds.max[2]),
+  ] as const
+  const fim = [
+    Math.max(bounds.max[0] - folga, bounds.min[0]),
+    Math.max(bounds.max[2] - folga, bounds.min[2]),
+  ] as const
+  return {
+    de: nomeDaCasaPresa(ini[0], ini[1], half),
+    ate: nomeDaCasaPresa(fim[0], fim[1], half),
+  }
+}

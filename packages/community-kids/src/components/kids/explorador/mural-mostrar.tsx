@@ -261,7 +261,10 @@ export function MuralMostrarExplorador({
   )
 }
 
-/** Os pedidos da criança, com o estado de cada um (no máximo os seis mais recentes). */
+/**
+ * Os pedidos da criança, com o estado de cada um (no máximo os seis mais recentes). O recado do
+ * adulto aparece na recusa e, desde 16/12/2026, também no aprovado e no publicado.
+ */
 export function SeusPedidos({ pedidos }: { pedidos: readonly PedidoMural[] | null }) {
   if (pedidos === null)
     return (
@@ -292,6 +295,12 @@ export function SeusPedidos({ pedidos }: { pedidos: readonly PedidoMural[] | nul
                 {pedido.estado === 'recusado' ? (
                   <p className="font-bold text-(--sz-ink-muted)">
                     {pedido.recado ?? RECADO_PADRAO_DA_RECUSA}
+                  </p>
+                ) : null}
+                {(pedido.estado === 'aprovado' || pedido.estado === 'publicado') &&
+                pedido.recado ? (
+                  <p className="font-bold text-(--sz-ink-muted)">
+                    Recado de um adulto da sua família: “{pedido.recado}”
                   </p>
                 ) : null}
                 {pedido.estado === 'aprovado' ? (

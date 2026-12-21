@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Trocar a hipótese durante a análise ou negar todos por nenhum em vez de pelo menos um não. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de hipóteses e execução passo a passo com histórico dos estados, sem apagar os casos descartados.
+Se um arquivo foi enviado, aparece uma confirmação. Não apareceu confirmação. O que segue dessa regra?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Pergunte se um envio bem-sucedido poderia ficar sem confirmação pela regra.
+
+**Resposta e devolutiva.** O arquivo não foi enviado. Pela regra dada, o envio exigiria confirmação. Sem confirmação, não houve envio.
+
+### Aplique em outro caso
+
+Se o alarme tocar, a luz acende. A luz está acesa. Pode-se garantir que o alarme tocou?
+
+**Apoio.** Teste uma causa diferente que também poderia acender a luz.
+
+**Resposta e devolutiva.** Não, a luz pode ter outra causa. A regra dá uma condição suficiente para acender a luz, não uma condição necessária.

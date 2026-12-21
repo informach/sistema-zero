@@ -223,7 +223,7 @@ interface ProjectStore {
   createProjectFromIR: (
     name: string,
     ir: SZIRV2,
-    options?: { isCurrent(): boolean },
+    options?: { isCurrent(): boolean; assets?: readonly ProjectAsset[] },
   ) => Promise<Project>
   createPythonProject: (
     name: string,
@@ -237,7 +237,8 @@ interface ProjectStore {
     templateId: string,
     options?: { isCurrent(): boolean },
   ) => Promise<Project>
-  duplicateProject: (id: string) => Promise<Project | null>
+  /** `options.name`: o nome da cópia (a Faísca dá "Zappy na praia 2"); sem ele, "<nome> (cópia)". */
+  duplicateProject: (id: string, options?: { name?: string }) => Promise<Project | null>
   deleteProject: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
   importProjectFromJSON: (
@@ -425,6 +426,8 @@ export interface NewAssetInput {
   source?: ProjectAsset['source']
   /** `microphone`: o som saiu do gravador do Estúdio (a fala da criança). Só vale em `audio`. */
   capture?: ProjectAsset['capture']
+  /** O desenho é um fundo (ver `ProjectAsset.background`). Só vale em imagem. */
+  background?: boolean
   libId?: string
   libRevision?: number
   /** Origem da criação quando `libId` é `personal:<id>` (ver `ProjectAsset.libOrigin`). */
@@ -478,6 +481,8 @@ export interface UpdateAssetImageInput {
   /** Revisão dos bytes na biblioteca pessoal. */
   libRevision?: number
   pintaImage?: unknown
+  /** Marca o desenho como fundo (nunca tira a marca; ver `ProjectAsset.background`). */
+  background?: true
 }
 
 /** As versões dos blocos valem no clássico em JavaScript, com os blocos carregados, para o autor. */
@@ -836,7 +841,7 @@ export function createProjectStore(
         const scope = captureProjectStorageScope()
         const { buildProjectFromIR } = await import('../projects/projectFromIR')
         if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
-        const p = buildProjectFromIR(sanitizeProjectName(name), ir)
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir, { assets: options?.assets })
         await persistProject(p, {}, scope)
         assertProjectCreationScope(scope)
         return p
@@ -875,7 +880,7 @@ export function createProjectStore(
         assertCurrent()
         return p
       },
-      duplicateProject: async (id) => {
+      duplicateProject: async (id, options) => {
         const scope = captureProjectStorageScope()
         const source = await loadSanitizedProjectById(id, scope)
         if (!source) return null
@@ -883,7 +888,9 @@ export function createProjectStore(
         const copy: Project = {
           ...withoutProjectPublication(source),
           id: ulid(),
-          name: `${source.name.slice(0, 192)} (cópia)`,
+          name: options?.name
+            ? sanitizeProjectName(options.name)
+            : `${source.name.slice(0, 192)} (cópia)`,
           createdAt: now,
           updatedAt: now,
         }
@@ -1668,6 +1675,7 @@ export function createProjectStore(
             ? { capture: 'microphone' as const }
             : {}),
           ...(license ? { license } : {}),
+          ...(isImage && input.background === true ? { background: true as const } : {}),
           ...(isImage && typeof input.width === 'number' && input.width > 0
             ? { width: input.width }
             : {}),
@@ -1847,6 +1855,7 @@ export function createProjectStore(
               canonicalJson(target.tilemapFront ?? null) ===
                 canonicalJson(image.tilemapFront ?? null)) &&
           (libRevision === undefined || target.libRevision === libRevision) &&
+          (image.background !== true || target.background === true || target.kind !== 'image') &&
           (pintaImage === undefined ||
             canonicalJson(target.pintaImage ?? null) === canonicalJson(pintaImage))
         ) {
@@ -1923,6 +1932,7 @@ export function createProjectStore(
         // nome na biblioteca de propósito (o "Adicionar ao projeto" sufixa `-2`).
         const next: ProjectAsset = {
           ...target,
+          ...(image.background === true && target.kind === 'image' ? { background: true } : {}),
           dataUrl: image.dataUrl,
           ...(width ? { width } : {}),
           ...(height ? { height } : {}),

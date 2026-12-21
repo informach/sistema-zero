@@ -2,6 +2,8 @@ import {
   type AdultPublicIdentityView,
   AdultPublicIdentityViewSchema,
   FamilyWelcomeAudienceSchema,
+  FamilyWelcomePurposesSchema,
+  welcomeAudienceForPurposes,
 } from '@sistemazero/core/family-membership'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { NextResponse } from 'next/server'
@@ -24,6 +26,7 @@ export type WelcomeDeps = {
   saveIdentity: (body: {
     nickname: string
     welcomeAudience?: z.infer<typeof FamilyWelcomeAudienceSchema>
+    welcomePurposes?: z.infer<typeof FamilyWelcomePurposesSchema>
     expectedVersion: number
     requestId: string
   }) => Promise<Upstream>
@@ -38,13 +41,16 @@ export const WelcomeBodySchema = z.strictObject({
   nickname: z.string().max(64),
   /** `null`: a pessoa pulou a pergunta; a resposta anterior, se houver, fica como estava. */
   welcomeAudience: FamilyWelcomeAudienceSchema.nullable(),
+  /** Mesa da família, lote 6: as marcações na ordem em que a pessoa marcou (o Auth guarda). */
+  welcomePurposes: FamilyWelcomePurposesSchema.optional(),
   expectedVersion: z.number().int().min(0).max(2_147_483_647),
   requestId: z.uuid(),
 })
 
-/** Para onde vai quem termina: com o filho agora, à página das crianças (cadastra ou encontra). */
+/** Para onde vai quem termina: quem marcou acompanhar uma criança vai cadastrá-la; os outros, ao
+ *  Início (que, sem perfil de criança, é todo da pessoa). */
 export function welcomeDestination(audience: AdultPublicIdentityView['welcomeAudience']): string {
-  return audience === 'me_and_child_now' ? '/minha-familia/criancas' : '/'
+  return audience === 'me_and_child_now' ? '/minha-familia/criancas/nova' : '/'
 }
 
 function refuse(code: string, status: number, message?: string) {
@@ -75,8 +81,12 @@ export function createWelcomeRoute(deps: WelcomeDeps) {
       if (req.headers.get('x-sz-viewer') !== session.id) return refuse('SESSION_CHANGED', 409)
       const body = WelcomeBodySchema.safeParse(await req.json().catch(() => null))
       if (!body.success) return refuse('INVALID_INPUT', 400)
-      const { firstName, lastName, nickname, welcomeAudience, expectedVersion, requestId } =
+      const { firstName, lastName, nickname, welcomePurposes, expectedVersion, requestId } =
         body.data
+      // Com as marcações, a resposta é a derivada delas (a mesma regra do Auth).
+      const welcomeAudience = welcomePurposes
+        ? welcomeAudienceForPurposes(new Set(welcomePurposes))
+        : body.data.welcomeAudience
       // O nome antes: o Auth confere o apelido contra o nome completo ATUAL do dono.
       if (firstName !== session.firstName || lastName !== session.lastName) {
         const named = await deps.updateName({ firstName, lastName })
@@ -85,6 +95,7 @@ export function createWelcomeRoute(deps: WelcomeDeps) {
       const saved = await deps.saveIdentity({
         nickname,
         ...(welcomeAudience ? { welcomeAudience } : {}),
+        ...(welcomePurposes ? { welcomePurposes } : {}),
         expectedVersion,
         requestId,
       })

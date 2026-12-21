@@ -1,0 +1,393 @@
+'use client'
+
+import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
+import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
+import { carregarTela } from './tela'
+import { conectar } from './tentativas'
+
+const nomes: Record<Nivel, string> = {
+  'arquiteto-avancado': 'Arquiteto · Avançado',
+  'arquiteto-intermediario': 'Arquiteto · Intermediário',
+  'arquiteto-basico': 'Arquiteto · Básico',
+  'inventor-intermediario': 'Inventor · Intermediário',
+  'inventor-avancado': 'Inventor · Avançado',
+  'inventor-basico': 'Inventor · Básico',
+  basico: 'Faísca · Básico',
+  intermediario: 'Faísca · Intermediário',
+  avancado: 'Faísca · Avançado',
+  'explorador-basico': 'Explorador · Básico',
+  'explorador-intermediario': 'Explorador · Intermediário',
+  'explorador-avancado': 'Explorador · Avançado',
+  'construtor-basico': 'Construtor · Básico',
+  'construtor-avancado': 'Construtor · Avançado',
+  'construtor-intermediario': 'Construtor · Intermediário',
+}
+const arquivos: Partial<Record<Nivel, string>> = {
+  'arquiteto-avancado': 'Mostra-em-Movimento',
+  'arquiteto-intermediario': 'Estudio-em-Rede',
+  'arquiteto-basico': 'Festival-em-Codigo',
+  'inventor-avancado': 'Horta-em-Rede',
+  'inventor-intermediario': 'Missao-Orbita',
+  'inventor-basico': 'Rali-Lunar',
+  'construtor-avancado': 'Feira-em-Cena',
+}
+export function MapaComputacao({
+  items,
+  library,
+  subject,
+  voltar,
+}: {
+  items: Item[]
+  library: string
+  subject: string
+  voltar: string
+}) {
+  const nivel = mapaDeComputacao(items)
+  const active = useRef<{ id: number; port: MessagePort } | null>(null)
+  const onPart = useCallback((index: number) => {
+    const request = active.current
+    request?.port.postMessage({ type: 'voice', id: request.id, index })
+  }, [])
+  const voice = useNarracaoZappy(false, onPart)
+  const narracao = voice.hospedada && voice.temVoz
+  const fallback = useFallbackNavegador()
+  const latest = useRef(voice)
+  latest.current = voice
+  const [request, setRequest] = useState<number | null>(null)
+  useEffect(() => {
+    const current = active.current
+    if (!current || current.id !== request || voice.carregando || voice.falando) return
+    current.port.postMessage({ type: 'voice', id: current.id, done: true })
+    active.current = null
+  }, [request, voice.carregando, voice.falando])
+  const frame = useRef<HTMLIFrameElement>(null)
+  const router = useRouter()
+  const [failure, fail] = useState(false)
+
+  useEffect(() => {
+    const node = frame.current
+    if (!node || failure || !nivel) return
+    const controller = new AbortController()
+    const { signal } = controller
+    const channel = new MessageChannel()
+    const rali = nivel === 'inventor-basico'
+    const orbita = nivel === 'inventor-intermediario'
+    const arquiteto = nivel.startsWith('arquiteto-')
+    const horta = nivel === 'inventor-avancado'
+    const inventor = rali || orbita || horta
+    const feira = nivel.startsWith('construtor-')
+    const arquivo = arquivos[nivel]
+    const key = [
+      `sz.computacao.${faixaDeComputacao(nivel)}.v1`,
+      subject,
+      library,
+      ...items.map((i) => i.revisionId),
+    ].join(':')
+    const open = async (host: HTMLIFrameElement) => {
+      const [{ html, falas, pacote, material }, session] = await Promise.all([
+        carregarTela(signal, nivel),
+        conectar(library, items, signal),
+      ])
+      if (signal.aborted) return
+      let auto = true,
+        slow = false,
+        storage = true,
+        last = 0,
+        drafts = {}
+      try {
+        const progress = JSON.parse(localStorage.getItem(key) ?? 'null')
+        auto = progress?.auto !== false
+        slow = progress?.slow === true
+        if (Number.isInteger(progress?.last) && items[progress.last]) last = progress.last
+        if (
+          progress?.drafts &&
+          typeof progress.drafts === 'object' &&
+          !Array.isArray(progress.drafts)
+        )
+          drafts = progress.drafts
+      } catch {
+        storage = false
+      }
+      let busy = false
+      channel.port1.onmessage = async ({ data }) => {
+        if (!data || signal.aborted) return
+        if (data.type === 'stopNarration') {
+          active.current = null
+          latest.current.parar()
+          return
+        }
+        if (data.type === 'narrate') {
+          const { texts, id } = data
+          if (
+            !narracao ||
+            !Number.isSafeInteger(id) ||
+            !Array.isArray(texts) ||
+            !texts.length ||
+            texts.length > 8 ||
+            !texts.every((t) => falas.has(t))
+          ) {
+            channel.port1.postMessage({ type: 'voice', id, done: true })
+            return
+          }
+          active.current = { id, port: channel.port1 }
+          setRequest(id)
+          latest.current.falar(texts)
+          return
+        }
+        const mostra = nivel === 'arquiteto-avancado'
+        if (mostra && data.type === 'fonte') {
+          window.open('https://sidra.ibge.gov.br/tabela/9587', '_blank', 'noopener,noreferrer')
+          return
+        }
+        if (
+          arquivo &&
+          (data.type === 'observacoes' ||
+            (mostra && data.type === 'proposta') ||
+            ((inventor || arquiteto) && data.type === 'diario')) &&
+          typeof data.text === 'string' &&
+          data.text.length <= (data.type === 'diario' ? (mostra ? 160000 : 85000) : 12000)
+        ) {
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(
+            new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
+          )
+          link.href = url
+          link.download =
+            data.type === 'proposta'
+              ? 'Proposta-de-acesso.txt'
+              : data.type === 'diario'
+                ? `${arquivo}-Diario.txt`
+                : `Observacoes-${arquivo}.txt`
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (horta && data.type === 'reference') {
+          const sources = [
+            'https://abree.org.br/pontos-de-recebimento',
+            'https://greeneletron.org.br/onde-descartar/',
+            'https://sinir.gov.br/perfis/logistica-reversa/logistica-reversa/eletroeletronicos-e-seus-componentes/',
+          ]
+          const href = Number.isInteger(data.index) && sources[data.index]
+          if (href) window.open(href, '_blank', 'noopener,noreferrer')
+          return
+        }
+        if (horta && data.type === 'boletim') {
+          try {
+            const { baixarBoletim } = await import('./boletim')
+            await baixarBoletim(
+              data,
+              signal,
+              !narracao ? 'desativada' : fallback ? 'com-fallback' : 'zappy',
+            )
+          } catch {
+            if (!signal.aborted) channel.port1.postMessage({ type: 'boletimErro' })
+          }
+          return
+        }
+        if (material && data.type === 'material') {
+          const file = material(data)
+          if (!file) return
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(file)
+          link.href = url
+          link.download = file.name
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (data.type === 'pacote' && pacote) {
+          // O arquivo contém apenas os três documentos da atividade, sem conteúdo enviado pelo iframe.
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(pacote)
+          link.href = url
+          link.download = 'missao.zip'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if ((feira || rali) && data.type === 'manual') {
+          // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
+          if (
+            !(data.png instanceof Blob) ||
+            data.png.type !== 'image/png' ||
+            data.png.size > 4 * 1024 * 1024
+          )
+            return
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(data.png)
+          link.href = url
+          link.download = rali
+            ? 'Rali-Lunar-Chegada.png'
+            : nivel === 'construtor-avancado'
+              ? data.game === 0
+                ? 'Meu-piso.png'
+                : data.game === 6
+                  ? 'Tirinha-de-Joana.png'
+                  : 'Guia-do-visitante.png'
+              : nivel === 'construtor-intermediario'
+                ? 'Creditos-do-mural.png'
+                : 'Manual-da-feira.png'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (data.type === 'storyFile' && nivel === 'explorador-avancado') {
+          // A moldura não pode baixar arquivos nem fornecer uma URL.
+          const { fruit, format, text } = data
+          if (!['apple', 'banana', 'grape'].includes(fruit)) return
+          const link = document.createElement('a')
+          if (format === 'text' && falas.has(text)) {
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text)
+            link.download = 'Historia-do-tucano.txt'
+          } else if (format === 'picture' || format === 'sound') {
+            const ext = format === 'picture' ? 'png' : 'mp3'
+            link.href = '/computacao-explorador/avancado/' + fruit + '.' + ext
+            link.download = 'Historia-do-tucano.' + ext
+          } else return
+          link.click()
+          return
+        }
+        if (
+          data.type === 'bncc' &&
+          (arquiteto ||
+            inventor ||
+            feira ||
+            nivel === 'explorador-intermediario' ||
+            nivel === 'explorador-avancado')
+        ) {
+          // A matriz só é carregada ao abrir a área do adulto.
+          try {
+            const response = await fetch('/computacao-explorador/bncc.html', {
+              signal,
+            })
+            if (!response.ok || response.redirected) throw Error()
+            const panel = await response.text()
+            if (!signal.aborted) channel.port1.postMessage({ type: 'bncc', html: panel })
+          } catch {
+            if (!signal.aborted) channel.port1.postMessage({ type: 'bncc' })
+          }
+          return
+        }
+        if (data.type === 'exit') {
+          router.push(voltar)
+          return
+        }
+        if (data.type === 'draft') {
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify({
+                last: data.last,
+                drafts: data.drafts,
+                auto: data.auto,
+                slow: data.slow === true,
+              }),
+            )
+          } catch {
+            channel.port1.postMessage({ type: 'storage' })
+          }
+          return
+        }
+        if (data.type !== 'submit' || busy) return
+        busy = true
+        const { game, round } = data
+        try {
+          const saved = await session.submit(data)
+          channel.port1.postMessage({
+            round,
+            game,
+            saved,
+            invalid: !saved,
+            signs: session.signs,
+            vila: session.vila,
+            estacao: session.estacao,
+            parque: session.parque,
+          })
+        } catch {
+          if (!signal.aborted) channel.port1.postMessage({ round, game, saved: false })
+        } finally {
+          busy = false
+        }
+      }
+      host.onload = () => {
+        if (signal.aborted) return
+        host.onload = null
+        host.contentWindow?.postMessage(
+          {
+            stars: session.stars,
+            cartaz: session.cartaz,
+            slow,
+            auto,
+            vila: session.vila,
+            estacao: session.estacao,
+            parque: session.parque,
+            invite: session.invite,
+            signs: session.signs,
+            last,
+            drafts,
+            storage,
+            narracao,
+          },
+          '*',
+          [channel.port2],
+        )
+      }
+      host.srcdoc = html
+    }
+    void open(node).catch(() => {
+      if (!signal.aborted) fail(true)
+    })
+    return () => {
+      active.current = null
+      latest.current.parar()
+      controller.abort()
+      node.onload = null
+      channel.port1.close()
+      channel.port2.close()
+    }
+  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
+  if (failure)
+    return (
+      <KidsAccessUnavailable
+        title={
+          nivel === 'arquiteto-avancado'
+            ? 'Não deu para abrir a Mostra em Movimento agora.'
+            : nivel === 'arquiteto-intermediario'
+              ? 'Não deu para abrir o Estúdio em Rede agora.'
+              : nivel === 'arquiteto-basico'
+                ? 'Não deu para abrir o Festival em Código agora.'
+                : nivel === 'inventor-avancado'
+                  ? 'Não deu para abrir a Horta em Rede agora.'
+                  : nivel === 'inventor-intermediario'
+                    ? 'Não deu para abrir a Missão Órbita agora.'
+                    : nivel === 'inventor-basico'
+                      ? 'Não deu para abrir o Rali Lunar agora.'
+                      : nivel?.startsWith('construtor-')
+                        ? 'Não deu para abrir a feira agora.'
+                        : nivel === 'explorador-avancado'
+                          ? 'Não deu para abrir o parque agora.'
+                          : nivel === 'explorador-intermediario'
+                            ? 'Não deu para abrir a estação agora.'
+                            : nivel === 'explorador-basico'
+                              ? 'Não deu para abrir a vila agora.'
+                              : 'Não deu para abrir as ilhas agora.'
+        }
+        onRetry={() => {
+          fail(false)
+        }}
+      />
+    )
+  return (
+    <iframe
+      ref={frame}
+      sandbox="allow-scripts"
+      title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+    />
+  )
+}

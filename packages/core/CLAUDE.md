@@ -1,5 +1,484 @@
 # CLAUDE.md — @sistemazero/core
 
+## As marcas valem para o Molda e o Pensa (19/12/2026)
+
+`parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` = `studio`, `pinta`, `molda`,
+`pensa` (vira CHECK no members). `MOLDA_MODEL_NAME_MAX` (48) e `moldaModelName` (a mesma régua do
+Pinta, CÓPIA do `normalizeAssetName` do Molda, cortada em 48; as duas passam pelo `assetName`
+privado); `PENSA_IDEA_NAME_MAX` (120, o `varchar` do título) e `pensaIdeaName` (sem controle,
+espaços juntados, 1 a 120). O nome novo nos contratos (`pendingName`, `renames[].name`) vai até
+`STUDIO_GAME_MARK_NAME_MAX` (120, o maior); cada ferramenta corta pela própria régua antes. A baixa
+da ideia pelo responsável: `pensaIdeaFileName` (o `.pensa.json` do "Baixar uma cópia") e
+`GuardianPensaIdeaDownloadSchema` (`{profileId, id, name, updatedAt, fileName, document}`).
+`@sistemazero/core/pensa`: `PensaBoardSaveSchema.cover?` (data URL webp/jpeg em base64, até 20 mil,
+`PENSA_BOARD_COVER_*`), a capa do quadro da Faísca. Teste: o bloco novo de
+`tests/guardian-studio-games.test.ts`.
+
+## As marcas valem para o Pinta (19/12/2026)
+
+`parent-controls/guardian-studio-games`: `STUDIO_GAME_MARK_TOOLS` (`studio`, `pinta`, vira CHECK no
+members), `PINTA_DRAWING_NAME_MAX` (48) e `pintaDrawingName` (a régua do nome do Pinta: sem acento,
+minúsculas, hífen, cortado em 48; CÓPIA do `normalizeAssetName` do Pinta, conferida pelo teste de
+paridade `pinta/src/core/pintaDrawingNameParity.test.ts`). Teste: o bloco novo de
+`tests/guardian-studio-games.test.ts`.
+
+## Realizador = a ferramenta original (18/12/2026)
+
+`creator-tools/band-visual.ts`: `creatorToolIsOriginalForBand(tool, band)` é verdadeiro para
+`pinta`, `molda` e `studio` na faixa `realizador` (o Pensa nunca). Decisão dela: o Realizador (e o
+Família, que é Realizador) usa o Pinta, o Molda e o Estúdio validados antes da personalização por
+faixa, sem "Mais ferramentas" recolhido, dicas rápidas nem galeria da faixa. Quem lê: o
+`useCreatorPresentationState` e o `studioPresentationForTier` do member-shell. O
+`creatorGalleryLook` NÃO mudou (o Pensa segue com a cara do Realizador). Teste: casos em
+`creator-tools/pedagogical-presentation.test.ts`.
+
+## Os jogos do Estúdio na área do responsável (18/12/2026)
+
+Subpath `@sistemazero/core/parent-controls/guardian-studio-games` (com zod, fora do índice do
+`parent-controls`): `GUARDIAN_STUDIO_REMOVED_DAYS` (30) e `studioGameRemovedExpiresAt`, os tetos
+(`GUARDIAN_STUDIO_GAMES_LIMIT` 60, `GUARDIAN_STUDIO_REMOVED_MAX` 200, nome até 60),
+`studioGameName` (sem controle, espaços juntados; vazio = `null`), os vocabulários que viram CHECK
+no members (`STUDIO_GAME_MARK_KINDS`, `STUDIO_GAME_MARK_RESOLUTIONS`), a lista do responsável
+(`GuardianStudioGamesSchema`: os vivos com `pendingName` e os tirados com `expiresAt`), o nome novo,
+as marcas para o aparelho da criança (`StudioGameMarksSchema`) e o tirar e o confirmar. As
+ferramentas da aba Criações (`GUARDIAN_CREATION_TOOLS`) NÃO mudaram: baixar e trazer um jogo do
+Estúdio ficam para depois. Teste: `tests/guardian-studio-games.test.ts`.
+
+## O Simulado do Realizador (19/12/2026)
+
+- Faixa `simulado-realizador:` (`REALIZADOR_SIMULADO_FAMILY_PREFIX`; a olímpica usa
+  `simulado-realizador:olimpica:<prova>` para a régua do Canguru e da 2ª fase reconhecer a prova),
+  `skillKey` `realizador-aula-NN` (68 aulas). `activity-games/realizador-basico.ts`: os 25 jogos do
+  Básico, `JOGO_DA_AULA_DO_REALIZADOR` (pelas chaves das rodadas), `realizadorLessonOf`, a ideia de
+  usar no dia a dia por jogo (`CASA_DO_JOGO_DO_REALIZADOR`); `lessonOfSkill` e o `practice` leem.
+- Questão: `config.readingParts?` (`{know: 1..5, asks}`, "Ler em partes", pública) na escolha e
+  no número; `solution.whereItAppears?` ("Onde isso aparece", só na correção, pelo
+  `toActivityAssessmentReview`). Apoio: `calculator?` (uma vez `true`, fica).
+- Investigue: `linear-vs-linear` (dois planos fixo + por unidade, `money`), `thousands: 'dot'`
+  (milhar com ponto) e `compound-doubling` com `params.ruleOf` 70 (padrão, o Visionário) ou 72.
+- Plano: `ASSESSMENT_PLAN_GOALS` ganhou `0` (sem meta; o members só aceita no Realizador) e
+  `calculator` (`on|off|null`, a olímpica).
+- Relatório: `activityAssessmentReport({ audience })` só muda o Realizador: `owner` (tudo),
+  `link-scores`/`link-process` (o recorte do link, `shareLevel` scores/process) e `guardian` ou
+  ausente (só a entrega, `done`). Sem tempo por questão nem Ouvir em nenhum.
+- O link do resumo: `ASSESSMENT_SHARE_LINK_DAYS` (30), `ASSESSMENT_SHARE_LINKS_MAX` (5), o token
+  (`ASSESSMENT_SHARE_TOKEN_PATTERN`, 32 bytes base64url), `AssessmentShareLink*Schema`,
+  `assessmentShareLinkExpiresAt`/`Live`, `RealizadorOwnSummarySchema` e `AssessmentSharedSummarySchema`.
+- A sondagem: subpath `@sistemazero/core/activity-learning/realizador-placement` (SEM zod: a tela
+  roda no navegador) com os itens, os objetivos, os percursos e `realizadorPlacementSuggestion`
+  (até 3 certas → base; objetivo base até 4 → base; ir longe com 6 → olímpica; senão a
+  intermediária); `RealizadorPlacementInputSchema` no índice (só objetivo, sugestão e escolha).
+- Desenhos: `explorador-desenhos-realizador-{base,intermediaria}.ts` (`rb-`, `ri-`, `ra-`).
+- Teste: `tests/activity-assessment-realizador.test.ts` e `tests/realizador-basico.test.ts`.
+
+## O Simulado do Visionário (18/12/2026)
+
+- Apoio da resposta (`ActivityInteractionSupportSchema`): `estimate` (0|1|2, vale a mais nova),
+  `consulted` (abriu a folha de consulta com a questão na tela; uma vez `true`, fica, como o
+  `clockShown`) e `skipReason` (`ACTIVITY_SKIP_REASONS`: start|long|think|none, vale o mais novo).
+- Questão de escolha: `config.estimate?: {bands: [3]}` (pública) com `solution.estimateBand` (só
+  na correção); a definição recusa um sem o outro. Item c: `config.partPrompts?` (três
+  `{label, placeholder}`); `justificationPartsAnswer(parts, prompts?)` junta com os rótulos da
+  questão, e o `parseActivityInteractionState` confere a junção com eles.
+- `activity-interactions/investigate.ts` (no barril): o Investigue da correção, um registro FECHADO
+  de tipos (`linear-vs-factor`, `fence-area`, `compound-doubling`, `sine-period`, `model-vs-data`),
+  `ActivityInvestigateSchema` (params por tipo, até 200 passos) e `investigateActivity(spec, valor)`
+  → linhas e barras (`share` 0..1, `beyond`, `series`). O conteúdo nunca traz fórmula.
+  `toActivityAssessmentReview` leva `estimateBand` e `investigate`.
+- Plano (`activity-learning`): `shareLevel` (`ASSESSMENT_SHARE_LEVELS`: done|scores|process; nulo =
+  não escolheu) e `todaySections` (1|2|null) no input e no plano; não se manda `shareProcess` junto
+  com `shareLevel`. `assessmentShareLevel(plan)`: o escolhido, senão `process` se o processo foi
+  mostrado, senão `scores`.
+- Relatório nas famílias `simulado-visionario:` (`VISIONARIO_SIMULADO_FAMILY_PREFIX`):
+  `done` = só a entrega (total 0, sem questões, sem tempo); `scores` esconde o processo (método,
+  riscadas, verificar, `estimateInBand`, `consulted`, `skipReason`); `process` mostra tudo, com
+  `estimates`, `consultedQuestions` e `skipReasons`. Em qualquer nível, `activeSeconds` e `readAloud`
+  por questão saem `null` (o tempo do trecho é somado antes). `plan.todaySections` só no Visionário.
+- `activity-games/visionario-basico.ts`: os 25 jogos, `JOGO_DA_AULA_DO_VISIONARIO` (42 aulas, pelas
+  chaves das rodadas de cada jogo), `visionarioLessonOf` e a ideia para casa;
+  `lessonOfSkill` lê `visionario-aula-NN` e o `practice` usa o Básico do Visionário.
+- Desenhos da 1ª fase: `explorador-desenhos-visionario-fase1.ts` (`vf1-`).
+- Teste: `tests/activity-assessment-visionario.test.ts`.
+
+## O trabalho do Visionário, a Proposta da parte e o interruptor (18/12/2026)
+
+- `creations/visionario-work.ts` (só pelo subpath `@sistemazero/core/creations/visionario-work`,
+  fora do barril `creations`): o campo único `visionario` (`VISIONARIO_WORK_KEY`) no topo do asset
+  do Pinta (vetor e pixel) e do documento do Molda, AO LADO do `arquiteto` (que o Visionário segue
+  usando): Proposta (objetivo, público, critérios `parte|meu`, primeira versão e "fora desta
+  versão"), marcos (estimativa e real em encontros, 1 a 20), testes com pessoas (só um RÓTULO de
+  quem testou, pergunta `aberta|tarefa|induz`, `bate` `sim|parcial|nao`; nunca nome, foto ou voz),
+  licenças (`minha|livre|referencia|naosei`) e "o que mudei" por id de referência do Arquiteto,
+  limites, próximo passo, fase (`prototipo|arte`), versão do protótipo, intenções por animação, o
+  que quer aprender e, no Molda, a escala (só 0,5, 0,8 ou 1 metro por bloco) e as cotas. Tetos em
+  `VISIONARIO_WORK_LIMITS`. Nenhum tipo novo de referência: um cliente do Arquiteto apagaria.
+- `sanitizeVisionarioWork(raw)` nunca lança (getter que lança, Proxy) e devolve `undefined` quando
+  nada sobra. Regras do Arquiteto: itens a mais saem, id inválido ou repetido derruba o item (fica
+  o primeiro), textos aparados e cortados, enum que DEFINE o item fora do vocabulário derruba o
+  item. Primeira versão e "fora" dividem o teto E os ids (o mesmo id nunca está nas duas). Teste
+  que cita critério inexistente fica com o critério vazio. Mapas por id de fora (licenças, "o que
+  mudei", intenções) só com chaves no padrão (1 a 64) e ⚠️ nunca `__proto__`.
+  `withoutVisionarioWork(doc)` tira a chave (mesma referência quando não há).
+- Contas puras (Pinta e Molda não se importam): `perguntaInduz` (palavras da intenção que a
+  pergunta repete, sem acento; curtas e comuns não contam), `resumoDosTestes` (a pergunta que
+  induz fica fora da conta), `folgaDasEstimativas` (média de real menos estimado nos marcos
+  feitos), `metrosDe` e `crescerPor` (comprimento ×k, área ×k², volume ×k³).
+- Marcos e "O que eu quero aprender" (comuns ao Pinta e ao Molda): `visionarioNovoMarco(work, nome,
+  estimativa, id)`, `visionarioAvancarMarco(work, id)` (a fazer → fazendo → feito com o real = a
+  estimativa → a fazer sem real), `visionarioAjustarReal(work, id, ±1)` (só no feito),
+  `visionarioRenegociarMarco(work, id, estimativa, recado)` (recado obrigatório),
+  `visionarioNovoAprender(work, texto, id)` (sem repetir, sem diferença de maiúsculas) e
+  `visionarioSemAprender(work, id)`. Devolvem o PEDAÇO novo (`{marcos}`/`{aprender}`) ou `null` ao
+  recusar (vazio, teto, id inválido ou usado, item que não existe); encontros por
+  `visionarioEncontros` (1 a 20). O id vem de quem chama (o Pinta sorteia, o Molda numera).
+- `learning/lesson-brief.ts` (subpath `@sistemazero/core/learning/lesson-brief`, também no barril
+  `learning`): a Proposta da parte, `brief?` nos blocos do Pinta e do Molda (`publico` até 120,
+  `criterios` até 6 sem repetir, `pedirTeste: true`); o objetivo é o título da parte.
+  `lessonBriefIssue` (forma inteira, chaves desconhecidas recusadas), `lessonBriefView`,
+  `lessonBriefFromForm`. ⚠️ O members é estrito: sobe com o leitor antes de o Admin gravar.
+- **Interruptor** `VISIONARIO_FORMATO` (`named-versions.ts`): `{ grava: false }` no passo A (commit
+  9deca8da80) e `{ grava: true }` no passo B (o commit seguinte, só o interruptor e os testes; na
+  produção, primeiro o deploy do passo A). Com ele:
+  personagem e cenário vetoriais declaram `PINTA_VISIONARIO_VECTOR_WRITE_FORMAT_VERSION` (5) à
+  nuvem, o Pinta grava o carimbo 4 e o envelope 13, o Molda o `formatVersion` 6
+  (`moldaWriteFormatFloor` = 6) e `creationEditorBand('visionario')` liga (pede também o Arquiteto
+  e o Inventor gravando). ⚠️ O 5 é a ÚLTIMA vaga do vetor abaixo do teto de nuvem 6: o Realizador
+  decide antes se sobe o teto (com o rollout de leitor) ou grava como o Visionário.
+  `moldaContentFingerprint` aceita o 6 e ignora o campo. No Pinta o mesmo interruptor (com o
+  `FAIXA_NO_PIXEL.liga`) também grava as VERSÕES do pixel (`versions` no `pixel-sprite`/
+  `pixel-background`, 18/12/2026, `pinta/src/core/pixelVersions.ts`, envelope 13). ⚠️ O pixel não
+  tem carimbo: um leitor anterior apaga `versions` calado ao regravar, então a produção recebe o
+  leitor delas no MESMO passo A, antes do `grava` ligado.
+- Testes: `visionario-work.test.ts`, `lesson-brief.test.ts`, o `brief` em `molda-block.test.ts` e
+  em `pinta-lesson-model-change.test.ts`, e o caso do Visionário em `pinta-format.test.ts`,
+  `molda-format.test.ts` e `named-versions.test.ts` (os testes ligam o objeto e restauram).
+
+## O trabalho da faixa para a equipe ler (18/12/2026, Visionário)
+
+`creations/faixa-work-summary.ts` (subpath `@sistemazero/core/creations/faixa-work-summary`, fora do
+barril, puro e sem zod): `faixaWorkSummary(doc)` lê `arquiteto` e `visionario` do topo do asset do
+Pinta ou do documento do Molda pelos saneadores (`sanitizeArquitetoWork`, `sanitizeVisionarioWork`)
+e devolve `{faixa, secoes: [{titulo, linhas}]}`: Proposta (objetivo, público, critérios com a
+origem), critérios do Arquiteto com estado e evidência, testes com pessoas (`resumoDosTestes`,
+barreiras e cada registro), decisões, créditos (`FAIXA_CREDITO_ROTULOS`: Feito por mim, Referência,
+Contribuição, Sugestão de IA) com a licença (`VISIONARIO_LICENCA_ROTULOS`) e "o que mudei", limites
+e marcos (estimativa, real e a folga). Nunca lança; sem trabalho, `null`. Quem lê é o Admin
+(`faixa-work-panel.tsx`). Teste: `src/creations/faixa-work-summary.test.ts`.
+
+## A versão que o Molda declara à conta (18/12/2026)
+
+`creations/molda-format.ts` (subpath `@sistemazero/core/creations/molda-format`, fora do barril):
+`MOLDA_SCENE_FORMAT_VERSION` (2), `moldaWriteFormatFloor()` (5/4/3/2 pelos interruptores
+`ARQUITETO_FORMATO`, `INVENTOR_FORMATO`, `CONSTRUTOR_FORMATO`: o passo publicado, nunca o conteúdo)
+e `moldaDeclaredFormatVersion(versaoDoJson, tetoDeLeitura)` (a do JSON, nunca abaixo do piso; torto
+ou acima do teto = o piso). A régua única do rascunho da aula e da criação livre do member-shell:
+a conta nunca rebaixa um item e o `sceneToJson` escreve pelo conteúdo, então declarar só a do JSON
+prendia quem apagou a última versão. Teste: `src/creations/molda-format.test.ts`.
+
+## O trabalho do Arquiteto e os interruptores da faixa na aula e no pixel (17/12/2026)
+
+- `creations/arquiteto-work.ts` (só pelo subpath `@sistemazero/core/creations/arquiteto-work`, fora
+  do barril `creations`): o campo único `arquiteto` (`ARQUITETO_WORK_KEY`) no topo do asset do Pinta
+  e do documento do Molda, com critérios (estado, contexto do "Conferir", evidência e a impressão de
+  quando foram marcados), a comparação A|B (votos `A|B|E` por critério, `escolhida`), decisões,
+  pendências (mínima/depois), referências (`mim|reuso|ajuda|zappy`, "como informou"), cores com nome
+  (`#rrggbb`) e variações, e no Molda relações entre peças e previsões. Tetos em
+  `ARQUITETO_WORK_LIMITS`.
+- `sanitizeArquitetoWork(raw)` nunca lança (também com getter que lança) e devolve `undefined`
+  quando nada sobra. Regras: itens a mais saem, id inválido ou repetido derruba o item (fica o
+  primeiro), textos aparados e cortados; o enum que DEFINE o item (lado, tipo da referência, tipo da
+  relação) fora do vocabulário derruba o item, o estado do critério volta a `hipotese` (que nunca
+  guarda impressão) e o contexto vira `null`; decisão que cita critério inexistente fica com o
+  critério vazio, voto de critério inexistente sai; cor só `#rrggbb` (gravada em minúsculas);
+  variação só com cores que existem (sem nenhuma, sai) e `variacao` só com uma variação que existe;
+  relação só com duas peças distintas. Ids próprios no padrão do Inventor (1 a 40); versões e nós do
+  Molda até 64. ⚠️ `__proto__` nunca é id (viraria chave de `notas`/`cores`).
+  `withoutArquitetoWork(doc)` tira a chave (mesma referência quando não há).
+- `creator-tools/tool-names.ts` (subpath `@sistemazero/core/creator-tools/tool-names`): o nome e a
+  letra comuns de cada ferramenta (`{ nome, tecla }`) do Pinta vetor, do Pinta pixel e do Molda. A
+  faixa escolhe quais mostra; nunca renomeia nem troca a letra. No Molda, as do Visionário: Cotas
+  (K, `dimensions`) e Corte (C, `section`, 18/12/2026; Ctrl/Cmd+C segue copiar).
+- **Três interruptores** em `creations/named-versions.ts`, todos no passo A (`false`):
+  `ARQUITETO_FORMATO.grava` (com ele, o personagem e o cenário vetoriais declaram
+  `PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION` = 4 à nuvem em `pintaWriteFormatVersion`, o Pinta
+  grava o envelope 12 e o Molda o `formatVersion` 5, e as telas do Arquiteto ligam),
+  `FAIXA_NA_AULA.liga` (os blocos de aula abrem a tela da faixa de quem estuda) e
+  `FAIXA_NO_PIXEL.liga` (as telas de faixa do Pinta em pixel e os campos de trabalho no pixel).
+  Passo A: só os leitores sobem (o teto de nuvem 6 já cobre o 4). Passo B: um commit que só troca
+  o interruptor, depois de A verificado na staging; na produção, primeiro o deploy com `false`. Os
+  testes ligam o objeto e restauram no `afterEach`.
+- Testes: `src/creations/arquiteto-work.test.ts`, o caso do Arquiteto em `pinta-format.test.ts`
+  (com os três interruptores do formato restaurados) e `src/creator-tools/tool-names.test.ts`.
+
+## O trabalho do Inventor e o formato dele (17/12/2026, Pinta e Molda do Inventor)
+
+- `creations/inventor-work.ts` (só pelo subpath `@sistemazero/core/creations/inventor-work`, fora
+  do barril `creations`, que os pacotes do studio-runtime importam): o plano por partes
+  (`InventorPlanPart`: estado, `dependsOn`, como conferir, estimativa e quanto levou), o registro de
+  hipóteses (`InventorTest`, com a conferência ligada), os créditos (`mim | reuso | ajuda`) e as
+  conferências do "Conferir no jogo" (`InventorChecks`: tamanho, visivel, contato → a impressão do
+  conteúdo de quando foi marcada). Saneadores que nunca lançam (`sanitizeInventorWork`; dependência
+  que fecharia ciclo cai), `inventorPartWaitsFor`, `inventorCheckState` (hipótese, conferido ou
+  mudou; sem a impressão de agora, a marcada conta como mudou), `withoutInventorWork`. Os mesmos
+  campos no Pinta (vetor) e no Molda (cena). Os textos são da criança: nunca vão à voz da plataforma.
+- ⚠️ A impressão das conferências é a do conteúdo SEM estes campos (e sem as versões): marcar uma
+  conferência não pode mudar o desenho. O Pinta tira os campos antes de chamar
+  `pintaContentFingerprint` (`content-fingerprint.ts` NÃO mudou: ele entra nos pacotes do
+  studio-runtime); `moldaContentFingerprint` aceita o formato 4 e já ignora os quatro campos (mas
+  conta a marca `noContact` das peças, que muda o jogo).
+- `INVENTOR_FORMATO = { grava: false }` (`named-versions.ts`): o passo A. Com `grava`, o personagem e
+  o cenário vetoriais declaram `PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION` (3) à nuvem
+  (`pintaWriteFormatVersion`), o Molda grava o `formatVersion` 4 e as telas do Inventor ligam. O
+  passo B é um commit que só troca para `true`, depois de A verificado. Na staging os dois passos
+  subiram juntos em 17/12/2026 (como o Construtor); na produção, primeiro o deploy com `false`,
+  depois o commit que só troca para `true`. Os testes que medem o Construtor sozinho desligam o
+  `grava` do Inventor e restauram depois.
+- Testes: `src/creations/inventor-work.test.ts` e o caso do Inventor em `pinta-format.test.ts`.
+
+## Versões nomeadas e o formato do Construtor (17/12/2026, Pinta e Molda do Construtor)
+
+- `creations/named-versions.ts` (só pelo subpath `@sistemazero/core/creations/named-versions`, fora do barrel de `creations`):
+  `NamedVersion<T>`, `appendNamedVersion(versions, version, limits, measure?)` (no fim; passou dos
+  tetos saem as mais antigas; uma sozinha grande demais = `null`), `restoreNamedVersion` (guarda o
+  agora como "Antes de voltar a …"; `options.measure` opcional), `CREATION_VERSION_LIMITS` (12, 60,
+  4 M chars) e o interruptor `CONSTRUTOR_FORMATO.grava` (objeto, para os testes ligarem os passos). Na staging os
+  dois passos subiram juntos (`true`) em 17/12/2026, por decisão dela; na produção, a ordem vale:
+  primeiro um deploy com `false` (passo A), depois o commit que só troca para `true` (passo B).
+  `measure` existe porque o Molda guarda pixels em `Uint8Array` (no arquivo, base64).
+- `creations/pinta-format.ts`: `PINTA_VECTOR_WRITE_FORMAT_VERSION = 2` e
+  `isPintaConstrutorVectorKind`. Personagem e cenário vetoriais declaram 2 só com `grava`
+  (passo B); no passo A, 1. O leitor (teto 6) já aceita 2. Detalhes no comentário da constante.
+- `creations/molda-content-fingerprint.ts`: aceita os formatos 2 e 3 e IGNORA `versions` (o 3 tem a
+  impressão do mesmo modelo em 2).
+- Testes: `src/creations/named-versions.test.ts` e `src/creations/pinta-format.test.ts`.
+
+## O plano de jogo no quadro do Pensa (17/12/2026, Pensa do Família, lote A)
+
+`pensa/board-plan.ts` (exportado em `@sistemazero/core/pensa`):
+- `PENSA_BOARD_SLOTS` (`ideia`, `personagem`, `desafio`, `vencer`, `cenario`, `movimento`, `erro`,
+  `anotacao`): a pergunta que um cartão responde. O nó ganhou `slot?` (só `text` e `image`); cada
+  lugar aparece uma vez por quadro, menos `anotacao` (`PENSA_BOARD_UNIQUE_SLOTS`). Decisão e Dúvida
+  seguem no `role` de sempre. Ids de lugar nunca mudam (os quadros guardam).
+- `PensaBoardPlanSchema` (`plan?` no documento): o plano mora DENTRO do quadro (CAS e versões de
+  sempre). Missões `{id, text, from, later, doneAt}`; `later` = "Fica para depois" e não conta.
+- `pensaBoardPlanSummary(plano)` (`{done, total, next}` ou `null` com o plano torto): o resumo que
+  o Members põe na lista (`plan`, junto de `cards`, a contagem de cartões; os dois opcionais).
+- `PensaBoardMissionsRequestSchema` / `PensaBoardMissionsSuggestionSchema`: o pedido e a resposta
+  da sugestão automática (BFF `POST /api/pensa/boards/:id/missions`).
+- ⚠️ O nó e o documento são estritos: o Members precisa do core novo antes do Família gravar
+  `slot` ou `plan` (a staging sobe tudo junto). Quadro de antes, sem os campos, continua valendo.
+- Teste: `src/pensa/board-plan.test.ts`.
+
+## `billing_view_scope` na autoridade da família (16/12/2026, Mesa da família, lote 6)
+
+`FamilyCommerceAuthorityRequestSchema` aceita `{op: 'billing_view_scope', accountId, familyId?}` e
+o `ResultSchema` devolve `family: {familyId, familyVersion, principalAccountId, adultAccountIds (1
+até a capacidade, sem repetir), adultFirstNames, callerCanManageBilling} | null` com a janela de
+sempre (`isCurrentFamilyCommerceProof`). Quem lê é o Payments (cobrança da família); o Auth
+responde. Teste: `tests/family-commerce-authority.test.ts`.
+Revisão de segurança: o pedido aceita `regularSessionId?` (uuid) e o resultado `session?:
+{authenticatedAt: inteiro >= 0} | null` (estrito; só vem quando a sessão foi pedida).
+
+## Criações na área do responsável e a folha do Pinta (16/12/2026)
+
+- `parent-controls`: `pintaPaperSize?` em `ParentControls` (opcional: Members antigo não manda),
+  `PINTA_PAPER_SIZES` (`pequena|media|grande`), `DEFAULT_PINTA_PAPER_SIZE` (`media`, no
+  `DEFAULT_PARENT_CONTROLS`), `PINTA_PAPER_SIZE_PIXELS` (320 × 240, 480 × 360, 960 × 540),
+  `PINTA_PAPER_SIZE_LABELS`, `isPintaPaperSize`, `pintaPaperSizePixels(size)` e
+  `parentPintaPaperSize(controls)` (ausente ou fora da régua = média). O patch aceita o campo.
+- Subpath novo `@sistemazero/core/parent-controls/guardian-creations` (com zod, fora do índice do
+  `parent-controls`, que o navegador importa sem zod): ferramentas (`pinta|molda`), a lista e a
+  baixa (`GuardianCreationsSchema`, `GuardianCreationDownloadStoredSchema` com a chave só até o BFF,
+  `GuardianCreationDownloadSchema` com o link), os envios (`GuardianCreationDrop*Schema`,
+  `CreationDrops*Schema`, `CreationDropAckSchema`), os tetos (`GUARDIAN_CREATION_DROP_MAX_BYTES`,
+  `GUARDIAN_CREATION_DROPS_PENDING_MAX` = 10), as extensões, `guardianCreationDropKey`,
+  `isGuardianCreationDropKey` e `guardianCreationDropFileName`.
+- Testes: `tests/parent-controls.test.ts` e `tests/guardian-creations.test.ts`.
+
+## Criança extra depois de assinar (16/12/2026, Mesa da família, lote 6)
+
+`commerce/family-order.ts`: `FamilyAccountExtraQuoteRequestSchema` (`{extras: 1..3}`),
+`FAMILY_EXTRA_REFUSAL_CODES`/`FamilyExtraRefusalCode` (os códigos 409 da recusa),
+`FamilyAccountExtraQuoteViewSchema` (`plano`, base com o fim e as extras, componentes com
+`remainingDays`/`referenceDays`, total, meios, `monthlyCents` e `joinsMonthly`) e
+`FamilyAccountExtraOrderRequestSchema` (chave, cotação, aceites 1..3, pagador sem e-mail, Pix ou
+cartão; sem família, licença nem crédito). A resposta do pedido é a
+`FamilyAccountSubscribeOrderViewSchema`. Todos estritos e novos: nada muda para os leitores antigos.
+Teste: `tests/family-extra-contracts.test.ts`.
+
+## Recados do responsável, aula da conversa e vagas (16/12/2026, Mesa da família, lote 6)
+
+- `support-routing`: `GuardianConversationSummarySchema` ganhou, OPCIONAIS, `lastMessagePreview`,
+  `lastMessageRole` (`student|teacher`), `courseTitle`, `lessonId`, `lessonLabel` (até 40, "aula
+  3"), `lastMessageSequence` e `withdrawable`. `GuardianConversationWithdrawCommandSchema`
+  (`{expected: {lastMessageSequence, workflowStatus}}`, estrito): o corpo do cancelamento do
+  pedido já entregue.
+- `conversations`: `lessonLabel` (até 40) e `lessonTitle`, opcionais e anuláveis, no resumo e na
+  vista da conversa do adulto.
+- `profile-admission/allocations`: cada vaga da página traz `startsAt?` (instante).
+- Teste: `tests/familia-mesa-lote6-recados.test.ts`.
+
+## Visitas da equipe, marcações das boas-vindas e números da anual (16/12/2026, Mesa da família, lote 6)
+
+- `consents`: `ParentSupportViewsSchema` (`{profileId, views: [{at, until, staffName}]}`, até
+  `PARENT_SUPPORT_VIEWS_MAX` = 5, estrito, `until >= at`, `staffName` anulável): a resposta de
+  `GET /auth/parents/profiles/:id/support-views`.
+- `family-membership`: `FamilyWelcomePurposesSchema` (1 a 3 de `FAMILY_WELCOME_PURPOSES`, na ordem,
+  sem repetir). `UpdateAdultPublicIdentitySchema.welcomePurposes?` (com `welcomeAudience` junto, os
+  dois têm de combinar por `welcomeAudienceForPurposes`) e `AdultPublicIdentityViewSchema
+  .welcomePurposes?` (opcional: o Auth só manda quando há marcações gravadas).
+- `family-commerce/package-board.ts`: `FAMILY_PACKAGE_ANNUAL_MONTHLY_CENTS` (anual / 12, para
+  baixo no centavo) e `FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS` (12 mensais menos a anual), calculados
+  de `FAMILY_PACKAGE_BOARD`; `FAMILY_PACKAGE_BOARD_TEXT` ganhou `capacidade` ("2 adultos e 2
+  crianças"), `anualPorMes` ("R$ 265,83 por mês") e `economiaNoAno` ("R$ 374 a menos no ano"). O
+  `inclui` não mudou (o funil lê). Para as telas do Família, `itensDoPacote` (`{titulo, detalhe}[]`,
+  os cinco itens da prancha `Pacote`, sem "pais", o último é a capacidade); o
+  `sem-pais-na-tela` e o `copy-sem-ia` do Família também leem esse quadro. Testes:
+  `tests/family-package-board.test.ts`, o bloco "lote 6"
+  de `tests/consents.test.ts` e o caso "lote 6" de `tests/family-membership.test.ts`.
+
+## `creatorBandArquitetoMais` (16/12/2026)
+
+`creator-tools/pedagogical-presentation.ts`: verdadeiro para arquiteto, visionario e realizador. O
+member-shell liga com ele o `features.arquiteto` do Estúdio (a janela "Trazer materiais"). Teste no
+`pedagogical-presentation.test.ts`.
+
+## Jogadas no Mural da família (16/12/2026, Mesa da família, lote 5)
+
+`FamilyShowcaseItemSchema.playsCount` (inteiro ≥ 0, opcional): o Hub preenche em
+`GET /hub/showcase/family`. Opcional para o member-shell, que confere a resposta estrita, aceitar
+o Hub de antes; por isso o Família (com o core novo) sobe antes do Hub. Teste:
+`tests/family-showcase-page.test.ts`.
+
+## Reações curadas do fórum adulto (16/12/2026, Mesa da família, lote 5)
+
+`creations/community-access.ts` (`@sistemazero/core/creations`): `ADULT_FORUM_REACTIONS`
+(`ajudou`, `obrigado`, `tambem-passo`; até 16 caracteres, o teto do Hub), `ADULT_FORUM_REACTION_LABELS`
+("Ajudou", "Obrigado", "Também passo por isso") e `isAdultForumReaction`. O Hub só aceita essas
+chaves no `clube-dos-criadores-adulto`. Chave nova entra no fim; nunca renomear (as reações
+guardadas usam a chave). Teste: `tests/adult-forum-reactions.test.ts`.
+
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
+
+- Subpath `@sistemazero/core/course/presenter` (sem zod no caminho das funções; os schemas usam
+  zod): `MAX_COURSE_PRESENTER_NAME_LENGTH` (80), `MAX_COURSE_PRESENTER_PHOTO_URL_LENGTH` (2000),
+  `normalizeCoursePresenterName` (junta espaços e apara; vazio = `null`),
+  `coursePresenterNameIssue`, `normalizeCoursePresenterPhotoUrl`/`isCoursePresenterPhotoUrl` (só
+  `http(s)://`, como a capa), `CoursePresenterNameSchema`, `CoursePresenterPhotoUrlSchema` e
+  `CoursePresenterViewFieldsSchema`. Não confundir com as assinaturas do certificado
+  (`course/certificate.ts`).
+- `band-tracks`: `LearnerTrackItemView.presenterName?` (opcional e anulável; o Members só manda
+  para o adulto). Teste: `src/course/presenter.test.ts`.
+
+## Oficinas e bibliotecas na Mesa da família (16/12/2026, Mesa da família, lote 4)
+
+- `live/contracts.ts`: `LiveSessionSummary` ganhou, OPCIONAIS, `encounterNumber`/`encounterCount`
+  ("encontro N de M", pela ordem das sessões) e `attended: boolean | null` ("Você esteve": só no
+  catálogo da própria pessoa adulta com vaga ativa; `null` = ainda não se sabe).
+  `live/evidence.ts` `liveSessionAttendance(learnerId, sessionId, occurrences)`: a mesma régua do
+  `liveEnrollmentEvidence` (admitida num encontro `live` ou `ended`); `false` só com encontro
+  encerrado. Teste: `tests/live-evidence.test.ts`.
+- `activity-attempts/catalogue-page.ts`: as páginas do RESPONSÁVEL (`GuardianCataloguePageSchema`)
+  usam esquemas próprios (`GuardianCatalogueLibraryPageSchema`, `GuardianActivityCataloguePageSchema`)
+  com, opcionais, `access` (`'included' | 'standalone'`, `GUARDIAN_LIBRARY_ACCESS`) por biblioteca e
+  na página de atividades, e, por atividade, `suggestedAges` (`{from,to}` da ficha ou `null`) e
+  `learnerProgress` (`GUARDIAN_LEARNER_ACTIVITY_PROGRESS`). ⚠️ O `ActivityCataloguePageSchema` da
+  criança continua estrito e recusa esses campos (a criança nunca recebe idade nem andamento).
+- `access-rights/index.ts`: o `covered` do `ProfileCoverageSchema` ganhou `viaDigitalCatalog?`, só
+  dentro do processo do members (a rota S2S nunca manda: o arquipelago-api lê estrito).
+  Teste: `tests/familia-mesa-lote4-bibliotecas.test.ts`.
+
+## Transcrição da aula e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- `learning/lesson-transcripts.ts` (`@sistemazero/core/learning/lesson-transcripts`):
+  `LessonTranscriptsSchema` (`{lessonId, transcripts: [{blockId, lang, paragraphs}]}`, estrito, até
+  50 vídeos, 1000 parágrafos de até 2000 caracteres, sem `blockId` repetido; lista vazia = a aula
+  não tem transcrição) e `vttToTranscriptParagraphs(vtt)`, puro: tira o cabeçalho, os blocos
+  NOTE/STYLE/REGION, os ids, os tempos, as marcas e as entidades, junta a fala repetida seguida e
+  abre parágrafo na pausa de 2,5 s ou depois de ~450 caracteres no fim de uma frase (corte duro em
+  1200).
+- `learning/course-help.ts` (`@sistemazero/core/learning/course-help`): `CourseHelpRequestSchema`
+  (`{body, requestId?, spoken?}`, texto aparado de 1 a 8000) e `CourseHelpReceiptSchema`
+  (`{threadId}`): a dúvida sobre o curso inteiro, sem parte.
+- Teste: `tests/familia-mesa-lote4-aula.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+`learning-identity/course-next-step.ts`: `CourseNextStepKindSchema` (`onde_parei | ideia`);
+`PutCourseNextStepBodySchema.kind` e, na vista, `kind`/`doneAt` OPCIONAIS (o members só manda
+quando o pedido falou de tipo; o members antigo recusa `kind` no corpo estrito: mande só para a
+ideia); `MarkCourseIdeaDoneBodySchema` (`{done}`); `CourseNextStepEntrySchema` e
+`CourseNextStepsResponseSchema` (`{nextSteps}`, até `COURSE_NEXT_STEPS_LIMIT` = 200 de cada tipo;
+`doneAt` só na ideia). Teste: `course-next-step.test.ts`.
+
+## Convite para várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`family-identity/guardian-management.ts`: `IssueGuardianInvitationSchema` aceita `profileId` OU
+`profileIds` (1 a `GUARDIAN_INVITATION_MAX_PROFILES` = 10, sem repetir; `replaces` só com uma
+criança); `guardianInvitationProfileIds(command)` devolve a lista. Opcionais novos:
+`GuardianInvitationIssuedSchema.invitations`, `GuardianInvitationPreviewSchema.profiles`,
+`GuardianManagementViewSchema.guardians[].acceptedAt` e o schema novo
+`GuardianInvitationAcceptedSchema` (`{profileId, authorizationVersion, profiles?}`).
+`activity-guidance`: `GuardianActivitySuggestionSchema.suggestedByName` (opcional e anulável, até
+64). ⚠️ Os schemas são estritos: o Auth e o Members que mandam os campos novos precisam do BFF que
+os conhece. Teste: `tests/familia-mesa-lote3-contratos.test.ts`.
+
+## Autorizações: leitura agregada e "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+`consents/index.ts`: `CONSENT_PURPOSE_LABELS` (os nomes que a família lê, iguais aos do cartão do
+Família), `ParentConsentOverviewSchema`/`ParentConsentOverviewItemSchema` (`{profileId, items}`,
+até 1.000 linhas, sem repetir finalidade + aplicação; cada linha com `purposeLabel`, `context`,
+`contextName` só na escola, `state` = efetivo com `withdrawn` quando a última decisão é retirada,
+`effective`, `policy` publicada com `publishedAt`, `lastDecision` com `decidedBy`
+`you|other_guardian|support`, `ownDecision`, `versionChanged`, `blockedByGeneralDecision`). O
+`versionChange` da revisão ganhou, OPCIONAIS, `previousTextBody`, `previousPublishedAt` e
+`publishedAt`. Teste: bloco "Mesa da família, lote 3" de `tests/consents.test.ts`.
+
+## `ParentDashboard.courses` (Mesa da família, lote 2, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `courses` é opcional (o members de antes não manda) e tem até
+20 itens estritos (`courseId`, `title`, `currentLesson`, `totalLessons`, `completedLessons`): os
+cursos começados e não concluídos da criança, os mais recentes primeiro. O Início do Família mostra
+o primeiro na semana da criança ("Cadê Todo Mundo? · Aula 2 de 3"); sem o campo, só não mostra.
+
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `ParentChildBandsSchema` (`{bands: [{profileId, band}]}`,
+até 100, estrito; `band` nula quando não há faixa conhecida). É a resposta do
+`/members/parents/children-bands`, lida pelo member-shell (`getChildBandsReadonly`) para pintar a
+bolinha de cada criança no menu do Família.
+
+## `cena-art`: a arte pronta da Cena Viva e do Pensa (15/12/2026)
+
+- `src/cena-art/index.ts` (subpath `@sistemazero/core/cena-art`): `CENA_READY_ART` (personagens e
+  cenários em SVG no traço da Cena Viva), `cenaReadyArt`, `cenaReadyArtById`, `cenaReadyArtOfKind` e
+  `svgDataUrl`. `src/cena-art/icons.ts` (`/cena-art/icons`): `CENA_ICONS`, os ícones das ações.
+- Vieram de `studio/src/official-extensions/cena-viva/` (o studio só reexporta), para o Pensa
+  Faísca usar as mesmas figuras sem depender do studio.
+- ⚠️ Módulos PUROS, sem nenhum import: entram na janela leve de criação da Cena Viva e no motor
+  (o teste `cenaVivaStartSpeech.test.ts` do studio confere). O `id` de cada figura é o `pronta:<id>`
+  dos projetos salvos e o `figura:<id>` dos quadros do Pensa: nunca renomear.
+- Os personagens olham para a DIREITA (16/12/2026, "olhos para o lado"): o bloco Virar da Cena
+  Viva espelha a figura e precisa que ela tenha um lado. Personagem novo segue a regra.
+
+## `pensa/faisca.ts`: as ações e a história da Faísca (15/12/2026)
+
+- `FAISCA_ACTIONS` (ícone de `CENA_ICONS`, verbo, gaveta e o bloco da Cena Viva de cada ação),
+  `FAISCA_DRAWERS` e `faiscaAction`, exportados em `@sistemazero/core/pensa`. O quadro do Pensa e a
+  ponte com o Estúdio leem o mesmo catálogo.
+- `readPensaFaiscaStory(doc)`: a ideia de um quadro de cinco lugares só com ids (`quem`, `onde`, os
+  três passos com `acao`/`figura`) e o título. Nunca leva o balão escrito pela criança. Quadro sem
+  os cinco lugares = `null`. Teste: `src/pensa/faisca.test.ts`.
+- Subpath próprio `@sistemazero/core/pensa/faisca` (sem zod: o host e o Estúdio leem no navegador).
+  `faiscaFigureArticle` (o artigo da figura, "o sapo", "a lagoa") e `pensaIdeaProjectId(boardId)`:
+  o id do projeto do Estúdio de uma ideia, `ideia-<32 hex>` (o uuid do quadro sem hífens; quadro
+  inválido lança). ⚠️ `pensa-<32 hex>` é do jogo das missões do Pensa: os dois nunca se cruzam.
+- O nome que nasce da história (19/12/2026, galeria "Minhas ideias" da Faísca):
+  `FAISCA_DEFAULT_TITLE` ("Minha ideia"), `faiscaStoryTitle({quem, onde})` ("O gato na praia",
+  "O sapo", "Uma ideia na floresta", "O foguete de noite": artigo da figura de `cena-art`, "de"
+  só na noite; desenho ou nada = "Minha ideia") e `faiscaTitleIsAuto(title, anterior)` (o título
+  ainda é o de fábrica ou o automático da história de antes; só então acompanha a história).
+
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades

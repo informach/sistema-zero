@@ -11,11 +11,11 @@ import {
   type PensaBoardNode,
   type PensaBoardView,
   pensaBoardNode,
+  readPensaFaiscaStory,
 } from '@sistemazero/core/pensa'
 import {
   CREATOR_GALLERY_HEADER_START,
   CreatorGalleryBandIntro,
-  CreatorGalleryBlock,
   CreatorGalleryEmpty,
   CreatorGalleryMeta,
   type CreatorGalleryOrder,
@@ -24,7 +24,7 @@ import {
   sortCreatorGallery,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
-import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CardIcon,
@@ -42,6 +42,16 @@ import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
 import { DuvidasAbertas } from './DuvidasAbertas'
 import { exploradorStarterBoard } from './exploradorStarterBoard'
+import { faiscaCapa } from './faisca/capa'
+import { FaiscaBoard } from './faisca/FaiscaBoard'
+import { FaiscaGallery } from './faisca/FaiscaGallery'
+import {
+  comNomeDaHistoria,
+  FAISCA_HISTORIAS_PRONTAS,
+  quadroDaHistoria,
+} from './faisca/historiasProntas'
+import { usePensaIdeaMarks } from './faisca/ideaMarks'
+import { faiscaSlots, upgradeFaiscaBoard } from './faisca/model'
 import { faiscaStarterBoard } from './faiscaStarterBoard'
 import { inventorStarterBoard } from './inventorStarterBoard'
 import { NodeEditor } from './NodeEditor'
@@ -81,7 +91,15 @@ function BoardWorkspace({
   onOpenPlanner?(): void
   onWorkspaceChange?(open: boolean): void
 }) {
-  const state = usePensaBoard(adapter.transport, adapter.readOnly === true, initialBoardId, lesson)
+  // A capa feita no aparelho (decisão 4, 19/12/2026): só na Faísca, fora da aula.
+  const capaDaFaisca = creatorBandVisual(presentation.band) === 'faisca' && !lesson
+  const state = usePensaBoard(
+    adapter.transport,
+    adapter.readOnly === true,
+    initialBoardId,
+    lesson,
+    capaDaFaisca ? faiscaCapa : undefined,
+  )
   const [focusNewId, setFocusNewId] = useState<string | null>(null)
   const [selection, setSelection] = useState<string | null>(null),
     [drawing, setDrawing] = useState(false),
@@ -93,7 +111,7 @@ function BoardWorkspace({
     [deleting, setDeleting] = useState(false),
     [notice, setNotice] = useState('')
   const [editing, setEditing] = useState(false)
-  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Guardar uma ideia"
+  // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes com o "Nova ideia"
   // enorme, Explorador com a frase e o "Nova ideia", Construtor na tabela de projetos. `null` (sem
   // faixa, Inventor em diante) = a galeria de sempre. O botão grande é o MESMO "Nova ideia".
   const bandVisual = creatorBandVisual(presentation.band)
@@ -103,6 +121,34 @@ function BoardWorkspace({
   const look = creatorGalleryLook(presentation.band)
   const lookTardio = look === 'arquiteto' || look === 'visionario' || look === 'realizador'
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
+  // O selo "No Estúdio" (15/12/2026): o host diz quais ideias já têm projeto neste aparelho. Uma
+  // consulta por lista nova, sem travar a galeria; falhou, nenhum selo.
+  const [inStudio, setInStudio] = useState<ReadonlySet<string>>(() => new Set())
+  const ideasInStudio = adapter.ideasInStudio
+  const faiscaGallery = bandVisual === 'faisca' && !lesson
+  const boardIdsKey = faiscaGallery ? state.items.map((item) => item.id).join(',') : ''
+  useEffect(() => {
+    if (!ideasInStudio || !boardIdsKey) {
+      setInStudio(new Set())
+      return
+    }
+    const controller = new AbortController()
+    ideasInStudio(boardIdsKey.split(','), controller.signal)
+      .then((ids) => {
+        if (!controller.signal.aborted) setInStudio(new Set(ids))
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setInStudio(new Set())
+      })
+    return () => controller.abort()
+  }, [ideasInStudio, boardIdsKey])
+  // As marcas das ideias (galeria "Minhas ideias" da Faísca, 19/12/2026): as tiradas somem em
+  // toda faixa (por 30 dias; depois o servidor as apaga) e o nome novo do responsável é aplicado.
+  // Sem o adaptador, nada muda.
+  const ideaMarks = usePensaIdeaMarks(adapter.ideaMarks, !state.loading && !state.error, {
+    ideas: () => state.items,
+    rename: (id, title) => state.writeById(id, (document) => ({ ...document, title })),
+  })
   useEffect(() => {
     if (editing) setDrawing(false)
   }, [editing])
@@ -144,6 +190,31 @@ function BoardWorkspace({
   const doc = state.board?.document,
     selected = doc?.nodes.find((node) => node.id === selection) ?? null
   const blocked = state.blocked || asking
+  // O quadro da Faísca (15/12/2026): os cinco lugares, inclusive na atividade compatível. O quadro inicial antigo vira
+  // os lugares só em memória (grava na primeira mudança); o que não cabe abre no quadro livre.
+  // "Mais coisas, para um adulto" abre o quadro livre daquele quadro, até voltar.
+  const [freeBoard, setFreeBoard] = useState<string | null>(null)
+  const faiscaDoc = useMemo(
+    () => (doc && bandVisual === 'faisca' ? upgradeFaiscaBoard(doc) : null),
+    [doc, bandVisual],
+  )
+  const faiscaView = useMemo(() => (faiscaDoc ? faiscaSlots(faiscaDoc) : null), [faiscaDoc])
+  const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
+  // As telas da Faísca (galeria e quadro) têm o cabeçalho e o apoio delas (canvas "Pensa Faísca").
+  const faiscaScreen = (faiscaGallery && !doc) || faiscaOn
+  // "Fazer no Estúdio": grava o quadro ANTES de sair (o Estúdio relê a ideia do servidor) e só
+  // leva a história lida do que foi gravado. Quadro com algo nos lugares já foi gravado no
+  // formato dos cinco lugares (a conversão em memória grava na primeira mudança).
+  async function openInStudio(
+    open: PensaHostAdapter['onOpenStudio'],
+    boardId: string | undefined,
+  ): Promise<void> {
+    if (!open || !boardId) throw new Error('Sem quadro')
+    const saved = await state.flush()
+    const story = saved ? readPensaFaiscaStory(saved) : null
+    if (!story) throw new Error('O quadro não foi guardado')
+    await open({ story, boardId })
+  }
   const early =
     presentation.band === null ||
     presentation.band === 'faisca' ||
@@ -329,27 +400,130 @@ function BoardWorkspace({
   )
   /** "Nova ideia": o quadro de partida da faixa (o mesmo no cartão e no botão grande). */
   const createBoard = () =>
-    state.create(
-      presentation.band === 'faisca'
-        ? faiscaStarterBoard()
-        : presentation.band === 'explorador'
-          ? exploradorStarterBoard()
-          : presentation.band === 'construtor'
-            ? construtorStarterBoard()
-            : presentation.band === 'inventor'
-              ? inventorStarterBoard()
-              : undefined,
-    )
+    presentation.band === 'faisca'
+      ? // Na Faísca a ideia só vai à conta quando ganha a primeira parte (19/12/2026).
+        state.create(faiscaStarterBoard(), { rascunho: true })
+      : state.create(
+          presentation.band === 'explorador'
+            ? exploradorStarterBoard()
+            : presentation.band === 'construtor'
+              ? construtorStarterBoard()
+              : presentation.band === 'inventor'
+                ? inventorStarterBoard()
+                : undefined,
+        )
   // Nas faixas, as últimas ideias primeiro; nas tabelas (Construtor, Inventor e Realizador), a
   // ordem que a criança escolher.
   const tabela = bandVisual === 'construtor' || look === 'realizador'
+  const shownItems =
+    ideaMarks.hidden.size > 0
+      ? state.items.filter((item) => !ideaMarks.hidden.has(item.id))
+      : state.items
   const galleryItems = look
-    ? sortCreatorGallery(state.items, tabela ? order : 'recentes', (item) => ({
+    ? sortCreatorGallery(shownItems, tabela ? order : 'recentes', (item) => ({
         name: item.title,
         updatedAt: Date.parse(item.updatedAt),
       }))
-    : state.items
-  const galeriaVazia = !state.loading && state.items.length === 0
+    : shownItems
+  const galeriaVazia = !state.loading && shownItems.length === 0
+  const faiscaItems = galleryItems.map((item) => ({ ...item, inStudio: inStudio.has(item.id) }))
+  // Os avisos da tela (suporte, erro, recado e conflito): nas telas da Faísca, logo abaixo do
+  // cabeçalho próprio delas.
+  // "Versões guardadas" do quadro da Faísca (o mesmo histórico do quadro livre).
+  const faiscaVersions = {
+    list: () => state.history(),
+    read: async (revision: number) => (await state.version(revision)).document,
+  }
+  const listenPlatform = (textos: string[], rotulo: string, textoLivre = false) =>
+    adapter.renderPlatformListen?.({ textos, rotulo, textoLivre }) ?? null
+  const alerts = (
+    <>
+      {adapter.readOnly ? (
+        <p role="status" className="pz-note">
+          {lesson
+            ? 'Este quadro está em modo de visualização.'
+            : 'A sessão de suporte permite somente consultar.'}
+        </p>
+      ) : null}
+      {state.error ? (
+        <div role="alert" className="pz-note">
+          <span>{state.error}</span>
+          <button
+            type="button"
+            className="pz-btn pz-btn--card"
+            disabled={state.busy}
+            onClick={() =>
+              void (state.board
+                ? state.save()
+                : lesson && initialBoardId
+                  ? state.open(initialBoardId)
+                  : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+            }
+          >
+            Tentar novamente
+          </button>
+          {state.board ? (
+            <button
+              type="button"
+              className="pz-btn pz-btn--card"
+              onClick={() => download(state.board!.document)}
+            >
+              Baixar minha edição
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {notice ? (
+        <p role="status" className="pz-note">
+          {notice}
+        </p>
+      ) : null}
+      {state.conflict && doc ? (
+        <section role="alert" className="pz-card pz-board__compare">
+          <h2 className="pz-title">Este quadro mudou em outra janela</h2>
+          <p>
+            Sua edição tem {doc.nodes.length} registros. A versão guardada tem{' '}
+            {state.conflict.document.nodes.length}. Compare antes de continuar.
+          </p>
+          <div className="pz-board__comparison">
+            <div>
+              <h3>Sua edição</h3>
+              <pre>{doc.nodes.map((node) => node.text || node.kind).join('\n')}</pre>
+            </div>
+            <div>
+              <h3>
+                {adapter.boardStorage === 'temporary'
+                  ? 'Guardado nesta prévia'
+                  : 'Guardado na conta'}
+              </h3>
+              <pre>
+                {state.conflict.document.nodes.map((node) => node.text || node.kind).join('\n')}
+              </pre>
+            </div>
+          </div>
+          <div className="pz-row">
+            <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
+              Baixar minha edição
+            </button>
+            <button
+              type="button"
+              className="pz-btn pz-btn--card"
+              onClick={() => state.resolveConflict(false)}
+            >
+              Usar a versão guardada
+            </button>
+            <button
+              type="button"
+              className="pz-btn pz-btn--action"
+              onClick={() => state.resolveConflict(true)}
+            >
+              Guardar minha edição por cima
+            </button>
+          </div>
+        </section>
+      ) : null}
+    </>
+  )
   return (
     <div
       className={`pensa-planner pensa-theme-${adapter.theme ?? 'light'} pz-board`}
@@ -384,138 +558,102 @@ function BoardWorkspace({
               })
           }}
         />
-        <ScreenHeader
-          title={lesson ? 'Quadro da aula' : state.board ? 'Minhas ideias' : 'Pensa'}
-          hostBack={!lesson && !state.board}
-          back={
-            state.board && !lesson
-              ? {
-                  label: 'Voltar aos quadros',
-                  onClick: state.back,
-                  disabled: state.dirty || state.busy || editing,
-                }
-              : undefined
-          }
-          actions={
-            <>
-              <span role="status" className="pz-muted">
-                {state.board
-                  ? editing
-                    ? 'Texto por aplicar'
-                    : state.busy
-                      ? 'Guardando…'
-                      : state.dirty
-                        ? 'Edição nesta janela'
-                        : lesson
-                          ? adapter.readOnly
-                            ? 'Visualização do quadro'
-                            : adapter.boardStorage === 'temporary'
-                              ? 'Guardado nesta prévia'
-                              : 'Guardado neste aparelho'
-                          : adapter.boardStorage === 'temporary'
-                            ? 'Guardado nesta prévia'
-                            : 'Guardado na conta'
-                  : 'Um lugar para suas ideias'}
-              </span>
-              {onOpenPlanner && !lesson ? (
-                <button
-                  type="button"
-                  className="pz-btn pz-btn--card"
-                  disabled={state.dirty || state.busy || editing}
-                  onClick={onOpenPlanner}
-                >
-                  Meus planos de jogos
-                </button>
-              ) : null}
-            </>
-          }
-        />
-        <p className="pz-muted">{presentation.help}</p>
-        {adapter.readOnly ? (
-          <p role="status" className="pz-note">
-            {lesson
-              ? 'Este quadro está em modo de visualização.'
-              : 'A sessão de suporte permite somente consultar.'}
-          </p>
-        ) : null}
-        {state.error ? (
-          <div role="alert" className="pz-note">
-            <span>{state.error}</span>
-            <button
-              type="button"
-              className="pz-btn pz-btn--card"
-              disabled={state.busy}
-              onClick={() =>
-                void (state.board
-                  ? state.save()
-                  : lesson && initialBoardId
-                    ? state.open(initialBoardId)
-                    : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
+        {faiscaScreen ? null : (
+          <>
+            <ScreenHeader
+              title={lesson ? 'Quadro da aula' : state.board ? 'Minhas ideias' : 'Pensa'}
+              hostBack={!lesson && !state.board}
+              back={
+                state.board && !lesson
+                  ? {
+                      label: 'Voltar aos quadros',
+                      onClick: state.back,
+                      disabled: state.dirty || state.busy || editing,
+                    }
+                  : undefined
               }
-            >
-              Tentar novamente
-            </button>
-            {state.board ? (
-              <button
-                type="button"
-                className="pz-btn pz-btn--card"
-                onClick={() => download(state.board!.document)}
-              >
-                Baixar minha edição
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-        {notice ? (
-          <p role="status" className="pz-note">
-            {notice}
-          </p>
-        ) : null}
-        {state.conflict && doc ? (
-          <section role="alert" className="pz-card pz-board__compare">
-            <h2 className="pz-title">Este quadro mudou em outra janela</h2>
-            <p>
-              Sua edição tem {doc.nodes.length} registros. A versão guardada tem{' '}
-              {state.conflict.document.nodes.length}. Compare antes de continuar.
-            </p>
-            <div className="pz-board__comparison">
-              <div>
-                <h3>Sua edição</h3>
-                <pre>{doc.nodes.map((node) => node.text || node.kind).join('\n')}</pre>
-              </div>
-              <div>
-                <h3>
-                  {adapter.boardStorage === 'temporary'
-                    ? 'Guardado nesta prévia'
-                    : 'Guardado na conta'}
-                </h3>
-                <pre>
-                  {state.conflict.document.nodes.map((node) => node.text || node.kind).join('\n')}
-                </pre>
-              </div>
-            </div>
-            <div className="pz-row">
-              <button type="button" className="pz-btn pz-btn--card" onClick={() => download(doc)}>
-                Baixar minha edição
-              </button>
-              <button
-                type="button"
-                className="pz-btn pz-btn--card"
-                onClick={() => state.resolveConflict(false)}
-              >
-                Usar a versão guardada
-              </button>
-              <button
-                type="button"
-                className="pz-btn pz-btn--action"
-                onClick={() => state.resolveConflict(true)}
-              >
-                Guardar minha edição por cima
-              </button>
-            </div>
-          </section>
-        ) : null}
-        {state.loading ? (
+              actions={
+                <>
+                  <span role="status" className="pz-muted">
+                    {state.board
+                      ? editing
+                        ? 'Texto por aplicar'
+                        : state.busy
+                          ? 'Guardando…'
+                          : state.dirty
+                            ? 'Edição nesta janela'
+                            : lesson
+                              ? adapter.readOnly
+                                ? 'Visualização do quadro'
+                                : adapter.boardStorage === 'temporary'
+                                  ? 'Guardado nesta prévia'
+                                  : 'Guardado neste aparelho'
+                              : adapter.boardStorage === 'temporary'
+                                ? 'Guardado nesta prévia'
+                                : 'Guardado na conta'
+                      : 'Um lugar para suas ideias'}
+                  </span>
+                  {onOpenPlanner && !lesson ? (
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--card"
+                      disabled={state.dirty || state.busy || editing}
+                      onClick={onOpenPlanner}
+                    >
+                      Meus planos de jogos
+                    </button>
+                  ) : null}
+                </>
+              }
+            />
+            <p className="pz-muted">{presentation.help}</p>
+          </>
+        )}
+        {faiscaScreen ? null : alerts}
+        {!doc && faiscaGallery ? (
+          <FaiscaGallery
+            items={faiscaItems}
+            loading={state.loading}
+            failed={Boolean(state.error) && faiscaItems.length === 0 && !state.loading}
+            onRetry={state.back}
+            readOnly={Boolean(adapter.readOnly)}
+            {...(adapter.mascotImages?.happy ? { zappy: adapter.mascotImages.happy } : {})}
+            notices={alerts}
+            saved={
+              adapter.boardStorage === 'temporary'
+                ? 'Guardado nesta prévia'
+                : 'Guardado na sua conta'
+            }
+            listen={listenPlatform}
+            onNew={createBoard}
+            onStory={(historiaId) => {
+              const historia = FAISCA_HISTORIAS_PRONTAS.find((item) => item.id === historiaId)
+              if (historia) state.create(quadroDaHistoria(historia))
+            }}
+            onOpen={(id) => void state.open(id)}
+            onDelete={async (id) => {
+              // Com as marcas do host, "Tirar daqui" guarda por 30 dias; sem elas, apaga.
+              if (!ideaMarks.remove) return state.removeById(id)
+              const title = state.items.find((item) => item.id === id)?.title ?? id
+              try {
+                await ideaMarks.remove(id, title)
+                return true
+              } catch {
+                return false
+              }
+            }}
+            onDuplicate={(id) =>
+              state.writeById(
+                id,
+                (document) => ({
+                  ...document,
+                  title: `Cópia de ${document.title}`.slice(0, 120),
+                }),
+                true,
+              )
+            }
+          />
+        ) : state.loading ? (
           <p role="status">Abrindo seus quadros…</p>
         ) : !doc && lesson ? (
           <p role="status">Não foi possível abrir o quadro desta aula.</p>
@@ -578,45 +716,29 @@ function BoardWorkspace({
                 </CreatorGalleryTable>
               ) : null
             ) : (
-              <div
-                className={`pz-board__gallery${bandVisual === 'faisca' ? ' pz-board__gallery--blocks' : ''}`}
-              >
-                {galleryItems.map((item) =>
-                  bandVisual === 'faisca' ? (
-                    <CreatorGalleryBlock
-                      key={item.id}
-                      name={item.title}
-                      openLabel={`Abrir quadro ${item.title}`}
-                      onOpen={() => void state.open(item.id)}
-                      actions={[]}
-                    >
+              <div className="pz-board__gallery">
+                {galleryItems.map((item) => (
+                  <article key={item.id} className="pz-card pz-board__cover">
+                    {item.thumb ? (
                       <span className="sz-tool-cover pz-board__thumb">
-                        <MiniaturaDoQuadro thumb={item.thumb} size={56} />
+                        <MiniaturaDoQuadro thumb={item.thumb} size={32} />
                       </span>
-                    </CreatorGalleryBlock>
-                  ) : (
-                    <article key={item.id} className="pz-card pz-board__cover">
-                      {item.thumb ? (
-                        <span className="sz-tool-cover pz-board__thumb">
-                          <MiniaturaDoQuadro thumb={item.thumb} size={32} />
-                        </span>
-                      ) : (
-                        <CardIcon size={32} />
-                      )}
-                      <h2 className="pz-title">{item.title}</h2>
-                      <p className="pz-muted">
-                        {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
-                      </p>
-                      <button
-                        type="button"
-                        className="pz-btn pz-btn--card"
-                        onClick={() => void state.open(item.id)}
-                      >
-                        Abrir quadro
-                      </button>
-                    </article>
-                  ),
-                )}
+                    ) : (
+                      <CardIcon size={32} />
+                    )}
+                    <h2 className="pz-title">{item.title}</h2>
+                    <p className="pz-muted">
+                      {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
+                    </p>
+                    <button
+                      type="button"
+                      className="pz-btn pz-btn--card"
+                      onClick={() => void state.open(item.id)}
+                    >
+                      Abrir quadro
+                    </button>
+                  </article>
+                ))}
               </div>
             )}
           </>
@@ -746,8 +868,63 @@ function BoardWorkspace({
               <DuvidasAbertas transport={adapter.transport} onOpen={(id) => void state.open(id)} />
             ) : null}
           </div>
+        ) : faiscaOn && faiscaDoc && faiscaView ? (
+          <FaiscaBoard
+            key={state.board?.id}
+            doc={faiscaDoc}
+            view={faiscaView}
+            notices={alerts}
+            onChange={(next) => state.change(comNomeDaHistoria(faiscaDoc, next))}
+            blocked={blocked}
+            readOnly={adapter.readOnly === true}
+            saving={state.busy || state.dirty}
+            canUndo={state.canUndo}
+            canRedo={state.canRedo}
+            onUndo={() => state.travel('undo')}
+            onRedo={() => state.travel('redo')}
+            adapter={adapter}
+            onDraftChange={setEditing}
+            {...(lesson ? {} : { onBack: state.back })}
+            backDisabled={state.busy || state.dirty || editing}
+            onOpenFree={() => setFreeBoard(state.board?.id ?? null)}
+            onDownload={() => download(faiscaDoc)}
+            versions={faiscaVersions}
+            linked={Boolean(state.board && inStudio.has(state.board.id))}
+            {...(lesson ? {} : { onDelete: () => setDeleting(true) })}
+            {...(!lesson && adapter.onOpenStudio && state.board
+              ? { onOpenStudio: () => openInStudio(adapter.onOpenStudio, state.board?.id) }
+              : {})}
+          />
         ) : (
           <>
+            {faiscaView ? (
+              <button
+                type="button"
+                className="pz-btn pz-btn--card pz-board__back-faisca"
+                disabled={editing}
+                onClick={() => setFreeBoard(null)}
+              >
+                Voltar ao quadro da história
+              </button>
+            ) : null}
+            {lesson &&
+            bandVisual === 'faisca' &&
+            !doc.nodes.length &&
+            !doc.links.length &&
+            !doc.plan &&
+            !adapter.readOnly ? (
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                disabled={blocked || editing}
+                onClick={() => {
+                  setFreeBoard(null)
+                  state.change({ ...faiscaStarterBoard(), title: doc.title })
+                }}
+              >
+                Montar uma história
+              </button>
+            ) : null}
             <label className="pz-board__title">
               Nome do quadro
               <input
@@ -1043,7 +1220,7 @@ function BoardWorkspace({
 
 function download(document: PensaBoardDocument) {
   const url = URL.createObjectURL(
-      new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }),
+      new Blob([JSON.stringify(document)], { type: 'application/json' }),
     ),
     anchor = window.document.createElement('a')
   anchor.href = url

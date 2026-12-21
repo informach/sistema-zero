@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recados</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.th{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;align-items:start}
+.th:hover{text-decoration:none;background:var(--paper)}
+.th.on{background:var(--conta-50)}
+.msg{max-width:78%;padding:14px 16px;border-radius:16px;display:flex;flex-direction:column;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--star);display:inline-block}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a class="on" href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div style="background:var(--conta-50);border-radius:20px;padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div class="col" style="gap:6px">
+        <span class="row" style="gap:10px"><span class="ico" style="background:var(--navy);color:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="kicker" style="color:var(--navy)">Conversas com a equipe</span></span>
+        <h1>Recados</h1>
+        <p class="muted">As suas conversas e as das crianças com a equipe, num lugar só. Só a família e a equipe veem.</p>
+      </div>
+      <span class="tag t-st">1 novo</span>
+    </div>
+
+    <div class="col" style="gap:12px">
+      <div class="row" style="flex-wrap:wrap;gap:8px"><span class="small muted" style="font-weight:800;width:64px">De quem</span><button class="chip on">Todos</button><button class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--star)"></span>Mariana</button><button class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--explorador)"></span>Theo</button><button class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--inventor)"></span>Sofia</button></div>
+      <div class="row" style="flex-wrap:wrap;gap:8px"><span class="small muted" style="font-weight:800;width:64px">Assunto</span><button class="chip on">Todos</button><button class="chip">Dúvida na aula</button><button class="chip">Entrega</button><button class="chip">Comunidade</button><button class="chip">Ajuda do Pinta</button><button class="chip">Oficina ao vivo</button><button class="chip">Preciso de ajuda</button><button class="chip">Projeto enviado</button><button class="chip">Jogo no Mural</button></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;align-items:start">
+      <section class="card" style="padding:0;overflow:hidden" aria-label="Conversas">
+          <a class="th on" href="#">
+            <span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span>
+            <span class="col" style="gap:2px;min-width:0"><span class="xs muted" style="font-weight:800">Dúvida na aula · você</span><b>Sobre a aula do farol</b><span class="small muted">Você pode testar a chave antes de publicar o jogo.</span></span>
+            <span class="col" style="gap:6px;align-items:flex-end"><span class="xs muted">Hoje</span><span class="dot" aria-label="Não lido"></span></span>
+          </a>
+          <a class="th" href="#">
+            <span class="av av-sm" style="background:var(--explorador)">T</span>
+            <span class="col" style="gap:2px;min-width:0"><span class="xs muted" style="font-weight:800">Projeto enviado · Theo</span><b>Noite no farol, versão 2</b><span class="small muted">A equipe comentou o projeto.</span></span>
+            <span class="col" style="gap:6px;align-items:flex-end"><span class="xs muted">Ontem</span></span>
+          </a>
+          <a class="th" href="#">
+            <span class="av av-sm" style="background:var(--inventor)">S</span>
+            <span class="col" style="gap:2px;min-width:0"><span class="xs muted" style="font-weight:800">Preciso de ajuda · Sofia</span><b>O contador não para</b><span class="small muted">Pedido de ajuda na aula 3.</span><span><span class="tag t-at" style="margin-top:4px">Aguardando a equipe</span></span></span>
+            <span class="col" style="gap:6px;align-items:flex-end"><span class="xs muted">Seg</span></span>
+          </a>
+          <a class="th" href="#">
+            <span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span>
+            <span class="col" style="gap:2px;min-width:0"><span class="xs muted" style="font-weight:800">Oficina ao vivo · você</span><b>Material do encontro</b><span class="small muted">O material do último encontro está na aula.</span></span>
+            <span class="col" style="gap:6px;align-items:flex-end"><span class="xs muted">12/12</span></span>
+          </a>
+          <a class="th" href="#">
+            <span class="av av-sm" style="background:var(--explorador)">T</span>
+            <span class="col" style="gap:2px;min-width:0"><span class="xs muted" style="font-weight:800">Ajuda do Pinta · Theo</span><b>Como apagar só uma parte</b><span class="small muted">A equipe mandou um passo a passo.</span></span>
+            <span class="col" style="gap:6px;align-items:flex-end"><span class="xs muted">10/12</span></span>
+          </a>
+          <div style="padding:14px 16px"><button class="btn btn-s" style="width:100%">Carregar mais recados</button></div>
+      </section>
+
+      <div class="col" style="gap:20px">
+        <section class="card" style="padding:0;overflow:hidden" aria-labelledby="conv">
+          <div style="padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+            <div class="col" style="gap:4px"><h2 id="conv">Sobre a aula do farol</h2><span class="small muted">Desafio do Primeiro Jogo · A Chave do Farol, aula 2</span></div>
+            <span class="tag t-nv">Dúvida na aula</span>
+          </div>
+          <div style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;background:var(--paper)">
+            <button class="btn btn-q btn-sm" style="align-self:center">Carregar mensagens anteriores</button>
+            <div class="msg" style="align-self:flex-end;background:var(--navy);color:#fff"><span class="xs" style="color:var(--navy-ink);font-weight:800">Você · sexta, 19:40</span><p>Na aula 2, a chave só aparece depois que eu publico o jogo. É assim mesmo?</p></div>
+            <div class="msg" style="background:#fff;border:1px solid var(--line)"><span class="xs muted" style="font-weight:800">Equipe Sistema Zero · hoje, 10:12</span><p>Oi, Mariana. Você pode testar a chave antes de publicar: use o botão Testar, no alto do Estúdio. Publicar só deixa o jogo visível para outras pessoas.</p><a class="small" href="Aula.dc.html">Abrir a aula 2</a></div>
+          </div>
+          <div style="padding:18px 22px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)">
+            <label class="small" for="resp" style="font-weight:800">Sua resposta</label>
+            <textarea id="resp" class="input" rows="3" style="min-height:92px;padding:12px 14px;resize:vertical">Funcionou, obrigada!</textarea>
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <button class="btn btn-s"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Falar em vez de escrever</button>
+              <div class="row" style="gap:10px"><span class="xs muted">Só você e a equipe veem esta conversa.</span><button class="btn btn-p">Enviar resposta</button></div>
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
+          <section class="card" style="padding:0;overflow:hidden" aria-labelledby="ct">
+            <div style="background:color-mix(in oklab,var(--explorador) 13%,white);padding:14px 18px;display:flex;gap:12px;align-items:center">
+              <span class="av av-sm" style="background:var(--explorador)">T</span>
+              <div class="col" style="gap:0"><h3 id="ct" style="font-size:16px">Noite no farol, versão 2</h3><span class="xs" style="color:var(--explorador);font-weight:800">Projeto enviado · Theo</span></div>
+            </div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+              <div class="flat row" style="gap:10px;align-items:flex-start;padding:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;color:var(--explorador)"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><p class="small">Conversa do Theo com a equipe. Você acompanha, só a equipe e o Theo escrevem.</p></div>
+              <p class="small"><b>Equipe:</b> “Gostei de como a luz do farol pisca. Experimente deixar a chave num lugar mais escondido.”</p>
+              <a class="small" href="#">Ler a conversa inteira</a>
+            </div>
+          </section>
+          <section class="card" style="padding:0;overflow:hidden" aria-labelledby="cs">
+            <div style="background:color-mix(in oklab,var(--inventor) 12%,white);padding:14px 18px;display:flex;gap:12px;align-items:center">
+              <span class="av av-sm" style="background:var(--inventor)">S</span>
+              <div class="col" style="gap:0"><h3 id="cs" style="font-size:16px">O contador não para</h3><span class="xs" style="color:var(--inventor);font-weight:800">Preciso de ajuda · Sofia</span></div>
+            </div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+              <div class="row" style="justify-content:space-between"><span class="tag t-at">Aguardando a equipe</span><span class="xs muted">Pedido de segunda</span></div>
+              <p class="small">Sofia pediu ajuda na aula 3 do Desafio do Primeiro Jogo. A equipe responde aqui e no Kids dela.</p>
+              <div class="row" style="gap:8px"><button class="btn btn-q btn-sm" style="padding:0">Cancelar o pedido</button><span class="xs muted">Se ela já resolveu sozinha</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1430}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1531 @@
+{
+  "biblioteca": "matematica-realizador-basico",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Códigos e posições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.decimal.basic.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.basic.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.basic.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.basic.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.extremos.basic.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.extremos.basic.2",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.extremos.basic.3",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.extremos.basic.4",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.fila.basic.1",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.basic.2",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.basic.3",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.basic.4",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para numerar um lote, use 0, 4 e 9 uma vez cada. Qual é o menor código de três algarismos sem zero inicial?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Somas e saldos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.igualdade.basic.1",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.basic.2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.basic.3",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.basic.4",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trocas-posicionais.basic.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trocas-posicionais.basic.2",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trocas-posicionais.basic.3",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trocas-posicionais.basic.4",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.quadrados-magicos.basic.1",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.quadrados-magicos.basic.2",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.quadrados-magicos.basic.3",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.quadrados-magicos.basic.4",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O saldo de uma coluna é 30. Dois lançamentos somam 17. Qual valor completa a coluna?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Produtos e lotes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.operacoes.basic.1",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.basic.2",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.basic.3",
+            "etapa": 1,
+            "caso": 26,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.operacoes.basic.4",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.multiplicar-decompor.basic.1",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.multiplicar-decompor.basic.2",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.multiplicar-decompor.basic.3",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.multiplicar-decompor.basic.4",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um estúdio imprime 19 folhas para cada um de 24 kits. Que conta dá o total?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Divisão e sobras",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.divisao-euclidiana.basic.1",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.basic.2",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.basic.3",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.basic.4",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.divisibilidade.basic.1",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisibilidade.basic.2",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisibilidade.basic.3",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisibilidade.basic.4",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.paridade.basic.1",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.paridade.basic.2",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um painel troca de cor a cada dia num ciclo de 6 dias. Após 38 trocas, qual o avanço dentro do ciclo?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Horários e ciclos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.relogio.basic.1",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.basic.2",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.basic.3",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.basic.4",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.calendario.basic.1",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.basic.2",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.basic.3",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.basic.4",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.ciclo.basic.1",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.basic.2",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.basic.3",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.basic.4",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma escala de plantão se repete a cada 7 dias. Seu turno foi na terça. Que dia será 16 dias depois?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Medidas e cortes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.regua.basic.1",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.regua.basic.2",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.regua.basic.3",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.regua.basic.4",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.medidas-unidades.basic.1",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.basic.2",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.basic.3",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.basic.4",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.mdc.basic.1",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.basic.2",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.basic.3",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.basic.4",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Cabos de 1,2 m e 2 m serão cortados sem sobras. Qual o maior corte comum?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Frações e descontos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.fracoes.basic.1",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.basic.2",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.basic.3",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.fracoes.basic.4",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.basic.1",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.porcentagem.basic.2",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.basic.3",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.basic.4",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um curso de R$ 240 tem 25% de desconto. Qual valor você paga?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Razões e escalas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.proporcao.basic.1",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.proporcao.basic.2",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.proporcao.basic.3",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.proporcao.basic.4",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.basic.1",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.semelhanca.basic.2",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.basic.3",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.basic.4",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma planta usa escala 1 para 50. Uma parede mede 8 cm no papel. Quanto mede no local?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Pisos e contornos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.perimetro.basic.1",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.basic.2",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.basic.3",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.perimetro.basic.4",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.basic.1",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.area.basic.2",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.basic.3",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.basic.4",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um piso de 6 por 4 metros recebe placas quadradas de 50 cm de lado. Quantas placas inteiras cabem?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Leitura de dados",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.dados.basic.1",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.dados.basic.2",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.dados.basic.3",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.dados.basic.4",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.basic.1",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.conjuntos.basic.2",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.basic.3",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.basic.4",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um relatório conta 26 inscrições presenciais e 18 remotas. Quatro pessoas se inscreveram nas duas. Quantas pessoas distintas há?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Pares e escolhas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.contagem.basic.1",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.basic.2",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.basic.3",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.basic.4",
+            "etapa": 1,
+            "caso": 101,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.combinatoria.basic.1",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.basic.2",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.basic.3",
+            "etapa": 1,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.basic.4",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.basic.1",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há seis candidatos para dois cargos diferentes. Quantas duplas com funções definidas existem?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Distribuições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.gavetas.basic.1",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.basic.2",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.gavetas.basic.3",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.basic.4",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.paridade.basic.3",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.paridade.basic.4",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Treze estudantes entram em quatro salas. Alguma sala tem ao menos quatro?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Probabilidade",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.probabilidade.basic.1",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.probabilidade.basic.2",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.probabilidade.basic.3",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.probabilidade.basic.4",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.condicional.basic.1",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um dado justo mostrou um resultado acima de 3. Qual a chance de ser par?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Condições e regras",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.logica.basic.1",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.invariante.basic.1",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.algoritmos.basic.1",
+            "etapa": 1,
+            "caso": 120,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.basic.2",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.basic.3",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.basic.4",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O sistema libera quem tem senha e convite. Uma pessoa com convite e sem senha pode entrar por essa regra?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Rotas e posições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.caminhos.basic.1",
+            "etapa": 1,
+            "caso": 124,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.caminhos.basic.2",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.caminhos.basic.3",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.coordenadas.basic.1",
+            "etapa": 1,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.basic.2",
+            "etapa": 1,
+            "caso": 128,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.basic.3",
+            "etapa": 1,
+            "caso": 129,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.basic.4",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.transformacoes.basic.1",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rota anda três quadras para leste, faz um quarto de volta à esquerda e segue duas quadras. Onde termina em relação ao início?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Funções e custos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.funcional.basic.1",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcional.basic.2",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcional.basic.3",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcional.basic.4",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.basic.1",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcao.basic.2",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.basic.3",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.basic.4",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma plataforma cobra R$ 4 por uso e uma taxa única de R$ 9. Quanto custam cinco usos?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Equações e sistemas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.equacao.basic.1",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.basic.2",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.basic.3",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.equacao.basic.4",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.sistemas.basic.1",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.sistemas.basic.2",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.sistemas.basic.3",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.sistemas.basic.4",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma sessão vendeu 40 ingressos. Houve 8 inteiras a mais que meias. Quantas inteiras foram vendidas?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Potências e raízes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.potencias.basic.1",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.basic.2",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.basic.3",
+            "etapa": 1,
+            "caso": 150,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.potencias.basic.4",
+            "etapa": 1,
+            "caso": 151,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.basic.1",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.radicais.basic.2",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.basic.3",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.basic.4",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "A versão ampliada de uma imagem quadrada tem o quádruplo de pixels da original. Qual o fator entre os lados?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Valores de polinômios",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.polinomio.basic.1",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.polinomio.basic.2",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.polinomio.basic.3",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.polinomio.basic.4",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma peça sai da linha de montagem quando o erro P(x) = x² − 5x + 6 é zero. Qual ajuste atende ao critério?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Sequências e somas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.recorrencia.basic.1",
+            "etapa": 1,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.basic.2",
+            "etapa": 1,
+            "caso": 161,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.basic.3",
+            "etapa": 1,
+            "caso": 162,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.basic.4",
+            "etapa": 1,
+            "caso": 163,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.inducao.basic.1",
+            "etapa": 1,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.inducao.basic.2",
+            "etapa": 1,
+            "caso": 165,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.inducao.basic.3",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.inducao.basic.4",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma arquibancada tem 12 lugares na primeira fila e ganha 3 por fila. Quantos há na oitava?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Ângulos e divisões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.angulos.basic.1",
+            "etapa": 1,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.angulos.basic.2",
+            "etapa": 1,
+            "caso": 169,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.angulos.basic.3",
+            "etapa": 1,
+            "caso": 170,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.angulos.basic.4",
+            "etapa": 1,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.poligonos.basic.1",
+            "etapa": 1,
+            "caso": 172,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.poligonos.basic.2",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.poligonos.basic.3",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.poligonos.basic.4",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Escolha um vértice de uma chapa hexagonal convexa. Corte a chapa ao longo de todas as diagonais que partem desse vértice. Quantos triângulos se formam?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Áreas circulares",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.circulo.basic.1",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.circulo.basic.2",
+            "etapa": 1,
+            "caso": 177,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.circulo.basic.3",
+            "etapa": 1,
+            "caso": 178,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.circulo.basic.4",
+            "etapa": 1,
+            "caso": 179,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma praça circular de raio 10 m tem um canteiro concêntrico de raio 6 m. Qual a área livre?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Triângulos e cabos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.pitagoras.basic.1",
+            "etapa": 1,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.pitagoras.basic.2",
+            "etapa": 1,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.pitagoras.basic.3",
+            "etapa": 1,
+            "caso": 182,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.pitagoras.basic.4",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trigonometria.basic.1",
+            "etapa": 1,
+            "caso": 184,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trigonometria.basic.2",
+            "etapa": 1,
+            "caso": 185,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trigonometria.basic.3",
+            "etapa": 1,
+            "caso": 186,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trigonometria.basic.4",
+            "etapa": 1,
+            "caso": 187,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um cabo de 13 m sobe 5 m na vertical. Qual é a projeção horizontal do cabo esticado?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Volume e distância",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.cubos.basic.1",
+            "etapa": 1,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.basic.2",
+            "etapa": 1,
+            "caso": 189,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.basic.3",
+            "etapa": 1,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.basic.4",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.espacial.basic.1",
+            "etapa": 1,
+            "caso": 192,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.basic.2",
+            "etapa": 1,
+            "caso": 193,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.basic.3",
+            "etapa": 1,
+            "caso": 194,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.basic.4",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.analitica3d.basic.1",
+            "etapa": 1,
+            "caso": 196,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um sensor vai de (0, 0, 0) a (3, 4, 12) em linha reta. Que distância percorre?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina 3D",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 197,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.basic",
+            "etapa": 2,
+            "caso": 198,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.basic",
+            "etapa": 3,
+            "caso": 199,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Na foto frontal de uma caixa, você vê três colunas de dois cubos. É possível afirmar que a caixa contém doze cubos?"
+    }
+  ]
+}

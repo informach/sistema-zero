@@ -9,23 +9,142 @@
       "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.\n\nVídeo ainda não gravado. Fala integral: olitef-visionario-fundamentos-a12-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão livre e teste os dados. Calcule o efeito de uma mudança e justifique a decisão. Use a calculadora se quiser.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reconstrua somente o dinheiro que entrou e saiu.",
+                "hints": [
+                  "A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
+                  "Some venda e dividendos. Retire a compra e os custos antes de dividir.",
+                  "Diferencie uma distribuição realizada de uma promessa futura."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "depois": "Qual interpretação protege contra uma conclusão exagerada?",
+                  "titulo": "Fluxo da operação",
+                  "consulta": "Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Compra", "Máxima", "Venda", "Custos", "Dividendos"],
+                    "valores": [-50000, 54000, 47500, -500, 4500]
+                  },
+                  "respostas": [
+                    "O dividendo entrou nesta conta, sem garantia de repetição.",
+                    "O maior preço observado sempre vira caixa.",
+                    "Ação dá direito a uma remuneração fixa mensal."
+                  ],
+                  "leituras": [
+                    "Compra de ações por R$ 500, venda por R$ 475 e dividendos de R$ 45. Custos totais de R$ 5 pagos na venda. A posição chegou a valer R$ 540. Ignore impostos. Valor inicial, 0 reais. Compra, menos 500 reais. Máxima, mais 540 reais. Venda, mais 475 reais. Custos, menos 5 reais. Dividendos, mais 45 reais.",
+                    "Opção 1. O dividendo entrou nesta conta, sem garantia de repetição. Opção 2. O maior preço observado sempre vira caixa. Opção 3. Ação dá direito a uma remuneração fixa mensal."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual é o sinal do resultado após custos?",
+                    "opcoes": ["Negativo", "Nulo", "Positivo"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a venda ocorresse por R$ 490, com o restante igual, qual seria o retorno sobre os R$ 500 iniciais em %?",
+                    "unidade": "%",
+                    "modelo": "Retorno = resultado após custos ÷ valor de compra × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 23,
+                  "inicio": [[0, 2, 3, 4]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 600,
+                  "variacao": "Confira a conta. Some venda e dividendos. Retire a compra e os custos antes de dividir.",
+                  "ajuste": "Confira o quadro. A cotação máxima não gerou entrada no caixa. Inclua a distribuição e os custos.",
+                  "tente": "Diferencie uma distribuição realizada de uma promessa futura.",
+                  "explanation": "No primeiro caso, o resultado é R$ 15. Na variação, são R$ 30, ou 6%. Participação societária envolve risco de oscilação e não assegura dividendos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a função de cada instrumento.",
+                "hints": [
+                  "Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
+                  "Use 0,80 × 10 e desconte 0,20 × 20.",
+                  "Compare a contribuição de cada posição ao resultado conjunto."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "depois": "Como um índice pode subir mesmo se parte dos componentes cair?",
+                  "titulo": "Um índice não é a bolsa",
+                  "consulta": "B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["BDR", "Fiagro", "ETF de índice", "FII"],
+                    "alvos": [
+                      "Fundo que segue um índice",
+                      "Fundo imobiliário",
+                      "Cadeias do agronegócio",
+                      "Certificado de ativo externo"
+                    ]
+                  },
+                  "respostas": [
+                    "A bolsa garante os ganhos.",
+                    "Todos os ativos têm pesos idênticos.",
+                    "Contribuições positivas podem superar as quedas ponderadas."
+                  ],
+                  "leituras": [
+                    "B3 é a bolsa e Ibovespa é um índice. Uma carteira didática tem 70% em A e 30% em B. A sobe 10% e B cai 20%. Ignore custos e rebalanceamento. Destinos. Fundo que segue um índice, Fundo imobiliário, Cadeias do agronegócio, Certificado de ativo externo. Peças. BDR, Fiagro, ETF de índice, FII.",
+                    "Opção 1. A bolsa garante os ganhos. Opção 2. Todos os ativos têm pesos idênticos. Opção 3. Contribuições positivas podem superar as quedas ponderadas."
+                  ],
+                  "previsao": {
+                    "pergunta": "A carteira sobe ou cai?",
+                    "opcoes": ["Cai", "Sobe", "Empata"]
+                  },
+                  "revisao": {
+                    "pergunta": "Com peso de 80% em A e 20% em B, qual seria a variação da carteira em %?",
+                    "unidade": "%",
+                    "modelo": "Variação do período = peso de A × taxa de A + peso de B × taxa de B."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 24,
+                  "inicio": [[2, 3, 1, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 400,
+                  "variacao": "Confira a conta. Use 0,80 × 10 e desconte 0,20 × 20.",
+                  "ajuste": "Confira o quadro. Distinga fundos ligados a setores, fundo de índice e certificado de ativo externo.",
+                  "tente": "Compare a contribuição de cada posição ao resultado conjunto.",
+                  "explanation": "Com 70% em A, a carteira soma 7 menos 6, ou 1%. Com 80%, soma 8 menos 4, ou 4%. Cada índice segue sua metodologia. Um ETF pode buscar acompanhar seu desempenho."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +154,7 @@
       "title": "Emprestar e ser sócio são papéis diferentes",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +168,7 @@
       "title": "Bolsa, índices e diferentes fundos",
       "objective": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +176,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir um retorno total e distinguir a função de índices e instrumentos de mercado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

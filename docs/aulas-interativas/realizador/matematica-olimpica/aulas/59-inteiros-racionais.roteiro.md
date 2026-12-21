@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Diga o domínio e substitua a resposta nas condições originais. Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior? Pause para preparar sua ideia. Depois continue para conferir. Somando as equações, duas vezes o maior é 12; maior é igual a 6. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Somando as equações, duas vezes o maior é 12; maior=6.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Reta com referência de zero e barras com unidade explícita; comparar representação, operação e resultado.
+Uma conta registra −3, depois +8 e depois −4. Qual é o saldo final dessas operações?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Veja o saldo como deslocamentos numa reta de números.
+
+**Resposta e devolutiva.** 1. −3 + 8 = 5, e 5 − 4 = 1.
+
+### Aplique em outro caso
+
+De 1 litro, usa-se 1/2 e depois mais 1/4 de litro. Quanto sobra?
+
+**Apoio.** Escreva as parcelas na mesma unidade, em quartos de litro.
+
+**Resposta e devolutiva.** 1/4 L. Saem 2/4 e 1/4 de um total de 4/4. Resta 1/4.

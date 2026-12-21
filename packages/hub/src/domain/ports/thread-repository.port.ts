@@ -175,6 +175,7 @@ export interface CreateCommentInput {
 export type ThreadSort = 'activity' | 'recent' | 'plays'
 
 export interface ListThreadsOpts {
+  creatorGames?: 'all' | 'team' | 'community'
   publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand
   context?: HubActorIdentityContext
   /** Vê os pendentes DESTE autor além dos visíveis (o autor vê o próprio aguardando). */
@@ -198,6 +199,13 @@ export interface ListThreadsOpts {
    * autorização tira da vista os jogos daquela criança.
    */
   participantsOfSpace?: string | null
+  /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos com `comment_count = 0`. */
+  unansweredOnly?: boolean
+  /**
+   * Conta também o total da lista inteira (mesmos filtros, sem cursor nem limite) em `total`:
+   * a prateleira do Tema do mês mostra "N jogos até agora" (lote 5).
+   */
+  countTotal?: boolean
 }
 
 export interface FirstVisibleCommentsOpts {
@@ -215,7 +223,36 @@ export interface ListCommentsOpts {
   limit: number
   /** Clínica (lote 17): só os comentários de quem é participante agora deste servidor. */
   participantsOfSpace?: string | null
+  /**
+   * Mesa da família, lote 5: `desc` = mais recentes primeiro, paginado por `before` (o `after`
+   * fica só na ordem crescente). Ausente = `asc`, a de sempre.
+   */
+  order?: 'asc' | 'desc'
+  /** Cursor da ordem `desc`: só os comentários ANTES desta posição. */
+  before?: CursorPos | null
+  /**
+   * Mesa da família, lote 5: inclui as respostas que o AUTOR apagou e que ainda têm resposta
+   * visível apontando para elas (`replyToId`), para a tela dizer "Resposta apagada". Ausente =
+   * a lista de sempre.
+   */
+  includeAuthorDeleted?: boolean
 }
+
+/** O autor apaga a própria resposta (Mesa da família, lote 5). */
+export interface DeleteOwnCommentInput {
+  context?: HubActorIdentityContext
+  commentId: string
+  /** O canal do post que a leitura acabou de conferir (o post não pode ter trocado de mural). */
+  expectedChannelId: string
+  now: Date
+}
+
+/**
+ * `deleted` = apagou agora; `already_deleted` = o autor já tinha apagado (idempotente);
+ * `not_found` = não existe, saiu por troca de mural ou não está mais `visible`/`pending`;
+ * `conflict` = o post mudou de canal entre a leitura e a escrita.
+ */
+export type DeleteOwnCommentOutcome = 'deleted' | 'already_deleted' | 'not_found' | 'conflict'
 
 /**
  * Agregado de participação de UM autor (perfil) no Clube (fórum) × Mural (vitrine)
@@ -342,6 +379,8 @@ export interface ThreadRepository {
       playId: string
       coverImageUrl: string | null
       createdAt: Date
+      /** Jogadas do link público (Mesa da família, lote 5). Opcional para os fakes antigos. */
+      playsCount?: number
     }>
     hasMore: boolean
     nextCursor: FamilyShowcaseCursor | null
@@ -409,13 +448,24 @@ export interface ThreadRepository {
   listThreads(
     channelId: string,
     opts: ListThreadsOpts,
-  ): Promise<{ items: Thread[]; hasMore: boolean }>
+  ): Promise<{ items: Thread[]; hasMore: boolean; total?: number }>
   /** Maior `lastActivityAt` (tópicos visíveis) por canal — alimenta o badge de novidades. */
   latestActivityByChannel(
     channelIds: string[],
     context?: HubActorIdentityContext,
     muralBand?: import('@sistemazero/core/age-bands').AgeBand,
   ): Promise<Map<string, Date>>
+  /**
+   * Tópicos visíveis com `last_activity_at` depois do `since` de cada canal (o número de não
+   * lidos, lote 5), numa consulta agrupada só. Contagem limitada a `cap`; canal sem nenhum fica
+   * fora do mapa.
+   */
+  unreadCountByChannel(
+    since: ReadonlyMap<string, Date>,
+    cap: number,
+    context?: HubActorIdentityContext,
+    muralBand?: import('@sistemazero/core/age-bands').AgeBand,
+  ): Promise<Map<string, number>>
   /** Edição do tópico (concorrência otimista por `version`). `false` se conflito. */
   updateThread(thread: Thread, context?: HubActorIdentityContext): Promise<boolean>
 
@@ -463,6 +513,12 @@ export interface ThreadRepository {
     expectedChannelId: string,
     context?: HubActorIdentityContext,
   ): Promise<boolean>
+  /**
+   * Apagamento lógico pelo AUTOR (só ele, nunca a equipe por esta via): `status = 'deleted'` +
+   * `author_deleted_at`, o texto fica na linha (denúncias e moderação). Tira 1 do
+   * `comment_count` quando estava visível; `last_activity_at` não muda.
+   */
+  deleteOwnComment(input: DeleteOwnCommentInput): Promise<DeleteOwnCommentOutcome>
 }
 
 /** O post que representa uma chave de projeto (a leitura em lote do Meu acervo). */

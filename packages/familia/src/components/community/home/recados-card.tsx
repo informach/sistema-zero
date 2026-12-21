@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 import { plainPreview } from '@/lib/plain-preview'
 import type { TeacherThreadContext, TeacherThreadSummaryView } from '@/lib/types'
 
-const CONTEXT_LABELS: Record<TeacherThreadContext, string> = {
+export const CONTEXT_LABELS: Record<TeacherThreadContext, string> = {
   lesson_section: 'Dúvida na aula',
   studio_submission: 'Entrega',
   mural_publication: 'Comunidade',
@@ -50,7 +50,7 @@ export function RecadosCard({
               >
                 <span
                   aria-hidden
-                  className="inline-flex size-[2.4rem] shrink-0 items-center justify-center rounded-full bg-(--topo) text-white"
+                  className="inline-flex size-[2.4rem] shrink-0 items-center justify-center rounded-full bg-(--acao-tint) text-(--acao-texto)"
                 >
                   <Mail className="size-5" />
                 </span>

@@ -1,0 +1,67 @@
+import { headers } from 'next/headers'
+import { AssinarMoldura } from '@/components/familia/account/subscribe/assinar-moldura'
+import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
+import { SubscribeClient } from '@/components/familia/account/subscribe/subscribe-client'
+import { voltaDoAssinar } from '@/lib/assinar'
+import { readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
+import { readOwnCheckout } from '@/server/own-checkout'
+
+export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Assinar o pacote da família' }
+
+/**
+ * A assinatura do pacote pela conta (proposta Família: "Um único pacote, vendido por duas
+ * portas"): as duas portas do funil chegam aqui com `?plano=mensal|anual&porta=pais|kids`. A
+ * porta não muda nada na tela nem no preço (o preço é sempre o da cotação). `?pedido=` retoma o
+ * acompanhamento de um pedido da própria conta.
+ *
+ * Mesa da família, lote 6 (prancha `Assinar`): fora da moldura, sem o menu (grupo `(checkout)`,
+ * mesmo guarda do `(app)`). "Voltar sem assinar" volta a `?de=` ou ao Referer da mesma origem
+ * (`voltaDoAssinar`); sem eles, a Compras.
+ */
+export default async function SubscribePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  const [buyer, cabecalhos] = await Promise.all([readOwnCheckout(), headers()])
+  const host = cabecalhos.get('x-forwarded-host') ?? cabecalhos.get('host')
+  const proto = cabecalhos.get('x-forwarded-proto') ?? 'https'
+  const volta = voltaDoAssinar(
+    params.de,
+    cabecalhos.get('referer'),
+    host ? `${proto.split(',')[0]?.trim()}://${host.split(',')[0]?.trim()}` : null,
+  )
+  const orderId = readOrderId(params.pedido)
+  return (
+    <AssinarMoldura volta={volta}>
+      {buyer ? (
+        orderId ? (
+          <SubscribeClient
+            viewerId={buyer.viewerId}
+            initialPlan={readSubscribePlan(params.plano)}
+            initialOrderId={orderId}
+            initialPayer={buyer.initialPayer}
+          />
+        ) : (
+          <FamilySubscribeSetup viewerId={buyer.viewerId}>
+            <SubscribeClient
+              viewerId={buyer.viewerId}
+              initialPlan={readSubscribePlan(params.plano)}
+              initialOrderId={null}
+              initialPayer={buyer.initialPayer}
+            />
+          </FamilySubscribeSetup>
+        )
+      ) : (
+        <section className="sz-card flex max-w-[44rem] flex-col gap-2 p-6">
+          <h2 className="sz-h3">A assinatura é feita na conta do próprio adulto</h2>
+          <p className="text-muted-foreground">
+            Entre com a sua conta de adulto para assinar o pacote da família.
+          </p>
+        </section>
+      )}
+    </AssinarMoldura>
+  )
+}

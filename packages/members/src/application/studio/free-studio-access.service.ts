@@ -1,4 +1,5 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
+import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { hasStudioLanguageAchievement } from '@sistemazero/studio/course-language-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { AccessCheckService } from '../access-check/access-check.service'
@@ -11,6 +12,7 @@ export interface FreeStudioActor {
   accountId: string
   privileged: boolean
   readOnly: boolean
+  learningActor?: LearningDeliveryActor
 }
 
 /**
@@ -74,7 +76,9 @@ export class FreeStudioAccessService {
         throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
-        const qualified = await this.access.executeQualified(actor.accountId, [ref])
+        const qualified = await this.access.executeQualified(actor.accountId, [ref], undefined, {
+          adultTools: true,
+        })
         const owned = qualified.access
         if (!owned.grants.includes(ref) && !owned.communities.includes(ref))
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')
@@ -128,7 +132,12 @@ export class FreeStudioAccessService {
   ): Promise<readonly string[] | null> {
     if (actor.privileged && actor.audience === 'kids' && actor.userId === actor.accountId)
       return null
-    const { blocks } = await this.unlocks.execute(actor.userId, actor.audience, actor.accountId)
+    const { blocks } = await this.unlocks.execute(
+      actor.userId,
+      actor.audience,
+      actor.accountId,
+      actor.learningActor,
+    )
     const earned =
       purpose === 'discovery'
         ? hasStudioLanguageAchievement('javascript', blocks) ||

@@ -8,6 +8,7 @@ import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
 import {
   cenaBlockSpeech,
+  cenaBlockSpeechIsFixed,
   cenaDrawerCss,
   cenaDrawerSpeech,
   cenaRegularCategory,
@@ -43,6 +44,18 @@ describe('editor no jeito da faixa Faísca', () => {
     }
   })
 
+  test('Aparecer e Sumir usam o mesmo bloco e a mesma permissão', () => {
+    const visible = (allowed: boolean) =>
+      faiscaToolbox(undefined, {
+        allowed: (id) => allowed && id === 'sz_cv_mostrar',
+      }).contents.flatMap((drawer) => drawer.contents)
+    expect(visible(true)).toEqual([
+      { kind: 'block', type: 'sz_cv_mostrar' },
+      { kind: 'block', type: 'sz_cv_mostrar', fields: { MODO: 'sumir' } },
+    ])
+    expect(visible(false)).toEqual([])
+  })
+
   test('os "Quando" nascem com o personagem escolhido na fileira do palco', () => {
     const quando = faiscaToolbox('pronta:peixe').contents[0]
     if (quando?.kind !== 'category') throw new Error('gaveta Quando esperada')
@@ -66,6 +79,18 @@ describe('editor no jeito da faixa Faísca', () => {
     expect(cenaBlockSpeech('sz_js_console_log_text', {})).toBeNull()
     expect(cenaDrawerSpeech('Mover')).toBe('Mover: andar, pular e ir até.')
     expect(cenaDrawerSpeech('Programação')).toBeNull()
+  })
+
+  test('voz do Zappy: a fala do bloco só é fixa sem nome que a criança escreveu', () => {
+    // Ações e escolhas: rótulos do catálogo.
+    expect(cenaBlockSpeechIsFixed('sz_cv_andar', { SETA: 'direita', CASAS: '2' })).toBe(true)
+    // Chapéu com arte pronta, com o Zappy do começo ou sem ninguém: fixa.
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'pronta:lampada' })).toBe(true)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'zappy' })).toBe(true)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', {})).toBe(true)
+    // ⚠️ Chapéu com um desenho do projeto: o nome foi a criança que deu, fica no aparelho.
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'meu-gatinho' })).toBe(false)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'pronta:inventada' })).toBe(false)
   })
 
   test('tocar para encaixar reconhece chapéus e comandos', () => {
@@ -138,16 +163,47 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
     workspace.dispose()
   })
 
+  test('ao reabrir, as palavras acompanham os valores salvos nas pílulas de Jeito', async () => {
+    const novo = () => Object.assign(new Blockly.Workspace(), { __szCenaPills: true })
+    const original = novo()
+    const copia = novo()
+    try {
+      const escolhas = [
+        ['sz_cv_mostrar', 'MODO', 'sumir', 'Sumir'],
+        ['sz_cv_tamanho', 'TAM', 'diminuir', 'Diminuir'],
+        ['sz_cv_luz', 'LUZ', 'apagar', 'Apagar'],
+      ] as const
+      for (const [tipo, campo, valor] of escolhas)
+        original.newBlock(tipo).setFieldValue(valor, campo)
+      Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(original), copia)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      for (const [tipo, campo, valor, palavra] of escolhas) {
+        const [bloco] = copia.getBlocksByType(tipo, false)
+        if (!bloco) throw new Error(tipo)
+        expect(bloco.getFieldValue(campo)).toBe(valor)
+        expect(labels(bloco)).toEqual([palavra])
+      }
+    } finally {
+      original.dispose()
+      copia.dispose()
+    }
+  })
+
   test('com a opção, a palavra aparece e acompanha a escolha', async () => {
     const workspace = new Blockly.Workspace() as Blockly.Workspace & { __szBlockWords?: boolean }
     workspace.__szBlockWords = true
     const face = workspace.newBlock('sz_cv_cara')
+    const show = workspace.newBlock('sz_cv_mostrar')
     const hat = workspace.newBlock('sz_frame_cv_comecar')
-    expect(labels(face)).toEqual(['feliz'])
-    expect(labels(hat)).toEqual(['começar'])
+    // Canvas de 15/12/2026: a palavra do bloco com maiúscula; a Carinha não muda com a cara.
+    expect(labels(face)).toEqual(['Carinha'])
+    expect(labels(hat)).toEqual(['Começar'])
+    expect(labels(show)).toEqual(['Aparecer'])
     face.setFieldValue('surpreso', 'CARA')
+    show.setFieldValue('sumir', 'MODO')
     await new Promise((resolve) => setTimeout(resolve, 10))
-    expect(labels(face)).toEqual(['surpreso'])
+    expect(labels(face)).toEqual(['Carinha'])
+    expect(labels(show)).toEqual(['Sumir'])
     // A palavra não é campo do programa: não é salva nem vira dado do chapéu.
     const saved = Blockly.serialization.blocks.save(hat) as { fields?: Record<string, unknown> }
     expect(Object.keys(saved.fields ?? {})).toEqual(['QUEM'])

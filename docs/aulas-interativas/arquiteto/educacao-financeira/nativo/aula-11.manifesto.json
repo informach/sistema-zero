@@ -9,23 +9,134 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe os instrumentos de dívida aos emissores.",
+                "hints": [
+                  "Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
+                  "A troca elimina uma dívida da lista e acrescenta participação.",
+                  "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Qual é a evidência decisiva?",
+                  "titulo": "Quem deve a quem?",
+                  "consulta": "Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["Ação", "Debênture", "LCI", "RDC"],
+                    "alvos": ["Banco", "Cooperativa", "Dívida da empresa"]
+                  },
+                  "respostas": [
+                    "A tela de compra é única.",
+                    "A ação representa participação no capital.",
+                    "O preço de uma ação é sempre maior."
+                  ],
+                  "leituras": [
+                    "Um banco emite LCI. Uma cooperativa capta via RDC. Uma empresa emite debêntures e ações. Os quatro papéis aparecem no mesmo aplicativo. Destinos. Banco, Cooperativa, Dívida da empresa. Peças. Ação, Debênture, LCI, RDC.",
+                    "Opção 1. A tela de compra é única. Opção 2. A ação representa participação no capital. Opção 3. O preço de uma ação é sempre maior."
+                  ],
+                  "previsao": {
+                    "pergunta": "Em quantos papéis o titular é credor do emissor?",
+                    "opcoes": ["Dois", "Três", "Quatro"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a empresa substituir a debênture por outra classe de ação? Quantos dos quatro papéis representam crédito?",
+                    "opcoes": ["Um", "Três", "Dois"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 3, 1]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. A troca elimina uma dívida da lista e acrescenta participação.",
+                  "ajuste": "Confira o quadro. Diferencie credor de sócio mesmo quando o aplicativo é o mesmo.",
+                  "tente": "Pergunte o que o titular recebe em troca do dinheiro em cada instrumento.",
+                  "explanation": "LCI e RDC continuam ligados a obrigações do banco e da cooperativa. As duas classes de ação são participações, com direitos que podem variar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aplique o limite uma vez ao grupo.",
+                "hints": [
+                  "Some antes de comparar com R$ 250 mil.",
+                  "Teste cada quantia separadamente contra o limite por grupo.",
+                  "Separe a instituição que vende o produto da regra que garante o depósito."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "O que impede concluir que todo investimento tem garantia?",
+                  "titulo": "Um titular, dois bancos",
+                  "consulta": "CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["R$ 250 mil", "R$ 30 mil", "R$ 280 mil", "R$ 185 mil"],
+                    "alvos": ["Créditos somados", "Dentro do limite", "Excedente"]
+                  },
+                  "respostas": [
+                    "Produto, emissor e limites precisam ser verificados.",
+                    "Usar dois bancos cobre qualquer produto.",
+                    "Toda ação é um depósito elegível."
+                  ],
+                  "leituras": [
+                    "CDB de R$ 185 mil e RDB de R$ 95 mil, com juros, em bancos do mesmo conglomerado. Use só o limite ordinário do FGC de R$ 250 mil por titular e grupo. Considere os dois depósitos elegíveis. Destinos. Créditos somados, Dentro do limite, Excedente. Peças. R$ 250 mil, R$ 30 mil, R$ 280 mil, R$ 185 mil.",
+                    "Opção 1. Produto, emissor e limites precisam ser verificados. Opção 2. Usar dois bancos cobre qualquer produto. Opção 3. Toda ação é um depósito elegível."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quanto excede esse limite?",
+                    "opcoes": ["R$ 30 mil", "R$ 95 mil", "Nada"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se fossem grupos independentes e o limite global estivesse disponível? Quanto excederia o limite por grupo?",
+                    "opcoes": ["R$ 30 mil", "Nada", "R$ 95 mil"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Teste cada quantia separadamente contra o limite por grupo.",
+                  "ajuste": "Confira o quadro. Some antes de comparar com R$ 250 mil.",
+                  "tente": "Separe a instituição que vende o produto da regra que garante o depósito.",
+                  "explanation": "No primeiro caso, R$ 280 mil superam o limite em R$ 30 mil. No segundo, cada valor fica abaixo dele. Há outros critérios e limite global. Cooperativas têm regras próprias do FGCoop."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +146,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +160,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +168,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar o emissor de cada instrumento e testar o efeito de agrupamentos na garantia.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

@@ -1,0 +1,173 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-2",
+  "title": "Em busca do crachá",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Ordenação por seleção\n\nOrdenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Metade de cada vez\n\nOrdenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha sempre o menor código que ainda está na bandeja.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Organize os códigos do menor para o maior.",
+                "hints": [
+                  "O primeiro código tem um só algarismo.",
+                  "Na fila pronta, o vizinho da direita deve ser maior."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ordenar",
+                  "historia": "Na recepção, recebemos cinco crachás fora de ordem. Para ordenar por seleção, procure o menor código entre os que ainda estão na bandeja e leve esse código ao fim da fila pronta. Repita com o restante. No teste, acompanhe o primeiro par que sair de ordem.",
+                  "titulo": "Ordenação por seleção",
+                  "quadro": "Escolha sempre o menor código que ainda está na bandeja.",
+                  "grupos": [
+                    {
+                      "nome": "Posição 1",
+                      "opcoes": ["24", "12", "6", "39", "18"]
+                    },
+                    {
+                      "nome": "Posição 2",
+                      "opcoes": ["24", "12", "6", "39", "18"]
+                    },
+                    {
+                      "nome": "Posição 3",
+                      "opcoes": ["24", "12", "6", "39", "18"]
+                    },
+                    {
+                      "nome": "Posição 4",
+                      "opcoes": ["24", "12", "6", "39", "18"]
+                    },
+                    {
+                      "nome": "Posição 5",
+                      "opcoes": ["24", "12", "6", "39", "18"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "ordenar",
+                  "planos": [[2, 1, 4, 0, 3]],
+                  "ajuste": "Um crachá menor ficou na bandeja. Verifique o primeiro.",
+                  "tente": "Retire os dois vizinhos fora de ordem e recoloque-os.",
+                  "explanation": "Com os códigos em ordem, uma comparação pode eliminar vários candidatos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Lista ordenada • 6, 12, 18, 24, 39. Em caso de empate, use o meio da esquerda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ache o código 12 pela busca binária.",
+                "hints": [
+                  "Trabalhe com a posição central, mesmo se já enxergou o alvo.",
+                  "Dos dois códigos que sobraram, compare primeiro o da esquerda."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "busca",
+                  "historia": "Em uma lista ordenada, compare o alvo com o item do meio. Se o alvo for menor, descarte o meio e todos os maiores. Se for maior, descarte o meio e os menores. Quando sobrarem dois itens, nossa regra escolhe o da esquerda primeiro.",
+                  "titulo": "Metade de cada vez",
+                  "quadro": "Lista ordenada • 6, 12, 18, 24, 39. Em caso de empate, use o meio da esquerda.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro meio",
+                      "opcoes": ["12", "18", "24"]
+                    },
+                    {
+                      "nome": "Segundo meio",
+                      "opcoes": ["6", "12", "24"]
+                    },
+                    {
+                      "nome": "Última consulta",
+                      "opcoes": ["6", "12", "39"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quantas consultas a regra fará?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "busca",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A primeira consulta deve dividir a lista em dois trechos iguais.",
+                  "tente": "Reconstrua o intervalo que ainda pode conter 12. A regra decide cada consulta.",
+                  "explanation": "Consultamos 18, depois 6 e enfim 12. A ordem da lista tornou seguro eliminar um trecho."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Ordenação por seleção",
+      "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Metade de cada vez",
+      "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ordenar identificadores e justificar o descarte de parte de uma lista em uma busca binária.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

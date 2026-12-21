@@ -74,7 +74,7 @@ for c in courses[:7]:
     for tier in ['basico','intermediario','avancado']:
         lib=next(x for x in libs if x['ageBand']==c['profile'] and x['difficultyWithinBand']==tier)
         ck('Cobertura de todos os tópicos '+c['profile']+' '+tier,topics<={a['concept'] for a in lib['activities']})
-sets=json.loads((BASE/'avaliacoes/catalogo-reservado.json').read_text(encoding='utf-8'));ck('Cinco simulados',len(sets)==5)
+sets=json.loads((BASE/'avaliacoes/catalogo-reservado.json').read_text(encoding='utf-8'));ck('Seis simulados',len(sets)==6)
 for d in sets:
     qs=d['questions'];n=len(qs);ck('Distribuição de macrotemas '+d['ageBand'],Counter(q['macro'] for q in qs)==({'MA01':8,'MA02':5,'MA03':2} if n==15 else {'MA01':10,'MA02':8,'MA03':2}))
     ck('Tempo e pontuação '+d['ageBand'],d['durationMinutes']==(90 if n==15 else 100) and d['maximumPoints']==(54 if n==15 else 74))

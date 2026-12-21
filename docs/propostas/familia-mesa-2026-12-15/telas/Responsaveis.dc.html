@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adultos da casa</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.perm{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-height:44px}
+.ck input{width:20px;height:20px;accent-color:var(--blue)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a class="on" href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div class="crumbs"><a href="Familia.dc.html">Minha família</a><span>/</span><span>Adultos da casa</span></div>
+    <div class="top">
+      <div class="col" style="gap:6px"><span class="kicker" style="color:var(--familia)">Minha família</span><h1>Adultos da casa</h1><p class="muted">Até dois adultos cuidam das crianças por aqui. Cada um tem a própria conta e decide só o que você combinar.</p></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start">
+      <div class="col" style="gap:20px">
+        <section class="card row" style="gap:16px" aria-label="Mariana">
+          <span class="av av-lg" style="background:var(--star);color:var(--navy)">M</span>
+          <div class="col" style="gap:2px;flex:1"><h3>Mariana · você</h3><span class="small muted">Responsável principal do Theo e da Sofia. Pode tudo, inclusive pedir a exclusão de um perfil.</span></div>
+          <span class="tag t-nv">Principal</span>
+        </section>
+
+        <section class="card col" style="gap:14px" aria-labelledby="rafa">
+          <div class="row" style="gap:16px">
+            <span class="av av-lg" style="background:var(--navy)">R</span>
+            <div class="col" style="gap:2px;flex:1"><h3 id="rafa">Rafael</h3><span class="small muted">Acompanha o Theo e a Sofia · aceitou o convite em 10 de dezembro</span></div>
+            <span class="tag t-ok">Com acesso</span>
+          </div>
+          <div class="col" style="gap:0">
+            <div class="perm" style="border-top:0"><span></span><span class="kicker">Ver o que aprende e cria</span><span class="kicker">Organizar atividades e aparelhos</span><span class="kicker">Decidir autorizações</span></div>
+            <div class="perm">
+              <span class="row" style="gap:8px"><span class="av av-sm" style="background:var(--explorador)">T</span><b>Theo</b></span>
+              <label class="ck"><input type="checkbox" checked>Sim</label>
+              <label class="ck"><input type="checkbox" checked>Sim</label>
+              <label class="ck"><input type="checkbox">Não</label>
+            </div>
+            <div class="perm">
+              <span class="row" style="gap:8px"><span class="av av-sm" style="background:var(--inventor)">S</span><b>Sofia</b></span>
+              <label class="ck"><input type="checkbox" checked>Sim</label>
+              <label class="ck"><input type="checkbox">Não</label>
+              <label class="ck"><input type="checkbox">Não</label>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div class="row" style="gap:10px"><a class="btn btn-p" href="#">Salvar o que o Rafael pode fazer</a><span class="small muted">Ele recebe um aviso do que mudou.</span></div>
+            <a class="btn btn-d" href="#encerrar">Encerrar o acesso do Rafael</a>
+          </div>
+          <div class="flat col" style="gap:8px;background:var(--erro-50)" id="encerrar">
+            <b>Encerrar o acesso do Rafael?</b>
+            <p class="small">Ele deixa de ver o Theo e a Sofia na hora. A conta dele continua, com os cursos e as criações dele. Você pode convidar de novo depois.</p>
+            <div class="row" style="gap:10px"><a class="btn btn-d btn-sm" href="Confirmar.dc.html">Encerrar o acesso</a><a class="btn btn-q btn-sm" href="#">Agora não</a></div>
+          </div>
+        </section>
+
+        <section class="flat col" style="gap:8px;background:var(--conta-50)" aria-labelledby="priv">
+          <h3 id="priv" style="color:var(--navy)">O que fica só com cada adulto</h3>
+          <p class="small">As suas perguntas nas aulas, a sua senha e os seus dados pessoais não aparecem para o Rafael, e os dele não aparecem para você. O progresso nos cursos e os rascunhos de cada adulto são de cada um.</p>
+        </section>
+      </div>
+
+      <aside class="card col" style="gap:16px" aria-labelledby="conv">
+        <div class="col" style="gap:4px"><h2 id="conv">Convidar outro adulto</h2><p class="small muted">Para o pai, a mãe ou quem cuida da criança de verdade, como uma avó ou um tio. Não é um convite para amigo, cliente ou aluno.</p></div>
+                <fieldset class="col" style="gap:8px;border:0;padding:0;margin:0">
+          <legend class="small" style="font-weight:800;margin-bottom:6px">Para qual criança</legend>
+          <div class="row" style="gap:8px"><span class="chip on"><span style="width:8px;height:8px;border-radius:50%;background:#fff"></span>Theo</span><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:var(--inventor)"></span>Sofia</span></div>
+        </fieldset>
+        <fieldset class="col" style="gap:0;border:0;padding:0;margin:0">
+          <legend class="small" style="font-weight:800;margin-bottom:4px">O que poderá fazer</legend>
+          <label class="ck"><input type="checkbox" checked>Ver o que aprende e cria</label>
+          <label class="ck"><input type="checkbox">Organizar atividades e aparelhos</label>
+          <label class="ck"><input type="checkbox">Decidir autorizações</label>
+        </fieldset>
+        <a class="btn btn-p" href="#">Criar convite</a>
+        <div class="col" style="gap:8px;padding:14px;border-radius:14px;border:1.5px dashed var(--line-2)">
+          <b class="small">Seu convite está pronto</b>
+          <div class="row" style="gap:8px"><div class="input" style="flex:1;font-size:13px;overflow:hidden;white-space:nowrap">familia.sistemazero.com.br/convite/responsavel#…</div><a class="btn btn-s btn-sm" href="#">Copiar</a></div>
+          <span class="xs muted">O link aparece só esta vez. Mande por mensagem para a pessoa.</span>
+        </div>
+        <hr class="hr">
+        <div class="col" style="gap:8px">
+          <span class="kicker">Convites desta criança</span>
+          <div class="row" style="justify-content:space-between;gap:10px"><div class="col" style="gap:2px"><b class="small">Convite para o Theo</b><span class="xs muted">Aguardando aceite · vale até 22 de dezembro</span></div><a class="btn btn-q btn-sm" href="#">Retirar convite</a></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

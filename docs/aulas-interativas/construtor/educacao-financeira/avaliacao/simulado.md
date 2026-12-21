@@ -1,123 +1,153 @@
-# Simulado de educação financeira
-Perfil de apresentação: construtor. Confirme com a escola a etapa escolar correspondente.
-Responda antes de consultar a correção. Os recursos de acesso permitidos devem estar combinados.
+# Simulado de educação financeira • Construtor
 
-## Questão1
-Numa troca direta, uma pessoa não quer o objeto oferecido pela outra. Que uso do dinheiro pode ajudar?
-- A. Garantir que todos os preços serão iguais.
-- B. Impedir qualquer comparação de preços.
-- C. Receber um valor e usá-lo para comprar o que precisa.
-- D. Fazer todos desejarem o mesmo objeto.
-- E. Criar qualquer produto desejado.
+Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consulte a correção depois da tentativa. Para a OLITEF, confirme com a escola a etapa escolar e as condições de participação.
 
-## Questão2
-Uma conta desenhada tem 18 reais. Um Pix de 7 reais foi enviado, sem outros movimentos. O que aconteceu?
-- A. O saldo continua 18 porque foi pagamento digital.
-- B. O saldo passou a 11 reais.
-- C. O Pix criou mais 7 reais na conta de quem pagou.
-- D. A transferência foi um rendimento.
-- E. O saldo passou a 25 reais.
+## Questão 1
 
-## Questão3
-A personagem recebeu 24 reais e usou 9 para um item e 5 para outro. Quanto ficou?
+Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?
+
+- A. Contar o mesmo dinheiro em duas carteiras.
+- B. Tirar as etiquetas para resolver a falta.
+- C. Pagar a compra necessária e adiar a outra.
+- D. Pagar a compra menos importante e esquecer a necessária.
+- E. Somar ao dinheiro um crédito que ninguém combinou.
+
+## Questão 2
+
+O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?
+
+- A. O valor digitado pelo comprador no aplicativo dele.
+- B. A imagem do comprovante, mesmo sem entrada registrada.
+- C. A entrada registrada no extrato da sua conta.
+- D. O nome do banco escrito no comprovante.
+- E. O limite de crédito disponível para você.
+
+## Questão 3
+
+O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?
+
 - A. R$ 38,00
-- B. R$ 14,00
-- C. R$ 24,00
-- D. R$ 10,00
-- E. R$ 19,00
+- B. R$ 51,00
+- C. R$ 31,00
+- D. R$ 25,00
+- E. R$ 69,00
 
-## Questão4
-A mesma cesta custava 20 reais e agora custa 25. Se a personagem continua com 20 reais, o que esta comparação mostra?
-- A. O dinheiro disponível passou a 25 automaticamente.
-- B. Todos os preços da economia aumentaram exatamente igual.
-- C. O preço da cesta diminuiu.
-- D. Seu poder de compra aumentou.
-- E. Ela já não consegue comprar a mesma cesta inteira.
+## Questão 4
 
-## Questão5
-Uma caixa de 3 itens custa 24 reais. O mesmo item avulso custa 9. Se a pessoa precisa dos 3, quanto economiza com a caixa?
+Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?
+
 - A. R$ 9,00
-- B. R$ 1,00
+- B. R$ 32,00
 - C. R$ 6,00
-- D. R$ 3,00
-- E. R$ 8,00
+- D. R$ 4,00
+- E. R$ 2,00
 
-## Questão6
-Uma sequência já calculada mostra 100→110→121, sem depósitos novos. Qual explicação corresponde à segunda passagem?
-- A. O segundo acréscimo foi calculado sobre 110.
-- B. Todo saldo acima de 100 precisa resultar de um presente.
-- C. O segundo acréscimo foi necessariamente um depósito de 11.
-- D. A base continuou 100 e o acréscimo foi sempre 10.
-- E. Não houve nenhum acréscimo.
+## Questão 5
 
-## Questão7
-Uma família fictícia tem 120 reais para três despesas de 35,40 e 50. Quanto precisa reduzir para que o total caiba sem empréstimo?
-- A. R$ 10,00
-- B. R$ 5,00
-- C. R$ 15,00
-- D. R$ 0,00
-- E. R$ 85,00
+Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?
 
-## Questão8
-A meta era 36 reais. Já havia 12 e o plano era guardar 6 por rodada. Antes de começar, o preço foi para 42. Quantas novas rodadas serão necessárias, sem rendimento?
-- A. 6 rodadas
-- B. 4 rodadas
-- C. 5 rodadas
-- D. 3 rodadas
-- E. 7 rodadas
+- A. R$ 14,00
+- B. R$ 21,00
+- C. R$ 29,00
+- D. R$ 43,00
+- E. R$ 7,00
 
-## Questão9
-Uma aplicação informa uma regra de pagamento ao contratar. Isso permite afirmar que nada pode dar errado?
-- A. Sim; qualquer regra significa ganho sem risco.
-- B. Sim; não é necessário saber quem deve pagar.
-- C. Não; conhecer a regra não elimina todos os riscos.
-- D. Sim; renda fixa significa preço que nunca muda.
-- E. Sim; qualquer prazo atende a qualquer objetivo.
+## Questão 6
 
-## Questão10
-Num título público federal, a pessoa empresta recursos. Quem assume o compromisso?
-- A. A personagem que já emprestou.
-- B. O índice de inflação.
-- C. O saldo do cartão.
-- D. O Tesouro Nacional.
-- E. O brinquedo que será comprado.
+Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?
 
-## Questão11
-Um cartão descreve CDB. Outro descreve debênture. Qual ligação de emissor está correta?
-- A. CDB: banco; debênture: empresa emissora.
-- B. Os dois são sempre ações.
-- C. CDB: índice; debênture: brinquedo.
-- D. CDB: governo; debênture: conta de energia.
-- E. CDB: ação; debênture: saldo.
+- A. Dizer a senha e pedir que ele esqueça.
+- B. Mostrar uma foto do cartão e da senha.
+- C. Escrever a senha no chat da turma.
+- D. Deixar a conta aberta para ele usar depois.
+- E. Chamar um adulto de confiança e manter a senha em segredo.
 
-## Questão12
-O dinheiro será usado amanhã. A permite acesso nas condições necessárias; B só após 90 dias e promete mais retorno. Qual atende à necessidade de amanhã?
-- A. As duas, independentemente do prazo.
-- B. Nenhuma decisão precisa considerar a data de uso.
-- C. B, porque 90 é um número maior.
-- D. B, porque uma taxa maior substitui o acesso.
-- E. A, porque o prazo de acesso é compatível.
+## Questão 7
 
-## Questão13
-Uma vitrine reúne produtos diferentes. A personagem afirma que todos têm a mesma proteção só porque estão no mesmo aplicativo. O que falta verificar?
-- A. Apenas a cor do aplicativo.
-- B. Somente a maior taxa anunciada.
-- C. Produto, emissor e regras de cobertura.
-- D. Nada; a proteção é sempre igual.
-- E. Apenas o nome mais curto.
+A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?
 
-## Questão14
-O cartão de uma participação passou de 10 para 8 em uma trajetória e de 10 para 12 em outra. Qual conclusão respeita os exemplos?
-- A. A trajetória passada garante a seguinte.
-- B. A primeira trajetória é impossível por ter diminuído.
-- C. Toda participação só aumenta.
-- D. O valor da participação pode variar para mais ou para menos.
-- E. Uma participação sempre paga juro fixo.
+- A. 5 semanas
+- B. 2 semanas
+- C. 4 semanas
+- D. 3 semanas
+- E. 7 semanas
 
-## Questão15
-Qual par distingue instituição e indicador do mercado de ações brasileiro?
-- A. B 3: produto de limpeza; Ibovespa: moeda.
-- B. B 3: inflação; Ibovespa: banco.
-- C. B 3: instituição; Ibovespa: índice.
-- D. B 3: cartão; Ibovespa: limite.
-- E. Os dois são nomes da taxa básica de juros.
+## Questão 8
+
+Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?
+
+- A. R$ 7,00
+- B. R$ 18,00
+- C. R$ 25,00
+- D. R$ 38,00
+- E. R$ 31,00
+
+## Questão 9
+
+A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?
+
+- A. Nos dois, porque valem em reais.
+- B. No título público federal.
+- C. Só no papel com o prazo mais longo.
+- D. Em nenhum, porque os dois podem aparecer no banco.
+- E. No CDB.
+
+## Questão 10
+
+Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?
+
+- A. Basta pedir na quinta para receber antes.
+- B. O valor dobra para cobrir a espera.
+- C. O prazo começa a valer só depois de quinta.
+- D. Esse dinheiro fica disponível tarde demais.
+- E. O dinheiro fica disponível assim que a turma faz planos.
+
+## Questão 11
+
+Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?
+
+- A. A primeira, com duas moedas a mais.
+- B. A segunda, com duas moedas a mais.
+- C. A primeira, com oito a mais.
+- D. A segunda, com quatro a mais.
+- E. As duas entregam dez.
+
+## Questão 12
+
+Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?
+
+- A. Decidir pelo número de curtidas.
+- B. Mandar o anúncio a todos os colegas.
+- C. Aceitar se o nome parecer conhecido.
+- D. Pagar pouco para testar a promessa.
+- E. Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
+
+## Questão 13
+
+Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?
+
+- A. Oito moedas.
+- B. Nenhuma moeda.
+- C. Cinco moedas.
+- D. Três moedas.
+- E. Uma moeda.
+
+## Questão 14
+
+Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?
+
+- A. Fica igual ao preço de um produto da loja.
+- B. Passa a valer sempre o dobro.
+- C. Aumenta toda vez que se perde um cliente.
+- D. A loja tem de devolver o preço inicial.
+- E. Pode cair se as pessoas esperarem vendas menores.
+
+## Questão 15
+
+O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?
+
+- A. Uma ação que cai sai da cesta na hora.
+- B. O índice mostra quanto cada loja vendeu.
+- C. Outras ações da cesta podem ter subido o bastante.
+- D. O índice mede só a ação que caiu.
+- E. Todas as ações precisam mudar do mesmo jeito.

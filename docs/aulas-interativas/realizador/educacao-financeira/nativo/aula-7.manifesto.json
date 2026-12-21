@@ -9,23 +9,142 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Relacione cada indicador à sua função.",
+                "hints": [
+                  "A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
+                  "Distinga uma referência econômica da regra contratual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "O que se pode concluir sobre um empréstimo já contratado a taxa fixa?",
+                  "apoio": "Quando uma taxa passa de 4% para 5%, a mudança é de um ponto percentual. Dividindo um por quatro, obtemos alta relativa de 25%.",
+                  "titulo": "Comparar dois boletins",
+                  "consulta": "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["IPCA · 4%", "Selic · 10%", "DI · 9%"],
+                    "alvos": [
+                      "Meta definida pelo Copom",
+                      "Referência interbancária",
+                      "Preços ao consumidor"
+                    ]
+                  },
+                  "respostas": [
+                    "Sua taxa cai automaticamente 15%.",
+                    "Sua prestação passa a seguir o IPCA.",
+                    "É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                  ],
+                  "leituras": [
+                    "Em um cenário fictício, a meta Selic passa de 8% para 10% ao ano. A taxa DI acumulada no ano é 9% e o IPCA é 4%. Destinos. Meta definida pelo Copom, Referência interbancária, Preços ao consumidor. Peças. IPCA · 4%, Selic · 10%, DI · 9%.",
+                    "Opção 1. Sua taxa cai automaticamente 15%. Opção 2. Sua prestação passa a seguir o IPCA. Opção 3. É preciso ler o contrato. A meta por si só não altera a taxa pactuada."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta aumentou 2% em termos relativos?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a meta cair de 10% para 8,5%, qual será o tamanho da redução relativa em %? Informe o valor positivo.",
+                    "unidade": "%",
+                    "modelo": "Queda relativa = (taxa inicial − taxa final) ÷ taxa inicial × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 1500,
+                  "variacao": "Confira a conta. A taxa inicial deste segundo movimento é 10%, e a diferença é de 1,5 ponto percentual.",
+                  "ajuste": "Confira o quadro. A variação de uma taxa em pontos percentuais é uma diferença. A relativa usa uma divisão.",
+                  "tente": "Distinga uma referência econômica da regra contratual.",
+                  "explanation": "A subida foi de dois pontos percentuais, ou 25% sobre 8%. A queda posterior foi de 1,5 ponto, ou 15% sobre 10%. A transmissão da política monetária depende de vários fatores."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe preços e volume antes de comparar por pessoa.",
+                "hints": [
+                  "Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
+                  "População constante significa fator 1.",
+                  "Distinga média de produção de renda individual."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Por que não podemos inferir quanto cada morador recebeu?",
+                  "apoio": "Se um grupo produz 20% a mais com 20% mais pessoas, o fator por pessoa é 1,20 dividido por 1,20. O resultado 1 indica estabilidade.",
+                  "titulo": "Produção e população",
+                  "consulta": "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%.",
+                  "painel": {
+                    "tipo": "etapas",
+                    "itens": ["1,05", "1,155", "1,10", "1,55"],
+                    "alvos": ["Fator do PIB nominal", "Fator dos preços", "Fator do volume total"]
+                  },
+                  "respostas": [
+                    "A produção média por pessoa não descreve a distribuição de renda.",
+                    "A população sempre recebe parcelas iguais.",
+                    "O PIB mede apenas salários."
+                  ],
+                  "leituras": [
+                    "O PIB nominal de uma cidade passa de R$ 400 milhões para R$ 462 milhões. O índice de preços da produção sobe 10%. A população cresce 5%. Destinos. Fator do PIB nominal, Fator dos preços, Fator do volume total. Peças. 1,05, 1,155, 1,10, 1,55.",
+                    "Opção 1. A produção média por pessoa não descreve a distribuição de renda. Opção 2. A população sempre recebe parcelas iguais. Opção 3. O PIB mede apenas salários."
+                  ],
+                  "previsao": {
+                    "pergunta": "O volume produzido por habitante cresceu?",
+                    "opcoes": ["Subiu", "Caiu", "Ficou igual"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se a população tivesse ficado constante, qual seria a alta real por habitante em %?",
+                    "unidade": "%",
+                    "modelo": "Fator por pessoa = fator do volume ÷ fator da população. Para obter a taxa, retire 1 e multiplique por 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[1, 2, 0]],
+                  "fim": 0,
+                  "previsao": 2,
+                  "revisao": 500,
+                  "variacao": "Confira a conta. População constante significa fator 1.",
+                  "ajuste": "Confira o quadro. Divida 462 por 400 e depois pelo fator de preços. Compare o volume com o crescimento da população.",
+                  "tente": "Distinga média de produção de renda individual.",
+                  "explanation": "O fator nominal é 1,155. Dividindo por 1,10, o fator real é 1,05. Com 5% mais pessoas, a produção real por pessoa fica igual. Com população constante, cresce 5%."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +154,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +168,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +176,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Ler indicadores com atenção à unidade, à base e ao que o dado deixa de informar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

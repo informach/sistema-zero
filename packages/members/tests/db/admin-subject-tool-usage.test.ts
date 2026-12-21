@@ -12,6 +12,7 @@ import { DrizzleAdminSubjectToolUsageReader } from '../../src/infrastructure/per
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryPlanRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-plan.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { bindNewLearningCreation } from '../../src/infrastructure/persistence/drizzle/learning-creation-context'
 import {
   accountDeletionFences,
@@ -274,7 +275,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('uso administrativo por sujeito — fa
       },
     })
     const adult = adminLearningInspectionFixture({ kind: 'adult_account', accountId: shared })
-    expect((await f.reader.read(adult.frame)).pinta?.drawings).toBe(1)
-    expect((await f.reader.read(f.frame)).pinta?.drawings).toBe(0)
+    const local = createDbConnection(database.url, { max: 1 })
+    try {
+      await local.sql`set time zone 'America/Sao_Paulo'`
+      const reader = new DrizzleAdminSubjectToolUsageReader(local.db, f.clock)
+      expect((await reader.read(adult.frame)).pinta?.drawings).toBe(1)
+      expect((await reader.read(f.frame)).pinta?.drawings).toBe(0)
+      const [session] = await local.sql`select current_setting('TimeZone') as zone`
+      expect(session?.zone).toBe('America/Sao_Paulo')
+    } finally {
+      await local.close()
+    }
   })
 })

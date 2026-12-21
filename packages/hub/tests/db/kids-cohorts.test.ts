@@ -337,3 +337,105 @@ sqlTest(
   },
   60000,
 )
+
+sqlTest(
+  'jogo oficial visível cruza os dois Murais sem misturar alunos, retirados ou outros canais',
+  async () => {
+    const { connection, close } = await openHubDatabase(url!)
+    try {
+      const db = connection.db,
+        author = randomUUID(),
+        ids = hubGeneralIdentityFixture(author),
+        now = new Date()
+      const channelsBySlug = new Map<string, string>()
+      for (const [slug, audience] of [
+        ['mural-dos-criadores', 'kids'],
+        ['mural-dos-criadores-adulto', 'adult'],
+        ['clube-dos-criadores', 'kids'],
+      ] as const) {
+        const spaceId = randomUUID(),
+          channelId = randomUUID()
+        channelsBySlug.set(slug, channelId)
+        await db.insert(spaces).values({
+          id: spaceId,
+          slug,
+          name: slug,
+          audience,
+          accessConfig: { visibility: 'public', courses: [], roles: [] },
+          createdAt: now,
+          updatedAt: now,
+        })
+        await db.insert(channels).values({
+          id: channelId,
+          spaceId,
+          slug: 'parede',
+          name: 'Parede',
+          createdAt: now,
+          updatedAt: now,
+        })
+        for (const title of ['aluno', 'equipe', 'retirado']) {
+          await db.insert(threads).values({
+            id: randomUUID(),
+            channelId,
+            authorId: author,
+            title,
+            slug: randomUUID(),
+            body: 'Jogo',
+            isShowcase: true,
+            playId: randomUUID(),
+            studioMeta: title === 'aluno' ? null : { pro: false, extensions: [], teamGame: true },
+            publishedKidsBand: audience === 'kids' ? 'realizador' : null,
+            status: title === 'retirado' ? 'hidden' : 'visible',
+            createdAt: now,
+            lastActivityAt: now,
+          })
+        }
+      }
+      const kids = channelsBySlug.get('mural-dos-criadores')!,
+        adult = channelsBySlug.get('mural-dos-criadores-adulto')!
+      for (const repo of [
+        new DrizzleThreadRepository(db),
+        new DrizzleGeneralThreadRepository(db),
+      ]) {
+        for (const band of [...AGE_BANDS, null]) {
+          const channel = band ? kids : adult
+          const opts = {
+            viewerId: author,
+            context: band ? ids.child() : ids.adult(),
+            includeAllPending: false,
+            cursor: null,
+            limit: 10,
+            countTotal: true,
+            ...(band ? { publishedKidsBand: band } : {}),
+          }
+          const team = await repo.listThreads(channel, { ...opts, creatorGames: 'team' })
+          expect(team.items.map((t) => t.title)).toEqual(['equipe', 'equipe'])
+          expect(new Set(team.items.map((t) => t.channelId))).toEqual(new Set([kids, adult]))
+          const community = await repo.listThreads(channel, { ...opts, creatorGames: 'community' })
+          expect(community.items.map((t) => t.title)).toEqual(
+            !band || band === 'realizador' ? ['aluno'] : [],
+          )
+          const all = await repo.listThreads(channel, {
+            ...opts,
+            creatorGames: 'all',
+            limit: 1,
+            sort: 'plays',
+          })
+          expect(all.hasMore).toBe(true)
+          expect(all.total).toBe(2 + community.items.length)
+        }
+      }
+      const root = new DrizzleThreadRepository(db)
+      for (const row of await db.select().from(threads)) {
+        const cross = row.channelId === adult ? 'kids' : 'adult'
+        for (const count of [false, true])
+          expect((await root.hasVisibleShowcasePlayId(row.playId!, count, cross)).visible).toBe(
+            row.title === 'equipe' && [adult, kids].includes(row.channelId),
+          )
+      }
+    } finally {
+      await close()
+    }
+  },
+  60000,
+)

@@ -51,6 +51,26 @@ function fixture() {
   }
 }
 describe('gravação serializada do quadro', () => {
+  test('a capa do aparelho vai junto do salvar, a MESMA na repetição', async () => {
+    const f = fixture()
+    let chamadas = 0
+    const capa = async () => {
+      chamadas++
+      return 'data:image/webp;base64,AAAA'
+    }
+    const { result } = renderHook(() => usePensaBoard(f.transport, false, null, false, capa))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.create())
+    f.setFail(true)
+    await act(() => result.current.save())
+    f.setFail(false)
+    await act(() => result.current.save())
+    expect(f.calls.map((call) => call.cover)).toEqual([
+      'data:image/webp;base64,AAAA',
+      'data:image/webp;base64,AAAA',
+    ])
+    expect(chamadas).toBe(1)
+  })
   test('cada edição rearma a gravação e a pausa confirma o documento mais recente', async () => {
     const f = fixture(),
       { result } = renderHook(() => usePensaBoard(f.transport, false))

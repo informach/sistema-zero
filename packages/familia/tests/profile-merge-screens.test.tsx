@@ -495,11 +495,13 @@ describe('revisão do lote M: o bilhete', () => {
       })
 
   async function conferir() {
-    fireEvent.change(screen.getByLabelText('Código do bilhete'), { target: { value: 'T4HX-9RZ2' } })
-    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+    fireEvent.change(screen.getByLabelText('Código (8 letras e números)'), {
+      target: { value: 'T4HX-9RZ2' },
+    })
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
       target: { value: '14/03/2016' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
     await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
   }
 
@@ -570,7 +572,7 @@ describe('revisão do lote M: o bilhete', () => {
       ),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
     await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
     expect(screen.queryByRole('heading', { name: 'Juntar os perfis de Bruno' }) === null).toBe(true)
     expect(screen.queryAllByRole('radio').length > 0).toBe(true)

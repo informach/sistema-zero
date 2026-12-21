@@ -11,6 +11,108 @@
     {
       "key": "video-7-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 07-montagem.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: duas peças iguais, lado a lado, formam uma figura maior sem buraco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cubra o quadrado tracejado com as duas peças.",
+                "hints": [
+                  "Arraste as peças para o lugar tracejado, uma do lado da outra.",
+                  "Toque na peça e depois no lugar onde ela vai."
+                ],
+                "config": {
+                  "mechanic": "aula_montar",
+                  "momento": 1,
+                  "grade": [5, 4],
+                  "alvo": {
+                    "x": 1,
+                    "y": 1,
+                    "w": 2,
+                    "h": 2
+                  },
+                  "pecas": [
+                    {
+                      "w": 1,
+                      "h": 2,
+                      "cor": "laranja"
+                    },
+                    {
+                      "w": 1,
+                      "h": 2,
+                      "cor": "azul"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_montar",
+                  "explanation": "Isso! As duas peças formaram um quadrado, sem buraco."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: ficou algum buraco? Uma peça ficou em cima da outra?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cubra este retângulo com as três peças.",
+                "hints": [
+                  "Uma peça precisa ficar em pé. Toque na peça duas vezes para girar.",
+                  "Sem buraco e sem ficar uma em cima da outra."
+                ],
+                "config": {
+                  "mechanic": "aula_montar",
+                  "momento": 2,
+                  "grade": [5, 4],
+                  "alvo": {
+                    "x": 1,
+                    "y": 1,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "pecas": [
+                    {
+                      "w": 2,
+                      "h": 1,
+                      "cor": "laranja"
+                    },
+                    {
+                      "w": 2,
+                      "h": 1,
+                      "cor": "azul"
+                    },
+                    {
+                      "w": 2,
+                      "h": 1,
+                      "cor": "rosa"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_montar",
+                  "explanation": "Três peças, um retângulo sem buraco. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +142,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-7-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]

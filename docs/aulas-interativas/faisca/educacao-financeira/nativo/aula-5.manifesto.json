@@ -9,23 +9,78 @@
       "plannedVideo": "Título: Conhecer o combinado\n\nReconhecer que um empréstimo tem um combinado a conhecer.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a05-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Quem recebeu o empréstimo?\n\nIdentificar quem recebeu um empréstimo no desenho de um título público.\n\nVídeo ainda não gravado. Fala integral: olitef-faisca-fundamentos-a05-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Brinque com Debinha. Você pode tocar ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Debinha emprestou uma ficha a Dedé. Eles combinaram o dia de devolver.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dedé pediu emprestado. Quem recebe a ficha de Debinha?",
+                "hints": [
+                  "Quem pediu a ficha foi Dedé.",
+                  "Siga a ficha de volta a quem emprestou."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "devolver",
+                  "depois": "Chegou o dia de devolver. Para quem vai a ficha?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "devolver",
+                  "inicio": 2,
+                  "fim": [1],
+                  "ajuste": "Debinha já tem a ficha. Toque em quem pediu emprestado.",
+                  "tente": "Dedé recebeu emprestado. A ficha volta para quem entregou.",
+                  "explanation": "A ficha voltou para Debinha, como os dois combinaram."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O prédio representa o governo. Ele recebeu um empréstimo e combinou pagar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Siga a seta. Quem recebe o empréstimo?",
+                "hints": [
+                  "A seta começa em Debinha. Onde termina?",
+                  "Quem recebeu o empréstimo fez o combinado de pagar."
+                ],
+                "config": {
+                  "mechanic": "aula_financas",
+                  "cena": "governo",
+                  "depois": "O governo recebeu. Quem combinou pagar de volta?"
+                },
+                "solution": {
+                  "mechanic": "aula_financas",
+                  "cena": "governo",
+                  "inicio": 2,
+                  "fim": [1],
+                  "ajuste": "A caixa guarda fichas. Olhe para a ponta da seta.",
+                  "tente": "Debinha emprestou. Quem recebeu as fichas?",
+                  "explanation": "O governo recebeu e combinou pagar de volta. A caixa só guarda."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +90,7 @@
       "title": "Conhecer o combinado",
       "objective": "Reconhecer que um empréstimo tem um combinado a conhecer.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +104,7 @@
       "title": "Quem recebeu o empréstimo?",
       "objective": "Identificar quem recebeu um empréstimo no desenho de um título público.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +112,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Acompanhar a entrega e a devolução de um empréstimo e identificar quem assumiu o compromisso.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

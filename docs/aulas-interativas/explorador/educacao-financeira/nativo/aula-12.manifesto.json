@@ -9,23 +9,105 @@
       "plannedVideo": "Título: Emprestar e ser sócio são papéis diferentes\n\nReconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Bolsa, índices e diferentes fundos\n\nDistinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a12-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Uma ação vale 10 fichas no início. Imagine dois finais possíveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Revele os finais e compare com o preço inicial.",
+                "hints": ["Procure um número menor que dez.", "Os caminhos são possibilidades."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 23,
+                  "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
+                  "leituras": [
+                    "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Em qual caminho o preço caiu? Caminho A ou Caminho B.",
+                    "Só subir ou Só cair ou Subir, cair ou ficar igual."
+                  ],
+                  "figura": "share",
+                  "consulta": "Uma ação vale 10 fichas no início. Imagine dois finais possíveis.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Início", "Depois"],
+                    "linhas": [["Caminho A", "10", "8"], ["Caminho B", "10", "12"]],
+                    "pergunta": "Em qual caminho o preço caiu?",
+                    "opcoes": ["Caminho A", "Caminho B"],
+                    "narracao": [
+                      "Uma ação vale 10 fichas no início. Imagine dois finais possíveis. Início. Caminho A, 10. Caminho B, 10.",
+                      "Depois. Caminho A, 8. Caminho B, 12. Em qual caminho o preço caiu? Caminho A ou Caminho B."
+                    ]
+                  },
+                  "respostas": ["Só subir", "Só cair", "Subir, cair ou ficar igual"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 23,
+                  "inicio": [0],
+                  "fim": 2,
+                  "ajuste": "Compare o oito e o doze com as dez fichas iniciais.",
+                  "tente": "O preço de hoje não decide o de amanhã.",
+                  "explanation": "A ação representa uma parte da empresa. O preço pode variar e não há promessa de ganho."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue cada nome ao que ele faz.",
+                "hints": [
+                  "Onde acontecem os negócios?",
+                  "Imagine dois preços. Um sobe muito e o outro cai um pouco."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 24,
+                  "depois": "Se o índice subiu, toda ação subiu?",
+                  "leituras": [
+                    "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações. Cartões. Ibovespa, B3. Grupos. Negociação, Indicador.",
+                    "Pode haver uma que caiu ou Todas subiram."
+                  ],
+                  "figura": "market",
+                  "consulta": "B3 é a bolsa do Brasil. Ibovespa acompanha o desempenho de um conjunto de ações.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Ibovespa", "B3"],
+                    "destinos": ["Negociação", "Indicador"]
+                  },
+                  "respostas": ["Pode haver uma que caiu", "Todas subiram"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 24,
+                  "inicio": [1, 0],
+                  "fim": 0,
+                  "ajuste": "B3 é o ambiente de negociação. O outro nome acompanha um conjunto.",
+                  "tente": "Um conjunto pode subir mesmo com uma parte em queda.",
+                  "explanation": "O índice resume o conjunto. Para saber o que aconteceu com uma ação, precisamos olhar aquela ação."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +117,7 @@
       "title": "Emprestar e ser sócio são papéis diferentes",
       "objective": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +131,7 @@
       "title": "Bolsa, índices e diferentes fundos",
       "objective": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +139,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Compare dois caminhos de preço e separe o lugar de negociação do indicador.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

@@ -2,16 +2,20 @@ import {
   ConsentDecisionSchema,
   ConsentSelectionSchema,
   consentContextKey,
+  ParentConsentChangesSchema,
+  ParentConsentOverviewSchema,
   ParentConsentReviewSchema,
+  ParentSupportViewsSchema,
   RecordConsentCommandSchema,
 } from '@sistemazero/core/consents'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { isSameOriginRequest } from '../lib/csrf'
-import type { GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayResponse } from '../server/gateway'
 import type { SessionModule } from '../server/session'
 import { readParentDocumentSession } from './parent-document-session'
+import { createParentReportRoute } from './parent-report-source'
 
 type ConsentGateway = (
   path: string,
@@ -173,6 +177,100 @@ export function createParentConsentRoutes(
       )
         return unavailable()
       return response(parsed.data, 201)
+    },
+  }
+}
+
+/**
+ * As autorizações da criança que mudaram depois que esta pessoa permitiu (o "Precisa de você" do
+ * Família, redesenho do Realizador, 12/12/2026). Mesmo transporte das outras leituras da área.
+ */
+export function createParentConsentChangesRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return createParentReportRoute(session, gateway, (params: { id: string }) => {
+    const profile = IdentityUuidSchema.safeParse(params.id)
+    if (!profile.success) return null
+    return {
+      path: `/auth/profiles/${profile.data}/consents/changes`,
+      parse(body: unknown) {
+        const parsed = ParentConsentChangesSchema.safeParse(body)
+        return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
+      },
+    }
+  })
+}
+
+/**
+ * Tudo o que a criança pode fazer (aba Autorizações da página da criança no Família, Mesa da
+ * família, lote 3, 16/12/2026): plataforma, oficinas e escola numa leitura só. Mesma sessão do
+ * documento das irmãs (`x-sz-session`, sem consulta de dono financeiro) e as mesmas frases das
+ * autorizações; o Auth confere a guarda e o `manage_consents`. A resposta tem de ser da criança
+ * pedida e estrita.
+ */
+export function createParentConsentOverviewRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return {
+    GET: async (request: Request, context: RouteContext) => {
+      const parent = await readParentDocumentSession(session, request)
+      if (parent instanceof Response) return parent
+      const profileId = IdentityUuidSchema.safeParse((await context.params).id)
+      if (!profileId.success || [...new URL(request.url).searchParams.keys()].length)
+        return invalid()
+      let result: GatewayResponse
+      try {
+        result = await gateway(`/auth/profiles/${profileId.data}/consents/overview`, {
+          signal: request.signal,
+          timeoutMs: 10_000,
+        })
+      } catch {
+        request.signal.throwIfAborted()
+        return unavailable()
+      }
+      request.signal.throwIfAborted()
+      if (result.status !== 200) return upstreamError(result)
+      const parsed = ParentConsentOverviewSchema.safeParse(result.body)
+      if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
+      return response(parsed.data)
+    },
+  }
+}
+
+/**
+ * As últimas entradas da equipe na área da criança (Mesa da família, lote 6, 16/12/2026): a Ajuda
+ * do Família mostra a última visita ao lado da autorização. Mesma sessão do documento e as mesmas
+ * recusas da leitura agregada; o Auth confere a guarda e o `manage_consents`. A resposta tem de ser
+ * da criança pedida e estrita (nunca e-mail nem id da equipe).
+ */
+export function createParentSupportViewsRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return {
+    GET: async (request: Request, context: RouteContext) => {
+      const parent = await readParentDocumentSession(session, request)
+      if (parent instanceof Response) return parent
+      const profileId = IdentityUuidSchema.safeParse((await context.params).id)
+      if (!profileId.success || [...new URL(request.url).searchParams.keys()].length)
+        return invalid()
+      let result: GatewayResponse
+      try {
+        result = await gateway(`/auth/parents/profiles/${profileId.data}/support-views`, {
+          signal: request.signal,
+          timeoutMs: 10_000,
+        })
+      } catch {
+        request.signal.throwIfAborted()
+        return unavailable()
+      }
+      request.signal.throwIfAborted()
+      if (result.status !== 200) return upstreamError(result)
+      const parsed = ParentSupportViewsSchema.safeParse(result.body)
+      if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
+      return response(parsed.data)
     },
   }
 }

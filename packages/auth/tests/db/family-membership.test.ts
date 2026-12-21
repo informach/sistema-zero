@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { FAMILY_PARTICIPATION_TERMS_VERSION } from '@sistemazero/core/family-membership'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { decodeJwt } from 'jose'
 import postgres from 'postgres'
@@ -30,6 +30,7 @@ import {
   profileGuardians,
   profiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSupportChildViewRepository } from '../../src/infrastructure/persistence/drizzle/support-child-view.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { FakeMessagingClient, fakeHasher } from '../fakes/in-memory'
@@ -267,6 +268,126 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     expect(await s.membership.listPublicIdentities({ userIds: [person.id] })).toEqual({
       identities: [{ userId: person.id, nickname: null, moderated: true }],
     })
+  })
+
+  test('Mesa da família, lote 6: marcações das boas-vindas em ordem, sem apagar com a resposta antiga', async () => {
+    const s = stack()
+    const person = await adult('Joana', 'Prado')
+    const me = await session(s, person)
+    const first = await s.membership.savePublicIdentity(me.actor, {
+      welcomePurposes: ['criar', 'acompanhar'],
+      expectedVersion: 0,
+      requestId: randomUUID(),
+    })
+    expect(first).toEqual({
+      nickname: null,
+      welcomeAudience: 'me_and_child_now',
+      welcomePurposes: ['criar', 'acompanhar'],
+      nicknameModerated: false,
+      version: 1,
+    })
+    // Só a resposta (o Família de antes): muda a resposta e as marcações ficam.
+    const legacy = await s.membership.savePublicIdentity(me.actor, {
+      welcomeAudience: 'just_me',
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(legacy).toMatchObject({
+      welcomeAudience: 'just_me',
+      welcomePurposes: ['criar', 'acompanhar'],
+      version: 2,
+    })
+    const again = await s.membership.savePublicIdentity(me.actor, {
+      nickname: 'Jo Criadora',
+      welcomePurposes: ['aprender'],
+      expectedVersion: 2,
+      requestId: randomUUID(),
+    })
+    expect(again).toMatchObject({
+      nickname: 'Jo Criadora',
+      welcomeAudience: 'just_me',
+      welcomePurposes: ['aprender'],
+    })
+    expect(await s.membership.readPublicIdentity(me.actor)).toEqual(again)
+    // Quem nunca mandou marcações não recebe o campo (o Família de antes confere estrito).
+    const other = await adult('Sem', 'Marcacoes')
+    const otherSession = await session(s, other)
+    await s.membership.savePublicIdentity(otherSession.actor, {
+      welcomeAudience: 'me_and_child_now',
+      expectedVersion: 0,
+      requestId: randomUUID(),
+    })
+    expect(await s.membership.readPublicIdentity(otherSession.actor)).not.toHaveProperty(
+      'welcomePurposes',
+    )
+    // O banco recusa marcação desconhecida e lista vazia.
+    for (const value of ["array['jogar']::text[]", 'array[]::text[]'])
+      await expect(
+        (async () =>
+          current().db.execute(
+            sql.raw(
+              `update auth.adult_public_identities set welcome_purposes = ${value} where user_id = '${person.id}'`,
+            ),
+          ))(),
+      ).rejects.toThrow()
+  })
+
+  test('Mesa da família, lote 6: as últimas 5 entradas da equipe na área da criança, só com a guarda', async () => {
+    const s = stack()
+    const principal = await adult('Paula', 'Visitas')
+    const home = await household(principal.id)
+    const me = await session(s, principal)
+    // A outra sessão pode nascer no segundo seguinte. O repositório deve usar
+    // o relógio corrente, como a emissão de ambas as sessões.
+    const repo = new DrizzleSupportChildViewRepository(current().db, {
+      current: async () => ({ state: 'allowed' }) as never,
+    })
+    const staff = randomUUID()
+    const base = Date.now() - 10 * 3_600_000
+    for (let i = 0; i < 6; i += 1)
+      await repo.record({
+        id: randomUUID(),
+        profileId: home.profileId,
+        accountUserId: principal.id,
+        staffUserId: staff,
+        staffName: i === 5 ? null : `Pessoa ${i}`,
+        enteredAt: new Date(base + i * 3_600_000),
+        expiresAt: new Date(base + i * 3_600_000 + 30 * 60_000),
+      })
+    const views = await repo.recentForParent(me.actor, home.profileId, 5)
+    expect(views.profileId).toBe(home.profileId)
+    expect(views.views.map((view) => view.staffName)).toEqual([
+      null,
+      'Pessoa 4',
+      'Pessoa 3',
+      'Pessoa 2',
+      'Pessoa 1',
+    ])
+    expect(views.views[0]).toEqual({
+      at: new Date(base + 5 * 3_600_000).toISOString(),
+      until: new Date(base + 5 * 3_600_000 + 30 * 60_000).toISOString(),
+      staffName: null,
+    })
+    expect(JSON.stringify(views)).not.toContain(staff)
+    // Outra conta, sem guarda da criança: não vê nada.
+    const stranger = await adult('Outra', 'Conta')
+    const strangerSession = await session(s, stranger)
+    expect(
+      (await rejectionOf(() => repo.recentForParent(strangerSession.actor, home.profileId, 5)))
+        .code,
+    ).toBe('PROFILE_NOT_FOUND')
+    // Fim depois do começo, no banco também.
+    await expect(
+      repo.record({
+        id: randomUUID(),
+        profileId: home.profileId,
+        accountUserId: principal.id,
+        staffUserId: staff,
+        staffName: 'Ana',
+        enteredAt: new Date(),
+        expiresAt: new Date(Date.now() - 1000),
+      }),
+    ).rejects.toThrow()
   })
 
   test('convite nominal: só a conta convidada vê, aceita com os Termos e não ganha guarda', async () => {

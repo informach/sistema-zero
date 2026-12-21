@@ -1,4 +1,6 @@
+import type { FamilySubscriptionReadRepository } from '../../domain/family-billing/family-billing'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
+import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import {
   emptySubscriptionBilling,
   type SubscriptionBillingRepository,
@@ -21,10 +23,32 @@ export class ListMySubscriptionsService {
     private readonly clock: () => Date = () => new Date(),
     /** Lembretes da pausa (proposta Família); ausente = nenhum lembrete mostrado. */
     private readonly pauseReminders?: Pick<PauseReminderRepository, 'listForSubscriptions'>,
+    /** Assinaturas do pacote pela família do Auth (Mesa da família, lote 6). */
+    private readonly familyRead?: Pick<FamilySubscriptionReadRepository, 'listByFamily'>,
   ) {}
 
   async execute(email: string): Promise<{ items: MySubscriptionView[] }> {
-    const items = await this.subscriptions.listByEmail(email)
+    return this.views(await this.subscriptions.listByEmail(email))
+  }
+
+  /** As assinaturas do pedido familiar da família (a família vem do Auth, nunca do pedido). */
+  async executeForFamily(familyId: string): Promise<{
+    items: Array<MySubscriptionView & { customerEmail: string | null; customerName: string | null }>
+  }> {
+    if (!this.familyRead) throw new Error('executeForFamily exige a leitura da família')
+    const subscriptions = await this.familyRead.listByFamily(familyId)
+    const { items } = await this.views(subscriptions)
+    const byId = new Map(subscriptions.map((subscription) => [subscription.id, subscription]))
+    return {
+      items: items.map((item) => ({
+        ...item,
+        customerEmail: byId.get(item.id)?.customer?.email ?? null,
+        customerName: byId.get(item.id)?.customer?.name ?? null,
+      })),
+    }
+  }
+
+  private async views(items: SubscriptionAggregate[]): Promise<{ items: MySubscriptionView[] }> {
     const operations = await this.operations.listActiveForSubscriptions(
       items.map((item) => item.id),
       this.clock(),

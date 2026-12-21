@@ -9,23 +9,108 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nReconhecer a Selic como referência de juros e distinguir de preços e produção.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-explorador-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Use o quadro e teste sua ideia. Você pode ouvir ou pedir uma dica.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Avance no quadro. Compare as duas linhas antes de escolher. Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Abra a notícia e compare as duas linhas.",
+                "hints": ["Verifique qual linha mudou de número.", "Consulte a notícia acima."],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 13,
+                  "depois": "Quem decidiu a nova meta da Selic?",
+                  "leituras": [
+                    "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois.",
+                    "O Copom ou A padaria."
+                  ],
+                  "figura": "dial",
+                  "consulta": "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros.",
+                  "painel": {
+                    "tipo": "quadro",
+                    "colunas": ["Antes", "Depois"],
+                    "linhas": [
+                      ["Meta ao ano", "10%", "12%"],
+                      ["Preço do pão", "2 reais", "2 reais"]
+                    ],
+                    "pergunta": "O que subiu neste exemplo?",
+                    "opcoes": ["Só o pão", "Só a meta", "Os dois"],
+                    "narracao": [
+                      "Notícia inventada. O Copom decide a meta da Selic, uma referência de juros. Antes. Meta ao ano, 10%. Preço do pão, 2 reais.",
+                      "Depois. Meta ao ano, 12%. Preço do pão, 2 reais. O que subiu neste exemplo? Só o pão ou Só a meta ou Os dois."
+                    ]
+                  },
+                  "respostas": ["O Copom", "A padaria"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 13,
+                  "inicio": [1],
+                  "fim": 0,
+                  "ajuste": "A etiqueta do pão continua marcando dois reais.",
+                  "tente": "A padaria escolhe o preço do pão. Procure quem decide a meta.",
+                  "explanation": "A meta subiu de dez para doze por cento. A padaria não precisa mudar o preço na mesma hora."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Toque num cartão e depois no grupo dele. Para mudar, escolha o cartão de novo. O PIB mede a produção final de bens e serviços de um lugar em um período.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe a produção de hoje da revenda de um objeto.",
+                "hints": [
+                  "Um conserto também é um serviço produzido hoje.",
+                  "A produção total não mostra como a renda foi dividida."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 14,
+                  "depois": "Se o PIB cresceu, sabemos quanto cada família recebeu?",
+                  "leituras": [
+                    "O PIB mede a produção final de bens e serviços de um lugar em um período. Cartões. Pão feito hoje, Bola usada revendida, Conserto de bicicleta. Grupos. Produção de hoje, Já existia.",
+                    "Sim, todas ganharam igual ou Precisamos de outros dados."
+                  ],
+                  "figura": "village",
+                  "consulta": "O PIB mede a produção final de bens e serviços de um lugar em um período.",
+                  "painel": {
+                    "tipo": "pares",
+                    "itens": ["Pão feito hoje", "Bola usada revendida", "Conserto de bicicleta"],
+                    "destinos": ["Produção de hoje", "Já existia"]
+                  },
+                  "respostas": ["Sim, todas ganharam igual", "Precisamos de outros dados"]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_financas",
+                  "cena": 14,
+                  "inicio": [0, 1, 0],
+                  "fim": 1,
+                  "ajuste": "Olhe para a bola em si. Ela já estava pronta antes da revenda.",
+                  "tente": "Pense em duas famílias que recebem valores diferentes.",
+                  "explanation": "O pão novo e o conserto contam. O valor da bola usada já existia. O PIB sozinho não conta como vive cada família."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +120,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Reconhecer a Selic como referência de juros e distinguir de preços e produção.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +134,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +142,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Leia notícias e encontre o que cada indicador consegue mostrar.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

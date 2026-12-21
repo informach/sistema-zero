@@ -17,7 +17,11 @@ describe('o mapa dos endereços antigos da área dos pais', () => {
     expect(familiaPathFor(['ajuda'])).toBe('/ajuda')
     expect(familiaPathFor(['ajuda', 'duvidas', UUID])).toBe(`/recados/${UUID.toLowerCase()}`)
     expect(familiaPathFor(['responsaveis', 'convite'])).toBe('/minha-familia/responsaveis/convite')
-    expect(familiaPathFor(['recados'])).toBe('/minha-familia/recados')
+    expect(familiaPathFor(['recados'])).toBe('/recados')
+    // Mesa da família, lote 3: duplas e oficinas moram em Fazer junto, e o cadastro no canônico.
+    expect(familiaPathFor(['nova-crianca'])).toBe('/minha-familia/criancas/nova')
+    expect(familiaPathFor(['duplas'])).toBe('/minha-familia/fazer-junto')
+    expect(familiaPathFor(['oficinas'])).toBe('/minha-familia/fazer-junto')
   })
 
   test('o que não está na lista não vira destino', () => {

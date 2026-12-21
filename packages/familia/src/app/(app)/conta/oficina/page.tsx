@@ -1,3 +1,4 @@
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
@@ -25,7 +26,7 @@ export default async function WorkshopPurchasePage({
   const buyer = await readOwnCheckout()
   const band = (
     <PageBand
-      back={{ href: FAMILIA_ROUTES.oficinasDaFamilia, label: 'Oficinas ao vivo' }}
+      back={{ href: FAMILIA_ROUTES.fazerJunto, label: 'Oficinas ao vivo' }}
       title="Comprar o ingresso"
       lead="A vaga de uma criança da família em todos os encontros da turma, sem assinar o pacote."
     />
@@ -33,6 +34,9 @@ export default async function WorkshopPurchasePage({
   const orderId = readOrderId(params.pedido)
   const cohortId = readCohortId(params.turma)
   const whole = params.inteira === '1'
+  // A faixa da oficina, vinda da vitrine (só para mostrar; a cotação no servidor é a trava).
+  const faixa = AgeBandSchema.safeParse(params.faixa)
+  const cohortBand = faixa.success ? faixa.data : null
   const notice = (title: string, text: string) => (
     <>
       {band}
@@ -40,7 +44,7 @@ export default async function WorkshopPurchasePage({
         <section className="sz-card flex flex-col items-start gap-3 p-6">
           <h2 className="sz-h3">{title}</h2>
           <p className="text-muted-foreground">{text}</p>
-          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.fazerJunto}>
             Ver as oficinas
           </Link>
         </section>
@@ -68,6 +72,7 @@ export default async function WorkshopPurchasePage({
     <WorkshopPurchaseClient
       viewerId={buyer.viewerId}
       cohortId={cohortId}
+      cohortBand={cohortBand}
       initialOrderId={orderId}
       initialPayer={buyer.initialPayer}
     />

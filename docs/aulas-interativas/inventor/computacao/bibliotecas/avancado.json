@@ -1,0 +1,1457 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-inventor-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-avancado",
+    "title": "Computação • Inventor • Avançado",
+    "description": "Horta em Rede para 11 e 12 anos. Programe a chuva e a rega, transmita mensagens, investigue o destino dos sensores e produza um boletim acessível.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-chuva",
+      "contentVersion": 1,
+      "content": {
+        "title": "A chuva muda de fase",
+        "description": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Decompõe o ciclo da gota e programa a integração das três rotinas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara duas instâncias da rotina e calibra cada intervalo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Aplica um terceiro parâmetro e isola a limpeza de uma cena.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+          "Que rotina você reutilizou? Como mudaria o ritmo sem copiar o programa?"
+        ],
+        "professionalGuidance": [
+          "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+          "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+          "Que rotina você reutilizou? Como mudaria o ritmo sem copiar o programa?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Da nuvem ao chão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da nuvem ao chão Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
+                    "hints": [
+                      "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cycle",
+                          "label": "Criar no alto, descer e retirar no chão"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Inverter a ordem ou apagar tudo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cycle",
+                      "feedbackByChoiceId": {
+                        "other": "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                      },
+                      "explanation": "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Dois ritmos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois ritmos A mesma rotina roda por 12 pulsos. Ajuste os intervalos para criar 6 gotas em A e 3 em B.",
+                    "hints": [
+                      "Com intervalo dois, sai uma gota nos pulsos dois, quatro e assim por diante. Quanto maior o intervalo, menos gotas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "other",
+                          "label": "Usar intervalos que não atendem às duas metas"
+                        },
+                        {
+                          "id": "periods",
+                          "label": "A cada 2 pulsos em A e 4 em B"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "periods",
+                      "feedbackByChoiceId": {
+                        "other": "Com intervalo dois, sai uma gota nos pulsos dois, quatro e assim por diante. Quanto maior o intervalo, menos gotas."
+                      },
+                      "explanation": "A cria a cada dois pulsos e B a cada quatro. Só mudou o valor do intervalo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um novo canteiro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um novo canteiro Reutilize a rotina em C. Faça 4 gotas em 12 pulsos. No fim, limpe só C e preserve A.",
+                    "hints": [
+                      "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "frequency",
+                          "label": "Criar outra quantidade em C"
+                        },
+                        {
+                          "id": "isolated",
+                          "label": "Usar intervalo 3 em C e limpar só C"
+                        },
+                        {
+                          "id": "erase",
+                          "label": "Apagar também a cena de A"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "isolated",
+                      "feedbackByChoiceId": {
+                        "frequency": "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir.",
+                        "erase": "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir."
+                      },
+                      "explanation": "C usou intervalo três. A continuou com as próprias gotas. O mesmo programa serviu para os três canteiros."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+              "objective": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-sensor",
+      "contentVersion": 1,
+      "content": {
+        "title": "O sensor da horta",
+        "description": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolhe uma estrutura que associa cada canteiro à sua leitura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Programa um laço e uma decisão, testando o valor no limite.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Integra a condição de chuva à regra de umidade e justifica a previsão com as medições.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
+        ],
+        "professionalGuidance": [
+          "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Fichas do solo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Fichas do solo Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
+                    "hints": [
+                      "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "record",
+                          "label": "Canteiro e umidade"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Guardar a cor da placa ou o dia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "record",
+                      "feedbackByChoiceId": {
+                        "other": "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                      },
+                      "explanation": "A lista de fichas mantém cada leitura ligada ao canteiro certo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A regra da rega",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A regra da rega Monte um programa que passe por todas as fichas e regue só onde a umidade estiver abaixo de 40%.",
+                    "hints": [
+                      "Comece percorrendo as fichas. Compare cada medida antes de abrir a válvula. Quarenta não é menor que quarenta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "limit",
+                          "label": "Incluir o sensor que marca 40%"
+                        },
+                        {
+                          "id": "below",
+                          "label": "Percorrer cada ficha e abrir a válvula somente abaixo de 40%"
+                        },
+                        {
+                          "id": "order",
+                          "label": "Abrir a válvula antes de testar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "below",
+                      "feedbackByChoiceId": {
+                        "limit": "Comece percorrendo as fichas. Compare cada medida antes de abrir a válvula. Quarenta não é menor que quarenta.",
+                        "order": "Comece percorrendo as fichas. Compare cada medida antes de abrir a válvula. Quarenta não é menor que quarenta."
+                      },
+                      "explanation": "Só A e C estavam abaixo do limite. B ficou exatamente em quarenta e não recebeu água."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rega sem desperdício",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rega sem desperdício Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
+                    "hints": [
+                      "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "or",
+                          "label": "Aceitar qualquer uma das condições"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Prever outra combinação de válvulas"
+                        },
+                        {
+                          "id": "only-a",
+                          "label": "Abaixo de 40% e sem chuva, apenas A"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "only-a",
+                      "feedbackByChoiceId": {
+                        "or": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
+                        "other": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                      },
+                      "explanation": "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+              "objective": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-mensagem",
+      "contentVersion": 1,
+      "content": {
+        "title": "A mensagem chegou?",
+        "description": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Usa o identificador e a posição para reconstruir um envio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Identifica a lacuna e solicita apenas o pacote ausente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Explica por que uma repetição precisa de identificação e confirmação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Reconstrua a mensagem H7. Use o código e a posição para ordenar os pacotes. Um é de outro envio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
+        ],
+        "professionalGuidance": [
+          "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
+          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual é o recado?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o recado? Reconstrua a mensagem H7. Use o código e a posição para ordenar os pacotes. Um é de outro envio.",
+                    "hints": [
+                      "H7 é o nome do envio. A fração mostra a posição e o total. Comece em um de três."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "other",
+                          "label": "Misturar envios ou posições"
+                        },
+                        {
+                          "id": "h7",
+                          "label": "H7 na ordem 1, 2, 3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "h7",
+                      "feedbackByChoiceId": {
+                        "other": "H7 é o nome do envio. A fração mostra a posição e o total. Comece em um de três."
+                      },
+                      "explanation": "O código separou os envios e a numeração recompôs o recado, mesmo com a chegada fora de ordem."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma parte sumiu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma parte sumiu Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
+                    "hints": [
+                      "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "other",
+                          "label": "Pedir H7"
+                        },
+                        {
+                          "id": "duplicate",
+                          "label": "Pedir H8, parte 3"
+                        },
+                        {
+                          "id": "missing",
+                          "label": "Pedir H8, parte 2"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "missing",
+                      "feedbackByChoiceId": {
+                        "other": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
+                        "duplicate": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
+                      },
+                      "explanation": "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Recebido duas vezes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Recebido duas vezes H9 já abriu a válvula uma vez. A confirmação se perdeu e H9 voltou. Evite uma segunda rega e encerre os envios.",
+                    "hints": [
+                      "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ack",
+                          "label": "Manter a válvula fechada e confirmar H9"
+                        },
+                        {
+                          "id": "again",
+                          "label": "Repetir a rega"
+                        },
+                        {
+                          "id": "silent",
+                          "label": "Ficar em silêncio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ack",
+                      "feedbackByChoiceId": {
+                        "again": "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta.",
+                        "silent": "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta."
+                      },
+                      "explanation": "O receptor reconheceu H9, não repetiu a rega e confirmou o recebimento. O transmissor parou de enviar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+              "objective": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-aparelho",
+      "contentVersion": 1,
+      "content": {
+        "title": "O caminho do aparelho",
+        "description": "Reconstruir o caminho de produção do sensor e comparar vida útil, descarte e segurança em decisões de consumo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconstruir o caminho de produção do sensor e comparar vida útil, descarte e segurança em decisões de consumo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona matérias-primas, peças e montagem ao consumo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara vida útil, massa descartada e consequências de duas decisões.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue obsolescência de software de falha física e avalia alternativas seguras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Reconstrua o caminho do sensor, desde a retirada de recursos naturais até o uso na horta.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare um aparelho que aceita reparo com outro que perdeu suporte. Os tempos e as massas são fictícios. O cálculo considera só a massa retirada de uso, sem estimar todas as emissões.",
+          "Quando o conserto prolonga o uso com segurança? O que mais você investigaria antes da troca?"
+        ],
+        "professionalGuidance": [
+          "Reconstruir o caminho de produção do sensor e comparar vida útil, descarte e segurança em decisões de consumo.",
+          "Compare um aparelho que aceita reparo com outro que perdeu suporte. Os tempos e as massas são fictícios. O cálculo considera só a massa retirada de uso, sem estimar todas as emissões.",
+          "Quando o conserto prolonga o uso com segurança? O que mais você investigaria antes da troca?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Antes de ligar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes de ligar Reconstrua o caminho do sensor, desde a retirada de recursos naturais até o uso na horta.",
+                    "hints": [
+                      "O cobre sai da mina antes de virar fio. As peças precisam estar juntas para o sensor funcionar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "other",
+                          "label": "Inverter etapas"
+                        },
+                        {
+                          "id": "production",
+                          "label": "Extrair cobre, fabricar peças, montar o sensor e medir na horta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "production",
+                      "feedbackByChoiceId": {
+                        "other": "O cobre sai da mina antes de virar fio. As peças precisam estar juntas para o sensor funcionar."
+                      },
+                      "explanation": "O sensor passou por extração, fabricação das peças, montagem e uso. Uma troca também exige recursos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Consertar ou trocar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Consertar ou trocar? O sensor tem 3 anos. Simule as duas opções. Escolha a que mantém a horta por mais 2 anos com menos descarte e calcule a diferença.",
+                    "hints": [
+                      "Compare as massas que saem de uso. Subtraia a massa do módulo da massa do sensor inteiro."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "repair",
+                          "label": "Reparo com 550 g a menos de descarte"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Outra diferença ou decisão sem comparação"
+                        },
+                        {
+                          "id": "replace",
+                          "label": "Troca do aparelho inteiro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "repair",
+                      "feedbackByChoiceId": {
+                        "other": "Compare as massas que saem de uso. Subtraia a massa do módulo da massa do sensor inteiro.",
+                        "replace": "Compare as massas que saem de uso. Subtraia a massa do módulo da massa do sensor inteiro."
+                      },
+                      "explanation": "O reparo manteve o sensor por cinco anos no total. Saíram de uso 550 gramas a menos nesse período."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quando o suporte acaba",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quando o suporte acaba O sensor funciona, mas perdeu as atualizações de segurança. Escolha um uso seguro e um destino para as peças sem uso.",
+                    "hints": [
+                      "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "connect",
+                          "label": "Reconectar sem suporte"
+                        },
+                        {
+                          "id": "local",
+                          "label": "Usar a tela local e encaminhar peças à coleta eletrônica"
+                        },
+                        {
+                          "id": "trash",
+                          "label": "Jogar peças no lixo comum"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "local",
+                      "feedbackByChoiceId": {
+                        "connect": "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo.",
+                        "trash": "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo."
+                      },
+                      "explanation": "O uso local aprovado prolongou a vida útil sem acesso à rede. O que não serve mais segue para coleta adequada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compare um aparelho que aceita reparo com outro que perdeu suporte. Os tempos e as massas são fictícios. O cálculo considera só a massa retirada de uso, sem estimar todas as emissões.",
+              "objective": "Reconstruir o caminho de produção do sensor e comparar vida útil, descarte e segurança em decisões de consumo.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-destino",
+      "contentVersion": 1,
+      "content": {
+        "title": "Destino das peças",
+        "description": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue reutilização e canais de coleta para pilhas e eletrônicos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara locais por material aceito e horário de funcionamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justifica a escolha de uma fonte e relaciona o destino ao impacto ambiental.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Selecione um item por vez e indique o destino. A escola testou o cabo e pode usá-lo. Os outros itens chegaram ao fim da vida útil.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+        ],
+        "professionalGuidance": [
+          "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cada peça no seu lugar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada peça no seu lugar Selecione um item por vez e indique o destino. A escola testou o cabo e pode usá-lo. Os outros itens chegaram ao fim da vida útil.",
+                    "hints": [
+                      "Reaproveite o que ainda funciona. Encaminhe a pilha inteira e o aparelho quebrado a pontos que aceitem cada material."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "separate",
+                          "label": "Reutilizar o cabo e separar pilha e sensor para as coletas apropriadas"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Enviar itens para destinos inadequados"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "separate",
+                      "feedbackByChoiceId": {
+                        "other": "Reaproveite o que ainda funciona. Encaminhe a pilha inteira e o aparelho quebrado a pontos que aceitem cada material."
+                      },
+                      "explanation": "O cabo voltou ao uso. A pilha e o sensor seguiram para coletas próprias, sem ir ao lixo comum."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Onde entregar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Onde entregar? No guia fictício, abra as três fichas. Precisamos levar a pilha e o sensor no sábado, em uma só viagem. Escolha o ponto.",
+                    "hints": [
+                      "Compare os dias e os materiais. Um ponto perto pode estar fechado ou aceitar só um dos itens."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "other",
+                          "label": "Ignorar os materiais aceitos ou o dia de atendimento"
+                        },
+                        {
+                          "id": "shop",
+                          "label": "Comparar os três locais e escolher a oficina"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "shop",
+                      "feedbackByChoiceId": {
+                        "other": "Compare os dias e os materiais. Um ponto perto pode estar fechado ou aceitar só um dos itens."
+                      },
+                      "explanation": "A oficina recebe os dois itens no sábado. A distância sozinha não decide o destino."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma fonte confiável",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fonte confiável Compare as duas fontes. Escolha onde confirmar a coleta e qual risco a separação ajuda a reduzir.",
+                    "hints": [
+                      "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "rumor",
+                          "label": "Usar uma mensagem sem autoria"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Consultar o localizador e reconhecer o risco de contaminação"
+                        },
+                        {
+                          "id": "failure",
+                          "label": "Associar o descarte a uma falha na internet"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "verify",
+                      "feedbackByChoiceId": {
+                        "rumor": "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água.",
+                        "failure": "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água."
+                      },
+                      "explanation": "A consulta deve ser confirmada com o ponto. A coleta adequada reduz riscos de contaminação e permite recuperar materiais."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+              "objective": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-boletim",
+      "contentVersion": 1,
+      "content": {
+        "title": "Boletim da horta",
+        "description": "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compõe uma publicação escolhendo uma pauta e uma ilustração coerente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Publica uma versão no mural local e prepara a circulação em ambiente autorizado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Escolha uma pauta, um título e uma imagem que conte a mesma história. Veja a capa se formar.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+          "Que escolha facilitou a leitura ou a escuta? Como conferir o público antes de publicar?"
+        ],
+        "professionalGuidance": [
+          "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
+          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+          "Que escolha facilitou a leitura ou a escuta? Como conferir o público antes de publicar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Nossa edição",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Nossa edição Escolha uma pauta, um título e uma imagem que conte a mesma história. Veja a capa se formar.",
+                    "hints": [
+                      "Confira se a figura mostra o assunto do título. Há duas pautas possíveis."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "cover",
+                          "label": "Combinar título e imagem com a pauta escolhida"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Deixar a capa incompleta ou misturar pautas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "cover",
+                      "feedbackByChoiceId": {
+                        "other": "Confira se a figura mostra o assunto do título. Há duas pautas possíveis."
+                      },
+                      "explanation": "A imagem combina com a pauta. Agora vamos documentar de onde vieram os dados e descrever a figura."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Texto, som e fonte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Texto, som e fonte Escolha a fonte e uma descrição da imagem para quem não a vê. Confira a prévia do boletim.",
+                    "hints": [
+                      "Os dados vieram do simulador da horta. Descreva o que aparece na imagem, sem depender só de cores."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "school",
+                          "label": "Atribuir ao levantamento na escola"
+                        },
+                        {
+                          "id": "credit",
+                          "label": "Indicar o simulador e descrever a imagem escolhida"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Descrever outra figura"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "credit",
+                      "feedbackByChoiceId": {
+                        "school": "Os dados vieram do simulador da horta. Descreva o que aparece na imagem, sem depender só de cores.",
+                        "other": "Os dados vieram do simulador da horta. Descreva o que aparece na imagem, sem depender só de cores."
+                      },
+                      "explanation": "A versão inclui fonte, descrição, texto e áudio com transcrição. Agora escolha onde ela pode circular."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O mural da turma",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O mural da turma Revise a edição, escolha o público permitido e publique no mural de teste deste aparelho. Nada será enviado pela internet.",
+                    "hints": [
+                      "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "open",
+                          "label": "Publicar na internet aberta"
+                        },
+                        {
+                          "id": "private",
+                          "label": "Revisar e publicar para a turma autorizada no mural local"
+                        },
+                        {
+                          "id": "skip",
+                          "label": "Pular a revisão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "private",
+                      "feedbackByChoiceId": {
+                        "open": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
+                        "skip": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho."
+                      },
+                      "explanation": "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+              "objective": "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

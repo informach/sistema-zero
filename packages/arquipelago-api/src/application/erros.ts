@@ -20,6 +20,16 @@ export class IrmaoNaoEncontradoError extends Error {
   }
 }
 
+/**
+ * O perfil pedido não é criança desta família (16/12/2026, permissões por criança): nunca jogou
+ * nesta conta e o Members diz que não é do responsável. → 404
+ */
+export class CriancaForaDaFamiliaError extends Error {
+  constructor() {
+    super('Criança não encontrada nesta família')
+  }
+}
+
 export class SomenteLeituraError extends Error {
   constructor() {
     super('A sessão de suporte só olha o jogo, sem gravar')

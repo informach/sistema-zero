@@ -20,13 +20,13 @@ import type {
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
-import type { MuralSort } from './mural-sort'
+import { KidsSpaceReadError } from './kids-space-read-error'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
-import { useThreadPages } from './use-thread-pages'
+import { useMuralFilters, useThreadPages } from './use-thread-pages'
 
 /** Modo de apresentação: fórum (Clube — conversa) ou vitrine (Mural — cards de projeto). */
 export type SpaceViewMode = 'forum' | 'wall'
@@ -139,7 +139,8 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
+  const filters = useMuralFilters(turma)
+  const { sort, origin } = filters
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
     setThread(null)
@@ -153,7 +154,13 @@ export function KidsSpaceViewClient({
     setReloadNonce((value) => value + 1)
   }, [])
   const primeiroComentario = construtor && isWall // o cartão do Construtor traz o 1º comentário
-  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged, primeiroComentario)
+  const threadPages = useThreadPages(
+    channel?.id ?? null,
+    sort,
+    audienceChanged,
+    primeiroComentario,
+    origin,
+  )
   const { threads, restart: restartThreads, isTurn, showFirstPage, firstPageQuery } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
@@ -206,9 +213,8 @@ export function KidsSpaceViewClient({
     [remixTier, canRemix],
   )
 
-  // Remix ("Fazer a minha versão"): baixa o snapshot PÚBLICO do jogo e o importa
-  // como projeto NOVO no namespace do PERFIL (mesma lista do /estudio). Client-side
-  // de ponta a ponta — o snapshot é imutável, o remix nunca toca o post original.
+  // Remix ("Fazer a minha versão"): importa a versão preparada para o perfil atual
+  // como novo projeto no Estúdio, sem alterar a publicação de origem.
   const handleRemix = useKidsStudioRemix({ viewerId, slug, remixTier, canRemix })
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `reloadNonce` é só o gatilho do retry — bump força a re-carga sem ser lido no corpo.
@@ -304,7 +310,7 @@ export function KidsSpaceViewClient({
       if (!isWall || !challengeKey) return
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}`,
+          `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}${origin === 'all' ? '' : `&origin=${origin}`}`,
         )
         if (isCurrent && !isCurrent()) return
         if (page.audienceBand !== space?.audienceBand) {
@@ -317,7 +323,7 @@ export function KidsSpaceViewClient({
         setChallengeThreads([])
       }
     },
-    [isWall, challengeKey, space?.audienceBand, audienceChanged],
+    [isWall, challengeKey, origin, space?.audienceBand, audienceChanged],
   )
 
   useEffect(() => {
@@ -512,7 +518,7 @@ export function KidsSpaceViewClient({
     return unavailableTitle ? (
       <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
     ) : (
-      <p className="px-4 py-8 text-muted-foreground">Tente de novo.</p>
+      <KidsSpaceReadError visual={faixa} onRetry={retryLoad} />
     )
   }
   // Sem acesso (403 sem teaser) OU teaser do hub (`locked`): a MESMA tela gentil "ainda
@@ -597,8 +603,7 @@ export function KidsSpaceViewClient({
       threads,
       challengeThreads,
       challenge,
-      sort,
-      onSortChange: setSort,
+      ...filters,
       turma,
       onOpenThread: openThread,
       threadsHasMore: threadPages.hasMore,

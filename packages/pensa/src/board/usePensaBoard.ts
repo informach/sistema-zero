@@ -18,6 +18,11 @@ export function usePensaBoard(
   readOnly: boolean,
   initialId?: string | null,
   singleBoard = false,
+  /**
+   * A capa feita no aparelho (galeria da Faísca, 19/12/2026): calculada antes da primeira
+   * tentativa de cada gravação e enviada junto (a repetição leva a MESMA). `null` = sem capa.
+   */
+  coverFor?: (document: PensaBoardDocument) => Promise<string | null>,
 ) {
   const [items, setItems] = useState<ReturnType<typeof PensaBoardListSchema.parse>>([])
   const [board, setBoard] = useState<{
@@ -38,7 +43,7 @@ export function usePensaBoard(
     [loading, setLoading] = useState(true),
     [error, setError] = useState<string | null>(null)
   const [conflict, setConflict] = useState<PensaBoardView | null>(null)
-  const pending = useRef<{ id: string; input: PensaBoardSave } | null>(null),
+  const pending = useRef<{ id: string; input: PensaBoardSave; covered?: boolean } | null>(null),
     active = useRef(true),
     lock = useRef(false),
     current = useRef(board)
@@ -90,7 +95,7 @@ export function usePensaBoard(
     }
     const selected = current.current
     if (!selected || readOnly || lock.current || conflict) return
-    const attempt = pending.current ?? {
+    const attempt: NonNullable<typeof pending.current> = pending.current ?? {
       id: selected.id,
       input: {
         requestId: crypto.randomUUID(),
@@ -107,6 +112,11 @@ export function usePensaBoard(
     setBusy(true)
     setError(null)
     try {
+      if (coverFor && !attempt.covered) {
+        attempt.covered = true
+        const cover = await coverFor(attempt.input.document).catch(() => null)
+        if (cover) attempt.input.cover = cover
+      }
       const result = PensaBoardSaveResultSchema.parse(
         await transport.request(`/boards/${attempt.id}`, { method: 'PUT', body: attempt.input }),
       )
@@ -131,7 +141,7 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
       finish()
     }
-  }, [transport, readOnly, conflict, refresh, confirmDocument])
+  }, [transport, readOnly, conflict, refresh, confirmDocument, coverFor])
   useEffect(() => {
     if (!board || !dirty || readOnly || busy || error || conflict) return
     const timer = setTimeout(() => void save(), 700)
@@ -166,15 +176,24 @@ export function usePensaBoard(
       if (active.current) setLoading(false)
     }
   }
-  function create(document: PensaBoardDocument = emptyPensaBoard()) {
+  /**
+   * Um quadro novo. Com `rascunho` (a "Nova ideia" da Faísca, 19/12/2026) o documento de partida
+   * fica como já confirmado: só vai à conta na primeira mudança, e quem sai sem mexer não deixa
+   * uma ideia vazia (o teto é de 100).
+   */
+  function create(
+    document: PensaBoardDocument = emptyPensaBoard(),
+    opcoes: { rascunho?: boolean } = {},
+  ) {
     if (singleBoard || readOnly || dirty || lock.current) return
     setError(null)
+    const parsed = PensaBoardDocumentSchema.parse(document)
     setBoard({
       id: crypto.randomUUID(),
       revision: 0,
-      document: PensaBoardDocumentSchema.parse(document),
+      document: parsed,
     })
-    confirmDocument(null)
+    confirmDocument(opcoes.rascunho ? JSON.stringify(parsed) : null)
     setUndo([])
     setRedo([])
   }
@@ -227,6 +246,56 @@ export function usePensaBoard(
       if (active.current) setBusy(false)
     }
   }
+  /**
+   * Apaga um quadro da galeria sem abri-lo (o apagar com Desfazer da Faísca: a galeria esconde o
+   * cartão e só chama isto quando o tempo de desfazer passa). Não usa a trava do quadro aberto: é
+   * outro quadro.
+   */
+  async function removeById(id: string) {
+    if (singleBoard || readOnly) return false
+    try {
+      await transport.request(`/boards/${id}`, { method: 'DELETE' })
+      if (active.current) await refresh().catch(() => {})
+      return true
+    } catch {
+      if (active.current) setError('Não foi possível apagar o quadro.')
+      return false
+    }
+  }
+  /** Lê um quadro sem abri-lo (baixar uma cópia pela galeria). */
+  async function read(id: string) {
+    return PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`)).document
+  }
+  /**
+   * Grava um quadro que não está aberto (o "⋯" da galeria da Faísca: mudar o nome e fazer uma
+   * cópia). Lê a revisão de agora e grava por cima dela; quadro novo = id novo e revisão 0. Uma
+   * gravação que encontra outra mais nova não passa por cima (`false`).
+   */
+  async function writeById(
+    id: string,
+    edit: (document: PensaBoardDocument) => PensaBoardDocument,
+    fresh = false,
+  ): Promise<boolean> {
+    if (singleBoard || readOnly) return false
+    try {
+      const source = PensaBoardViewSchema.parse(await transport.request(`/boards/${id}`))
+      const document = PensaBoardDocumentSchema.parse(edit(source.document))
+      const result = PensaBoardSaveResultSchema.parse(
+        await transport.request(`/boards/${fresh ? crypto.randomUUID() : id}`, {
+          method: 'PUT',
+          body: {
+            requestId: crypto.randomUUID(),
+            baseRevision: fresh ? 0 : source.revision,
+            document,
+          },
+        }),
+      )
+      if (active.current) await refresh().catch(() => {})
+      return !result.conflict
+    } catch {
+      return false
+    }
+  }
   function resolveConflict(keepLocal: boolean) {
     if (!conflict || !board) return
     const doc = keepLocal ? board.document : conflict.document
@@ -264,6 +333,9 @@ export function usePensaBoard(
     history,
     version,
     remove,
+    removeById,
+    read,
+    writeById,
     resolveConflict,
     refresh,
   }

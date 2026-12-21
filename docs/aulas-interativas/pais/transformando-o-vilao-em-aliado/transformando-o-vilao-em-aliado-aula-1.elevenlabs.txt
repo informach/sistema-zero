@@ -1,6 +1,6 @@
 [upbeat, welcoming voice] Oi! Que bom que você está aqui. A gente vai conversar sobre como transformar o maior vilão dos pais, que são as telas, no nosso maior aliado para ajudar no desenvolvimento dos nossos filhos.
 
-[excited] E, antes de começar, eu já quero te avisar de uma coisa: eu preparei um presente para você e para o seu filho, e ele está guardado lá no final do curso. [short pause] [engaging, energetic, conversational voice] Eu não vou contar agora o que é, para não estragar a surpresa. Só te adianto que não é um material para ler, nem mais um vídeo para assistir. É algo para o seu filho viver, em casa. E que você não vai encontrar em nenhum outro lugar. [upbeat, encouraging voice] Quanto mais você entender do que a gente vai conversar aqui, mais sentido esse presente vai fazer. Então fica comigo até o final, tá?
+[curious] Antes de começar, lembra de uma coisa que o seu filho gosta muito de fazer na tela. Guarda essa cena. No fim do curso, a gente vai voltar a ela e pensar numa mudança pequena que vocês podem experimentar juntos.
 
 [warmly] E, para quem ainda não me conhece, meu nome é Helena. Eu sou da área de tecnologia e sou mãe, e mais para a frente eu te conto como esse assunto entrou na minha casa. [engaging, energetic, conversational voice] Então a nossa conversa aqui vai juntar essas duas coisas: a tecnologia e o desenvolvimento das nossas crianças e dos nossos adolescentes.
 
@@ -34,4 +34,4 @@
 
 [curious] E aí você deve estar se perguntando: mas que tela é essa, que faz pensar? E o que o meu filho pode fazer nela? [upbeat, encouraging voice] É isso que a gente vai descobrir junto daqui para a frente.
 
-[curious] E o que a gente vai ver nesse caminho? [engaging, energetic, conversational voice] Primeiro, eu vou te mostrar os três jeitos de usar a tela, e qual deles mais desenvolve. Depois, eu te conto de onde veio essa ideia, lá dentro da minha casa, e por onde o seu filho pode começar. Aí eu te mostro como isso funciona na prática, e você vai ver que não é difícil. A gente também conversa sobre as dúvidas que os pais mais têm. [excited] E, lá no final, você abre o presente. [upbeat, encouraging voice] Clique em Concluir aula para continuar.
+[curious] E o que a gente vai ver nesse caminho? [engaging, energetic, conversational voice] Primeiro, eu vou te mostrar os três jeitos de usar a tela, e qual deles mais desenvolve. Depois, eu te conto de onde veio essa ideia, lá dentro da minha casa, e por onde o seu filho pode começar. Aí eu te mostro como isso funciona na prática, e você vai ver que não é difícil. A gente também conversa sobre as dúvidas que os pais mais têm. [excited] E, lá no final, a gente monta um plano para experimentar em casa. [upbeat, encouraging voice] Clique em Concluir aula para continuar.

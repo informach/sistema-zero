@@ -4,11 +4,14 @@ import {
   type ErrorEnvelope,
   envelope,
   ForbiddenError,
+  HUB_REPORT_HISTORY_PLANNED_PAUSE,
   PayloadTooLargeError,
+  PLANNED_PAUSE_HEADER,
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
 import { type Logger, serializeError } from '@sistemazero/core/logging'
+import { LegacyReportHistoryHeldError } from '../../domain/moderation/legacy-report-history-held'
 
 export type { ErrorEnvelope }
 
@@ -86,7 +89,7 @@ export function buildErrorResponse(input: {
   code: string | number
   error: unknown
   logger: Logger
-}): { status: number; body: ErrorEnvelope } {
+}): { status: number; body: ErrorEnvelope; headers?: Record<string, string> } {
   const { error, code } = input
 
   if (error instanceof UnauthorizedError)
@@ -98,8 +101,22 @@ export function buildErrorResponse(input: {
   if (error instanceof PayloadTooLargeError)
     return { status: 413, body: envelope('PAYLOAD_TOO_LARGE', error.message) }
 
+  if (error instanceof LegacyReportHistoryHeldError)
+    return {
+      status: 503,
+      body: envelope(error.code, error.message),
+      headers: {
+        [PLANNED_PAUSE_HEADER]: HUB_REPORT_HISTORY_PLANNED_PAUSE,
+        'cache-control': 'private, no-store',
+      },
+    }
+
   if (error instanceof DomainError) {
-    return { status: DOMAIN_STATUS[error.code] ?? 400, body: envelope(error.code, error.message) }
+    const status = DOMAIN_STATUS[error.code] ?? 400
+    // Dependências e armazenamento podem falhar com um erro de domínio previsto.
+    // Registra só a classificação pública; o erro pode conter dados privados.
+    if (status >= 500) input.logger.warn('domain.unavailable', { code: error.code, status })
+    return { status, body: envelope(error.code, error.message) }
   }
 
   if (code === 'VALIDATION') {

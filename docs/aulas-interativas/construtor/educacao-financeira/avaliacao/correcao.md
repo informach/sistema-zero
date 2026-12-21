@@ -1,62 +1,93 @@
-# Respostas comentadas • simulado
-Perfil: construtor. Conteúdo de mediação, separado da tentativa.
+# Respostas comentadas
 
-## Questão1 • C
-Receber um valor e usá-lo para comprar o que precisa.
-O dinheiro permite separar venda e compra; os desejos não precisam combinar diretamente.
+Faixa Construtor. Use depois da tentativa.
 
-## Questão2 • B
-O saldo passou a 11 reais.
-O pagamento movimentou 7 do saldo:18−7=11.
+## Questão 1 • C
 
-## Questão3 • D
-R$ 10,00
-Some as saídas:9+5=14. Saldo:24−14=10.
+Pagar a compra necessária e adiar a outra.
 
-## Questão4 • E
-Ela já não consegue comprar a mesma cesta inteira.
-O mesmo saldo não acompanha o novo preço. Um preço isolado não mede sozinho a inflação de toda a economia.
+Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.
 
-## Questão5 • D
-R$ 3,00
-Três avulsos custam 27; a caixa custa 24. A economia é 3.
+## Questão 2 • C
 
-## Questão6 • A
-O segundo acréscimo foi calculado sobre 110.
-A atualização da base explica os 11 do segundo acréscimo, no modelo composto.
+A entrada registrada no extrato da sua conta.
 
-## Questão7 • B
-R$ 5,00
-As despesas somam 125; o recurso é 120. A diferença é 5.
+Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.
 
-## Questão8 • C
-5 rodadas
-Agora faltam 30. Guardando 6 por rodada, serão 5 aportes. O plano antigo de 4 não basta.
+## Questão 3 • B
 
-## Questão9 • C
-Não; conhecer a regra não elimina todos os riscos.
-Regra conhecida, risco, prazo e possibilidade de acesso são informações diferentes.
+R$ 51,00
 
-## Questão10 • D
-O Tesouro Nacional.
-O título é um compromisso do emissor público; não é participação societária.
+Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.
 
-## Questão11 • A
-CDB: banco; debênture: empresa emissora.
-Identificar quem recebeu o empréstimo ajuda a distinguir os produtos.
+## Questão 4 • D
 
-## Questão12 • E
-A, porque o prazo de acesso é compatível.
-A aplicação B não atende ao prazo informado; não basta olhar o retorno.
+R$ 4,00
 
-## Questão13 • C
-Produto, emissor e regras de cobertura.
-O canal de venda não determina a cobertura de todos os produtos.
+Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.
 
-## Questão14 • D
-O valor da participação pode variar para mais ou para menos.
-Participação e resultado variável não são promessa de ganho.
+## Questão 5 • B
 
-## Questão15 • C
-B 3: instituição; Ibovespa: índice.
-A instituição organiza ambientes; o índice acompanha uma carteira por metodologia.
+R$ 21,00
+
+O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.
+
+## Questão 6 • E
+
+Chamar um adulto de confiança e manter a senha em segredo.
+
+Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.
+
+## Questão 7 • A
+
+5 semanas
+
+Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.
+
+## Questão 8 • A
+
+R$ 7,00
+
+Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.
+
+## Questão 9 • B
+
+No título público federal.
+
+O governo federal emite o título público federal. O banco emite o CDB.
+
+## Questão 10 • D
+
+Esse dinheiro fica disponível tarde demais.
+
+A turma precisa pagar antes do dia permitido para a retirada.
+
+## Questão 11 • A
+
+A primeira, com duas moedas a mais.
+
+Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.
+
+## Questão 12 • E
+
+Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.
+
+Pressa, segredo e promessa de ganho fácil são sinais de alerta.
+
+## Questão 13 • D
+
+Três moedas.
+
+A proteção cobre cinco das oito moedas. Ainda faltam três.
+
+## Questão 14 • E
+
+Pode cair se as pessoas esperarem vendas menores.
+
+Uma ação representa uma parte da empresa e seu preço pode subir ou cair.
+
+## Questão 15 • C
+
+Outras ações da cesta podem ter subido o bastante.
+
+O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.

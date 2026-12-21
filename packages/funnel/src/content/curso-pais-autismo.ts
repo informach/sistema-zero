@@ -138,7 +138,7 @@ export const CURSO_PAIS_AUTISMO_PRESENTE: GuiaPaisCopy = {
       {
         titulo: 'No Sistema Zero Família',
         texto:
-          'O curso fica no Sistema Zero Família, em Aprender, na prateleira Para pais, e termina com o certificado.',
+          'O curso fica no Sistema Zero Família, em Aprender, na Escola de Pais, e termina com o certificado.',
       },
     ],
     imagem: apostila,
@@ -180,12 +180,12 @@ export const CURSO_PAIS_AUTISMO_PRESENTE: GuiaPaisCopy = {
       {
         pergunta: 'Onde eu assisto?',
         resposta:
-          'No Sistema Zero Família, em Aprender, na prateleira Para pais. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
+          'No Sistema Zero Família, em Aprender, na Escola de Pais. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
       },
       {
         pergunta: 'Já tenho conta no Sistema Zero. Preciso de outra?',
         resposta:
-          'Use no cadastro o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na prateleira Para pais.',
+          'Use no cadastro o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na Escola de Pais.',
       },
       {
         pergunta: 'Por quanto tempo fico com o curso?',

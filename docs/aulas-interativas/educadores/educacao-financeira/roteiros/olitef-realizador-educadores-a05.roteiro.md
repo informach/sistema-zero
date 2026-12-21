@@ -1,6 +1,6 @@
 # Corrigir por relações e não só por letras / Aplicar simulados e analisar o conjunto
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. A aula combina videoaulas e prática no player.
 
 ## Parte 1. Corrigir por relações e não só por letras
 
@@ -45,3 +45,23 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 [engaging, conversational voice] Para conferir a ideia: As duas questões finais comprovam domínio integral da renda variável? Não. São uma amostra; combine o resultado com evidências por tópico e situações novas.
 ```
+
+## Faça você nas aulas
+
+Após a segunda videoaula, peça uma hipótese antes da consulta ao apoio. Em seguida, use o caso de aplicação para observar que ação o participante escolhe e por quê.
+
+### Explore o caso
+
+Duas respostas erradas aparecem num problema de desconto. Uma usa a base errada e a outra é um erro de multiplicação. Como registrar?
+
+**Apoio.** Os resultados falham pelo mesmo critério de acerto, mas o raciocínio se desvia em pontos diferentes.
+
+**Resposta e devolutiva.** Registrar a hipótese sobre cada etapa e usar retomadas diferentes. Separar escolha da base de execução da conta orienta a correção e a nova prática.
+
+### Aplique em outro caso
+
+Depois do simulado, metade da turma errou um item com gráfico de inflação. Qual verificação ajuda a escolher a retomada?
+
+**Apoio.** O erro pode vir da leitura dos eixos, da interpretação econômica ou da relação entre as duas.
+
+**Resposta e devolutiva.** Observar justificativas e testar uma variação que separe leitura e conceito. A evidência complementar indica se o próximo passo deve trabalhar representação ou conceito.

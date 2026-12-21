@@ -29,6 +29,173 @@
       "plannedVideo": "Título: Invariantes para provar\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.",
+                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 1,
+                  "montes": [5],
+                  "alvo": [12],
+                  "jogadas": 4,
+                  "lacunas": [1, 1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Começando em 5, com +2 e −2, dá para chegar a 12?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que nunca chega a 12?",
+                    "itens": [
+                      "Porque 12 está longe de 5.",
+                      "5 é ímpar, e somar ou tirar 2 mantém ímpar; 12 é par.",
+                      "Porque testei e não deu."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 são os pares. A sobra é a peça sem par."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são todas as peças. Quantas ficam sem par?"
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "Olhe o desenho: uma peça ficou sem par."
+                        }
+                      ],
+                      "outro": "Se sobrassem 2, elas formariam mais um par."
+                    },
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Os 2 que entram formam um par novo: a sobra não muda."
+                        }
+                      ],
+                      "outro": "A jogada mexe só em pares: a sobra continua a de antes."
+                    }
+                  ],
+                  "explanation": "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "Longe não é impossível: 13 está mais longe e dá para chegar.",
+                      "Isso! A sobra é sempre 1: todo número do jogo é ímpar. 12 é par: não dá.",
+                      "Testes não bastam. Diga o que nunca muda."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 2,
+                  "montes": [3, 9],
+                  "alvo": [5, 8],
+                  "jogadas": 3,
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não dá?",
+                    "itens": [
+                      "Toda jogada conserva a soma 12, e 5 + 8 = 13.",
+                      "Tentei 5 jogadas e não cheguei.",
+                      "Porque 8 é par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
+                        }
+                      ],
+                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
+                    },
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                        }
+                      ],
+                      "outro": "Confira: some 5 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                      "Tentar não prova. A soma que nunca muda prova.",
+                      "Par não decide aqui. O que não muda é a soma."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-18-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 18-invariantes.roteiro.md, Parte 7."
     }
@@ -116,6 +283,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-18-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

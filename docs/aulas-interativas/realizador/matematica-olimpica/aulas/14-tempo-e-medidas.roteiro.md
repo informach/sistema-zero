@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Tratar 1h30 como 1,30 hora ou multiplicar medidas de área pelo mesmo fator usado para comprimentos. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Linha do tempo, relógios e régua deslocada; comparar previsão e duração sem impor velocidade de resposta.
+Um atendimento começa às 13h45 e acaba às 15h10. Quanto dura?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Use a passagem pelas 14h como um ponto intermediário.
+
+**Resposta e devolutiva.** 85 min. São 15 minutos até 14h e mais 70 até 15h10.
+
+### Aplique em outro caso
+
+Um mapa de escala 1:200 representa 6 cm. Qual é a distância real em metros?
+
+**Apoio.** Primeiro calcule em centímetros, depois mude de unidade.
+
+**Resposta e devolutiva.** 12 m. 6 × 200 = 1.200 cm, ou 12 m.

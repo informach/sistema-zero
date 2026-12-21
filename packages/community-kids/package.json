@@ -42,6 +42,7 @@
     "@vimeo/player": "^2.30.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "fflate": "0.8.3",
     "geist": "^1.6.1",
     "jose": "^6.1.0",
     "lucide-react": "^0.546.0",

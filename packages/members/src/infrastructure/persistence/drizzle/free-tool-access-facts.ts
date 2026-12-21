@@ -12,6 +12,7 @@ import type {
   FreeToolAccessFacts,
   FreeToolAccessReadWindow,
 } from '../../../domain/ports/free-tool-access-reader.port'
+import { adultFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import type { readActiveEntitlements } from './entitlement.repository'
 import { readParentControls } from './parent-controls.repository'
@@ -27,6 +28,8 @@ export async function readFreeToolAccessFactsOn(
   selection: FreeToolSelection,
   window: FreeToolAccessReadWindow,
   budget: () => Promise<void>,
+  // A prévia de uma reserva também recebe operation=reserve, mas roda em leitura.
+  phase: 'read' | 'commit',
   readEntitlements: (
     tx: Tx,
     userId: string,
@@ -65,13 +68,20 @@ export async function readFreeToolAccessFactsOn(
   let nextChangeAt = access?.nextChangeAt?.toISOString() ?? null
   let grantIds: readonly string[] = []
   const byProfile = context.requiresProfileAllocation && !commercialExempt
-  if (byProfile && context.identity.kind === 'learner_profile') {
+  // Na conta familiar, uma compra alocada também cobre a ferramenta sem
+  // matrícula antiga. Não estende a licença ao adulto nem a outro perfil.
+  const familyId =
+    !byProfile && !licenseOwned && selection.catalogAudience === 'kids'
+      ? context.financialOrigin.familyId
+      : null
+  if ((byProfile || familyId) && context.identity.kind === 'learner_profile') {
     const coverage = await readProfileLicenseEvidenceOn(
       tx,
       { profileId: context.identity.profileId, resource: selection.resource, action: 'start' },
       () => window.assertCurrent(),
       budget,
-      selection.operation === 'reserve',
+      phase === 'commit',
+      familyId ?? undefined,
     )
     if (coverage.state === 'unavailable') throw new FreeToolAccessUnavailableError()
     licenseOwned = coverage.state === 'covered'
@@ -79,6 +89,32 @@ export async function readFreeToolAccessFactsOn(
       grantIds = coverage.sourceGrantIds
       nextChangeAt =
         coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString()
+    }
+  }
+  let familyUntil: number | null = null
+  if (
+    !licenseOwned &&
+    selection.catalogAudience === 'adult' &&
+    context.identity.kind === 'adult_account' &&
+    context.adultFamilyIds.length
+  ) {
+    await budget()
+    familyUntil = await adultFamilyPackageUntilOn(
+      tx,
+      context.adultFamilyIds,
+      new Date(window.assertCurrent()).toISOString(),
+      phase === 'commit',
+    )
+    context.assertCurrent()
+    if (familyUntil !== null && familyUntil > window.assertCurrent()) {
+      licenseOwned = true
+      nextChangeAt = new Date(
+        Math.min(
+          familyUntil,
+          Date.parse(context.validUntil),
+          nextChangeAt ? Date.parse(nextChangeAt) : Infinity,
+        ),
+      ).toISOString()
     }
   }
   let dailyLimitReached = false
@@ -124,11 +160,15 @@ export async function readFreeToolAccessFactsOn(
           },
     observationHash: sha256Hex(
       canonicalJson({
-        source: byProfile ? 'free-tool-profile-allocation-v1' : 'free-tool-v1-observation',
-        ...(byProfile ? { grantIds } : {}),
+        source:
+          byProfile || grantIds.length
+            ? 'free-tool-profile-allocation-v1'
+            : 'free-tool-v1-observation',
+        ...(byProfile || grantIds.length ? { grantIds } : {}),
         frameHash: context.sourceFrameSha256,
         selection,
         payer,
+        ...(familyUntil === null ? {} : { familyUntil, families: context.adultFamilyIds }),
         access: access?.access ?? null,
         licenses: observed.map((entry) => ({
           id: entry.id,

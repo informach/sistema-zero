@@ -23,7 +23,13 @@ afterEach(() => {
 const PEDIDO = '7a1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const PERFIL = '3c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const CAPA = 'data:image/png;base64,iVBORw0KGgo='
-type Call = { path: string; method?: string; body?: unknown; query?: unknown }
+type Call = {
+  path: string
+  method?: string
+  body?: unknown
+  query?: unknown
+  headers?: Readonly<Record<string, string>>
+}
 
 function publicacao(opts: { faixa: string | null; aprovado: string | null; liberacao?: number }) {
   const objects = new Map<string, Uint8Array>()
@@ -328,8 +334,30 @@ describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
     expect(f.calls.map((call) => call.path)).toEqual([
       `/members/parents/children/${PERFIL}/mural-pedidos`,
     ])
+    expect(f.calls[0]?.headers?.['x-family-view-version']).toBe('2')
     const outro = familia({ status: 200, body: { ...body, profileId: PEDIDO } })
     expect((await outro.ler()).status).toBe(503)
+  })
+
+  test('a lista com o apelido público e o projeto de cada pedido passa inteira', async () => {
+    const body = {
+      profileId: PERFIL,
+      apelidoPublico: 'Estrela Rosa',
+      pedidos: [
+        {
+          id: PEDIDO,
+          projetoId: 'gato-na-praia',
+          titulo: 'Gato na praia',
+          descricao: null,
+          capa: CAPA,
+          criadoEm: '2026-12-11T15:00:00.000Z',
+        },
+      ],
+    }
+    const f = familia({ status: 200, body })
+    const response = await f.ler()
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual(body)
   })
 
   test('aprovar e recusar com recado chegam ao Members; a resposta confere', async () => {
@@ -341,6 +369,13 @@ describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
       method: 'POST',
       body: { decisao: 'aprovar' },
     })
+    const comRecado = familia({ status: 200, body: { id: PEDIDO, estado: 'aprovado' } })
+    expect((await comRecado.decidir({ decisao: 'aprovar', recado: ' Adorei! ' })).status).toBe(200)
+    expect(comRecado.calls[0]?.body).toEqual({ decisao: 'aprovar', recado: 'Adorei!' })
+    // Recado nulo no aprovar vai sem o campo (o Members de antes recusa `recado` no aprovar).
+    const nulo = familia({ status: 200, body: { id: PEDIDO, estado: 'aprovado' } })
+    expect((await nulo.decidir({ decisao: 'aprovar', recado: null })).status).toBe(200)
+    expect(nulo.calls[0]?.body).toEqual({ decisao: 'aprovar' })
     const recusar = familia({ status: 200, body: { id: PEDIDO, estado: 'recusado' } })
     expect((await recusar.decidir({ decisao: 'recusar', recado: 'Agora não.' })).status).toBe(200)
     expect(recusar.calls[0]?.body).toEqual({ decisao: 'recusar', recado: 'Agora não.' })
@@ -362,7 +397,8 @@ describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
       ).status,
     ).toBe(403)
     expect((await f.decidir({ decisao: 'talvez' })).status).toBe(400)
-    expect((await f.decidir({ decisao: 'aprovar', recado: 'oi' })).status).toBe(400)
+    expect((await f.decidir({ decisao: 'aprovar', recado: 'x'.repeat(141) })).status).toBe(400)
+    expect((await f.decidir({ decisao: 'aprovar', recado: 'oi', outro: 1 })).status).toBe(400)
     expect(f.calls).toEqual([])
   })
 })

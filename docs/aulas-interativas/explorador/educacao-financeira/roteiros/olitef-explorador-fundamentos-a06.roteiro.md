@@ -1,6 +1,6 @@
 # Compromissos e preços
 
-Fonte de produção. A aula do aluno acontece em vídeo.
+Fonte de produção. Depois dos dois vídeos, a criança participa da seção Faça você.
 
 ## Parte 1. Uma parcela faz parte de um compromisso
 
@@ -8,16 +8,16 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p01`
 
-**Na tela:** No "A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Vamos somar o compromisso", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Uma bicicleta de brinquedo custa seis fichas hoje", manter seis à vista e abrir três espaços no calendário. Colocar o primeiro grupo de três. No "Vamos juntar as parcelas", mostrar o total acumulado e destacar a diferença entre seis e nove. Assinalar as datas futuras. No "Veja como ficou cada parcela neste combinado", separar cada trio em duas fichas de amortização e uma de juros. Baixar o saldo devedor de seis para quatro, dois e zero.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] A personagem pode pagar seis fichas hoje ou combinar três pagamentos de três. Vamos colocar três grupos de três na mesa: são nove fichas ao todo. Cada pagamento é menor que seis, mas o conjunto custa mais.
+[curious] Uma bicicleta de brinquedo custa seis fichas hoje. A loja também aceita três pagamentos de três fichas. Três parece pouco. Mas quantas fichas vão sair até o fim?
 
-[engaging, conversational voice] O combinado para depois continua existindo mesmo quando a pessoa já levou o objeto. Por isso a gente pergunta quanto vai pagar no total e o que ficará comprometido. Nas nossas histórias, os compromissos são de faz de conta. Crianças podem conhecer o assunto sem assumir dívidas ou responsabilidades dos adultos.
+[engaging, conversational voice] Vamos juntar as parcelas. Três, seis, nove. Nesse exemplo, o prazo custa três fichas a mais. Mesmo levando o brinquedo hoje, ainda há pagamentos pela frente.
 
-[engaging, conversational voice] Vamos somar o compromisso. O item custa seis fichas hoje. A outra proposta são três pagamentos de três. Três mais três mais três são nove. A parcela é menor que seis, mas o total é maior. Os grupos ficam à vista para comparar sem precisar memorizar todos os números.
+[engaging, conversational voice] Veja como ficou cada parcela neste combinado. Duas fichas diminuem a dívida original. Essa parte se chama amortização. A outra ficha paga juros. Junte as partes que diminuem a dívida. Elas devolvem as seis fichas iniciais.
 ```
 
 ## Parte 2. O mesmo dinheiro compra a mesma coisa?
@@ -26,14 +26,14 @@ Fonte de produção. A aula do aluno acontece em vídeo.
 
 **Clipe:** `olitef-explorador-fundamentos-a06-p02`
 
-**Na tela:** No "Ontem, dez fichas compravam cinco itens de duas fichas", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Quando muitos preços aumentam numa economia, usamos a palavra inflação", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez]. No "Olhe o dinheiro e os preços", destacar somente os objetos, dados e a relação deste trecho [na edição: uma representação por vez].
+**Na tela:** No "Lia levou dez fichas para comprar maçãs", reunir cinco pares de fichas e associar uma maçã a cada par. No "Hoje cada maçã custa cinco fichas", voltar às dez e reagrupar em cinco e cinco. Comparar as duas cestas lado a lado. No "Uma fruta sozinha conta a história de todos os preços? Para medir a inflação, acompanhamos muitos produtos e serviços ao longo do tempo", ampliar a cena para uma cesta variada idêntica em duas datas. Mostrar a diferença de dez. Evitar sugerir que todos os itens aumentaram igualmente.
 
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Ontem, dez fichas compravam cinco itens de duas fichas. Na nova etiqueta, cada item custa cinco fichas. As mesmas dez agora compram dois. O número de fichas não mudou, mas a quantidade que conseguimos comprar mudou.
+[curious] Lia levou dez fichas para comprar maçãs. Antes, cada maçã custava duas. Faça pares de fichas e veja quantas maçãs cabem na cesta. Couberam cinco.
 
-[engaging, conversational voice] Quando muitos preços aumentam numa economia, usamos a palavra inflação. Nem tudo aumenta igual. Para aprender, vamos olhar as etiquetas da mesma cesta em dois momentos. Podemos comparar usando objetos e apontar em qual situação o mesmo dinheiro compra mais. Não precisamos começar calculando porcentagens.
+[engaging, conversational voice] Hoje cada maçã custa cinco fichas. Com as mesmas dez, Lia só consegue levar duas. O dinheiro compra menos maçãs. Dizemos que perdeu poder de compra para esse produto.
 
-[engaging, conversational voice] Olhe o dinheiro e os preços. Compare duas imagens da mesma cesta: antes ela custava cem reais, depois cento e dez. Um saldo de cem compra uma cesta antes e menos de uma depois. Um saldo de cento e dez compra uma cesta depois. O exemplo compara poder de compra, não só o número de reais.
+[engaging, conversational voice] Uma fruta sozinha conta a história de todos os preços? Para medir a inflação, acompanhamos muitos produtos e serviços ao longo do tempo. Imagine que a mesma cesta passou de cem para cento e dez reais. Quanto falta para quem levou cem?
 ```

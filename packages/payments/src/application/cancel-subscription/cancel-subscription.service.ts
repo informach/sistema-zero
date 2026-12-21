@@ -1,3 +1,4 @@
+import type { FamilySubscriptionReadRepository } from '../../domain/family-billing/family-billing'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
@@ -49,6 +50,8 @@ export class CancelSubscriptionService {
     private readonly clock: () => Date = () => new Date(),
     private readonly reclaimAfterMs = 120_000,
     private readonly recovery?: RecoveryCancellationAuthority,
+    /** Leitura escopada pela família do Auth — exigida SÓ pelo `executeForFamily` (lote 6). */
+    private readonly familyRead?: Pick<FamilySubscriptionReadRepository, 'findByFamilyAndId'>,
   ) {}
 
   /**
@@ -185,6 +188,26 @@ export class CancelSubscriptionService {
     const scoped = await this.myRead.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
     await this.cancel(scoped, { origin: 'CUSTOMER', actorId })
+    const fresh = await this.subscriptions.findById(scoped.id)
+    if (!fresh) throw new SubscriptionNotFoundError(scoped.id)
+    return toMySubscriptionView(fresh)
+  }
+
+  /**
+   * Cancelamento da renovação pela família (Mesa da família, lote 6): qualquer adulto atual da
+   * família, com a família vinda do Auth. Carrega só a assinatura do pedido familiar DESTA família
+   * (outra família ou assinatura comum = 404). O registro guarda o ator real (a conta do adulto)
+   * com a mesma origem `CUSTOMER` do cancelamento pela conta: o acesso segue até o fim pago.
+   */
+  async executeForFamily(
+    familyId: string,
+    id: string,
+    actorAccountId: string,
+  ): Promise<MySubscriptionView> {
+    if (!this.familyRead) throw new Error('executeForFamily exige a leitura da família')
+    const scoped = await this.familyRead.findByFamilyAndId(familyId, id)
+    if (!scoped) throw new SubscriptionNotFoundError(id)
+    await this.cancel(scoped, { origin: 'CUSTOMER', actorId: actorAccountId })
     const fresh = await this.subscriptions.findById(scoped.id)
     if (!fresh) throw new SubscriptionNotFoundError(scoped.id)
     return toMySubscriptionView(fresh)

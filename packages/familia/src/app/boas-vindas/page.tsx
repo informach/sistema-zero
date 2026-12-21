@@ -1,9 +1,9 @@
-import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { redirect } from 'next/navigation'
 import { loginHref, safeLoginNext } from '@/lib/login-next'
 import { isOwnAdultAccountSession } from '@/server/own-account'
 import { readPublicIdentityReadonly } from '@/server/public-identity'
 import { getSession } from '@/server/session'
+import { BoasVindasTopo } from './boas-vindas-topo'
 import { WelcomeClient } from './welcome-client'
 
 export const dynamic = 'force-dynamic'
@@ -30,18 +30,20 @@ export default async function BoasVindasPage({
   if (!isOwnAdultAccountSession(session)) redirect(next ?? '/')
   const identity = await readPublicIdentityReadonly()
   if (next && (identity === null || identity.nickname !== null)) redirect(next)
+  // Mesa da família, lote 7 (prancha `BoasVindas`): a barra marinha com a logo e o lembrete de que
+  // tudo muda depois; o formulário mora no `WelcomeClient`.
   return (
-    <main className="min-h-screen bg-background">
-      <header className="sz-page flex items-center justify-between gap-4 py-6">
-        <SystemLogo system="familia" surface="claro" priority className="w-[10rem] sm:w-[12rem]" />
-      </header>
-      <WelcomeClient
-        viewerId={session.id}
-        firstName={session.firstName}
-        lastName={session.lastName}
-        identity={identity}
-        returnTo={next}
-      />
-    </main>
+    <div className="min-h-screen bg-background">
+      <BoasVindasTopo />
+      <main>
+        <WelcomeClient
+          viewerId={session.id}
+          firstName={session.firstName}
+          lastName={session.lastName}
+          identity={identity}
+          returnTo={next}
+        />
+      </main>
+    </div>
   )
 }

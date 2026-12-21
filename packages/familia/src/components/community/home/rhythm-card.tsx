@@ -3,6 +3,7 @@
 import { Flame, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { adultBadgeInfo } from '@/lib/adult-badges'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { useAdultGamification } from '../gamification-provider'
 
 /**
@@ -45,18 +46,23 @@ export function RhythmCard() {
         <span className="text-[0.85rem] text-muted-foreground">
           Sequência em pausa: suas férias estão ativas.
         </span>
-      ) : null}
+      ) : (
+        // Realizador (12/12/2026; guia: não exigir disponibilidade diária).
+        <span className="text-[0.85rem] text-muted-foreground">
+          Estudar 2 dias por semana já conta. Semana corrida? Programe uma pausa em Seu percurso.
+        </span>
+      )}
       {lastBadgeTitle ? (
         <span className="text-[0.85rem] text-muted-foreground">
           Última conquista: {lastBadgeTitle}
         </span>
       ) : null}
       <Link
-        href="/progresso"
+        href={FAMILIA_ROUTES.percurso}
         prefetch={false}
         className="sz-link -my-1.5 inline-flex min-h-[2.4rem] items-center self-start"
       >
-        Ver o seu progresso
+        Ver o seu percurso
       </Link>
     </article>
   )

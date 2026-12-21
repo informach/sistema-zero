@@ -473,6 +473,16 @@
   min-width: var(--pin-hit);
   min-height: var(--pin-hit);
 }
+/* A moldura do Família (17/12/2026, `EditorFrame.tsx`): na barra branca e no rodapé os comandos
+   medem 44px no mouse e no toque (a régua do Família). O zoom ganha o fio, porque o rodapé é
+   branco como ele. */
+[data-pinta-theme] :is(.sz-ed-bar, .sz-ed-foot) :is(.pin-icon-btn, .pin-bar-btn) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+[data-pinta-theme] .sz-ed-foot .pin-zoom {
+  border: 1px solid var(--color-pin-border);
+}
 /* O quieto de fundo claro (as ferramentas da caixa, as ações dos quadros, os botões da prévia). */
 [data-pinta-theme] .pin-icon-btn--quiet:not(.pin-tool-active) {
   background-color: var(--pin-stage);
@@ -925,12 +935,12 @@
  * - Campos de número sem as setinhas do navegador.
  */
 [data-band] [data-pinta-theme] {
-  --pin-hit: var(--fx-toque);
-  --pin-raio-btn: calc(var(--fx-raio) * 0.75);
-  --pin-contorno-btn: max(var(--fx-contorno), 1.5px);
+  --pin-hit: var(--fx-toque, 2.5rem);
+  --pin-raio-btn: calc(var(--fx-raio, 0.625rem) * 0.75);
+  --pin-contorno-btn: max(var(--fx-contorno, 1px), 1.5px);
 }
 [data-band] [data-pinta-theme] .pin-bar {
-  min-height: calc(var(--fx-toque) + 1.25rem);
+  min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
 }
 [data-band] [data-pinta-theme] .pin-bar-name__text {
   font-size: calc(var(--fx-letra, 1rem) + 0.1875rem);
@@ -950,8 +960,8 @@
   :is(.pin-bar-btn:not(.pin-bar-btn--primary), .pin-icon-btn:not(.pin-tool-active)),
 [data-band] [data-pinta-theme] .pin-band .pin-bar-btn--primary,
 [data-band] [data-pinta-theme] .pin-zoom .pin-icon-btn {
-  min-width: var(--fx-toque);
-  min-height: var(--fx-toque);
+  min-width: var(--fx-toque, 2.5rem);
+  min-height: var(--fx-toque, 2.5rem);
   border: 0;
   border-radius: var(--pin-raio-btn);
   background: var(--color-pin-surface);
@@ -960,9 +970,9 @@
   font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
 }
 [data-band] [data-pinta-theme] .pin-bar .pin-bar-btn--primary {
-  min-height: var(--fx-toque);
+  min-height: var(--fx-toque, 2.5rem);
   border-radius: var(--pin-raio-btn);
-  box-shadow: 0 var(--fx-relevo) 0
+  box-shadow: 0 var(--fx-relevo, 0px) 0
     var(--sz-tool-cta-degrau, color-mix(in oklab, var(--pin-cta) 60%, black));
   font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
 }
@@ -1056,4 +1066,4900 @@
 [data-pinta-theme] .pin-fundo .sz-escolha__opcao:focus-visible {
   outline: 2px solid var(--color-pin-accent);
   outline-offset: 2px;
+}
+
+/* ── A coluna de cores da Faísca (C8, 14/12/2026, só layout) ─────────────────────────────────
+   O desenho da imagem dela: os quadradinhos de cor GRANDES numa grade de 5 que enche a coluna,
+   o "Mais opções" com a seta à direita e a divisória embaixo, e dentro dele a "Aparência" como
+   título grande, o "Degradê" numa pílula branca de largura inteira e cada controle com o rótulo
+   em negrito em cima do deslizador de largura inteira. A coluna (`.pin-col--faisca`, w-80) só
+   existe na Faísca (`VectorRightColumn`): as outras faixas e a fileira do celular não mudam. */
+[data-pinta-theme] .pin-col--faisca :is(.pin-section, [data-pin-stack]) {
+  width: 100%;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-right-column] > .pin-section:first-child {
+  border-bottom: 0;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] {
+  justify-items: stretch;
+  gap: 0.5rem;
+  max-height: none;
+  padding: 0.75rem 0.25rem 0.5rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch--none > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-pin-text) 14%, transparent),
+    0 0 0 3px var(--color-pin-surface),
+    0 0 0 5px var(--color-pin-accent);
+}
+
+/* "Mais opções": a linha com a seta à direita e a divisória embaixo. */
+[data-pinta-theme] .pin-mais-opcoes__resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--color-pin-border);
+  color: var(--color-pin-text);
+  font-weight: 700;
+  font-size: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-mais-opcoes__resumo::-webkit-details-marker {
+  display: none;
+}
+[data-pinta-theme] .pin-mais-opcoes__resumo:focus-visible {
+  outline: 2px solid var(--color-pin-accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-mais-opcoes__seta {
+  color: var(--color-pin-muted);
+  transition: rotate 0.15s ease;
+}
+[data-pinta-theme] .pin-mais-opcoes[open] .pin-mais-opcoes__seta {
+  rotate: 180deg;
+}
+
+/* Dentro dele as seções perdem a faixa cinza: o nome vira título e o corpo encosta na margem. */
+[data-pinta-theme] .pin-mais-opcoes .pin-section {
+  border-bottom: 0;
+  background: transparent;
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-head {
+  min-height: 0;
+  padding: 1rem 0 0.25rem;
+  border-bottom: 0;
+  background: transparent;
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-head + div {
+  padding-inline: 0;
+}
+/* O nome da seção (Camadas, Aparência): o título grande da imagem. */
+[data-pinta-theme] .pin-mais-opcoes :is(.pin-section-title, .pin-section-title > span) {
+  overflow: visible;
+  font-family: var(--font-display, "Baloo 2", ui-rounded, system-ui, sans-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-caps: normal;
+  color: var(--color-pin-text);
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-title {
+  padding-inline: 0;
+}
+/* As sub-seções da Aparência (Pontas, Lados, Cantos, Fonte…): o mesmo rótulo em negrito dos
+   controles de cima, não outro título. */
+[data-pinta-theme]
+  .pin-mais-opcoes
+  [data-pin-stack]
+  > .pin-section
+  + .pin-section
+  :is(.pin-section-title, .pin-section-title > span) {
+  font-family: inherit;
+  font-size: 1rem;
+}
+[data-pinta-theme]
+  .pin-mais-opcoes
+  [data-pin-stack]
+  > .pin-section
+  + .pin-section
+  .pin-section-head {
+  padding-top: 0.75rem;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] label,
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] legend {
+  color: var(--color-pin-text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] label {
+  margin-top: 0.75rem;
+}
+/* O "Degradê": a pílula branca de largura inteira, com a bolinha do degradê. */
+[data-pinta-theme] .pin-mais-opcoes [data-pin-gradient] {
+  min-height: 3rem;
+  border-radius: 9999px;
+  background: var(--color-pin-surface);
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-gradient] > span[aria-hidden="true"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 9999px;
+}
+
+/* ── O PINTA DA FAÍSCA (16/12/2026, prancha 2 do canvas aprovado) ─────────────────────────────
+   `FaiscaVectorEditor` (`components/editor/faisca/`). As medidas são as do canvas a 1280 x 800:
+   barra de 96 px branca com o fio de 2 px; botões de 68 px (raio 22, fio de 2 px e degrau de
+   5 px); trilho de 132 px com seis instrumentos de 108 x 100 e ladrilho de 52; a carta de opções
+   numa faixa de 118 px acima da folha; coluna de 300 px com as 12 cores de 68 px e o Zappy. Os
+   tokens da faixa (`--fx-toque`, `--fx-raio`, `--fx-relevo`) mandam quando o host os põe no
+   <html>; fora dele (aula, playground) valem os números do canvas. */
+[data-pinta-theme] .pin-faisca {
+  --pfx-toque: var(--fx-toque, 4.25rem);
+  --pfx-raio: var(--fx-raio, 1.375rem);
+  --pfx-relevo: var(--fx-relevo, 5px);
+  --pfx-linha: #d6deea;
+  --pfx-degrau: #b9c6d9;
+  --pfx-tinta: #0f1a33;
+  --pfx-fundo: #e9eef6;
+  --pfx-botao: 0 0 0 2px var(--pfx-linha), 0 var(--pfx-relevo) 0 2px var(--pfx-degrau);
+  --pfx-escolhido: 0 0 0 3px #6d3bf5, 0 var(--pfx-relevo) 0 3px #4a1fc4;
+  background: var(--pfx-fundo);
+  color: var(--pfx-tinta);
+  font-family: Nunito, var(--font-sans, system-ui), sans-serif;
+}
+[data-pinta-theme] .pin-faisca button {
+  font-family: inherit;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-faisca button:focus-visible,
+[data-pinta-theme] .pin-faisca a:focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 4px;
+}
+[data-pinta-theme] .pin-faisca button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* O botão de 68 px (o `.ib` do canvas). */
+[data-pinta-theme] .pin-faisca-ib {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: var(--pfx-botao);
+  text-decoration: none;
+}
+[data-pinta-theme] .pin-faisca-ib[aria-pressed="true"] {
+  box-shadow: var(--pfx-escolhido);
+}
+
+/* A barra de cima. */
+[data-pinta-theme] .pin-faisca-barra {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  padding: 0 1.5rem;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-miniatura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+  line-height: 0;
+}
+[data-pinta-theme] .pin-faisca-miniatura > span {
+  flex: none;
+}
+[data-pinta-theme] .pin-faisca-nome {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-faisca-nome__texto {
+  overflow: hidden;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-faisca-selo {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-faisca-selo--ok {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-faisca-selo--calmo {
+  background: var(--pfx-fundo);
+  color: #46536e;
+}
+[data-pinta-theme] .pin-faisca-selo--erro {
+  background: #fde4e1;
+  color: #a3261d;
+}
+[data-pinta-theme] .pin-faisca-espaco {
+  flex: 1;
+}
+[data-pinta-theme] .pin-faisca-divisoria {
+  flex: none;
+  width: 2px;
+  height: 3.25rem;
+  margin: 0 0.25rem;
+  background: var(--pfx-linha);
+}
+/* O "Apoios" (o `ApoiosMenu` da ui, variante ferramenta) no tamanho dos botões da barra. */
+[data-pinta-theme] .pin-faisca-apoios > button {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-apoios > button > svg {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+[data-pinta-theme] .pin-faisca-ajuda,
+[data-pinta-theme] .pin-faisca-pronto {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--pfx-toque);
+  border: 0;
+  border-radius: var(--pfx-raio);
+  font-weight: 900;
+  text-decoration: none;
+}
+[data-pinta-theme] .pin-faisca-ajuda {
+  padding: 0 1.5rem;
+  background: #ffc02e;
+  color: var(--pfx-tinta);
+  font-size: 1.375rem;
+  box-shadow: 0 6px 0 #b98100;
+}
+[data-pinta-theme] .pin-faisca-pronto {
+  padding: 0 1.75rem;
+  background: #0b7a54;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 0 #005639;
+}
+
+/* A linha de baixo: trilho, centro e coluna. */
+[data-pinta-theme] .pin-faisca-linha {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-faisca-trilho {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  width: 8.25rem;
+  padding: 1rem 0;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-inst {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 6.75rem;
+  min-height: 6.25rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-inst[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: var(--pfx-escolhido);
+}
+[data-pinta-theme] .pin-faisca-lad {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+}
+[data-pinta-theme] .pin-faisca-centro {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: var(--pfx-centro-y, 1.25rem) var(--pfx-centro-x, 1.5rem);
+  position: relative;
+}
+/* A carta FLUTUA por cima da folha (pedido dela, 17/12/2026: mais área de desenho). Fora do fluxo,
+   a folha ocupa o centro inteiro e não pula ao trocar de instrumento. A faixa não pega toque: só
+   a carta (a folha embaixo dos lados vazios continua desenhável). */
+[data-pinta-theme] .pin-faisca-opcoes {
+  position: absolute;
+  z-index: 5;
+  top: var(--pfx-centro-y, 1.25rem);
+  right: var(--pfx-centro-x, 1.5rem);
+  left: var(--pfx-centro-x, 1.5rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+[data-pinta-theme] .pin-faisca-opcoes > * {
+  pointer-events: auto;
+}
+/* As cartas e a grade de cores são `<fieldset>` (o grupo com nome): sem a moldura do navegador. */
+[data-pinta-theme] :is(.pin-faisca-carta, .pin-faisca-cores) {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-faisca-cores {
+  padding: 0;
+}
+[data-pinta-theme] .pin-faisca-carta {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow:
+    var(--pfx-botao),
+    0 10px 24px rgb(15 26 51 / 0.16);
+}
+[data-pinta-theme] .pin-faisca-carta--mexer {
+  padding: 0.75rem 1.125rem 0.625rem;
+}
+[data-pinta-theme] .pin-faisca-ponto {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.25);
+}
+[data-pinta-theme] .pin-faisca-ctx {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 1rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-ctx--tirar,
+[data-pinta-theme] .pin-faisca-ctx--tirar .pin-faisca-ib {
+  color: #cf3f36;
+}
+/* O palco da Faísca: sem o fundo próprio (o da tela) e a folha com os cantos do canvas. */
+[data-pinta-theme] .pin-faisca .pin-stage {
+  background: transparent;
+}
+[data-pinta-theme] .pin-faisca .pin-paper {
+  overflow: hidden;
+  border-radius: 1.375rem;
+  line-height: 0;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 10px 30px rgb(15 26 51 / 0.1);
+}
+
+/* A coluna da direita: as cores e o Zappy. */
+[data-pinta-theme] .pin-faisca-lado {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  width: 18.75rem;
+  padding: 1.375rem;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-cores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  justify-items: center;
+}
+[data-pinta-theme] .pin-faisca-cor {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-faisca-cor[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 8px var(--pfx-tinta);
+}
+[data-pinta-theme] .pin-faisca-zappy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: auto;
+}
+[data-pinta-theme] .pin-faisca-zappy > img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-faisca-balao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 0.75rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+  border-radius: 1.625rem;
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-balao::before {
+  position: absolute;
+  top: -12px;
+  left: 40px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  box-shadow: -2px -2px 0 0 var(--pfx-linha);
+  content: "";
+  transform: rotate(45deg);
+}
+[data-pinta-theme] .pin-faisca-balao > p {
+  position: relative;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+[data-pinta-theme] .pin-faisca-ouvir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b5cf3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+
+/* A festa do "Pronto!" (a janela do Pinta, com a criação grande e o Zappy). */
+[data-pinta-theme] .pin-faisca-festa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #0f1a33;
+  font-family: Nunito, var(--font-sans, system-ui), sans-serif;
+}
+[data-pinta-theme] .pin-faisca-festa__obra {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.375rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px #d6deea;
+  line-height: 0;
+}
+/* A imagem inteira e as ações do Pronto cabem juntas mesmo em paisagem. */
+[data-pinta-theme] .pin-faisca-festa__obra > svg,
+[data-pinta-theme] .pin-faisca-festa__obra.pin-pixel-festa {
+  max-height: clamp(8rem, 100dvh - 26rem, 38rem);
+}
+[data-pinta-theme] .pin-faisca-zappy--festa {
+  flex-direction: row;
+  align-items: flex-start;
+  margin-top: 0;
+}
+[data-pinta-theme] .pin-faisca-zappy--festa .pin-faisca-balao {
+  flex: 1;
+  align-self: auto;
+}
+[data-pinta-theme] .pin-faisca-zappy--festa .pin-faisca-balao::before {
+  top: 30px;
+  left: -12px;
+  box-shadow: -2px 2px 0 0 #d6deea;
+}
+[data-pinta-theme] .pin-faisca-festa__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+[data-pinta-theme] .pin-faisca-botao {
+  min-height: var(--fx-toque, 4.25rem);
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--fx-raio, 1.375rem);
+  background: #fff;
+  color: #0f1a33;
+  font-size: 1.375rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px #d6deea,
+    0 var(--fx-relevo, 5px) 0 2px #b9c6d9;
+}
+[data-pinta-theme] .pin-faisca-botao--verde {
+  background: #0b7a54;
+  color: #fff;
+  box-shadow: 0 6px 0 #005639;
+}
+
+/* Telas menores que o tablet deitado: a coluna encolhe; no celular, as três partes empilham. */
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-faisca-lado {
+    width: 14rem;
+    padding: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca-cor {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  [data-pinta-theme] .pin-faisca-opcoes {
+    overflow-x: auto;
+  }
+}
+@media (max-width: 47.99rem) {
+  [data-pinta-theme] .pin-faisca-barra {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  [data-pinta-theme] .pin-faisca-linha {
+    flex-direction: column;
+  }
+  [data-pinta-theme] .pin-faisca-trilho {
+    flex-direction: row;
+    width: auto;
+    padding: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  [data-pinta-theme] .pin-faisca-lado {
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  [data-pinta-theme] .pin-faisca-cores {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  /* Empilhado, a carta volta ao fluxo acima da folha: por cima ela cobriria a folha pequena. */
+  [data-pinta-theme] .pin-faisca-opcoes {
+    position: static;
+    flex: none;
+    pointer-events: auto;
+  }
+}
+
+/* O "Desenhar" da galeria da Faísca pergunta antes (17/12/2026): duas figuras grandes, com a
+   palavra embaixo, e o Ouvir da pergunta. */
+[data-pinta-theme] .pin-faisca-desenhar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcoes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao {
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-pin-border);
+  border-radius: 1.375rem;
+  background: var(--color-pin-surface);
+  box-shadow: 0 5px 0 var(--color-pin-border);
+  color: var(--color-pin-text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao > svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--color-pin-accent);
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao:hover {
+  border-color: var(--color-pin-accent);
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--color-pin-border);
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao:focus-visible {
+  outline: 3px solid var(--color-pin-accent);
+  outline-offset: 3px;
+}
+[data-pinta-theme] .pin-faisca-desenhar__opcao:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ── O PINTA DO EXPLORADOR (17/12/2026, prancha 2 do canvas do Explorador) ──────────────────────
+   O mesmo `FaiscaVectorEditor` com `band="explorador"` e este modificador. A régua do canvas a
+   1280 x 800: barra de 84 px; botões de 58 (raio 18, degrau de 5); trilho de 120 com
+   instrumentos de 96 x 78 e ladrilho de 40; a carta numa faixa de 100 px; coluna de 280 com as
+   12 cores de 58, as Partes e o Zappy compacto; a faixa dos Quadros embaixo da folha. Os tokens
+   da faixa (`--fx-toque`, `--fx-raio`, `--fx-relevo`, postos pelo host no <html> com
+   `data-band="explorador"`) mandam; fora dele valem os números do canvas. */
+[data-pinta-theme] .pin-faisca--explorador {
+  --pfx-toque: var(--fx-toque, 3.625rem);
+  --pfx-raio: var(--fx-raio, 1.125rem);
+  --pfx-relevo: var(--fx-relevo, 5px);
+  --pfx-rotulo: #46536e;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-barra {
+  gap: 0.875rem;
+  min-height: 5.25rem;
+  padding: 0 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-miniatura {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome__texto {
+  font-size: 1.375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-selo {
+  padding: 2px 10px;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ib > svg {
+  max-width: 1.75rem;
+  max-height: 1.75rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-divisoria {
+  height: 2.75rem;
+  margin: 0 0.125rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ajuda {
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  font-size: 1.1875rem;
+  box-shadow: 0 var(--pfx-relevo) 0 #b98100;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-pronto {
+  gap: 0.5rem;
+  padding: 0 1.375rem;
+  font-size: 1.25rem;
+  box-shadow: 0 var(--pfx-relevo) 0 #005639;
+}
+[data-pinta-theme] .pin-faisca--explorador :is(.pin-faisca-ajuda, .pin-faisca-pronto) > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* O trilho de 120 px. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-trilho {
+  gap: 0.5625rem;
+  width: 7.5rem;
+  padding: 0.875rem 0;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-inst {
+  gap: 0.25rem;
+  width: 6rem;
+  min-height: 4.875rem;
+  border-radius: 1.25rem;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lad {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8125rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lad > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* O centro: a carta (faixa de 100 px), a folha e os Quadros. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-centro {
+  --pfx-centro-y: 0.875rem;
+  --pfx-centro-x: 1.25rem;
+  gap: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta {
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta--mexer {
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem 0.375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta .pin-faisca-divisoria {
+  height: 2.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ctx {
+  gap: 0.3125rem;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ctx .pin-faisca-ib > svg {
+  max-width: 1.875rem;
+  max-height: 1.875rem;
+}
+/* O rótulo das seções (Grossura, Cores, Partes): pequeno, em caixa alta. */
+[data-pinta-theme] .pin-faisca-rotulo {
+  margin: 0;
+  padding: 0;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-paper {
+  border-radius: 1.125rem;
+}
+/* A folha: o palco e, por cima, o "Ver mexer" tocando. */
+[data-pinta-theme] .pin-faisca-folha {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+[data-pinta-theme] .pin-faisca-tocador {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: var(--pfx-fundo);
+}
+[data-pinta-theme] .pin-faisca-tocador__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 10px 30px rgb(15 26 51 / 0.1);
+}
+
+/* A faixa dos Quadros (só no personagem). */
+[data-pinta-theme] .pin-faisca-quadros:has([data-poses]) {
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-faisca-quadros .pin-faisca-quadro[data-poses] {
+  display: flex;
+  width: auto;
+  padding: 0 0.75rem;
+  gap: 0.375rem;
+  font: inherit;
+  font-weight: 800;
+  color: #174da4;
+  line-height: 1.15;
+}
+[data-pinta-theme] .pin-faisca-quadros {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  overflow-x: auto;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-quadros__titulo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 3.625rem;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-quadros__titulo > svg {
+  color: #6d3bf5;
+}
+[data-pinta-theme] .pin-faisca-quadro {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5.5rem;
+  height: 3.4375rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  line-height: 0;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-quadro[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px #6d3bf5,
+    0 4px 0 3px #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca-quadro__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-pinta-theme] .pin-faisca-quadro__numero {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.25rem;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-quadro--novo {
+  border: 3px dashed var(--pfx-degrau);
+  background: transparent;
+  color: var(--pfx-rotulo, #46536e);
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-faisca-seda {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-seda[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca-mexer {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--pfx-toque);
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #1b5cf3;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 900;
+  box-shadow: 0 var(--pfx-relevo) 0 #1343b8;
+}
+
+/* A coluna de 280: as cores, as Partes e o Zappy compacto. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+  gap: 0.875rem;
+  width: 17.5rem;
+  padding: 1.125rem 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-cores > legend {
+  margin-bottom: 0.5rem;
+}
+[data-pinta-theme] .pin-faisca-partes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-faisca-partes > .pin-faisca-rotulo {
+  margin-top: 0.25rem;
+  margin-bottom: 0.125rem;
+}
+[data-pinta-theme] .pin-faisca-partes__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-faisca-parte {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 4px 6px 4px 4px;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #eff3f9;
+}
+[data-pinta-theme] .pin-faisca-parte[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: inset 0 0 0 2px #6d3bf5;
+}
+[data-pinta-theme] .pin-faisca-parte__nome {
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--pfx-tinta);
+  font-size: 1rem;
+  text-align: left;
+}
+[data-pinta-theme] .pin-faisca-figura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-faisca-parte__olho {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-parte__olho[aria-pressed="false"] {
+  color: var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-faisca-nova-parte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  border: 3px dashed var(--pfx-degrau);
+  border-radius: 0.875rem;
+  background: transparent;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-nomes {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-faisca-nome-parte {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem 0 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto > img {
+  flex: none;
+  width: 3.375rem;
+  height: 3.375rem;
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  align-self: auto;
+  gap: 0.625rem;
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao::before {
+  top: 50%;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  box-shadow: -2px 2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao > p {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.875rem;
+  min-height: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border-radius: 50%;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+    width: 14rem;
+  }
+}
+
+/* No retrato e nas janelas baixas, o papel conserva uma área de desenho.
+   Cores e Partes ficam abaixo dele na mesma rolagem. */
+@media (max-width: 64rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca--explorador {
+    --pfx-toque: 3rem;
+    overflow-y: auto;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-barra {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    gap: 0.625rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome {
+    flex: 1 1 8rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome__texto {
+    font-size: 1rem;
+  }
+  [data-pinta-theme]
+    .pin-faisca--explorador
+    :is(.pin-faisca-divisoria, .pin-faisca-espaco, .pin-faisca-miniatura) {
+    display: none;
+  }
+  [data-pinta-theme] .pin-faisca--explorador :is(.pin-faisca-ajuda, .pin-faisca-pronto) {
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-linha {
+    flex: none;
+    flex-direction: column;
+    min-height: min-content;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-trilho {
+    flex-direction: row;
+    /* As faixas seguintes definem a largura da coluna no desktop.
+       Na horizontal, o trilho sempre acompanha a área de desenho. */
+    width: auto;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-inst {
+    min-height: 4rem;
+    width: 5rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-centro {
+    --pfx-centro-y: 0.5rem;
+    --pfx-centro-x: 0.5rem;
+    flex: none;
+    gap: 0.5rem;
+  }
+  /* A folha aqui tem altura fixa e a página rola: a carta volta ao fluxo, acima da folha. */
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes {
+    position: static;
+    flex: none;
+    pointer-events: auto;
+    padding: 0.25rem 0.25rem 0.5rem;
+    justify-content: safe center;
+    overflow-x: auto;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta {
+    flex: none;
+    min-width: max-content;
+    padding: 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-folha {
+    flex: none;
+    height: clamp(15rem, 44dvh, 35rem);
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+    width: 100%;
+    flex-direction: column;
+    padding: 1rem;
+    overflow: visible;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-cores {
+    grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+    gap: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-cor {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* ── O PINTA DO CONSTRUTOR (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Construtor") ───
+   O mesmo `FaiscaVectorEditor` com `band="construtor"`. A raiz leva também o modificador do
+   Explorador (a mesma arrumação compacta) e este o afina para a régua do canvas a 1280 x 800:
+   botões de 52 (raio 16, degrau 4), itens de lista de 44, trilho de 104 com instrumentos de
+   88 x 66 e ladrilho de 34, coluna de 300. Só a paleta da plataforma. Os tokens da faixa
+   (`--fx-*`, postos pelo host com `data-band="construtor"`) mandam quando existem. */
+[data-pinta-theme] .pin-faisca--construtor {
+  --pfx-toque: var(--fx-toque, 3.25rem);
+  --pfx-raio: var(--fx-raio, 1rem);
+  --pfx-relevo: var(--fx-relevo, 4px);
+  --pfx-lista: 2.75rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-barra {
+  gap: 0.625rem;
+  min-height: 4.75rem;
+  padding: 0 1rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-miniatura {
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-nome__texto {
+  font-size: 1.3125rem;
+}
+[data-pinta-theme] .pin-faisca--construtor :is(.pin-faisca-ajuda, .pin-faisca-pronto) {
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-size: 1rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-ajuda {
+  box-shadow: 0 var(--pfx-relevo) 0 #b98100;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-pronto {
+  box-shadow: 0 var(--pfx-relevo) 0 #005639;
+}
+[data-pinta-theme] .pin-construtor-pilula {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: var(--pfx-toque);
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] :is(.pin-construtor-pilula, .pin-construtor-apoios)[aria-expanded="true"] {
+  background: #e2ebff;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-trilho {
+  gap: 0.5rem;
+  width: 6.5rem;
+  padding: 0.75rem 0;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-inst {
+  gap: 0.1875rem;
+  width: 5.5rem;
+  min-height: 4.125rem;
+  border-radius: var(--pfx-raio);
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-lad {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.6875rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-lad > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-centro {
+  --pfx-centro-y: 0.75rem;
+  --pfx-centro-x: 1rem;
+  gap: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-carta {
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.375rem;
+  border-radius: 1.125rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-ctx {
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-lado {
+  gap: 0.625rem;
+  width: 18.75rem;
+  padding: 0.75rem 1.125rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-cores {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-cor {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+[data-pinta-theme] .pin-faisca--construtor .pin-faisca-linha {
+  position: relative;
+}
+
+/* Os botões pequenos (o `.mini` do canvas): 44 px, o item de lista do Construtor. */
+[data-pinta-theme] .pin-construtor-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: var(--pfx-lista, 2.75rem);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.875rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 3px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-construtor-mini[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-construtor-mini[aria-disabled="true"] {
+  opacity: 0.45;
+}
+[data-pinta-theme] .pin-construtor-mini--alto {
+  min-height: var(--pfx-toque);
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-construtor-mini--calmo {
+  color: #46536e;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-construtor-mini--tirar {
+  color: #b42f27;
+}
+[data-pinta-theme] .pin-construtor-botao {
+  min-height: var(--pfx-toque);
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #1b5cf3;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 900;
+  box-shadow: 0 var(--pfx-relevo) 0 #1343b8;
+}
+[data-pinta-theme] .pin-construtor-botao--verde {
+  background: #0b7a54;
+  box-shadow: 0 var(--pfx-relevo) 0 #005639;
+}
+[data-pinta-theme] .pin-construtor-dica {
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+[data-pinta-theme] .pin-construtor-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-campo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-construtor-campo > input,
+[data-pinta-theme] .pin-construtor-camada__campo > input {
+  min-width: 0;
+  height: var(--pfx-lista, 2.75rem);
+  flex: 1;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--pfx-tinta);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--pfx-degrau);
+}
+
+/* As cartas: segmentos (Cheia/Contorno/Os dois, o balde) e o Pegar cor. */
+[data-pinta-theme] .pin-construtor-segmentos {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-construtor-segmento {
+  min-height: var(--pfx-toque);
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.875rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 3px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-construtor-segmento[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-construtor-pegar {
+  align-items: center;
+  gap: 0.75rem;
+}
+[data-pinta-theme] .pin-construtor-pegar__cor {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
+}
+
+/* O Escolher: os três jeitos num trilho claro. */
+[data-pinta-theme] .pin-construtor-jeitos {
+  display: flex;
+  align-self: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-jeito {
+  display: inline-flex;
+  min-width: 5.25rem;
+  min-height: var(--pfx-toque);
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.875rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-construtor-jeito[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+
+/* A folha: a etiqueta do alvo, o Ver no cenário, o Prever e o Comparar. */
+[data-pinta-theme]
+  .pin-construtor-folha
+  > :is(
+    .pin-construtor-etiqueta,
+    .pin-construtor-vista-botao,
+    .pin-construtor-so-para-ver,
+    .pin-construtor-prever,
+    .pin-construtor-comparar
+  ) {
+  position: absolute;
+  z-index: 2;
+}
+[data-pinta-theme] .pin-construtor-etiqueta {
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.875rem;
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px #6d3bf5,
+    0 4px 0 2px #4a1fc4;
+}
+[data-pinta-theme] .pin-construtor-etiqueta .pin-construtor-mini {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-construtor-vista-botao {
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--pfx-lista, 2.75rem);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.875rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 3px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-construtor-vista-botao[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-construtor-so-para-ver {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-construtor-prever {
+  bottom: 0.75rem;
+  left: 50%;
+  display: flex;
+  width: min(28.75rem, calc(100% - 1.5rem));
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 1.125rem;
+  background: #fff;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 3px #ffc02e,
+    0 4px 0 3px #b98100;
+}
+[data-pinta-theme] .pin-construtor-prever__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+[data-pinta-theme] .pin-construtor-prever__selo {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff3c4;
+  color: #7a4a00;
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-construtor-prever__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-comparar {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  width: 13rem;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-construtor-comparar > figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  line-height: 0;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-construtor-comparar__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+/* Os quadros: a animação e o "O que muda", a lista, a velocidade. */
+[data-pinta-theme] .pin-construtor-quadros {
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+}
+[data-pinta-theme] .pin-construtor-quadros__anim {
+  display: flex;
+  width: 8.25rem;
+  flex: none;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-construtor-quadros__anim .pin-construtor-mini {
+  justify-content: flex-start;
+}
+[data-pinta-theme] .pin-construtor-quadros__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-construtor-muda {
+  min-height: 2rem;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+}
+[data-pinta-theme] .pin-construtor-muda > b {
+  color: var(--pfx-tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--pfx-degrau);
+  text-underline-offset: 3px;
+}
+[data-pinta-theme] .pin-construtor-animacoes {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-construtor-quadros__lista {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 18rem;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+[data-pinta-theme] .pin-construtor-vel__nome {
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+}
+
+/* A coluna: as cores do projeto e as camadas. */
+[data-pinta-theme] .pin-construtor-cores-projeto {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-construtor-cores-projeto__nome {
+  float: left;
+  width: 4rem;
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+[data-pinta-theme] .pin-construtor-cor-projeto {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-construtor-cor-projeto[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--pfx-tinta);
+}
+[data-pinta-theme] .pin-construtor-camadas {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-camadas__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-camadas__cabeca > h2 {
+  flex: 1;
+}
+[data-pinta-theme] .pin-construtor-camadas__lista {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 2px;
+  overflow-y: auto;
+  list-style: none;
+}
+[data-pinta-theme] .pin-construtor-camada {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 3px 3px 3px 0.625rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-camada[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: inset 0 0 0 2px #6d3bf5;
+}
+[data-pinta-theme] .pin-construtor-camada__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-camada__campo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-construtor-camada__nome {
+  display: flex;
+  min-width: 0;
+  min-height: var(--pfx-lista, 2.75rem);
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+  text-align: left;
+}
+[data-pinta-theme] .pin-construtor-camada__nome > b[data-escondida] {
+  opacity: 0.5;
+}
+[data-pinta-theme] .pin-construtor-camada__cor {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-construtor-camada__travada {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-construtor-camada__acoes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0 2px 4px 0;
+}
+[data-pinta-theme] .pin-construtor-camada__acoes > .pin-construtor-mini {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+/* Os painéis da barra (Apoios, Plano, Versões, Conferir e a escolha da vista). */
+[data-pinta-theme] .pin-construtor-painel {
+  position: absolute;
+  top: 0.5rem;
+  z-index: 4;
+  display: flex;
+  max-height: calc(100% - 1rem);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  overflow-y: auto;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau),
+    0 18px 40px rgb(15 26 51 / 0.16);
+}
+[data-pinta-theme] .pin-construtor-painel--direita {
+  right: 18.75rem;
+  width: min(28.75rem, calc(100% - 20rem));
+}
+[data-pinta-theme] .pin-construtor-painel--plano {
+  left: 9.375rem;
+  width: min(47.5rem, calc(100% - 10rem));
+}
+[data-pinta-theme] .pin-construtor-painel--conferir {
+  right: 0.75rem;
+  width: min(26.25rem, calc(100% - 1.5rem));
+}
+[data-pinta-theme] .pin-construtor-painel__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+[data-pinta-theme] .pin-construtor-painel__titulo {
+  flex: 1;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.375rem;
+}
+[data-pinta-theme] .pin-construtor-selo {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #efe9fe;
+  color: #4a1fc4;
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-construtor-apoio,
+[data-pinta-theme] .pin-construtor-check {
+  display: flex;
+  min-height: var(--pfx-toque);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #eff3f9;
+  color: var(--pfx-tinta);
+  text-align: left;
+}
+[data-pinta-theme] :is(.pin-construtor-apoio__texto, .pin-construtor-check__texto) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] :is(.pin-construtor-apoio__texto, .pin-construtor-check__texto) > span {
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-construtor-chave {
+  position: relative;
+  width: 2.875rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 0.875rem;
+  background: var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-construtor-chave::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  content: "";
+}
+[data-pinta-theme] .pin-construtor-apoio[aria-checked="true"] .pin-construtor-chave {
+  background: #0b7a54;
+}
+[data-pinta-theme] .pin-construtor-apoio[aria-checked="true"] .pin-construtor-chave::after {
+  left: 21px;
+}
+[data-pinta-theme] .pin-construtor-check[aria-checked="true"] {
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-construtor-check__caixa {
+  display: grid;
+  width: 1.875rem;
+  height: 1.875rem;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-construtor-check[aria-checked="true"] .pin-construtor-check__caixa {
+  background: #0b7a54;
+  box-shadow: inset 0 0 0 2px #0b7a54;
+}
+[data-pinta-theme] .pin-construtor-previa {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-previa__svg {
+  width: 10rem;
+  height: auto;
+  flex: none;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-pronto {
+  flex: 1;
+  color: #46536e;
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-construtor-pronto[data-pronto] {
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-construtor-plano {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+[data-pinta-theme] .pin-construtor-plano__coluna {
+  display: flex;
+  min-height: 12rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-plano__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-construtor-plano__titulo > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+[data-pinta-theme] .pin-construtor-plano__item {
+  display: flex;
+  min-height: var(--pfx-toque);
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  text-align: left;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-construtor-plano__item > span {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-construtor-versoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-construtor-versao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 6px 6px 12px;
+  border-radius: 0.875rem;
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-versao__texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-construtor-versao__texto > span {
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-construtor-divisa {
+  height: 2px;
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-construtor-saida {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+[data-pinta-theme] .pin-construtor-saida > .pin-construtor-mini {
+  flex: none;
+}
+[data-pinta-theme] .pin-construtor-vistas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-construtor-vista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.875rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-construtor-vista__svg {
+  display: block;
+  width: 100%;
+  height: 5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+@media (max-width: 64rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca--construtor .pin-faisca-lado {
+    width: 100%;
+  }
+  [data-pinta-theme] :is(.pin-construtor-painel--direita, .pin-construtor-painel--plano) {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}
+
+/* ── O PINTA DO INVENTOR (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Inventor") ───────
+   O `InventorEditor` (montado pelo `FaiscaVectorEditor` com `band="inventor"`). A raiz leva os
+   modificadores do Explorador e do Construtor (as mesmas peças `.pin-construtor-*`) e este, que
+   afina a régua do protótipo a 1280 x 800: toque 50, grande 58, ladrilho 36, raio 15 (os tokens
+   `--fx-*` da faixa mandam quando o host os põe), itens de lista de 44, trilho de 92, coluna de
+   332 e o rodapé de 44 com a dica. Só a paleta da plataforma. */
+[data-pinta-theme] .pin-faisca--inventor {
+  --pfx-toque: var(--fx-toque, 3.125rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.625rem);
+  --pfx-ladrilho: var(--fx-ladrilho, 2.25rem);
+  --pfx-raio: var(--fx-raio, 0.9375rem);
+  --pfx-relevo: var(--fx-relevo, 4px);
+  --pfx-lista: 2.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-barra {
+  gap: 0.625rem;
+  min-height: 4.25rem;
+  padding: 0 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-ib {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  border-radius: var(--pfx-raio);
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-miniatura {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-nome__texto {
+  font-size: 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-construtor-pilula {
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-ajuda {
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: #1343b8;
+  font-size: 0.9375rem;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-trilho {
+  gap: 0.375rem;
+  width: 5.75rem;
+  padding: 0.625rem 0;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-inst {
+  position: relative;
+  gap: 0.1875rem;
+  width: 4.625rem;
+  min-height: 4rem;
+  border-radius: var(--pfx-raio);
+  font-size: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-lad {
+  width: var(--pfx-ladrilho);
+  height: var(--pfx-ladrilho);
+  border-radius: 0.6875rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-lad > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[data-pinta-theme] .pin-inventor-tecla {
+  display: inline-grid;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 0.375rem;
+  background: #eff3f9;
+  color: #46536e;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  box-shadow: inset 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-tecla--canto {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+}
+
+/* O centro: as tarefas e a barra do palco, a carta da ferramenta, a folha ou a fase. */
+[data-pinta-theme] .pin-faisca--inventor .pin-inventor-centro {
+  gap: 0.625rem;
+  padding: 0 0 0.625rem;
+}
+[data-pinta-theme] .pin-inventor-palco-barra {
+  display: flex;
+  min-height: 3.625rem;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  background: #f4f7fb;
+  box-shadow: 0 2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] :is(.pin-inventor-tarefas, .pin-inventor-segmentos) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-segmentos {
+  background: #eff3f9;
+  box-shadow: none;
+}
+[data-pinta-theme] :is(.pin-inventor-tarefa, .pin-inventor-segmento) {
+  display: inline-flex;
+  min-height: var(--pfx-lista);
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-tarefa[aria-pressed="true"] {
+  background: #6d3bf5;
+  color: #fff;
+}
+[data-pinta-theme] .pin-inventor-segmento[aria-pressed="true"] {
+  background: #fff;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-dimensao {
+  padding: 8px 12px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-chip:is([data-estado="hipotese"], [data-estado="aberta"]) {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme]
+  .pin-inventor-chip:is([data-estado="conferido"], [data-estado="confirmou"], [data-tipo="mim"]) {
+  background: #dcf0e4;
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-chip:is([data-estado="mudou"], [data-estado="naoConfirmou"]) {
+  background: #fbe3ee;
+  color: #8e1650;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="reuso"] {
+  background: #e2ebff;
+  color: #1343b8;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="ajuda"] {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme] .pin-inventor-carta {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-inventor-cor {
+  width: var(--pfx-lista);
+  height: var(--pfx-lista);
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-inventor-cor[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px rgb(15 26 51 / 0.14),
+    0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] :is(.pin-inventor-folha, .pin-inventor-fase) {
+  margin: 0 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-fase {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+}
+[data-pinta-theme] .pin-inventor-previa {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  border-radius: 0.875rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-referencia {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  width: 11.125rem;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-inventor-referencia__imagem {
+  overflow: hidden;
+  border-radius: 0.625rem;
+}
+
+/* A coluna da tarefa (332 px). */
+[data-pinta-theme] .pin-faisca--inventor .pin-inventor-lado {
+  gap: 0.75rem;
+  width: 20.75rem;
+  padding: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-escolhido {
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+[data-pinta-theme] .pin-inventor-jeitos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-inventor-jeito {
+  min-height: var(--pfx-lista);
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-inventor-jeito[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-acoes > .pin-construtor-mini {
+  flex: 1 1 4rem;
+}
+[data-pinta-theme] :is(.pin-inventor-proporcao, .pin-inventor-criterio) {
+  justify-content: flex-start;
+}
+[data-pinta-theme] .pin-inventor-caixinha {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  background: var(--pfx-linha);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+[data-pinta-theme] :is([aria-checked="true"], [aria-pressed="true"]) > .pin-inventor-caixinha {
+  background: #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-comparar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: #f4f1fe;
+}
+[data-pinta-theme] .pin-inventor-comparar > .pin-faisca-rotulo {
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-comparar__texto {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-minis {
+  display: flex;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-mini {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px #e5e0f7;
+}
+[data-pinta-theme] .pin-inventor-mini > svg {
+  width: 100%;
+  height: 4rem;
+}
+[data-pinta-theme] .pin-inventor-afeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid #e5e0f7;
+  color: #8e1650;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Camadas e grupos: itens de 44. */
+[data-pinta-theme] .pin-inventor-camadas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-camadas__titulo {
+  flex: 1;
+}
+[data-pinta-theme] .pin-inventor-camadas__acoes {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-inventor-camadas__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-inventor-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-camada {
+  display: flex;
+  min-height: var(--pfx-lista);
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-inventor-camada[data-recuo] {
+  margin-left: 1.875rem;
+  background: #fff;
+}
+[data-pinta-theme] .pin-inventor-camada[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-camada__seta {
+  width: 2rem;
+  height: var(--pfx-lista);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-camada__nome {
+  display: flex;
+  min-width: 0;
+  min-height: var(--pfx-lista);
+  flex: 1;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.375rem;
+  border: 0;
+  background: transparent;
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-camada__nome--grupo,
+[data-pinta-theme] .pin-inventor-camada__nome[aria-pressed="true"] {
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-camada__nome[aria-pressed="true"] {
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-camada__cor {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  border-radius: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-camada__texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-inventor-camada__icone {
+  display: grid;
+  width: var(--pfx-lista);
+  height: var(--pfx-lista);
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+}
+[data-pinta-theme] .pin-inventor-camada__icone[aria-pressed="true"] {
+  color: #c8246f;
+}
+[data-pinta-theme] .pin-inventor-camada__icone[data-travada] {
+  color: #b55a00;
+}
+[data-pinta-theme] .pin-inventor-camada__campo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Animar e Conferir. */
+[data-pinta-theme] .pin-inventor-quadrado {
+  width: var(--pfx-lista);
+  padding: 0;
+  font-size: 1.125rem;
+}
+[data-pinta-theme] .pin-inventor-ritmo {
+  flex: 1;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+[data-pinta-theme] .pin-inventor-quebra {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-inventor-tocar {
+  flex: 1;
+  background: #6d3bf5;
+  box-shadow: 0 var(--pfx-relevo) 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-volta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #0b7a54;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-volta[data-volta="nao"] {
+  color: #b55a00;
+}
+[data-pinta-theme] .pin-inventor-volta[data-volta="pose"] {
+  color: #46536e;
+}
+[data-pinta-theme] .pin-inventor-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-cartao[data-estado="conferido"] {
+  background: #eaf7ef;
+  box-shadow: 0 0 0 2px #2fbf71;
+}
+[data-pinta-theme] .pin-inventor-cartao[data-estado="mudou"] {
+  background: #fdf3f7;
+  box-shadow: 0 0 0 2px #c8246f;
+}
+[data-pinta-theme] .pin-inventor-cartao__titulo {
+  flex: 1;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.0625rem;
+}
+[data-pinta-theme] .pin-inventor-cartao__hipotese {
+  color: #8a6100;
+  font-size: 0.8125rem;
+  font-style: italic;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-cartao__texto {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-conferi {
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-usar[aria-disabled="true"] {
+  background: #eff3f9;
+  color: #74829f;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+
+/* Os painéis da barra (o `Painel` do Construtor, à esquerda da coluna de 332). */
+[data-pinta-theme] .pin-faisca--inventor .pin-construtor-painel--direita {
+  right: 21.5rem;
+  width: min(28.75rem, calc(100% - 23rem));
+}
+[data-pinta-theme] .pin-inventor-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme]
+  :is(.pin-inventor-parte, .pin-inventor-teste, .pin-inventor-versao, .pin-inventor-credito) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] :is(.pin-inventor-versao, .pin-inventor-credito) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-parte__nome {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-inventor-estado {
+  min-width: 5.5rem;
+}
+[data-pinta-theme] .pin-inventor-estado[data-estado="fazendo"] {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme] .pin-inventor-estado[data-estado="feito"] {
+  background: #dcf0e4;
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-depende {
+  min-height: 2.75rem;
+  align-self: flex-start;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-depende[data-espera] {
+  color: #8e1650;
+}
+[data-pinta-theme] .pin-inventor-como {
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-como__rotulo,
+[data-pinta-theme] .pin-inventor-estimativa {
+  flex: none;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-estimativa {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-versao__texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-inventor-versao__texto > span {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-inventor-versao__texto > .pin-inventor-versao__porque {
+  color: var(--pfx-tinta);
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-lado-a-lado {
+  display: flex;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-comparada {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: #f4f1fe;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-comparada__svg {
+  width: 100%;
+  height: 7.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+[data-pinta-theme] .pin-inventor-teste__texto {
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-inicios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-inicio {
+  justify-content: flex-start;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-ficha {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-ficha__linha {
+  display: grid;
+  grid-template-columns: 6.875rem 1fr;
+  gap: 0.625rem;
+}
+[data-pinta-theme] .pin-inventor-ficha dt {
+  color: #46536e;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-ficha dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-arquivo {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-inventor-arquivo > span {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-inventor-referencias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-referencia-opcao {
+  display: flex;
+  min-height: var(--pfx-lista);
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  color: var(--pfx-tinta);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* O rodapé: a dica do Zappy, o Ouvir e "? todos os atalhos". */
+[data-pinta-theme] .pin-inventor-rodape {
+  display: flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  background: #fff;
+  box-shadow: 0 -2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-rodape > img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-inventor-dica {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-inventor-atalhos {
+  display: inline-flex;
+  min-height: var(--pfx-lista);
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+@media (max-width: 64rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca--inventor .pin-inventor-lado {
+    width: 100%;
+  }
+  [data-pinta-theme] .pin-faisca--inventor .pin-construtor-painel--direita {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}
+
+/* ── O PIXEL DE CADA FAIXA (17/12/2026, `FAIXA_NO_PIXEL`, plano §3) ─────────────────────────────
+   `faisca/pixel/FaiscaPixelEditor`: a casca do personagem e do cenário de pixel, da Faísca ao
+   Arquiteto. A raiz leva os modificadores das cascas de vetor (`.pin-faisca--explorador`,
+   `--construtor`, `--inventor`), então a régua (toque, raio, relevo, trilho, coluna) é a mesma da
+   faixa. Aqui só o que é do pixel: a folha com o `PixelCanvas`, os ajustes do trilho, a letra do
+   atalho, as listas (camadas, estados, plano), os cartões do Conferir, as prévias e o rodapé do
+   Zappy do Inventor e do Arquiteto. O Arquiteto (`.pin-pixel--arquiteto`): toque 44, raio 14; o
+   Visionário (`.pin-pixel--visionario`): toque 44, raio 12. */
+[data-pinta-theme] .pin-pixel--arquiteto {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.25rem);
+  --pfx-raio: var(--fx-raio, 0.875rem);
+  --pfx-relevo: var(--fx-relevo, 3px);
+  --pfx-lista: 2.75rem;
+}
+/* O Visionário no pixel (`.pin-pixel--visionario`, 18/12/2026; a raiz leva também o
+   `.pin-pixel--arquiteto`, e este vem depois): a régua da prancha do Visionário, toque 44, raio 12,
+   contorno 1, degrau 2, ladrilho 28, no chão azulado da plataforma. */
+[data-pinta-theme] .pin-pixel--visionario {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 2.75rem);
+  --pfx-raio: var(--fx-raio, 0.75rem);
+  --pfx-relevo: var(--fx-relevo, 2px);
+  --pfx-lista: 2.75rem;
+  --pin-vis-faixa: #a3271f;
+  --pin-vis-chao: #f4f6fb;
+  --pin-vis-fio: #dce2ee;
+  --pin-vis-degrau: #c3ccdd;
+  background: var(--pin-vis-chao);
+}
+[data-pinta-theme] .pin-pixel--visionario .pin-faisca-lad {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-pixel--visionario :is(.pin-construtor-mini, .pin-construtor-pilula) {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio),
+    0 2px 0 1px var(--pin-vis-degrau);
+}
+[data-pinta-theme] .pin-pixel--visionario .pin-construtor-mini[aria-disabled="true"] {
+  opacity: 0.6;
+}
+[data-pinta-theme] .pin-pixel-linha {
+  position: relative;
+}
+[data-pinta-theme] .pin-pixel-folha {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-pixel-imagem {
+  display: block;
+  image-rendering: pixelated;
+}
+[data-pinta-theme] .pin-pixel-miniatura .pin-pixel-imagem,
+[data-pinta-theme] .pin-pixel-festa .pin-pixel-imagem,
+[data-pinta-theme] .pin-pixel-tocador__imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* A tela para mostrar do pixel: o quadro no tamanho do jogo, sem suavizar. */
+[data-pinta-theme] .pin-pixel--visionario .pin-visionario-mostrar__desenho .pin-pixel-imagem {
+  width: 100%;
+  height: 100%;
+}
+/* A miniatura de uma versão do pixel (Visionário): o primeiro quadro do retrato, sem suavizar. */
+[data-pinta-theme] .pin-pixel-versao__miniatura {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0.125rem;
+  border: 1px solid #d4dbe7;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+[data-pinta-theme] .pin-pixel-versao__miniatura .pin-pixel-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-pixel-festa {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+}
+[data-pinta-theme] .pin-pixel-tocador {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: var(--pfx-raio);
+  background: rgb(255 255 255 / 0.94);
+}
+[data-pinta-theme] .pin-pixel-ajustes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0 0;
+  border: 0;
+  border-top: 2px solid var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-ajuste {
+  min-height: var(--pfx-toque);
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-pixel-ajuste > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-pinta-theme] .pin-pixel .pin-faisca-inst {
+  position: relative;
+}
+[data-pinta-theme] .pin-pixel-tecla {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 1.25rem;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.25rem;
+}
+[data-pinta-theme] .pin-pixel-carta {
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+}
+[data-pinta-theme] .pin-pixel-dica {
+  max-width: 22rem;
+  margin: 0;
+}
+[data-pinta-theme] .pin-pixel-segmentos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-pixel-ponto {
+  display: inline-block;
+  border-radius: 3px;
+  background: currentColor;
+}
+[data-pinta-theme] .pin-pixel-contagem {
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-pinta-theme] .pin-pixel-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-pixel-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-pixel-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 4px;
+  border-radius: 0.875rem;
+  box-shadow: inset 0 0 0 2px #eff3f9;
+}
+[data-pinta-theme] .pin-pixel-item[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: inset 0 0 0 2px #6d3bf5;
+}
+[data-pinta-theme] .pin-pixel-escolher,
+[data-pinta-theme] .pin-pixel-olho {
+  min-width: var(--pfx-lista, 2.75rem);
+  padding: 0;
+}
+[data-pinta-theme] .pin-pixel-bolinha {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+[data-pinta-theme] .pin-pixel-escolher[aria-pressed="true"] .pin-pixel-bolinha {
+  background: currentColor;
+}
+[data-pinta-theme] .pin-pixel-parte {
+  width: 100%;
+  justify-content: space-between;
+}
+[data-pinta-theme] .pin-pixel-parte__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-pixel-chip {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-pixel-chip:is([data-estado="conferido"], [data-estado="feito"]) {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-pixel-chip:is([data-estado="mudou"], [data-estado="fazendo"]) {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+[data-pinta-theme] .pin-pixel-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-cartao[data-estado="conferido"] {
+  box-shadow: 0 0 0 2px #2fbf71;
+}
+[data-pinta-theme] .pin-pixel-cartao__titulo {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-pixel-previa {
+  width: 100%;
+  max-height: 12rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-pixel-campo > input {
+  height: var(--pfx-lista, 2.75rem);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--pfx-tinta);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-pixel-decisao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-pixel-decisao > span {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-pixel-amostra {
+  width: var(--pfx-lista, 2.75rem);
+  height: var(--pfx-lista, 2.75rem);
+  flex: none;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-pixel-rodape {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  background: #fff;
+  box-shadow: 0 -2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-rodape > img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-pixel-rodape > p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+/* Arquiteto no pixel (18/12/2026): os contextos "ícone 32" e "de longe", a leitura com selo, os
+   critérios (o chip "Não passou"), o Comparar A|B com os votos e o campo de escolha. */
+[data-pinta-theme] .pin-pixel-palco-contexto {
+  display: grid;
+  min-height: 6rem;
+  place-items: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-pixel-palco-contexto .pin-pixel-previa {
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-pixel-previa--icone {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+[data-pinta-theme] .pin-pixel-previa--longe {
+  width: auto;
+  max-height: 4rem;
+  filter: blur(1.5px);
+}
+[data-pinta-theme] .pin-pixel-leitura .pin-pixel-chip {
+  margin-right: 0.25rem;
+}
+[data-pinta-theme] .pin-pixel-chip[data-selo="passa"] {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-pixel-chip:is([data-selo="naoPassa"], [data-estado="naoPassou"]) {
+  background: #fde3ec;
+  color: #a3154f;
+}
+[data-pinta-theme] .pin-pixel-chip[data-selo="confira"] {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+[data-pinta-theme] .pin-pixel-cartao[data-estado="naoPassou"] {
+  box-shadow: 0 0 0 2px #c8246f;
+}
+[data-pinta-theme] .pin-pixel-campo > select {
+  height: var(--pfx-lista, 2.75rem);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-pixel-ab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-pixel-ab__lado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+[data-pinta-theme] .pin-pixel-ab__lado > figcaption {
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-pixel-voto {
+  align-items: center;
+}
+[data-pinta-theme] .pin-pixel-voto__nome {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+/* ── O PINTA DO ARQUITETO (17/12/2026, prancha 3 do canvas "Pinta e Molda para o Arquiteto") ─────
+   O `ArquitetoEditor` (montado pelo `FaiscaVectorEditor` com `band="arquiteto"`). A raiz leva os
+   modificadores do Explorador, do Construtor e do Inventor (as mesmas peças `.pin-construtor-*` e
+   `.pin-inventor-*`) e este, que afina a régua da prancha: toque 44, grande 52, raio 14 (os tokens
+   `--fx-*` da faixa mandam quando o host os põe), trilho de 13 ferramentas que rola por dentro.
+   Aqui só o que é do Arquiteto: o ponto verde da ferramenta nova, o estudo, as cores com nome, o
+   A | B, os contextos, os critérios, os estados e os painéis de decisões e referências. */
+[data-pinta-theme] .pin-faisca--arquiteto {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.25rem);
+  --pfx-raio: var(--fx-raio, 0.875rem);
+  --pfx-relevo: var(--fx-relevo, 3px);
+  --pfx-lista: 2.75rem;
+  --pin-arq-roxo: #6d3bf5;
+  --pin-arq-roxo-fundo: #e5e0f7;
+  --pin-arq-verde: #0b7a3e;
+  --pin-arq-fio: #d6deea;
+}
+[data-pinta-theme] .pin-faisca--arquiteto .pin-arquiteto-trilho {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+[data-pinta-theme] .pin-faisca--arquiteto .pin-arquiteto-trilho .pin-faisca-inst {
+  min-height: 2.75rem;
+}
+[data-pinta-theme] .pin-arquiteto-nova-ponto {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--pin-arq-verde, #0b7a3e);
+  box-shadow: 0 0 0 2px #fff;
+}
+[data-pinta-theme] .pin-arquiteto-centro {
+  position: relative;
+}
+[data-pinta-theme] .pin-arquiteto-estudo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--pfx-raio);
+  background: #dcf0e4;
+  color: #005639;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-estudo > span {
+  flex: 1;
+}
+[data-pinta-theme] .pin-arquiteto-roxo {
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  box-shadow: 0 3px 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-roxo[aria-disabled="true"] {
+  background: #eff3f9;
+  color: #5b6883;
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-arquiteto-verde {
+  background: var(--pin-arq-verde, #0b7a3e);
+  color: #fff;
+  box-shadow: 0 3px 0 #005639;
+}
+[data-pinta-theme] .pin-arquiteto-vazio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+/* As cores do projeto (Desenhar). */
+[data-pinta-theme] .pin-arquiteto-cores {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-cores__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-cores__rotulo {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-cores__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-arquiteto-cores__nota {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-cor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem 0 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f7fb;
+  color: #0f1a33;
+  font-weight: 800;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-cor[aria-pressed="true"] {
+  background: #e2ebff;
+  box-shadow: 0 0 0 2px #1b5cf3;
+}
+[data-pinta-theme] .pin-arquiteto-cor__amostra {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.16);
+}
+[data-pinta-theme] .pin-arquiteto-cor__amostra--mini {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+[data-pinta-theme] .pin-arquiteto-cores__form,
+[data-pinta-theme] .pin-arquiteto-cores__troca {
+  margin: 0;
+}
+/* Comparar: as duas alternativas lado a lado. */
+[data-pinta-theme] .pin-arquiteto-ab {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.25rem;
+}
+[data-pinta-theme] .pin-arquiteto-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-alt[data-escolhida] {
+  box-shadow: 0 0 0 2.5px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-alt__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-alt__letra {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-arquiteto-alt__letra[data-letra="B"] {
+  background: #c8246f;
+}
+[data-pinta-theme] .pin-arquiteto-alt__nome {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-arquiteto-alt__svg {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border-radius: 0.625rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-inventor-chip.pin-arquiteto-chip-roxo {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-julgar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem 0;
+}
+[data-pinta-theme] .pin-arquiteto-julgar__opcoes {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-arquiteto-voto {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex: 1;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 900;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-voto[aria-pressed="true"] {
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  box-shadow: 0 3px 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-placar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-placar__texto {
+  margin: 0;
+  font-weight: 900;
+}
+/* Conferir: os contextos no palco. */
+[data-pinta-theme] .pin-arquiteto-contextos {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+}
+[data-pinta-theme] .pin-arquiteto-contexto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-contexto[data-selo="naoPassa"] {
+  box-shadow: 0 0 0 2px #c8246f;
+}
+[data-pinta-theme] .pin-arquiteto-contexto__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-contexto__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.625rem;
+}
+[data-pinta-theme] .pin-arquiteto-contexto > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-arquiteto-pilula {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 800;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-pilula[aria-pressed="true"] {
+  background: #e2ebff;
+  color: #1343b8;
+  box-shadow: 0 0 0 2px #1b5cf3;
+}
+[data-pinta-theme] .pin-arquiteto-criterio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-criterio > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-criterio__cabeca {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+/* Estados. */
+[data-pinta-theme] .pin-arquiteto-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 900;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-estado > span {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-arquiteto-estado[aria-pressed="true"] {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  box-shadow: 0 0 0 2px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-seta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-seta[data-ativa] {
+  box-shadow: 0 0 0 2px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-seta__quando {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-arquiteto-seta-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade[data-salto] {
+  background: #fff3c4;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade > p {
+  margin: 0;
+}
+/* A carta da ferramenta nova. */
+[data-pinta-theme] .pin-arquiteto-nova {
+  position: absolute;
+  top: 3.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  display: flex;
+  width: min(20rem, calc(100% - 1.5rem));
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pin-arq-verde, #0b7a3e),
+    0 8px 24px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-arquiteto-nova__cabeca {
+  display: flex;
+  align-items: center;
+}
+[data-pinta-theme] .pin-arquiteto-nova__titulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-arquiteto-nova__texto {
+  margin: 0 0 0.25rem;
+}
+/* Painéis: decisões, pendências e referências. */
+[data-pinta-theme] .pin-arquiteto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-decisao,
+[data-pinta-theme] .pin-arquiteto-referencia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias__lado {
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias__lado[data-lado="depois"] {
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-arquiteto-pendencia {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="zappy"] {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca--arquiteto :is(button, select, input, a):focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 2px;
+}
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-arquiteto-ab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── O PINTA DO VISIONÁRIO (18/12/2026, prancha 3 do canvas "Pinta e Molda para o Visionário") ──
+   O `VisionarioEditor` (montado pelo `FaiscaVectorEditor` com `band="visionario"`). A raiz leva os
+   modificadores do Explorador, do Construtor, do Inventor e do Arquiteto (as mesmas peças) e este,
+   que afina a régua da prancha: toque 44, raio 12, contorno 1, degrau 2, ladrilho 28, o chão
+   azulado da plataforma. A cor da faixa (#A3271F) só nos marcadores "nova nesta faixa". */
+[data-pinta-theme] .pin-faisca--visionario {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 2.75rem);
+  --pfx-raio: var(--fx-raio, 0.75rem);
+  --pfx-relevo: var(--fx-relevo, 2px);
+  --pfx-lista: 2.75rem;
+  --pin-vis-faixa: #a3271f;
+  --pin-vis-chao: #f4f6fb;
+  --pin-vis-fio: #dce2ee;
+  --pin-vis-degrau: #c3ccdd;
+  background: var(--pin-vis-chao);
+}
+[data-pinta-theme] .pin-faisca--visionario .pin-faisca-lad {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-faisca--visionario :is(.pin-construtor-mini, .pin-construtor-pilula) {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio),
+    0 2px 0 1px var(--pin-vis-degrau);
+}
+[data-pinta-theme] .pin-faisca--visionario .pin-construtor-mini[aria-disabled="true"] {
+  opacity: 0.6;
+}
+/* O trilho em grupos. */
+[data-pinta-theme] .pin-visionario-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0 0.375rem;
+  border: 0;
+  border-bottom: 1px solid var(--pin-vis-fio, #dce2ee);
+}
+[data-pinta-theme] .pin-visionario-grupo:last-child {
+  border-bottom: 0;
+}
+[data-pinta-theme] .pin-visionario-grupo__nome {
+  margin: 0.25rem 0 0;
+  color: #4a5470;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-pinta-theme] .pin-visionario-nova {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--pin-vis-faixa, #a3271f);
+}
+[data-pinta-theme] .pin-visionario-alinhar {
+  position: relative;
+}
+[data-pinta-theme] .pin-visionario-alinhar .pin-visionario-nova {
+  position: static;
+}
+[data-pinta-theme] .pin-visionario-projeto {
+  overflow: hidden;
+  max-width: 22rem;
+  color: #4a5470;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Desenhar: a fase e a composição. */
+[data-pinta-theme] .pin-visionario-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #eef1f8;
+}
+[data-pinta-theme] .pin-visionario-cartao[data-fase="arte"] {
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-visionario-cartao > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-lista {
+  margin: 0;
+  padding-left: 1.125rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-visionario-passo {
+  align-items: center;
+}
+[data-pinta-theme] .pin-visionario-passo__valor {
+  min-width: 2rem;
+  font-weight: 900;
+  text-align: center;
+}
+/* Testar: as abas, a tela para mostrar, as pessoas e o custo. */
+[data-pinta-theme] .pin-visionario-subs {
+  flex: none;
+}
+[data-pinta-theme] .pin-visionario-mostrar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio, #dce2ee),
+    0 2px 0 1px var(--pin-vis-degrau, #c3ccdd);
+}
+[data-pinta-theme] .pin-visionario-mostrar > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-mostrar__tela {
+  display: grid;
+  flex: 1;
+  min-height: 10rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #1b2540;
+}
+[data-pinta-theme] .pin-visionario-mostrar__desenho {
+  max-width: 100%;
+  max-height: 100%;
+}
+[data-pinta-theme] .pin-visionario-mostrar__desenho > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-pinta-theme] .pin-visionario-mostrar[data-anima] .pin-visionario-mostrar__desenho {
+  animation: pin-visionario-aparece 160ms ease-out;
+}
+[data-pinta-theme] .pin-visionario-mostrar__escondido {
+  margin: 0;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+@keyframes pin-visionario-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pinta-theme] .pin-visionario-mostrar[data-anima] .pin-visionario-mostrar__desenho {
+    animation: none;
+  }
+}
+[data-pinta-theme] .pin-visionario-confirma {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-visionario-confirma > input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  accent-color: #1b5cf3;
+}
+[data-pinta-theme] .pin-visionario-azul {
+  background: #1b5cf3;
+  color: #fff;
+  box-shadow: 0 2px 0 #1343b8;
+}
+[data-pinta-theme] .pin-visionario-azul[aria-disabled="true"] {
+  background: #eef1f8;
+  color: #4a5470;
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-visionario-pergunta {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 0 1px var(--pin-vis-fio, #dce2ee);
+}
+[data-pinta-theme] .pin-visionario-aviso[data-induz] {
+  color: #a3261f;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-registro,
+[data-pinta-theme] .pin-visionario-criterio,
+[data-pinta-theme] .pin-visionario-marco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #eef1f8;
+}
+[data-pinta-theme] .pin-visionario-registro[data-bate="nao"] {
+  box-shadow: inset 3px 0 0 #f0a39c;
+}
+[data-pinta-theme] .pin-visionario-numeros {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-numeros dd {
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-visionario-numero {
+  max-width: 5rem;
+}
+[data-pinta-theme] .pin-visionario-estudo {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff3c4;
+  color: #7a5200;
+  font-weight: 800;
+}
+/* Painéis: proposta, entrega e apoios. */
+[data-pinta-theme] .pin-visionario-da-aula {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #e2ebff;
+}
+[data-pinta-theme] .pin-visionario-credito fieldset {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-visionario-arquivos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-visionario-mural {
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-estudo-botao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+[data-pinta-theme] .pin-visionario-estudo-botao > span {
+  color: #4a5470;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-visionario-orientacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+/* O rodapé: a linha de estado e o Zappy só quando pedido. */
+[data-pinta-theme] .pin-visionario-rodape .pin-visionario-dica {
+  flex: none;
+}
+[data-pinta-theme] .pin-faisca--visionario :is(button, select, input, a):focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   A GALERIA DO PINTA DA FAÍSCA (19/12/2026, canvas "Galeria do Pinta da Faísca (5–6 anos):
+   proposta"). O MESMO arranjo da galeria do Estúdio da Faísca (`studio.css`, `.sz-fx-*`), com as
+   cores do Pinta (`#6d3bf5`, degrau `#4a1fc4`). As peças `fx-*` (bloco, peça, balão, botão, carta,
+   espera) vêm de `@sistemazero/ui/faixa-faisca.css`, que o Kids e o playground importam. Sem camada
+   e com o `[data-pinta-theme]`, como o resto deste arquivo: vence as primitivas e as utilitárias.
+   ============================================================ */
+[data-pinta-theme] .pin-fx-galeria,
+[data-pinta-theme] .pin-fx-janela {
+  --pin-fx-cor: #6d3bf5;
+  --pin-fx-degrau: #4a1fc4;
+}
+[data-pinta-theme] .pin-fx-galeria {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 2.75rem 3.5rem 5rem;
+  background: var(--sz-ground, #e9eef6);
+  color: var(--sz-ink, #0f1a33);
+  font-family: var(--font-nunito, sz-none), "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+@media (max-width: 760px) {
+  [data-pinta-theme] .pin-fx-galeria {
+    padding: 1.25rem 1rem 5rem;
+    gap: 1.5rem;
+  }
+}
+[data-pinta-theme] .pin-fx-display {
+  font-family: var(--font-baloo, sz-none), "Baloo 2", "Nunito", ui-rounded, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+[data-pinta-theme] .pin-fx-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+[data-pinta-theme] .pin-fx-titulo {
+  margin: 0;
+  font-size: 3.75rem;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-titulo {
+    font-size: 2.625rem;
+  }
+}
+[data-pinta-theme] .pin-fx-cabecalho__fim {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: auto;
+}
+[data-pinta-theme] .pin-fx-voltar {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.125rem;
+  background: #fff;
+  color: var(--sz-ink, #0f1a33);
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 4px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .pin-fx-voltar:focus-visible,
+[data-pinta-theme] .pin-fx-mais:focus-visible,
+[data-pinta-theme] .pin-fx-menu__item:focus-visible,
+[data-pinta-theme] .pin-fx-desenho__foto:focus-visible,
+[data-pinta-theme] .pin-fx-modelo__escolher:focus-visible {
+  outline: 4px solid var(--sz-ink, #0f1a33);
+  outline-offset: 4px;
+}
+[data-pinta-theme] .pin-fx-ouvir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-fx-ouvir--compacto {
+  flex: none;
+  width: 3rem;
+  min-height: 3rem;
+  height: 3rem;
+  padding: 0;
+}
+[data-pinta-theme] .pin-fx-selo-guardar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.125rem;
+  background: #dff3ea;
+  color: #005639;
+}
+[data-pinta-theme] .pin-fx-selo-guardar[data-tom="warn"],
+[data-pinta-theme] .pin-fx-selo-guardar[data-tom="danger"] {
+  background: #fff4d6;
+  color: #7a3b00;
+}
+[data-pinta-theme] .pin-fx-selo-guardar[data-tom="muted"] {
+  background: #fff;
+  color: var(--sz-ink-muted, #46536e);
+  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+}
+[data-pinta-theme] .pin-fx-zappy {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 54rem;
+}
+[data-pinta-theme] .pin-fx-zappy > img {
+  flex: none;
+  width: 7rem;
+  height: 7rem;
+}
+[data-pinta-theme] .pin-fx-zappy .fx-balao {
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: 0.5rem;
+}
+[data-pinta-theme] .pin-fx-zappy .fx-balao > p {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-zappy > img {
+    width: 5rem;
+    height: 5rem;
+  }
+  [data-pinta-theme] .pin-fx-zappy .fx-balao > p {
+    font-size: 1.25rem;
+  }
+}
+[data-pinta-theme] .pin-fx-continuar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+}
+[data-pinta-theme] .pin-fx-continuar__foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 11rem;
+  height: 7rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--pin-fx-cor);
+  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+}
+[data-pinta-theme] .pin-fx-continuar__foto > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-pinta-theme] .pin-fx-continuar__texto {
+  display: flex;
+  flex: 1 1 12rem;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-fx-continuar__rotulo {
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pin-fx-cor);
+}
+[data-pinta-theme] .pin-fx-continuar__nome {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+[data-pinta-theme] .pin-fx-continuar .fx-botao {
+  border: 0;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-fx-comecos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-comecos {
+    gap: 1rem;
+  }
+}
+[data-pinta-theme] .pin-fx-comeco {
+  min-height: 15.5rem;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  --fx-cor: var(--pin-fx-cor);
+  --fx-degrau: var(--pin-fx-degrau);
+}
+/* Duas classes: no Kids o `studio.css` vem antes das primitivas (`faixa-faisca.css`), e o
+   `.fx-bloco` sozinho venceria a cor do texto e o contorno. */
+[data-pinta-theme] .fx-bloco.pin-fx-comeco--branco {
+  --fx-cor: #fff;
+  --fx-degrau: var(--sz-card-step, #b9c6d9);
+  color: var(--sz-ink, #0f1a33);
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 8px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .fx-bloco.pin-fx-comeco--branco:hover {
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 10px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .fx-bloco.pin-fx-comeco--branco:active {
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 2px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .pin-fx-comeco__arte {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 1.5rem 1.25rem 0;
+}
+[data-pinta-theme] .pin-fx-comeco__texto {
+  display: block;
+  padding: 1.125rem 1.625rem 1.5rem;
+}
+[data-pinta-theme] .pin-fx-comeco__titulo {
+  display: block;
+  font-size: 2.125rem;
+  line-height: 1.05;
+}
+[data-pinta-theme] .pin-fx-comeco__frase {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 800;
+  font-size: 1.1875rem;
+  opacity: 0.95;
+}
+[data-pinta-theme] .pin-fx-comeco--branco .pin-fx-comeco__frase {
+  color: var(--sz-ink-muted, #46536e);
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-comeco {
+    min-height: 12rem;
+  }
+  [data-pinta-theme] .pin-fx-comeco__titulo {
+    font-size: 1.5rem;
+  }
+  [data-pinta-theme] .pin-fx-comeco__frase {
+    font-size: 1rem;
+  }
+  [data-pinta-theme] .pin-fx-comeco__arte {
+    zoom: 0.72;
+  }
+}
+[data-pinta-theme] .pin-fx-mais-um {
+  position: absolute;
+  right: -0.875rem;
+  bottom: -0.875rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--sz-yellow, #ffc02e);
+  color: var(--sz-ink, #0f1a33);
+  box-shadow: 0 0 0 4px #fff;
+}
+[data-pinta-theme] .pin-fx-secao-titulo {
+  margin: 0.5rem 0 0;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+[data-pinta-theme] .pin-fx-desenhos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.875rem 1.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-fx-desenho {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+[data-pinta-theme] .pin-fx-desenho__foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  --fx-cor: var(--pin-fx-cor);
+  --fx-degrau: var(--pin-fx-degrau);
+}
+[data-pinta-theme] .pin-fx-desenho__foto > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-pinta-theme] .pin-fx-desenho__figura {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+[data-pinta-theme] .pin-fx-desenho__figura > .fx-peca {
+  width: 6rem;
+  height: 6rem;
+  color: var(--pin-fx-cor);
+}
+[data-pinta-theme] .pin-fx-selo {
+  position: absolute;
+  top: 0.625rem;
+  inset-inline-start: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem 0.3125rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  color: #fff;
+  background: var(--pin-fx-cor);
+  box-shadow: 0 0 0 2px #fff;
+}
+[data-pinta-theme] .pin-fx-selo[data-tipo="outro"] {
+  background: var(--sz-ink-muted, #46536e);
+}
+[data-pinta-theme] .pin-fx-desenho__abrindo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(15 26 51 / 0.62);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.375rem;
+}
+[data-pinta-theme] .pin-fx-desenho__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-fx-desenho__nome {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: 0.25rem;
+  font-weight: 800;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+/* O Ouvir do nome do ladrilho: do tamanho do "⋯" ao lado, com o alto-falante das outras pílulas. */
+[data-pinta-theme] .pin-faisca-ouvir--redondo.pin-fx-ouvir-nome {
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 3.5rem;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo.pin-fx-ouvir-nome > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-pinta-theme] .pin-fx-mais {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: #fff;
+  color: var(--sz-ink, #0f1a33);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 4px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .pin-fx-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 4.5rem;
+  z-index: 5;
+  display: flex;
+  width: 17rem;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 6px 0 2px var(--sz-card-step, #b9c6d9),
+    0 18px 40px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-fx-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--sz-ink, #0f1a33);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-pinta-theme] .pin-fx-menu__item:hover {
+  background: var(--sz-over-action, #e2ebff);
+}
+[data-pinta-theme] .pin-fx-menu__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--sz-over-action, #e2ebff);
+  color: var(--pin-fx-cor);
+}
+[data-pinta-theme] .pin-fx-menu__item--tirar .pin-fx-menu__icone {
+  background: #fde8ef;
+  color: #a3134f;
+}
+[data-pinta-theme] .pin-fx-ver-mais {
+  align-self: center;
+  min-height: 4rem;
+  padding: 0 2.125rem;
+  border: 0;
+  border-radius: 1.375rem;
+  background: #fff;
+  color: var(--pin-fx-cor);
+  font: inherit;
+  font-weight: 900;
+  font-size: 1.375rem;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 6px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .pin-fx-aviso {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  max-width: calc(100vw - 2rem);
+  align-items: center;
+  gap: 1.125rem;
+  padding: 0.875rem 0.875rem 0.875rem 1.625rem;
+  border-radius: 1.5rem;
+  background: var(--sz-ink, #0f1a33);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.3125rem;
+  translate: -50% 0;
+  box-shadow: 0 12px 30px rgb(15 26 51 / 0.3);
+}
+[data-pinta-theme] .pin-fx-aviso__desfazer {
+  min-height: 3.5rem;
+  padding: 0 1.625rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: var(--sz-yellow, #ffc02e);
+  color: var(--sz-ink, #0f1a33);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b98100;
+}
+[data-pinta-theme] .pin-fx-aviso__fechar {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: #1b2540;
+  color: #fff;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-fx-nao-veio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 40rem;
+  padding: 1.5rem;
+}
+[data-pinta-theme] .pin-fx-nao-veio__frase {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+[data-pinta-theme] .pin-fx-nao-veio__frase > img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+[data-pinta-theme] .pin-fx-galeria .fx-botao {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+[data-pinta-theme] .pin-fx-espera {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+[data-pinta-theme] .pin-fx-espera .fx-peca {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 2rem;
+  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
+}
+[data-pinta-theme] .pin-fx-espera__titulo {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+/* A janela "Começar de um modelo" (quadro 4 do canvas). */
+[data-pinta-theme] .pin-fx-janela {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: rgb(15 26 51 / 0.55);
+}
+[data-pinta-theme] .pin-fx-janela__caixa {
+  display: flex;
+  width: min(62rem, 100%);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 1.375rem;
+  padding: 2.125rem 2.25rem 2.25rem;
+  border-radius: 2.25rem;
+  background: var(--sz-ground, #e9eef6);
+  color: var(--sz-ink, #0f1a33);
+  box-shadow: 0 24px 60px rgb(15 26 51 / 0.35);
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-janela {
+    padding: 0.75rem;
+  }
+  [data-pinta-theme] .pin-fx-janela__caixa {
+    padding: 1.25rem;
+    border-radius: 1.75rem;
+  }
+}
+[data-pinta-theme] .pin-fx-janela__titulo {
+  margin: 0;
+  font-size: 2.875rem;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  [data-pinta-theme] .pin-fx-janela__titulo {
+    font-size: 2rem;
+  }
+}
+[data-pinta-theme] .pin-fx-modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-fx-modelo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--sz-line, #d6deea),
+    0 6px 0 2px var(--sz-card-step, #b9c6d9);
+}
+[data-pinta-theme] .pin-fx-modelo[data-escolhido="true"] {
+  box-shadow:
+    0 0 0 5px var(--pin-fx-cor),
+    0 6px 0 5px var(--pin-fx-degrau);
+}
+[data-pinta-theme] .pin-fx-modelo__escolher {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-fx-modelo__cena {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 11rem;
+  overflow: hidden;
+}
+[data-pinta-theme] .pin-fx-modelo__cena > img {
+  position: absolute;
+  display: block;
+}
+[data-pinta-theme] .pin-fx-modelo__linha {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+[data-pinta-theme] .pin-fx-modelo__nome {
+  display: block;
+  font-size: 1.6875rem;
+  line-height: 1.1;
+}
+[data-pinta-theme] .pin-fx-modelo__frase {
+  display: block;
+  margin-top: 0.1875rem;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: var(--sz-ink-muted, #46536e);
+}
+[data-pinta-theme] .pin-fx-recado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: #fff4d6;
+  color: #7a3b00;
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pinta-theme] .pin-fx-desenho__foto,
+  [data-pinta-theme] .pin-fx-comeco {
+    transition: none;
+  }
+}
+
+/* O papel do desenho no selo: personagem no roxo do Pinta, cenário no azul-petróleo, o resto
+   (pixel, mapa, peças) em cinza. */
+[data-pinta-theme] .pin-fx-selo[data-tipo="cenario"] {
+  background: #0e7c86;
+}
+[data-pinta-theme] .pin-fx-selo {
+  z-index: 1;
+}
+/* A miniatura do desenho (a `AssetThumb` da galeria de sempre) dentro do ladrilho 4:3: o desenho
+   sobre o branco, sem o quadrado da grade comum. */
+[data-pinta-theme] .pin-fx-miniatura {
+  position: absolute;
+  inset: 0.5rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #fff;
+}
+[data-pinta-theme] .pin-fx-miniatura > div {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+}
+[data-pinta-theme] .pin-fx-continuar__foto .pin-fx-miniatura {
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* A Faísca no celular (19/12/2026, retrato e deitado): empilhada, a folha encolhia até sumir (a
+   coluna das cores e o Zappy ficavam com a altura). Como no Explorador: a folha tem altura própria
+   e a tela rola; cores e Zappy ficam embaixo. Vale para o vetor e o pixel da Faísca. */
+@media (max-width: 47.99rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] {
+    --pfx-toque: 3.5rem;
+    overflow-y: auto;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-barra {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+  [data-pinta-theme]
+    .pin-faisca[data-pin-faixa="faisca"]
+    :is(.pin-faisca-divisoria, .pin-faisca-miniatura) {
+    display: none;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-nome {
+    flex: 1 1 7rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-nome__texto {
+    font-size: 1.375rem;
+  }
+  [data-pinta-theme]
+    .pin-faisca[data-pin-faixa="faisca"]
+    :is(.pin-faisca-ajuda, .pin-faisca-pronto) {
+    padding-inline: 0.875rem;
+    font-size: 1.125rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-linha {
+    flex: none;
+    flex-direction: column;
+    min-height: min-content;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-trilho {
+    flex-direction: row;
+    width: auto;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-inst {
+    width: 5.25rem;
+    min-height: 4.75rem;
+    font-size: 0.9375rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-lad {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-centro {
+    --pfx-centro-y: 0.5rem;
+    --pfx-centro-x: 0.5rem;
+    flex: none;
+    gap: 0.5rem;
+  }
+  /* A folha tem altura fixa e a tela rola: a carta volta ao fluxo, acima da folha. */
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-opcoes {
+    position: static;
+    flex: none;
+    justify-content: safe center;
+    padding: 0.25rem 0.25rem 0.5rem;
+    overflow-x: auto;
+    pointer-events: auto;
+  }
+  /* No fluxo, sem a sombra de flutuar (a rolagem da faixa a cortava numa tarja). */
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-carta {
+    flex: none;
+    min-width: max-content;
+    padding: 0.5rem 0.75rem;
+    box-shadow: var(--pfx-botao);
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
+    flex: none;
+    height: clamp(16rem, min(52dvh, 100vw - 1rem), 32rem);
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-lado {
+    width: 100%;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    overflow: visible;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cores {
+    grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
+    gap: 0.75rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cor {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-zappy {
+    margin-top: 0;
+  }
+}
+/* Em pé: as ações em cima (Voltar, Desfazer, Apoios, Pronto) e o nome com o "Guardado" embaixo,
+   inteiros (numa linha só, o nome ficava sem lugar). */
+@media (max-width: 47.99rem) {
+  /* A folha com a altura do desenho na largura da tela (a raiz passa `--pfx-proporcao` e
+     `--pfx-folga`, `proporcaoDaFolha.ts`): o cenário deitado não deixa faixa vazia. O teto segue
+     o de antes (metade da tela, no máximo 32rem) e o piso de 10rem guarda o cenário bem largo. */
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
+    height: clamp(
+      10rem,
+      min(
+        52dvh,
+        100vw -
+        1rem,
+        (100vw - 1rem - var(--pfx-folga, 24px)) /
+        var(--pfx-proporcao, 1) +
+        var(--pfx-folga, 24px)
+      ),
+      32rem
+    );
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-nome {
+    order: 1;
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+/* Deitado (pouca altura): as três colunas de sempre, compactas, sem rolar. A carta entra no fluxo
+   acima da folha (por cima, ela cobria a folha baixa) e o Zappy rola dentro da coluna das cores. */
+@media (max-height: 35rem) and (min-width: 48rem) {
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] {
+    --pfx-toque: 3rem;
+    overflow: hidden;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-barra {
+    flex-wrap: nowrap;
+    padding: 0.375rem 0.75rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-linha {
+    flex: 1;
+    flex-direction: row;
+    min-height: 0;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-trilho {
+    flex-direction: column;
+    width: 6rem;
+    padding: 0.5rem 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-inst {
+    width: 4.75rem;
+    min-height: 4.25rem;
+    gap: 0.25rem;
+    border-radius: 1.125rem;
+    font-size: 0.875rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-lad {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-centro {
+    flex: 1;
+    gap: 0.375rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-opcoes {
+    padding: 0;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-carta {
+    padding: 0.375rem 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-folha {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-quadros {
+    padding: 0.25rem 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-quadro {
+    width: 4.25rem;
+    height: 2.75rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-quadros__titulo {
+    flex-direction: row;
+    width: auto;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-lado {
+    width: 11.5rem;
+    padding: 0.625rem;
+    overflow-y: auto;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cor {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }

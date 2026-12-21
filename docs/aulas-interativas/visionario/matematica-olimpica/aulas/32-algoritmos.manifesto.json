@@ -13,40 +13,206 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 32-algoritmos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 17. Qual era a entrada?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "9.0"
-              },
-              {
-                "id": "c",
-                "label": "10.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a máquina dobra e soma 5; saiu 17. Desfaça ao contrário: (17 − 5) ÷ 2 = 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.",
+                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 1,
+                  "passos": [
+                    {
+                      "op": "vezes",
+                      "n": 2
+                    },
+                    {
+                      "op": "mais",
+                      "n": 5
+                    }
+                  ],
+                  "saida": 17,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Para achar a entrada, você desfaz primeiro qual passo?",
+                    "opcoes": ["O × 2", "O + 5"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Desfazer na mesma ordem da máquina também acha a entrada.",
+                    "casos": ["× 4 só: saída 20", "+ 5, + 3: saída 20", "+ 1, × 2: saída 10"],
+                    "pergunta": "Quando a ordem de desfazer não importa?",
+                    "condicoes": [
+                      "Quando os passos são só somas ou só multiplicações.",
+                      "Quando a saída é um número par.",
+                      "Quando a entrada é um número inteiro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "Desfazer o + 5 é tirar 5, não somar."
+                        }
+                      ],
+                      "outro": "Confira: 17 menos 5."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Desfazer o × 2 é dividir por 2, não dobrar."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Desfazer o × 2 é dividir por 2, não tirar 2."
+                        }
+                      ],
+                      "outro": "Reparta 12 em 2 partes iguais."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Falta o + 5: 6 × 2 dá 12, e depois soma 5."
+                        }
+                      ],
+                      "outro": "Rode na ordem da máquina: primeiro × 2, depois + 5."
+                    }
+                  ],
+                  "explanation": "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Com um passo só não há ordem para trocar: 20 ÷ 4 = 5. Nem testa a afirmação.",
+                      "20 − 5 − 3 = 12 e 20 − 3 − 5 = 12: com duas somas dá igual. Só confirma.",
+                      "Mesma ordem: (10 − 1) ÷ 2 = 4,5. Mas (4 + 1) × 2 = 10: era 4. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! (17 − 5) ÷ 2 = 6, e 6 × 2 + 5 = 17. A entrada era 6.",
+                      "10 é par, e desfazer na mesma ordem deu 4,5 em vez de 4.",
+                      "A entrada 4 é inteira, e mesmo assim a mesma ordem errou."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Desfaça na ordem inversa: (17−5)/2=6."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: desfaça na ordem inversa, do último passo para o primeiro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.",
+                "hints": ["A máquina terminou com × 3. Desfaça esse primeiro."],
+                "config": {
+                  "mechanic": "aula_inv_maquina",
+                  "momento": 2,
+                  "passos": [
+                    {
+                      "op": "mais",
+                      "n": 3
+                    },
+                    {
+                      "op": "vezes",
+                      "n": 3
+                    }
+                  ],
+                  "saida": 33,
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Nova máquina: + 3 e depois × 3. Saiu 33. O primeiro a desfazer muda?",
+                    "opcoes": ["Muda: agora é o × 3", "Não: ainda é a soma"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Toda máquina de + e × pode ser desfeita a partir da saída.",
+                    "casos": ["+ 3, × 3: saída 33", "× 0, + 5: saída 5", "× 3, + 3: saída 33"],
+                    "pergunta": "Quando dá para desfazer e achar uma só entrada?",
+                    "condicoes": [
+                      "Quando a saída é um número inteiro.",
+                      "Quando nenhum passo multiplica por 0.",
+                      "Quando a máquina tem só 2 passos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_maquina",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Confira: (10 + 3) × 3 = 39. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é o meio do caminho: falta desfazer o + 3."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "33 − 3 desfaz o + 3 primeiro. O último passo foi × 3."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "Desfazer o + 3 é tirar 3, não somar."
+                        }
+                      ],
+                      "outro": "Desfaça os dois passos: primeiro o × 3, depois o + 3."
+                    }
+                  ],
+                  "explanation": "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "33 ÷ 3 = 11 e 11 − 3 = 8: volta certinho. Este caso só confirma.",
+                      "× 0 apaga a entrada: 1, 2 ou 9 saem 5. Não há como voltar. A afirmação cai!",
+                      "33 − 3 = 30 e 30 ÷ 3 = 10: volta também. Só confirma."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Na máquina × 0, + 5 a saída 5 é inteira, e a entrada não volta.",
+                      "Isso! 33 ÷ 3 = 11 e 11 − 3 = 8. A entrada era 8.",
+                      "× 0, + 5 tem só 2 passos e mesmo assim não volta."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +246,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

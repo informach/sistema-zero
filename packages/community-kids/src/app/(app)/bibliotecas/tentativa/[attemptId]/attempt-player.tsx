@@ -10,22 +10,52 @@ import {
   ActivityStudioPlayStage,
   ActivityStudioWorkspace,
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
+import { SimuladoDoArquitetoNaTentativa } from '@/components/kids/arquiteto/simulado-tela'
+import { KidsBackButton } from '@/components/kids/back-button'
+import { FinanceAttempt } from '@/components/kids/construtor/financeira'
+import { financeGame } from '@/components/kids/construtor/financeira-progress'
+import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
+import { SimuladoDoConstrutorNaTentativa } from '@/components/kids/construtor/simulado-tela'
+import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
+import { SimuladoNaTentativa } from '@/components/kids/explorador/simulado-tela'
+import { VilaAttempt } from '@/components/kids/explorador/vila'
+import { vilaGame } from '@/components/kids/explorador/vila-progress'
+import {
+  FaiscaTelaDeJogo,
+  faiscaGameMechanic,
+  faiscaTelaDoJogo,
+} from '@/components/kids/faisca/faisca-jogos'
+import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
+import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simulado-tela'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
-import { activityAttemptHref } from '@/lib/activity-return'
+import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
+import { SimuladoDoRealizadorNaTentativa } from '@/components/kids/realizador/simulado-tela'
+import { ehSimuladoDoVisionario } from '@/components/kids/visionario/simulado'
+import { SimuladoDoVisionarioNaTentativa } from '@/components/kids/visionario/simulado-tela'
+import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 import { bandTheme } from '@/lib/band-visual'
+import { resolveCourseBack } from '@/lib/course-return'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
 export function AttemptPlayer({
   attemptId,
+  level,
   from,
   viewerId = null,
+  gravarFala = false,
 }: {
   attemptId: string
+  level?: number
   from?: string
   viewerId?: string | null
+  /** Os pais permitem gravar a voz (o "Falar" do item c do simulado do Inventor e do Arquiteto). */
+  gravarFala?: boolean
 }) {
   const router = useRouter()
   // O "Como você conferiu?" junto da resposta é da faixa Arquiteto (proposta visual de 11/12/2026).
@@ -49,14 +79,38 @@ export function AttemptPlayer({
   useEffect(() => {
     void load()
   }, [load])
-  if (failure) return <KidsAccessUnavailable title={failure} onRetry={load} />
-  if (!view)
+  const origin = activityOrigin(from)
+  const courseBack = origin ? resolveCourseBack(origin) : null
+  if (failure || !view)
     return (
-      <p role="status" aria-busy="true">
-        Abrindo a atividade...
-      </p>
+      <KidsBand tone="creme">
+        {courseBack ? (
+          <KidsBackButton
+            href={courseBack.href}
+            label={courseBack.label}
+            showLabel
+            className="mb-4"
+          />
+        ) : null}
+        {failure ? (
+          <KidsAccessUnavailable
+            title={failure}
+            onRetry={load}
+            faiscaTitulo="A atividade não abriu"
+          />
+        ) : (
+          <EsperaDaFaixa
+            ferramenta="jogo"
+            padrao={
+              <p role="status" aria-busy="true">
+                Abrindo a atividade...
+              </p>
+            }
+          />
+        )}
+      </KidsBand>
     )
-  return (
+  const player = (game?: Parameters<typeof ActivityPlayer>[0]['game']) => (
     <ActivityPlayer
       key={view.attempt.id}
       initial={view}
@@ -65,6 +119,159 @@ export function AttemptPlayer({
       playStage={ActivityStudioPlayStage}
       onRestarted={(next) => router.push(activityAttemptHref(next, from))}
       comoConferiu={comoConferiu}
+      game={game}
     />
+  )
+  // O Simulado do Explorador: as seis telas do protótipo (abertura, questão, pausa, revisar,
+  // resultado e correção). `?rodada=1` vem da ficha, que já mostrou a abertura.
+  const simuladoAberto =
+    !view.attempt.sharedSessionId &&
+    !view.revisionWithdrawn &&
+    ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
+      view.attempt.state,
+    )
+  if (simuladoAberto && ehSimuladoDoExplorador(view.content))
+    return (
+      <SimuladoNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+      />
+    )
+  // O Simulado do Construtor: a casca do Construtor (plano da prova, bandeirinha, rabisco e a
+  // questão de número), nas mesmas condições.
+  if (simuladoAberto && ehSimuladoDoConstrutor(view.content))
+    return (
+      <SimuladoDoConstrutorNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+      />
+    )
+  // O Simulado do Inventor: a casca do Inventor ("Conferi" e "Vou verificar", o relógio escondido,
+  // a 2ª fase em itens com o desenho e a fala), nas mesmas condições.
+  if (simuladoAberto && ehSimuladoDoInventor(view.content))
+    return (
+      <SimuladoDoInventorNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Arquiteto: a casca do Arquiteto (o plano da prova, riscar, "Conferi por", duas
+  // voltas e o item c em três partes), nas mesmas condições.
+  if (simuladoAberto && ehSimuladoDoArquiteto(view.content))
+    return (
+      <SimuladoDoArquitetoNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Visionário: a casca do Arquiteto no modo Visionário (a folha de consulta, a
+  // estimativa, pular com motivo, o plano do dia, o que o adulto vê e o Investigue).
+  if (simuladoAberto && ehSimuladoDoVisionario(view.content))
+    return (
+      <SimuladoDoVisionarioNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Realizador: a casca do Visionário um degrau acima (a calculadora, "Ler em
+  // partes", a meta opcional, "Onde isso aparece" e o resumo da pessoa, com o link para quem
+  // acompanha).
+  if (simuladoAberto && ehSimuladoDoRealizador(view.content))
+    return (
+      <SimuladoDoRealizadorNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
+  const mechanic = faiscaGameMechanic(view.content)
+  const finance = financeGame(view.content)
+  if (
+    finance &&
+    !view.attempt.sharedSessionId &&
+    !view.revisionWithdrawn &&
+    ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
+      view.attempt.state,
+    )
+  )
+    return (
+      <FinanceAttempt
+        subjectKey={viewerId}
+        key={view.attempt.id}
+        initial={view}
+        api={api}
+        game={finance}
+        origin={origin}
+        level={level}
+      />
+    )
+  const game = mechanic === 'vila' ? vilaGame(view.content) : undefined
+  if (
+    game &&
+    !view.attempt.sharedSessionId &&
+    !view.revisionWithdrawn &&
+    ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
+      view.attempt.state,
+    )
+  )
+    return (
+      <VilaAttempt
+        initial={view}
+        api={api}
+        game={game.game}
+        tier={game.tier}
+        origin={origin}
+        level={level}
+      />
+    )
+  if (
+    mechanic &&
+    mechanic !== 'vila' &&
+    mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_realizador' &&
+    mechanic !== 'fin_visionario' &&
+    mechanic !== 'fin_arquiteto' &&
+    mechanic !== 'fin_inventor'
+  ) {
+    const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
+    const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
+    const tela = faiscaTelaDoJogo(view, mechanic, {
+      back,
+      onExit: () => router.push(back.href),
+    })
+    return <FaiscaTelaDeJogo cores={tela.cores}>{player(tela.game)}</FaiscaTelaDeJogo>
+  }
+  return (
+    <KidsBand tone="creme">
+      {courseBack ? (
+        <KidsBackButton
+          href={courseBack.href}
+          label={courseBack.label}
+          showLabel
+          className="mb-4"
+        />
+      ) : null}
+      {player()}
+    </KidsBand>
   )
 }

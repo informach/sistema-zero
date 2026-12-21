@@ -1,4 +1,5 @@
-import { createContext, useContext } from 'react'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
+import { createContext, type ReactNode, useContext } from 'react'
 
 /**
  * CHROME DO HOST na Topbar e na lista de projetos (07/09/2026): o botão de esconder o
@@ -53,11 +54,37 @@ export interface StudioHostChromeAccount {
   label: string
 }
 
+/**
+ * O "Ouvir" da plataforma (galeria do Estúdio da Faísca, 18/12/2026): o host desenha o botão com a
+ * voz do Zappy (no Kids, o `ZappyOuvirButton`), no molde do `listen` do Pensa. `textoLivre` marca
+ * texto escrito pela criança (o nome de um jogo): só a voz do aparelho, nunca o serviço de voz. Sem
+ * host, a galeria usa um botão próprio com a voz do aparelho.
+ */
+export interface StudioHostListenProps {
+  textos: readonly string[]
+  /** O nome acessível ("Ouvir", "Ouvir o Zappy", "Ouvir Zappy na praia"). */
+  rotulo?: string
+  textoLivre?: boolean
+  /** Só o ícone, num círculo (ao lado de um nome). */
+  compacto?: boolean
+  className?: string
+}
+export type StudioHostListen = (props: StudioHostListenProps) => ReactNode
+
 export interface StudioHostChrome {
   menu: StudioHostChromeMenu | null
   status: StudioHostChromeStatus | null
   back: StudioHostChromeBack | null
   account: StudioHostChromeAccount | null
+  /**
+   * A moldura do Família (17/12/2026): só a conta adulta do Família manda. Com ela o editor troca
+   * a barra de sempre pelo cabeçalho marinho, a barra branca e o rodapé de
+   * `@sistemazero/ui/editor-frame` (ver `components/layout/frame/`). O Kids, as aulas e o admin
+   * nunca mandam, e nada muda para eles. Só tipo importado: o desenho mora no Shell e na Topbar.
+   */
+  frame?: EditorFrameInfo | null
+  /** O "Ouvir" com a voz do Zappy (só o Kids manda). */
+  listen?: StudioHostListen
 }
 
 const StudioHostChromeContext = createContext<StudioHostChrome | null>(null)

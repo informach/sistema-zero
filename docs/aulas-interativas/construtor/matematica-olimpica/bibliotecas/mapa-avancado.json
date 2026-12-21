@@ -1,0 +1,1021 @@
+{
+  "biblioteca": "matematica-construtor-avancado",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Quem pesa mais?",
+      "rodadas": [
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 1,
+            "caso": 0
+          },
+          {
+            "chave": "balancas-3",
+            "etapa": 2,
+            "caso": 1
+          }
+        ],
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 4,
+            "caso": 3
+          },
+          {
+            "chave": "balancas-3",
+            "etapa": 8,
+            "caso": 7
+          }
+        ],
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 5,
+            "caso": 4
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "O torneio da balança",
+      "rodadas": [
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 3,
+            "caso": 2
+          },
+          {
+            "chave": "balancas-3",
+            "etapa": 6,
+            "caso": 5
+          }
+        ],
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 7,
+            "caso": 6
+          },
+          {
+            "chave": "balancas-3",
+            "etapa": 9,
+            "caso": 8
+          }
+        ],
+        [
+          {
+            "chave": "balancas-3",
+            "etapa": 10,
+            "caso": 9
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Duas coleções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.igualdade.advanced.1",
+            "etapa": 1,
+            "caso": 82
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.igualdade.advanced.2",
+            "etapa": 1,
+            "caso": 83
+          },
+          {
+            "chave": "mo.construtor.igualdade.advanced.3",
+            "etapa": 1,
+            "caso": 84
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.igualdade.advanced.4",
+            "etapa": 1,
+            "caso": 85
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Cabe mais um grupo?",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 4,
+            "caso": 33
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.operacoes.advanced.1",
+            "etapa": 1,
+            "caso": 125
+          },
+          {
+            "chave": "mo.construtor.operacoes.advanced.2",
+            "etapa": 1,
+            "caso": 126
+          },
+          {
+            "chave": "mo.construtor.operacoes.advanced.3",
+            "etapa": 1,
+            "caso": 127
+          },
+          {
+            "chave": "mo.construtor.operacoes.advanced.4",
+            "etapa": 1,
+            "caso": 128
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.divisao-euclidiana.advanced.1",
+            "etapa": 1,
+            "caso": 131
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "A última peça",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.gavetas.advanced.1",
+            "etapa": 1,
+            "caso": 136
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.gavetas.advanced.2",
+            "etapa": 1,
+            "caso": 137
+          },
+          {
+            "chave": "mo.construtor.gavetas.advanced.3",
+            "etapa": 1,
+            "caso": 138
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.gavetas.advanced.4",
+            "etapa": 1,
+            "caso": 139
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "Dominós no piso",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 1,
+            "caso": 10
+          },
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 8,
+            "caso": 17
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 2,
+            "caso": 11
+          },
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 7,
+            "caso": 16
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 10,
+            "caso": 29
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo": "Cobrir sem buracos",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 3,
+            "caso": 12
+          },
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 5,
+            "caso": 14
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 4,
+            "caso": 13
+          },
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 6,
+            "caso": 15
+          },
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 9,
+            "caso": 18
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-4",
+            "etapa": 10,
+            "caso": 19
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 8,
+      "titulo": "Girar e refletir",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 1,
+            "caso": 20
+          },
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 3,
+            "caso": 22
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 7,
+            "caso": 26
+          },
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 8,
+            "caso": 27
+          },
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 9,
+            "caso": 28
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.transformacoes.advanced.1",
+            "etapa": 1,
+            "caso": 108
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 9,
+      "titulo": "A oficina de recortes",
+      "rodadas": [
+        [
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 2,
+            "caso": 21
+          },
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 6,
+            "caso": 25
+          },
+          {
+            "chave": "investigacao.composicao-de-figuras",
+            "etapa": 1,
+            "caso": 43
+          }
+        ],
+        [
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 4,
+            "caso": 23
+          },
+          {
+            "chave": "composicao-de-figuras-5",
+            "etapa": 5,
+            "caso": 24
+          },
+          {
+            "chave": "investigacao.composicao-de-figuras",
+            "etapa": 2,
+            "caso": 44
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.composicao-de-figuras",
+            "etapa": 3,
+            "caso": 45
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 10,
+      "titulo": "A caixa em camadas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.oficina-pecas.advanced",
+            "etapa": 1,
+            "caso": 140
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.oficina-pecas.advanced",
+            "etapa": 2,
+            "caso": 141
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.oficina-pecas.advanced",
+            "etapa": 3,
+            "caso": 142
+          },
+          {
+            "chave": "mo.construtor.cubos.advanced.1",
+            "etapa": 1,
+            "caso": 107
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 11,
+      "titulo": "As ruas de Iris",
+      "rodadas": [
+        [
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 1,
+            "caso": 55
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 2,
+            "caso": 56
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 3,
+            "caso": 57
+          }
+        ],
+        [
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 4,
+            "caso": 58
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 5,
+            "caso": 59
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 7,
+            "caso": 61
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l07.restricoes",
+            "etapa": 1,
+            "caso": 76
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 12,
+      "titulo": "Todos os caminhos",
+      "rodadas": [
+        [
+          {
+            "chave": "investigacao.caminhos",
+            "etapa": 1,
+            "caso": 40
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.caminhos",
+            "etapa": 2,
+            "caso": 41
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.caminhos",
+            "etapa": 3,
+            "caso": 42
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 13,
+      "titulo": "Meu mapa de viagem",
+      "rodadas": [
+        [
+          {
+            "chave": "investigacao.orientacao-espacial",
+            "etapa": 1,
+            "caso": 46
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 6,
+            "caso": 60
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.orientacao-espacial",
+            "etapa": 2,
+            "caso": 47
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 8,
+            "caso": 62
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 9,
+            "caso": 63
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.orientacao-espacial",
+            "etapa": 3,
+            "caso": 48
+          },
+          {
+            "chave": "orientacao-espacial-5",
+            "etapa": 10,
+            "caso": 64
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 14,
+      "titulo": "Pelo ponto ou por fora?",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.caminhos.advanced.1",
+            "etapa": 1,
+            "caso": 117
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.caminhos.advanced.2",
+            "etapa": 1,
+            "caso": 118
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.caminhos.advanced.3",
+            "etapa": 1,
+            "caso": 119
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 15,
+      "titulo": "Entre dois toques",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 1,
+            "caso": 30
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 5,
+            "caso": 34
+          },
+          {
+            "chave": "mo.construtor.relogio.advanced.1",
+            "etapa": 1,
+            "caso": 91
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.relogio.advanced.2",
+            "etapa": 1,
+            "caso": 92
+          },
+          {
+            "chave": "mo.construtor.relogio.advanced.3",
+            "etapa": 1,
+            "caso": 93
+          },
+          {
+            "chave": "mo.construtor.relogio.advanced.4",
+            "etapa": 1,
+            "caso": 94
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 6,
+            "caso": 35
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.calendario.advanced.1",
+            "etapa": 1,
+            "caso": 133
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 16,
+      "titulo": "Figuras que crescem",
+      "rodadas": [
+        [
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 1,
+            "caso": 65
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 2,
+            "caso": 66
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 3,
+            "caso": 67
+          }
+        ],
+        [
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 4,
+            "caso": 68
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 5,
+            "caso": 69
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 6,
+            "caso": 70
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 7,
+            "caso": 71
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 8,
+            "caso": 72
+          },
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 9,
+            "caso": 73
+          }
+        ],
+        [
+          {
+            "chave": "padroes-iniciais-4",
+            "etapa": 10,
+            "caso": 74
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 17,
+      "titulo": "O segredo do ciclo",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.ciclo.advanced.1",
+            "etapa": 1,
+            "caso": 86
+          },
+          {
+            "chave": "investigacao.padroes-iniciais",
+            "etapa": 1,
+            "caso": 49
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.ciclo.advanced.2",
+            "etapa": 1,
+            "caso": 87
+          },
+          {
+            "chave": "mo.construtor.ciclo.advanced.3",
+            "etapa": 1,
+            "caso": 88
+          },
+          {
+            "chave": "investigacao.padroes-iniciais",
+            "etapa": 2,
+            "caso": 50
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.ciclo.advanced.4",
+            "etapa": 1,
+            "caso": 89
+          },
+          {
+            "chave": "investigacao.padroes-iniciais",
+            "etapa": 3,
+            "caso": 51
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 18,
+      "titulo": "Senhas sem repetição",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.decimal.advanced.1",
+            "etapa": 1,
+            "caso": 78
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 2,
+            "caso": 31
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.decimal.advanced.2",
+            "etapa": 1,
+            "caso": 79
+          },
+          {
+            "chave": "mo.construtor.decimal.advanced.3",
+            "etapa": 1,
+            "caso": 80
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.decimal.advanced.4",
+            "etapa": 1,
+            "caso": 81
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 19,
+      "titulo": "Duplas e códigos",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 8,
+            "caso": 37
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 10,
+            "caso": 39
+          },
+          {
+            "chave": "mo.construtor.contagem.advanced.1",
+            "etapa": 1,
+            "caso": 113
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.advanced.2",
+            "etapa": 1,
+            "caso": 114
+          },
+          {
+            "chave": "mo.construtor.contagem.advanced.3",
+            "etapa": 1,
+            "caso": 115
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.advanced.4",
+            "etapa": 1,
+            "caso": 116
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 20,
+      "titulo": "Uma semana em dados",
+      "rodadas": [
+        [
+          {
+            "chave": "investigacao.tabelas",
+            "etapa": 1,
+            "caso": 52
+          },
+          {
+            "chave": "laboratorio.l14.cruzar-e-julgar",
+            "etapa": 1,
+            "caso": 77
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.tabelas",
+            "etapa": 2,
+            "caso": 53
+          },
+          {
+            "chave": "mo.construtor.dados.advanced.1",
+            "etapa": 1,
+            "caso": 121
+          },
+          {
+            "chave": "mo.construtor.dados.advanced.2",
+            "etapa": 1,
+            "caso": 122
+          }
+        ],
+        [
+          {
+            "chave": "investigacao.tabelas",
+            "etapa": 3,
+            "caso": 54
+          },
+          {
+            "chave": "mo.construtor.dados.advanced.3",
+            "etapa": 1,
+            "caso": 123
+          },
+          {
+            "chave": "mo.construtor.dados.advanced.4",
+            "etapa": 1,
+            "caso": 124
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 21,
+      "titulo": "Lugares e grupos",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 3,
+            "caso": 32
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 7,
+            "caso": 36
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 9,
+            "caso": 38
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fila.advanced.1",
+            "etapa": 1,
+            "caso": 90
+          },
+          {
+            "chave": "mo.construtor.conjuntos.advanced.1",
+            "etapa": 1,
+            "caso": 109
+          },
+          {
+            "chave": "mo.construtor.conjuntos.advanced.2",
+            "etapa": 1,
+            "caso": 110
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.conjuntos.advanced.3",
+            "etapa": 1,
+            "caso": 111
+          },
+          {
+            "chave": "mo.construtor.conjuntos.advanced.4",
+            "etapa": 1,
+            "caso": 112
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 22,
+      "titulo": "A régua e o contorno",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.regua.advanced.1",
+            "etapa": 1,
+            "caso": 95
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.advanced.1",
+            "etapa": 1,
+            "caso": 132
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.perimetro.advanced.1",
+            "etapa": 1,
+            "caso": 102
+          },
+          {
+            "chave": "mo.construtor.perimetro.advanced.2",
+            "etapa": 1,
+            "caso": 103
+          },
+          {
+            "chave": "mo.construtor.perimetro.advanced.3",
+            "etapa": 1,
+            "caso": 104
+          },
+          {
+            "chave": "mo.construtor.perimetro.advanced.4",
+            "etapa": 1,
+            "caso": 105
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.extremos.advanced.1",
+            "etapa": 1,
+            "caso": 134
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 23,
+      "titulo": "Trocas de valor",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.trocas-posicionais.advanced.1",
+            "etapa": 1,
+            "caso": 129
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.multiplicar-decompor.advanced.1",
+            "etapa": 1,
+            "caso": 130
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.porcentagem.advanced.1",
+            "etapa": 1,
+            "caso": 100
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 24,
+      "titulo": "Partes do que sobrou",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.fracoes.advanced.1",
+            "etapa": 1,
+            "caso": 96
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fracoes.advanced.2",
+            "etapa": 1,
+            "caso": 97
+          },
+          {
+            "chave": "mo.construtor.fracoes.advanced.3",
+            "etapa": 1,
+            "caso": 98
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fracoes.advanced.4",
+            "etapa": 1,
+            "caso": 99
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 25,
+      "titulo": "Basta um exemplo?",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l05.contar-quadrados",
+            "etapa": 1,
+            "caso": 75
+          },
+          {
+            "chave": "mo.construtor.proporcao.advanced.1",
+            "etapa": 1,
+            "caso": 101
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.area.advanced.1",
+            "etapa": 1,
+            "caso": 106
+          },
+          {
+            "chave": "mo.construtor.poligonos.advanced.1",
+            "etapa": 1,
+            "caso": 135
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.logica.advanced.1",
+            "etapa": 1,
+            "caso": 120
+          }
+        ]
+      ]
+    }
+  ]
+}

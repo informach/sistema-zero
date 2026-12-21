@@ -270,6 +270,16 @@ export class SceneAxisHandles {
     this.element.style.visibility = Math.abs(projected.z) <= 1 ? 'visible' : 'hidden'
     const x = ((projected.x + 1) * width) / 2,
       y = ((1 - projected.y) * height) / 2
+    // Na montagem por toque, deixe espaço até a borda também quando a peça
+    // nasce ao lado de outra. A ponta continua com 44 px e o arraste não muda.
+    const compact = this.canvas.hasAttribute('data-mld-montar') || width < 900 || height < 520
+    const limit = compact
+      ? Math.max(
+          48,
+          Math.min(width * 0.29, height * 0.29, x - 24, width - x - 24, y - 24, height - y - 24),
+        )
+      : Infinity
+    const ringRadius = Math.min(118, limit)
     for (const [axis, group] of this.handles) {
       group.setAttribute('transform', `translate(${x} ${y})`)
       if (axis === 'plane') continue
@@ -280,7 +290,7 @@ export class SceneAxisHandles {
         let scale =
           projected
             .clone()
-            .add(new Vector3(236 / width, 0, 0))
+            .add(new Vector3((2 * ringRadius) / width, 0, 0))
             .unproject(camera)
             .distanceTo(origin) / Math.max(a.length(), b.length())
         let radius = 0
@@ -296,8 +306,8 @@ export class SceneAxisHandles {
             samples.push([((p.x - projected.x) * width) / 2, ((projected.y - p.y) * height) / 2])
           }
           radius = Math.max(...samples.map(([px, py]) => Math.hypot(px, py)))
-          if (!Number.isFinite(radius) || radius <= 0 || Math.abs(radius - 118) < 0.05) break
-          scale *= 118 / radius
+          if (!Number.isFinite(radius) || radius <= 0 || Math.abs(radius - ringRadius) < 0.05) break
+          scale *= ringRadius / radius
         }
         // Ring hit testing uses the corresponding world plane; hide a plane viewed edge-on.
         this.ray.setFromCamera(new Vector2(projected.x, projected.y), camera)
@@ -322,7 +332,7 @@ export class SceneAxisHandles {
         dy = ((projected.y - end.y) * height) / 2,
         length = Math.hypot(dx, dy)
       group.style.visibility = length > 0.2 ? 'visible' : 'hidden'
-      const reach = this.kind === 'pivot' ? 106 : axis === 1 ? 129 : 175
+      const reach = Math.min(limit, this.kind === 'pivot' ? 106 : axis === 1 ? 129 : 175)
       const ex = (dx / Math.max(length, 1e-8)) * reach,
         ey = (dy / Math.max(length, 1e-8)) * reach
       for (const line of group.querySelectorAll('line')) {

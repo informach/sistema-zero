@@ -28,6 +28,8 @@ import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
+  activityAssessmentGrades,
+  activityAssessmentPlans,
   activityAttemptOperations,
   activityAttempts,
   activitySuggestions,
@@ -72,7 +74,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v12'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v17'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -215,6 +217,10 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   { key: 'studio_student_test_runs', where: bySubject },
   // O diário de testes do Inventor (11/12/2026; a regra passou a `members-learner-v12`).
   { key: 'lesson_learner_investigations', where: byProfile },
+  // Os arquivos que o responsável mandou para a criança (16/12/2026; a regra passou a
+  // `members-learner-v13`). O arquivo fica em `creations/<perfil>/envios-do-responsavel/`,
+  // retirado com a pasta como o áudio abaixo.
+  { key: 'guardian_creation_drops', where: byProfile },
   // O áudio fica em `creations/<perfil>/voice/`, que o apagamento das criações agenda (pasta
   // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
   { key: 'private_narrations', where: byProfile },
@@ -431,6 +437,16 @@ async function eraseLearnerAttemptsOn(
     .where(eq(activityAttempts.profileId, profileId))
     .orderBy(asc(activityAttempts.id))
     .for('update')
+  // A autorização do link e a sondagem pertencem ao perfil de origem, mesmo após junção.
+  // Limpar antes das tentativas para contar os links que a cascata também removeria.
+  for (const table of ['activity_assessment_share_links', 'realizador_placements'] as const) {
+    await beforeSql()
+    const removed = await count(
+      tx,
+      sql`delete from ${T(table)} where ${byProfile(profileId)} returning 1`,
+    )
+    if (removed) deleted[table] = removed
+  }
   const attemptIds = attempts.map((row) => row.id)
   let objectsQueued = 0,
     legacyQueued = 0
@@ -440,6 +456,22 @@ async function eraseLearnerAttemptsOn(
     legacyQueued += await objects.retireLegacyRevisions(tx, { kind: 'attempt', id }, beforeSql)
   }
   if (attemptIds.length) {
+    // A nota do responsável no item c (18/12/2026; a regra passou a `members-learner-v14`). A FK
+    // em cascata também a levaria com a tentativa; aqui ela sai contada.
+    await beforeSql()
+    deleted.activity_assessment_grades = await count(
+      tx,
+      sql`delete from ${activityAssessmentGrades} where ${inArray(activityAssessmentGrades.attemptId, attemptIds)} returning 1`,
+    )
+    // O plano da prova do Arquiteto (18/12/2026, regra `members-learner-v15`): a estratégia, a meta
+    // e a escolha de mostrar o processo. ⚠️ Chave no recibo só quando havia plano: o `deleted` do
+    // contrato aceita no máximo 100 chaves e o par já chega perto (ver o livro da junção).
+    await beforeSql()
+    const plans = await count(
+      tx,
+      sql`delete from ${activityAssessmentPlans} where ${inArray(activityAssessmentPlans.attemptId, attemptIds)} returning 1`,
+    )
+    if (plans) deleted.activity_assessment_plans = plans
     await beforeSql()
     deleted.participation_evidence = await count(
       tx,
@@ -630,6 +662,15 @@ const STAGES: readonly ((context: StageContext) => Promise<Partial<Tally>>)[] = 
     }
     const ledger = await eraseProfileMergeLedgerOn(tx, profileId, budget)
     if (ledger) deleted.profile_merge_ledger = ledger
+    // As marcas dos jogos do Estúdio (tirado e nome novo, 18/12/2026; a regra passou a
+    // `members-learner-v16`). ⚠️ A chave só entra no recibo quando havia marca: o `deleted` aceita
+    // 100 chaves.
+    await budget()
+    const marks = await count(
+      tx,
+      sql`delete from ${T('studio_game_marks')} where ${byProfile(profileId)} returning 1`,
+    )
+    if (marks) deleted.studio_game_marks = marks
     return { deleted }
   },
   async ({ tx, profileId, budget }) => {

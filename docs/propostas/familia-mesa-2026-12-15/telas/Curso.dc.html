@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Curso</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cover{border-radius:16px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:140px}
+.trk{border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.trk .band{padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:104px;justify-content:space-between}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a class="on" href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+<div class="crumbs"><a href="Aprender.dc.html">Aprender</a><span aria-hidden="true">›</span><span>Curso</span></div>
+<header class="card" style="padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 360px">
+  <div style="background:var(--navy-2);color:#fff;padding:32px;display:flex;flex-direction:column;gap:14px;justify-content:space-between">
+    <div class="row" style="gap:8px"><span class="tag" style="background:#fff;color:var(--navy)">Curso para você</span><span class="tag" style="background:rgb(255 255 255/.14);color:#fff">7 aulas</span></div>
+    <div class="col" style="gap:8px"><h1 style="color:#fff;font-size:42px">Transformando o vilão em aliado</h1><p style="color:var(--navy-ink)">com Helena. Sete aulas, sem tarefas nem quiz, para assistir no seu ritmo.</p></div>
+    <div class="col" style="gap:6px;max-width:520px"><div class="row small" style="justify-content:space-between;color:var(--navy-ink)"><span>4 de 7 aulas concluídas</span><span>57%</span></div><div class="bar" style="background:rgb(255 255 255/.18)"><i style="width:57%;background:var(--star)"></i></div></div>
+    <div class="row" style="gap:10px"><a class="btn" href="Aula.dc.html" style="background:#fff;color:var(--navy)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:var(--navy);stroke:none"><path d="M7 4.5v15l12-7.5z"/></svg>Continuar de onde parei</a><button class="btn" style="background:transparent;color:#fff;border-color:rgb(255 255 255/.4)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Na minha lista</button></div>
+  </div>
+  <div data-picture-slot style="background:color-mix(in oklab,var(--navy-2) 22%,white);display:grid;place-items:center;font-weight:800;color:var(--navy);min-height:320px">Foto da Helena</div>
+</header>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start">
+  <section class="card col" style="gap:8px" aria-labelledby="aulas">
+    <div class="row" style="justify-content:space-between"><h2 id="aulas">Aulas</h2><span class="small muted">Módulo único</span></div>
+    <ol style="list-style:none;margin:0;padding:0">
+      <li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:var(--ok)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Aula 1 · [TÍTULO DA AULA]</b></div><span class="tag t-ok">Concluída</span><a class="btn btn-q btn-sm" href="Aula.dc.html">Rever</a></li><li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:var(--ok)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Aula 2 · [TÍTULO DA AULA]</b></div><span class="tag t-ok">Concluída</span><a class="btn btn-q btn-sm" href="Aula.dc.html">Rever</a></li><li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:var(--ok)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Aula 3 · [TÍTULO DA AULA]</b></div><span class="tag t-ok">Concluída</span><a class="btn btn-q btn-sm" href="Aula.dc.html">Rever</a></li><li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:var(--ok)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="col" style="gap:2px"><b>Aula 4 · [TÍTULO DA AULA]</b></div><span class="tag t-ok">Concluída</span><a class="btn btn-q btn-sm" href="Aula.dc.html">Rever</a></li>
+      <li style="background:var(--blue-50);border-radius:14px;display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:var(--aprender)">5</span><div class="col" style="gap:2px"><b>Aula 5 · [TÍTULO DA AULA]</b><span class="small muted">Onde você parou: “Testar a frase de acolhimento antes do jantar e contar como foi.”</span></div><span class="tag t-bl">Continue aqui</span><a class="btn btn-p btn-sm" href="Aula.dc.html">Continuar</a></li>
+      <li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:#fff;color:var(--ink-2);border:2px solid var(--line-2)">6</span><div class="col" style="gap:2px"><b>Aula 6 · [TÍTULO DA AULA]</b></div><a class="btn btn-q btn-sm" href="Aula.dc.html">Abrir</a></li>
+      <li style="display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 12px;border-bottom:1px solid var(--line)"><span class="av av-sm" style="background:#fff;color:var(--ink-2);border:2px solid var(--line-2)">7</span><div class="col" style="gap:2px"><b>Aula 7 · [TÍTULO DA AULA]</b><span class="small muted">Na última aula, um convite para o seu filho experimentar o Cadê Todo Mundo? por sete dias.</span></div><a class="btn btn-q btn-sm" href="Aula.dc.html">Abrir</a></li>
+    </ol>
+    <div class="flat row" style="gap:14px;margin-top:8px"><span class="ico" style="background:var(--star-50);color:#7A5200"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div class="col" style="gap:2px"><b>Certificado do curso</b><span class="small muted">Fica pronto quando você concluir as 7 aulas, com o seu nome completo.</span></div></div>
+  </section>
+  <aside class="col" style="gap:16px">
+    <div class="card col" style="gap:10px"><h3>Materiais de apoio</h3><div class="row" style="gap:12px"><span class="ico" style="background:var(--aprender-50);color:var(--aprender)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span><div class="col" style="gap:0;flex:1"><b>Apostila do curso</b><span class="xs muted">PDF</span></div><a class="btn btn-s btn-sm" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M12 4v12M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>Baixar</a></div></div>
+    <div class="card col" style="gap:10px"><h3>Travou em algum ponto?</h3>
+      <div class="field"><label for="duv">Sua dúvida sobre este curso</label><textarea id="duv" rows="3" class="input" style="padding:10px 14px;min-height:88px" placeholder="Escreva sem identificar crianças ou outras pessoas"></textarea></div>
+      <p class="xs muted">Suas dúvidas ajudam a melhorar as aulas. Quando houver uma explicação complementar, ela aparece aqui, sem promessa de resposta individual.</p>
+      <button class="btn btn-s">Enviar dúvida</button>
+    </div>
+    <div class="card col" style="gap:10px"><h3>Avaliar o curso</h3><div class="row" style="gap:4px;color:var(--line-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><p class="small muted">Leva menos de um minuto e ajuda outras famílias a escolher.</p><button class="btn btn-q" style="align-self:flex-start;padding:0">Avaliar</button></div>
+  </aside>
+</div>
+<p class="nota">Títulos das aulas entre colchetes: vêm do curso cadastrado no Admin. A tela não mostra duração nem professor que o catálogo não tem.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

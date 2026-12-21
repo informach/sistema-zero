@@ -18,12 +18,14 @@ import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
   LESSON_MOLDA_FORMAT_VERSION,
+  LESSON_MOLDA_MAX_READ_VERSION,
   type LessonDraftChannel,
   type LessonDraftConflictOutcome,
   LessonDraftOutdatedError,
   type LessonDraftRemote,
   type LessonDraftState,
   type LessonDraftUpload,
+  lessonMoldaDeclaredFormatVersion,
 } from './lesson-draft-cloud'
 import type { KidsLessonDraftCloud } from './lesson-draft-transport'
 import { sessionFetch } from './session-fetch'
@@ -235,6 +237,15 @@ async function bytesSha256(bytes: Uint8Array): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 /** O texto canônico do pedido (`value === value.trim()`): o corte pode deixar um espaço no fim. */
+/** O JSON do documento, ou `null` quando não abre (a versão cai no passo publicado). */
+function jsonOrNull(json: string): unknown {
+  try {
+    return JSON.parse(json)
+  } catch {
+    return null
+  }
+}
+
 const clip = (value: string, max: number) =>
   Array.from(value.trim()).slice(0, max).join('').trimEnd()
 
@@ -507,9 +518,9 @@ function canalEscola(
         pintaFormat > PINTA_MAX_READ_FORMAT_VERSION)
     )
       throw new LessonDraftOutdatedError()
-    // O mesmo teto da conta (`maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION`): a cena de um
+    // O mesmo teto da conta (`maxFormatVersion: LESSON_MOLDA_MAX_READ_VERSION`): a cena de um
     // editor mais novo só abre na página nova.
-    if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_FORMAT_VERSION)
+    if (ferramenta === 'molda' && (item.formatVersion ?? 1) > LESSON_MOLDA_MAX_READ_VERSION)
       throw new LessonDraftOutdatedError()
     if (ferramenta === 'pensa' && item.formatVersion !== 1) throw new LessonDraftOutdatedError()
     const date = Date.parse(response.headers.get('date') ?? '')
@@ -558,7 +569,15 @@ function canalEscola(
     } else {
       json = subida.documentJson ?? JSON.stringify(subida.document)
       encoding = { kind: 'molda_document' }
-      formatVersion = LESSON_MOLDA_FORMAT_VERSION
+      // A versão que o produtor declarou (a do JSON com o piso do passo publicado); sem ela, a do
+      // próprio documento pela mesma régua.
+      formatVersion =
+        typeof subida.formatVersion === 'number' &&
+        Number.isSafeInteger(subida.formatVersion) &&
+        subida.formatVersion >= LESSON_MOLDA_FORMAT_VERSION &&
+        subida.formatVersion <= LESSON_MOLDA_MAX_READ_VERSION
+          ? subida.formatVersion
+          : lessonMoldaDeclaredFormatVersion(subida.document ?? jsonOrNull(json))
     }
     const main = await options.gzip(json)
     const declared = []

@@ -1,4 +1,7 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type ReactNode, useEffect, useId, useState } from 'react'
+import { Layers, SlidersHorizontal } from '../../ui/icons'
 import { useMediaQuery } from '../../ui/useMediaQuery'
 
 /** As abas do painel compacto: o mesmo segmentado em pílula das abas Modelar/Pintar/Animar. */
@@ -9,15 +12,19 @@ const INSPECTOR_TAB =
 export function SceneInspectorSections({
   mode,
   overview,
+  activeTool,
   pieces,
   children,
 }: {
   mode: 'model' | 'paint' | 'animation'
   overview?: ReactNode
+  activeTool?: string
   pieces: ReactNode
   children: ReactNode
 }) {
-  const compact = useMediaQuery('(max-width: 1100px)')
+  const band = useCreatorPresentation()?.band
+  const simple = mode === 'model' && creatorBandLayout(band) !== null
+  const compact = useMediaQuery('(max-width: 1100px)') || simple
   const id = useId()
   const [tab, setTab] = useState<'pieces' | 'details' | 'overview'>(
     mode === 'paint' ? 'overview' : mode === 'animation' ? 'pieces' : 'details',
@@ -26,6 +33,10 @@ export function SceneInspectorSections({
     () => setTab(mode === 'paint' ? 'overview' : mode === 'animation' ? 'pieces' : 'details'),
     [mode],
   )
+  // Se a criança mudar de ferramenta enquanto procura uma peça, mostre o ajuste novo.
+  useEffect(() => {
+    if (simple && activeTool) setTab('details')
+  }, [simple, activeTool])
   const piecesSection = (
     <section
       id={`${id}-pieces`}
@@ -118,6 +129,7 @@ export function SceneInspectorSections({
             className={INSPECTOR_TAB}
             onClick={() => setTab('pieces')}
           >
+            {simple && <Layers aria-hidden="true" />}
             Peças
           </button>
           {mode !== 'model' && (
@@ -145,6 +157,7 @@ export function SceneInspectorSections({
               className={INSPECTOR_TAB}
               onClick={() => setTab('details')}
             >
+              {simple && <SlidersHorizontal aria-hidden="true" />}
               {mode === 'animation' ? 'Pose' : 'Ajustar'}
             </button>
           )}

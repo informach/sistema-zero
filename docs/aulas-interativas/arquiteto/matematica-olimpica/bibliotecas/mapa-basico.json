@@ -1,0 +1,1699 @@
+{
+  "biblioteca": "matematica-arquiteto-basico",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Casas e ordens",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.decimal.basic.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.basic.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.basic.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.decimal.basic.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.basic.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.extremos.basic.2",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.basic.3",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.basic.4",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Ao trocar 2 e 7 em 274, por que o número aumenta?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Trocas na soma",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.igualdade.basic.1",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.basic.2",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.basic.3",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.igualdade.basic.4",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.trocas-posicionais.basic.1",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.trocas-posicionais.basic.2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.trocas-posicionais.basic.3",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.trocas-posicionais.basic.4",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Ao juntar 16 unidades, o que passa para a casa seguinte?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Produtos em partes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.operacoes.basic.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.operacoes.basic.2",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.operacoes.basic.3",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.operacoes.basic.4",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.basic.1",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.basic.2",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.basic.3",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.basic.4",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual decomposição mantém o valor de 32 × 17?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Divisão na prática",
+      "rodadas": [
+        [
+          {
+            "chave": "restos-1",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 2,
+            "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 3,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 4,
+            "caso": 27,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "restos-1",
+            "etapa": 5,
+            "caso": 28,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 6,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 7,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "restos-1",
+            "etapa": 8,
+            "caso": 31,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.divisao-euclidiana.basic.1",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisao-euclidiana.basic.2",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisao-euclidiana.basic.3",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisao-euclidiana.basic.4",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Com 73 pessoas e 12 assentos por van, qual plano funciona?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Restos e divisores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.divisibilidade.basic.1",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisibilidade.basic.2",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.divisibilidade.basic.3",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.divisibilidade.basic.4",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.basic.1",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.mdc.basic.2",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.basic.3",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.mdc.basic.4",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual é o maior tamanho de grupo que divide tanto 18 quanto 24?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Medidas e cortes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.fracoes.basic.1",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fracoes.basic.2",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fracoes.basic.3",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.fracoes.basic.4",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.medidas-unidades.basic.1",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.medidas-unidades.basic.2",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.medidas-unidades.basic.3",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.medidas-unidades.basic.4",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma fita de 2 m rende cinco partes iguais. Cada parte mede quanto?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Além dos 100%",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.porcentagem.basic.1",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.basic.2",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.basic.3",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.porcentagem.basic.4",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l03.base-percentual",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l03.base-percentual",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l03.base-e-acima-de-cem",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l03.base-e-acima-de-cem",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Qual comparação vale para 150% de 80?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Razão constante",
+      "rodadas": [
+        [
+          {
+            "chave": "proporcao-2",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-2",
+            "etapa": 2,
+            "caso": 61,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-2",
+            "etapa": 3,
+            "caso": 62,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "proporcao-2",
+            "etapa": 4,
+            "caso": 63,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-2",
+            "etapa": 5,
+            "caso": 64,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "proporcao-2",
+            "etapa": 6,
+            "caso": 65,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-2",
+            "etapa": 7,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "proporcao-2",
+            "etapa": 8,
+            "caso": 67,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se uma gráfica cobra uma taxa fixa mais um valor por folha, dobrar as folhas dobra o preço total?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Taxas e consumo",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.proporcao.basic.1",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.proporcao.basic.2",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.proporcao.basic.3",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.proporcao.basic.4",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l03.grandezas-e-unidades",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l03.grandezas-e-unidades",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l03.taxa-unitaria",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l03.taxa-unitaria",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Qual veículo vai mais longe com o mesmo combustível?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Escalas de projeto",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.semelhanca.basic.1",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.basic.2",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.basic.3",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.semelhanca.basic.4",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.escalas",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l06.escalas",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": true
+          },
+          {
+            "chave": "laboratorio.l06.forma-e-razao",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l06.forma-e-razao",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Ao triplicar ambos os lados de uma planta, o que ocorre com a área?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Equações em teste",
+      "rodadas": [
+        [
+          {
+            "chave": "equacoes-1",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 2,
+            "caso": 85,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 3,
+            "caso": 86,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 4,
+            "caso": 87,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "equacoes-1",
+            "etapa": 5,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 6,
+            "caso": 89,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 7,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "equacoes-1",
+            "etapa": 8,
+            "caso": 91,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.equacao.basic.1",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.equacao.basic.2",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.equacao.basic.3",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.equacao.basic.4",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma pessoa afirma que 5 resolve 3x + 1 = 15. Que teste decide?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Somas e sistemas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.quadrados-magicos.basic.1",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.quadrados-magicos.basic.2",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.quadrados-magicos.basic.3",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.quadrados-magicos.basic.4",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.sistemas.basic.1",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.sistemas.basic.2",
+            "etapa": 1,
+            "caso": 101,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.sistemas.basic.3",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.sistemas.basic.4",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quais valores satisfazem soma 14 e diferença 2?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Passos e ciclos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.ciclo.basic.1",
+            "etapa": 1,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.ciclo.basic.2",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.ciclo.basic.3",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.ciclo.basic.4",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.pa-termo",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l09.pa-termo",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.calendario.basic.1",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.calendario.basic.2",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.calendario.basic.3",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.calendario.basic.4",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma sequência parte de 7 e cresce de 2 em 2. Quantos saltos levam ao sexto termo?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Máquina de funções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.algoritmos.basic.1",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.algoritmos.basic.2",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.algoritmos.basic.3",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.algoritmos.basic.4",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.basic.1",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.funcao.basic.2",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.basic.3",
+            "etapa": 1,
+            "caso": 120,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.basic.4",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para entrada 3, dobrar e somar 4 dá o mesmo que somar 4 e dobrar?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Potências e termos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.potencias.basic.1",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.basic.2",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.basic.3",
+            "etapa": 1,
+            "caso": 124,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.potencias.basic.4",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.basic.1",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.polinomio.basic.2",
+            "etapa": 1,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.basic.3",
+            "etapa": 1,
+            "caso": 128,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.polinomio.basic.4",
+            "etapa": 1,
+            "caso": 129,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Em x² − 3x, o que acontece ao trocar 2 por −2?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Paridade e lógica",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.paridade.basic.1",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.paridade.basic.2",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.paridade.basic.3",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.paridade.basic.4",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l10.paridade",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "laboratorio.l10.paridade",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.invariante.basic.1",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.logica.basic.1",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Todo múltiplo de 4 é par. Ser par garante ser múltiplo de 4?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Lugares e caixas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.fila.basic.1",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fila.basic.2",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.fila.basic.3",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.fila.basic.4",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.basic.1",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.gavetas.basic.2",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.basic.3",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.basic.4",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Com 9 peças e 4 caixas, qual é o mínimo garantido na caixa mais cheia?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Rotas e códigos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.caminhos.basic.1",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.caminhos.basic.2",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.caminhos.basic.3",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.contagem.basic.1",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.contagem.basic.2",
+            "etapa": 1,
+            "caso": 150,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.contagem.basic.3",
+            "etapa": 1,
+            "caso": 151,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.contagem.basic.4",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.produto",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l12.produto",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Ao acrescentar uma moldura para 5 símbolos, quantos pares novos surgem?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Grupos e duplas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.conjuntos.basic.1",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.conjuntos.basic.2",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.conjuntos.basic.3",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.conjuntos.basic.4",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.basic.1",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.combinatoria.basic.2",
+            "etapa": 1,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.basic.3",
+            "etapa": 1,
+            "caso": 161,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.basic.4",
+            "etapa": 1,
+            "caso": 162,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Se as duplas passam a ter líder e vice, o que muda?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Dados e chances",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.dados.basic.1",
+            "etapa": 1,
+            "caso": 163,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.basic.2",
+            "etapa": 1,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.basic.3",
+            "etapa": 1,
+            "caso": 165,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.dados.basic.4",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.probabilidade.basic.1",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.probabilidade.basic.2",
+            "etapa": 1,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.probabilidade.basic.3",
+            "etapa": 1,
+            "caso": 169,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.probabilidade.basic.4",
+            "etapa": 1,
+            "caso": 170,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma urna tem 3 peças A e 2 B. Duplicar todas as quantidades muda a chance de A?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Plano cartesiano",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.coordenadas.basic.1",
+            "etapa": 1,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.coordenadas.basic.2",
+            "etapa": 1,
+            "caso": 172,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.coordenadas.basic.3",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.coordenadas.basic.4",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-1",
+            "etapa": 2,
+            "caso": 176,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 3,
+            "caso": 177,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 4,
+            "caso": 178,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 5,
+            "caso": 179,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "coordenadas-1",
+            "etapa": 6,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 7,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "coordenadas-1",
+            "etapa": 8,
+            "caso": 182,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.pontos-quadrantes",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l07.pontos-quadrantes",
+            "etapa": 1,
+            "caso": 184,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Qual movimento preserva a distância do ponto (3, 2) ao eixo y?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Diagonais e lados",
+      "rodadas": [
+        [
+          {
+            "chave": "pitagoras-1",
+            "etapa": 1,
+            "caso": 185,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 2,
+            "caso": 186,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 3,
+            "caso": 187,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 4,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 5,
+            "caso": 189,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "pitagoras-1",
+            "etapa": 6,
+            "caso": 190,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 7,
+            "caso": 191,
+            "transferencia": false
+          },
+          {
+            "chave": "pitagoras-1",
+            "etapa": 8,
+            "caso": 192,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.basic.1",
+            "etapa": 1,
+            "caso": 193,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.pitagoras.basic.2",
+            "etapa": 1,
+            "caso": 194,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.basic.3",
+            "etapa": 1,
+            "caso": 195,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.basic.4",
+            "etapa": 1,
+            "caso": 196,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.alturas-diagonais",
+            "etapa": 1,
+            "caso": 197,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l18.alturas-diagonais",
+            "etapa": 1,
+            "caso": 198,
+            "transferencia": true
+          }
+        ]
+      ],
+      "ponte": "Uma escada de 5 m alcança uma janela a 4 m de altura. A que distância da parede está o pé?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Ângulos e cortes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.angulos.basic.1",
+            "etapa": 1,
+            "caso": 199,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.basic.2",
+            "etapa": 1,
+            "caso": 200,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.basic.3",
+            "etapa": 1,
+            "caso": 201,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.angulos.basic.4",
+            "etapa": 1,
+            "caso": 202,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.poligonos.basic.1",
+            "etapa": 1,
+            "caso": 203,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.poligonos.basic.2",
+            "etapa": 1,
+            "caso": 204,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.poligonos.basic.3",
+            "etapa": 1,
+            "caso": 205,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.poligonos.basic.4",
+            "etapa": 1,
+            "caso": 206,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Quanto somam os ângulos internos de um pentágono convexo?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Área em movimento",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.area.basic.1",
+            "etapa": 1,
+            "caso": 207,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.basic.2",
+            "etapa": 1,
+            "caso": 208,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.basic.3",
+            "etapa": 1,
+            "caso": 209,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.area.basic.4",
+            "etapa": 1,
+            "caso": 210,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.decompor-e-recortar",
+            "etapa": 1,
+            "caso": 211,
+            "transferencia": false
+          },
+          {
+            "chave": "laboratorio.l05.decompor-e-recortar",
+            "etapa": 1,
+            "caso": 212,
+            "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.circulo.basic.1",
+            "etapa": 1,
+            "caso": 213,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.circulo.basic.2",
+            "etapa": 1,
+            "caso": 214,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.basic.3",
+            "etapa": 1,
+            "caso": 215,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.basic.4",
+            "etapa": 1,
+            "caso": 216,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Qual transformação mantém a área?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina de sólidos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.arquiteto.espacial.basic.1",
+            "etapa": 1,
+            "caso": 217,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.basic.2",
+            "etapa": 1,
+            "caso": 218,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.basic.3",
+            "etapa": 1,
+            "caso": 219,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.basic.4",
+            "etapa": 1,
+            "caso": 220,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.cubos.basic.1",
+            "etapa": 1,
+            "caso": 221,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.basic.2",
+            "etapa": 1,
+            "caso": 222,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.basic.3",
+            "etapa": 1,
+            "caso": 223,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.arquiteto.cubos.basic.4",
+            "etapa": 1,
+            "caso": 224,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 225,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.oficina-pecas.basic",
+            "etapa": 2,
+            "caso": 226,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.oficina-pecas.basic",
+            "etapa": 3,
+            "caso": 227,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois blocos têm a mesma frente de 3 × 2. Que medida falta para comparar os volumes?"
+    }
+  ]
+}

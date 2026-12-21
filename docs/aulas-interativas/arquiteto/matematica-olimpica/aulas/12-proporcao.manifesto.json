@@ -29,45 +29,232 @@
       "plannedVideo": "Título: Proporções encadeadas\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 6."
     },
     {
-      "key": "video-12-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 2000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4, 4],
+                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
+                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para 3 cm em 1 : 2000",
+                    "linhas": [
+                      "Na escala 1 : 2000, 1 cm vale 2000 cm.",
+                      "3 cm valem 3 × 2000 = 6000 cm.",
+                      "1 m tem 1000 cm: 6000 ÷ 1000 = 6 m.",
+                      "Resposta: 6 m."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Tirar um zero: 6000 cm = 600 m.",
+                      "1 m tem 100 cm: 6000 ÷ 100 = 60 m.",
+                      "Deixar em cm: a resposta é 6000."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "outro": "Olhe o contador: três cm de 2000 cm cada."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 6000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                    }
+                  ],
+                  "falas": [
+                    "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. 3 × 2000 é igual a quanto?",
+                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é o que a escala diz.",
+                      "Esta está certa: cada um dos 3 cm vale 2000 cm.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Tirar um zero divide por 10. Para metros, divida por 100.",
+                      "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                      "6000 está em centímetros. A pergunta pede metros."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: mantenha as grandezas e a unidade identificadas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
+                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 4000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [5],
+                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "A escala passou para 1 : 4000. E a distância de verdade?",
+                    "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 1 : 4000",
+                    "linhas": [
+                      "Com 1 : 2000, os 3 cm deram 60 m.",
+                      "A escala dobrou, então a distância cai pela metade.",
+                      "60 ÷ 2 = 30 m.",
+                      "Resposta: 30 m."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Cada cm passou a valer 4000 cm, o dobro: a distância dobra, 120 m.",
+                      "A distância fica igual: o segmento ainda tem 3 cm.",
+                      "Somar as escalas: 2000 + 4000 = 6000 cm, 60 m."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 120,
+                      "erros": [
+                        {
+                          "valor": 12000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 1200,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 12000?"
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: foi o caso de antes.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
+                      "O segmento é o mesmo, mas cada cm agora vale mais.",
+                      "Não se somam escalas: são 3 cm de 4000 cm cada."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "122.0"
-              },
-              {
-                "id": "b",
-                "label": "123.0"
-              },
-              {
-                "id": "c",
-                "label": "124.0"
-              },
-              {
-                "id": "d",
-                "label": "120.0"
-              },
-              {
-                "id": "e",
-                "label": "121.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "3×4000 cm=12000 cm=120 m."
-          }
-        ]
-      }
+      "key": "video-12-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 12-proporcao.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +343,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
@@ -168,20 +369,7 @@
         "version": 1,
         "blockIds": ["video-12-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -57,6 +57,7 @@ import {
   FaiscaRespostaFaixa,
   partesFeitas,
 } from '@/components/kids/faisca/faisca-aula'
+import { FaixaDaAula } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { useFocusMode } from '@/components/kids/focus-mode'
 import {
   InventorAprendi,
@@ -344,6 +345,8 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
+      creatorZappyVoice: true,
       ...(ponteAberta ? { ponteAberta } : {}),
       ...(inventor ? { onStudioProjectChange: aoMudarOProjeto } : {}),
       // O Arquiteto também ouve a verificação: o "O que você fez" da festa vem dela.
@@ -469,275 +472,281 @@ function ResumedLessonPlayer({
 
   return (
     <LessonPlayerProvider value={playerContext}>
-      <div
-        className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
-        // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
-        data-sz-faixa={visual ?? undefined}
-      >
-        {/* Conteúdo principal */}
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
-          {/* Navegação mínima da aula: retorno, progresso real e controles dos menus.
+      {/* A espera e a falha dos blocos de criar na faixa da aula (estados da Faísca, 16/12/2026). */}
+      <FaixaDaAula visual={visual}>
+        <div
+          className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0"
+          // A faixa da proposta visual pinta as peças comuns da aula (`app/faixa-aula.css`).
+          data-sz-faixa={visual ?? undefined}
+        >
+          {/* Conteúdo principal */}
+          <div className="flex min-w-0 flex-1 flex-col gap-6">
+            {/* Navegação mínima da aula: retorno, progresso real e controles dos menus.
               O progresso do curso continua na trilha e na lista de aulas. */}
-          <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 md:gap-4">
-            {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
+            <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 md:gap-4">
+              {/* "Voltar ao CURSO", não "à trilha": desde que a página do curso ganhou
                 a própria setinha (que vai à trilha do NÍVEL), a mesma palavra levaria
                 a dois lugares em telas seguidas. */}
-            {arquiteto ? (
-              <ArquitetoAulaTopo
-                cursoHref={courseHref}
-                cursoNome={course.title}
-                aula={lesson.title}
-                parte={
-                  parteAtual && (lesson.sections?.length ?? 0) > 1
-                    ? {
-                        numero: ((secao ?? posicaoInicial)?.index ?? 0) + 1,
-                        total: lesson.sections?.length ?? 1,
-                        titulo: parteAtual.title,
-                      }
-                    : null
-                }
-                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
-              />
-            ) : explorador || construtor ? (
-              <ExploradorAulaTopo
-                cursoHref={courseHref}
-                cursoNome={course.title}
-                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
-                moedas={moedas}
-                aulaNome={construtor ? lesson.title : undefined}
-              />
-            ) : faisca ? (
-              <FaiscaAulaTopo
-                cursoHref={courseHref}
-                cursoNome={course.title}
-                percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
-                estrelas={estrelasDestaAula({
-                  progress: lesson.sectionProgress,
-                  resposta: ultimaCumprida,
-                  concluida: lesson.completed,
-                })}
-              />
-            ) : (
-              <>
-                <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
-                <KidsLessonProgress
-                  progress={lesson.sectionProgress}
-                  posicao={secao ?? posicaoInicial}
-                  // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
-                  // único requisito pendente é o próprio bloco. Medi-lo faria a barra
-                  // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
-                  atividades={blockedByComingSoon ? [] : requirements}
+              {arquiteto ? (
+                <ArquitetoAulaTopo
+                  cursoHref={courseHref}
+                  cursoNome={course.title}
+                  aula={lesson.title}
+                  parte={
+                    parteAtual && (lesson.sections?.length ?? 0) > 1
+                      ? {
+                          numero: ((secao ?? posicaoInicial)?.index ?? 0) + 1,
+                          total: lesson.sections?.length ?? 1,
+                          titulo: parteAtual.title,
+                        }
+                      : null
+                  }
+                  percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
                 />
+              ) : explorador || construtor ? (
+                <ExploradorAulaTopo
+                  cursoHref={courseHref}
+                  cursoNome={course.title}
+                  percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                  moedas={moedas}
+                  aulaNome={construtor ? lesson.title : undefined}
+                />
+              ) : faisca ? (
+                <FaiscaAulaTopo
+                  cursoHref={courseHref}
+                  cursoNome={course.title}
+                  percentual={partesFeitas(lesson.sectionProgress, secao ?? posicaoInicial)}
+                  estrelas={estrelasDestaAula({
+                    progress: lesson.sectionProgress,
+                    resposta: ultimaCumprida,
+                    concluida: lesson.completed,
+                  })}
+                />
+              ) : (
+                <>
+                  <KidsBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
+                  <KidsLessonProgress
+                    progress={lesson.sectionProgress}
+                    posicao={secao ?? posicaoInicial}
+                    // Aula "em breve" não tem atividade: o members serve SÓ o recado, e o
+                    // único requisito pendente é o próprio bloco. Medi-lo faria a barra
+                    // dizer "0 de 1 atividade" para algo que a criança não pode fazer.
+                    atividades={blockedByComingSoon ? [] : requirements}
+                  />
+                </>
+              )}
+            </div>
+
+            {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
+            {inventor ? (
+              <InventorInvestigacao
+                viewerId={viewerId}
+                lessonId={lesson.id}
+                lessonTitle={lesson.title}
+                lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
+                parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
+                verificacao={ultimaVerificacao}
+                voz={voiceInput}
+                mudou={mudouOProjeto}
+                aoMarcarMudanca={aoMarcarMudanca}
+              />
+            ) : construtor ? (
+              <>
+                <ConstrutorPlano passos={planoAtual} />
+                {planoAtual.length ? (
+                  <ConstrutorPrevisao
+                    key={chavePrevisao ?? 'sem-parte'}
+                    chave={chavePrevisao}
+                    lessonId={lesson.id}
+                    sectionId={parteAtual?.id}
+                    inicial={previsaoNaConta}
+                    aoGuardar={registrosDaAula.guardado}
+                    viewerId={viewerId}
+                    contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
+                    voz={voiceInput}
+                  />
+                ) : null}
+                {ultimaVerificacao ? (
+                  <ConstrutorListaDeCasos
+                    resposta={ultimaVerificacao}
+                    previsao={previsaoGuardada}
+                  />
+                ) : null}
               </>
-            )}
+            ) : null}
+            <LessonSections
+              key={`${viewerId}:${lesson.id}`}
+              lesson={lesson}
+              kids
+              lessonTitle={lesson.title}
+              immersive
+              completionAction={completionAction}
+              completionMessage={completionMessage}
+              onSectionChange={aoTrocarSecao}
+              renderFeedback={(forwardAction) =>
+                resposta && !celebration && construtor ? (
+                  <ConstrutorRespostaFaixa
+                    key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                    resposta={resposta}
+                    onFechar={() => setResposta(null)}
+                    continuationAction={forwardAction}
+                    inventor={inventor}
+                  />
+                ) : jeitoPequeno(visual) && resposta && !celebration ? (
+                  <FaiscaRespostaFaixa
+                    key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
+                    resposta={resposta}
+                    onFechar={() => setResposta(null)}
+                    continuationAction={forwardAction}
+                  />
+                ) : null
+              }
+              renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
+            />
           </div>
 
-          {explorador ? <ExploradorPlano passos={planoAtual} /> : null}
-          {inventor ? (
-            <InventorInvestigacao
-              viewerId={viewerId}
-              lessonId={lesson.id}
-              lessonTitle={lesson.title}
-              lessonHref={`${courseHref}/aulas/${encodeURIComponent(lesson.id)}`}
-              parte={parteAtual ? { id: parteAtual.id, title: parteAtual.title } : null}
-              verificacao={ultimaVerificacao}
-              voz={voiceInput}
-              mudou={mudouOProjeto}
-              aoMarcarMudanca={aoMarcarMudanca}
-            />
-          ) : construtor ? (
-            <>
-              <ConstrutorPlano passos={planoAtual} />
-              {planoAtual.length ? (
-                <ConstrutorPrevisao
-                  key={chavePrevisao ?? 'sem-parte'}
-                  chave={chavePrevisao}
-                  lessonId={lesson.id}
-                  sectionId={parteAtual?.id}
-                  inicial={previsaoNaConta}
-                  aoGuardar={registrosDaAula.guardado}
-                  viewerId={viewerId}
-                  contexto={`${lesson.title} · ${parteAtual?.title ?? ''}`}
-                  voz={voiceInput}
-                />
-              ) : null}
-              {ultimaVerificacao ? (
-                <ConstrutorListaDeCasos resposta={ultimaVerificacao} previsao={previsaoGuardada} />
-              ) : null}
-            </>
-          ) : null}
-          <LessonSections
-            key={`${viewerId}:${lesson.id}`}
-            lesson={lesson}
-            kids
-            lessonTitle={lesson.title}
-            immersive
-            completionAction={completionAction}
-            completionMessage={completionMessage}
-            onSectionChange={aoTrocarSecao}
-            renderFeedback={(forwardAction) =>
-              resposta && !celebration && construtor ? (
-                <ConstrutorRespostaFaixa
-                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
-                  resposta={resposta}
-                  onFechar={() => setResposta(null)}
-                  continuationAction={forwardAction}
-                  inventor={inventor}
-                />
-              ) : jeitoPequeno(visual) && resposta && !celebration ? (
-                <FaiscaRespostaFaixa
-                  key={`${resposta.passed}:${resposta.objectives.map((o) => `${o.label}${o.passed}`).join('|')}`}
-                  resposta={resposta}
-                  onFechar={() => setResposta(null)}
-                  continuationAction={forwardAction}
-                />
-              ) : null
-            }
-            renderBlocks={(blocks) => <KidsLessonBlocks blocks={blocks} />}
-          />
-        </div>
-
-        {/* Mini-trilha do curso: no desktop, lateral contínua junto à borda;
+          {/* Mini-trilha do curso: no desktop, lateral contínua junto à borda;
             no celular, gaveta sobre a aula. */}
-        <button
-          type="button"
-          onClick={toggleOutline}
-          aria-label="Fechar lista de aulas"
-          aria-hidden={outlineCollapsed}
-          inert={outlineCollapsed}
-          className={cn(
-            'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
-            outlineCollapsed ? 'pointer-events-none opacity-0' : 'opacity-100',
-          )}
-        />
-        <aside
-          id="kids-lesson-outline"
-          aria-hidden={outlineCollapsed || undefined}
-          inert={outlineCollapsed}
-          className={cn(
-            'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
-            outlineCollapsed ? 'pointer-events-none translate-x-full' : 'translate-x-0',
-          )}
-        >
           <button
             type="button"
             onClick={toggleOutline}
             aria-label="Fechar lista de aulas"
-            className="ml-auto flex size-11 items-center justify-center lg:hidden"
-          >
-            <X className="size-5" aria-hidden />
-          </button>
-          <LessonOutlineContent
-            course={course}
-            courseHref={courseHref}
-            currentLessonId={lesson.id}
-            shareUrl={shareUrl}
-            viewer={ratingViewer}
+            aria-hidden={outlineCollapsed}
+            inert={outlineCollapsed}
+            className={cn(
+              'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
+              outlineCollapsed ? 'pointer-events-none opacity-0' : 'opacity-100',
+            )}
           />
-        </aside>
-      </div>
+          <aside
+            id="kids-lesson-outline"
+            aria-hidden={outlineCollapsed || undefined}
+            inert={outlineCollapsed}
+            className={cn(
+              'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
+              outlineCollapsed ? 'pointer-events-none translate-x-full' : 'translate-x-0',
+            )}
+          >
+            <button
+              type="button"
+              onClick={toggleOutline}
+              aria-label="Fechar lista de aulas"
+              className="ml-auto flex size-11 items-center justify-center lg:hidden"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+            <LessonOutlineContent
+              course={course}
+              courseHref={courseHref}
+              currentLessonId={lesson.id}
+              shareUrl={shareUrl}
+              viewer={ratingViewer}
+            />
+          </aside>
+        </div>
 
-      {celebration && arquiteto ? (
-        <ArquitetoAulaConcluida
-          aula={lesson.title}
-          curso={course.title}
-          ganhos={celebration.gamification}
-          mostrarDias={!streakHidden}
-          mostrarLiga={rankingShown}
-          feitos={(ultimaCumprida?.objectives ?? [])
-            .filter((objetivo) => objetivo.passed)
-            .map((objetivo) => objetivo.label)}
-          publicacaoPendente={celebration.publicationPending}
-          proximaHref={nextLessonHref}
-          cursoHref={courseHref}
-          onFechar={() => {
-            setCelebration(null)
-            celebrationClosed()
-          }}
-        />
-      ) : celebration && (explorador || construtor) ? (
-        <ExploradorAulaConcluida
-          ganhos={celebration.gamification}
-          casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
-          sequencia={construtor && !streakHidden}
-          investigacao={inventor ? investigacaoDaAulaNoAparelho(viewerId, lesson.id) : null}
-          conte={
-            inventor ? (
-              <InventorAprendi
-                viewerId={viewerId}
-                lessonId={lesson.id}
-                contexto={lesson.title}
-                voz={voiceInput}
-                textoDe={registrosDaAula.textoDe}
-                aoGuardar={registrosDaAula.guardado}
-              />
-            ) : construtor ? (
-              <ConstrutorAprendi
-                chave={viewerId ? `sz:aprendi:${viewerId}:${lesson.id}` : null}
-                lessonId={lesson.id}
-                inicial={registrosDaAula.textoDe('aprendi', null)}
-                aoGuardar={registrosDaAula.guardado}
-                viewerId={viewerId}
-                contexto={lesson.title}
-                voz={voiceInput}
-              />
-            ) : (
-              <ExploradorConte
-                lessonId={lesson.id}
-                inicial={registrosDaAula.textoDe('reflexao', null)}
-                aoGuardar={registrosDaAula.guardado}
-                viewerId={viewerId}
-                contexto={lesson.title}
-                voz={voiceInput}
-                desenhar
-              />
-            )
-          }
-          previsoes={
-            Object.keys(previsoes).length
-              ? {
-                  certas: Object.values(previsoes).filter(Boolean).length,
-                  total: Object.keys(previsoes).length,
-                }
-              : null
-          }
-          publicacaoPendente={celebration.publicationPending}
-          proximaHref={nextLessonHref}
-          cursoHref={courseHref}
-          onFechar={() => {
-            setCelebration(null)
-            celebrationClosed()
-          }}
-        />
-      ) : celebration && faisca ? (
-        <FaiscaAulaConcluida
-          feitos={(ultimaCumprida?.objectives ?? [])
-            .filter((objetivo) => objetivo.passed)
-            .map((objetivo) => objetivo.label)}
-          proximaHref={nextLessonHref}
-          cursoHref={courseHref}
-          publicacaoPendente={celebration.publicationPending}
-          onFechar={() => {
-            setCelebration(null)
-            celebrationClosed()
-          }}
-        />
-      ) : celebration ? (
-        <LessonCelebration
-          progressBefore={celebration.progress}
-          progressAfter={celebration.progressAfter}
-          publicationPending={celebration.publicationPending}
-          gamification={celebration.gamification}
-          streakHidden={streakHidden}
-          // Próxima na ORDEM (ignora a trava): concluir esta aula já liberou a próxima.
-          nextHref={nextLessonHref}
-          courseHref={courseHref}
-          onClose={() => {
-            setCelebration(null)
-            celebrationClosed()
-          }}
-        />
-      ) : null}
+        {celebration && arquiteto ? (
+          <ArquitetoAulaConcluida
+            aula={lesson.title}
+            curso={course.title}
+            ganhos={celebration.gamification}
+            mostrarDias={!streakHidden}
+            mostrarLiga={rankingShown}
+            feitos={(ultimaCumprida?.objectives ?? [])
+              .filter((objetivo) => objetivo.passed)
+              .map((objetivo) => objetivo.label)}
+            publicacaoPendente={celebration.publicationPending}
+            proximaHref={nextLessonHref}
+            cursoHref={courseHref}
+            onFechar={() => {
+              setCelebration(null)
+              celebrationClosed()
+            }}
+          />
+        ) : celebration && (explorador || construtor) ? (
+          <ExploradorAulaConcluida
+            ganhos={celebration.gamification}
+            casos={construtor && ultimaCumprida ? casosQueBatem(ultimaCumprida) : null}
+            sequencia={construtor && !streakHidden}
+            investigacao={inventor ? investigacaoDaAulaNoAparelho(viewerId, lesson.id) : null}
+            conte={
+              inventor ? (
+                <InventorAprendi
+                  viewerId={viewerId}
+                  lessonId={lesson.id}
+                  contexto={lesson.title}
+                  voz={voiceInput}
+                  textoDe={registrosDaAula.textoDe}
+                  aoGuardar={registrosDaAula.guardado}
+                />
+              ) : construtor ? (
+                <ConstrutorAprendi
+                  chave={viewerId ? `sz:aprendi:${viewerId}:${lesson.id}` : null}
+                  lessonId={lesson.id}
+                  inicial={registrosDaAula.textoDe('aprendi', null)}
+                  aoGuardar={registrosDaAula.guardado}
+                  viewerId={viewerId}
+                  contexto={lesson.title}
+                  voz={voiceInput}
+                />
+              ) : (
+                <ExploradorConte
+                  lessonId={lesson.id}
+                  inicial={registrosDaAula.textoDe('reflexao', null)}
+                  aoGuardar={registrosDaAula.guardado}
+                  viewerId={viewerId}
+                  contexto={lesson.title}
+                  voz={voiceInput}
+                  desenhar
+                />
+              )
+            }
+            previsoes={
+              Object.keys(previsoes).length
+                ? {
+                    certas: Object.values(previsoes).filter(Boolean).length,
+                    total: Object.keys(previsoes).length,
+                  }
+                : null
+            }
+            publicacaoPendente={celebration.publicationPending}
+            proximaHref={nextLessonHref}
+            cursoHref={courseHref}
+            onFechar={() => {
+              setCelebration(null)
+              celebrationClosed()
+            }}
+          />
+        ) : celebration && faisca ? (
+          <FaiscaAulaConcluida
+            feitos={(ultimaCumprida?.objectives ?? [])
+              .filter((objetivo) => objetivo.passed)
+              .map((objetivo) => objetivo.label)}
+            proximaHref={nextLessonHref}
+            cursoHref={courseHref}
+            publicacaoPendente={celebration.publicationPending}
+            onFechar={() => {
+              setCelebration(null)
+              celebrationClosed()
+            }}
+          />
+        ) : celebration ? (
+          <LessonCelebration
+            progressBefore={celebration.progress}
+            progressAfter={celebration.progressAfter}
+            publicationPending={celebration.publicationPending}
+            gamification={celebration.gamification}
+            streakHidden={streakHidden}
+            // Próxima na ORDEM (ignora a trava): concluir esta aula já liberou a próxima.
+            nextHref={nextLessonHref}
+            courseHref={courseHref}
+            onClose={() => {
+              setCelebration(null)
+              celebrationClosed()
+            }}
+          />
+        ) : null}
+      </FaixaDaAula>
     </LessonPlayerProvider>
   )
 }

@@ -1,0 +1,130 @@
+{
+  "id": "mirim-1-fase-2",
+  "titulo": "Mirim 1 · 2ª fase",
+  "band": "explorador",
+  "versao": 2,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Maior número com cartas e zero",
+      "aula": 18,
+      "prompt": "Com as três cartas 4, 0 e 7, usando todas, qual é o maior número que dá para formar?",
+      "correctChoice": "B",
+      "answer": "740"
+    },
+    {
+      "numero": 2,
+      "tema": "Posição longe num padrão",
+      "aula": 2,
+      "prompt": "As contas se repetem: estrela, lua, sol, coração. Qual é a conta número 18?",
+      "correctChoice": "D",
+      "answer": "lua"
+    },
+    {
+      "numero": 3,
+      "tema": "Menos cubos para uma vista",
+      "aula": 3,
+      "prompt": "Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?",
+      "correctChoice": "A",
+      "answer": "3"
+    },
+    {
+      "numero": 4,
+      "tema": "Fila com duas pistas",
+      "aula": 4,
+      "prompt": "Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?",
+      "correctChoice": "E",
+      "answer": "9"
+    },
+    {
+      "numero": 5,
+      "tema": "Troco completando até a nota",
+      "aula": 5,
+      "prompt": "A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
+      "correctChoice": "C",
+      "answer": "13"
+    },
+    {
+      "numero": 6,
+      "tema": "O robô na malha",
+      "aula": 6,
+      "prompt": "O robô olha para baixo. Ele anda 2 casas, vira à direita dele e anda mais 2 casas. Em que figura ele para?",
+      "correctChoice": "A",
+      "answer": "estrela"
+    },
+    {
+      "numero": 7,
+      "tema": "Árvore de escolhas",
+      "aula": 7,
+      "prompt": "A Bia monta o lanche com um suco, um pão e uma fruta. Há 2 sucos, 3 pães e 2 frutas. Quantos lanches diferentes ela pode montar?",
+      "correctChoice": "D",
+      "answer": "12"
+    },
+    {
+      "numero": 8,
+      "tema": "Tabela de duas entradas",
+      "aula": 8,
+      "prompt": "A tabela mostra os votos da turma. Quantas crianças a mais escolheram cachorro do que gato?",
+      "correctChoice": "B",
+      "answer": "4"
+    },
+    {
+      "numero": 9,
+      "tema": "Balança com troca",
+      "aula": 9,
+      "prompt": "Uma estrela pesa o mesmo que 3 bolas. Uma bola pesa o mesmo que 2 corações. Quantos corações pesam o mesmo que uma estrela?",
+      "correctChoice": "E",
+      "answer": "6"
+    },
+    {
+      "numero": 10,
+      "tema": "Caminhos que evitam um ponto",
+      "aula": 10,
+      "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos não passam pela esquina fechada?",
+      "correctChoice": "C",
+      "answer": "4"
+    },
+    {
+      "numero": 11,
+      "tema": "Dobrar e furar o papel",
+      "aula": 11,
+      "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?",
+      "correctChoice": "B",
+      "answer": "4"
+    },
+    {
+      "numero": 12,
+      "tema": "Figura que cresce",
+      "aula": 12,
+      "prompt": "Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?",
+      "correctChoice": "E",
+      "answer": "13"
+    },
+    {
+      "numero": 13,
+      "tema": "Pior caso com duas cores",
+      "aula": 13,
+      "prompt": "Na gaveta há 3 meias vermelhas e 6 azuis. Sem olhar, quantas você precisa tirar para ter certeza de pegar 2 vermelhas?",
+      "correctChoice": "D",
+      "answer": "8"
+    },
+    {
+      "numero": 14,
+      "tema": "Código com pistas",
+      "aula": 14,
+      "prompt": "Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?",
+      "correctChoice": "A",
+      "answer": "6"
+    },
+    {
+      "numero": 15,
+      "tema": "Horas que atravessam o relógio",
+      "aula": 17,
+      "prompt": "A aula de natação começa às 9h45 e dura 40 minutos. A que horas ela termina?",
+      "correctChoice": "C",
+      "answer": "10h25"
+    }
+  ]
+}

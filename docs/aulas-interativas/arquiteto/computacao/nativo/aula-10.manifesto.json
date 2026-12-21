@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-10",
+  "title": "O preço da permissão",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um mapa sem cadastro\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A cláusula que faltava\n\nDistinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O mapa funciona a partir do nome do portão. Contatos não participam do cálculo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Trace uma rota usando apenas o dado necessário.",
+                "hints": [
+                  "É preciso acompanhar todos os movimentos para escolher o início?",
+                  "A lista de pessoas ajuda no trajeto?"
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "dados",
+                  "historia": "O mapa pode calcular um caminho a partir de um portão escolhido manualmente. Localização precisa e lista de contatos revelam informações sobre movimentos e relações. Experimente concluir a tarefa com menos dados. Não digite endereço nem use permissões reais.",
+                  "titulo": "Um mapa sem cadastro",
+                  "quadro": "O mapa funciona a partir do nome do portão. Contatos não participam do cálculo.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["GPS contínuo", "Portão escolhido"]
+                    },
+                    {
+                      "nome": "Contatos",
+                      "opcoes": ["Recusar", "Permitir"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "dados",
+                  "planos": [[1, 0]],
+                  "ajuste": "O portão já indica onde começar. GPS contínuo registra mais que o necessário.",
+                  "tente": "Os contatos expõem outras pessoas sem melhorar o mapa.",
+                  "explanation": "A rota manual usa o portão e dispensa acesso aos contatos e ao histórico de movimentos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "“Usaremos os dados no aviso e em campanhas futuras de parceiros, por prazo indeterminado.”",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique o uso extra e peça esclarecimentos antes de ativar.",
+                "hints": [
+                  "Compare o aviso de um dia com o uso descrito para depois.",
+                  "Uma decisão informada depende de destinatários e prazo."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "termos",
+                  "historia": "O serviço oferece lembretes para o dia da feira. Os termos dizem que parceiros poderão guardar os dados para futuras campanhas. Não há prazo final nem lista de parceiros. Analise o que foi prometido e o que está escrito. Que pergunta mudaria sua decisão?",
+                  "titulo": "A cláusula que faltava",
+                  "quadro": "“Usaremos os dados no aviso e em campanhas futuras de parceiros, por prazo indeterminado.”",
+                  "grupos": [
+                    {
+                      "nome": "Uso além do aviso",
+                      "opcoes": ["Enviar o lembrete", "Campanhas de parceiros"]
+                    },
+                    {
+                      "nome": "Perguntar",
+                      "opcoes": ["Qual é a cor do aviso?", "Quem recebe e até quando?"]
+                    },
+                    {
+                      "nome": "Até esclarecer",
+                      "opcoes": ["Adiar ativação", "Aceitar tudo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "termos",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "O lembrete era esperado. Qual uso adicional aparece na cláusula?",
+                  "tente": "Procure as duas lacunas e deixe a função desligada enquanto faltam respostas.",
+                  "explanation": "A cláusula amplia a finalidade. Sem prazo e destinatários claros, é possível adiar o aceite e pedir apoio."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um mapa sem cadastro",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A cláusula que faltava",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir dados pessoais e questionar a finalidade, a retenção e o compartilhamento de informações.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

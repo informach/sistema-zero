@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Usar um lado inclinado como altura sem verificar perpendicularidade ou concluir igualdade de medidas só pela aparência. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** De um vértice, dividimos em 4 triângulos: 720°.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Geometria em malha, recortes e controles de um parâmetro; representação continua visível ao lado da justificativa.
+Qual é a soma dos ângulos de um pentágono convexo?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Trace diagonais de um vértice para dividir o interior em triângulos.
+
+**Resposta e devolutiva.** 540 graus. Um pentágono se divide em três triângulos: 3 × 180.
+
+### Aplique em outro caso
+
+Num hexágono regular, qual é a medida de cada ângulo interno?
+
+**Apoio.** Primeiro conte os triângulos e depois distribua o total entre os vértices.
+
+**Resposta e devolutiva.** 120 graus. A soma é 720 graus e os seis ângulos são iguais.

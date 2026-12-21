@@ -1,5 +1,6 @@
 'use client'
 
+import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
 /**
@@ -40,13 +41,17 @@ import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
+import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
+import { useLessonSection } from '../lesson-section-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import {
@@ -172,6 +177,13 @@ function MoldaBlockSession({
     endpoint: player?.creatorPreferencesEndpoint,
     readOnly: player?.creatorPreferencesReadOnly ?? false,
   })
+  // A Proposta da parte (Visionário, 18/12/2026): o objetivo é o título da parte (sem parte em
+  // volta, vazio) e o resto vem do `brief` do bloco. Só a tela do Visionário a mostra.
+  const tituloDaParte = useLessonSection()?.titulo ?? ''
+  const lessonBrief = useMemo(
+    () => lessonBriefView(tituloDaParte, content.brief),
+    [tituloDaParte, content.brief],
+  )
   const pendingDelivery = useRef(new PendingLearningOperation())
   const { molda, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
@@ -468,11 +480,12 @@ function MoldaBlockSession({
   useBodyScrollLock(expanded)
   useReportActivityExpanded(expanded)
 
-  const submit = useCallback(async () => {
+  // `true` só quando enviou: o "Pronto!" da tela da faixa (`onFinish`) usa o mesmo caminho.
+  const submit = useCallback(async (): Promise<boolean> => {
     const isCurrent = captureInstance()
-    if (!isCurrent()) return
+    if (!isCurrent()) return false
     const handle = handleRef.current
-    if (!handle) return
+    if (!handle) return false
     enviandoRef.current = true
     setSubmitting(true)
     setError(null)
@@ -490,7 +503,7 @@ function MoldaBlockSession({
               ? molda.naoVirouArquivo
               : molda.naoSalvou,
         )
-        return
+        return false
       }
       const fingerprint = await moldaContentFingerprint(prepared.scene)
       // O rascunho sobe junto, em tentativa: a entrega nunca depende da nuvem dele.
@@ -499,7 +512,7 @@ function MoldaBlockSession({
         await channel.flush(4000).catch(() => {})
       }
       const note = message.trim()
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       const command = pendingDelivery.current.capture(
         `${player?.viewerId}:${lessonId}:${blockId}`,
         {
@@ -516,7 +529,7 @@ function MoldaBlockSession({
         command,
         { 'x-sz-viewer': player?.viewerId ?? '' },
       )
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       pendingDelivery.current.confirmed(command.operationId)
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)
@@ -526,8 +539,9 @@ function MoldaBlockSession({
       setMessage('')
       setMessageSpoken(false)
       player?.refreshAfterStudio?.()
+      return true
     } catch (err) {
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       const apiErr = err as ApiError
       setError(
         apiErr?.code === 'PAYLOAD_TOO_LARGE'
@@ -538,6 +552,7 @@ function MoldaBlockSession({
               : molda.recusado
             : molda.naoEnviou,
       )
+      return false
     } finally {
       if (isCurrent()) {
         enviandoRef.current = false
@@ -624,6 +639,11 @@ function MoldaBlockSession({
 
   const MoldaLesson = mod?.MoldaLesson as MoldaComponent | undefined
   const ready = Boolean(MoldaLesson) && !paused
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -653,6 +673,12 @@ function MoldaBlockSession({
   const canSubmit =
     content.purpose !== 'experiment' &&
     (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
+  // O "Pronto!" da tela da faixa na aula (`FAIXA_NA_AULA`): o MESMO envio do botão do bloco
+  // (gravar, tetos, impressão e "envio em dia" inclusos), sem a janela do recado. Estável (por ref)
+  // para não refazer a oficina a cada letra do recado.
+  const submitRef = useRef(submit)
+  submitRef.current = submit
+  const aoTerminar = useCallback(() => submitRef.current(), [])
 
   return (
     <div
@@ -669,6 +695,8 @@ function MoldaBlockSession({
         <span className="mr-auto">
           <LessonDraftStatus
             state={draftState}
+            tool="molda"
+            onRetry={retryDraft}
             onReload={async () => {
               await Promise.race([
                 handleRef.current?.flush().catch(() => null),
@@ -717,17 +745,25 @@ function MoldaBlockSession({
         )}
       >
         {loadError ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
-            <p>{molda.naoAbriu}</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setLoadAttempt((attempt) => attempt + 1)}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <NaoAbriuDaFaixa
+            ferramenta="molda"
+            titulo="Seu modelo não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => setLoadAttempt((attempt) => attempt + 1)}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
+                <p>{molda.naoAbriu}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
         ) : ready && MoldaLesson ? (
           <MoldaLesson
             presentation={creatorPresentation.presentation}
@@ -738,13 +774,26 @@ function MoldaBlockSession({
             namespace={namespace}
             {...(content.allowTools ? { allowTools: content.allowTools } : {})}
             {...(content.maxTriangles ? { maxTriangles: content.maxTriangles } : {})}
+            lessonBrief={lessonBrief}
             onChange={() => subirRef.current()}
             onUnreadableDraft={setIlegivel}
+            // Sem envio (experimentar, parte sem envio), o "Pronto!" da faixa só faz a festa.
+            {...(canSubmit ? { onFinish: aoTerminar } : {})}
+            // A voz do Zappy no Ouvir da tela da faixa: só no Kids.
+            {...(player?.creatorZappyVoice
+              ? { renderPlatformListen: renderZappyPlatformListen }
+              : {})}
           />
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> {molda.abrindo}
-          </div>
+          <EsperaDaFaixa
+            ferramenta="molda"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> {molda.abrindo}
+              </div>
+            }
+          />
         )}
       </div>
 

@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. f é definida nos inteiros, satisfaz f(x mais y) é igual a f(x) mais f(y) e f(1) é igual a 6. Quanto vale f(5)? Pause para preparar sua ideia. Depois continue para conferir. Somar 1 a si mesmo 5 vezes dá f(5) é igual a 5f(1) é igual a 30. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=6. Quanto vale f(5)?
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Somar 1 a si mesmo 5 vezes dá f(5)=5f(1)=30.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Tabela de entradas escolhidas; registrar a informação nova que cada substituição fornece.
+Para inteiros, f(x + y) = f(x) + f(y) e f(1) = 6. Quanto vale f(5)?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Escreva 5 como soma de cinco parcelas iguais a 1.
+
+**Resposta e devolutiva.** 30. A regra transforma f(5) em cinco parcelas f(1). O valor é 30.
+
+### Aplique em outro caso
+
+Para uma função aditiva nos inteiros com f(1) = 6, quanto vale f(−2)?
+
+**Apoio.** Use que 2 + (−2) = 0 e que a aditividade força f(0) = 0.
+
+**Resposta e devolutiva.** −12. f(2) vale 12. A soma com f(−2) precisa dar zero.

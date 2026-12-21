@@ -1,5 +1,675 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A casca do Realizador no player de prova (19/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'realizador', resumo?, enderecoDoResumo?, questaoAberta?,
+  origemDoLink?})` e `AberturaDoSimulado({faixa: 'realizador', rodape?})` abrem
+  `PlayerDoArquiteto({faixa: 'realizador'})`: o Visionário inteiro (`visionario` é verdadeiro também
+  no Realizador) mais as peças do canvas do Realizador (`gen-real/sim.py`, `discursiva.py`,
+  `resumo.py`). Arquivos: `modelo-realizador.tsx` (puro: `calcularExpressao` com vírgula, + − × ÷,
+  parênteses e %, o % depois de + ou − é do valor anterior; `teclarNaCalculadora`; os 13 cartões;
+  NBSP em `semQuebra`/`simuladoSemQuebra`, só nos textos da questão; metas `[0, 30, 45]`, a 38 do
+  servidor vira "Sem meta"; abertura, dicas, níveis do resumo, critérios da questão aberta),
+  `calculadora-realizador.tsx`, `pecas-realizador.tsx` (Ler em partes, a escolha da calculadora na
+  olímpica, Onde aparece, `QuemVeOSeuResumo` com o link, `DepoisDoResultado`),
+  `resumo-do-realizador.tsx` (as três vistas; `modo: 'link'` na página pública) e
+  `api-do-realizador.tsx` (`resumoDoSimulado`, `sondagemDoRealizador`).
+- A olímpica sai do TÍTULO (`ehProvaOlimpica`: OBMEP, Canguru ou "olímpica"): a família
+  `simulado-realizador:olimpica:…` não chega ao player. Com "Como na OBMEP" (`calculator: 'off'`), a
+  folha vira só "Consulta" e não há calculadora.
+- `useSimulado({comCalculadora})`: o "=" que dá conta com a questão na tela manda `calculator: true`
+  uma vez (como `consulted`), entra na chave do pedido.
+- Slots novos, todos opcionais (Arquiteto e Visionário iguais): `EscolhasDoPlano.metas/tituloDaMeta`,
+  `TelaPausaDoArquiteto.metas`, `TelaInicioDoArquiteto.rodape`, `TelaQuestaoDoArquiteto.partes`,
+  `TelaResultadoDoArquiteto.depois`, `depoisDoESe` nas duas correções, `realizador` na dos itens,
+  `FiguraDaQuestao.sobre/acoes`, `FolhaDeConsulta.titulo/aviso/avisoSobre/cartoes/calculadora`,
+  `BotaoDaConsulta.rotulo`, `Estimativa.titulo`, `GravadorDaFala.adulto`. `Meta` inclui o 0 e
+  `textosDaPausaDoArquiteto`/`planoEOQueAconteceu` escrevem "sem meta".
+- BFF (`routes/activity-player.ts`): `summary` (GET), `shareLinks` (GET; POST → 201 com o token),
+  `shareLink` (DELETE → 204), `placement` (GET, 404 = nunca fez; PUT estrito). Members:
+  `lookupAssessmentShare(token)` faz POST na rota pública com o token no CORPO.
+- Testes: `tests/realizador-simulado.test.ts` (modelo, provas do gerador, wrapper),
+  `tests/realizador-routes.test.ts` e `tests/fixtures/realizador-simulado-dom.fixture.tsx` sobre
+  `simuladoDoRealizadorDeTeste()` (as questões 1, 17 e 19 da `importacao/intermediaria.json`,
+  copiadas em `tests/fixtures/realizador-intermediaria-exemplo.v2.json`).
+
+## Os modelos do Molda e as ideias do Pensa com as marcas (19/12/2026)
+
+- `routes/guardian-studio-games.ts`: `FERRAMENTA` ganhou `molda` (`molda-models`,
+  `molda-model-marks`) e `pensa` (`pensa-ideas`, `pensa-idea-marks`), com as palavras de cada uma
+  (o recado do 502 do tirado é a frase inteira, pelo gênero: "A ideia tirada não foi registrada.").
+  `createParentStudioGamesRoutes` devolve também `download` (GET), que só resolve no Pensa: o quadro
+  conferido pelo `GuardianPensaIdeaDownloadSchema` do core (mesmo perfil e mesma ideia).
+- `lib/studio-game-marks.ts`: `MOLDA_MODEL_MARKS_API` (`/api/criacoes/modelos-do-molda`) e
+  `PENSA_IDEA_MARKS_API` (`/api/criacoes/ideias-do-pensa`); o `molda-client` passa `modelMarks` e o
+  `pensa-client` passa `ideaMarks` (este fora do suporte só leitura), só para a criança no Kids.
+- `lib/molda-hidden-models.ts` (`moldaHiddenModels(viewerId)`): os modelos tirados somem da gaveta
+  "Trazer do Molda" do Estúdio (`useStudioCreationLibraries`, 6º argumento `hiddenMolda`, passado
+  pelo `studio-full-client` e pelo `studio-pro-client`). Falha = nada escondido.
+- Testes: o bloco "os modelos do Molda e as ideias do Pensa" de
+  `tests/guardian-studio-games-routes.test.ts`.
+
+## Os desenhos do Pinta com as marcas (19/12/2026, galeria do Pinta da Faísca)
+
+- `routes/guardian-studio-games.ts`: `createParentStudioGamesRoutes(session, gateway, 'pinta')` e
+  `createStudioGameMarksRoutes({..., tool: 'pinta'})` usam os endereços do Pinta no Members
+  (`pinta-drawings`, `pinta-drawing-marks`) e as palavras do desenho (`FERRAMENTA`). Sem o argumento,
+  o Estúdio de sempre.
+- `lib/studio-game-marks.ts`: `PINTA_DRAWING_MARKS_API` (`/api/criacoes/desenhos-do-pinta`); o
+  `pinta-client` passa `drawingMarks` (o mesmo cliente com esse endereço) só para a criança no Kids.
+- `lib/pinta-hidden-drawings.ts` (`pintaHiddenDrawings(viewerId)`): os desenhos tirados somem da
+  gaveta "Trazer do Pinta" do Estúdio (`useStudioCreationLibraries`, 5º argumento `hiddenPinta`), do
+  quadro do Pensa (`createPensaPintaDrawings`, `deps.hidden`) e do esboço do Inventor no Molda
+  (`createInventorPintaSketches`, `deps.hidden`). Falha = nada escondido.
+- Testes: o bloco do Pinta em `tests/guardian-studio-games-routes.test.ts` e os casos novos de
+  `tests/pensa-pinta-drawings.test.ts` e `tests/inventor-host.test.ts`.
+
+## Realizador e Família: a ferramenta original (18/12/2026)
+
+- `useCreatorPresentationState` não monta apresentação para Pinta, Molda e Estúdio quando
+  `creatorToolIsOriginalForBand` (core) diz que a faixa é a original (Realizador, Kids e
+  Família): `presentation` e `controls` vêm `undefined`, e o editor desenha o de sempre (galeria
+  incluída, porque o `useCreatorGalleryLook` lê a faixa da apresentação). O hook é genérico: no
+  Pensa o tipo continua não nulo. Os Providers passam `presentation ?? null`. Vale para o editor
+  livre, os blocos da aula e a oficina ao vivo, que usam o mesmo hook.
+- `studioPresentationForTier` devolve `undefined` no Realizador (sem recorte de extensões da
+  faixa; quem limita é o `allowedExtensions`). O "Trazer materiais" (`features.arquiteto`) fica,
+  decisão de 16/12: o `StudioFullEditor` recebe `creatorBand` do hook para ligá-lo sem apresentação.
+- `useHostChrome({hostBack})` (padrão `true`): com `false` a seta "Voltar para Criar" do host sai
+  da barra da ferramenta. `PintaClient`, `MoldaClient` e `StudioFullClient` recebem `hostBack`; só
+  o Família passa `false`, porque o cabeçalho dele já leva a seta.
+- Testes: `tests/studio-presentation.test.ts` (Realizador sem recorte) e, no Kids,
+  `community-kids/tests/molda-conformance.test.ts` (o `hostBack` no `useHostChrome` do Molda).
+
+## A galeria do Estúdio da Faísca no host (18/12/2026)
+
+- `studio-full-client.tsx`: o chrome do Estúdio ganha `listen: renderZappyPlatformListen` (o Ouvir da
+  galeria da Faísca com a voz do Zappy; `compacto` e `className` novos no renderizador) e, na
+  Faísca com um jogo aberto (`editor`/`pro`), marca `html[data-faisca-tela-cheia]` como o Pinta e o Molda.
+- `focus-mode.tsx`: `galleryNav` (faixa `faisca` lida da raiz, rota de ferramenta, sem jogo aberto):
+  o menu não recolhe e a alça some. No servidor e no primeiro quadro não há faixa (segue recolhido).
+- **Jogos do Estúdio (lote 2):** `routes/guardian-studio-games.ts` (subpath
+  `./routes/guardian-studio-games`): `createParentStudioGamesRoutes(session, gateway)` → `{list: {GET},
+  restore: {POST}, name: {PUT, DELETE}}` para o Família (sessão do documento, mesma origem, contrato
+  `@sistemazero/core/parent-controls/guardian-studio-games`) e `createStudioGameMarksRoutes({session,
+  gateway})` → `{list, remove, resolve}` para o Kids (`x-sz-viewer`; o suporte só lê). Cliente do host:
+  `lib/studio-game-marks.ts` (`createStudioGameMarks({viewerId})`, sobre `/api/criacoes/jogos-do-estudio`),
+  que o `studio-full-client` passa como `gameMarks` à `ProjectList` só com `audience === 'kids'`.
+  Teste: `tests/guardian-studio-games-routes.test.ts`.
+
+
+## A Proposta da parte e o Visionário nos blocos (18/12/2026)
+
+Plano "Pinta e Molda do Visionário", seção 5.
+- **Proposta da parte:** `pinta-block.tsx` e `molda-block.tsx` passam `lessonBrief` ao
+  `<PintaLesson>`/`<MoldaLesson>`: `lessonBriefView(<título da parte>, content.brief)` (core
+  `learning/lesson-brief`), memorizado. O título vem do `useLessonSection()` (o mesmo contexto que a
+  cena usa); sem parte em volta, o objetivo é vazio. `brief` torto ou ausente vira só o objetivo.
+  `PintaBlock.brief?` em `lib/types.ts` (o Molda já tem pelo tipo do core). Só a tela do Visionário
+  mostra a Proposta; as outras faixas ignoram a prop.
+- **Host:** `useFaiscaToolHost` ganhou `visionario` (`band === 'visionario' && VISIONARIO_FORMATO.grava`,
+  faixa pelo nome exato), no `telaPropria` (tela cheia e "Como fazer") e devolvido. Devolve também
+  `askGuidance` (`{href: '/recados', label: 'Pedir orientação à equipe'}`, só com o Visionário
+  ligado); `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
+  quando existe (`HostChrome.askGuidance?`). Só o `pinta-client` passa (o painel Apoios do Pinta;
+  `PintaHostChrome.askGuidance?` do pacote). ⚠️ O `/recados` é do Kids: outro host que ligar o
+  Visionário precisa da rota dele.
+- Testes: os casos novos em `tests/fixtures/pinta-block-faixa.fixture.tsx` (6),
+  `tests/fixtures/molda-block.fixture.tsx` (34) e `tests/fixtures/faisca-tool-host.fixture.tsx` (8).
+
+## O item c explicado e a nota do responsável no relatório (18/12/2026, Simulado do Inventor)
+
+- **BFF** (`routes/activity-learning.ts`): `guardian.GET` lê o contrato do Members com a CHAVE do
+  desenho e da fala da questão explicada (`ActivityGuardianLearningReportStoredSchema`) e troca cada
+  chave por um link curto de 10 min (`r2PresignGetUgc`, `private, no-store`, o tipo da fala pelo
+  formato da chave); se o link falha, o campo fica nulo. O navegador só recebe
+  `ActivityGuardianLearningReportSchema` (link, nunca chave). `grade.PUT` grava a nota (`{points}`:
+  10, 6, 2 ou 0) com a sessão própria do responsável (`x-sz-viewer` + `x-sz-session`); a sessão de
+  suporte só lê (403). Atalho do Família:
+  `/api/familia/children/<id>/bibliotecas/acompanhamento/<tentativa>/notas/<passo>`.
+- **Tela** (`activity-assessment-report.tsx`): no resumo, "Pontos da 2ª fase" (`obmep`, com os itens
+  c esperando a nota) e, no Inventor, "Como investigou" (conferi × vou verificar e o relógio). Em
+  "Itens explicados": o texto, o desenho, a fala, "Um jeito de resolver", a rubrica e os quatro
+  botões da nota (`aria-pressed` na escolhida), só quando `explained.gradable` e com `grading` (o
+  painel passa quando há `viewerId`). A nota guardada entra no relatório na hora
+  (`withAssessmentGrade`, sem reler). Testes: `tests/activity-learning-routes.test.ts` e
+  `tests/activity-assessment-grade-panel.test.tsx` (fixture em navegador isolado).
+
+## A versão que o Molda LIVRE declara: a do JSON, nunca abaixo do passo (18/12/2026)
+
+O risco: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+(`CREATION_CLIENT_OUTDATED`); o `sceneToJson` escreve pelo CONTEÚDO (2/3/4/5). O espelho da nuvem
+declarava `formatVersionOf(json) ?? 2`, e a criança que apagava a última versão guardada (ou o
+trabalho do Inventor/Arquiteto) mandava 2 para um item em 3/4/5 e ficava presa no "atualize a página".
+- O piso saiu da aula para o core: `@sistemazero/core/creations/molda-format`
+  (`MOLDA_SCENE_FORMAT_VERSION`, `moldaWriteFormatFloor()`, `moldaDeclaredFormatVersion(v, teto)`).
+  `lessonMoldaWriteFormatVersion`/`lessonMoldaDeclaredFormatVersion` (`lib/lesson-draft-cloud.ts`)
+  continuam exportados e delegam a ele (a aula não mudou de comportamento).
+- `lib/molda-cloud-persistence.ts` (`sceneFormatVersion`, no `documents.read` da cena): a do JSON
+  com o piso; JSON acima de `MOLDA_MAX_READ_VERSION` declara a dele (nunca abaixo do documento). O
+  piso só vale para a cena (geração 2+): a criação v1 segue declarando 1. Vale para os dois fios
+  (a reserva V1 e o envio numerado canônico, que só repassam `meta.formatVersion`).
+- `server/native-numbered-creation-files.ts` (`documentMatches`, cena): aceita a declarada ACIMA da
+  do JSON (antes exigia igual); o JSON acima da declarada segue recusado e o teto continua o
+  `monolithic` (1 a 5). A reserva V1 (`routes/creations.ts`) nunca conferiu o JSON do Molda livre;
+  o members só compara a declarada com a do item.
+- Testes: `core/src/creations/molda-format.test.ts`, `tests/native-numbered-creation-files.test.ts`
+  ("Molda livre"), `community-kids/tests/molda-cloud-persistence.test.ts` (o caso real: item em 4,
+  versão apagada, JSON 2, declara 4; os interruptores) e o caso "Molda livre" de
+  `members/tests/integration/creations.test.ts` (2 recusado, 4 e 5 aceitos, leitor 4 recusado depois).
+
+## A tela da faixa nos blocos do Pinta e do Molda; hosts do Arquiteto (17/12/2026)
+
+- `pinta/pinta-block.tsx` e `molda/molda-block.tsx` passam ao `<PintaLesson>`/`<MoldaLesson>`
+  `onFinish` = o MESMO `submit` do botão "Enviar" (impressão do conteúdo e "envio em dia" inclusos,
+  sem a janela do recado), que agora devolve `true` só quando enviou (o erro continua no bloco).
+  Estável por ref. Só quando o bloco alcança o envio (não `experiment`, parte liberada; no Pinta,
+  sem `deliveryUnavailable` e com canal e revisão); sem ele o "Pronto!" da faixa só faz a festa.
+  As telas são do `pinta`/`molda` (`FAIXA_NA_AULA`, seção do topo dos CLAUDE.md de lá).
+- A voz do Zappy no Ouvir das telas: `renderPlatformListen = renderZappyPlatformListen`
+  (`creator/zappy-platform-listen.tsx`, o `ZappyOuvirButton`) só com
+  `LessonPlayerContextValue.creatorZappyVoice`, que só os players do Kids ligam (curso, escola e
+  oficina ao vivo). Família e Escola não passam. Nunca texto da criança.
+- Hosts: `useFaiscaToolHost` liga tela cheia e "Como fazer" do `arquiteto` com
+  `ARQUITETO_FORMATO.grava` (faixa pelo nome exato). O host do Inventor vale para Inventor E
+  Arquiteto: `inventorVoiceInput` (este pacote) e `inventorHostExtras`
+  (`community-kids/src/server/inventor-host.ts`: apelido nas duas faixas; a fala com o interruptor
+  de cada uma).
+- Testes: `tests/molda-block.test.ts` e `tests/pinta-block-faixa.test.ts` (fixtures de DOM num
+  processo próprio, o módulo do editor falso: `onFinish` envia pelo caminho do botão e devolve
+  `true`/`false`, sem `onFinish` sem envio, voz só com o player do Kids; o wrapper confere o número
+  de `pass`), `tests/faisca-tool-host.test.ts` (Arquiteto nas duas posições do interruptor) e, no
+  Kids, `community-kids/tests/inventor-host.test.ts`.
+
+## O rascunho do Molda da aula com a versão real (17/12/2026, Arquiteto)
+
+Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualquer modelo acima de
+2: o modelo do Construtor (3) ou do Inventor (4) feito na aula não voltava.
+- `lib/lesson-draft-cloud.ts`: `LESSON_MOLDA_MAX_READ_VERSION` (5, CÓPIA de `MOLDA_MAX_READ_VERSION`,
+  literal para a fila dos rascunhos não carregar o Molda; `tests/lesson-molda-draft-version.test.ts`
+  reprova a divergência), `lessonMoldaWriteFormatVersion()` (o passo publicado: 5/4/3/2 pelos
+  interruptores `ARQUITETO_FORMATO`, `INVENTOR_FORMATO`, `CONSTRUTOR_FORMATO`) e
+  `lessonMoldaDeclaredFormatVersion(wire)` = a versão do JSON, nunca abaixo do passo.
+- ⚠️ Por que o piso do passo: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+  (`CREATION_CLIENT_OUTDATED`), e o `sceneToJson` escreve pelo CONTEÚDO (sem versões volta a 2).
+  Declarar só a do JSON prenderia a criança que apagou a última versão (a regra de
+  `core/creations/pinta-format.ts`).
+- Leem até 5 e recusam o 6: `baixarModelo` (`components/molda/lesson-molda-draft.ts`, a declarada e
+  a do JSON), o `maxFormatVersion` da nuvem do Kids (`lesson-draft-transport.ts`) e a leitura do
+  tablet/casa (`school-lesson-draft-transport.ts`). A subida declara a do produtor.
+- Os conferidores do BFF aceitam de 2 até `MOLDA_MAX_READ_VERSION`, com o documento nunca acima
+  da declarada: `verifyMolda` (`server/school-lesson-creation-files.ts`, tablet, casa e canônico) e
+  o rascunho do adulto em `routes/creations.ts`. O envio numerado (`server/native-numbered-creation-files.ts`)
+  aceita o Molda 5. O members já guardava qualquer versão (o caso novo de
+  `members/tests/integration/lesson-drafts.test.ts` prova 3, 4 e 5 e a recusa de declarar menos).
+- Testes: `tests/lesson-molda-draft-version.test.ts`, `molda-lesson`, `school-lesson-draft-transport`,
+  `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
+  `current-owned-lesson-creations`.
+
+## A casca do Visionário no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'visionario', …})` e `AberturaDoSimulado({faixa: 'visionario'})`
+  abrem a casca do Arquiteto no modo Visionário (`PlayerDoArquiteto({faixa: 'visionario'})`,
+  `AberturaDoArquiteto({faixa})`), fiel ao canvas do Visionário (`gen-vis/sim.py` e
+  `discursiva.py`). As peças novas ligam só nesse modo; o Arquiteto não muda. Arquivos:
+  `modelo-visionario.tsx` (puro: os 12 cartões da consulta, motivos e dicas da segunda volta,
+  escopos e "plano de hoje cumprido", os três níveis do adulto, textos do resultado e da
+  correção, critérios do item c), `consulta-visionario.tsx` (a folha: `lado` no lugar do plano no
+  computador, `sobre` por cima do enunciado na questão em itens, `tela` no celular com a questão
+  no topo; cabeçalho fixo; sem voz) e `pecas-visionario.tsx` (estimativa, "Por que vai pular?",
+  faixa da segunda volta, "Hoje eu faço", "O que o adulto vê", Investigue). As telas do Arquiteto
+  ganharam slots opcionais (`antes`/`lembrete` na questão, `onPararPorHoje` na pausa, `combinado`
+  no resultado, `extra`/`investigue` nas correções, `rotulos`/`criterios`/`vazias` no item c);
+  `PlanoDoInventor({comPulada})` pinta a pulada de laranja e `BarraDoInventor({extra})` leva o
+  botão da consulta.
+- `lerSimulado` aceita a faixa `visionario` (itens e cinco alternativas): a de escolha ganha
+  `estimativa` (`config.estimate.bands`) e o item c, `partes` (`config.partPrompts`). ⚠️ Com
+  `partes`, a `answer` é `justificationPartsAnswer(partes, rótulos da questão)`
+  (`textoDaExplicacao(e, questao.partes)`), senão o servidor recusa; `limiteDaParte(limite,
+  rótulos)` faz a junção caber. `corrigir` traz `faixaCerta` e `investigue`; `aulaDaHabilidade`
+  lê `visionario-aula-NN`; o treino usa `jogoDaAulaDoVisionario`.
+- `useSimulado({comVisionario})`: `estimate` (trocar de faixa pode, tirar não: o servidor guarda a
+  mais nova), `consulted` (a folha aberta com a questão na tela, uma vez) e `skipReason`
+  (`pularPor`) no apoio, na chave do pedido e no `bandeiraEmDia`; reabrir lê do `support`.
+  `pararPorHoje()` grava no aparelho a questão seguinte e sai: a volta abre no trecho seguinte.
+- Plano (`planoDoSimulado`): também `todaySections` ("Hoje eu faço", só nas objetivas: trechos e
+  sem itens; conta os trechos desde o começo da sessão) e `shareLevel` (nulo = "Acertos e
+  tempo"; o Visionário nunca manda `shareProcess`). Falha de rede: o nível volta e mostra "Não deu
+  para guardar agora. Tente de novo."; a frase da privacidade segue o nível.
+- Testes: `tests/visionario-simulado.test.ts` (modelo, contas, provas v2 que existirem, wrapper) +
+  `tests/fixtures/visionario-simulado-dom.fixture.tsx` (só toques: hoje eu faço, consulta,
+  estimativa, pular com motivo e "Só pular", parar por hoje e voltar, a dica da segunda volta, o
+  nível com a rede caída, o Investigue, o plano abrindo a correção, a 2ª fase com o item c em
+  parte, o celular) sobre `simuladoDoVisionarioDeTeste({titulo?, objetiva?})`. O servidor falso
+  recusa a junção das partes com outros rótulos, como o de verdade.
+
+## A casca do Arquiteto no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'arquiteto', gravarFala?, midia?, plano?})` e
+  `AberturaDoSimulado({faixa: 'arquiteto'})` abrem `simulado-do-arquiteto.tsx` (`PlayerDoArquiteto`,
+  `AberturaDoArquiteto`), fiel ao canvas do Arquiteto (`gen-arq/sim.py` e `discursiva.py`):
+  `telas-arquiteto.tsx` (abertura "Meu plano", questão com o traço de riscar e os chips "Conferi
+  por", pausa, "Primeira volta feita", resultado, correções, item c em partes) e
+  `modelo-arquiteto-telas.tsx` (puro: textos, aviso de entrega, pausa, os quatro cartões, critérios
+  e nota sugerida 0/2/6/10). Barra, plano ao lado, plano em tela cheia (`onSegundaVolta`), questão
+  de número e questão em itens são os do Inventor/Construtor (props opcionais `faixa` na barra e
+  `legendaConferi` no plano). `lerSimulado` aceita a explicada e as cinco alternativas também no
+  `arquiteto`; `aulaDaHabilidade` lê `arquiteto-aula-NN`.
+- **Plano** (`plano-do-simulado.tsx`, `planoDoSimulado({base, attemptId})`: `GET|PUT
+  <base>/tentativas/<id>/plano`): lido uma vez; mudar estratégia, meta ou "Mostrar o processo ao
+  adulto" grava só o campo mudado. Falha: estratégia/meta ficam só na tela; `shareProcess` volta e
+  mostra "Não deu para guardar agora. Tente de novo.". Sem a prop, o plano fica só na tela e a
+  chave do resultado some. A tentativa nova SEMPRE abre na abertura (o player passa
+  `pularAbertura: false`; a ficha só mostra os cartões, sem as escolhas).
+- `useSimulado` ganhou (só o Arquiteto liga): `comMetodo` (o "conferi" é o método:
+  `checkMethod` + `checked: true`; "Vou verificar" e mudar a resposta tiram o método), `comRiscar`
+  (`struck` com a lista inteira, só nas de escolha; a riscada nunca some) e `duasVoltas` (getter da
+  estratégia: no fim da 1ª volta com pendentes = sem resposta ou para verificar, a tela `volta`; a
+  2ª volta passa só pelas pendentes, na ordem). A volta e o tempo de cada trecho no fim da 1ª
+  volta (`tempoDosTrechos`, ms) ficam no `localStorage`; sem eles, o resultado soma o
+  `activeSeconds` de cada questão do trecho e não mostra a linha da segunda volta.
+  ⚠️ O servidor guarda o método mais novo e não o apaga: o player só lê o método com
+  `checked === true` (`metodosGuardados`) e não reenvia por causa dele.
+- Item c: as três partes (`Explicacao.partes`; o `texto` e a `answer` são a junção,
+  `justificationPartsAnswer`) com `limiteDaParte` para a junção caber no `maxLength`; "Revisar com
+  os critérios" (os critérios marcados ficam só no aparelho) e a nota (`selfGrade`, 10/6/2/0). O
+  branco não leva parte nem nota.
+- Correção: `corrigir` traz `porqueDe`/`tipoDe` (o `feedbackByChoiceId`/`errorKindByChoiceId` do
+  review), `tipoDaSua` (na de número, o `misread` pelo valor ou pelo porquê), `outroCaminho`
+  (sem ele, o "Em símbolos" da explicação), `eSe` e `comparacao`. Aviso de entrega: com questão de
+  ESCOLHA faltando, a regra da OBMEP ou a do Canguru (pelo título, `/canguru/i`: a família das
+  questões não chega ao player).
+- Testes: `tests/arquiteto-simulado.test.ts` (modelo, contas, provas v2 que existirem, wrapper) +
+  `tests/fixtures/arquiteto-simulado-dom.fixture.tsx` (só toques: plano, riscar, método e verificar,
+  pausa e meta, item c em partes com nota, duas voltas pela tela e pelo plano, entrega na OBMEP e
+  no Canguru, os quatro cartões e a chave com a rede caída, correção, reabrir, celular) sobre
+  `simuladoDoArquitetoDeTeste({titulo?})` (a prova pequena do Inventor na faixa Arquiteto, com
+  tipos de engano, outro caminho, E se e comparação).
+
+## A casca do Inventor no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'inventor', gravarFala?, midia?})` e `AberturaDoSimulado({faixa:
+  'inventor'})` abrem `simulado-do-inventor.tsx` (`PlayerDoInventor`, `AberturaDoInventor`), fiel ao
+  canvas do Inventor (`gen-in/sim.py` e `discursiva.py`): `pecas-inventor.tsx` (barra com "Mostrar
+  o tempo", plano com o ritmo, visto verde e bolinha amarela, "Conferi"/"Vou verificar"),
+  `telas-inventor.tsx` (abertura e pausa só com o Zappy, plano em tela cheia, resultado, as duas
+  correções), `explicacao-inventor.tsx` (o item c) e `modelo-inventor-telas.tsx` (puro: questões
+  como a criança conta, ritmo, "Em símbolos", rubrica, textos). Escolha e número usam a tela da
+  questão do Construtor (com o rabisco e o teclado).
+- `lerSimulado` só aceita `justification` com `ageBand: 'inventor'`, e só como item c de três
+  passos seguidos (a e b `numeric`, enunciado `"<contexto>\n\n<letra>) <pergunta>"`, o mesmo
+  contexto): a questão ganha `item` (`letra`, `contexto`, `pergunta`, `primeiro`) e `limite`. Fora
+  desse molde, a prova não abre. Na tela, a questão em itens conta como UMA (`unidadesDaProva`):
+  plano, barra, "Questão N de M" e pausa contam questões; `resp`, o `save` e a entrega seguem por
+  passo. O Explorador e o Construtor recusam prova com explicada.
+- `useSimulado({comConferi, comRelogio})` (só o Inventor; o Construtor e o Explorador seguem
+  iguais): "Conferi" (`support.checked`) e "Vou verificar" (a bandeirinha, `support.flagged`) são
+  exclusivos e só com resposta; mudar uma resposta conferida tira o "conferi"; apagar a resposta
+  tira as duas marcas. O relógio fica escondido; "Mostrar o tempo" mostra a soma do tempo com cada
+  questão na tela (o mesmo `activeSeconds`; a pausa não conta) e, no plano, o ritmo de cada trecho
+  (`ritmoDosTrechos`: minutos da prova × trecho ÷ trechos; 150 em 4 = 38, 75, 113, 150). Questão
+  vista com o relógio à vista leva `support.clockShown: true`; a escolha fica no `localStorage`
+  (`tempo`, junto das puladas). As marcas entram na chave da repetição do envio.
+- Item c (`explicar(index, mudar)`, `naFila`): Escrever (até `config.maxLength`), Desenhar (quadro
+  640 × 400, traços SVG; ao sair do desenho, do item ou da tela, o player faz o PNG e envia pela
+  `midia`, depois salva a referência) e Falar (só com `gravarFala`; `useVoiceRecorder({onAudio})`
+  guarda o áudio em vez de transcrever). Os envios vão na fila do `save` (a entrega espera). Sem
+  `midia` só Escrever. Vazio na entrega: `{kind:'justification', answer:'', blank:true}`.
+  `midia-da-explicacao.tsx` (`midiaDaExplicacao({base, attemptId, viewerId})`) fala com a rota
+  `…/explicacao/<passo>/desenho|fala` com o `x-sz-viewer`; o reaberto mostra o PNG pelo link curto.
+- Correção: "Como pensar" e "Em símbolos" (`separarSimbolos`, o `\n\nEm símbolos: ` do gerador);
+  "Treinar: jogo NN · título" pelo `jogoDaAulaDoInventor` — `treinos()` do Inventor é `jogo →
+  endereço`, não `aula →`. A questão em itens: "Um jeito de resolver" (a, b e o `sampleResponse`
+  do c, com a explicação da criança) e "Como o adulto confere" (a `rubric` em 10/6/2/0). O Ouvir
+  nunca lê o que a criança escreveu.
+- Testes: `tests/inventor-simulado.test.ts` (modelo, contas, provas v2, wrapper) +
+  `tests/fixtures/inventor-simulado-dom.fixture.tsx` (só toques: conferi e vou verificar, relógio,
+  plano, itens com texto e desenho pela mídia falsa, entrega com o item c, correção, reabrir,
+  celular) sobre `simuladoDoInventorDeTeste()` (9 passos: escolha, número, a questão em itens).
+
+## O player de prova (o simulado): Explorador e Construtor (17/12/2026)
+
+- `components/activity-library/explorador-simulado/`: `simulado-do-explorador.tsx`
+  (`SimuladoDoExplorador({faixa?})`, que escolhe a casca, a casca do Explorador e
+  `AberturaDoSimulado({faixa?})`, a ficha), `estado.tsx` (`useSimulado`: o estado, a fila do
+  servidor, a medição, a entrega e a correção, comuns às duas cascas; cada casca passa as falas do
+  Zappy e se guarda a bandeirinha), `telas.tsx`/`pecas.tsx` (a casca do Explorador: as seis telas
+  do canvas, barra, bolinhas, botão com degrau, alternativa, Zappy com balão; `OuvirQueConta`, o
+  invólucro que conta as leituras pedidas, serve às duas), `simulado-do-construtor.tsx`
+  (`PlayerDoConstrutor`, `AberturaDoConstrutor`), `telas-construtor.tsx`/`pecas-construtor.tsx`
+  (a casca do Construtor), `modelo.tsx` (puro: `lerSimulado`, `trechosDaProva`, `corrigir`,
+  `valeTreinar`, `medidorDoSimulado`, `estadoDaResposta`, `mesmoEstado`, `marcadasGuardadas`) e
+  `modelo-construtor.tsx` (puro: os 25 títulos do Básico do Construtor, o "Vale treinar", o aviso
+  de entrega, o teclado). `modelo*` são `.tsx` por causa do export `./components/*`. Os desenhos
+  (`figuras/`) são de outro lote.
+- A faixa: `explorador` (padrão; só questão de escolha: com uma de número, "Este simulado não
+  abriu") e `construtor`. `lerSimulado` aceita passos `choice` e `numeric` (inteiro): a questão
+  tem `tipo` (`escolha`/`numero`) e, na de número, `unidade` (`config.unit.symbol`); quem decide
+  se a faixa aceita é o detector do app. A casca e os testes do Explorador não mudaram.
+- Trechos vêm do número de questões pela régua do core (`assessmentSections`, a mesma do relatório
+  e do Admin; `trechosDaProva` só passa para índices 0-based): três iguais quando divide por 3
+  (15 → 5, 24 → 8); senão três quase iguais; até 5, um só. Retrato pelo `useRetrato` (Explorador:
+  palco < 1152 px; Construtor: < 980 px).
+- Servidor: cada toque salva (`save`, fila em série, 409 relê e tenta uma vez); Entregar envia
+  `submit` de cada questão (a resposta ou o branco: escolha `blank`, número
+  `{kind:'numeric', answer:'', blank:true}`; pula o que já foi entregue igual, então "Tentar de
+  novo" não reenvia) e depois `complete`; sem `assessmentReview` na resposta, relê. Acerto =
+  escolha === `answerId` do review; na de número (`answerId` nulo), o `result` da resposta; a
+  certa escrita é o `answerText` ("55 cm"). O porquê é o `feedback` da resposta encerrada. Sair
+  espera a fila e pausa.
+- "Pular" é só do aparelho: puladas e a última questão ficam em `localStorage`
+  (`sz-simulado-<faixa>:<tentativa>`), para voltar na mesma questão; sem isso (outro aparelho),
+  pulada = sem resposta e abre na primeira sem resposta. `pularAbertura` (a ficha já mostrou a
+  abertura) nunca mostra a abertura de novo.
+- Medição (17/12/2026): `medidorDoSimulado` conta o tempo de cada questão só com a TELA DA QUESTÃO
+  aberta e `visibilityState === 'visible'` (pausa, as questões, resultado e correção não contam;
+  cada trecho seguido vale até 10 min) e as leituras (toque no Ouvir da questão que COMEÇA a leitura,
+  pelo `onClickCapture` do `OuvirQueConta`; o "Parar" não conta). Os acumulados vão
+  em `support.readAloud`/`activeSeconds` de todo `save`/`submit` (inclusive o `blank`), ficam no
+  `localStorage` com as puladas (`ms`, `leituras`) e partem do maior entre o aparelho e o `support`
+  que o servidor devolveu. A repetição por queda de rede reusa o `operationId` E o `support`
+  congelado no primeiro envio (a chave é o comando sem o apoio, mais a bandeirinha). Relógio
+  injetável: prop `relogio`.
+- Ouvir da barra (`ZappyOuvirButton`, voz da plataforma com recurso ao aparelho): a questão lê
+  `[enunciado, "A, 542. B, 524. …"]` (a de número: `[enunciado, "Escreva o número com o teclado
+  da tela."]`), o mesmo texto de `vozes/simulados-*.elevenlabs.txt` sem as marcações; as outras
+  telas leem o que está nelas. Nada de texto escrito pela criança.
+- "Treinar: jogo NN": o host passa `treinos()` (lido uma vez no resultado; `aula → endereço`) e
+  `abrirTreino`; sem a aula no mapa, o botão some. A aula sai do `skillKey`
+  (`explorador-aula-NN` ou `construtor-aula-NN`).
+- **A casca do Construtor** (canvas do simulado do Construtor, 17/12/2026; chão `#e9eef6`): barra
+  branca (sair, "Simulado do Construtor" e a prova, progresso segmentado por trecho, "Questão N de
+  M", Ouvir); no computador, o plano da prova à esquerda (290 px: os trechos com um chip por
+  questão, respondida/sem resposta/atual/bolinha amarela das marcadas, a legenda e o Zappy com a
+  fala; tocar abre a questão, e depois de entregar, a correção dela); no celular, o contador
+  "4/15 ≡" abre o plano em tela cheia, os segmentos ficam embaixo da barra e os botões
+  ("Revisar", "Pular", "Próxima") grudam embaixo. A carta da questão: enunciado Baloo, figura
+  (moldura 532 × 312), alternativas grandes à direita; embaixo "Revisar depois", "Pular por agora"
+  e "Próxima" ("Guardar e seguir" na de número respondida; "Ir para o plano" na última). Pausa com
+  Dedé e Debinha e as marcadas; o plano em tela cheia com a entrega (pergunta antes se falta
+  questão OU há marcada: "Faltam N questões e M marcadas para revisar…"); resultado com os
+  quadradinhos e o "Vale treinar" (tema · jogo NN); correção com certa/sua, "A resposta: 55" na de
+  número, "Sua resposta"/"Como pensar" e "Treinar: jogo NN · <título do jogo>".
+- **Bandeirinha** (só Construtor, `comBandeira`): liga e desliga na questão aberta e salva na hora
+  (`save` com a resposta de agora, inclusive vazia: escolha `null`, número `''`), em
+  `support.flagged` de todo `save`/`submit`; ao reabrir vem do `support` da view
+  (`marcadasGuardadas`). Aparece no plano, na barra, na pausa e no aviso de entrega.
+- **Rabiscar na figura** (`FiguraDaQuestao`, só Construtor): uma camada SVG por cima da figura
+  (pointer events: mouse, caneta ou dedo, `touch-action: none` ligada), "Apagar rabiscos". O
+  rabisco mora no estado do componente (a `key` é a questão: some ao trocar), nunca vai ao servidor
+  nem à correção.
+- **Questão de número** (`TecladoDeNumero`, só Construtor): visor grande (com a unidade ao lado) e o
+  teclado da tela (1–9, Limpar, 0, Apagar), até 4 algarismos (o zero sozinho é trocado). Cada toque
+  muda a resposta e salva (`{kind:'numeric', answer}`; a fila junta toques seguidos); apagar tudo
+  salva vazio.
+- Testes: `tests/explorador-simulado.test.ts` (wrapper) + `tests/fixtures/explorador-simulado-dom.fixture.tsx`
+  e `tests/construtor-simulado.test.ts` (modelo, títulos do mapa, as provas v2 que existirem,
+  wrapper) + `tests/fixtures/construtor-simulado-dom.fixture.tsx` (só toques, DOM isolado: escolha
+  e número, bandeirinha, plano, pausa, rabisco sem chamada, entrega com os dois brancos, correção
+  da numérica, reabrir, celular) sobre `tests/support/simulado-falso.ts` (a tentativa em memória
+  com as regras da prova, escolha e número; `simuladoDoConstrutorDeTeste()` é a prova pequena de 6
+  questões feita do manifesto de hoje; a prévia do Kids usa o mesmo).
+
+## A moldura dos editores no Família (17/12/2026, Pensa do Família, lote D)
+
+`lib/host-chrome.ts`: `HostChrome.frame?: HostEditorFrame | null` (o `EditorFrameInfo` do
+`@sistemazero/ui/editor-frame`) e `HostEditorFrameData` (o mesmo sem o `onNavigate`, que vem da
+página do servidor). `useHostChrome({..., frame})` acrescenta `onNavigate` (`router.push`).
+`PintaClient`, `MoldaClient`, `StudioFullClient` e `PensaClient` recebem a prop `frame` (padrão
+`null`) e a repassam ao chrome; cada editor só desenha a moldura com `chrome.frame` (CLAUDE.md do
+pinta, molda, studio e pensa). Só o Família passa `frame` (`molduraDoEditor` de `lib/criar.ts`); o
+Kids, o Estúdio Pro e as aulas não passam e ficam como eram.
+
+## O Pensa do Família no `PensaClient` (17/12/2026, Pensa do Família, lotes B e C)
+
+`components/creator/pensa-client.tsx`: com `audience === 'adult'` e fora do planejador antigo
+(`planner`), o cliente monta o `PensaAdultApp` (`@sistemazero/pensa`) no lugar do `PensaBoardApp`,
+com o mesmo `adapter`, `aiAllowed`, `initialBoardId` e `onWorkspaceChange`. Só o Família usa a
+audiência adulta; o Kids e os blocos da aula seguem no `PensaBoardApp`. Detalhes no CLAUDE.md do pensa.
+
+## Sugestão de missões do quadro do Pensa (17/12/2026, Pensa do Família, lote A)
+
+`routes/pensa-board.ts`: `POST /api/pensa/boards/:id/missions` (`PensaBoardMissionsRequestSchema`).
+Confere pelo `help-context` do Members (dono, revisão guardada, faixa, permissão; pelo primeiro
+cartão), relê o quadro guardado e recusa outra revisão (409), manda ao modelo só os TEXTOS dos
+cartões escolhidos (redigidos, com chaves `c1..cN` no lugar dos ids; imagens, ligações e etiquetas
+ficam no quadro), consome `pensa-board` e devolve `PensaBoardMissionsSuggestion` com os ids de
+volta. Todo erro leva `creditsUsed`: `false` antes do consumo (inclusive sem créditos, 429
+`CREDITS_UNAVAILABLE`), `true` quando o provedor falhou depois dele. Teste:
+`tests/pensa-board.test.ts`.
+
+## A faixa da equipe na pele da Mesa (17/12/2026, Mesa da família, lote 7)
+
+`components/impersonation-banner.tsx` (`ImpersonationBanner`) ganhou props opcionais: `skin="mesa"`
+(o desenho da prancha `Estados`: tom de atenção no modo de olhar, de erro no de edição, botões de
+44 px), `readonlyText` e `writeText` (as frases no lugar das de sempre) e `until` ("até 15:42", só
+quando há o dado; sem ele, nada aparece). Sem `skin`, o desenho e as frases de antes: o Kids não
+mudou. O Família usa pela `FaixaDaEquipe` (ver o CLAUDE.md de lá). Teste:
+`tests/impersonation-banner-mesa.test.tsx`.
+
+## A cobrança da família (16/12/2026, Mesa da família, lote 6)
+
+Cliente: `payments.listFamilySubscriptions()`, `pauseFamilySubscription(id, dias)`,
+`cancelFamilySubscription(id, motivo?)` e `listMyPayments({…, kind?, scope?: 'family'})`. Rotas:
+`paymentsMyFamilySubscriptions.GET`, `paymentsMyFamilySubscription.DELETE` e
+`paymentsMyFamilySubscriptionPause.POST` (UUID e corpo estrito antes da rede), todas com
+`requireOwnBillingSession` (suporte em qualquer modo e criança recusados). O cancelamento da
+própria assinatura (`paymentsMySubscriptionCancel`) passou à mesma guarda. `paymentsMy.GET` repassa
+`kind` (`PAYMENT_KINDS` de `lib/types.ts`) e `scope=family` (só com a sessão própria); valor fora
+da lista = 400. O 403 `PARENT_REAUTH_REQUIRED` (com `maxAgeSeconds`) do Payments passa como veio.
+Tipos novos opcionais: `PaymentView.kind?`/`payerFirstName?`, `FamilySubscriptionsView`. O Kids
+não monta as rotas novas. Teste: `tests/family-billing-routes.test.ts`.
+- **Revisão de segurança:** com `scope: 'family'` o cliente chama `/payments/my/family-payments`
+  (sem `scope` na query); a interface do BFF (`/api/payments/my?scope=family`) não mudou. Cada item
+  traz `isMine`: as compras de quem vê vêm completas (`FamilyOwnPaymentView`), as do outro adulto
+  só quando são da família e na visão mínima `FamilyPaymentSummaryView` (`id, status, method,
+  amountInCents, createdAt, paidAt, kind, payerFirstName, offerId`; sem descrição, Pix, boleto,
+  cartão nem metadata; o detalhe dela é 404). `FamilySubscriptionItemView.card` e
+  `payerFirstName` vêm `null` quando quem paga não é mais adulto da família: a tela não pode ler
+  `card.last4` sem conferir.
+
+## Criações na área do responsável (16/12/2026)
+
+`routes/guardian-creations.ts` (subpath `./routes/guardian-creations`):
+- `createParentCreationsRoutes(session, gateway, storage?, newId?)` → `{ list: {GET}, download:
+  {GET}, drops: {GET, POST}, drop: {DELETE} }` (params `{id, tool[, creationId|dropId]}`), para o
+  Família. Lista e envios pelo `createParentReportRoute`; a baixa troca a chave por link curto
+  (`application/gzip`, 10 min). O POST recebe o ARQUIVO no corpo (`application/octet-stream`, nome
+  em `x-sz-file-name`), confere sessão do documento, mesma origem, nome (extensões da ferramenta),
+  tamanho (teto do core) e o começo do arquivo (`guardianCreationFileLooksRight`: `{` ou `PK`),
+  lê os envios (a permissão e o espaço) ANTES de guardar, guarda na pasta do perfil e registra; o
+  Members recusou = o arquivo é apagado. O DELETE apaga o arquivo depois de cancelar.
+- `createCreationDropsRoutes({session, gateway, storage?})` → `{ list: {GET ?tool=}, ack: {POST} }`
+  para o Kids (`x-sz-viewer` igual ao perfil; o suporte só lê). Links `application/octet-stream`.
+- Cliente: `lib/guardian-creation-inbox.ts` (`createGuardianInbox(tool, {viewerId, fetcher?,
+  download?, basePath?})` → `{ list(): Promise<{id, name, file: Blob}[]>, ack(id) }`, sobre
+  `/api/criacoes/envios`). O arquivo que não baixou fica esperando.
+- `lib/pinta-paper-size.ts`: `newDrawingSizeFromGamification(body)` (`{width, height}`) e
+  `pintaPaperSizeFromGamification(body)`, do `parentControls` do `/gamification/me`.
+- Teste: `tests/guardian-creations-routes.test.ts`.
+
+## Cancelar o recado já entregue (16/12/2026, Mesa da família, lote 6)
+
+`createGuardianHelpRoutes` ganhou `withdraw.POST` (params `{id, threadId}`): sessão gravável do
+responsável, ids UUID e corpo pelo `GuardianConversationWithdrawCommandSchema` (senão 400 sem
+rede), repassa a `/members/parents/children/:id/conversations/:threadId/withdraw` e confere a
+resposta pelo `GuardianConversationSummarySchema` (outra conversa = 503). Os 409 do Members
+(`HELP_VERSION_CONFLICT`, `HELP_INVALID_STATE`) passam com o código. No Família:
+`/api/familia/children/[id]/recados/[threadId]/cancelar`. Só o Família monta; o Kids não muda.
+Teste: `tests/guardian-help-withdraw-routes.test.ts`.
+
+## Filas do atendimento (16/12/2026, Mesa da família, lote 6)
+
+`routes/helpdesk.ts` repassa `queue` (opcional, `CUSTOMER_TICKET_QUEUES` do contrato) na lista
+(`?queue=`) e na criação; o Helpdesk converte em `purpose` + `category`. O
+`CustomerHelpdeskPortal` ganhou `initialQueue?`: abre direto o formulário com Canal e Categoria
+marcados pelo `customerTicketQueueTarget` (vence o `initialPurpose`); o envio segue mandando
+`purpose`/`category` como sempre. Sem a prop (o Kids), nada muda. `lib/customer-helpdesk.ts`
+reexporta rótulos, frases e o mapa das filas. Teste: `tests/customer-helpdesk-queue.test.tsx`.
+Também opcionais (a Ajuda do Família): `initialTicketId` abre direto a conversa daquele chamado e
+`onClose` substitui a lista do portal no "Voltar aos chamados" (quem hospeda troca a tela). Teste:
+`tests/customer-helpdesk-portal-ajuda.test.tsx`.
+`VoiceInputButton` ganhou `label?` (o texto do botão parado; padrão "Falar", o Kids não muda): os
+Recados do Família passam "Falar em vez de escrever".
+
+## As janelas "Trazer" por faixa (16/12/2026)
+
+`studio-full-editor.tsx` e `studio-block.tsx` ligam `arquiteto: creatorBandArquitetoMais(band)`
+(core) junto do `construtor`/`inventor` de antes: do Arquiteto ao Realizador o Estúdio troca as três
+janelas de trazer pela "Trazer materiais" (CLAUDE.md do studio). `use-studio-creation-libraries.ts`
+repassa os números do cartão que o Pinta dá (`frames`, `width`, `height`, `tiles`, `cols`, `rows`)
+e o `bytes` do Molda, só quando vêm.
+
+## "Desenhar um novo" na gaveta da Cena Viva (16/12/2026)
+
+`use-studio-creation-libraries.ts`: os adaptadores do Pinta e do Molda ganharam `openEditor`, que
+abre `/pinta` ou `/molda` do próprio app numa aba nova (`window.open(…, '_blank', 'noopener')`).
+É o + da gaveta "Trazer do Pinta / do Molda" da Cena Viva (CLAUDE.md do studio); a gaveta relê a
+galeria quando a aba do Estúdio volta ao foco. Os dois apps têm as rotas.
+
+## Os estados no jeito da faixa (16/12/2026)
+
+`components/estados/estados-da-faixa.tsx`: `EsperaDaFaixa` e `NaoAbriuDaFaixa` desenham o `padrao`
+de sempre, a não ser que quem hospeda dê peças pelo `EstadosDaFaixaProvider` (só o Kids, para a
+Faísca; CLAUDE.md de lá). `EmbeddedAppLoadingBody`/`EmbeddedAppLoading` ganharam `ferramenta` (a
+rota e o client passam a mesma), e as falhas dos editores e a espera e a falha dos blocos Pinta,
+Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua sem `'use client'`. O
+Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
+testes), nada muda.
+
+Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
+`lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
+estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam
+`tool` e `onRetry`, e `useLessonDraftRetry` guarda de novo. `loadPensaIdeaStory` (`lib/pensa-idea.ts`)
+agora LANÇA `PENSA_IDEA_UNAVAILABLE` no 5xx e no 429 (o resto que não é 200 segue `null`): o
+`StudioFullClient` guarda `'failed'` e passa `pensaIdea` com `story: null` e `retry` ("Sua ideia não
+veio agora" no Estúdio).
+
+## Apagar a própria resposta, "Mais recentes" e o Pensa só leitura (16/12/2026, Mesa da família, lote 5)
+
+- `hub.deleteComment(id)` (DELETE `/hub/comments/:id`) e `shell.routes.hubComment.DELETE` (sessão
+  gravável, id UUID senão 400, resposta redigida como as outras): 200 com o comentário apagado.
+  `HubCommentView.deleted?: true` (a marca "Resposta apagada", `body` vazio). No Família:
+  `/api/hub/comments/[id]` (PATCH e DELETE).
+- `hub.listComments(threadId, {after, limit, order?, before?, apagadas?})` e o
+  `hubThreadComments.GET` repassam `order=desc`, `before` e `apagadas=1` (valor torto é ignorado,
+  sem ir ao Hub com ele). Opcionais: o Kids segue igual.
+- `server/pensa-readonly.ts` (espalhado em `members`): `listPensaProjectsReadonly()` (GET
+  `/members[/adult]/pensa/projects?status=active`) e `listPensaBoardsReadonly()` (GET
+  `.../pensa/boards`), pelo `gatewayFetchReadonly`, conferidos pelos schemas do core; status
+  diferente de 200 ou corpo fora do contrato = `null`. Para Server Components.
+- Teste: `tests/familia-lote5-respostas.test.ts`.
+
+## Conversas da Comunidade: Sem resposta, não lidos e total do tema (16/12/2026, Mesa da família, lote 5)
+
+- `hubChannelThreads` repassa `semResposta=1` (outro valor não liga o filtro) e `hub.listThreads`
+  aceita `semResposta?: boolean`, devolvendo `HubThreadPage` (`HubPage` + `challengeTotal?`).
+  `HubChannelView.unreadCount?` (opcional: hub antigo não manda). Compartilhado com o Kids, que não
+  passa o parâmetro. Teste: fim de `tests/hub-thread-sort.test.ts`.
+
+## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e
+  `members.askCourseHelp(slug, body)`. Rotas (`routes/course-help-transcripts.ts`, espalhadas no
+  `createShellRoutes`): `lessonTranscripts.GET` (`?parents=1` = curso para pais; a resposta passa
+  pelo `LessonTranscriptsSchema` e tem de ser da aula pedida, senão 502) e `courseHelp.POST`
+  (sessão gravável, corpo pelo `CourseHelpRequestSchema`, recibo conferido). No Família:
+  `/api/members/courses/[slug]/lessons/[lessonId]/transcripts` e `/api/members/courses/[slug]/course-help`.
+- "Ouvir" na aula adulta: o `ZappyOuvirButton` de sempre (`textos` com os parágrafos da parte,
+  passados pelo `textoFalado` do core), que na área adulta usa só a voz do navegador
+  (`useSceneVoice`, pt-BR; o botão some sem voz em português). A voz da plataforma
+  (`VozDoZappyNaPlataforma`) é só do Kids; nenhum serviço novo.
+- Teste: `tests/course-help-transcripts-routes.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+Cliente do members: `listCourseNextStepsReadonly`/`listCourseNextSteps` (`GET
+/members/courses/next-steps`, `CourseNextStepsResponse` do core) e `markCourseIdeaDone(slug,
+{done})` (`PATCH .../next-step/idea`). Rotas: `courseNextSteps` (GET) e `courseIdeaDone` (PATCH,
+sessão gravável, corpo pelo `MarkCourseIdeaDoneBodySchema`). Guardar a ideia é o `courseNextStep`
+de sempre com `kind: 'ideia'`. No Família: `/api/members/courses/next-steps` e
+`/api/members/courses/[slug]/next-step/idea`. Teste: `tests/course-next-steps-routes.test.ts`.
+
+## Convite de várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`routes/guardian-management.ts`: a emissão repassa `profileIds` (o schema do core valida) e devolve
+`invitations`; a prévia devolve `profiles`; o aceite agora confere a resposta pelo
+`GuardianInvitationAcceptedSchema` do core (com `profiles` opcional; antes era um schema local
+estrito que recusaria o campo); a gestão repassa `guardians[].acceptedAt`. `routes/activity-player.ts`
+repassa `suggestedByName` das sugestões (pelo schema do core). Testes: casos "lote 3" de
+`tests/guardian-management-route.test.ts` e `tests/guardian-library-routes.test.ts`.
+
+## Todas as autorizações da criança (16/12/2026, Mesa da família, lote 3)
+
+`routes/parent-consents.ts`: `createParentConsentOverviewRoute` (GET, sem query) lê
+`/auth/profiles/:id/consents/overview` com a sessão do documento (`x-sz-session`) e as frases das
+autorizações (`upstreamError`: 404 "Estas autorizações não estão disponíveis para sua conta", 503
+"Não conseguimos confirmar as autorizações agora"); a resposta passa pelo
+`ParentConsentOverviewSchema` e tem de ser da criança pedida. No Família:
+`familyConsentOverview` (`src/server/guardian-management.ts`) e
+`/api/familia/children/[id]/consents/overview`. Teste: `tests/parent-consents-route.test.ts`.
+
+## Ouvir redondo: `ZappyOuvirButton compacto` (15/12/2026)
+
+- `compacto` mostra só o alto-falante num círculo de 48 px (`size-12`); a palavra "Ouvir" (ou
+  "Parar", "Carregando…") fica `sr-only`, então o nome acessível não muda e os testes que acham o
+  botão por `{ name: 'Ouvir' }` seguem valendo. Usado no Início da Faísca (canvas de 15/12/2026).
+
+## Pinta e Molda com tela própria: Faísca e Explorador (16–17/12/2026)
+
+- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá o "Me ajuda"
+  da barra (`askHelp`, rótulo de `kidsPlatformPresentation`) e a tela cheia
+  (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids) com o editor aberto. Vale para
+  `faisca` e `explorador` (comparação explícita da faixa; a galeria segue com o menu).
+  `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
+  todas as faixas.
+- `useFaiscaEditorHost` conserva o endereço geral e abre as dicas da própria ferramenta sobre o
+  editor livre do Faísca pelo `onNavigate`. A central do adulto abre em outra aba. Assim o pedido
+  de ajuda preserva seleção, histórico e criação. As outras faixas seguem com a navegação habitual.
+- As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
+- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
+  `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do
+  formato novo); no passo A o Construtor segue no editor comum, com o menu.
+  `pinta-client` e `molda-client` passam `planParts` (as partes que a missão do Pensa pediu à
+  ferramenta: `assetSlots` dos tipos dela) para o Plano da tela do Construtor.
+- Inventor (17/12/2026, plano "Pinta e Molda do Inventor"): o `useFaiscaToolHost` devolve
+  `inventor` e liga a tela cheia e o "Como fazer" só com `INVENTOR_FORMATO.grava`. Os dois clients
+  passam ao adapter `renderVoiceInput` (`components/creator/inventor-host.tsx`: o `VoiceInputButton`
+  de sempre com a caixa vazia, cada fala vai a `onTexto`; só no Kids com a prop `voiceInputEnabled`)
+  e `authorNickname`; o Molda também `pintaSketches` (`lib/inventor-pinta-sketches.ts`: a galeria do
+  Pinta do perfil pelo `studio-library`, só desenhos com imagem, `png` = o PNG ou `null`). A página
+  do Kids decide os dois props em `community-kids/src/server/inventor-host.ts` (só na faixa
+  Inventor; a fala pela régua do Pensa e só com o interruptor ligado). ⚠️ Registro, créditos e plano
+  são texto da criança: nunca vão ao `renderPlatformListen`. O envio numerado aceita a cena do
+  Molda em 4 (`server/native-numbered-creation-files.ts`). Testes: `tests/inventor-host.test.ts`, o
+  caso do Inventor em `tests/fixtures/faisca-tool-host.fixture.tsx` e o `molda4` de
+  `tests/native-numbered-creation-files.test.ts`.
+
+## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
+
+- `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
+  `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
+  e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; falha = `null`, menos 5xx e 429, que
+  lançam desde 16/12/2026). O quadro é a
+  verdade: nada da história viaja no endereço.
+- `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
+  `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto
+  no namespace do perfil (`creatorStorageNamespace`) e navega com `navigatePensaMission`.
+- `StudioFullClient` ganhou `ideaBoardId`: com o projeto da ideia aberto, lê a história e passa
+  `pensaIdea` ao `StudioFullEditor` (que repassa ao `StudioEditor`); "Voltar ao meu plano" vai a
+  `/pensa?quadro=<id>`. Leitura que falha só esconde a faixa.
+- Testes: `tests/pensa-idea.test.ts`; a porta do Kids em `community-kids/tests/fixtures/pensa-page-support.tsx`.
+- **Selo "No Estúdio" e "Meus desenhos" (15/12/2026).** Com `studioIdeas`, o adaptador também ganha
+  `ideasInStudio` (`pensaIdeaProjectsExisting` do `@sistemazero/studio/pensa-cena`, no namespace do
+  perfil). A prop `pintaDrawings` (padrão `false`; só Kids, com `viewerId` e fora do suporte) liga
+  `adapter.pintaDrawings` de `lib/pensa-pinta-drawings.ts` (`createPensaPintaDrawings`): a lista
+  vem de `listGalleryForStudio` (import dinâmico de `@sistemazero/pinta/studio-library`, nunca a
+  raiz), só os desenhos com miniatura (lembradas; um id desconhecido relê a lista); `image` redesenha a
+  miniatura num canvas de até 256 px e exporta WebP 0,8 (PNG onde não há WebP). O resultado precisa
+  ser PNG, JPEG ou WebP de até 350.000 caracteres, senão "O desenho não coube no quadro.". O canvas não roda
+  no happy-dom: o tamanho é conferido no e2e do Pensa. Teste: `tests/pensa-pinta-drawings.test.ts`.
+
 ## O desenho como resposta na aula (Explorador, 11/12/2026)
 
 `routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`
@@ -36,6 +706,12 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   o áudio no clique (`prepararAudio` do `useSceneVoice`) antes de esperar a rota (iOS), mostra
   "Carregando…" e cai na voz do navegador com a fala INTEIRA quando falta algum trecho. O balão
   (`dialogue-block.tsx`) não usa isto.
+- **No Estúdio (16/12/2026):** `components/creator/studio-zappy-voice.tsx` (`VozDoZappyNoEstudio`,
+  montado no `studio-full-client` e no `studio-block`) registra no Estúdio o encaixe
+  `setStudioZappyVoice` sobre `trechosDaFala`, `vozesJaResolvidas` e `resolverVozesDaPlataforma`,
+  só com o provedor ligado. As falas fixas da Cena Viva vão à rota; as que citam um nome do
+  projeto ficam na voz do aparelho (CLAUDE.md do studio). Teste:
+  `community-kids/tests/studio-zappy-voice.test.tsx`.
 - Testes: `tests/voz-zappy-plataforma-route.test.ts` (rota) e
   `community-kids/tests/zappy-ouvir-plataforma.test.tsx` (botão).
 
@@ -2252,7 +2928,9 @@ O jogo mora em pacotes próprios (`docs/arquipelago.md`); aqui só fica a porta 
   NOME pelo id e tira quem não está na lista; Auth fora ou resposta fora do contrato → 502.
   `arquipelagoCasaDoIrmao` (GET `:id` uuid) é repasse. As duas sem cache; `/irmaos` e
   `/irmaos/<uuid>/casa` no host (`caminhoDoJogo`). `arquipelagoPermissoesDaFamilia`
-  (GET/PUT, corpo pequeno) é repasse. `arquipelagoCliente` (GET
+  (GET/PUT, corpo pequeno) é repasse. Desde 16/12/2026 (permissões por criança) repassa
+  `?porCrianca=1` e o `perfilId` do corpo, e tira do corpo o `porCrianca` devolvido (lê até 8 KB;
+  o resto precisa caber em 1 KB, o teto do gateway). `arquipelagoCliente` (GET
   `/api/arquipelago/cliente/:arquivo`) repassa o cliente compilado na mesma origem, só nomes do
   build (`.js`, `.js.map`, `.glb`, `.json`), com o IP de quem pediu e só os cabeçalhos de cache.
   Desafios (27/10/2026): `arquipelagoDesafios` (GET, `?ilha=` conferida), `arquipelagoDesafio`

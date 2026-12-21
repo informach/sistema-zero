@@ -20,7 +20,10 @@ export const KIDS_PROFILE_REGISTRY_VERSION = 1
  */
 export interface KidsJourneyRepository {
   /** Admissão pela conta: grava o registro (vazio) do perfil; `null` = pendente (202). */
-  initializeProfile(owner: KidsJourneyOwner): Promise<{ version: number } | null>
+  initializeProfile(
+    owner: KidsJourneyOwner,
+    authCreatedAtUTC6?: string,
+  ): Promise<{ version: number } | null>
   initializeLearner(
     command: FamilyLearnerMaterializationCommand,
   ): Promise<{ version: number } | null>

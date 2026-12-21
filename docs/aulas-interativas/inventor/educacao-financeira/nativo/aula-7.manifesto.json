@@ -9,23 +9,125 @@
       "plannedVideo": "Título: A taxa de referência e o Copom\n\nDistinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Produção não conta toda a história\n\nExplicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.\n\nVídeo ainda não gravado. Fala integral: olitef-inventor-fundamentos-a07-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Faça uma previsão, teste no quadro e explique o resultado. A previsão não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Toque em uma peça e depois no destino. Para trocar duas peças, mova uma sobre a outra. Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe o dado à medida correta.",
+                "hints": [
+                  "Use a diferença entre as duas metas. Separe taxa DI e índice de preços.",
+                  "O Copom decide a meta da Selic. Procure o que o boletim não informa."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "depois": "Qual interpretação respeita o que se sabe?",
+                  "titulo": "Três indicadores",
+                  "consulta": "Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "alvos": [
+                      "Variação da meta",
+                      "Referência entre bancos",
+                      "Inflação ao consumidor"
+                    ],
+                    "itens": ["4%", "11%", "2 pontos percentuais", "10%"]
+                  },
+                  "respostas": [
+                    "Cada loja deve aumentar tudo em 2%.",
+                    "Todo empréstimo passou a custar 11%.",
+                    "A meta influencia o crédito, mas a taxa de cada contrato pode variar."
+                  ],
+                  "leituras": [
+                    "Boletim fictício do ano. A meta da Selic mudou de 9% para 11% ao ano. A taxa DI acumulou 10% e o IPCA, 4%. A taxa DI é uma referência ligada ao CDI. Destinos. Variação da meta, Referência entre bancos, Inflação ao consumidor. Peças. 4%, 11%, 2 pontos percentuais, 10%.",
+                    "Opção 1. Cada loja deve aumentar tudo em 2%. Opção 2. Todo empréstimo passou a custar 11%. Opção 3. A meta influencia o crédito, mas a taxa de cada contrato pode variar."
+                  ],
+                  "previsao": {
+                    "pergunta": "A meta subiu dois pontos percentuais?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 13,
+                  "inicio": [[2, 3, 0]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. Use a diferença entre as duas metas. Separe taxa DI e índice de preços.",
+                  "tente": "Teste a explicação. O Copom decide a meta da Selic. Procure o que o boletim não informa.",
+                  "explanation": "A diferença é de dois pontos percentuais. O Copom não determina o preço de cada mercadoria nem a taxa de um contrato individual."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque um lançamento para incluí-lo. Marque de novo para retirar. Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o total de bens e serviços finais novos.",
+                "hints": [
+                  "O preço do pão já contém a farinha. O celular foi produzido em outro período.",
+                  "Um total da cidade não mostra quanto chegou a cada família."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "depois": "Por que R$ 240 de produção não revelam o bem-estar de cada pessoa?",
+                  "titulo": "O que entra no PIB?",
+                  "consulta": "Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 0,
+                    "itens": ["Revenda", "Pães", "Farinha incorporada", "Consertos"],
+                    "valores": [8000, 15000, 6000, 9000]
+                  },
+                  "respostas": [
+                    "O total não mostra a distribuição da renda.",
+                    "Toda produção é dividida igualmente.",
+                    "Falta somar a farinha de novo."
+                  ],
+                  "leituras": [
+                    "Uma cidade produz farinha de R$ 60 usada em pães de R$ 150 vendidos às famílias. Há R$ 90 de consertos novos e uma revenda de celular usado por R$ 80, sem comissão. Valor inicial, 0 reais. Revenda, mais 80 reais. Pães, mais 150 reais. Farinha incorporada, mais 60 reais. Consertos, mais 90 reais.",
+                    "Opção 1. O total não mostra a distribuição da renda. Opção 2. Toda produção é dividida igualmente. Opção 3. Falta somar a farinha de novo."
+                  ],
+                  "previsao": {
+                    "pergunta": "Sem contar duas vezes a farinha, quanto a cidade produziu?",
+                    "opcoes": ["R$ 240", "R$ 300", "R$ 320"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 14,
+                  "inicio": [[1, 3]],
+                  "fim": 0,
+                  "previsao": 0,
+                  "ajuste": "Revise o registro. O preço do pão já contém a farinha. O celular foi produzido em outro período.",
+                  "tente": "Teste a explicação. Um total da cidade não mostra quanto chegou a cada família.",
+                  "explanation": "Pães e serviços somam R$ 240. A farinha já está no pão. Para estudar bem-estar também precisamos conhecer renda, acesso a serviços e outras condições."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +137,7 @@
       "title": "A taxa de referência e o Copom",
       "objective": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +151,7 @@
       "title": "Produção não conta toda a história",
       "objective": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +159,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Interpretar indicadores econômicos sem tratar hipótese como fato.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

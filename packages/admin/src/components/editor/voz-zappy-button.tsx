@@ -104,7 +104,7 @@ export function VozZappyButton({
       let blocosComVoz = 0
       for (const fala of falas) {
         // ⚠️ Só as falas DESTE bloco, e só as que voltaram: uma frase que falhou fica de fora, e o
-        // player já sabe o que fazer com dicionário incompleto (lê tudo na voz do navegador).
+        // player pode solicitar os trechos em falta ao serviço do Zappy.
         const dicionario: Record<string, string> = {}
         for (const falaDoBloco of fala.falas) {
           const key = chaveDeVoz(falaDoBloco.speechText)
@@ -125,10 +125,8 @@ export function VozZappyButton({
           geradas === 1 ? 'fala nova' : 'falas novas'
         }, ${prontas} já ${prontas === 1 ? 'pronta' : 'prontas'}.` +
           (faltou ? ` ${faltou} não saiu, tente de novo.` : '') +
-          // ⚠ A fala longa demais NÃO é erro: ela segue na voz do navegador. Dizer isso evita a
-          // caçada por um defeito que não existe quando o contador nunca zera.
           (longas
-            ? ` ${longas} ${longas === 1 ? 'fala é longa demais' : 'falas são longas demais'} para gravar e continua${longas === 1 ? '' : 'm'} na voz do navegador.`
+            ? ` ${longas} ${longas === 1 ? 'fala é longa demais' : 'falas são longas demais'} para gravar de uma vez. O player solicita trechos menores ao Zappy.`
             : ''),
       )
     } catch (error) {

@@ -16,14 +16,14 @@ export { requestedStudyDestination }
 /** `/login` com sessão válida não pede a escolha de novo: a criança vai para a área dela. */
 export function entryRedirect(
   session: { kids?: KidsSessionClaim | null; act?: unknown } | null,
-  next: string | null | undefined,
+  next: string | string[] | null | undefined,
 ): string | null {
   if (session?.kids?.kind === 'student') return safeStudyDestination(next ?? null)
   return session?.act ? '/' : null
 }
 
 /** O cartão da criança em `/login` leva o `next` adiante, só com o que a área dela aceita. */
-export function entryLinks(next: string | null | undefined): { student: string } {
+export function entryLinks(next: string | string[] | null | undefined): { student: string } {
   const study = requestedStudyDestination(next)
   return { student: study ? `/login/aluno?next=${encodeURIComponent(study)}` : '/login/aluno' }
 }

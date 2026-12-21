@@ -16,9 +16,36 @@ import { sceneMeasurementStepDelta } from '../../../scene/measurementTransform'
 import { sceneNodePivot, scenePivotAxisRotation } from '../../../scene/pivot'
 import { placeSceneNodesOnGround } from '../../../scene/placement'
 import { Button } from '../../ui/Button'
-import { ArrowDownToLine, ArrowUpFromLine, Minus, Plus } from '../../ui/icons'
+import {
+  ArrowDown,
+  ArrowDownLeft,
+  ArrowDownToLine,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpFromLine,
+  ArrowUpRight,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
+  RotateCcw,
+  RotateCw,
+} from '../../ui/icons'
 import { adjustScene, preserveSceneBase } from './sceneAdjustment'
 import type { useSceneWorkshop } from './useSceneWorkshop'
+
+const MOVE_ARROWS = [
+  [ArrowLeft, ArrowRight],
+  [ArrowDown, ArrowUp],
+  [ArrowUpRight, ArrowDownLeft],
+] as const
+
+function StepIcon({ axis, positive, tool }: { axis: number; positive: boolean; tool: string }) {
+  const arrows = tool === 'rotate' ? [RotateCcw, RotateCw] : MOVE_ARROWS[axis]
+  const Icon = arrows?.[positive ? 1 : 0] ?? (positive ? Plus : Minus)
+  return <Icon aria-hidden="true" />
+}
 
 const AXIS_KEYS = ['x', 'y', 'z'] as const
 export type RotateStep = 90 | 45
@@ -33,17 +60,11 @@ const PLACE_BUTTON =
 
 export function SceneTransformSteps({
   workshop,
-  toolOverride,
   simples = false,
   rotulo = 'Ajustar por cliques',
   rotateSteps = QUARTO,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
-  /**
-   * Os passos de uma transformação fixa, sem depender da ferramenta ativa: a Faísca mostra
-   * Tamanho, Mover e Girar juntos no painel da peça (proposta visual de 11/12/2026).
-   */
-  toolOverride?: 'move' | 'rotate' | 'scale'
   /**
    * Faísca: sem as letras dos eixos (X, Y, Z) e sem "Esticar em uma direção"; ficam os nomes
    * que a criança diz (lado, altura, frente e fundo) e os passos − e +.
@@ -58,7 +79,7 @@ export function SceneTransformSteps({
   rotateSteps?: readonly RotateStep[]
 }) {
   const { selected, run } = workshop
-  const tool = toolOverride ?? workshop.tool
+  const tool = workshop.tool
   const [stretch, setStretch] = useState(false)
   const [keepBase, setKeepBase] = useState(false)
   // As duas opções do Tamanho são o Interruptor da faixa (C4, 12/12/2026), sem caixa de marcar.
@@ -157,9 +178,11 @@ export function SceneTransformSteps({
         <>
           <div className="grid grid-cols-2 gap-2">
             <Button disabled={disabled} onClick={() => size(-1)}>
+              {simples && <Minimize2 aria-hidden="true" className="size-5" />}
               Menor
             </Button>
             <Button disabled={disabled} onClick={() => size(1)}>
+              {simples && <Maximize2 aria-hidden="true" className="size-5" />}
               Maior
             </Button>
           </div>
@@ -189,7 +212,11 @@ export function SceneTransformSteps({
        */}
       {(tool !== 'scale' || stretch) &&
         axes.map((label, axis) => (
-          <div key={label} className="flex min-h-11 items-center gap-2 text-sm">
+          <div
+            key={label}
+            data-step-axis={simples ? AXIS_KEYS[axis] : undefined}
+            className="flex min-h-11 items-center gap-2 text-sm"
+          >
             {simples ? null : (
               <span aria-hidden="true" className="mld-axis" data-axis={AXIS_KEYS[axis]}>
                 {AXIS_KEYS[axis]?.toUpperCase()}
@@ -225,7 +252,11 @@ export function SceneTransformSteps({
                   aria-label={`${toolLabel} ${label} menos`}
                   onClick={() => step(axis, -1)}
                 >
-                  <Minus aria-hidden="true" />
+                  {simples ? (
+                    <StepIcon axis={axis} positive={false} tool={tool} />
+                  ) : (
+                    <Minus aria-hidden="true" />
+                  )}
                 </button>
                 <button
                   type="button"
@@ -234,7 +265,11 @@ export function SceneTransformSteps({
                   aria-label={`${toolLabel} ${label} mais`}
                   onClick={() => step(axis, 1)}
                 >
-                  <Plus aria-hidden="true" />
+                  {simples ? (
+                    <StepIcon axis={axis} positive tool={tool} />
+                  ) : (
+                    <Plus aria-hidden="true" />
+                  )}
                 </button>
               </>
             )}

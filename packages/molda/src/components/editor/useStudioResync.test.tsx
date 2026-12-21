@@ -41,6 +41,40 @@ function harness(idleMs = 60) {
 }
 
 describe('useStudioResync', () => {
+  it('preserva a versão ligada na mesa vazia e repete um envio falho ao concluir', async () => {
+    const first = migrateLegacyModel(makeModel()).document
+    const encode = mock(exportLoadedSceneForStudio)
+    const onFailure = mock((_reason?: string) => {})
+    let attempts = 0
+    const view = renderHook(() =>
+      useStudioResync({
+        savedAsset: first,
+        exportAsset: encode,
+        onFailure,
+        canSend: async () => true,
+        skipReason: (asset) => (asset.nodes.length ? null : 'mesa vazia'),
+        send: async () =>
+          ++attempts === 1 ? { updated: false, reason: 'failed' } : { updated: true },
+      }),
+    )
+    const empty = { ...first, nodes: [] }
+    await act(async () => {
+      expect(await view.result.current.prepareExit(empty, { requireSync: true })).toBe(false)
+      expect(await view.result.current.prepareExit(empty)).toBe(true)
+    })
+    expect(encode).not.toHaveBeenCalled()
+    expect(onFailure).toHaveBeenCalledWith('mesa vazia')
+    const edited = { ...first, name: 'Torre' }
+    await act(async () => view.result.current.flush(edited))
+    await act(async () => {
+      expect(await view.result.current.prepareExit(edited, { requireSync: true })).toBe(true)
+    })
+    expect(attempts).toBe(2)
+    await act(async () => view.result.current.flush(edited))
+    expect(attempts).toBe(2)
+    view.unmount()
+  })
+
   it('does not encode or request consent for a creation that has never been linked to Studio', async () => {
     const first = migrateLegacyModel(makeModel()).document
     const encode = mock(exportLoadedSceneForStudio),

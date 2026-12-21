@@ -1,3 +1,10 @@
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
+} from './named-versions'
+
 /**
  * Versão de formato das criações do Pinta na nuvem (`creations.format_version`).
  *
@@ -12,6 +19,10 @@
  *
  * A versão declarada é função do TIPO, nunca do conteúdo: se dependesse do conteúdo, apagar a
  * única camada nova de um mapa faria o próprio cliente atual declarar menos e ser recusado.
+ *
+ * Construtor (17/12/2026): personagem e cenário vetoriais ganharam uma escada própria
+ * (`PINTA_VECTOR_WRITE_FORMAT_VERSION`), publicada em dois passos pelo interruptor
+ * `CONSTRUTOR_FORMATO.grava`. O passo A só lê; o passo B declara. Ver o comentário da constante.
  */
 
 /**
@@ -126,9 +137,86 @@ export function pintaInventoryFloorConfirmed(
   return Number.isInteger(confirmed) && confirmed >= required && confirmed <= reader
 }
 
+/**
+ * Personagem e cenário vetoriais com camadas com nome e versões do Construtor (proposta "Pinta e
+ * Molda para o Construtor", 17/12/2026). É OUTRA escada, só destes dois tipos: hoje eles não
+ * declaram nada (1) e um Pinta sem o leitor novo descarta `vectorLayers` e `versions` calado.
+ *
+ * Por que 2 (e não 7, acima do leitor de hoje): `PINTA_MAX_READ_FORMAT_VERSION` é um teto ÚNICO
+ * para todos os tipos, e subir para 7 abriria aos leitores comuns os mapas 7/8 do ateliê, que só o
+ * leitor do inventário entende. Com 2 o cliente antigo ainda LISTA o item, mas:
+ * - o corpo vem no envelope `.pinta.json` 10 (`VECTOR_LAYERS_VERSION` em `pinta/export/
+ *   projectJson.ts`), que ele recusa inteiro: não baixa, não cria cópia, não grava por cima;
+ * - a subida dele declara 1 e o servidor recusa (`CREATION_CLIENT_OUTDATED`): uma cópia local
+ *   cortada por uma aba antiga nunca sobe. A `PintaFormatMemory` do member-shell passa a valer
+ *   para estes tipos junto (ela liga quando o tipo declara mais que 1) e compara o carimbo
+ *   `schema` (1 com os campos novos, `PINTA_VECTOR_SCHEMA` do pacote).
+ *
+ * ROLLOUT EM DOIS PASSOS (o mesmo "leitor antes do gravador" do topo do arquivo), pelo interruptor
+ * `CONSTRUTOR_FORMATO.grava` (`./named-versions`):
+ * 1. Passo A (`grava: false`): o sanitizador do Pinta guarda `vectorLayers`/`versions`, o leitor do
+ *    envelope aceita o 10, e estes tipos continuam declarando 1. Nenhuma tela cria os campos.
+ * 2. Passo B (`grava: true`): estes tipos passam a declarar `PINTA_VECTOR_WRITE_FORMAT_VERSION` e a
+ *    tela do Construtor liga. Só depois de A verificado na staging (na produção, a mesma ordem).
+ * 3. Rollback de B volta para A, que lê tudo o que B gravou; os itens que B tocou ficam em 2 na
+ *    conta e as subidas de A (que declara 1) recebem 409 até B voltar: nada se perde na nuvem.
+ *
+ * A declaração continua função do TIPO (e do passo publicado), nunca do conteúdo: um desenho que
+ * perdeu a última camada nomeada continua declarando 2.
+ */
+export const PINTA_VECTOR_WRITE_FORMAT_VERSION = 2
+
+/**
+ * Inventor (17/12/2026): personagem e cenário vetoriais com campos do Inventor (grupos de camadas,
+ * plano, registro, créditos, conferências; carimbo `schema` 2 do vetor). Mesma razão do 2 acima:
+ * fica abaixo do teto ÚNICO de leitura, e o cliente do Construtor (que lê até o envelope 10 e o
+ * carimbo 1) recusa o envelope novo inteiro e recebe 409 ao subir com 2. Publicado em dois passos
+ * pelo `INVENTOR_FORMATO.grava`; com ele ligado, ESTES TIPOS declaram 3 (função do tipo, nunca do
+ * conteúdo, como o 2).
+ */
+export const PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION = 3
+
+/**
+ * Arquiteto (17/12/2026): personagem e cenário vetoriais com o trabalho do Arquiteto (campo
+ * `arquiteto`: critérios, comparações, decisões, pendências, referências e cores com nome; carimbo
+ * `schema` 3 do vetor, envelope `.pinta.json` 12). Mesma razão do 3 acima: fica abaixo do teto
+ * ÚNICO de leitura (6), e o cliente do Inventor (que lê até o envelope 11 e o carimbo 2) recusa o
+ * envelope novo inteiro e recebe 409 ao subir com 3. Publicado em dois passos pelo
+ * `ARQUITETO_FORMATO.grava`; com ele ligado, ESTES TIPOS declaram 4 (função do tipo, nunca do
+ * conteúdo: um desenho sem nenhum critério continua declarando 4).
+ */
+export const PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION = 4
+
+/**
+ * Visionário (18/12/2026): personagem e cenário vetoriais com o trabalho do Visionário (campo
+ * `visionario`; carimbo `schema` 4 do vetor, envelope `.pinta.json` 13). Mesma razão do 4 acima:
+ * fica abaixo do teto ÚNICO de leitura (6), e o cliente do Arquiteto (que lê até o envelope 12 e o
+ * carimbo 3) recusa o envelope novo inteiro e recebe 409 ao subir com 4. Publicado em dois passos
+ * pelo `VISIONARIO_FORMATO.grava`; com ele ligado, ESTES TIPOS declaram 5.
+ * ⚠️ É a ÚLTIMA vaga abaixo do teto 6: a próxima faixa (Realizador) precisa decidir antes se sobe o
+ * teto de leitura (com o rollout de leitor que isso pede) ou se grava como o Visionário.
+ */
+export const PINTA_VISIONARIO_VECTOR_WRITE_FORMAT_VERSION = 5
+
+const CONSTRUTOR_VECTOR_KINDS: ReadonlySet<string> = new Set(['vector-sprite', 'vector-background'])
+
+/** Personagem ou cenário vetorial (os tipos com camadas e versões do Construtor)? */
+export function isPintaConstrutorVectorKind(kind: string): boolean {
+  return CONSTRUTOR_VECTOR_KINDS.has(kind)
+}
+
 /** A versão que um desenho deste tipo declara ao subir. */
 export function pintaWriteFormatVersion(kind: string): number {
-  return isPintaVersionedKind(kind) ? PINTA_MAP_WRITE_FORMAT_VERSION : 1
+  if (isPintaVersionedKind(kind)) return PINTA_MAP_WRITE_FORMAT_VERSION
+  if (VISIONARIO_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_VISIONARIO_VECTOR_WRITE_FORMAT_VERSION
+  if (ARQUITETO_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION
+  if (INVENTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION
+  if (CONSTRUTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_VECTOR_WRITE_FORMAT_VERSION
+  return 1
 }
 
 /** Este código consegue ler um item que a nuvem lista com esta versão? Ausente = 1. */

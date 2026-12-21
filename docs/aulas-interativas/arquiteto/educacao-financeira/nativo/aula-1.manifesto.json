@@ -9,24 +9,8 @@
       "plannedVideo": "Título: Para que existe dinheiro?\n\nExplicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Dinheiro, conta, Pix e instituições\n\nDistinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.\n\nVídeo ainda não gravado. Fala integral: olitef-arquiteto-fundamentos-a01-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
     },
     {
       "key": "consulta",
@@ -36,6 +20,135 @@
         "items": [],
         "bookPreview": true
       }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Registre sua previsão, confira os dados e teste uma mudança. Justifique a conclusão. A previsão inicial é livre.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque para incluir e desmarque para retirar. Há R$ 180. Para expor, compre impressões e um suporte, sem extras. Reserve pelo menos R$ 40. Impressões custam R$ 89,50. Painel custa R$ 50 e varal, R$ 32.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma proposta com a reserva mínima.",
+                "hints": [
+                  "Inclua impressões e um único suporte. Confira a sobra.",
+                  "Compare as duas sobras com R$ 55.",
+                  "Separe o que mudou no orçamento do que continuou igual nas etiquetas."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "depois": "Por que mudou a escolha?",
+                  "titulo": "Mostra de fotografia",
+                  "consulta": "Há R$ 180. Para expor, compre impressões e um suporte, sem extras. Reserve pelo menos R$ 40. Impressões custam R$ 89,50. Painel custa R$ 50 e varal, R$ 32.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 18000,
+                    "itens": ["Impressões", "Painel", "Varal", "Adesivos extras"],
+                    "valores": [-8950, -5000, -3200, -1000]
+                  },
+                  "respostas": [
+                    "Os dois preços aumentaram.",
+                    "O limite de gasto caiu para R$ 125.",
+                    "A reserva é um desconto."
+                  ],
+                  "leituras": [
+                    "Há R$ 180. Para expor, compre impressões e um suporte, sem extras. Reserve pelo menos R$ 40. Impressões custam R$ 89,50. Painel custa R$ 50 e varal, R$ 32. Valor inicial, 180 reais. Impressões, menos 89 reais e 50 centavos. Painel, menos 50 reais. Varal, menos 32 reais. Adesivos extras, menos 10 reais.",
+                    "Opção 1. Os dois preços aumentaram. Opção 2. O limite de gasto caiu para R$ 125. Opção 3. A reserva é um desconto."
+                  ],
+                  "previsao": {
+                    "pergunta": "Quais suportes cabem, um por vez?",
+                    "opcoes": ["Só o varal", "Ambos", "Nenhum"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se a reserva subir para R$ 55?",
+                    "opcoes": ["Ambos", "Nenhum", "Só o varal"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 1,
+                  "inicio": [[0, 1], [0, 2]],
+                  "fim": 1,
+                  "previsao": 1,
+                  "revisao": 2,
+                  "variacao": "Teste a mudança. Compare as duas sobras com R$ 55.",
+                  "ajuste": "Confira o quadro. Inclua impressões e um único suporte. Confira a sobra.",
+                  "tente": "Separe o que mudou no orçamento do que continuou igual nas etiquetas.",
+                  "explanation": "Com painel sobram R$ 40,50 e com varal, R$ 58,50. Os preços são os mesmos. A nova reserva reduz o que se pode gastar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Marque para incluir e desmarque para retirar. Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre apenas movimentos concluídos.",
+                "hints": [
+                  "O limite é crédito. Uma ordem futura ainda não saiu.",
+                  "Retire R$ 30 apenas uma vez, quando a ordem for executada.",
+                  "Identifique quem guarda o dinheiro e por qual meio ele se move."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "depois": "Qual afirmação distingue os papéis?",
+                  "titulo": "Pix ou crédito?",
+                  "consulta": "Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã.",
+                  "painel": {
+                    "tipo": "extrato",
+                    "base": 9500,
+                    "itens": ["Limite", "Débito", "Agendamento", "Pix recebido"],
+                    "valores": [8000, -4200, -3000, 6500]
+                  },
+                  "respostas": [
+                    "O Pix empresta R$ 80.",
+                    "O limite pertence ao saldo.",
+                    "O banco mantém a conta e o Pix permite transferir."
+                  ],
+                  "leituras": [
+                    "Uma conta tem R$ 95. Hoje recebeu R$ 65 via Pix e pagou R$ 42 no débito. Há limite de R$ 80 e uma transferência de R$ 30 agendada para amanhã. Valor inicial, 95 reais. Limite, mais 80 reais. Débito, menos 42 reais. Agendamento, menos 30 reais. Pix recebido, mais 65 reais.",
+                    "Opção 1. O Pix empresta R$ 80. Opção 2. O limite pertence ao saldo. Opção 3. O banco mantém a conta e o Pix permite transferir."
+                  ],
+                  "previsao": {
+                    "pergunta": "Qual o saldo de hoje?",
+                    "opcoes": ["R$ 118", "R$ 198", "R$ 88"]
+                  },
+                  "revisao": {
+                    "pergunta": "E se o banco efetivar amanhã a transferência e nada mais mudar?",
+                    "opcoes": ["R$ 118", "R$ 88", "R$ 168"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 2,
+                  "inicio": [[1, 3]],
+                  "fim": 2,
+                  "previsao": 0,
+                  "revisao": 1,
+                  "variacao": "Teste a mudança. Retire R$ 30 apenas uma vez, quando a ordem for executada.",
+                  "ajuste": "Confira o quadro. O limite é crédito. Uma ordem futura ainda não saiu.",
+                  "tente": "Identifique quem guarda o dinheiro e por qual meio ele se move.",
+                  "explanation": "Os R$ 118 caem para R$ 88 com a saída. O Pix é um meio de transferência. Usar o limite do banco pode gerar uma dívida."
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -44,7 +157,7 @@
       "title": "Para que existe dinheiro?",
       "objective": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1", "consulta"],
+      "blockKeys": ["video-1", "consulta"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -58,7 +171,7 @@
       "title": "Dinheiro, conta, Pix e instituições",
       "objective": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -66,6 +179,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Testar se duas escolhas cabem no orçamento e distinguir saldo, crédito e transferência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2"]
 }

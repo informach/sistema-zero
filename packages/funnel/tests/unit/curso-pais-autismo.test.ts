@@ -121,7 +121,7 @@ describe('copy do curso da Vivianne', () => {
 })
 
 describe('funil do curso da Vivianne', () => {
-  test('registrado com a página pública, prazo em meses do catálogo, Termo próprio e apelido', () => {
+  test('registrado com a página pública, acesso avulso permanente, Termo próprio e apelido', () => {
     expect(getFunnelByKey('kids/como-ajudar-seu-filho-autista-nas-frustracoes')).toBe(
       AUTISMO_FRUSTRACOES,
     )
@@ -129,12 +129,11 @@ describe('funil do curso da Vivianne', () => {
     expect(AUTISMO_FRUSTRACOES.productSku).toBe(CURSO_PAIS_AUTISMO_SLUG)
     expect(AUTISMO_FRUSTRACOES.offerContract).toMatchObject({
       pricingMode: 'one_time',
-      accessMode: 'fixed',
+      accessMode: 'lifetime',
       accessDurationValue: null,
-      accessDurationUnit: 'months',
-      anyDuration: true,
+      accessDurationUnit: null,
     })
-    expect(AUTISMO_FRUSTRACOES.lifetimeAccess).toBe(false)
+    expect(AUTISMO_FRUSTRACOES.lifetimeAccess).toBe(true)
     expect(funnelsByApelido('frustracoes')).toEqual([AUTISMO_FRUSTRACOES])
     expect(apelidoDoProduto(CURSO_PAIS_AUTISMO_SLUG)).toBe('frustracoes')
     // Uma página por curso: o presente do curso abre aqui; o adulto não tem página.
@@ -142,14 +141,14 @@ describe('funil do curso da Vivianne', () => {
     expect(funnelForGiftCourse(CURSO_PAIS_AUTISMO_SLUG, 'adult')).toBeNull()
   })
 
-  test('o Termo é do curso, diz 6 meses e que não substitui o acompanhamento', () => {
+  test('o Termo é do curso, diz acesso permanente e que não substitui o acompanhamento', () => {
     const termo = JSON.stringify(AUTISMO_FRUSTRACOES.legal.termos)
     expect(AUTISMO_FRUSTRACOES.legal.termos.titulo).toContain('Como ajudar seu filho autista')
-    expect(termo).toContain('6 (seis) meses')
+    expect(termo).toContain('permanente na compra avulsa')
     expect(termo).not.toContain('1 (um) ano')
     expect(termo).toContain('não substitui o acompanhamento da criança')
     expect(termo).not.toMatch(/vitalíc|sem prazo|\bguia\b|vilão/i)
-    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-10')
+    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-20')
   })
 
   test('a oferta despacha o corpo próprio e a página pública usa o funil', async () => {

@@ -9,6 +9,11 @@ import {
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { StudyRequestError } from '@sistemazero/member-shell/lib/study-request'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { confirmarHref } from '@/lib/confirmar'
 import { childHref } from '../parent-routes'
 
 const unavailable = 'Não conseguimos conferir a declaração agora. Tente novamente.'
@@ -42,6 +47,7 @@ function ForProfile({ profileId }: { profileId: string }) {
   const [busy, setBusy] = useState(false)
   const [reading, setReading] = useState(0)
   const [reauth, setReauth] = useState(false)
+  const confirmar = useConfirmarQueEVoce()
   const current = useRef(false),
     pending = useRef<{ key: string; command: DeclareExistingProfileAgeCommand } | null>(null)
   const checkboxId = useId(),
@@ -247,12 +253,13 @@ function ForProfile({ profileId }: { profileId: string }) {
         </>
       )}
       {reauth && (
-        <a
+        // Mesa da família, lote 7: o diálogo abre no lugar (o link é a reserva sem JS). Confirmado,
+        // a declaração segue com o MESMO pedido (`requestId` guardado), sem duplicar.
+        <ConfirmarLink
           className="min-h-11 self-start font-bold underline"
-          href={`/minha-familia/confirmar?next=${encodeURIComponent(childHref(profileId, 'perfil'))}`}
-        >
-          Entrar novamente como responsável
-        </a>
+          href={confirmarHref(childHref(profileId, 'perfil'), 'declarar-idade')}
+          onAbrir={() => confirmar.pedir({ tipo: 'declarar-idade' }, () => void declare())}
+        />
       )}
       {(!status || status.state === 'temporarily_unavailable') &&
         message !== 'A sessão mudou. Abra esta página novamente.' && (
@@ -265,6 +272,7 @@ function ForProfile({ profileId }: { profileId: string }) {
             Conferir novamente
           </button>
         )}
+      {confirmar.dialogo}
     </section>
   )
 }

@@ -1,15 +1,124 @@
 {
   "courses": 9,
-  "lessonPlacements": 127,
+  "lessonPlacements": 129,
+  "adultLessonPractices": 108,
+  "adultCourseAssessments": 2,
   "libraries": 34,
-  "manifests": 52,
-  "activities": 961,
-  "steps": 1880,
-  "closedChecks": 3466,
+  "manifests": 34,
+  "activities": 956,
+  "steps": 2819,
+  "closedChecks": 6260,
+  "assessments": [
+    {
+      "band": "faisca",
+      "kind": "desafio",
+      "questions": 6,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/faisca/educacao-financeira/avaliacao/desafio-final.json",
+          "sha256": "3bd88e967cb736b60ddedffd7730f3e7e5173ec69f0105316cfe001cf1cf8832"
+        },
+        {
+          "file": "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-desafio-parte-01.biblioteca.json",
+          "sha256": "c7d777775e0a05e2abe943e8cb9d4dbf73a506f96ee6837344f71dd4dd059cfa"
+        }
+      ]
+    },
+    {
+      "band": "explorador",
+      "kind": "simulado",
+      "questions": 15,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/explorador/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "5f32a63b879d25ba4a9ec3c34cdd188896836a9fdbc56287a9df31684d7e6628"
+        },
+        {
+          "file": "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-avaliacao-parte-01.biblioteca.json",
+          "sha256": "f4c57dea5957c206f51723f86c145af30a9e2229d2a204e8b3a52d4149fc5403"
+        }
+      ]
+    },
+    {
+      "band": "construtor",
+      "kind": "simulado",
+      "questions": 15,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/construtor/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "f3adaf806199d05fcc94599f83c5042c6cbf5e5afb7b20140aee4851ed9cdab0"
+        },
+        {
+          "file": "docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avaliacao-parte-01.biblioteca.json",
+          "sha256": "3ae402f952ab1f2f4985523b42f58623c9cbf8c2bd7c70de2c70be0754e4201d"
+        }
+      ]
+    },
+    {
+      "band": "inventor",
+      "kind": "simulado",
+      "questions": 20,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/inventor/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "fd2ae3aea5502170087fb0b090c2e9280ba9b517fccdd81af19685645f155e67"
+        },
+        {
+          "file": "docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avaliacao-parte-01.biblioteca.json",
+          "sha256": "6b4b7c4f6d3addc208f8eab81aa320a08adb69a2ed37d9284dbb0e457ee974c7"
+        }
+      ]
+    },
+    {
+      "band": "arquiteto",
+      "kind": "simulado",
+      "questions": 20,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/arquiteto/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "9ea16bb1514581bdc453862469edc157d6a9b9431a517c502b9e3552aa185351"
+        },
+        {
+          "file": "docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avaliacao-parte-01.biblioteca.json",
+          "sha256": "0d2b5790072c55654bfca8287f381f233a0fff5a040eb93851df95260c249f8a"
+        }
+      ]
+    },
+    {
+      "band": "visionario",
+      "kind": "simulado",
+      "questions": 20,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/visionario/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "d07ddeb63cb633264f6bbf472065ddc0c253ed397439df4b8eacc1e555317c28"
+        },
+        {
+          "file": "docs/aulas-interativas/visionario/educacao-financeira/nativo/educacao-financeira-visionario-avaliacao-parte-01.biblioteca.json",
+          "sha256": "d01294b09e5b027f13c91a416b739d2dd0d1be6b9e80948e2b416cc2e2f0dc4b"
+        }
+      ]
+    },
+    {
+      "band": "realizador",
+      "kind": "simulado",
+      "questions": 20,
+      "files": [
+        {
+          "file": "docs/aulas-interativas/realizador/educacao-financeira/avaliacao/simulado.json",
+          "sha256": "70faf5353f9e8522b56b6c5b5cb29133d949ad1f6fab34acbf71dd1c77ecae47"
+        },
+        {
+          "file": "docs/aulas-interativas/realizador/educacao-financeira/nativo/educacao-financeira-realizador-avaliacao-parte-01.biblioteca.json",
+          "sha256": "490b9c2ab4eeecf14ff39834462cd15a21c7ca2cb21eebaf95c38891e68b5cd2"
+        }
+      ]
+    }
+  ],
   "errors": [],
   "limits": [
     "Não valida compreensão com estudantes.",
     "Não comprova importação ou publicação remota.",
-    "Bibliotecas exigem revisão de outra pessoa antes da publicação."
+    "Em produção, a publicação exige revisão independente."
   ]
 }

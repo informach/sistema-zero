@@ -200,6 +200,8 @@ function ResumedSchoolLessonPlayer({
     () => ({
       lessonId: lesson.id,
       creatorBand: lesson.creatorBand ?? null,
+      // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
+      creatorZappyVoice: true,
       creatorPreferencesEndpoint: '/api/escola/membros/preferences',
       courseSlug: course.slug,
       showActivityRequirement: false,

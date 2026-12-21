@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-12",
+  "title": "O custo de uma atualização",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Do minério à oficina\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Depois da missão\n\nRelacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O aparelho ainda funciona. Só o cabo removível falhou.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ordene a produção e resolva a falha com menos descarte.",
+                "hints": [
+                  "De onde vieram os materiais da fábrica?",
+                  "O que precisa realmente ser trocado?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vida",
+                  "historia": "Antes de funcionar, um tablet exigiu extração de minerais, fabricação e transporte. O modelo mais novo apareceu, mas o nosso ainda atende à missão. A falha está no cabo removível. Compare o impacto de trocar tudo com o de substituir só a parte defeituosa.",
+                  "titulo": "Do minério à oficina",
+                  "quadro": "O aparelho ainda funciona. Só o cabo removível falhou.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro",
+                      "opcoes": ["Fabricar", "Extrair recursos"]
+                    },
+                    {
+                      "nome": "Em seguida",
+                      "opcoes": ["Fabricar o aparelho", "Descartar"]
+                    },
+                    {
+                      "nome": "Decisão",
+                      "opcoes": ["Trocar tudo", "Substituir só o cabo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "vida",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A fábrica precisa de materiais antes da montagem.",
+                  "tente": "Use a fabricação como segunda etapa e conserve o que ainda funciona.",
+                  "explanation": "A troca de um cabo prolonga o uso do aparelho. O lançamento de outro modelo não torna o anterior inútil."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O aparelho contém arquivos da turma. Um adulto acompanha a entrega.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Prepare o aparelho sem conserto para descarte responsável.",
+                "hints": [
+                  "Lembre o que ficou guardado nele.",
+                  "Quem pode lidar com componentes com segurança?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "coleta",
+                  "historia": "Um tablet foi avaliado e não tem conserto. As peças podem conter materiais aproveitáveis e substâncias que exigem manejo especializado. Com um adulto, proteja os dados antes da entrega e procure um ponto autorizado. Não desmonte peças nem leve baterias para o lixo comum.",
+                  "titulo": "Depois da missão",
+                  "quadro": "O aparelho contém arquivos da turma. Um adulto acompanha a entrega.",
+                  "grupos": [
+                    {
+                      "nome": "Antes da entrega",
+                      "opcoes": ["Manter tudo aberto", "Proteger e remover dados com apoio"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Lixo comum", "Ponto de eletrônicos", "Desmontar em casa"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "coleta",
+                  "planos": [[1, 1]],
+                  "ajuste": "A entrega também precisa proteger as informações da turma.",
+                  "tente": "Um ponto autorizado encaminha os componentes para tratamento adequado.",
+                  "explanation": "O encaminhamento protege dados e reduz o risco de contaminar o ambiente. Materiais podem ser recuperados."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Do minério à oficina",
+      "objective": "Relacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Depois da missão",
+      "objective": "Relacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar extração, fabricação, uso, reparo e descarte de equipamentos a decisões de consumo.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

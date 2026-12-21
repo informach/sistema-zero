@@ -21,7 +21,9 @@ export async function assertAdultCreativeAccess(
   if (pro) await deps.adultTools.assert(actor.userId, 'pro', actor.privileged)
   if (actor.privileged) return
   const ref = creativeToolAccessRef(tool === 'studio' ? 'estudio-completo' : tool, 'adult')
-  const access = await deps.accessCheck.execute(actor.accountId, [ref])
+  const access = await deps.accessCheck.execute(actor.accountId, [ref], undefined, {
+    adultTools: true,
+  })
   if (!access.grants.includes(ref) && !access.communities.includes(ref))
     throw new AccessDeniedError('Este recurso não está liberado para sua conta.')
 }

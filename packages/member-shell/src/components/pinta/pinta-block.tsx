@@ -1,5 +1,6 @@
 'use client'
 
+import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
@@ -49,13 +50,17 @@ import {
 } from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
+import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
+import { useLessonSection } from '../lesson-section-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import {
@@ -111,6 +116,13 @@ export function PintaBlockView({
     endpoint: player?.creatorPreferencesEndpoint,
     readOnly: player?.creatorPreferencesReadOnly ?? false,
   })
+  // A Proposta da parte (Visionário, 18/12/2026): o objetivo é o título da parte (sem parte em
+  // volta, vazio) e o resto vem do `brief` do bloco. Só a tela do Visionário a mostra.
+  const tituloDaParte = useLessonSection()?.titulo ?? ''
+  const lessonBrief = useMemo(
+    () => lessonBriefView(tituloDaParte, content.brief),
+    [tituloDaParte, content.brief],
+  )
   const { pinta, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
   // O rascunho guardado na CONTA (10/10/2026), como no Estúdio da aula: só com o app que fala
@@ -361,9 +373,10 @@ export function PintaBlockView({
   useReportActivityExpanded(expanded)
 
   const deliveryRequest = useRef<{ key: string; id: string } | null>(null)
-  const submit = useCallback(async () => {
+  // `true` só quando enviou: o "Pronto!" da tela da faixa (`onFinish`) usa o mesmo caminho.
+  const submit = useCallback(async (): Promise<boolean> => {
     const handle = handleRef.current
-    if (!handle || !channel || !blockRevision || !player?.viewerId) return
+    if (!handle || !channel || !blockRevision || !player?.viewerId) return false
     setSubmitting(true)
     setError(null)
     try {
@@ -424,14 +437,27 @@ export function PintaBlockView({
       setMessage('')
       setMessageSpoken(false)
       player.refreshAfterStudio?.()
+      return true
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.',
       )
+      return false
     } finally {
       setSubmitting(false)
     }
   }, [lessonId, blockId, blockRevision, player, message, messageSpoken, channel])
+  // O "Pronto!" da tela da faixa na aula (`FAIXA_NA_AULA`): o MESMO envio do botão do bloco
+  // (impressão do conteúdo e "envio em dia" inclusos), sem a janela do recado. Estável (por ref)
+  // para não refazer o contexto do Pinta a cada letra do recado.
+  const submitRef = useRef(submit)
+  submitRef.current = submit
+  const aoTerminar = useCallback(() => submitRef.current(), [])
+  // A sessão alcança o envio do desenho (a mesma régua do botão "Enviar").
+  const podeEnviar =
+    content.purpose !== 'experiment' &&
+    !player?.deliveryUnavailable?.pinta &&
+    (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
 
   // Troca o desenho de agora com a "outra versão" guardada neste navegador.
   const doSwap = useCallback(async () => {
@@ -500,6 +526,11 @@ export function PintaBlockView({
 
   const PintaLesson = mod?.PintaLesson
   const ready = Boolean(PintaLesson && persistence && initialDocument)
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -543,6 +574,8 @@ export function PintaBlockView({
         <span className="mr-auto">
           <LessonDraftStatus
             state={draftState}
+            tool="pinta"
+            onRetry={retryDraft}
             onReload={async () => {
               // A página nova junta a versão da conta com a daqui; o desenho da tela vai ao disco antes.
               // Com prazo: um IndexedDB travado deixava o botão desligado para sempre.
@@ -589,21 +622,18 @@ export function PintaBlockView({
           {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           {expanded ? 'Reduzir' : 'Expandir'}
         </Button>
-        {content.purpose !== 'experiment' &&
-          // C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
-          // escola envia desde o C2b, pelo BFF do crachá).
-          !player?.deliveryUnavailable?.pinta &&
-          (!player?.submissionAllowedBlockIds ||
-            player.submissionAllowedBlockIds.includes(blockId)) && (
-            <Button
-              size="sm"
-              onClick={() => setConfirmOpen(true)}
-              disabled={submitting || !ready || !channel || !blockRevision}
-            >
-              {submitting ? <Spinner /> : <Send className="size-4" />}
-              {submitted ? 'Enviar de novo' : pinta.enviar}
-            </Button>
-          )}
+        {/* C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
+            escola envia desde o C2b, pelo BFF do crachá). */}
+        {podeEnviar && (
+          <Button
+            size="sm"
+            onClick={() => setConfirmOpen(true)}
+            disabled={submitting || !ready || !channel || !blockRevision}
+          >
+            {submitting ? <Spinner /> : <Send className="size-4" />}
+            {submitted ? 'Enviar de novo' : pinta.enviar}
+          </Button>
+        )}
       </div>
 
       <div
@@ -617,17 +647,25 @@ export function PintaBlockView({
         )}
       >
         {loadError ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
-            <p>Não consegui abrir o seu desenho.</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setLoadAttempt((attempt) => attempt + 1)}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <NaoAbriuDaFaixa
+            ferramenta="pinta"
+            titulo="Seu desenho não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => setLoadAttempt((attempt) => attempt + 1)}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
+                <p>Não consegui abrir o seu desenho.</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
         ) : ready && PintaLesson && persistence && initialDocument ? (
           <PintaLesson
             presentation={creatorPresentation.presentation}
@@ -638,11 +676,24 @@ export function PintaBlockView({
             onDocumentChange={subirRascunho}
             persistence={persistence}
             allowTools={content.allowTools}
+            lessonBrief={lessonBrief}
+            // Sem envio possível (experimentar, sessão sem envio), o "Pronto!" só faz a festa.
+            {...(podeEnviar && channel && blockRevision ? { onFinish: aoTerminar } : {})}
+            // A voz do Zappy no Ouvir da tela da faixa: só no Kids.
+            {...(player?.creatorZappyVoice
+              ? { renderPlatformListen: renderZappyPlatformListen }
+              : {})}
           />
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> Abrindo o seu desenho...
-          </div>
+          <EsperaDaFaixa
+            ferramenta="pinta"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> Abrindo o seu desenho...
+              </div>
+            }
+          />
         )}
       </div>
 

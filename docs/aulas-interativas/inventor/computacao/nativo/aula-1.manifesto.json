@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-1",
+  "title": "O painel de bordo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Identidade da missão\n\nOrganizar dados por tipo e ligar entradas e saídas à pergunta que o programa responde.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Podemos sair?\n\nOrganizar dados por tipo e ligar entradas e saídas à pergunta que o programa responde.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Leia cada campo pelo uso que ele tem na missão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Separe os dados da nave por tipo.",
+                "hints": [
+                  "O nome inteiro é uma etiqueta.",
+                  "O que pode entrar em uma soma? Qual campo só admite dois estados?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "tipos",
+                  "historia": "Na base Aurora, vamos programar um veículo lunar. Ele se chama Lua 7, carrega quatro células e informa se está conectado. O sete faz parte do nome. Já as quatro células podem entrar numa soma. A conexão só admite sim ou não. Essa diferença orienta o tipo de cada dado.",
+                  "titulo": "Identidade da missão",
+                  "quadro": "Leia cada campo pelo uso que ele tem na missão.",
+                  "grupos": [
+                    {
+                      "nome": "Lua 7",
+                      "opcoes": ["Quantidade", "Texto", "Sim ou não"]
+                    },
+                    {
+                      "nome": "4 células",
+                      "opcoes": ["Quantidade", "Texto", "Sim ou não"]
+                    },
+                    {
+                      "nome": "Conectado? Sim",
+                      "opcoes": ["Quantidade", "Texto", "Sim ou não"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "tipos",
+                  "planos": [[1, 0, 2]],
+                  "ajuste": "O sete identifica a nave junto com Lua.",
+                  "tente": "Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.",
+                  "explanation": "Texto identifica, número permite calcular e um valor lógico registra sim ou não."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A nave parte com carga de 3 ou mais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte a entrada e a saída do teste de partida.",
+                "hints": [
+                  "O que muda quando a nave recarrega?",
+                  "Que tipo de resposta cabe numa pergunta como “pode sair”?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "contrato",
+                  "historia": "O programa recebe a carga e responde se há energia para sair. A regra exige pelo menos três unidades. Com duas, a resposta é não. O dado que entra é uma quantidade. O resultado da pergunta tem outro tipo. Escolha o que medir e o que a tela deve devolver.",
+                  "titulo": "Podemos sair?",
+                  "quadro": "A nave parte com carga de 3 ou mais.",
+                  "grupos": [
+                    {
+                      "nome": "Entrada",
+                      "opcoes": ["Nome da nave", "Carga em unidades", "Cor do painel"]
+                    },
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Pode sair? Sim ou não", "Nome da equipe", "Número da nave"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Com carga 3, a nave parte?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "contrato",
+                  "planos": [[1, 0]],
+                  "ajuste": "A regra compara uma medida com três. O nome ou a cor não dão essa medida.",
+                  "tente": "A tela precisa responder à pergunta de partida, não identificar a nave.",
+                  "explanation": "O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Identidade da missão",
+      "objective": "Organizar dados por tipo e ligar entradas e saídas à pergunta que o programa responde.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Podemos sair?",
+      "objective": "Organizar dados por tipo e ligar entradas e saídas à pergunta que o programa responde.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Organizar dados por tipo e ligar entradas e saídas à pergunta que o programa responde.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

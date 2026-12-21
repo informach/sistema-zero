@@ -127,7 +127,7 @@ function SupportsHarness(props: Parameters<typeof useCreatorPresentationState>[0
   current = state.preference
   renders.push({ viewerId: props.viewerId, preference: current.preference })
   return (
-    <CreatorPresentationProvider value={state.presentation}>
+    <CreatorPresentationProvider value={state.presentation ?? null}>
       <CreatorPresentationActionsProvider value={state.controls ?? null}>
         <CreatorPresentationControls />
       </CreatorPresentationActionsProvider>

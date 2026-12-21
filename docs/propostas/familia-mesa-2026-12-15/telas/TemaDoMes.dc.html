@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Comunidade · Tema do mês</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tabs a.on{border-color:var(--comunidade);color:var(--comunidade)}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh)}
+.step .n{width:40px;height:40px;border-radius:12px;background:var(--comunidade);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.game{border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.slot{aspect-ratio:4/3;display:grid;place-items:center;font-size:12px;font-weight:800}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a class="on" href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div style="background:var(--comunidade-50);border-radius:24px;padding:28px 32px 0;display:flex;flex-direction:column;gap:18px">
+      <div class="col" style="gap:8px;max-width:760px">
+        <span class="kicker" style="color:var(--comunidade)">Tema do mês · dezembro</span>
+        <h1>Luz no escuro</h1>
+        <p style="color:#0A4A4F">Um jogo em que alguém precisa achar o caminho com pouca luz. Participar não é obrigatório: é um convite para quem quiser criar com um ponto de partida.</p>
+      </div>
+      <nav class="tabs" aria-label="Partes da comunidade" style="border-bottom:0">
+        <a href="Comunidade.dc.html">Conversas</a>
+        <a href="Mural.dc.html">Mural</a>
+        <a class="on" href="TemaDoMes.dc.html">Tema do mês</a>
+        <a href="#ranking" style="margin-left:auto;font-weight:700;font-size:14px">Ranking, se quiser participar</a>
+      </nav>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start">
+      <div class="col" style="gap:24px">
+        <section class="col" style="gap:14px" aria-labelledby="como">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><h2 id="como">Como participar</h2><span class="tag t-nv">Ainda não participou neste mês</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+            <div class="step"><span class="n">1</span><h3>Crie o seu jogo no Estúdio</h3><p class="small muted">Pode partir de um jogo que você já tem ou começar do zero.</p></div>
+            <div class="step"><span class="n">2</span><h3>Na hora de publicar, marque “Participar do Tema do mês”</h3><p class="small muted">Vale para jogos novos e para os que você já tem.</p></div>
+            <div class="step"><span class="n">3</span><h3>Seu jogo entra na prateleira do tema</h3><p class="small muted">Os outros adultos jogam e comentam.</p></div>
+          </div>
+          <div class="row" style="gap:10px"><a class="btn btn-p" href="Criar.dc.html" style="background:var(--comunidade)">Abrir o Estúdio</a><a class="btn btn-s" href="Trilha.dc.html">Aprender a criar jogos</a></div>
+        </section>
+
+        <section class="col" style="gap:14px" aria-labelledby="prat">
+          <div class="row" style="justify-content:space-between"><h2 id="prat">Prateleira do tema</h2><span class="small muted">9 jogos até agora</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+            <article class="game"><div class="slot" data-picture-slot style="background:#0A3A8C;color:#DCE6FA">Capa do jogo</div><div class="col" style="gap:6px;padding:14px"><b>Luz no escuro</b><span class="xs muted">Rafa Inventa · 22 jogadas</span></div></article>
+            <article class="game"><div class="slot" data-picture-slot style="background:var(--comunidade-50);color:var(--comunidade)">Capa do jogo</div><div class="col" style="gap:6px;padding:14px"><b>Vagalumes no quintal</b><span class="xs muted">Céu de Abril · 17 jogadas</span></div></article>
+            <article class="game"><div class="slot" data-picture-slot style="background:var(--paper-2);color:var(--ink-2)">Capa do jogo</div><div class="col" style="gap:6px;padding:14px"><b>A lanterna perdida</b><span class="xs muted">Mar Calmo · 9 jogadas</span></div></article>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col" style="gap:16px">
+        <section id="ranking" class="card col" style="gap:12px" aria-labelledby="rk">
+          <div class="row" style="justify-content:space-between"><h3 id="rk">Ranking e liga</h3><span class="tag t-nv">Opcional</span></div>
+          <p class="small muted">O ranking soma a experiência do mês e a liga recomeça toda semana. Só aparece quem escolhe entrar.</p>
+          <div class="flat row" style="justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line)">
+            <div class="col" style="gap:2px"><b class="small">Entrar no ranking e na liga</b><span class="xs muted">Desligado: você não aparece no ranking.</span></div>
+            <button class="switch" aria-label="Entrar no ranking e na liga, desligado"></button>
+          </div>
+          <a class="small" href="#" style="color:var(--comunidade)">Ver o ranking sem participar</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

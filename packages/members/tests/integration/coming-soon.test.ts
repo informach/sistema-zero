@@ -87,6 +87,28 @@ describe('Bloco "em breve" (aula em produção)', () => {
     expect(payload).not.toContain('<canvas>')
   })
 
+  test('vídeos em preparação compartilham o aviso sem esconder recados distintos nem mudar a prévia', async () => {
+    const { app, courses, slug, lessonId } = seedComingSoon('Aula em gravação.')
+    for (const [index, message] of [' Aula em gravação. ', 'Pratique na trilha.'].entries()) {
+      courses.blocks.push({
+        id: randomUUID(),
+        lessonId,
+        kind: 'coming_soon',
+        sortOrder: 10 + index,
+        content: { kind: 'coming_soon', message },
+      })
+    }
+    const lesson = await getLesson(app, slug, lessonId).then(readJson)
+    expect(lesson.blocks.map((b: { content: { message: string } }) => b.content.message)).toEqual([
+      'Aula em gravação.',
+      'Pratique na trilha.',
+    ])
+    expect(lesson.attachments).toEqual([])
+    const preview = await getLesson(app, slug, lessonId, staffHeaders).then(readJson)
+    expect(preview.blocks.filter((b: { kind: string }) => b.kind === 'coming_soon')).toHaveLength(3)
+    expect(preview.attachments).toHaveLength(1)
+  })
+
   test('prévia editorial do Admin vê a aula inteira (blocos + anexos)', async () => {
     const { app, slug, lessonId } = seedComingSoon()
 

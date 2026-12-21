@@ -8,6 +8,7 @@ import { createProfileAgeBandsHttpGateway } from './infrastructure/gateways/prof
 import { createRankingCohortFactsHttpGateway } from './infrastructure/gateways/ranking-cohort-facts-http.gateway'
 import { DrizzleCurrentRankingRepository } from './infrastructure/persistence/drizzle/current-ranking.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
+import { DrizzleRankingSelfOnlyReader } from './infrastructure/persistence/drizzle/ranking-self-only.reader'
 import { readSubjectDomainOriginsOn } from './infrastructure/persistence/drizzle/subject-domain-origin'
 import { EncryptedRankingCursorCodec } from './infrastructure/security/ranking-cursor.codec'
 
@@ -57,6 +58,8 @@ export function createCurrentRanking(input: {
       timeoutMs: 1200,
     }),
     cursors: new EncryptedRankingCursorCodec(`${input.env.GATEWAY_HMAC_SECRET}\0current-cohort-v1`),
+    // O adulto sem escolha não aparece para os outros no ranking e na liga (16/12/2026).
+    selfOnly: new DrizzleRankingSelfOnlyReader(input.db),
     clock: input.clock,
   })
 }

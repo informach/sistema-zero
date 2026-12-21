@@ -38,6 +38,8 @@ describe('proRun (o estado de execução do projeto Pro)', () => {
     expect(proRunLabelKey({ phase: 'unsupported' })).toBe('run.run')
     for (const phase of ['preparing', 'running', 'waiting', 'done', 'error'] as const)
       expect(proRunLabelKey({ phase })).toBe('run.runAgain')
+    // O palco aberto e parado (o Parar da Cena Viva) diz Rodar.
+    expect(proRunLabelKey({ phase: 'running', held: true })).toBe('run.run')
   })
 
   it('cada <Studio> tem a sua store; fora de um Studio o hook lê a default de módulo', () => {

@@ -27,6 +27,11 @@ import type { CurrentLearningActorAuthority } from '../../domain/ports/current-l
 import type { CurrentRankingStore } from '../../domain/ports/current-ranking.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
 import type { RankingCursorCodec } from '../../domain/ports/ranking-cursor.port'
+import {
+  anonymizeSelfOnly,
+  type RankingSelfOnlyReader,
+  readSelfOnly,
+} from '../../domain/ports/ranking-self-only.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { LeagueMeView, RankingLeaderboardView } from '../mappers/views'
 import type { PrepareCurrentCohortService } from './prepare-current-cohort.service'
@@ -44,6 +49,11 @@ export class CurrentRankingService {
         ids: string[],
         audience: CourseAudience,
       ) => Promise<ReadonlyMap<string, ProfileIdentity>>
+      /**
+       * Quem fica sem nome nem foto para os outros. Só o adulto passa por aqui: quem nunca escolheu
+       * não aparece (16/12/2026). Sem leitor, o adulto fica de fora (o padrão dele).
+       */
+      selfOnly?: RankingSelfOnlyReader
       clock: () => Date
     },
   ) {}
@@ -125,6 +135,19 @@ export class CurrentRankingService {
     }
     return result
   }
+  /** Os adultos (fora a própria pessoa) que não aparecem para os outros; a criança não passa aqui. */
+  private async hiddenAdults(
+    audience: CourseAudience,
+    ids: readonly string[],
+    ownId: string,
+  ): Promise<ReadonlySet<string>> {
+    if (audience !== 'adult') return new Set()
+    return readSelfOnly(
+      this.deps.selfOnly,
+      [...new Set(ids)].filter((id) => id !== ownId),
+      'adult_account',
+    )
+  }
   private scopeKey(viewer: CurrentLearningActorContext) {
     return currentRankingSubjectKey(viewer.identity, viewer.generationCreatedAt)
   }
@@ -148,10 +171,13 @@ export class CurrentRankingService {
       (!cursor || cursor.audience !== audience || cursor.viewerUserId !== this.scopeKey(viewer))
     )
       throw new ValidationError('Este placar mudou. Abra o ranking novamente.')
+    const monthKey =
+      cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(new Date(viewer.assertCurrent())))
     const { evidence, ages } = await this.prepare(
         viewer,
         {
           kind: 'ranking',
+          monthKey,
           audience,
           xpSnapshot: cursor ? { kind: 'replay', value: cursor.snapshot } : { kind: 'capture' },
         },
@@ -159,8 +185,6 @@ export class CurrentRankingService {
       ),
       band = ages.viewerBand
     if (cursor && cursor.band !== band) throw new RankingCohortChangedError()
-    const monthKey =
-      cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(new Date(evidence.assertCurrent())))
     const result = await this.deps.store.monthly(evidence, ages, {
       monthKey,
       limit: input.limit,
@@ -170,8 +194,18 @@ export class CurrentRankingService {
     const identities = await this.names(evidence, [
       ...new Set([...result.items, ...(result.me ? [result.me] : [])].map((row) => row.userId)),
     ])
+    const viewerId =
+      viewer.identity.kind === 'learner_profile'
+        ? viewer.identity.profileId
+        : viewer.identity.accountId
+    const hidden = await this.hiddenAdults(
+      audience,
+      [...result.items, ...(result.me ? [result.me] : [])].map((row) => row.userId),
+      viewerId,
+    )
+    evidence.assertCurrent()
     const peerProfiles = band !== 'faisca' && band !== 'explorador'
-    const project = (row: (typeof result.items)[number]) => ({
+    const view = (row: (typeof result.items)[number]) => ({
       position: row.position,
       xp: row.xp,
       isMe:
@@ -205,6 +239,8 @@ export class CurrentRankingService {
         ? { profileId: row.userId }
         : {}),
     })
+    const project = (row: (typeof result.items)[number]) =>
+      anonymizeSelfOnly(view(row), hidden.has(row.userId))
     const last = result.items.at(-1)
     return {
       ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
@@ -233,12 +269,13 @@ export class CurrentRankingService {
     IdentityUuidSchema.parse(targetId)
     const { viewer, audience } = await this.viewer(actor, 'kids')
     try {
+      const monthKey = monthlyPeriodKey(localDateSaoPaulo(new Date(viewer.assertCurrent())))
       const { evidence, ages } = await this.prepare(viewer, {
         kind: 'ranking',
+        monthKey,
         audience,
         xpSnapshot: { kind: 'capture' },
       })
-      const monthKey = monthlyPeriodKey(localDateSaoPaulo(new Date(evidence.assertCurrent())))
       const result = await this.deps.store.monthly(evidence, ages, {
         monthKey,
         limit: 0,
@@ -287,6 +324,12 @@ export class CurrentRankingService {
       viewer.identity.kind === 'learner_profile'
         ? viewer.identity.profileId
         : viewer.identity.accountId
+    const hidden = await this.hiddenAdults(
+      audience,
+      board.rows.map((row) => row.userId),
+      ownId,
+    )
+    prepared.evidence.assertCurrent()
     return {
       ...(audience === 'adult' ? { audience: 'adult' as const } : {}),
       tier,
@@ -294,33 +337,38 @@ export class CurrentRankingService {
       band: prepared.ages.viewerBand,
       promotionCount: promotionCount(board.rows.length),
       relegationCount: relegationCount(board.rows.length),
-      entries: board.rows.map((row) => ({
-        position: row.position,
-        weeklyXp: row.xp,
-        isMe: row.userId === ownId,
-        photoUrl:
-          audience === 'kids' ||
-          row.userId === ownId ||
-          (row.publicProfileEligible &&
-            row.publicProfileEnabled &&
-            identities.get(row.userId)?.public)
-            ? row.photoUrl
-            : null,
-        division: tier,
-        firstName:
-          audience === 'kids' ||
-          (row.publicProfileEligible &&
+      entries: board.rows.map((row) =>
+        anonymizeSelfOnly(
+          {
+            position: row.position,
+            weeklyXp: row.xp,
+            isMe: row.userId === ownId,
+            photoUrl:
+              audience === 'kids' ||
+              row.userId === ownId ||
+              (row.publicProfileEligible &&
+                row.publicProfileEnabled &&
+                identities.get(row.userId)?.public)
+                ? row.photoUrl
+                : null,
+            division: tier,
+            firstName:
+              audience === 'kids' ||
+              (row.publicProfileEligible &&
+                identities.get(row.userId)?.public &&
+                row.publicProfileEnabled === true)
+                ? (identities.get(row.userId)?.firstName ?? null)
+                : null,
+            ...(peerProfiles &&
+            row.publicProfileEligible &&
             identities.get(row.userId)?.public &&
-            row.publicProfileEnabled === true)
-            ? (identities.get(row.userId)?.firstName ?? null)
-            : null,
-        ...(peerProfiles &&
-        row.publicProfileEligible &&
-        identities.get(row.userId)?.public &&
-        (audience === 'kids' || row.publicProfileEnabled === true)
-          ? { profileId: row.userId }
-          : {}),
-      })),
+            (audience === 'kids' || row.publicProfileEnabled === true)
+              ? { profileId: row.userId }
+              : {}),
+          },
+          hidden.has(row.userId),
+        ),
+      ),
       myPosition: board.myPosition,
     }
   }

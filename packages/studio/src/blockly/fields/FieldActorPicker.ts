@@ -5,6 +5,7 @@ import {
   actorPickerOptions,
   isActorPickerValue,
 } from './actorPickerSources'
+import { onActorPictureReady } from './actorPictures'
 
 /**
  * Campo de ATOR (`field_actor_picker`): quem faz, mostrado SÓ pela miniatura do personagem, para
@@ -32,6 +33,26 @@ const UNKNOWN_ACTOR_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent
 )}`
 
 const DEFAULT_ACTOR_SIZE = 40
+
+/**
+ * Os campos presos a um bloco. Quando a miniatura de um modelo 3D fica pronta (a peça do Molda,
+ * desenhada pelo three.js uma vez), cada um refaz a figura do valor de agora: sem isso o cubo de
+ * espera ficava no bloco até a criança mexer nele.
+ */
+const liveFields = new Set<FieldActorPicker>()
+let stopListening: (() => void) | null = null
+
+function refreshLiveFields(): void {
+  for (const field of [...liveFields]) {
+    const block = field.getSourceBlock()
+    if (!block || block.isDeadOrDying()) {
+      liveFields.delete(field)
+      continue
+    }
+    const value = field.getValue()
+    if (typeof value === 'string') field.refreshPicture(value)
+  }
+}
 
 export class FieldActorPicker extends Blockly.FieldDropdown {
   // ⚠️ `size` e `source` não: o `Blockly.Field` já tem `size` (a medida do campo na tela).
@@ -86,6 +107,23 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     super.setSourceBlock(block)
     const value = this.getValue()
     if (typeof value === 'string') this.doValueUpdate_(value)
+    liveFields.add(this)
+    stopListening ??= onActorPictureReady(refreshLiveFields)
+  }
+
+  override dispose(): void {
+    liveFields.delete(this)
+    if (liveFields.size === 0) {
+      stopListening?.()
+      stopListening = null
+    }
+    super.dispose()
+  }
+
+  /** Refaz a figura do valor (a miniatura de um modelo ficou pronta) e redesenha o campo. */
+  refreshPicture(value: string): void {
+    this.doValueUpdate_(value)
+    if (this.getSourceBlock()?.rendered) this.forceRerender()
   }
 
   /** As opções da fonte, sempre com o valor atual entre elas (nada se perde ao abrir). */
@@ -110,9 +148,11 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     const own = this.getSourceBlock()?.workspace as unknown as ActorWorkspace | undefined
     // Na paleta, o bloco mora no workspace da gaveta: a fonte lê o do projeto (o principal).
     const workspace = own?.targetWorkspace ?? own
+    const current = this.incoming ?? this.getValue()
     return actorPickerOptions(this.actorSource, {
       workspace,
       assets: workspace?.__szAssets?.() ?? [],
+      ...(typeof current === 'string' ? { current } : {}),
     })
   }
 

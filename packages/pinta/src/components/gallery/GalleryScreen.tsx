@@ -1,3 +1,5 @@
+import { newInventorId } from '@sistemazero/core/creations/inventor-work'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -11,6 +13,7 @@ import {
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * Tela inicial: a galeria de desenhos do perfil. CRUD completo (criar em 3
@@ -46,7 +49,7 @@ import {
 } from '../../core/gallerySearch'
 import { expandSelection } from '../../core/gallerySelection'
 import { perfMeasure } from '../../core/perf'
-import { isTilesetKind, tilemapUsesTileset } from '../../core/project'
+import { isTilesetKind, pintaAssetDependencyIds, tilemapUsesTileset } from '../../core/project'
 import type { PintaHostChromeStatus, PintaInitialIntent } from '../../core/types'
 import { isTilemapBundle } from '../../export/assetJson'
 import { type PintaBackupReadFailure, readPintaBackupFile } from '../../export/backupFile'
@@ -55,6 +58,7 @@ import { importPintaJson } from '../../export/projectJson'
 import { zipGallery, zipRetainedRecoveryFiles } from '../../export/zip'
 import { decodeImageFile, IMPORT_ACCEPT, MAX_IMAGE_FILE_BYTES } from '../../import/decodeImage'
 import type { RGBAImage } from '../../import/quantize'
+import { usePintaDrawingMarks } from '../../state/drawingMarks'
 import { retainedRecoveryHelpReport } from '../../state/recoveryHelpReport'
 import { isRegionalGalleryCard, type PintaGalleryEntry } from '../../state/regionGalleryIndex'
 import { usePintaApp, usePintaGallery } from '../appContext'
@@ -74,13 +78,13 @@ import {
   Puzzle,
   Search,
   Shapes,
-  Sparkles,
   SquareCheckBig,
   Upload,
   X,
 } from '../ui/icons'
 import { useToast } from '../ui/Toast'
 import { AssetCard } from './AssetCard'
+import { customSizeSpecFor } from './customSize'
 import { TiledImportButton } from './TiledImportButton'
 import { useGallerySelection } from './useGallerySelection'
 
@@ -91,8 +95,14 @@ import { useGallerySelection } from './useGallerySelection'
 const LazyImportImageDialog = lazy(() =>
   import('./ImportImageDialog').then((m) => ({ default: m.ImportImageDialog })),
 )
+// A galeria da Faísca (19/12/2026): pedaço próprio, carregado só nessa faixa.
+const LazyFaiscaDrawingsGallery = lazy(() =>
+  import('./faisca/FaiscaDrawingsGallery').then((m) => ({ default: m.FaiscaDrawingsGallery })),
+)
 
-import { NewAssetDialog, type NewAssetRole } from './NewAssetDialog'
+import type { FaiscaChegada } from './faisca/FaiscaDrawingsGallery'
+import type { FaiscaModelo } from './faisca/faiscaModelos'
+import { NewAssetDialog } from './NewAssetDialog'
 
 /**
  * Grade da galeria: a `.sz-tool-grid` COMPARTILHADA (11/09/2026), a mesma da galeria "Meus
@@ -158,33 +168,48 @@ const ROLE_FILTER_OPTIONS: ReadonlyArray<FilterOption<GalleryRoleFilter>> = [
   },
 ]
 
-/** Nome sugerido pela missão de arte (com sufixo se a criança já usou o base). */
-const ROLE_NAME_BASE: Record<NewAssetRole, string> = {
-  sprite: 'heroi',
-  background: 'cenario',
-  tileset: 'pecas',
-  tilemap: 'mapa',
-}
+/** O quadro do personagem do "Desenhar" da Faísca: o maior quadro vetorial (`VECTOR_SPRITE_SIZES`). */
+export const FAISCA_CHARACTER_SIZE = 128
 
-function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
-  const base = ROLE_NAME_BASE[role]
-  if (!taken.has(base)) return base
-  for (let n = 2; n <= 999; n += 1) {
-    if (!taken.has(`${base}-${n}`)) return `${base}-${n}`
-  }
-  return ''
+/** A folha nova do "Desenhar": o tamanho do responsável, se ele cabe no cenário vetorial. */
+const DEFAULT_NEW_DRAWING = { width: 480, height: 360 } as const
+export function newDrawingSizeOf(size: { width: number; height: number } | undefined): {
+  width: number
+  height: number
+} {
+  const spec = customSizeSpecFor('vector-background')
+  if (!size || !spec) return DEFAULT_NEW_DRAWING
+  const ok = (value: number) => Number.isInteger(value) && value >= spec.min && value <= spec.max
+  return ok(size.width) && ok(size.height)
+    ? { width: size.width, height: size.height }
+    : DEFAULT_NEW_DRAWING
 }
 
 export function GalleryScreen(): JSX.Element {
   // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes, Explorador com a frase e o
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
   const bandVisual = useCreatorGalleryBand()
+  const faisca = bandVisual === 'faisca'
+  // Faísca (16/12/2026) e Explorador (17/12/2026): trazer e baixar arquivo moram na área do
+  // responsável (aba "Criações" no Família). Sem Trazer foto, Trazer de volta, Trazer mapa,
+  // Baixar tudo e Selecionar. A caixa do responsável (`guardianInbox`) vale em toda faixa.
+  const semArquivos = faisca || bandVisual === 'explorador'
+  // Construtor (17/12/2026, com o formato novo ligado): a criança baixa o arquivo e faz a imagem,
+  // mas TRAZER arquivo de fora fica com o responsável. Saem Trazer foto, Trazer de volta e Trazer
+  // mapa; Selecionar e Baixar tudo ficam. Faixa EXATA: o Inventor (que usa a mesma galeria) não muda.
+  const bandaExata = useCreatorPresentation()?.band
+  const construtorSemTrazer = bandaExata === 'construtor' && CONSTRUTOR_FORMATO.grava
+  // Inventor (17/12/2026, faixa EXATA e o formato do Inventor ligado): a galeria fica como é, mas o
+  // "Trazer foto" pede o crédito (de onde veio) e o guarda no `credits` do desenho criado.
+  const inventorPedeCredito = bandaExata === 'inventor' && INVENTOR_FORMATO.grava
+  const semTrazer = semArquivos || construtorSemTrazer
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
   const look = useCreatorGalleryLook()
   const cardLayout = creatorGalleryLayout(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
-  const { gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } = usePintaApp()
+  const { adapter, gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } =
+    usePintaApp()
   const hostChrome = usePintaHostChrome()
   const { showToast } = useToast()
   const recoveryNotice = usePintaGallery((state) => state.recoveryNotice)
@@ -195,7 +220,8 @@ export function GalleryScreen(): JSX.Element {
   }, [gallery, recoveryNotice, showToast])
   const completeAssets = usePintaGallery((state) => state.assets)
   const regionCards = usePintaGallery((state) => state.regionCards)
-  const assets = useMemo(
+  // Todos os desenhos deste aparelho; `assets` é o que a galeria MOSTRA (sem os tirados).
+  const allAssets = useMemo(
     () =>
       regionCards.length
         ? [...completeAssets, ...regionCards].sort((a, b) => b.updatedAt - a.updatedAt)
@@ -203,6 +229,24 @@ export function GalleryScreen(): JSX.Element {
     [completeAssets, regionCards],
   )
   const loaded = usePintaGallery((state) => state.loaded)
+  // As marcas do host (galeria do Pinta da Faísca, 19/12/2026): os tirados somem em toda faixa
+  // (por 30 dias, o responsável pode trazer de volta); os vencidos e os nomes novos, o aparelho
+  // resolve. Sem o adaptador, nada muda.
+  const drawingMarks = usePintaDrawingMarks(adapter.drawingMarks, loaded, {
+    drawings: () => {
+      const state = gallery.getState()
+      return [...state.assets, ...state.regionCards]
+    },
+    remove: (id) => gallery.getState().remove(id),
+    rename: (id, name) => gallery.getState().rename(id, name),
+  })
+  const assets = useMemo(
+    () =>
+      drawingMarks.hidden.size > 0
+        ? allAssets.filter((asset) => !drawingMarks.hidden.has(asset.id))
+        : allAssets,
+    [allAssets, drawingMarks.hidden],
+  )
   const syncing = usePintaGallery((state) => state.syncing)
   const readIssues = usePintaGallery((state) => state.readIssues)
   const needsRetainedRecovery = usePintaGallery((state) => state.needsRetainedRecovery)
@@ -242,6 +286,10 @@ export function GalleryScreen(): JSX.Element {
   const [restoring, setRestoring] = useState(false)
   const photoRef = useRef<HTMLInputElement>(null)
   const [importImage, setImportImage] = useState<RGBAImage | null>(null)
+  // O Inventor: a foto que espera o crédito e o crédito escrito (vai para o desenho criado).
+  const [fotoSemCredito, setFotoSemCredito] = useState<RGBAImage | null>(null)
+  const [creditoDaFoto, setCreditoDaFoto] = useState('')
+  const [creditoAceito, setCreditoAceito] = useState<string | null>(null)
   const restoreRef = useRef<HTMLInputElement>(null)
   // Busca (nome, tipo, jogo) + filtros de estilo e tipo. Sem teto de desenhos, são
   // eles que mantêm a galeria navegável.
@@ -291,7 +339,7 @@ export function GalleryScreen(): JSX.Element {
   const lastStyle = usePintaGallery((state) => state.lastStyle)
   // Índice por id (o mapa de tiles procura as peças dele por card) e nomes já usados — uma vez
   // por lista, não uma busca linear por card nem um `Set` novo a cada render.
-  const assetsById = useMemo(() => new Map(assets.map((a) => [a.id, a])), [assets])
+  const assetsById = useMemo(() => new Map(allAssets.map((a) => [a.id, a])), [allAssets])
   const findAsset = useCallback(
     (id: string) => {
       const asset = assetsById.get(id)
@@ -299,7 +347,8 @@ export function GalleryScreen(): JSX.Element {
     },
     [assetsById],
   )
-  const takenNames = useMemo(() => new Set(assets.map((a) => a.name)), [assets])
+  // Os tirados continuam com o nome (voltam com ele): o nome segue em uso.
+  const takenNames = useMemo(() => new Set(allAssets.map((a) => a.name)), [allAssets])
 
   // Agrupamento por jogo do Pensa: chave = projectRef.id (não o nome — dois
   // jogos homônimos não devem fundir). A ordem das seções segue o asset mais
@@ -484,12 +533,30 @@ export function GalleryScreen(): JSX.Element {
       showToast(COPY.gallery.importDecodeError)
       return
     }
+    if (inventorPedeCredito) {
+      setCreditoDaFoto('')
+      setCreditoAceito(null)
+      setFotoSemCredito(decoded)
+      return
+    }
     setImportImage(decoded)
   }
 
   async function handleRestore(file: File): Promise<void> {
     if (restoring) return
     setRestoring(true)
+    try {
+      showToast((await importBackupFile(file)).message)
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  /**
+   * O caminho ÚNICO de trazer um arquivo do Pinta (`.zip` ou `.pinta.json`) para a galeria: o
+   * "Trazer de volta" e os desenhos que o responsável manda (`adapter.guardianInbox`).
+   */
+  async function importBackupFile(file: File): Promise<{ added: number; message: string }> {
     try {
       const read = await readPintaBackupFile(file)
       if (!read.ok) {
@@ -500,38 +567,90 @@ export function GalleryScreen(): JSX.Element {
           'duplicate-backup': COPY.gallery.restoreZipDuplicate,
           'read-error': COPY.gallery.restoreError,
         }
-        showToast(messages[read.reason])
-        return
+        return { added: 0, message: messages[read.reason] }
       }
       const { assets: restored, warnings } = persistence.workshopReader
         ? await (await import('../../export/workshopDocument')).readPintaWorkshopBackup(read.text)
         : importPintaJson(read.text)
-      if (restored.length === 0) {
-        showToast(warnings[0] ?? COPY.gallery.restoreError)
-        return
-      }
+      if (restored.length === 0)
+        return { added: 0, message: warnings[0] ?? COPY.gallery.restoreError }
       const bundledMap = isTilemapBundle(restored)
       const { added, skipped } = await gallery
         .getState()
         .importAssets(restored, { atomic: bundledMap })
-      if (added === 0) {
-        showToast(gallery.getState().mutateError ?? COPY.gallery.restoreError)
-        return
-      }
+      if (added === 0)
+        return { added: 0, message: gallery.getState().mutateError ?? COPY.gallery.restoreError }
       const suffix = skipped > 0 || warnings.length > 0 ? COPY.gallery.restorePartial : ''
-      showToast(
-        (bundledMap && added === restored.length
-          ? COPY.gallery.restoredMapBundle
-          : added === 1
-            ? COPY.gallery.restoredOne
-            : COPY.gallery.restoredMany(added)) + suffix,
-      )
+      return {
+        added,
+        message:
+          (bundledMap && added === restored.length
+            ? COPY.gallery.restoredMapBundle
+            : added === 1
+              ? COPY.gallery.restoredOne
+              : COPY.gallery.restoredMany(added)) + suffix,
+      }
     } catch {
-      showToast(COPY.gallery.restoreError)
-    } finally {
-      setRestoring(false)
+      return { added: 0, message: COPY.gallery.restoreError }
     }
   }
+  const importBackupFileRef = useRef(importBackupFile)
+  importBackupFileRef.current = importBackupFile
+
+  // Os desenhos que o responsável mandou (16/12/2026): ao abrir a galeria, em qualquer faixa,
+  // cada arquivo entra pelo MESMO caminho do "Trazer de volta" e só depois é confirmado ao host.
+  // Falha não confirma (o arquivo volta na próxima vez) e não assusta a criança: fica no console.
+  const guardianInbox = adapter.guardianInbox
+  const inboxStarted = useRef(false)
+  const [chegada, setChegada] = useState<FaiscaChegada | null>(null)
+  const faiscaRef = useRef(faisca)
+  faiscaRef.current = faisca
+  useEffect(() => {
+    if (!guardianInbox || !loaded || inboxStarted.current) return
+    inboxStarted.current = true
+    let vivo = true
+    void (async () => {
+      let chegaram = 0
+      const antes = new Set(gallery.getState().assets.map((asset) => asset.id))
+      try {
+        const itens = await guardianInbox.list()
+        for (const item of itens) {
+          if (!vivo) return
+          try {
+            // Os bytes, não o Blob, viram o File: assim o nome (que diz se é .zip) vale sempre.
+            const file =
+              item.file instanceof File
+                ? item.file
+                : new File([await item.file.arrayBuffer()], item.name, { type: item.file.type })
+            const { added, message } = await importBackupFileRef.current(file)
+            if (added === 0) {
+              console.warn('[pinta] desenho do responsável não entrou', item.id, message)
+              continue
+            }
+            await guardianInbox.ack(item.id)
+            chegaram += 1
+          } catch (error) {
+            console.warn('[pinta] desenho do responsável não entrou', item.id, error)
+          }
+        }
+      } catch (error) {
+        console.warn('[pinta] não consegui ler os desenhos do responsável', error)
+      }
+      if (!vivo || chegaram === 0) return
+      if (faiscaRef.current) {
+        // Na Faísca o recado fica na galeria, com o Ouvir e o "Ver" (o primeiro que chegou).
+        const novo = gallery
+          .getState()
+          .assets.find((asset) => !antes.has(asset.id) && !isTilesetKind(asset))
+        setChegada({ quantos: chegaram, abrir: novo?.id ?? null })
+        return
+      }
+      showToast(chegaram === 1 ? COPY.faisca.inboxOne : COPY.faisca.inboxMany(chegaram))
+    })()
+    return () => {
+      vivo = false
+    }
+  }, [gallery, guardianInbox, loaded, showToast])
 
   // A pílula do cabeçalho diz o que acontece AGORA (o selo do host) ou, em repouso, que a nuvem
   // da conta está ligada: a imagem-modelo mostra "Guardado na sua conta" sem nada acontecendo.
@@ -570,24 +689,27 @@ export function GalleryScreen(): JSX.Element {
     setOnlyTemplates(false)
     setCreateOpen(true)
   }
-  /** Faísca (decisão da dona, 12/12/2026): só os modelos prontos, sem o passo de pixel/vetor. */
-  const openTemplates = (): void => {
-    if (selectionMode) exitSelection()
-    setOnlyTemplates(true)
-    setCreateOpen(true)
-  }
 
-  const startDrawing = async () => {
+  // Faísca (17/12/2026): o "Desenhar" pergunta antes se é personagem ou cenário. Antes tudo nascia
+  // cenário, e no Estúdio o desenho não aparecia em "Quem vai entrar?" (que só lista personagens).
+  const startDrawing = async (what: 'personagem' | 'cenario') => {
     if (creating) return
     setCreating(true)
     if (selectionMode) exitSelection()
     const names = new Set(assets.map((asset) => asset.name))
-    let name = 'meu-desenho'
-    for (let number = 2; names.has(name); number += 1) name = `meu-desenho-${number}`
+    // O cenário nasce "meu-cenario" (19/12/2026: a galeria mostra "meu cenário").
+    const base = what === 'personagem' ? 'meu-personagem' : 'meu-cenario'
+    let name = base
+    for (let number = 2; names.has(name); number += 1) name = `${base}-${number}`
+    const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
     try {
       const asset = await gallery
         .getState()
-        .create({ kind: 'vector-background', name, width: 480, height: 360 })
+        .create(
+          what === 'personagem'
+            ? { kind: 'vector-sprite', name, frameSize: FAISCA_CHARACTER_SIZE }
+            : { kind: 'vector-background', name, width, height },
+        )
       if (asset) openAsset(asset.id)
       else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
     } catch {
@@ -596,6 +718,43 @@ export function GalleryScreen(): JSX.Element {
       setCreating(false)
     }
   }
+
+  // A Faísca: o modelo vira um desenho da criança (nome com número se já existir) e abre.
+  const pickFaiscaModel = async (modelo: FaiscaModelo): Promise<boolean> => {
+    if (creating) return false
+    setCreating(true)
+    try {
+      const asset = await gallery.getState().createPrepared(modelo.montar())
+      if (!asset) return false
+      openAsset(asset.id)
+      return true
+    } catch {
+      return false
+    } finally {
+      setCreating(false)
+    }
+  }
+  // "Tirar daqui" depois do Desfazer: com as marcas do host, guarda por 30 dias (o desenho fica
+  // neste aparelho, escondido); sem elas, o Pinta apaga como antes.
+  const removeFaiscaDrawing = async (id: string): Promise<boolean> => {
+    if (drawingMarks.remove) {
+      const name = assetsById.get(id)?.name ?? id
+      try {
+        await drawingMarks.remove(id, name)
+        return true
+      } catch {
+        return false
+      }
+    }
+    return gallery
+      .getState()
+      .remove(id)
+      .catch(() => false)
+  }
+  // Um mapa (ou um conjunto) usa este desenho: tirar deixaria o mapa sem as peças.
+  const drawingInUse = (id: string): boolean =>
+    completeAssets.some((asset) => pintaAssetDependencyIds(asset).includes(id)) ||
+    regionCards.some((card) => card.dependencies.includes(id))
 
   // O cartão "Criar novo" que abre a grade (a imagem-modelo): creme com o fio amarelo e o "+"
   // num círculo amarelo. É um BOTÃO de verdade, com nome próprio (título + dica), diferente do
@@ -712,376 +871,22 @@ export function GalleryScreen(): JSX.Element {
     </div>
   )
 
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
-          preso em cima). A barra do modo seleção NÃO mora aqui dentro: ela é a irmã de baixo, e
-          assim fica sempre no rodapé sem cobrir a última fileira e sem precisar de `sticky` (com a
-          última faixa esticando até o pé, um `sticky` depois dela faria a galeria sempre rolar
-          a altura da barra). */}
-      <div data-pin-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
-        <div className="sz-tool-bands">
-          <header className="sz-tool-band sz-tool-band--creme">
-            {/* 48px em cima e 36px embaixo a partir de 1024px: o respiro medido na imagem (o
-                título desce um pouco mais que o das outras faixas), igual ao Estúdio. */}
-            <div className="sz-tool-band__inner lg:pt-12 lg:pb-9">
-              {/* Linha 1: [menu][voltar] + título e subtítulo à esquerda; à direita o que a
-                  imagem-modelo tem ali: o selo, o importar ("Trazer foto") e o "Criar novo". O
-                  "Selecionar", o "Baixar tudo" e o "Trazer de volta" moram no cartão lilás do
-                  fim (o arquivo dos desenhos: levar e trazer). Este é o título da página quando
-                  o Pinta está embarcado, por isso mora aqui e some ao abrir o editor. */}
-              <div className="sz-tool-header">
-                <div className="sz-tool-header__lead">
-                  {hostChrome?.menu || hostChrome?.back ? (
-                    <div className="sz-tool-header__nav">
-                      {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                      <CreatorPresentationControls />
-                      {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
-                    </div>
-                  ) : null}
-                  <div className="sz-tool-header__title">
-                    <h1 className="sz-tool-title">{COPY.gallery.title}</h1>
-                    <p className="sz-tool-subtitle">{COPY.gallery.subtitle}</p>
-                  </div>
-                </div>
-                <div className="sz-tool-header__actions">
-                  {headerPill ? <HostCloudStatus status={headerPill} variant="header" /> : null}
-                  {/* Os dois campos de arquivo moram aqui, SEMPRE montados: o do "Trazer de
-                      volta" é acionado pelo botão do cartão lilás, que só existe com a galeria
-                      carregada. */}
-                  <input
-                    ref={restoreRef}
-                    type="file"
-                    accept=".pinta.json,.json,.zip,application/json,application/zip,application/x-zip-compressed"
-                    className="hidden"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0]
-                      if (file) void handleRestore(file)
-                      event.target.value = ''
-                    }}
-                  />
-                  <input
-                    ref={photoRef}
-                    type="file"
-                    accept={IMPORT_ACCEPT}
-                    className="hidden"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0]
-                      if (file) void handlePhoto(file)
-                      event.target.value = ''
-                    }}
-                  />
-                  <Button variant="pill" onClick={openPhoto}>
-                    <ImageIcon aria-hidden="true" />
-                    {COPY.gallery.importImage}
-                  </Button>
-                  {/* Um só botão de começar por galeria (C3, 12/12/2026): até o Inventor é o
-                      botão grande da abertura (na Faísca o "Desenhar", que abre um desenho na
-                      hora; no Explorador e nas tabelas o diálogo); do Arquiteto em diante, e sem
-                      faixa, o "Criar novo" daqui. O "Desenhar" do cabeçalho saiu (era o
-                      segundo começo). */}
-                  {bandVisual ? null : (
-                    <Button variant="pillPrimary" onClick={openCreate}>
-                      <Plus aria-hidden="true" />
-                      {COPY.gallery.create}
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              {bandVisual ? (
-                <CreatorGalleryBandIntro
-                  tool="pinta"
-                  visual={bandVisual}
-                  disabled={creating}
-                  onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
-                  zappy={!(ready && assets.length === 0)}
-                  extra={
-                    bandVisual === 'faisca' ? (
-                      // O segundo bloco da Faísca, no mesmo desenho do "Desenhar".
-                      <button
-                        type="button"
-                        className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
-                        disabled={creating}
-                        onClick={openTemplates}
-                      >
-                        <Sparkles aria-hidden="true" />
-                        {COPY.gallery.startFromTemplate}
-                      </button>
-                    ) : null
-                  }
-                />
-              ) : null}
-              {ready && assets.length > 0 ? (
-                bandVisual === 'faisca' ? (
-                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem aqui, guardados
-                  // no "Procurar" (aberto, é a mesma linha de sempre).
-                  <details className="mt-6">
-                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                      <Search aria-hidden="true" />
-                      Procurar
-                    </summary>
-                    {toolbar}
-                  </details>
-                ) : (
-                  toolbar
-                )
-              ) : null}
-            </div>
-          </header>
-
-          <div className="sz-tool-band sz-tool-band--ceu">
-            <div className="sz-tool-band__inner">
-              {syncing && loaded && !hostChrome?.status ? (
-                // Sem `role="status"`: o contador da busca é o único status da tela (os testes o
-                // procuram); isto é só um lembrete discreto de que mais desenhos podem chegar.
-                // Com o selo do host no cabeçalho ("Buscando…"), a linha some: seria dito 2×.
-                <p className="mb-5 font-semibold text-pin-muted text-sm">{COPY.gallery.syncing}</p>
-              ) : null}
-              {readIssues.length > 0 ? (
-                // O desenho segue inteiro na conta: este código não o abre para não o cortar.
-                <div
-                  role="alert"
-                  className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
-                >
-                  <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
-                    {COPY.gallery.newerFormat(readIssues.length)}
-                  </p>
-                  <Button variant="primary" onClick={() => window.location.reload()}>
-                    {COPY.gallery.newerFormatReload}
-                  </Button>
-                </div>
-              ) : null}
-              {needsRetainedRecovery ? (
-                <div
-                  role="alert"
-                  className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
-                >
-                  <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
-                    {hostChrome?.help
-                      ? COPY.gallery.retainedRecoveryHelp
-                      : COPY.gallery.retainedRecovery}
-                  </p>
-                  {hostChrome?.help ? (
-                    <Button
-                      variant="pillPrimary"
-                      // Depois do envio o pedido já está com a equipe: o botão não manda de novo.
-                      disabled={recoveryHelp !== null}
-                      onClick={() => void handleRecoveryHelp()}
-                    >
-                      <MessageCircle aria-hidden="true" />
-                      {COPY.gallery.recoveryHelp}
-                    </Button>
-                  ) : null}
-                  <Button
-                    variant="pillSoft"
-                    disabled={zipping}
-                    onClick={() => void handleDownloadRecovery()}
-                  >
-                    <Download aria-hidden="true" />
-                    {COPY.gallery.downloadRetainedRecovery}
-                  </Button>
-                  {recoveryHelp && recoveryHelp !== 'sending' ? (
-                    <p className="w-full text-pin-text text-sm">
-                      {COPY.gallery.recoveryHelpAnswer(recoveryHelp.label)}{' '}
-                      <a className="font-semibold underline" href={recoveryHelp.href}>
-                        {COPY.gallery.recoveryHelpSeeConversation}
-                      </a>
-                    </p>
-                  ) : null}
-                </div>
-              ) : null}
-              {loading && !loaded ? (
-                <p className="py-12 text-center font-semibold text-base text-pin-muted">
-                  {COPY.gallery.loading}
-                </p>
-              ) : null}
-
-              {loadError ? (
-                <div className="flex flex-col items-center gap-3 py-12">
-                  <p className="font-semibold text-base text-pin-muted">{loadError}</p>
-                  <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <Button variant="pillPrimary" onClick={() => void gallery.getState().load()}>
-                      {COPY.gallery.retry}
-                    </Button>
-                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão. */}
-                    <Button
-                      variant="pillSoft"
-                      disabled={restoring}
-                      aria-busy={restoring}
-                      onClick={openRestore}
-                    >
-                      <Upload aria-hidden="true" />
-                      {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
-                    </Button>
-                    {!selectionMode ? <TiledImportButton /> : null}
-                  </div>
-                </div>
-              ) : null}
-
-              {ready && assets.length > 0 && searching && visibleAssets.length === 0 ? (
-                <div className="flex flex-col items-start gap-3">
-                  <p className="font-semibold text-base text-pin-muted">
-                    {COPY.gallery.searchEmpty}
-                  </p>
-                  <Button variant="pill" onClick={clearFilters}>
-                    {COPY.gallery.searchClearAll}
-                  </Button>
-                </div>
-              ) : null}
-
-              {ready && assets.length === 0 ? (
-                // Primeiro uso: o recado e o cartão "Criar novo" sozinho na grade (o convite que
-                // antes era um botão grande no meio da tela).
-                <div className="flex flex-col gap-6">
-                  {look ? (
-                    // Nas faixas, o estado vazio cita o único botão de começar daquela faixa.
-                    <CreatorGalleryEmpty tool="pinta" look={look} />
-                  ) : (
-                    <p className="font-semibold text-base text-pin-muted">{COPY.gallery.empty}</p>
-                  )}
-                  {renderItems([], COPY.gallery.title)}
-                </div>
-              ) : projectSections.length === 0 ? (
-                renderItems(orderedAssets, COPY.gallery.title)
-              ) : (
-                // Seções por jogo do Pensa (desenhos com projectRef) + avulsos no fim. O cartão
-                // "Criar novo" mora nos AVULSOS: é lá que o desenho novo vai aparecer.
-                <div className="flex flex-col gap-8">
-                  {projectSections.map(([projectId, section]) => (
-                    <section key={projectId} aria-label={section.name}>
-                      <h2 className="sz-tool-card-title mb-3 text-lg">
-                        <span aria-hidden="true">🎮 </span>
-                        {section.name}
-                      </h2>
-                      {renderItems(section.assets, section.name)}
-                    </section>
-                  ))}
-                  {newCard || looseAssets.length > 0 ? (
-                    <section aria-label={COPY.gallery.looseSection}>
-                      <h2 className="sz-tool-card-title mb-3 text-lg text-pin-muted">
-                        {COPY.gallery.looseSection}
-                      </h2>
-                      {renderItems(looseAssets, COPY.gallery.looseSection)}
-                    </section>
-                  ) : null}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* O fechamento da página (faixa lilás): ONDE os desenhos estão e o que se faz com o
-              arquivo deles, levar (tudo ou só os escolhidos) e trazer de volta. Os três saíram do
-              cabeçalho para ele ficar como o da imagem-modelo (o selo, "Trazer foto" e o "Criar
-              novo"), como no Molda. Com a galeria VAZIA ele também aparece: num aparelho novo,
-              trazer os desenhos de volta é justamente o primeiro passo. */}
-          {ready ? (
-            <section aria-labelledby={savedTitleId} className="sz-tool-band sz-tool-band--lilas">
-              <div className="sz-tool-band__inner">
-                <div className="sz-tool-cta-card">
-                  <span className="sz-tool-tile sz-tool-tile--new" aria-hidden="true">
-                    <Palette />
-                  </span>
-                  <div className="sz-tool-cta-card__body">
-                    <h2 id={savedTitleId} className="sz-tool-cta-card__title">
-                      {savedText}
-                    </h2>
-                    <p className="sz-tool-cta-card__text">{COPY.gallery.savedHint}</p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {assets.length > 0 && !selectionMode ? (
-                      <Button variant="pillSoft" onClick={enterSelection}>
-                        <SquareCheckBig aria-hidden="true" />
-                        {COPY.gallery.select}
-                      </Button>
-                    ) : null}
-                    {/* Some no modo seleção: ele deslizaria para a posição do "Selecionar" que
-                        acabou de desmontar (mesmo ícone) e baixaria a galeria INTEIRA ignorando
-                        a marcação. A barra do modo é o comando dele. */}
-                    {assets.length > 0 && !selectionMode ? (
-                      <Button
-                        variant="pillSoft"
-                        disabled={zipping}
-                        onClick={() => void handleDownloadAll()}
-                      >
-                        <Download aria-hidden="true" />
-                        {COPY.gallery.downloadAll}
-                      </Button>
-                    ) : null}
-                    <Button
-                      variant="pillSoft"
-                      disabled={restoring}
-                      aria-busy={restoring}
-                      onClick={openRestore}
-                    >
-                      <Upload aria-hidden="true" />
-                      {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
-                    </Button>
-                    {!selectionMode ? <TiledImportButton /> : null}
-                  </div>
-                </div>
-              </div>
-            </section>
-          ) : null}
-        </div>
-      </div>
-
-      {selectionMode ? (
-        // Barra do pack, IRMÃ de baixo da área que rola: fica sempre no rodapé, com a galeria
-        // curta ou comprida, e nunca cobre a última fileira. O respiro dos lados é o das faixas
-        // (16/32/64px). O contador NÃO é role=status: o da busca é o único status da tela.
-        <div
-          data-pin-selection-bar=""
-          className="shrink-0 border-pin-border border-t bg-pin-surface px-4 py-2.5 md:px-8 lg:px-16"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-extrabold text-sm">{COPY.gallery.selectionCount(selectedCount)}</p>
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Desmarca tudo e PERMANECE no modo (recomeçar a escolha); quem sai do modo é o
-                  Cancelar ao lado. */}
-              <Button
-                variant="pill"
-                disabled={selectedCount === 0}
-                onClick={(event) => {
-                  clearSelection()
-                  // Com 0 marcados este botão vira disabled e o navegador derrubaria o foco no
-                  // body (criança de teclado se perde): manda para o Cancelar, o irmão SEGUINTE
-                  // nesta barra.
-                  const next = event.currentTarget.nextElementSibling
-                  if (next instanceof HTMLElement) next.focus()
-                }}
-              >
-                {COPY.gallery.selectionClear}
-              </Button>
-              <Button variant="pill" onClick={exitSelection}>
-                {COPY.gallery.cancel}
-              </Button>
-              <Button
-                variant="pillPrimary"
-                disabled={zipping || selectedCount === 0}
-                aria-busy={zipping}
-                onClick={() => void handleDownloadSelection()}
-              >
-                <Download aria-hidden="true" />
-                {COPY.gallery.downloadSelection}
-              </Button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
+  // As janelas (criar, foto, crédito, renomear, apagar): as mesmas em toda faixa.
+  const dialogs = (
+    <>
       {/* Montado só quando aberto: o passo de estilo nasce do lastStyle ATUAL. */}
       <NewAssetDialog
         key={`${createOpen}-${onlyTemplates}`}
         open={createOpen}
         onlyTemplates={onlyTemplates}
+        templateStyle={faisca ? 'vector' : null}
         tilesets={tilesets}
         takenNames={takenNames}
         nativeWriterVersion={persistence.nativeWriterVersion}
         creating={creating}
         initialStyle={intent?.style && intent.style !== 'either' ? intent.style : lastStyle}
         initialRole={intent?.artKind ?? null}
-        initialName={intent?.artKind ? suggestName(intent.artKind, takenNames) : ''}
+        suggestName={bandVisual === 'explorador' || Boolean(intent?.artKind)}
         projectName={intent?.projectRef.name ?? null}
         onClose={() => {
           // Fechar descarta o intent: o próximo "Criar novo" volta ao normal.
@@ -1165,11 +970,27 @@ export function GalleryScreen(): JSX.Element {
           <LazyImportImageDialog
             open
             image={importImage}
-            onClose={() => setImportImage(null)}
+            onClose={() => {
+              setImportImage(null)
+              setCreditoAceito(null)
+            }}
             onImport={(asset) => {
+              // O Inventor: o crédito da foto vai para o desenho criado (o personagem e o cenário
+              // de pixel levam `credits`; o conjunto de peças não tem onde guardar).
+              const comCredito =
+                creditoAceito &&
+                (asset.kind === 'pixel-sprite' || asset.kind === 'pixel-background')
+                  ? {
+                      ...asset,
+                      credits: [
+                        { id: newInventorId('c'), kind: 'reuso' as const, text: creditoAceito },
+                      ],
+                    }
+                  : asset
+              setCreditoAceito(null)
               void gallery
                 .getState()
-                .importAssets([asset])
+                .importAssets([comCredito])
                 .then(({ added }) => {
                   showToast(
                     added > 0
@@ -1181,6 +1002,47 @@ export function GalleryScreen(): JSX.Element {
           />
         </Suspense>
       ) : null}
+
+      <Dialog
+        open={fotoSemCredito !== null}
+        onClose={() => setFotoSemCredito(null)}
+        title={COPY.inventor.fotoTitulo}
+      >
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const texto = creditoDaFoto.replace(/\s+/g, ' ').trim().slice(0, 80)
+            if (!texto) {
+              showToast(COPY.inventor.fotoVazio)
+              return
+            }
+            setCreditoAceito(texto)
+            setImportImage(fotoSemCredito)
+            setFotoSemCredito(null)
+          }}
+        >
+          <p className="text-sm text-pin-muted">{COPY.inventor.fotoTexto}</p>
+          <input
+            name="pinta-foto-credito"
+            autoComplete="off"
+            maxLength={80}
+            value={creditoDaFoto}
+            onChange={(event) => setCreditoDaFoto(event.target.value)}
+            aria-label={COPY.inventor.fotoCampo}
+            placeholder={COPY.inventor.fotoCampo}
+            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => setFotoSemCredito(null)}>
+              {COPY.inventor.fotoCancelar}
+            </Button>
+            <Button type="submit" variant="primary">
+              {COPY.inventor.fotoSeguir}
+            </Button>
+          </div>
+        </form>
+      </Dialog>
 
       <Dialog
         open={renameTarget !== null}
@@ -1269,6 +1131,390 @@ export function GalleryScreen(): JSX.Element {
           ) : null}
         </div>
       </Dialog>
+    </>
+  )
+
+  // Os avisos que valem em toda faixa (formato novo, recuperação): no topo da lista.
+  const avisos =
+    readIssues.length > 0 || needsRetainedRecovery ? (
+      <>
+        {readIssues.length > 0 ? (
+          // O desenho segue inteiro na conta: este código não o abre para não o cortar.
+          <div
+            role="alert"
+            className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
+          >
+            <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
+              {COPY.gallery.newerFormat(readIssues.length)}
+            </p>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              {COPY.gallery.newerFormatReload}
+            </Button>
+          </div>
+        ) : null}
+        {needsRetainedRecovery ? (
+          <div
+            role="alert"
+            className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border-2 border-pin-accent bg-pin-surface px-4 py-3"
+          >
+            <p className="min-w-0 flex-1 font-semibold text-pin-text text-sm">
+              {hostChrome?.help ? COPY.gallery.retainedRecoveryHelp : COPY.gallery.retainedRecovery}
+            </p>
+            {hostChrome?.help ? (
+              <Button
+                variant="pillPrimary"
+                // Depois do envio o pedido já está com a equipe: o botão não manda de novo.
+                disabled={recoveryHelp !== null}
+                onClick={() => void handleRecoveryHelp()}
+              >
+                <MessageCircle aria-hidden="true" />
+                {COPY.gallery.recoveryHelp}
+              </Button>
+            ) : null}
+            <Button
+              variant="pillSoft"
+              disabled={zipping}
+              onClick={() => void handleDownloadRecovery()}
+            >
+              <Download aria-hidden="true" />
+              {COPY.gallery.downloadRetainedRecovery}
+            </Button>
+            {recoveryHelp && recoveryHelp !== 'sending' ? (
+              <p className="w-full text-pin-text text-sm">
+                {COPY.gallery.recoveryHelpAnswer(recoveryHelp.label)}{' '}
+                <a className="font-semibold underline" href={recoveryHelp.href}>
+                  {COPY.gallery.recoveryHelpSeeConversation}
+                </a>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </>
+    ) : null
+
+  // A Faísca (19/12/2026, canvas "Galeria do Pinta da Faísca"): a galeria dela, no lugar das
+  // três faixas. A leitura, a criação e a caixa do responsável continuam aqui.
+  if (faisca)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div data-pin-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={null}>
+            <LazyFaiscaDrawingsGallery
+              assets={assets}
+              findAsset={findAsset}
+              ready={ready}
+              failed={Boolean(loadError)}
+              onRetry={() => void gallery.getState().load()}
+              onOpen={openAsset}
+              onDraw={startDrawing}
+              onPickModel={pickFaiscaModel}
+              onCopy={async (id) => Boolean(await gallery.getState().duplicate(id))}
+              onRemove={removeFaiscaDrawing}
+              inUse={drawingInUse}
+              chegada={chegada}
+              onChegadaVista={() => setChegada(null)}
+              avisos={avisos}
+            />
+          </Suspense>
+        </div>
+        {dialogs}
+      </div>
+    )
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      {/* A área que ROLA: as três faixas de borda a borda, que rolam juntas (o cabeçalho não fica
+          preso em cima). A barra do modo seleção NÃO mora aqui dentro: ela é a irmã de baixo, e
+          assim fica sempre no rodapé sem cobrir a última fileira e sem precisar de `sticky` (com a
+          última faixa esticando até o pé, um `sticky` depois dela faria a galeria sempre rolar
+          a altura da barra). */}
+      <div data-pin-scroll-root="" className="min-h-0 flex-1 overflow-y-auto">
+        <div className="sz-tool-bands">
+          <header className="sz-tool-band sz-tool-band--creme">
+            {/* 48px em cima e 36px embaixo a partir de 1024px: o respiro medido na imagem (o
+                título desce um pouco mais que o das outras faixas), igual ao Estúdio. */}
+            <div className="sz-tool-band__inner lg:pt-12 lg:pb-9">
+              {/* Linha 1: [menu][voltar] + título e subtítulo à esquerda; à direita o que a
+                  imagem-modelo tem ali: o selo, o importar ("Trazer foto") e o "Criar novo". O
+                  "Selecionar", o "Baixar tudo" e o "Trazer de volta" moram no cartão lilás do
+                  fim (o arquivo dos desenhos: levar e trazer). Este é o título da página quando
+                  o Pinta está embarcado, por isso mora aqui e some ao abrir o editor. */}
+              <div className="sz-tool-header">
+                <div className="sz-tool-header__lead">
+                  {hostChrome?.menu || hostChrome?.back ? (
+                    <div className="sz-tool-header__nav">
+                      {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+                      <CreatorPresentationControls />
+                      {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
+                    </div>
+                  ) : null}
+                  <div className="sz-tool-header__title">
+                    <h1 className="sz-tool-title">{COPY.gallery.title}</h1>
+                    <p className="sz-tool-subtitle">{COPY.gallery.subtitle}</p>
+                  </div>
+                </div>
+                <div className="sz-tool-header__actions">
+                  {headerPill ? <HostCloudStatus status={headerPill} variant="header" /> : null}
+                  {/* Os dois campos de arquivo moram aqui, SEMPRE montados: o do "Trazer de
+                      volta" é acionado pelo botão do cartão lilás, que só existe com a galeria
+                      carregada. */}
+                  <input
+                    ref={restoreRef}
+                    type="file"
+                    accept=".pinta.json,.json,.zip,application/json,application/zip,application/x-zip-compressed"
+                    className="hidden"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      if (file) void handleRestore(file)
+                      event.target.value = ''
+                    }}
+                  />
+                  <input
+                    ref={photoRef}
+                    type="file"
+                    accept={IMPORT_ACCEPT}
+                    className="hidden"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      if (file) void handlePhoto(file)
+                      event.target.value = ''
+                    }}
+                  />
+                  {/* Na Faísca e no Explorador não há "Trazer foto": trazer arquivo é coisa do
+                      responsável, na área dele (aba "Criações" no Família). */}
+                  {semTrazer ? null : (
+                    <Button variant="pill" onClick={openPhoto}>
+                      <ImageIcon aria-hidden="true" />
+                      {COPY.gallery.importImage}
+                    </Button>
+                  )}
+                  {/* Um só botão de começar por galeria (C3, 12/12/2026): até o Inventor é o
+                      botão grande da abertura (na Faísca o "Desenhar", que abre um desenho na
+                      hora; no Explorador e nas tabelas o diálogo); do Arquiteto em diante, e sem
+                      faixa, o "Criar novo" daqui. O "Desenhar" do cabeçalho saiu (era o
+                      segundo começo). */}
+                  {bandVisual ? null : (
+                    <Button variant="pillPrimary" onClick={openCreate}>
+                      <Plus aria-hidden="true" />
+                      {COPY.gallery.create}
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              {bandVisual ? (
+                <CreatorGalleryBandIntro
+                  tool="pinta"
+                  visual={bandVisual}
+                  disabled={creating}
+                  onStart={openCreate}
+                  zappy={!(ready && assets.length === 0)}
+                />
+              ) : null}
+              {ready && assets.length > 0 ? toolbar : null}
+            </div>
+          </header>
+
+          <div className="sz-tool-band sz-tool-band--ceu">
+            <div className="sz-tool-band__inner">
+              {syncing && loaded && !hostChrome?.status ? (
+                // Sem `role="status"`: o contador da busca é o único status da tela (os testes o
+                // procuram); isto é só um lembrete discreto de que mais desenhos podem chegar.
+                // Com o selo do host no cabeçalho ("Buscando…"), a linha some: seria dito 2×.
+                <p className="mb-5 font-semibold text-pin-muted text-sm">{COPY.gallery.syncing}</p>
+              ) : null}
+              {avisos}
+              {loading && !loaded ? (
+                <p className="py-12 text-center font-semibold text-base text-pin-muted">
+                  {COPY.gallery.loading}
+                </p>
+              ) : null}
+
+              {loadError ? (
+                <div className="flex flex-col items-center gap-3 py-12">
+                  <p className="font-semibold text-base text-pin-muted">{loadError}</p>
+                  <div className="flex flex-wrap items-center justify-center gap-2.5">
+                    <Button variant="pillPrimary" onClick={() => void gallery.getState().load()}>
+                      {COPY.gallery.retry}
+                    </Button>
+                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (fora
+                        da Faísca, onde trazer arquivo é do responsável). */}
+                    {semTrazer ? null : (
+                      <Button
+                        variant="pillSoft"
+                        disabled={restoring}
+                        aria-busy={restoring}
+                        onClick={openRestore}
+                      >
+                        <Upload aria-hidden="true" />
+                        {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
+                      </Button>
+                    )}
+                    {!selectionMode && !semTrazer ? <TiledImportButton /> : null}
+                  </div>
+                </div>
+              ) : null}
+
+              {ready && assets.length > 0 && searching && visibleAssets.length === 0 ? (
+                <div className="flex flex-col items-start gap-3">
+                  <p className="font-semibold text-base text-pin-muted">
+                    {COPY.gallery.searchEmpty}
+                  </p>
+                  <Button variant="pill" onClick={clearFilters}>
+                    {COPY.gallery.searchClearAll}
+                  </Button>
+                </div>
+              ) : null}
+
+              {ready && assets.length === 0 ? (
+                // Primeiro uso: o recado e o cartão "Criar novo" sozinho na grade (o convite que
+                // antes era um botão grande no meio da tela).
+                <div className="flex flex-col gap-6">
+                  {look ? (
+                    // Nas faixas, o estado vazio cita o único botão de começar daquela faixa.
+                    <CreatorGalleryEmpty tool="pinta" look={look} />
+                  ) : (
+                    <p className="font-semibold text-base text-pin-muted">{COPY.gallery.empty}</p>
+                  )}
+                  {renderItems([], COPY.gallery.title)}
+                </div>
+              ) : projectSections.length === 0 ? (
+                renderItems(orderedAssets, COPY.gallery.title)
+              ) : (
+                // Seções por jogo do Pensa (desenhos com projectRef) + avulsos no fim. O cartão
+                // "Criar novo" mora nos AVULSOS: é lá que o desenho novo vai aparecer.
+                <div className="flex flex-col gap-8">
+                  {projectSections.map(([projectId, section]) => (
+                    <section key={projectId} aria-label={section.name}>
+                      <h2 className="sz-tool-card-title mb-3 text-lg">
+                        <span aria-hidden="true">🎮 </span>
+                        {section.name}
+                      </h2>
+                      {renderItems(section.assets, section.name)}
+                    </section>
+                  ))}
+                  {newCard || looseAssets.length > 0 ? (
+                    <section aria-label={COPY.gallery.looseSection}>
+                      <h2 className="sz-tool-card-title mb-3 text-lg text-pin-muted">
+                        {COPY.gallery.looseSection}
+                      </h2>
+                      {renderItems(looseAssets, COPY.gallery.looseSection)}
+                    </section>
+                  ) : null}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* O fechamento da página (faixa lilás): ONDE os desenhos estão e o que se faz com o
+              arquivo deles, levar (tudo ou só os escolhidos) e trazer de volta. Os três saíram do
+              cabeçalho para ele ficar como o da imagem-modelo (o selo, "Trazer foto" e o "Criar
+              novo"), como no Molda. Com a galeria VAZIA ele também aparece: num aparelho novo,
+              trazer os desenhos de volta é justamente o primeiro passo. */}
+          {ready ? (
+            <section aria-labelledby={savedTitleId} className="sz-tool-band sz-tool-band--lilas">
+              <div className="sz-tool-band__inner">
+                <div className="sz-tool-cta-card">
+                  <span className="sz-tool-tile sz-tool-tile--new" aria-hidden="true">
+                    <Palette />
+                  </span>
+                  <div className="sz-tool-cta-card__body">
+                    <h2 id={savedTitleId} className="sz-tool-cta-card__title">
+                      {savedText}
+                    </h2>
+                    <p className="sz-tool-cta-card__text">
+                      {semTrazer ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
+                    </p>
+                  </div>
+                  {/* Na Faísca (16/12/2026) o cartão só diz onde os desenhos estão: escolher,
+                      baixar e trazer arquivo moram na área do responsável. */}
+                  {semArquivos ? null : (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {assets.length > 0 && !selectionMode ? (
+                        <Button variant="pillSoft" onClick={enterSelection}>
+                          <SquareCheckBig aria-hidden="true" />
+                          {COPY.gallery.select}
+                        </Button>
+                      ) : null}
+                      {/* Some no modo seleção: ele deslizaria para a posição do "Selecionar" que
+                        acabou de desmontar (mesmo ícone) e baixaria a galeria INTEIRA ignorando
+                        a marcação. A barra do modo é o comando dele. */}
+                      {assets.length > 0 && !selectionMode ? (
+                        <Button
+                          variant="pillSoft"
+                          disabled={zipping}
+                          onClick={() => void handleDownloadAll()}
+                        >
+                          <Download aria-hidden="true" />
+                          {COPY.gallery.downloadAll}
+                        </Button>
+                      ) : null}
+                      {construtorSemTrazer ? null : (
+                        <Button
+                          variant="pillSoft"
+                          disabled={restoring}
+                          aria-busy={restoring}
+                          onClick={openRestore}
+                        >
+                          <Upload aria-hidden="true" />
+                          {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
+                        </Button>
+                      )}
+                      {!selectionMode && !construtorSemTrazer ? <TiledImportButton /> : null}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          ) : null}
+        </div>
+      </div>
+
+      {selectionMode ? (
+        // Barra do pack, IRMÃ de baixo da área que rola: fica sempre no rodapé, com a galeria
+        // curta ou comprida, e nunca cobre a última fileira. O respiro dos lados é o das faixas
+        // (16/32/64px). O contador NÃO é role=status: o da busca é o único status da tela.
+        <div
+          data-pin-selection-bar=""
+          className="shrink-0 border-pin-border border-t bg-pin-surface px-4 py-2.5 md:px-8 lg:px-16"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-extrabold text-sm">{COPY.gallery.selectionCount(selectedCount)}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Desmarca tudo e PERMANECE no modo (recomeçar a escolha); quem sai do modo é o
+                  Cancelar ao lado. */}
+              <Button
+                variant="pill"
+                disabled={selectedCount === 0}
+                onClick={(event) => {
+                  clearSelection()
+                  // Com 0 marcados este botão vira disabled e o navegador derrubaria o foco no
+                  // body (criança de teclado se perde): manda para o Cancelar, o irmão SEGUINTE
+                  // nesta barra.
+                  const next = event.currentTarget.nextElementSibling
+                  if (next instanceof HTMLElement) next.focus()
+                }}
+              >
+                {COPY.gallery.selectionClear}
+              </Button>
+              <Button variant="pill" onClick={exitSelection}>
+                {COPY.gallery.cancel}
+              </Button>
+              <Button
+                variant="pillPrimary"
+                disabled={zipping || selectedCount === 0}
+                aria-busy={zipping}
+                onClick={() => void handleDownloadSelection()}
+              >
+                <Download aria-hidden="true" />
+                {COPY.gallery.downloadSelection}
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {dialogs}
     </div>
   )
 }

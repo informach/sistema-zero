@@ -13,6 +13,8 @@ import {
   familyAccounts,
   familyMembers,
   profiles,
+  refreshTokenFamilies,
+  refreshTokens,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -205,6 +207,16 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
         adultAccountIds: [own.accountId, partner.accountId].sort(),
       },
     })
+    // O segundo adulto de duas casas participa do Mural de ambas enquanto o vínculo durar.
+    const community = { op: 'adult_community_scope' as const, accountId: partner.accountId }
+    expect(await repo.answer(community, now)).toMatchObject({
+      accountId: partner.accountId,
+      familyIds: [partner.familyId, own.familyId].sort(),
+      validUntil: soon.toISOString(),
+    })
+    expect(await repo.answer({ ...community, accountId: former.accountId }, now)).toMatchObject({
+      familyIds: [former.familyId],
+    })
     // Sem manage_billing nesta família, ou em família alheia: nenhum adulto é revelado.
     expect(await repo.answer({ ...request, accountId: partner.accountId }, now)).toMatchObject({
       family: null,
@@ -284,5 +296,124 @@ describe.skipIf(!baseUrl)('autoridade comercial atual — SQL próprio', () => {
         now,
       ),
     ).toMatchObject({ family: { legacyAccountIds: [a.accountId] } })
+  })
+  // Mesa da família, lote 6: a cobrança vista por qualquer adulto ATUAL da família.
+  test('cobrança da família: o segundo adulto vê, com os nomes, e não cobra; ex-membro não vê', async () => {
+    const own = await family(),
+      partnerId = randomUUID(),
+      outsider = await family(),
+      repo = new DrizzleFamilyCommerceAuthorityRepository(connection.db, () => now)
+    await connection.db.insert(users).values({
+      id: partnerId,
+      email: `${partnerId}@example.invalid`,
+      passwordHash: 'test-only',
+      firstName: '  Bia   Maria ',
+      lastName: 'Sobrenome',
+      status: 'active',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await connection.db.insert(familyMembers).values({
+      familyId: own.familyId,
+      userId: partnerId,
+      permissions: ['manage_family'],
+      startsAt: now,
+    })
+    const partner = await repo.answer({ op: 'billing_view_scope', accountId: partnerId }, now)
+    expect(partner).toEqual({
+      op: 'billing_view_scope',
+      accountId: partnerId,
+      checkedAt: now.toISOString(),
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+      family: {
+        familyId: own.familyId,
+        familyVersion: expect.any(Number),
+        principalAccountId: own.accountId,
+        adultAccountIds: [own.accountId, partnerId].sort(),
+        // Só o primeiro nome, nunca o sobrenome.
+        adultFirstNames: { [own.accountId]: 'Pessoa', [partnerId]: 'Bia' },
+        callerCanManageBilling: false,
+      },
+    })
+    expect(
+      await repo.answer({ op: 'billing_view_scope', accountId: own.accountId }, now),
+    ).toMatchObject({ family: { familyId: own.familyId, callerCanManageBilling: true } })
+    // A sessão regular conferida no banco: viva e da conta devolve a hora real da autenticação;
+    // de outra conta, revogada ou desconhecida é `session: null` (o payments pede o "confirmar").
+    const authenticatedAt = new Date(Math.floor(now.getTime() / 1000 - 120) * 1000)
+    async function regular(userId: string) {
+      const sid = randomUUID()
+      await connection.db.insert(refreshTokenFamilies).values({
+        id: sid,
+        userId,
+        authenticatedAt,
+        expiresAt: new Date(now.getTime() + 3_600_000),
+      })
+      await connection.db.insert(refreshTokens).values({
+        id: randomUUID(),
+        userId,
+        familyId: sid,
+        tokenHash: randomUUID().replaceAll('-', '').repeat(2),
+        expiresAt: new Date(now.getTime() + 3_600_000),
+      })
+      return sid
+    }
+    const partnerSid = await regular(partnerId)
+    expect(
+      await repo.answer(
+        { op: 'billing_view_scope', accountId: partnerId, regularSessionId: partnerSid },
+        now,
+      ),
+    ).toMatchObject({
+      session: { authenticatedAt: authenticatedAt.getTime() / 1000 },
+      family: { familyId: own.familyId },
+    })
+    for (const regularSessionId of [await regular(own.accountId), randomUUID()])
+      expect(
+        await repo.answer(
+          { op: 'billing_view_scope', accountId: partnerId, regularSessionId },
+          now,
+        ),
+      ).toMatchObject({ session: null, family: { familyId: own.familyId } })
+    await connection.db
+      .update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, partnerSid))
+    expect(
+      await repo.answer(
+        { op: 'billing_view_scope', accountId: partnerId, regularSessionId: partnerSid },
+        now,
+      ),
+    ).toMatchObject({ session: null })
+    // Sem o id da sessão, nada de `session` (as leituras não pedem).
+    expect(
+      await repo.answer({ op: 'billing_view_scope', accountId: partnerId }, now),
+    ).not.toHaveProperty('session')
+    // Família de outra conta pedida pelo id: recusa.
+    expect(
+      await repo.answer(
+        { op: 'billing_view_scope', accountId: partnerId, familyId: outsider.familyId },
+        now,
+      ),
+    ).toMatchObject({ family: null })
+    // Ex-membro (pertença encerrada) e conta sem família: recusa.
+    await connection.db
+      .update(familyMembers)
+      .set({ endsAt: now })
+      .where(eq(familyMembers.userId, partnerId))
+    expect(
+      await repo.answer({ op: 'billing_view_scope', accountId: partnerId }, now),
+    ).toMatchObject({ family: null })
+    expect(
+      await repo.answer({ op: 'billing_view_scope', accountId: randomUUID() }, now),
+    ).toMatchObject({ family: null })
+    // Família encerrada: ninguém vê a cobrança por aqui.
+    await connection.db
+      .update(familyAccounts)
+      .set({ state: 'closed' })
+      .where(eq(familyAccounts.id, own.familyId))
+    expect(
+      await repo.answer({ op: 'billing_view_scope', accountId: own.accountId }, now),
+    ).toMatchObject({ family: null })
   })
 })

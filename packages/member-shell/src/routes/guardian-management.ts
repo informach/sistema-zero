@@ -2,12 +2,14 @@ import { VersionSchema } from '@sistemazero/core/contracts'
 import { GuardedProfilePageSchema } from '@sistemazero/core/family-identity'
 import {
   AcceptGuardianInvitationSchema,
+  GuardianInvitationAcceptedSchema,
   GuardianInvitationIssuedSchema,
   GuardianInvitationPreviewSchema,
   GuardianInvitationTokenSchema,
   GuardianManagementRequestSchema,
   GuardianManagementViewSchema,
   IssueGuardianInvitationSchema,
+  UpdateGuardianPermissionsSchema,
   WithdrawGuardianInvitationSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
 import {
@@ -31,10 +33,6 @@ type Context = { params: Promise<{ id: string }> }
 type Gateway = (path: string, options: CallOpts) => Promise<GatewayResponse>
 const VersionReceipt = z.strictObject({ version: VersionSchema }),
   GuardReceipt = z.strictObject({ authorizationVersion: VersionSchema }),
-  AcceptReceipt = z.strictObject({
-    profileId: IdentityUuidSchema,
-    authorizationVersion: VersionSchema,
-  }),
   RevokeBody = z.strictObject({ expectedVersion: VersionSchema, requestId: IdentityUuidSchema }),
   PreviewBody = z.strictObject({ token: GuardianInvitationTokenSchema })
 
@@ -155,6 +153,7 @@ export function createGuardianManagementRoutes(deps: {
             {
               signal: request.signal,
               timeoutMs: 15000,
+              headers: { 'x-family-view-version': '2' },
               query: {
                 limit: input.limit,
                 guardiansAfter: input.guardiansAfter,
@@ -224,12 +223,32 @@ export function createGuardianManagementRoutes(deps: {
                 request,
                 '/auth/profile-guardian-invitations/accept',
                 { method: 'POST', body: parsed.data },
-                AcceptReceipt,
+                // Mesa da família, lote 3: o link de várias crianças devolve também `profiles`.
+                GuardianInvitationAcceptedSchema,
               )
             : invalid()
         }),
     },
     revoke: {
+      // F11 (Realizador, 12/12/2026): mudar o que quem acompanha pode fazer, sem encerrar.
+      PATCH: (
+        request: Request,
+        context: { params: Promise<{ id: string; guardianUserId: string }> },
+      ) =>
+        run(request, async () => {
+          const params = z
+              .strictObject({ id: IdentityUuidSchema, guardianUserId: IdentityUuidSchema })
+              .safeParse(await context.params),
+            input = UpdateGuardianPermissionsSchema.safeParse(await body(request))
+          return params.success && input.success
+            ? checked(
+                request,
+                `/auth/profiles/${params.data.id}/guardians/${params.data.guardianUserId}`,
+                { method: 'PATCH', body: input.data },
+                GuardReceipt,
+              )
+            : invalid()
+        }),
       DELETE: (
         request: Request,
         context: { params: Promise<{ id: string; guardianUserId: string }> },

@@ -108,14 +108,24 @@
 [engaging, energetic, conversational voice] Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram. Antes de calcular, escolha uma representação. Depois, volte à pergunta e confira todas as condições. Na biblioteca, você vai reencontrar essa ideia com apoios diferentes. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?
+Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** Retire 4: sobram 8; divida por duas peças: 4.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Barras e malha: registrar um esquema antes da conta e comparar dois esquemas que representam a mesma situação.
+Três embalagens iguais e 2 kg de material somam 14 kg. Quanto pesa cada embalagem?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Represente as embalagens por três caixas iguais e os 2 kg à parte.
+
+**Resposta e devolutiva.** 4 kg. Retire 2 kg do total e partilhe os 12 kg restantes entre três embalagens.
+
+### Aplique em outro caso
+
+Duas peças iguais e uma de 5 kg pesam 23 kg. Qual modelo serve para achar o peso de uma peça igual?
+
+**Apoio.** Desenhe duas caixas iguais e uma quantidade já conhecida.
+
+**Resposta e devolutiva.** 2x + 5 = 23. O peso conhecido entra uma vez e o peso desconhecido entra duas.

@@ -46,7 +46,7 @@ export default async function ComoFazerPage() {
   if (indisponivel) {
     return (
       <KidsBand tone="creme">
-        <HelpUnavailable />
+        <HelpUnavailable visual={bandVisual(band)} />
       </KidsBand>
     )
   }
@@ -71,6 +71,25 @@ export default async function ComoFazerPage() {
             </div>
             <ChameUmAdulto />
           </section>
+          <DicaDeUso
+            titulo="Quero brincar nas ilhas"
+            passos={[
+              'Abra Aprender. Se aparecer Computação, abra a trilha e procure as ilhas.',
+              'Toque numa parada. Para ouvir de novo, toque em Ouvir.',
+              'Cada rodada que você termina vale uma estrela. Tente ganhar as três!',
+            ]}
+          />
+          <DicaDeUso
+            titulo="Quero criar"
+            passos={[
+              'Abra Criar. Escolha o que quer fazer.',
+              'Quer desenhar? Clique em Desenhar no Pinta. Escolha Personagem ou Cenário.',
+              'Quer montar? Clique em Montar no Molda.',
+              'Quer inventar uma história? Clique em Nova ideia no Pensa.',
+              'Para continuar outro dia, abra a mesma ferramenta e toque no que você fez.',
+              'Tocou em Tirar daqui sem querer? Toque logo em Desfazer. Se o botão sumiu, chame um adulto.',
+            ]}
+          />
           {comTutorial.length ? (
             <section aria-labelledby="faisca-temas" className="flex flex-col gap-5">
               <h2 id="faisca-temas" className="sz-display text-4xl">
@@ -199,6 +218,26 @@ export default async function ComoFazerPage() {
           subtitle={copy.help}
           actions={<ZappyOuvirButton textos={[title, copy.help]} />}
         />
+        {band === 'realizador' ? (
+          <>
+            <DicaDeUso
+              titulo="Como comparar planos para a mostra de cinema"
+              passos={[
+                'Se o Avançado de Educação financeira estiver disponível, abra a biblioteca e escolha Meu projeto.',
+                'Escolha a sala, o preço e a procura. Guarde o plano A. Mude uma escolha e guarde o plano B.',
+                'Em Comparar, reduza a procura. Qual plano ainda atinge a meta? Confira se há caixa para pagar o aluguel antes de receber as vendas.',
+              ]}
+            />
+            <DicaDeUso
+              titulo="Como escolher um simulado de Matemática"
+              passos={[
+                'Em Aprender, abra a trilha de Matemática. Se o simulado estiver disponível, use a sondagem para escolher entre os percursos de base, intermediário e olímpico.',
+                'A sugestão não é uma nota. Você pode escolher outro percurso.',
+                'O resumo é privado. Se você gerar um link, qualquer pessoa com ele pode ver o que você escolheu mostrar por até 30 dias. Para interromper o acesso antes, use Desfazer o link.',
+              ]}
+            />
+          </>
+        ) : null}
         <div className="mt-6">
           <details open={!young}>
             <summary className="min-h-11 cursor-pointer font-bold">Procurar uma explicação</summary>
@@ -248,5 +287,21 @@ export default async function ComoFazerPage() {
         />
       </KidsBand>
     </>
+  )
+}
+
+function DicaDeUso({ titulo, passos }: { titulo: string; passos: string[] }) {
+  return (
+    <section aria-label={titulo} className="mt-5 rounded-2xl bg-background p-5 text-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="sz-display text-2xl">{titulo}</h2>
+        <ZappyOuvirButton rotulo={`Ouvir: ${titulo}`} textos={[titulo, ...passos]} />
+      </div>
+      <ol className="mt-3 list-decimal space-y-2 pl-6 text-lg">
+        {passos.map((passo) => (
+          <li key={passo}>{passo}</li>
+        ))}
+      </ol>
+    </section>
   )
 }

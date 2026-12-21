@@ -22,6 +22,8 @@ import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.e
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
+  GuardianPermissionsUpdateCommand,
+  GuardianPermissionsUpdateResult,
   GuardianRevocationCommand,
   GuardianRevocationResult,
   InitialFamilyPreparation,
@@ -187,6 +189,8 @@ export class DrizzleFamilyRepository implements FamilyRepository {
           state: profileGuardians.state,
           permissions: profileGuardians.permissions,
           authorizationVersion: profileGuardians.authorizationVersion,
+          acceptedAt: profileGuardians.acceptedAt,
+          startsAt: profileGuardians.startsAt,
         })
         .from(profileGuardians)
         .leftJoin(users, eq(users.id, profileGuardians.userId))
@@ -208,6 +212,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
           state: guardianInvitations.state,
           expiresAt: guardianInvitations.expiresAt,
           version: guardianInvitations.version,
+          acceptedAt: guardianInvitations.acceptedAt,
         })
         .from(guardianInvitations)
         .where(
@@ -257,8 +262,10 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         currentIds = new Set(currentGuardians.map((guardian) => guardian.userId))
       const selectedGuardians = guardians
           .slice(0, request.limit)
-          .map(({ firstName, lastName, ...guardian }) => ({
+          .map(({ firstName, lastName, acceptedAt, startsAt, ...guardian }) => ({
             ...guardian,
+            // Quando a guarda começou: o aceite ou, sem aceite (o principal preservado), o início.
+            acceptedAt: (acceptedAt ?? startsAt).toISOString(),
             current: currentIds.has(guardian.userId),
             label: [firstName, lastName].filter(Boolean).join(' ').trim() || 'Responsável removido',
           })),
@@ -269,6 +276,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
               ? 'expired'
               : invitation.state,
           expiresAt: invitation.expiresAt.toISOString(),
+          acceptedAt: invitation.acceptedAt?.toISOString() ?? null,
         }))
       return {
         value: GuardianManagementViewSchema.parse({
@@ -696,6 +704,101 @@ export class DrizzleFamilyRepository implements FamilyRepository {
             createdAt: now,
           })
           return { outcome: 'revoked', authorizationVersion: nextVersion }
+        },
+      )
+    })
+  }
+
+  /**
+   * F11 (Realizador, 12/12/2026): o principal muda o que quem acompanha pode fazer, sem encerrar o
+   * vínculo. Só concede o que ele mesmo tem. Tirar uma permissão incrementa a versão de
+   * autorização (as decisões daquela pessoa voltam a ser conferidas); tirar organizar atividades
+   * também encerra os acessos de estudo que ela preparou, como no encerramento. Só acrescentar não
+   * mexe na versão. Tudo vai para a auditoria.
+   */
+  async updateCompanionPermissions(
+    input: GuardianPermissionsUpdateCommand,
+  ): Promise<GuardianPermissionsUpdateResult> {
+    return this.db.transaction(async (tx) => {
+      const accountIds = [...new Set([input.actorUserId, input.guardianUserId])].sort()
+      for (const userId of accountIds)
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`,
+        )
+      await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(inArray(users.id, accountIds))
+        .orderBy(asc(users.id))
+        .for('update')
+      const [profile] = await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, input.profileId))
+        .limit(1)
+        .for('update')
+      if (!profile) return { outcome: 'not_found' }
+      return withCurrentParentCommand<GuardianPermissionsUpdateResult>(
+        tx,
+        input.actorUserId,
+        input.actorSessionId,
+        this.clock,
+        true,
+        async ({ now, limitUntil }) => {
+          const authority = await readGuardianAuthority(
+            tx,
+            input.actorUserId,
+            input.profileId,
+            'manage_consents',
+            now,
+            false,
+          )
+          if (authority?.guardian.role !== 'principal') return { outcome: 'not_found' }
+          limitUntil(authority.validUntil)
+          if (input.permissions.some((item) => !authority.guardian.permissions.includes(item)))
+            return { outcome: 'not_held' }
+          const [guardian] = await tx
+            .select()
+            .from(profileGuardians)
+            .where(
+              and(
+                eq(profileGuardians.profileId, input.profileId),
+                eq(profileGuardians.userId, input.guardianUserId),
+              ),
+            )
+            .limit(1)
+          if (!guardian || guardian.state === 'revoked') return { outcome: 'not_found' }
+          if (guardian.role === 'principal') return { outcome: 'principal_requires_transfer' }
+          if (guardian.authorizationVersion !== input.expectedVersion)
+            return { outcome: 'version_conflict' }
+          const removed = guardian.permissions.filter((item) => !input.permissions.includes(item))
+          const nextVersion = removed.length
+            ? guardian.authorizationVersion + 1
+            : guardian.authorizationVersion
+          await tx
+            .update(profileGuardians)
+            .set({ permissions: [...input.permissions], authorizationVersion: nextVersion })
+            .where(
+              and(
+                eq(profileGuardians.profileId, input.profileId),
+                eq(profileGuardians.userId, input.guardianUserId),
+                eq(profileGuardians.authorizationVersion, input.expectedVersion),
+              ),
+            )
+          if (removed.includes('organize_activities'))
+            await revokeGuardianStudyAccess(tx, input.guardianUserId, input.profileId, now)
+          await tx.insert(auditLogs).values({
+            id: this.newId(),
+            actorId: input.actorUserId,
+            action: 'auth.guardian.permissions_updated',
+            method: 'PATCH',
+            path: `/auth/profiles/${input.profileId}/guardians/${input.guardianUserId}`,
+            targetId: `${input.profileId}:${input.guardianUserId}`,
+            status: 200,
+            requestId: input.requestId,
+            createdAt: now,
+          })
+          return { outcome: 'updated', authorizationVersion: nextVersion }
         },
       )
     })

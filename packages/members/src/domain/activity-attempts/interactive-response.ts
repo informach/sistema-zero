@@ -1,4 +1,5 @@
 import {
+  ActivityInteractionMarksSchema,
   ActivityInteractionReviewSchema,
   ActivityInteractionStateSchema,
   ActivityInteractionSupportSchema,
@@ -19,6 +20,7 @@ export const ActivityInteractionPayloadSchema = z
     summary: z.string().max(4000),
     submitted: z.boolean().optional(),
     review: ActivityInteractionReviewSchema.optional(),
+    marks: ActivityInteractionMarksSchema.optional(),
   })
   .readonly()
 
@@ -96,4 +98,10 @@ export function assertActivityInteractionPayloadSize(payload: ActivityInteractio
     )
 }
 
-export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v4'
+/** v13 (18/12/2026, Simulado do Arquiteto): o item c em três partes com a nota que a criança se
+ * dá, e o método de conferir e as riscadas no apoio da resposta. v14 (18/12/2026, Simulado do
+ * Visionário): as faixas da estimativa e os rótulos das partes do item c na questão, e a
+ * estimativa, a consulta e o motivo de pular no apoio da resposta. v15 (19/12/2026, Simulado do
+ * Realizador): o "Ler em partes" na questão, o "Onde isso aparece" na solução, o Investigue de dois
+ * planos lineares e a calculadora no apoio da resposta. */
+export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v15'

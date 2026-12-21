@@ -13,40 +13,216 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 34-radicais.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
-            "choices": [
-              {
-                "id": "a",
-                "label": "10.0"
-              },
-              {
-                "id": "b",
-                "label": "6.0"
-              },
-              {
-                "id": "c",
-                "label": "7.0"
-              },
-              {
-                "id": "d",
-                "label": "8.0"
-              },
-              {
-                "id": "e",
-                "label": "9.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 36 < 37 < 49, então a raiz de 37 fica entre 6 e 7.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.",
+                "hints": ["Cresça o quadrado até passar de 37. O de antes ainda cabia."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 1,
+                  "numero": 37,
+                  "plano": ["Passar de 37", "O que cabe", "Os vizinhos"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "√37 é um número inteiro?",
+                    "opcoes": ["Sim, é inteiro", "Não: fica entre dois"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A raiz quadrada de um inteiro positivo nunca é inteira.",
+                    "casos": ["√37", "√36", "√2,25"],
+                    "pergunta": "Para a afirmação valer, como precisa ser o número?",
+                    "condicoes": [
+                      "Ser maior que 30.",
+                      "Não ser um quadrado perfeito. Um exemplo é 37.",
+                      "Ser par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 × 7 = 49 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "36 ÷ 2 = 18 é a metade, não a raiz. 18 × 18 = 324."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é a área, todos os quadradinhos. A raiz é o lado: uma fila só."
+                        }
+                      ],
+                      "outro": "A raiz de 36 é o lado do quadrado de 36. Conte a fila de cima."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 15,
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 36. Conte a fila de cima.",
+                      "marca": "fila"
+                    }
+                  ],
+                  "abaixo": "6 × 6 = 36 ainda é menos que 37: a raiz passa de 6.",
+                  "acima": "7 × 7 = 49 já passa de 37: a raiz fica antes de 7.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "36 < 37 < 49: fica entre 6 e 7. Este caso só confirma.",
+                      "6 × 6 = 36. Logo, √36 = 6 é um número inteiro. A afirmação cai!",
+                      "2,25 nem é inteiro: a afirmação não fala dele. Nem testa."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "36 é maior que 30, e √36 = 6 é inteiro.",
+                      "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
+                      "36 é par e sua raiz quadrada é o inteiro 6."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "36<37<49, então a raiz fica entre 6 e 7."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 16 < 20 < 25, então a raiz de 20 está entre 4 e 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 90. Compare com os quadrados vizinhos."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 2,
+                  "numero": 90,
+                  "plano": ["Passar de 90", "O menor inteiro"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "De 37 para 90 quadradinhos. A raiz chega a dobrar?",
+                    "opcoes": ["Chega a dobrar", "Não chega"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A raiz de uma soma é a soma das raízes: √(a + b) = √a + √b.",
+                    "casos": ["√(81 + 9)", "√(9 + 0)", "√(9 × 16)"],
+                    "pergunta": "Quando √(a + b) = √a + √b vale de verdade?",
+                    "condicoes": [
+                      "Quando a e b são quadrados perfeitos.",
+                      "Quando a + b é menor que 100.",
+                      "Quando a ou b é 0."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 9,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 × 10 = 100 já passa de 90: a raiz fica antes de 10. Esse é o maior."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "90 ÷ 2 = 45 é a metade, não a raiz. 45 × 45 = 2.025."
+                        },
+                        {
+                          "valor": 81,
+                          "fala": "81 é a área do 9 por 9, não o lado. Conte a fila de cima sem a borda."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "90 é a quantidade de quadradinhos. A raiz é um lado."
+                        }
+                      ],
+                      "outro": "Sem a borda amarela o quadrado cabe em 90. Conte o lado dele."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 8,
+                      "fala": "{n} × {n} = {q} cabe, mas 9 × 9 = 81 também cabe. Há um inteiro maior.",
+                      "marca": "fila"
+                    },
+                    {
+                      "de": 11,
+                      "ate": 15,
+                      "fala": "{n} × {n} = {q} passa bem de 90. Olhe o quadrado que passou primeiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "√81 + √9 = 9 + 3 = 12, mas 12 × 12 = 144, não 90. A afirmação cai!",
+                      "√9 + √0 = 3 + 0 = 3, que é √9. Com zero dá certo: só confirma.",
+                      "Aqui é um produto: √144 = 12 = 3 × 4. Nem testa a afirmação da soma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "81 e 9 são quadrados perfeitos, e 9 + 3 = 12 não é √90.",
+                      "81 + 9 = 90 é menor que 100, e mesmo assim falha.",
+                      "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +256,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Boas-vindas</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px}
+.sn{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.pick{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.pick.on{border-color:currentColor}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line-2);background:#fff;display:grid;place-items:center;flex:none}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--paper)">
+  <header style="background:var(--navy);padding:18px 40px;display:flex;justify-content:space-between;align-items:center">
+    <img src="../logo-escuro.svg" alt="Sistema Zero Família" style="height:22px;width:auto">
+    <span class="small" style="color:var(--navy-ink)">Leva uns dois minutos. Dá para mudar tudo depois, em Conta.</span>
+  </header>
+  <main style="max-width:880px;margin:0 auto;padding:48px 24px 64px;display:flex;flex-direction:column;gap:28px">
+    <div class="col" style="gap:8px">
+      <span class="kicker">Primeiro acesso</span>
+      <h1 style="font-size:44px">Boas-vindas!</h1>
+      <p class="muted" style="font-size:19px">Três coisas e a sua área fica do seu jeito.</p>
+    </div>
+
+    <section class="card step" aria-labelledby="s1">
+      <span class="sn">1</span>
+      <div class="col" style="gap:16px">
+        <div class="col" style="gap:4px"><h2 id="s1">Como você se chama</h2><p class="small muted">Seu nome completo fica guardado e só aparece no certificado. Na comunidade, aparece o apelido.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+          <div class="field"><label for="n">Nome</label><input id="n" class="input" value="Mariana"></div>
+          <div class="field"><label for="s">Sobrenome</label><input id="s" class="input" value="Albuquerque"></div>
+        </div>
+        <div class="field"><label for="a">Apelido público</label><input id="a" class="input" value="Lua Criadora"><span class="small" style="color:var(--ok);font-weight:800">Disponível. É assim que os outros adultos vão ver você.</span><span class="xs muted">Seu e-mail e seu nome nunca viram apelido.</span></div>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s2">
+      <span class="sn">2</span>
+      <div class="col" style="gap:16px">
+        <div class="col" style="gap:4px"><h2 id="s2">O que você quer fazer por aqui?</h2><p class="small muted">Marque quantas quiser. O seu Início começa pelo que você escolher.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+          <button class="pick on" style="background:var(--aprender-50);color:var(--aprender)" aria-pressed="true">
+            <div class="row" style="justify-content:space-between"><span class="ico" style="background:var(--aprender);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span><span class="box" style="background:var(--aprender);border-color:var(--aprender)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#fff;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <h3 style="color:var(--ink)">Aprender para mim</h3><span class="small" style="color:var(--ink-2)">Cursos para adultos, no meu ritmo.</span>
+          </button>
+          <button class="pick" style="background:var(--criar-50);color:var(--criar)" aria-pressed="false">
+            <div class="row" style="justify-content:space-between"><span class="ico" style="background:var(--criar);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="box"></span></div>
+            <h3 style="color:var(--ink)">Criar jogos eu mesmo</h3><span class="small" style="color:var(--ink-2)">Usar as ferramentas, mesmo sem saber programar.</span>
+          </button>
+          <button class="pick on" style="background:var(--familia-50);color:var(--familia)" aria-pressed="true">
+            <div class="row" style="justify-content:space-between"><span class="ico" style="background:var(--familia);color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg></span><span class="box" style="background:var(--familia);border-color:var(--familia)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:#fff;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+            <h3 style="color:var(--ink)">Acompanhar uma criança</h3><span class="small" style="color:var(--ink-2)">Cadastrar o perfil dela, ver o que aprende e cria, e cuidar dos aparelhos e limites.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card step" aria-labelledby="s3">
+      <span class="sn">3</span>
+      <div class="col" style="gap:14px">
+        <div class="col" style="gap:4px"><h2 id="s3">Como você prefere usar</h2><p class="small muted">Vale em todas as telas e nas aulas. Ligue só o que ajudar.</p></div>
+        <div class="flat row" style="justify-content:space-between;background:#fff;border:1px solid var(--line)"><div class="col" style="gap:2px"><b>Texto maior</b><span class="small muted">Todas as letras ficam um pouco maiores.</span></div><button class="switch on" aria-label="Texto maior: ligado"></button></div>
+        <div class="flat row" style="justify-content:space-between;background:#fff;border:1px solid var(--line)"><div class="col" style="gap:2px"><b>Legendas nos vídeos</b><span class="small muted">Os vídeos das aulas já começam com legenda.</span></div><button class="switch" aria-label="Legendas: desligado"></button></div>
+        <div class="flat row" style="justify-content:space-between;background:#fff;border:1px solid var(--line)"><div class="col" style="gap:2px"><b>Menos movimento</b><span class="small muted">Sem animações ao abrir e fechar as coisas.</span></div><button class="switch" aria-label="Menos movimento: desligado"></button></div>
+      </div>
+    </section>
+
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <p class="small muted">Como você marcou “Acompanhar uma criança”, o próximo passo é cadastrar o perfil dela.</p>
+      <a class="btn btn-p" href="NovaCrianca.dc.html" style="min-height:52px;padding:0 28px;font-size:17px">Começar</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

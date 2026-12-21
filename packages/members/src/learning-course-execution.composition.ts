@@ -1,6 +1,8 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
 import type { KidsProfileRegistry } from './application/gamification/get-gamification.service'
+import { AdultCourseNextStepService } from './application/learning/adult-course-next-step.service'
+import { CourseHelpService } from './application/learning/course-help.service'
 import { LearnerCertificateService } from './application/learning/learner-certificate.service'
 import { LearnerCertificateNameService } from './application/learning/learner-certificate-name.service'
 import { LearnerContentDownloadService } from './application/learning/learner-content-download.service'
@@ -22,10 +24,12 @@ import type { LearnerCertificateIdentityAuthority } from './domain/ports/learner
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
 import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.port'
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
+import { DrizzleAdultCourseNextStepRepository } from './infrastructure/persistence/drizzle/adult-course-next-step.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
 import { DrizzleLearningCertificateIssuance } from './infrastructure/persistence/drizzle/learning-certificate-issuance.repository'
+import { DrizzleLearningConversationRepository } from './infrastructure/persistence/drizzle/learning-conversation.repository'
 import { DrizzleLearningCourseCollectionReader } from './infrastructure/persistence/drizzle/learning-course-collection.reader'
 import { DrizzleLearningCourseProgressReader } from './infrastructure/persistence/drizzle/learning-course-progress.reader'
 import { DrizzleLearningCourseRatingRepository } from './infrastructure/persistence/drizzle/learning-course-rating.repository'
@@ -39,6 +43,7 @@ export function createLearningCourseExecution(input: {
   db: Database
   clock: () => Date
   courses: CourseRepository
+  parentSchool?: import('./application/access/parent-school').ParentSchoolAccess
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read' | 'collection'>
   entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
@@ -69,11 +74,13 @@ export function createLearningCourseExecution(input: {
     authorization,
     parentCatalog: new LearnerParentCatalogService({
       own,
+      parentSchool: input.parentSchool,
       catalog: new DrizzleLearningParentCatalogReader(db, clock, input.kidsRegistry),
     }),
     collection: new LearnerCoursesService({
       own,
       recorded: input.recorded,
+      parentSchool: input.parentSchool,
       entitlements: input.entitlements,
       courses: input.courses,
       facts: new DrizzleLearningCourseCollectionReader(db, clock),
@@ -99,6 +106,17 @@ export function createLearningCourseExecution(input: {
       own,
       courses: input.courses,
       saved: new DrizzleLearningSavedCourseRepository(db, clock),
+    }),
+    // O próximo passo do adulto (redesenho do Família pelo perfil Realizador, 12/12/2026).
+    nextStep: new AdultCourseNextStepService({
+      own,
+      courses: input.courses,
+      steps: new DrizzleAdultCourseNextStepRepository(db, clock),
+    }),
+    // A dúvida sobre o curso inteiro (Mesa da família, lote 4): a conversa em Recados.
+    help: new CourseHelpService({
+      authorization,
+      conversations: new DrizzleLearningConversationRepository(db, clock),
     }),
     certificates: new LearnerCertificateService({
       own,

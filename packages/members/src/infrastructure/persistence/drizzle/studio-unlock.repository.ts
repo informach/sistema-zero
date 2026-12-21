@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { and, eq, isNotNull, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import type { LearningOwner } from '../../../domain/ports/learning-repository.port'
 import type {
   StudioBandGrant,
@@ -9,15 +10,21 @@ import type {
   StudioBlockGrant,
   StudioUnlockRepository,
 } from '../../../domain/ports/studio-unlock-repository.port'
+import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
 import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
 import { lockLearningOwner } from './learning-owner-lock'
+import { withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
 import { canonicalLearnerProfiles, studioBlockGrants } from './schema'
 
 export class DrizzleStudioUnlockRepository
   implements StudioUnlockRepository, StudioBandGrantRepository
 {
-  constructor(private readonly db: Pick<Database, 'select' | 'insert' | 'transaction'>) {}
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
 
   async listBandGrants(userId: string, audience: CourseAudience): Promise<StudioBandGrant[]> {
     const rows = await this.db
@@ -43,24 +50,11 @@ export class DrizzleStudioUnlockRepository
     owner: Pick<LearningOwner, 'userId' | 'accountId'>,
     audience: CourseAudience,
     grants: readonly StudioBandGrant[],
+    context?: LearningCreationContext,
   ): Promise<void> {
     const captured = structuredClone({ owner, audience, grants })
     if (!captured.grants.length) return
-    await this.db.transaction(async (tx) => {
-      await lockLearningOwner(tx, {
-        ...captured.owner,
-        subjectKind: captured.audience === 'adult' ? 'adult_account' : 'learner_profile',
-      })
-      if (captured.audience === 'kids') {
-        if (await hasLearnerProfileErasureFence(tx, captured.owner.userId))
-          throw new ForbiddenError('Este perfil foi excluído.')
-        const [canonical] = await tx
-          .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
-          .from(canonicalLearnerProfiles)
-          .where(eq(canonicalLearnerProfiles.profileId, captured.owner.userId))
-          .limit(1)
-        if (canonical?.deletedAt) throw new ForbiddenError('Este perfil foi excluído.')
-      }
+    const save = async (tx: Pick<Database, 'insert'>) => {
       await tx
         .insert(studioBlockGrants)
         .values(
@@ -88,6 +82,40 @@ export class DrizzleStudioUnlockRepository
             >`(select coalesce(jsonb_agg(distinct value), '[]'::jsonb) from jsonb_array_elements_text(${studioBlockGrants.blocks} || excluded.blocks) as items(value))`,
           },
         })
+    }
+    if (captured.audience === 'adult') {
+      if (
+        context?.identity.kind !== 'adult_account' ||
+        context.identity.accountId !== captured.owner.userId ||
+        captured.owner.accountId !== captured.owner.userId
+      )
+        throw new ForbiddenError('Use a conta atual para receber os blocos.')
+      // A âncora e a primeira concessão nascem juntas. Histórico sem origem continua recusado.
+      return withPrivateLearningStorage(() =>
+        withLearningStorageWrite(
+          this.db,
+          context.storage,
+          this.clock,
+          async (tx, _identity, _at, budget) => {
+            await qualifyCreationSubjectGeneration(tx, context, true, budget, 'curriculum')
+            await budget()
+            await save(tx)
+            context.assertCurrent()
+          },
+        ),
+      )
+    }
+    await this.db.transaction(async (tx) => {
+      await lockLearningOwner(tx, { ...captured.owner, subjectKind: 'learner_profile' })
+      if (await hasLearnerProfileErasureFence(tx, captured.owner.userId))
+        throw new ForbiddenError('Este perfil foi excluído.')
+      const [canonical] = await tx
+        .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+        .from(canonicalLearnerProfiles)
+        .where(eq(canonicalLearnerProfiles.profileId, captured.owner.userId))
+        .limit(1)
+      if (canonical?.deletedAt) throw new ForbiddenError('Este perfil foi excluído.')
+      await save(tx)
     })
   }
 

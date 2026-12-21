@@ -4,6 +4,7 @@ import {
   learnerTools,
   pintaAllowToolsFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
+import { newDrawingSizeFromGamification } from '@sistemazero/member-shell/lib/pinta-paper-size'
 import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPinta } from '@/components/kids/kids-locked-pinta'
 import { KidsPintaUnavailable } from '@/components/kids/kids-pinta-unavailable'
@@ -11,6 +12,7 @@ import { PintaClient } from '@/components/kids/pinta-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
+import { inventorHostExtras } from '@/server/inventor-host'
 import {
   checkPintaAccessReadonly,
   getGamificationReadonly,
@@ -67,9 +69,13 @@ export default async function PintaPage() {
     tools,
     unlocks: unlocksRes,
   })
+  // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
+  const inventor = await inventorHostExtras(tools.band, session)
   return (
     <PintaClient
       band={tools.band}
+      voiceInputEnabled={inventor.voiceInputEnabled}
+      authorNickname={inventor.authorNickname}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
@@ -79,6 +85,8 @@ export default async function PintaPage() {
       creationSource={res.body?.creationSource}
       // O selo "Imagem" do Meu acervo do Construtor: a imagem baixada fica registrada na conta.
       recordImageExports
+      // A folha nova do tamanho que o responsável escolheu na aba Criações do Família (16/12/2026).
+      newDrawingSize={newDrawingSizeFromGamification(gam.body)}
     />
   )
 }

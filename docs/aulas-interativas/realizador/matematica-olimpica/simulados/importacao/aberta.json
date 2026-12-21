@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-realizador-aberta",
+  "contentVersion": 1,
+  "library": {
+    "slug": "avaliacao-realizador-aberta",
+    "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
+    "description": "A questão aberta da prova intermediária: uma decisão com números, em itens a e b (resposta em número) e c (a recomendação em três partes, com o que ainda falta saber), escrita, desenhada ou falada. Calculadora e consulta à mão. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.realizador.aberta",
+      "contentVersion": 1,
+      "content": {
+        "title": "Simulado · Prova intermediária · questão aberta",
+        "description": "A questão aberta da prova intermediária: uma decisão com números, em itens a e b (resposta em número) e c (a recomendação em três partes, com o que ainda falta saber), escrita, desenhada ou falada. Calculadora e consulta à mão. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": ["questao-01-a", "questao-01-b", "questao-01-c"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01-a",
+            "statement": "Questão 1: Comparar dois planos (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-b",
+            "statement": "Questão 1: Comparar dois planos (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-c",
+            "statement": "Questão 1: Comparar dois planos (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte a resposta nas três partes que a questão pede, do seu jeito, e revise com os critérios antes de guardar. A calculadora e a consulta ficam no topo. O Zappy lê cada item. A correção aparece depois de entregar. Sem pressa: o tempo não entra no resultado.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Prova intermediária · questão aberta",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 30,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01-a",
+                "title": "Questão 1 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois planos de internet do celular. Plano A: R$ 30 por mês mais R$ 4 por GB usado. Plano B: R$ 54 por mês mais R$ 1 por GB usado.\n\na) No plano A, quanto custa um mês com 10 GB?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
+                    },
+                    "solution": {
+                      "value": 70,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Contou só os GB: faltam os R$ 30 fixos do mês.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "Somou um GB só: são 10 GB, 10 × R$ 4.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Usou o fixo do plano B (R$ 54) com o GB do A.",
+                          "kind": "test"
+                        }
+                      ],
+                      "explanation": "R$ 30 fixos mais 10 × R$ 4 = R$ 40: R$ 70 no mês.",
+                      "whereItAppears": "Ao escolher um plano de celular, de luz ou de transporte: comparar pelo seu uso, não pelo preço de entrada."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois planos de internet",
+                      "description": "Dois cartões. Plano A: R$ 30 por mês mais R$ 4 por GB. Plano B: R$ 54 por mês mais R$ 1 por GB. Embaixo, o uso no mês em GB, a descobrir.",
+                      "desenho": "ra-planos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-35",
+                  "problemFamilyKey": "simulado-realizador:aberta:q1:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.aberta.1a"
+                },
+                "criterionKeys": ["questao-01-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-b",
+                "title": "Questão 1 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois planos de internet do celular. Plano A: R$ 30 por mês mais R$ 4 por GB usado. Plano B: R$ 54 por mês mais R$ 1 por GB usado.\n\nb) Com quantos GB no mês os dois planos custam o mesmo?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "GB"
+                      }
+                    },
+                    "solution": {
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Com 9 GB o B já é mais barato: o empate é antes, em 8 GB (R$ 62 nos dois).",
+                          "kind": "test"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Achou a diferença dos fixos (R$ 24), mas não dividiu pela diferença por GB (R$ 3).",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Dividiu 24 por 4: a diferença por GB é 4 − 1 = 3.",
+                          "kind": "relation"
+                        }
+                      ],
+                      "explanation": "Numa tabela: com 7 GB, A R$ 58 e B R$ 61; com 8 GB, R$ 62 nos dois; com 9 GB, A R$ 66 e B R$ 63. Acima de 8 GB, o B fica mais barato.",
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "30 + 4g = 54 + g dá 3g = 24, g = 8: empatam em 8 GB; acima disso, o B é mais barato."
+                      },
+                      "whereItAppears": "Ao escolher um plano de celular, de luz ou de transporte: comparar pelo seu uso, não pelo preço de entrada."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois planos de internet",
+                      "description": "Dois cartões. Plano A: R$ 30 por mês mais R$ 4 por GB. Plano B: R$ 54 por mês mais R$ 1 por GB. Embaixo, o uso no mês em GB, a descobrir.",
+                      "desenho": "ra-planos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-35",
+                  "problemFamilyKey": "simulado-realizador:aberta:q1:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.aberta.1b"
+                },
+                "criterionKeys": ["questao-01-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-c",
+                "title": "Questão 1 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois planos de internet do celular. Plano A: R$ 30 por mês mais R$ 4 por GB usado. Plano B: R$ 54 por mês mais R$ 1 por GB usado.\n\nc) Uma pessoa usa de 6 a 20 GB por mês. Qual plano você indicaria? Mostre com números e diga o que ainda falta saber.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O que os números mostram",
+                          "placeholder": "Ex.: até tantos GB, o A sai mais barato; com 20 GB…"
+                        },
+                        {
+                          "label": "A minha recomendação",
+                          "placeholder": "Qual plano, para esse uso, e por quê."
+                        },
+                        {
+                          "label": "O que ainda falta saber",
+                          "placeholder": "Uma informação que mudaria a decisão."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O que os números mostram: Até 8 GB, o A é mais barato; acima, o B. Com 6 GB: A R$ 54, B R$ 60; com 20 GB: A R$ 110, B R$ 74. No pior caso, o B custa R$ 6 a mais (com 6 GB); o A, R$ 36 a mais (com 20 GB).\nA minha recomendação: Se a maior parte dos meses passa de 8 GB, o B tende a sair mais barato, e o risco dele é pequeno (no máximo R$ 6 a mais).\nO que ainda falta saber: Falta saber quantos meses ficam abaixo de 8 GB e se há multa ou reajuste.",
+                      "rubric": [
+                        "10 pontos: Compara os planos com números (o empate em 8 GB ou os custos nos extremos), recomenda a partir deles e diz uma informação que falta.",
+                        "6 pontos: Compara com números e recomenda, sem dizer o que falta; ou compara com números e diz o que falta, sem recomendar.",
+                        "2 pontos: Só recomenda, sem números nem limites.",
+                        "0 ponto: Em branco, ou recomenda contra os próprios números."
+                      ],
+                      "explanation": "O que os números mostram: Até 8 GB, o A é mais barato; acima, o B. Com 6 GB: A R$ 54, B R$ 60; com 20 GB: A R$ 110, B R$ 74. No pior caso, o B custa R$ 6 a mais (com 6 GB); o A, R$ 36 a mais (com 20 GB).\nA minha recomendação: Se a maior parte dos meses passa de 8 GB, o B tende a sair mais barato, e o risco dele é pequeno (no máximo R$ 6 a mais).\nO que ainda falta saber: Falta saber quantos meses ficam abaixo de 8 GB e se há multa ou reajuste.",
+                      "alternatePath": {
+                        "label": "pelo pior caso",
+                        "text": "Em vez de um uso médio, compare quanto cada plano custa a mais no pior caso de quem usa de 6 a 20 GB: o B perde no máximo R$ 6; o A, até R$ 36."
+                      },
+                      "variation": {
+                        "prompt": "E se o plano B baixasse o fixo para R$ 45?",
+                        "answer": "Empatariam em 5 GB (R$ 50): 30 + 4g = 45 + g dá g = 5. Para quem usa de 6 a 20 GB, o B passa a valer sempre."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "O B: a taxa fixa é maior, mas o GB é bem mais barato.",
+                          "Empatam em 8 GB (R$ 62). Com 20 GB, A dá R$ 110 e B R$ 74. Como o uso vai até 20, eu ficaria com o B, mas queria saber quantos meses ficam abaixo de 8 GB."
+                        ],
+                        "better": 1,
+                        "why": "A 2 compara com números, recomenda a partir deles e diz o que falta saber. A 1 dá um motivo verdadeiro, mas sem números e sem limites: cumpre só parte do critério 2."
+                      },
+                      "investigate": {
+                        "kind": "linear-vs-linear",
+                        "label": "GB no mês",
+                        "min": 0,
+                        "max": 30,
+                        "value": 10,
+                        "thousands": "dot",
+                        "params": {
+                          "startA": 30,
+                          "addA": 4,
+                          "startB": 54,
+                          "addB": 1,
+                          "names": ["plano A", "plano B"],
+                          "unit": "GB",
+                          "money": true
+                        }
+                      },
+                      "whereItAppears": "Ao escolher um plano de celular, de luz ou de transporte: comparar pelo seu uso, não pelo preço de entrada."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois planos de internet",
+                      "description": "Dois cartões. Plano A: R$ 30 por mês mais R$ 4 por GB. Plano B: R$ 54 por mês mais R$ 1 por GB. Embaixo, o uso no mês em GB, a descobrir.",
+                      "desenho": "ra-planos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "realizador-aula-35",
+                  "problemFamilyKey": "simulado-realizador:aberta:q1:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.realizador.aberta.1c"
+                },
+                "criterionKeys": ["questao-01-c"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Prova própria do Realizador (adultos, 18 anos ou mais); dificuldade ainda sem calibração com estudantes.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Partir de experiências reais, explicitar pré-requisitos e permitir pausas. Linguagem adulta, com diagramas e exemplos completos."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.realizador.aberta",
+          "sourceKind": "assessment-bank",
+          "skillKeys": ["realizador-aula-35"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

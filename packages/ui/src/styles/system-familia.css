@@ -3,19 +3,25 @@
  *
  * Vale sob `data-sz-system="familia"` no <html> do app Família. Este arquivo NÃO tem cor: só diz
  * qual papel cada token da paleta (`--sz-community-*`, gerada em `packages/ui/src/tokens`) cumpre
- * no Família. A cor escolhida pela pessoa (`data-sz-palette`) continua valendo; a paleta azul é a
- * das telas da proposta (menu marinho, fundo claro, ação azul, chamada amarela).
+ * no Família. A cor escolhida pela pessoa (`data-sz-palette`) continua valendo.
+ *
+ * Mesa da família (canvas de 15/12/2026): o chão azul-acinzentado claro, a moldura MARINHO da
+ * marca (o menu, a barra do topo do celular e os destaques `sz-palco`), a estrela amarela só para o
+ * que é novo e um tom para cada parte da plataforma. A chamada principal continua a cor de ação da
+ * paleta escolhida. O chão, a moldura e os tons não seguem a paleta: dizem ONDE a pessoa está.
  *
  * Componentes compartilhados seguem lendo os tokens de sempre; nenhum decide cor por público.
  * Teste de contrato: `packages/ui/tests/system-familia.test.ts`.
  */
 [data-sz-system="familia"] {
   /* A bancada: a página clara, o cartão branco, a tinta e a ação. */
-  --sz-familia-page: var(--sz-community-surface-2);
-  --sz-familia-page-alt: var(--sz-community-ground);
+  /* O chão azul-acinzentado da mesa; o cartão branco por cima e a linha fria. */
+  --sz-familia-page: var(--sz-community-familia-chao);
+  --sz-familia-page-alt: var(--sz-community-familia-chao-2);
   --sz-familia-card: var(--sz-community-card);
   --sz-familia-card-step: var(--sz-community-card-step);
-  --sz-familia-line: var(--sz-community-line);
+  --sz-familia-line: var(--sz-community-familia-linha);
+  --sz-familia-line-strong: var(--sz-community-familia-linha-2);
   --sz-familia-field: var(--sz-community-field);
   --sz-familia-ink: var(--sz-community-ink);
   --sz-familia-ink-muted: var(--sz-community-ink-muted);
@@ -26,23 +32,42 @@
   --sz-familia-on-action: var(--sz-community-on-action);
   --sz-familia-over-action: var(--sz-community-over-action);
 
-  /* O escuro: o menu lateral, as abas do celular e os destaques ("Continue assistindo"). */
-  --sz-familia-dark: var(--sz-community-menu);
-  --sz-familia-dark-2: var(--sz-community-menu-2);
-  --sz-familia-dark-line: var(--sz-community-menu-2);
-  --sz-familia-dark-ink: var(--sz-community-card);
-  --sz-familia-dark-ink-muted: var(--sz-community-menu-text);
-  --sz-familia-dark-icon: var(--sz-community-menu-icon);
-  --sz-familia-dark-glass: var(--sz-community-menu-glass);
+  /* A moldura marinho da marca: o menu lateral, a barra do topo do celular e os destaques. */
+  --sz-familia-dark: var(--sz-community-familia-marinho);
+  --sz-familia-dark-2: var(--sz-community-familia-marinho-2);
+  --sz-familia-dark-line: var(--sz-community-familia-marinho-2);
+  --sz-familia-dark-ink: var(--sz-community-familia-marinho-tinta);
+  --sz-familia-dark-ink-muted: var(--sz-community-familia-marinho-suave);
+  --sz-familia-dark-icon: var(--sz-community-familia-marinho-suave);
+  --sz-familia-dark-glass: var(--sz-community-familia-marinho-2);
 
-  /* A chamada principal: o amarelo com o degrau, a mesma em toda paleta (ninguém procura a ação). */
-  --sz-familia-cta: var(--sz-community-yellow);
-  --sz-familia-cta-step: var(--sz-community-amber);
-  --sz-familia-cta-ink: var(--sz-community-ink);
-  --sz-familia-cta-surface: var(--sz-community-yellow-surface);
+  /* A estrela: o número do que é novo ou pede decisão. Nunca é botão. */
+  --sz-familia-star: var(--sz-community-familia-estrela);
+  --sz-familia-star-surface: var(--sz-community-familia-estrela-suave);
+
+  /* O tom de cada parte: o ladrilho do ícone, o cabeçalho tingido e o sobretítulo. */
+  --sz-familia-part-familia: var(--sz-community-parte-familia);
+  --sz-familia-part-familia-surface: var(--sz-community-parte-familia-suave);
+  --sz-familia-part-aprender: var(--sz-community-parte-aprender);
+  --sz-familia-part-aprender-surface: var(--sz-community-parte-aprender-suave);
+  --sz-familia-part-criar: var(--sz-community-parte-criar);
+  --sz-familia-part-criar-surface: var(--sz-community-parte-criar-suave);
+  --sz-familia-part-comunidade: var(--sz-community-parte-comunidade);
+  --sz-familia-part-comunidade-surface: var(--sz-community-parte-comunidade-suave);
+  --sz-familia-part-conta: var(--sz-community-parte-conta);
+  --sz-familia-part-conta-surface: var(--sz-community-parte-conta-suave);
+
+  /* A chamada principal: a cor de ação da paleta, chapada (o Realizador não tem degrau). */
+  --sz-familia-cta: var(--sz-community-action);
+  --sz-familia-cta-step: var(--sz-community-action-step);
+  --sz-familia-cta-ink: var(--sz-community-on-action);
+  --sz-familia-cta-surface: var(--sz-community-action-light);
 
   /* Estado: não segue a cor escolhida. */
   --sz-familia-success: var(--sz-community-green);
-  --sz-familia-success-surface: var(--sz-community-mint);
-  --sz-familia-danger: var(--sz-community-red);
+  --sz-familia-success-surface: var(--sz-community-estado-ok-suave);
+  --sz-familia-warning: var(--sz-community-parte-familia);
+  --sz-familia-warning-surface: var(--sz-community-parte-familia-suave);
+  --sz-familia-danger: var(--sz-community-estado-erro);
+  --sz-familia-danger-surface: var(--sz-community-estado-erro-suave);
 }

@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
+import { MOLDA_MAX_READ_VERSION } from '../core/documentVersion'
 import { sceneToJson } from '../scene/documentJson'
+import { patchSceneInventorWork } from '../scene/inventorFormat'
 import { readSceneDocument } from '../scene/readDocument'
+import { saveSceneVersion } from '../scene/sceneVersions'
 import { bindSceneSkin } from '../scene/skinBinding'
 import { makeSceneGlbFixture } from '../testing/sceneGlbFixture'
 import { makeSceneSkinFixture } from '../testing/sceneSkin'
@@ -51,9 +54,46 @@ test('native backup preserves editable layers, flipbook, geometry, hierarchy, an
   expect(externalThumb.thumb).toBe('data:image/svg+xml,external-derived-preview')
 })
 
+test('o arquivo do Construtor preserva as versões nomeadas ao ser reaberto', () => {
+  const source = makeSceneGlbFixture(1, 1, 2, 2)
+  const saved = saveSceneVersion(source, { name: 'Primeira', id: 'v1', now: source.updatedAt + 1 })
+  if (!saved) throw new Error('Não guardou a versão')
+  const wire = sceneToJson(saved)
+  expect(wire.formatVersion).toBe(3)
+  const reopened = readSceneProjectFile(encode(wire))
+  expect(reopened.formatVersion).toBe(3)
+  expect(reopened.versions).toEqual(saved.versions)
+})
+
+test('o arquivo do Inventor reabre com o plano e os créditos e mantém os dados na cópia', () => {
+  const source = patchSceneInventorWork(makeSceneGlbFixture(1, 1, 2, 2), {
+    credits: [{ id: 'c1', kind: 'mim', text: 'Desenhei as peças.' }],
+    plan: [
+      {
+        id: 'p1',
+        name: 'Montar as asas',
+        state: 'feito',
+        dependsOn: null,
+        check: 'Simétricas',
+        estimate: 2,
+        took: 1,
+      },
+    ],
+  })
+  const wire = sceneToJson(source)
+  expect(wire.formatVersion).toBe(4)
+  const reopened = readSceneProjectFile(encode(wire))
+  expect(reopened.plan?.[0]?.name).toBe('Montar as asas')
+  expect(reopened.credits?.[0]?.text).toBe('Desenhei as peças.')
+  const copy = copySceneProject(reopened, 'Outra nave')
+  expect(copy.id).not.toBe(source.id)
+  expect(copy.plan).toEqual(source.plan)
+  expect(copy.credits).toEqual(source.credits)
+})
+
 test('native file refuses damaged/future/legacy/non-UTF8 content, unknown fields, shared memory and oversized input without repair', () => {
   const source = sceneToJson(makeSceneGlbFixture(1, 1, 2, 2))
-  for (const version of [1, 3, 999]) {
+  for (const version of [1, MOLDA_MAX_READ_VERSION + 1, 999]) {
     expect(() => readSceneProjectFile(encode({ ...source, formatVersion: version }))).toThrow(
       expect.objectContaining({ reason: 'version' }),
     )

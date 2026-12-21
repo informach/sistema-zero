@@ -9,6 +9,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from 'react'
 import { cn } from '../../lib/cn'
 import { isFocusRoutePath } from '../../lib/focus-route'
@@ -39,6 +40,11 @@ interface LessonChromeContextValue {
   toggleOutline: () => void
   /** Um editor aberto toma toda a largura; a galeria preserva a escolha do menu. */
   setWorkspaceActive: (active: boolean) => void
+  /**
+   * A galeria de uma ferramenta na Faísca (18/12/2026, galeria do Estúdio da Faísca): o menu da
+   * faixa fica (e o tablet em pé mantém a barra de baixo), como no Criar; só o jogo aberto recolhe.
+   */
+  galleryNav: boolean
 }
 
 const INERT: LessonChromeContextValue = {
@@ -51,6 +57,24 @@ const INERT: LessonChromeContextValue = {
   toggleNav: () => {},
   toggleOutline: () => {},
   setWorkspaceActive: () => {},
+  galleryNav: false,
+}
+
+/**
+ * A faixa visual que o menu da plataforma marca na raiz (`data-sz-faixa-plataforma`, o
+ * `FaixaNaRaiz` do Kids). No servidor e no primeiro quadro não há faixa: o menu da galeria segue
+ * recolhido até o menu marcar a raiz (sem erro de hidratação).
+ */
+function assinarFaixaDaRaiz(avisar: () => void): () => void {
+  const observador = new MutationObserver(avisar)
+  observador.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-sz-faixa-plataforma'],
+  })
+  return () => observador.disconnect()
+}
+function faixaDaRaiz(): string | null {
+  return document.documentElement.dataset.szFaixaPlataforma ?? null
 }
 
 /**
@@ -117,8 +141,13 @@ export function FocusModeProvider({
   const workspaceActive =
     inCreationTool &&
     (studioProOpen || (workspace?.path === pathname && workspace.viewerId === viewerId))
+  // Na Faísca a galeria da ferramenta fica com o menu (só o jogo aberto recolhe).
+  const faixa = useSyncExternalStore(assinarFaixaDaRaiz, faixaDaRaiz, () => null)
+  const galleryNav = faixa === 'faisca' && inCreationTool && !workspaceActive
   const navHidden =
-    onFocus && (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
+    onFocus &&
+    !galleryNav &&
+    (workspaceActive || !(focusChrome?.path === pathname && focusChrome.navOpen))
   const outlineHidden = onLesson
     ? !(focusChrome?.path === pathname && focusChrome.outlineOpen)
     : false
@@ -164,7 +193,7 @@ export function FocusModeProvider({
   )
 
   const value = useMemo<LessonChromeContextValue>(() => {
-    const navAvailable = onFocus && isTablet && !workspaceActive
+    const navAvailable = onFocus && isTablet && !workspaceActive && !galleryNav
     // A lista de aulas é EXCLUSIVA da aula: nos apps embarcados ela nem existe.
     const outlineAvailable = onLesson
     return {
@@ -179,8 +208,10 @@ export function FocusModeProvider({
       toggleNav,
       toggleOutline,
       setWorkspaceActive,
+      galleryNav,
     }
   }, [
+    galleryNav,
     isTablet,
     onFocus,
     onLesson,

@@ -5,7 +5,7 @@ import {
 } from '../../../projects/projectFromIR'
 import { isCenaScene } from '../ir'
 import { CENA_STARTER_ACTOR } from '../stageGrid'
-import { cenaVivaStarterIR } from '../starter'
+import { cenaVivaStarterAssets, cenaVivaStarterIR } from '../starter'
 import { cenaVivaRuntimeVariant } from '../variant'
 
 describe('a nova criação da Cena Viva (C7b-a)', () => {
@@ -13,8 +13,13 @@ describe('a nova criação da Cena Viva (C7b-a)', () => {
     ['2d', ''],
     ['3d', '3d'],
   ] as const)
-    test(`o palco ${palco} nasce nos dados do projeto, com o gato escolhido`, () => {
-      const project = buildProjectFromIR('Meu projeto 1', cenaVivaStarterIR(palco))
+    test(`o palco ${palco} nasce nos dados do projeto, com o Zappy escolhido`, () => {
+      const project = buildProjectFromIR('Meu projeto 1', cenaVivaStarterIR(palco), {
+        assets: cenaVivaStarterAssets(palco),
+      })
+      // O Zappy é um material do projeto (a folha 2D ou o modelo 3D), citado pelo nome.
+      expect((project.assets ?? []).map((asset) => asset.name)).toEqual([CENA_STARTER_ACTOR])
+      expect(CENA_STARTER_ACTOR).toBe('zappy')
       expect(project.mode).toBe('blocks')
       expect(project.installedExtensions.map((extension) => extension.id)).toEqual(['cena-viva'])
       // O palco mora no serializador da extensão, fora dos blocos (nenhum chapéu ainda).

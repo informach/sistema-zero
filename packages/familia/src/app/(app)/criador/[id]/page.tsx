@@ -45,7 +45,7 @@ export default async function AdultPublicProfile({
     return (
       <>
         <ProfileBand back={back}>
-          <h1 className="sz-h1-sm text-white">Perfil de criador</h1>
+          <h1 className="sz-h1-sm">Perfil de criador</h1>
         </ProfileBand>
         <PageBody>
           <div role="status" className="sz-card flex flex-col items-start gap-3 p-7">
@@ -97,7 +97,7 @@ export default async function AdultPublicProfile({
           )}
           <div className="flex min-w-0 flex-col gap-2">
             <span className="sz-kicker text-(--topo-texto)">PERFIL DE CRIADOR</span>
-            <h1 className="sz-h1 break-words text-white">{name}</h1>
+            <h1 className="sz-h1 break-words">{name}</h1>
           </div>
         </div>
         <dl className="m-0 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -107,7 +107,7 @@ export default async function AdultPublicProfile({
               className="flex flex-col gap-1 rounded-2xl bg-(--topo-borda) px-4 py-4 md:px-5"
             >
               <dt className="text-xs">{stat.label}</dt>
-              <dd className="m-0 font-extrabold text-[1.2rem] text-white leading-tight md:text-[1.5rem] [font-family:var(--font-display)]">
+              <dd className="m-0 font-extrabold text-[1.2rem] text-foreground leading-tight md:text-[1.5rem] [font-family:var(--font-display)]">
                 {stat.value}
               </dd>
             </div>

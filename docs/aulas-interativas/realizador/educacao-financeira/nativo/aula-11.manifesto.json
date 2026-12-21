@@ -9,23 +9,142 @@
       "plannedVideo": "Título: Quem recebe o empréstimo?\n\nDistinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p01"
     },
     {
-      "key": "ponte-1",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
-      }
-    },
-    {
       "key": "video-2",
       "plannedVideo": "Título: Proteção tem cobertura e limite\n\nReconhecer o papel e os limites de garantias sem concluir risco zero.\n\nVídeo ainda não gravado. Fala integral: olitef-realizador-fundamentos-a11-p02"
     },
     {
-      "key": "ponte-2",
+      "key": "faca-voce",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Você pode rever a explicação. A prática continua nas atividades deste percurso."
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Teste uma previsão, confira o quadro e calcule o efeito de uma mudança. Consulte o exemplo e a calculadora quando quiser. Use apenas os dados do caso.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Associe cada título ao seu emissor.",
+                "hints": [
+                  "O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "Some R$ 120 à posição de R$ 300 sem alterar o total.",
+                  "Distinga título de dívida de participação societária."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "depois": "Qual afirmação descreve a posição na empresa?",
+                  "apoio": "Se dois títulos de um banco somam R$ 300 numa carteira de R$ 600, a exposição ao banco é de 50%, mesmo que os títulos tenham sido comprados em canais diferentes.",
+                  "titulo": "A mesma corretora",
+                  "consulta": "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["RDC", "Debênture", "CDB"],
+                    "alvos": ["Banco", "Cooperativa", "Empresa"]
+                  },
+                  "respostas": [
+                    "Comprar a debênture dá direito a voto como acionista.",
+                    "A pessoa é credora da empresa e depende de sua capacidade de pagar.",
+                    "A corretora assume automaticamente a dívida."
+                  ],
+                  "leituras": [
+                    "Uma carteira fictícia tem R$ 500 em CDB, R$ 300 em RDC de cooperativa e R$ 200 em debêntures de uma empresa. A mesma plataforma distribui os três produtos. Destinos. Banco, Cooperativa, Empresa. Peças. RDC, Debênture, CDB.",
+                    "Opção 1. Comprar a debênture dá direito a voto como acionista. Opção 2. A pessoa é credora da empresa e depende de sua capacidade de pagar. Opção 3. A corretora assume automaticamente a dívida."
+                  ],
+                  "previsao": {
+                    "pergunta": "O banco responde por metade da carteira?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se R$ 120 do CDB forem realocados para o RDC, qual será a participação da cooperativa no total em %?",
+                    "unidade": "%",
+                    "modelo": "Participação em % = novo valor do RDC ÷ total da carteira × 100."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 21,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 1,
+                  "previsao": 0,
+                  "revisao": 4200,
+                  "variacao": "Confira a conta. Some R$ 120 à posição de R$ 300 sem alterar o total.",
+                  "ajuste": "Confira o quadro. O canal de compra pode ser o mesmo. Identifique quem deve pagar cada título.",
+                  "tente": "Distinga título de dívida de participação societária.",
+                  "explanation": "O CDB começa com R$ 500 dos R$ 1.000. Depois da troca, o RDC soma R$ 420, ou 42%. O emissor da debênture continua devendo conforme o contrato."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha uma peça e depois o destino. Para trocar duas peças, mova uma sobre a outra. Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Some por conglomerado e depois aplique cada limite.",
+                "hints": [
+                  "No grupo A, o CDB e o RDB compartilham o limite.",
+                  "Compare o máximo de 430 mil nos dois grupos com o teto restante. Subtraia do total de 470 mil.",
+                  "Verifique o histórico de pagamentos da garantia dentro da janela considerada."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "depois": "Que informação adicional mudou a cobertura?",
+                  "apoio": "Em um exemplo com limite de 100 por grupo, dois saldos de 70 e 50 no mesmo grupo somam 120. O excedente é 20. Confira ainda se existe teto global disponível.",
+                  "titulo": "Limites e histórico",
+                  "consulta": "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre.",
+                  "painel": {
+                    "tipo": "ligar",
+                    "itens": ["430 mil", "40 mil", "290 mil", "470 mil"],
+                    "alvos": [
+                      "Total no grupo A",
+                      "Dentro dos limites de A e B",
+                      "Excedente sem cobertura"
+                    ]
+                  },
+                  "respostas": [
+                    "A quantidade de contas abertas.",
+                    "O uso de uma segunda corretora.",
+                    "O teto global remanescente no período."
+                  ],
+                  "leituras": [
+                    "Em milhares de reais, uma pessoa tem CDB de 160 e RDB de 130 no grupo A, e CDB de 180 no B. Valores com juros, elegíveis ao FGC. Use limite de 250 por grupo e teto global livre. Destinos. Total no grupo A, Dentro dos limites de A e B, Excedente sem cobertura. Peças. 430 mil, 40 mil, 290 mil, 470 mil.",
+                    "Opção 1. A quantidade de contas abertas. Opção 2. O uso de uma segunda corretora. Opção 3. O teto global remanescente no período."
+                  ],
+                  "previsao": {
+                    "pergunta": "O limite por grupo cobre os 470 mil?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "pergunta": "Se restarem só 300 mil de teto global para esses pagamentos, quanto ficará sem cobertura, em milhares de reais?",
+                    "unidade": "mil R$",
+                    "modelo": "Excedente = total elegível − menor valor entre teto restante e soma dos limites aplicáveis."
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_ct_financas",
+                  "cena": 22,
+                  "inicio": [[2, 0, 1]],
+                  "fim": 2,
+                  "previsao": 1,
+                  "revisao": 17000,
+                  "variacao": "Confira a conta. Compare o máximo de 430 mil nos dois grupos com o teto restante. Subtraia do total de 470 mil.",
+                  "ajuste": "Confira o quadro. No grupo A, o CDB e o RDB compartilham o limite.",
+                  "tente": "Verifique o histórico de pagamentos da garantia dentro da janela considerada.",
+                  "explanation": "A soma inicial dos limites aplicáveis é de R$ 430 mil e sobram R$ 40 mil. Com apenas R$ 300 mil de teto restante, R$ 170 mil ficam de fora. As regras do FGCoop são próprias."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -35,7 +154,7 @@
       "title": "Quem recebe o empréstimo?",
       "objective": "Distinguir títulos de bancos, cooperativas e empresas e separar dívida de participação societária.",
       "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "blockKeys": ["video-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -49,7 +168,7 @@
       "title": "Proteção tem cobertura e limite",
       "objective": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
+      "blockKeys": ["video-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
@@ -57,6 +176,21 @@
         "version": 1,
         "blockIds": ["video-2"]
       }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Identificar a obrigação do emissor e calcular a parcela que excede os limites da cobertura.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["ponte-1", "ponte-2", "faca-voce-explorar", "faca-voce-aplicar"]
 }

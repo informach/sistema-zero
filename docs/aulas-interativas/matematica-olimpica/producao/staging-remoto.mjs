@@ -57,6 +57,33 @@ export async function runUsingAdmin(p, call) {
   return perform(p, call)
 }
 
+// O Members materializa defaultLessonSection até para uma aula sem blocos.
+// Só a seção inicial intacta pode dar lugar ao manifesto de encerramento.
+function isEmptyInitialSection(lessonId, draft, preview) {
+  const { blocks, sections, title } = draft.document
+  return (
+    !blocks.length &&
+    preview.removedSections.length === 1 &&
+    preview.removedSections[0].id === lessonId &&
+    Bun.deepEquals(
+      sections,
+      [
+        {
+          id: lessonId,
+          title,
+          objective: '',
+          intent: 'application',
+          blockIds: [],
+          externalTool: null,
+          workspaceBlockId: null,
+          pendingMedia: [],
+        },
+      ],
+      true,
+    )
+  )
+}
+
 async function perform(p, call) {
   const uuid = () => crypto.randomUUID()
   if (p.action === 'native-audit') {
@@ -75,7 +102,11 @@ async function perform(p, call) {
   }
   const ownCourse = async (id) => {
     const c = await call('/courses/' + id)
-    if (!p.ownedCourseSlugs.includes(c.slug) || (p.action !== 'audit' && c.status !== 'draft'))
+    const final = p.action === 'final-lessons' && c.status === 'published'
+    if (
+      !p.ownedCourseSlugs.includes(c.slug) ||
+      (!final && p.action !== 'audit' && c.status !== 'draft')
+    )
       throw Error('Curso fora do escopo ou publicado')
     return c
   }
@@ -150,10 +181,44 @@ async function perform(p, call) {
       status: 'draft',
     }
   }
-  if (p.action === 'lessons') {
+  if (p.action === 'lessons' || p.action === 'final-lessons') {
     const tree = await ownCourse(p.courseId)
     const module = tree.modules.find((m) => m.id === p.moduleId)
     if (!module) throw Error('Módulo não pertence ao curso')
+    const final = p.action === 'final-lessons'
+    if (final) {
+      const d = p.documents?.[0]
+      const [intro, quiz] = d?.blocks ?? []
+      const section = d?.sections?.[0]
+      if (
+        ![
+          'apoiar-a-preparacao-matematica',
+          'ensinar-matematica-olimpica',
+          'educacao-financeira-realizador-responsaveis',
+          'educacao-financeira-realizador-educadores',
+        ].includes(tree.slug) ||
+        tree.modules.at(-1)?.id !== module.id ||
+        p.documents?.length !== 1 ||
+        d?.courseSlug !== tree.slug ||
+        d.lessonSlug !== tree.slug + '-simulado-final' ||
+        d.retireBlockKeys?.length ||
+        d.blocks?.length !== 2 ||
+        intro?.key !== 'orientacao' ||
+        intro.content?.kind !== 'rich_text' ||
+        quiz?.key !== 'simulado-final' ||
+        quiz.content?.kind !== 'quiz' ||
+        quiz.content.passingScore !== 70 ||
+        quiz.content.questions?.length !== 10 ||
+        d.sections?.length !== 1 ||
+        section?.pendingMedia?.length ||
+        section?.blockKeys?.join(',') !== 'orientacao,simulado-final' ||
+        section?.completion?.blockIds?.join(',') !== quiz.key
+      )
+        throw Error('Simulado fora do escopo do encerramento')
+      const previous = tree.modules.flatMap((m) => m.lessons).filter((l) => l.slug === d.lessonSlug)
+      if (previous.length && (previous.length !== 1 || previous[0] !== module.lessons.at(-1)))
+        throw Error('O simulado existente não é a última aula')
+    }
     const results = []
     for (const document of p.documents) {
       if (document.courseSlug !== tree.slug) throw Error('Manifesto de outro curso')
@@ -172,6 +237,20 @@ async function perform(p, call) {
         document,
         mode: 'preserve',
       })
+      if (
+        final &&
+        (draft.canUndoRestore ||
+          preview.fingerprint !== draft.revision ||
+          (preview.removedSections.length && !isEmptyInitialSection(lesson.id, draft, preview)) ||
+          preview.removedExamples.length ||
+          draft.document.attachments.length ||
+          draft.document.plannedVideos.length ||
+          preview.blocks.some((b) => !['preserve', 'create'].includes(b.action)) ||
+          (draft.document.blocks.length &&
+            (preview.blocks.some((b) => b.action !== 'preserve') ||
+              !Bun.deepEquals(preview.sections, draft.document.sections, true))))
+      )
+        throw Error('Rascunho do simulado divergente')
       await call('/lessons/' + lesson.id + '/import-learning', 'POST', {
         document,
         mode: 'preserve',

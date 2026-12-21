@@ -3,6 +3,7 @@ import { AGE_BANDS } from '../age-bands'
 import { creatorGalleryLook } from './band-visual'
 import {
   CreatorPedagogicalPresentationSchema,
+  creatorBandArquitetoMais,
   creatorBandDeProjeto,
   creatorBandIsConstrutor,
   creatorBandIsInventor,
@@ -39,6 +40,19 @@ describe('apresentação pedagógica das quatro ferramentas', () => {
     expect(after.supports.largeControls).toBe(true)
     expect(after.supports.reducedMotion).toBe(true)
     expect(Object.isFrozen(after.supports)).toBe(true)
+  })
+  test('Realizador começa com as oficinas completas e conserva o Pensa redesenhado', () => {
+    for (const tool of PEDAGOGICAL_CREATOR_TOOLS) {
+      expect(creatorPedagogicalPresentation(tool, 'realizador').detail).toBe(
+        tool === 'pensa' ? 'initial' : 'expanded',
+      )
+      expect(creatorPedagogicalPresentation(tool, 'realizador', {}, 'initial').detail).toBe(
+        'initial',
+      )
+      for (const band of AGE_BANDS.filter((entry) => entry !== 'realizador')) {
+        expect(creatorPedagogicalPresentation(tool, band).detail).toBe('initial')
+      }
+    }
   })
   for (const tool of PEDAGOGICAL_CREATOR_TOOLS) {
     for (const band of AGE_BANDS) {
@@ -86,6 +100,15 @@ test('o Inventor tem a pergunta própria e recebe o jeito de projeto do Construt
   expect(creatorBandDeProjeto('explorador')).toBe(false)
   expect(creatorBandDeProjeto('arquiteto')).toBe(false)
   expect(creatorBandDeProjeto(undefined)).toBe(false)
+})
+
+test('Arquiteto, Visionário e Realizador ganham a janela "Trazer materiais"', () => {
+  expect(creatorBandArquitetoMais('arquiteto')).toBe(true)
+  expect(creatorBandArquitetoMais('visionario')).toBe(true)
+  expect(creatorBandArquitetoMais('realizador')).toBe(true)
+  expect(creatorBandArquitetoMais('inventor')).toBe(false)
+  expect(creatorBandArquitetoMais(null)).toBe(false)
+  expect(creatorBandArquitetoMais(undefined)).toBe(false)
 })
 
 test('a tela inicial das ferramentas tem apresentação própria até o Construtor', () => {

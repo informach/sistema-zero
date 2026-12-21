@@ -20,6 +20,26 @@ export type StudioLocale = Locale
 
 export type StudioTaskSession = import('@sistemazero/ui/pensa-mission-session').PensaMissionSession
 
+/**
+ * A ideia do Pensa Faísca aberta no Estúdio (15/12/2026): a faixa "Minha ideia" ao lado dos
+ * blocos, no lugar da missão. Só aparece com o projeto `projectId` aberto.
+ */
+export interface StudioPensaIdea {
+  /**
+   * `null`: a leitura do quadro falhou (rede, servidor). A faixa não some calada: mostra "Sua ideia
+   * não veio agora" com "Tentar de novo" (`retry`). Canvas "Estados da Faísca, parte 2".
+   */
+  story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory | null
+  /** Relê o quadro depois da falha. */
+  retry?: () => void
+  /** O projeto da ideia (`ideia-<32 hex>`). */
+  projectId: string
+  /** Aguarda a fila do projeto antes de deixar o editor. */
+  sync?: () => Promise<void>
+  /** "Voltar ao meu plano". */
+  onBack?: () => void
+}
+
 /** Acesso imperativo à instância (prop `ref` do Studio — React 19). */
 export interface StudioHandle {
   /** Snapshot atual do projeto (síncrono). */
@@ -225,7 +245,7 @@ export interface StudioCommonProps {
    * antes de saber o id (o desenho de um jogo de exemplo): o host só a leva ao Pinta, em vez
    * de abrir outra (o Safari do iPad bloqueia `window.open` depois de um `await`).
    */
-  onEditDrawing?: (drawingId: string, tab?: Window | null) => void
+  onEditDrawing?: (drawingId: string, tab?: Window | null, pose?: boolean) => void
   /**
    * Callback OPCIONAL "editar esta criação no Molda": quando presente, os modelos,
    * céus e texturas trazidos do Molda ganham o botão "Editar" na janela dos materiais.
@@ -350,6 +370,8 @@ export type StudioCoreProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Interno: somente StudioEditor encaminha este contrato. */
     taskSession?: StudioTaskSession
+    /** Interno: somente StudioEditor encaminha este contrato. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**
@@ -363,6 +385,8 @@ export type StudioEditorProps = StudioCommonProps &
     tutor?: StudioTutorConfig
     /** Cartão de Criação restaurado pelo host via `?missao=`. */
     taskSession?: StudioTaskSession
+    /** A ideia do Pensa Faísca (`?ideia=`): a faixa "Minha ideia". A missão tem prioridade. */
+    pensaIdea?: StudioPensaIdea
   }
 
 /**

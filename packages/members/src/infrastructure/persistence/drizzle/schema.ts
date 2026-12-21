@@ -209,6 +209,22 @@ import {
   type PedidoMuralEstado,
 } from '@sistemazero/core/mural/pedidos'
 import type { Palette } from '@sistemazero/core/palette'
+import { PINTA_PAPER_SIZES, type PintaPaperSize } from '@sistemazero/core/parent-controls'
+import {
+  GUARDIAN_CREATION_DROP_FILE_NAME_MAX,
+  GUARDIAN_CREATION_DROP_MAX_BYTES,
+  GUARDIAN_CREATION_TOOLS,
+  type GuardianCreationTool,
+} from '@sistemazero/core/parent-controls/guardian-creations'
+import {
+  STUDIO_GAME_MARK_KINDS,
+  STUDIO_GAME_MARK_NAME_MAX,
+  STUDIO_GAME_MARK_RESOLUTIONS,
+  STUDIO_GAME_MARK_TOOLS,
+  type StudioGameMarkKind,
+  type StudioGameMarkResolution,
+  type StudioGameMarkTool,
+} from '@sistemazero/core/parent-controls/guardian-studio-games'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
 import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '@sistemazero/core/socioemotional'
@@ -324,6 +340,13 @@ export const pensaBoards = members.table(
      * sem texto nem imagem), gerada ao salvar para as listas. Nula no quadro salvo antes dela.
      */
     thumb: text('thumb'),
+    /**
+     * Pensa Faísca (15/12/2026): o resumo do quadro de cinco lugares (`pensaFaiscaSummary`: os
+     * lugares preenchidos e os ids da figura pronta do Quem e do cenário do Onde, nunca texto),
+     * gerado ao salvar para a capa e os selos da galeria. Nulo fora da Faísca e no quadro salvo
+     * antes dela.
+     */
+    faisca: jsonb('faisca').$type<import('@sistemazero/core/pensa').PensaFaiscaSummary>(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
@@ -468,6 +491,11 @@ export const parentControls = members.table(
     multiplayerParticipate: boolean('multiplayer_participate').notNull().default(false),
     /** Multiplayer (Etapa 5.2): abrir salas com os próprios jogos. Desligada por padrão. */
     multiplayerHost: boolean('multiplayer_host').notNull().default(false),
+    /**
+     * Criações na área do responsável (16/12/2026): o tamanho da folha nova do Pinta da criança
+     * (`pequena|media|grande`, `PINTA_PAPER_SIZES` do core). A média é a folha de sempre.
+     */
+    pintaPaperSize: text('pinta_paper_size').$type<PintaPaperSize>().notNull().default('media'),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -477,6 +505,10 @@ export const parentControls = members.table(
     check(
       'parent_controls_daily_limit_check',
       sql`${table.dailyLimitMinutes} is null or (${table.dailyLimitMinutes} between 15 and 720 and ${table.dailyLimitMinutes} % 15 = 0)`,
+    ),
+    check(
+      'parent_controls_pinta_paper_size_check',
+      sql`${table.pintaPaperSize} in (${sqlList(PINTA_PAPER_SIZES)})`,
     ),
   ],
 )
@@ -616,6 +648,11 @@ export const courses = members.table(
     subtitle: text('subtitle'),
     description: text('description'),
     coverImageUrl: text('cover_image_url'),
+    // Quem apresenta o curso (16/12/2026, Mesa da família, lote 4): o nome das capas ("com Helena")
+    // e a foto do cabeçalho do curso na área da família. Anuláveis, sem default. Régua no core
+    // (`course/presenter`); a foto segue a da capa (URL http(s)). Não viajam na sincronização.
+    presenterName: varchar('presenter_name', { length: 80 }),
+    presenterPhotoUrl: text('presenter_photo_url'),
     status: courseStatusEnum('status').notNull().default('draft'),
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     // Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`
@@ -667,6 +704,10 @@ export const courses = members.table(
     supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
       onDelete: 'set null',
     }),
+    // Primeira ida ao ar (14/12/2026): gravada quando o curso passa a `published` pela primeira
+    // vez e nunca mais trocada (republicar não muda). Nula = nunca publicado. É a ordem dos
+    // "Últimos lançamentos" do Início Kids. Os antigos receberam o `created_at` no backfill.
+    publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
@@ -1832,6 +1873,55 @@ export const learningSavedCourses = members.table(
       'learning_saved_courses_subject_ck',
       sql`${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.subjectId}=${t.creatorAccountSnapshotId})`,
     ),
+  ],
+)
+
+/**
+ * O próximo passo do adulto num curso (redesenho do Família pelo perfil Realizador, 12/12/2026):
+ * a frase curta que a própria conta anota ao parar a aula ou no fim dela, para retomar depois de
+ * uma pausa. Só a conta adulta, uma linha por curso; anotar de novo troca a frase. Privada.
+ */
+export const adultCourseNextSteps = members.table(
+  'adult_course_next_steps',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id'),
+    text: varchar('text', { length: 280 }).notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId] }),
+    check('adult_course_next_steps_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
+  ],
+)
+
+/**
+ * A ideia para casa do adulto num curso (Mesa da família, lote 4, 16/12/2026, migration 0335):
+ * "Leve uma ideia para casa" da aula, uma por curso (a prancha mostra uma; guardar de novo troca
+ * e volta a "por fazer"), com `done_at` para "Marcar como feita". Tabela própria e nova: a
+ * `adult_course_next_steps` (o "onde parei") fica como está, sem troca de chave nem índice novo
+ * em tabela ativa. Só a conta adulta. Privada.
+ */
+export const adultCourseHomeIdeas = members.table(
+  'adult_course_home_ideas',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id'),
+    text: varchar('text', { length: 280 }).notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    doneAt: timestamp('done_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId] }),
+    check('adult_course_home_ideas_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
   ],
 )
 
@@ -7421,7 +7511,7 @@ export const activityAttempts = members.table(
     /**
      * Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). E5 (Sistema Zero
      * Escola): o aluno da escola entra pelo crachá, sem conta nem família, então os dois ficam
-     * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
+     * nulos só na origem `institution_assignment`. A equipe estuda com conta, sem usar família.
      */
     creatorAccountId: uuid('creator_account_id'),
     institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
@@ -7478,11 +7568,17 @@ export const activityAttempts = members.table(
     ),
     check(
       'activity_attempts_origin_check',
-      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment', 'team_study') and ${t.origin} ->> 'kind' = ${t.originKind}`,
     ),
     check(
       'activity_attempts_owner_check',
-      sql`(${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))) is true`,
+      sql`(
+        ${t.originKind} = 'institution_assignment'
+        or (${t.originKind} = 'team_study' and ${t.creatorAccountId} is not null
+          and ${t.familyId} is null and ${t.sharedSessionId} is null
+          and ${t.origin}->>'profileId' = ${t.profileId}::text)
+        or (${t.originKind} in ('family_library', 'workshop') and ${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))
+      ) is true`,
     ),
     check(
       'activity_attempts_closed_check',
@@ -8812,9 +8908,11 @@ export const muralRequests = members.table(
       'mural_requests_cover_check',
       sql`${t.cover} is null or (${t.cover} like 'data:image/%' and char_length(${t.cover}) <= ${sql.raw(String(PEDIDO_MURAL_CAPA_MAX))})`,
     ),
+    // O recado do adulto (nome de antes: `refusal_note`) vale na recusa e, desde a 0334 (16/12/2026),
+    // também na aprovação; continua quando o pedido aprovado vira `publicado`. Nunca no pendente.
     check(
       'mural_requests_refusal_check',
-      sql`(${t.refusalNote} is null or (${t.status} = 'recusado' and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
+      sql`(${t.refusalNote} is null or (${t.status} in ('aprovado', 'recusado', 'publicado') and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
     ),
     check(
       'mural_requests_decision_check',
@@ -8852,5 +8950,266 @@ export const creationExports = members.table(
   ],
 )
 
+/**
+ * "Trazer arquivo para a criança" (Criações na área do responsável, 16/12/2026): o responsável manda
+ * um arquivo do Pinta ou do Molda para a criança sem gravar nas criações dela. O BFF do Família
+ * guarda o arquivo no bucket privado, na pasta do perfil
+ * (`creations/<perfil>/envios-do-responsavel/<ferramenta>/<id>`), e esta linha registra o envio
+ * (`pending`). A criança, ao abrir a ferramenta, recebe os pendentes; o host importa pelo importador
+ * da própria ferramenta (gravando como dona) e confirma (`imported`). O responsável pode cancelar
+ * (`canceled`). O BFF apaga o arquivo ao confirmar ou cancelar. Até
+ * `GUARDIAN_CREATION_DROPS_PENDING_MAX` pendentes por perfil. É dado da criança: sai na exclusão do
+ * perfil (o arquivo com a pasta `creations/<perfil>/`) e na purga da conta, e fica no perfil da
+ * escola na junção (o arquivo está na pasta dele) — `learner-removal-coverage.ts` e
+ * `members-merge-plan.ts`.
+ */
+export const guardianCreationDrops = members.table(
+  'guardian_creation_drops',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    tool: text('tool').$type<GuardianCreationTool>().notNull(),
+    objectKey: text('object_key').notNull(),
+    fileName: text('file_name').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    status: text('status').$type<'pending' | 'imported' | 'canceled'>().notNull(),
+    /** O responsável que enviou (a conta da sessão parental). */
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    importedAt: timestamp('imported_at', { withTimezone: true }),
+    canceledAt: timestamp('canceled_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('guardian_creation_drops_pending_idx').on(t.profileId, t.status, t.createdAt),
+    check(
+      'guardian_creation_drops_tool_check',
+      sql`${t.tool} in (${sqlList(GUARDIAN_CREATION_TOOLS)})`,
+    ),
+    check(
+      'guardian_creation_drops_status_check',
+      sql`${t.status} in ('pending', 'imported', 'canceled')`,
+    ),
+    check(
+      'guardian_creation_drops_object_check',
+      sql`${t.objectKey} = ('creations/' || ${t.profileId}::text || '/envios-do-responsavel/' || ${t.tool} || '/' || ${t.id}::text)`,
+    ),
+    check(
+      'guardian_creation_drops_file_name_check',
+      sql`char_length(${t.fileName}) between 1 and ${sql.raw(String(GUARDIAN_CREATION_DROP_FILE_NAME_MAX))}`,
+    ),
+    check(
+      'guardian_creation_drops_size_check',
+      sql`${t.sizeBytes} >= 1 and ((${t.tool} = 'pinta' and ${t.sizeBytes} <= ${sql.raw(String(GUARDIAN_CREATION_DROP_MAX_BYTES.pinta))}) or (${t.tool} = 'molda' and ${t.sizeBytes} <= ${sql.raw(String(GUARDIAN_CREATION_DROP_MAX_BYTES.molda))}))`,
+    ),
+    check(
+      'guardian_creation_drops_closed_check',
+      sql`(${t.status} = 'imported') = (${t.importedAt} is not null) and (${t.status} = 'canceled') = (${t.canceledAt} is not null)`,
+    ),
+  ],
+)
+
+/**
+ * As marcas dos jogos do Estúdio (galeria do Estúdio da Faísca, 18/12/2026). Decisões dela: o
+ * "Tirar daqui" da criança ESCONDE o jogo (`removed`, gravada pela criança na própria sessão); o
+ * responsável pode "Trazer de volta" por 30 dias (resolve com `restored`) e, depois, o aparelho da
+ * criança apaga de vez (`deleted`). O nome novo que o responsável escolhe (`rename`) espera a
+ * criança abrir o Estúdio, e o aparelho dela renomeia como dona (`applied`); um nome novo troca o
+ * que esperava (`replaced`) e o adulto pode desistir (`canceled`). Uma marca aberta por perfil,
+ * jogo e tipo. Só ids e o nome: nunca o projeto. É dado da criança: sai na exclusão do perfil e na
+ * purga, e fica no perfil da escola na junção (o jogo continua lá) — `learner-removal-coverage.ts`
+ * e `members-merge-plan.ts`.
+ */
+export const studioGameMarks = members.table(
+  'studio_game_marks',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    /**
+     * A ferramenta (19/12/2026): os jogos do Estúdio, os desenhos do Pinta, os modelos do Molda ou
+     * as ideias do Pensa.
+     */
+    tool: text('tool').$type<StudioGameMarkTool>().notNull().default('studio'),
+    itemId: text('item_id').notNull(),
+    kind: text('kind').$type<StudioGameMarkKind>().notNull(),
+    /** No `removed`, o nome do jogo quando saiu; no `rename`, o nome novo. */
+    name: text('name').notNull(),
+    /** Quem marcou: o perfil da criança (`removed`) ou a conta do responsável (`rename`). */
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    resolution: text('resolution').$type<StudioGameMarkResolution>(),
+  },
+  (t) => [
+    uniqueIndex('studio_game_marks_open_tool_uq')
+      .on(t.profileId, t.tool, t.itemId, t.kind)
+      .where(sql`${t.resolvedAt} is null`),
+    index('studio_game_marks_profile_idx').on(t.profileId, t.kind, t.resolvedAt),
+    check('studio_game_marks_kind_check', sql`${t.kind} in (${sqlList(STUDIO_GAME_MARK_KINDS)})`),
+    check('studio_game_marks_tool_check', sql`${t.tool} in (${sqlList(STUDIO_GAME_MARK_TOOLS)})`),
+    check('studio_game_marks_item_check', sql`${t.itemId} ~ '^[A-Za-z0-9_-]{1,64}$'`),
+    check(
+      'studio_game_marks_name_check',
+      sql`char_length(${t.name}) between 1 and 200 and (${t.kind} <> 'rename' or char_length(${t.name}) <= ${sql.raw(String(STUDIO_GAME_MARK_NAME_MAX))})`,
+    ),
+    check(
+      'studio_game_marks_resolution_check',
+      sql`(${t.resolvedAt} is null) = (${t.resolution} is null) and (${t.resolution} is null or (${t.resolution} in (${sqlList(STUDIO_GAME_MARK_RESOLUTIONS)}) and (${t.kind} = 'removed') = (${t.resolution} in ('restored', 'deleted'))))`,
+    ),
+  ],
+)
+
+/**
+ * A nota do responsável no item c da 2ª fase da OBMEP do Inventor (18/12/2026): o item explicado
+ * (escrevendo, desenhando ou falando) não se corrige sozinho; o responsável lê a resposta no
+ * relatório do Família e marca 10, 6, 2 ou 0. Uma nota por passo da tentativa, que dá para trocar
+ * (vale a última; `graded_by` é a conta do responsável que marcou, guardada só como autoria). A
+ * linha anda com a tentativa: sai na exclusão do perfil e na purga da conta, e vai com a tentativa
+ * na junção de perfis — `learner-removal-coverage.ts` e `members-merge-plan.ts`. O relatório do
+ * responsável lê a nota (`DrizzleActivityLearningRepository.assessmentReports`).
+ */
+export const activityAssessmentGrades = members.table(
+  'activity_assessment_grades',
+  {
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    stepId: uuid('step_id').notNull(),
+    /** A criança (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    points: smallint('points').notNull(),
+    /** O responsável que marcou (a conta da sessão parental). */
+    gradedBy: uuid('graded_by').notNull(),
+    gradedAt: timestamp('graded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_assessment_grades_pk',
+      columns: [t.attemptId, t.stepId],
+    }),
+    index('activity_assessment_grades_profile_idx').on(t.profileId),
+    check('activity_assessment_grades_points_check', sql`${t.points} in (0, 2, 6, 10)`),
+  ],
+)
+
+/**
+ * O plano da prova do Arquiteto (Simulado do Arquiteto, 18/12/2026): a estratégia (na ordem ou em
+ * duas voltas), a meta por trecho e se a criança escolheu mostrar o processo da prova (como
+ * conferiu, o que riscou, o que deixou para verificar) ao responsável. Um por tentativa; a criança
+ * muda a estratégia e a meta com a prova aberta, e o "mostrar" também depois de entregar. Sem a
+ * linha, o processo fica guardado (privado por padrão).
+ */
+export const activityAssessmentPlans = members.table(
+  'activity_assessment_plans',
+  {
+    attemptId: uuid('attempt_id')
+      .primaryKey()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    /** A criança (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    strategy: text('strategy').notNull(),
+    goalMinutes: smallint('goal_minutes').notNull(),
+    shareProcess: boolean('share_process').notNull().default(false),
+    /** Visionário (0341): o que o adulto vê (`done`, `scores`, `process`); null = não escolheu. */
+    shareLevel: text('share_level'),
+    /** Visionário (0341): o plano do dia, 1 ou 2 trechos; null = a prova toda. */
+    todaySections: smallint('today_sections'),
+    /** Realizador (0344), prova olímpica: a calculadora (`on`, `off`); null = ligada. */
+    calculator: text('calculator'),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('activity_assessment_plans_profile_idx').on(t.profileId),
+    check(
+      'activity_assessment_plans_calculator_check',
+      sql`${t.calculator} is null or ${t.calculator} in ('on', 'off')`,
+    ),
+    check(
+      'activity_assessment_plans_share_level_check',
+      sql`${t.shareLevel} is null or ${t.shareLevel} in ('done', 'scores', 'process')`,
+    ),
+    check(
+      'activity_assessment_plans_today_check',
+      sql`${t.todaySections} is null or ${t.todaySections} in (1, 2)`,
+    ),
+    check(
+      'activity_assessment_plans_strategy_check',
+      sql`${t.strategy} in ('order', 'two_passes')`,
+    ),
+    // 0 = sem meta (Realizador, 0344): o serviço só aceita nas provas do Realizador.
+    check('activity_assessment_plans_goal_check', sql`${t.goalMinutes} in (0, 30, 38, 45)`),
+  ],
+)
+
+/**
+ * O link do resumo do Realizador (Simulado do Realizador, 19/12/2026, migration 0344): a pessoa
+ * gera para quem acompanha (a escola, a turma da EJA, um mentor) com o nível (`scores`: os acertos
+ * e o que treinar; `process`: também como conferiu, a calculadora e a consulta). Vale 30 dias e
+ * pode ser desfeito antes. Guarda só o SHA-256 do token (o token aparece uma vez, ao criar).
+ */
+export const activityAssessmentShareLinks = members.table(
+  'activity_assessment_share_links',
+  {
+    id: uuid('id').primaryKey(),
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    /** A pessoa (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    tokenHash: varchar('token_hash', { length: 64 }).notNull(),
+    level: text('level').notNull(),
+    /** O primeiro nome que a pessoa usa no app, guardado ao gerar o link (o members não guarda
+     * nomes): o que quem acompanha lê. Null sem o nome. */
+    firstName: varchar('first_name', { length: 40 }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('activity_assessment_share_links_token_key').on(t.tokenHash),
+    index('activity_assessment_share_links_attempt_idx').on(t.attemptId),
+    index('activity_assessment_share_links_profile_idx').on(t.profileId),
+    check('activity_assessment_share_links_level_check', sql`${t.level} in ('scores', 'process')`),
+    check('activity_assessment_share_links_hash_check', sql`${t.tokenHash} ~ '^[0-9a-f]{64}$'`),
+    check('activity_assessment_share_links_expiry_check', sql`${t.expiresAt} > ${t.createdAt}`),
+  ],
+)
+
+/**
+ * A sondagem do Realizador (0344): o objetivo, o percurso sugerido e o escolhido. Nunca as
+ * respostas (a sondagem não é nota e não vai para ninguém). Um por perfil.
+ */
+export const realizadorPlacements = members.table(
+  'realizador_placements',
+  {
+    profileId: uuid('profile_id').primaryKey(),
+    objective: text('objective'),
+    suggested: text('suggested'),
+    chosen: text('chosen').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check(
+      'realizador_placements_objective_check',
+      sql`${t.objective} is null or ${t.objective} in ('base', 'dia', 'prova', 'interesse')`,
+    ),
+    check(
+      'realizador_placements_suggested_check',
+      sql`${t.suggested} is null or ${t.suggested} in ('base', 'intermediaria', 'olimpica')`,
+    ),
+    check(
+      'realizador_placements_chosen_check',
+      sql`${t.chosen} in ('base', 'intermediaria', 'olimpica')`,
+    ),
+  ],
+)
+
 export { creationProfileOrigins } from './creation-profile-origin.schema'
 export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'
+
+/** Um convite por família. A licença efetiva e suas alocações vivem no ledger de acesso. */
+export const familyTrials = members.table('family_trials', {
+  familyId: uuid('family_id').primaryKey(),
+  shownAt: timestamp('shown_at', { withTimezone: true }).notNull(),
+  startedAt: timestamp('started_at', { withTimezone: true }),
+  endsAt: timestamp('ends_at', { withTimezone: true }),
+})

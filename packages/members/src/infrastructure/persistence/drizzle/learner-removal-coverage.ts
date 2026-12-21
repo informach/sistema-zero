@@ -120,6 +120,20 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   lesson_learner_drawings: deleted,
   // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste, 11/12/2026).
   lesson_learner_investigations: deleted,
+  // Os arquivos que o responsável mandou para a criança (Criações, 16/12/2026): a linha sai aqui;
+  // o arquivo está em `creations/<perfil>/envios-do-responsavel/`, retirado com a pasta pelo
+  // apagamento das criações. `created_by` é a conta do responsável, guardada só como autoria.
+  guardian_creation_drops: deleted,
+  // A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026): sai com as tentativas da
+  // criança. `graded_by` é a conta do responsável, guardada só como autoria.
+  activity_assessment_grades: deleted,
+  // O plano da prova do Arquiteto (18/12/2026): sai com as tentativas da criança.
+  activity_assessment_plans: deleted,
+  activity_assessment_share_links: deleted,
+  realizador_placements: deleted,
+  // As marcas dos jogos do Estúdio (tirado e nome novo, 18/12/2026). `created_by` do nome novo é
+  // a conta do responsável, guardada só como autoria.
+  studio_game_marks: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth
@@ -242,6 +256,10 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   activity_demo_private_operations: notChild('conta do responsável'),
   activity_demo_private_objects: notChild('conta do responsável'),
   activity_guardian_demos: notChild('conta do responsável'),
+  // O próximo passo anotado pelo adulto no curso (redesenho do Família, 12/12/2026).
+  adult_course_next_steps: notChild('conta adulta'),
+  // A ideia para casa do adulto no curso (Mesa da família, lote 4, 16/12/2026).
+  adult_course_home_ideas: notChild('conta adulta'),
   account_deletion_fences: notChild('conta'),
   creation_cleanup_jobs: notChild('conta'),
   ai_usage_daily: notChild('conta'),

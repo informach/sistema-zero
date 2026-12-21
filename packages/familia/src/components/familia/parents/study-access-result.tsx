@@ -4,12 +4,6 @@ import { CheckCircle2, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { useKidsOrigin } from './kids-origin'
 
-/** Os botões dentro do cartão azul do código: o branco cheio e o de vidro, em pílula de 44px. */
-const INVERSE =
-  'bg-white text-(--acao-texto) inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-bold text-sm'
-const GLASS =
-  'bg-white/15 text-primary-foreground inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full px-5 font-bold text-sm disabled:opacity-60'
-
 /** Só uma origem http(s) de verdade vira endereço para mostrar e copiar. */
 function kidsAddress(origin: string | null): string {
   if (!origin) return ''
@@ -31,26 +25,21 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /**
- * O código para o aparelho da criança, com o endereço do Sistema Zero Kids deste ambiente (a
- * `KIDS_COMMUNITY_URL` do layout de "Minha família"): a criança digita o código no Kids, nunca no
- * Família, e staging e produção têm endereços diferentes. Sem a origem configurada, o endereço sai
- * da tela e o texto fala só do Kids.
+ * O código para o aparelho da criança (prancha CriancaAparelhos), com o endereço do Sistema Zero
+ * Kids deste ambiente (a `KIDS_COMMUNITY_URL` do layout de "Minha família"): a criança digita o
+ * código no Kids, nunca no Família, e staging e produção têm endereços diferentes. Sem a origem
+ * configurada, o endereço sai da tela e o texto fala só do Kids. Uma caixa por letra, no tom da
+ * criança (`--parte`); o campo escondido serve para copiar e para o leitor de tela.
  */
 export function AccessCodeResult({
   name,
   code,
   expired,
-  busy,
-  checkedWithoutEntry,
-  onCheck,
   onCopyFailed,
 }: {
   name: string
   code: string
   expired: boolean
-  busy: boolean
-  checkedWithoutEntry: boolean
-  onCheck: () => void
   onCopyFailed: () => void
 }) {
   const origin = kidsAddress(useKidsOrigin())
@@ -61,64 +50,80 @@ export function AccessCodeResult({
     if (await copyText(kind === 'code' ? code : origin)) setCopied(kind)
     else onCopyFailed()
   }
+  if (expired)
+    return (
+      <div role="status" className="flex flex-col items-center gap-2 py-2 text-center">
+        <span className="sz-tag sz-tag-erro">Esse código venceu</span>
+        <p>O código vencido não libera aparelhos. Gere outro código para {name}.</p>
+      </div>
+    )
   return (
-    <div
-      role="status"
-      className="bg-primary text-primary-foreground flex flex-col gap-4 rounded-2xl p-6"
-    >
-      <h3 className="text-primary-foreground/85 font-extrabold text-xs uppercase tracking-[0.12em]">
-        {expired ? 'Esse código venceu' : `Código para ${name}`}
-      </h3>
-      {!expired ? (
-        <>
+    <div role="status" className="flex flex-col items-center gap-3 py-2 text-center">
+      <p>
+        No aparelho de {name}, abra o Sistema Zero Kids{address ? ' neste endereço' : ''}, toque em{' '}
+        <strong>Eu sou criador(a)</strong> e digite este código:
+      </p>
+      <div
+        aria-hidden="true"
+        className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5"
+      >
+        {[...code].map((char, index) =>
+          char === '-' ? (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da letra.
+              key={`hifen-${index}`}
+              className="mx-0.5 font-black text-2xl"
+            >
+              –
+            </span>
+          ) : (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a identidade da letra.
+              key={`letra-${index}`}
+              className="grid h-14 w-10 place-items-center rounded-[12px] border-2 border-(--parte) bg-(--parte-suave) font-black text-[1.6rem] text-foreground sm:h-[4.4rem] sm:w-14 sm:text-[2.1rem]"
+            >
+              {char}
+            </span>
+          ),
+        )}
+      </div>
+      <input
+        aria-label="Código para copiar"
+        readOnly
+        value={code}
+        className="sr-only"
+        onFocus={(event) => event.target.select()}
+      />
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <span className="sz-tag sz-tag-atencao">Vale por 10 minutos e só uma vez</span>
+        <button
+          type="button"
+          className="sz-btn-quiet sz-btn-sm min-h-11 text-[0.85rem] gap-2"
+          onClick={() => void copy('code')}
+        >
+          <Copy aria-hidden="true" />
+          {copied === 'code' ? 'Copiado' : 'Copiar'}
+        </button>
+      </div>
+      {origin ? (
+        <div className="flex w-full flex-wrap items-center justify-center gap-2">
           <input
-            aria-label="Código para copiar"
+            aria-label="Endereço da plataforma"
             readOnly
-            value={code}
-            className="sz-display w-full min-w-0 bg-transparent text-[2.4rem] leading-none tracking-[0.18em] outline-none focus-visible:outline-2 focus-visible:outline-offset-4"
+            value={address}
+            className="min-h-11 w-full min-w-0 max-w-xs flex-1 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 text-center text-[0.9rem]"
             onFocus={(event) => event.target.select()}
           />
-          <button type="button" className={INVERSE} onClick={() => void copy('code')}>
-            <Copy className="size-4" aria-hidden="true" />
-            {copied === 'code' ? 'Copiado' : 'Copiar'}
+          <button
+            type="button"
+            className="sz-btn-quiet sz-btn-sm min-h-11 text-[0.85rem] gap-2"
+            onClick={() => void copy('address')}
+          >
+            <Copy aria-hidden="true" />
+            {copied === 'address' ? 'Endereço copiado' : 'Copiar endereço'}
           </button>
-          <p className="text-primary-foreground/85 text-sm">
-            No aparelho da criança, abra o Sistema Zero Kids{address ? ' neste endereço' : ''},
-            clique em <strong>Eu sou criador(a)</strong> e digite este código.
-          </p>
-          {origin ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <input
-                aria-label="Endereço da plataforma"
-                readOnly
-                value={address}
-                className="bg-white/15 text-primary-foreground min-h-11 w-full min-w-0 max-w-xs flex-1 rounded-full px-4 text-sm outline-none focus-visible:outline-2"
-                onFocus={(event) => event.target.select()}
-              />
-              <button type="button" className={GLASS} onClick={() => void copy('address')}>
-                <Copy className="size-4" aria-hidden="true" />
-                {copied === 'address' ? 'Endereço copiado' : 'Copiar endereço'}
-              </button>
-            </div>
-          ) : null}
-          <p className="text-primary-foreground/85 text-sm">
-            O código vale por 10 minutos e libera um único navegador. Depois de usar o código, o
-            acesso dura pelo prazo que você escolheu.
-          </p>
-          <button type="button" className={GLASS} disabled={busy} onClick={onCheck}>
-            Conferir se a criança já entrou
-          </button>
-          {checkedWithoutEntry ? (
-            <p className="text-primary-foreground/85 text-sm">
-              Ainda não. Quando a criança digitar o código, o aparelho aparece na lista acima.
-            </p>
-          ) : null}
-        </>
-      ) : (
-        <p className="text-primary-foreground/85 text-sm">
-          Gere outro código no formulário acima. O código vencido não libera novos aparelhos.
-        </p>
-      )}
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -126,10 +131,7 @@ export function AccessCodeResult({
 /** O painel percebeu a entrada da criança: o código sai da tela, porque já foi usado. */
 export function ChildJoinedNotice({ name, label }: { name: string; label: string }) {
   return (
-    <p
-      role="status"
-      className="flex items-start gap-2 rounded-2xl bg-(--sucesso-tint) p-4 text-sm font-bold"
-    >
+    <p role="status" className="sz-linha-ok flex items-start gap-2 px-4 py-3 font-bold">
       <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
       Pronto! {name} já entrou em {label}. O código foi usado e não vale mais.
     </p>

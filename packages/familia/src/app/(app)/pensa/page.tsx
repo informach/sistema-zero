@@ -1,5 +1,6 @@
 import { PensaClient } from '@sistemazero/member-shell/components/creator/pensa-client'
 import { ToolNotice } from '@/components/community/tool-notice'
+import { molduraDoEditor } from '@/lib/criar'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getAdultCreatorServices } from '@/server/creator-services'
@@ -22,6 +23,7 @@ export default async function AdultPensaPage({
   const services = await getAdultCreatorServices()
   return (
     <PensaClient
+      frame={molduraDoEditor('pensa')}
       key={state.session.id}
       audience="adult"
       band={state.tools.band}

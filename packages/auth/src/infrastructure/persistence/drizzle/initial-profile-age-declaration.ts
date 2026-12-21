@@ -5,7 +5,10 @@ import {
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
 import { buildAgeAssessment } from '../../../domain/assurance/age-assessment'
-import { AgeAssessmentConflictError } from '../../../domain/assurance/age-assessment.errors'
+import {
+  AgeAssessmentConflictError,
+  ProfileAgeNotCoveredError,
+} from '../../../domain/assurance/age-assessment.errors'
 import { requireDeclaredEducationPolicy } from '../../../domain/assurance/declared-education-policy'
 import { profileAgeBandAt } from '../../../domain/assurance/profile-age-band'
 import { readAssurancePolicyDocument } from './assurance-policy.repository'
@@ -37,6 +40,11 @@ export async function recordInitialProfileAgeDeclaration(
     await readAssurancePolicyDocument(tx, declaration.policyId),
     declaration,
   )
+  // A mesma faixa e política da ativação. A recusa reverte também o perfil e a guarda
+  // nesta transação, antes de iniciar a reserva de uma vaga.
+  const ageBand = profileAgeBandAt(input.birthDate, input.now)
+  if (ageBand && !policy.rules.allowedAgeBands.includes(ageBand))
+    throw new ProfileAgeNotCoveredError()
   const [existing] = await tx
     .select({ id: assuranceEvidence.id })
     .from(assuranceEvidence)
@@ -65,7 +73,7 @@ export async function recordInitialProfileAgeDeclaration(
     policyId: policy.id,
     methodRef: declaration.methodRef,
     outcome: 'declared' as const,
-    ageBand: profileAgeBandAt(input.birthDate, input.now),
+    ageBand,
     expiresAt: new Date(input.now.getTime() + policy.rules.maxValiditySeconds * 1000).toISOString(),
     reviewNote,
   }

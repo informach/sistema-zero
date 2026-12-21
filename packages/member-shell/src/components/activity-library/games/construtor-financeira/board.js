@@ -1,0 +1,2438 @@
+import {
+  advancedDemos,
+  advancedGames,
+  constructorDemos as basicDemos,
+  constructorGames as basicGames,
+  intermediateDemos,
+  intermediateGames,
+} from '@sistemazero/core/activity-games/construtor-financas'
+import {
+  inventorAdvancedGames,
+  inventorDemos,
+  inventorGames,
+  inventorIntermediateGames,
+} from '@sistemazero/core/activity-games/inventor-financas'
+import images from '../vila/art.json'
+import IC from '../vila/icons.json'
+import { arquitetoStyles, mountArquiteto } from './arquiteto'
+import { mountInvestigation } from './arquiteto-intermediario'
+import { advancedBoard, advancedModel, advancedStyles } from './avancado'
+import {
+  extraArt,
+  extraStyles,
+  intermediateBoard,
+  intermediateModel,
+  readData,
+} from './intermediario'
+import {
+  detail,
+  inventorArt,
+  inventorBoard,
+  inventorModel,
+  inventorSpeech,
+  inventorStyles,
+  miniLab,
+} from './inventor'
+import {
+  labModel,
+  labSnapshot,
+  labSpeech,
+  labStyles,
+  labView,
+  ledgerView,
+  mug,
+  pinCard,
+  resultOf,
+} from './inventor-avancado'
+import {
+  detailNotes,
+  drift,
+  flightOfTrade,
+  investigationLab,
+  investigationStyles,
+  timelineTable,
+  tradeAfter,
+} from './investigacoes'
+import { styles } from './styles'
+
+const ART = Object.fromEntries(
+  Object.entries({
+    ...images,
+    ...extraArt,
+    ...inventorArt,
+    mug,
+    backpack:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="45" y="7" width="30" height="31" rx="11" fill="none"/><rect x="9" y="62" width="102" height="39" rx="10" fill="#2399da"/><path d="M22 98V53C22 8 98 8 98 53V98Q98 111 86 111H34Q22 111 22 98Z" fill="#59bafe"/><path d="M32 55Q32 32 58 32" fill="none" stroke="#fff"/><rect x="32" y="65" width="56" height="36" rx="10" fill="#ffbc33"/><path d="M33 77H87M74 77V84"/><rect x="51" y="41" width="18" height="14" rx="3" fill="#fff"/></svg>',
+  }).map(([k, v]) => [
+    k,
+    v.startsWith('data:') ? v : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(v),
+  ]),
+)
+const escapeText = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const cash = (x) =>
+  x.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '')
+const M = (x) => 'R$ ' + x
+function model(n, r) {
+  const s = basicGames[n - 1].rounds[r],
+    v = { ...s.visual }
+  if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
+  return { ...s, visual: v, calc: (values) => calculate(n, s, v, values) }
+}
+function calculate(n, m, v, s) {
+  const [x, y, z] = s,
+    { a, b } = v
+  switch (m.kind) {
+    case 'pack': {
+      const sum = v.items.reduce((t, item, i) => t + (s[i] ? item[2] : 0), 0)
+      return n === 3
+        ? 'Na mochila · ' +
+            cash(sum) +
+            '   ' +
+            (sum <= 8 ? 'Sobra ' : 'Falta ') +
+            cash(Math.abs(8 - sum))
+        : 'Produção selecionada · ' + cash(sum)
+    }
+    case 'prices':
+      return (
+        'Antes · R$ 12     Agora · ' + cash(v.goods.reduce((a, t, i) => a + t[s[i] ? 3 : 2], 0))
+      )
+    case 'plans':
+      return y < 0
+        ? 'Pagamento até o dia ' + v.deadline
+        : v.rows[y][0] + ' · dia ' + v.rows[y][1] + '     Prazo · dia ' + v.deadline
+    case 'rate':
+      return x * 10 + '% da referência · cerca de ' + x + '%'
+    case 'race':
+      return 'Diferença · ' + cash(100 * 1.1 ** x - 100 - 10 * x)
+    case 'audit':
+      return s.filter(Boolean).length + ' de ' + (n === 22 ? 3 : 2) + ' escolhas'
+    case 'date':
+      return v.age
+        ? 'Tempo decorrido · ' + x + (x === 1 ? ' ano' : ' anos')
+        : 'Dia ' +
+            x +
+            ' · ' +
+            (x < 12 ? 'Ciclo em andamento' : x === 12 ? 'Crédito do mês' : 'Crédito já realizado')
+    case 'pay': {
+      const paid = x + 2 * y + 5 * z
+      return (
+        M(paid) +
+        ' no caixa · ' +
+        (v.p === paid
+          ? 'Preço exato'
+          : v.p > paid
+            ? 'Falta pagar ' + M(v.p - paid)
+            : 'Passou ' + M(paid - v.p))
+      )
+    }
+    case 'pix':
+      return M(a - x) + ' + ' + M(b + x) + ' = ' + M(a + b)
+    case 'ledger': {
+      const vals = v.arr.filter((_, i) => s[i]).map((t) => t[0])
+      if (!vals.length) return 'Nenhum recibo marcado'
+      if (n === 26 && v.arr.length < 4 && vals.every((x) => x < 0))
+        return (
+          'Saídas · ' + vals.map((x) => -x).join(' + ') + ' = ' + M(-vals.reduce((t, x) => t + x))
+        )
+      return (
+        vals.map((x, i) => (x < 0 ? '− ' + -x : (i ? '+ ' : '') + x)).join(' ') +
+        ' = ' +
+        M(vals.reduce((t, x) => t + x))
+      )
+    }
+    case 'shop':
+      return 'A · ' + M(v.cost(0, x)) + '     B · ' + M(v.cost(1, y))
+    case 'weeks':
+      return M(b) + ' + ' + x + ' × ' + M(v.d) + ' = ' + M(b + x * v.d)
+    case 'split':
+      return (
+        v.total +
+        ' − ' +
+        x +
+        ' − ' +
+        y +
+        ' = ' +
+        (v.total - x - y) +
+        (v.total - x - y === 1 ? ' livre' : ' livres')
+      )
+    case 'fraction': {
+      const sum = s.filter(Boolean).length * v.t
+      return (
+        'Marcado · ' +
+        M(sum) +
+        '   ' +
+        (v.up ? 'Novo preço · ' + M(a + sum) : 'Restante · ' + M(a - sum))
+      )
+    }
+    case 'growth':
+      return x < 0
+        ? 'Qual valor entra no cálculo?'
+        : v.tax + '% de ' + M(m.opts[x]) + ' = ' + cash((m.opts[x] * v.tax) / 100)
+    case 'bill':
+      return M(v.c) + ' + ' + x + ' × ' + M(b) + ' = ' + M(v.c + x * b)
+    case 'result':
+      return y === 0 ? 'Sem ganho nem perda' : (y > 0 ? 'Ganho de ' : 'Perda de ') + M(Math.abs(y))
+    case 'power':
+      return (
+        x +
+        ' × ' +
+        M(b) +
+        ' = ' +
+        M(x * b) +
+        ' · ' +
+        (a >= x * b ? 'Sobra ' + M(a - x * b) : 'Falta ' + M(x * b - a))
+      )
+    case 'time':
+      return x < 0
+        ? 'Pagamento até o dia ' + v.day
+        : 'Liberação no dia ' +
+            v.start[x] +
+            ' · ' +
+            (v.start[x] <= v.day ? 'A tempo' : 'Após o prazo')
+    default:
+      return ''
+  }
+}
+
+/** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
+export function mountFinance(element, host) {
+  const investigation =
+    host.tier === 'realizador-avancado' ||
+    host.tier === 'realizador-intermediario' ||
+    host.tier === 'visionario-avancado' ||
+    host.tier === 'visionario-intermediario' ||
+    host.tier === 'arquiteto-intermediario' ||
+    host.tier === 'arquiteto-avancado'
+  if (
+    host.tier === 'realizador' ||
+    host.tier === 'visionario' ||
+    host.tier === 'arquiteto' ||
+    investigation
+  ) {
+    const mount = investigation ? mountInvestigation : mountArquiteto
+    return mount(
+      element,
+      host,
+      { ...ART, juice: ART.mug },
+      styles +
+        extraStyles +
+        advancedStyles +
+        inventorStyles +
+        investigationStyles +
+        labStyles +
+        (investigation ? arquitetoStyles : ''),
+      escapeText,
+    )
+  }
+  const investigating = host.tier === 'inventor-intermediario'
+  const advancedInventor = host.tier === 'inventor-avancado'
+  const research = investigating || advancedInventor
+  const inventor = research || host.tier === 'inventor'
+  const advanced = inventor || host.tier === 'avancado'
+  const intermediate = advanced || host.tier === 'intermediario'
+  const games = advancedInventor
+    ? inventorAdvancedGames
+    : investigating
+      ? inventorIntermediateGames
+      : inventor
+        ? inventorGames
+        : advanced
+          ? advancedGames
+          : intermediate
+            ? intermediateGames
+            : basicGames
+  const demoLines = inventor
+    ? inventorDemos
+    : advanced
+      ? advancedDemos
+      : intermediate
+        ? intermediateDemos
+        : basicDemos
+  const DATA = games.map((g) => [g.title, g.img])
+  const scenes = games.map((g) => g.scenes)
+  const life = new AbortController()
+  const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
+  root.innerHTML =
+    '<style>' +
+    styles +
+    (intermediate ? extraStyles : '') +
+    (advanced ? advancedStyles : '') +
+    (inventor ? inventorStyles : '') +
+    (research ? investigationStyles : '') +
+    (advancedInventor ? labStyles : '') +
+    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const frame = root.getElementById('surface')
+  const field = host.screen === 'field'
+  if (field) frame.classList.add('field')
+  const book = structuredClone(host.progress)
+  const scrolls = [0, 0]
+  const listen = (target, event, handler) =>
+    target.addEventListener(event, handler, { signal: life.signal })
+  const notice = (t) => {
+    root.getElementById('notice').hidden = !t
+    root.getElementById('notice').textContent = t
+  }
+  let exploring = false
+  let busy = false,
+    dirty = false,
+    delay,
+    queue = Promise.resolve()
+  let marks = []
+  function makePlay() {
+    if (inventor)
+      return {
+        mechanic: 'fin_inventor',
+        ...(research && r === 1 && logbook().guess ? { guess: logbook().guess } : {}),
+        values: [...S],
+        proving: phase === 'why',
+        reason,
+        trials: logbook().trials.map((t) => t.slice()),
+      }
+
+    return {
+      mechanic: 'fin_construtor',
+      values: [...S],
+      ...(first ? { first: [...first] } : {}),
+      proving: phase === 'why',
+      reason,
+    }
+  }
+  function save() {
+    if (exploring || demo || phase === 'win') return
+    const play = makePlay()
+    book.draft[key()] = { play }
+    if (field) {
+      host.onChange(play)
+      return
+    }
+    dirty = true
+    clearTimeout(delay)
+    delay = setTimeout(
+      () => flush().catch(() => notice('Não foi possível salvar. Tente de novo antes de sair.')),
+      900,
+    )
+  }
+  async function flush() {
+    clearTimeout(delay)
+    if (!dirty) return queue
+    dirty = false
+    const i = r,
+      play = book.draft[key()].play
+    queue = queue
+      .catch(() => {})
+      .then(() => host.save(i, play))
+      .catch((e) => {
+        if (r === i) dirty = true
+        throw e
+      })
+    return queue
+  }
+  async function transact(fn) {
+    if (busy) return
+    busy = true
+    frame.inert = true
+    notice('')
+    try {
+      await fn()
+    } catch {
+      if (!life.signal.aborted)
+        notice('A conexão falhou. Sua montagem continua aqui. Tente novamente.')
+    } finally {
+      busy = false
+      frame.inert = false
+    }
+  }
+  function leave() {
+    if (field) return
+    if (demo) endDemo(false)
+    return transact(async () => {
+      await flush()
+      await host.exit()
+    })
+  }
+
+  const $ = (id) => root.getElementById(id),
+    ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
+    pic = (k, cl = '') =>
+      `<img alt="" draggable="false" class="pic ${cl}" src="${ART[advancedInventor && k === 'juice' ? 'mug' : k]}">`
+  const band = advancedInventor
+    ? 'Educação Financeira · Inventor · Avançado'
+    : investigating
+      ? 'Educação Financeira · Inventor · Intermediário'
+      : inventor
+        ? 'Educação Financeira · Inventor · Básico'
+        : 'Educação Financeira · Construtor · ' +
+          (advanced ? 'Avançado' : intermediate ? 'Intermediário' : 'Básico')
+  const groups = research
+    ? [
+        [1, 5, 'Trocas e escolhas'],
+        [6, 5, 'Metas e cálculos'],
+        [11, 4, 'Preços e economia'],
+        [15, 4, 'Poupar e investir'],
+        [19, 4, 'Contratos e proteção'],
+        [23, 4, 'Escolhas conscientes'],
+        [27, 5, 'Regras e prazos'],
+        [32, 5, 'Títulos e fundos'],
+        [37, 4, 'Retorno e limites'],
+        [41, 6, 'Laboratórios'],
+      ]
+    : inventor
+      ? [
+          [1, 5, 'Dinheiro e escolhas'],
+          [6, 5, 'Metas e cálculos'],
+          [11, 4, 'Preços e economia'],
+          [15, 4, 'Poupar e investir'],
+          [19, 4, 'Dinheiro e proteção'],
+          [23, 4, 'Escolhas conscientes'],
+          [27, 5, 'Regras e prazos'],
+          [32, 5, 'Planos para o futuro'],
+          [37, 4, 'Retorno e proteção'],
+          [41, 6, 'Laboratórios'],
+        ]
+      : [
+          [1, 5, 'Dinheiro e escolhas'],
+          [6, 5, 'Metas e cálculos'],
+          [11, 4, 'Preços e economia'],
+          [15, 4, 'Poupar e investir'],
+          [19, 4, 'Dinheiro e proteção'],
+          [23, 4, 'Escolhas conscientes'],
+          [27, 4, 'Regras e prazos'],
+          [31, 4, 'Planos para o futuro'],
+          [35, 4, 'Fundos e resultados'],
+          [39, 6, 'Laboratórios'],
+        ]
+  const pages = ['Dia a dia', 'Investigações'],
+    levels = advancedInventor
+      ? ['Investigar', 'Comparar', 'Argumentar']
+      : investigating
+        ? ['Modelar', 'Investigar', 'Justificar']
+        : inventor
+          ? ['Explorar', 'Investigar', 'Justificar']
+          : advanced
+            ? ['Montar', 'Investigar', 'Explicar']
+            : ['Explorar', 'Comparar', 'Resolver']
+  const btn = (act, body, cls = '', other = '') =>
+    `<button type="button" data-do="${act}" class="${cls}" ${other}>${body}</button>`
+  const title = (t) => `title="${t}" aria-label="${t}"`,
+    range = (k) => Array.from({ length: k }, (_, i) => i),
+    range3 = range(3)
+  function resume(j) {
+    const k = book.rounds?.[j]
+    return range3.includes(k) && book.draft[j + '-' + k] ? k : (range3.find((q) => !won(j, q)) ?? 0)
+  }
+  let n = book.last,
+    r = 0,
+    m,
+    S,
+    tab = n > 22 ? 1 : 0,
+    chosen = -1,
+    historyList = [],
+    phase = '',
+    msg = '',
+    tone = '',
+    first = null,
+    reason = -1,
+    demo = false,
+    saved,
+    timer,
+    record = '',
+    stage = 0
+  const key = () => n + '-' + r,
+    won = (j, i) => !!book.done[j + '-' + i],
+    count = (j) => range3.filter((i) => won(j, i)).length
+  let speaking = false
+  function audioUI(on) {
+    speaking = on
+    const reader = $('library').querySelector('[data-do="readWord"]')
+    if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    for (const k of root.querySelectorAll('[data-do="listen"]')) {
+      k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
+      k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
+    }
+  }
+
+  let afterVoice,
+    fallback,
+    started = false
+  function silence() {
+    clearTimeout(fallback)
+    afterVoice = undefined
+    started = false
+    host.stop()
+    audioUI(false)
+  }
+  function say(texts, complete) {
+    clearTimeout(fallback)
+    started = false
+    afterVoice = complete
+    if (complete)
+      fallback = setTimeout(
+        () => {
+          if (!started && afterVoice === complete) {
+            afterVoice = undefined
+            complete()
+          }
+        },
+        Math.max(4500, demoText().length * 85),
+      )
+    audioUI(true)
+    host.speak([texts].flat().filter(Boolean))
+  }
+  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
+  function menu(t = tab) {
+    const returning = !$('play').hidden
+    if (!returning) scrolls[tab] = $('trail').scrollTop
+    silence()
+    if (demo) endDemo(false)
+    tab = t
+    frame.dataset.theme = 0
+    $('play').hidden = true
+    $('trail').hidden = false
+    const focus =
+        (book.last > 22 ? 1 : 0) === t && count(book.last) < 3
+          ? book.last
+          : range(t ? games.length - 22 : 22)
+              .map((i) => t * 22 + 1 + i)
+              .find((j) => count(j) < 3) || t * 22 + 1,
+      total = Object.keys(book.done).length,
+      ix = resume(focus)
+    $('trail').innerHTML =
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+ ${btn('enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
+ <div class="score" aria-label="${total} de ${games.length * 3} estrelas"><span>★</span> ${total} / ${games.length * 3}</div>
+ ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
+ <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? 'Search' : 'Home') + label + ' <small>' + (i ? '23 a ' + games.length : '1 a 22') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
+ <div class="isles">${groups
+   .slice(tab * 5, tab * 5 + 5)
+   .map(
+     (
+       [a, c, label],
+       k,
+     ) => `<section data-theme="${k}"><h2>${label}${research ? `<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span>` : ''}</h2><div class="route" style="--len:${c}">
+ <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
+ ${range(c)
+   .map((i) => {
+     const j = a + i,
+       [label, icon] = DATA[j - 1]
+     return btn(
+       'enter:' + j,
+       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
+       'stop',
+       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
+     )
+   })
+   .join('')}</div></section>`,
+   )
+   .join('')}</div>`
+    $('trail').scrollTop = scrolls[t]
+    if (returning) {
+      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
+      cur?.focus({ preventScroll: true })
+      cur?.scrollIntoView({ block: 'nearest' })
+    } else if (root.activeElement !== frame)
+      $('trail')
+        .querySelector('[data-do="page:' + t + '"]')
+        ?.focus({ preventScroll: true })
+  }
+  function enter(j, i) {
+    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
+    silence()
+    clearTimeout(timer)
+    demo = false
+    n = j
+    tab = n > 22 ? 1 : 0
+    r = i ?? resume(n)
+    m =
+      advancedInventor && games[n - 1].rounds[r].kind === 'lab'
+        ? labModel(games[n - 1].rounds[r], n, r)
+        : inventor
+          ? inventorModel(games[n - 1].rounds[r], r, investigating)
+          : advanced
+            ? advancedModel(games[n - 1].rounds[r], n, r)
+            : intermediate
+              ? intermediateModel(games[n - 1].rounds[r])
+              : model(n, r)
+    if (advancedInventor && m.kind === 'review')
+      m.calc = (state) =>
+        ['Sem evidências', 'Uma de duas', 'Duas evidências', 'Retire uma frase'][
+          state.filter(Boolean).length
+        ]
+    exploring = false
+    frame.dataset.theme = jump(n)
+    $('trail').hidden = true
+    $('play').hidden = false
+    reset(false)
+    const prev = book.draft[key()]
+
+    if (prev) {
+      const p = prev.play
+      S = [...p.values]
+      if (inventor) {
+        const entry = logbook()
+        entry.guess = p.guess
+        entry.trials = (p.trials || []).map((t) => t.slice())
+        entry.tests = entry.trials.map(snapshot)
+      }
+      first = p.first ? [...p.first] : null
+      reason = p.reason
+      if (won(n, r)) {
+        phase = 'win'
+        ;[m.success, m.why, m.prediction] = String(prev.feedback || 'Estrela conquistada!').split(
+          '\n',
+        )
+        msg = m.success
+        tone = 'ok'
+      } else if (p.proving) {
+        phase = 'why'
+        msg = advancedInventor
+          ? m.evidence
+            ? 'Use o resultado da simulação para decidir.'
+            : 'Agora, teste sua conclusão com uma mudança.'
+          : m.evidence
+            ? 'Mudou uma condição. O que acontece agora?'
+            : inventor
+              ? 'Dados conferidos. Qual conclusão combina com eles?'
+              : advanced
+                ? 'Você conferiu o caso. Agora, o que muda?'
+                : 'A montagem deu certo! Agora escolha a explicação.'
+        tone = 'ok'
+      }
+    }
+    host.onRound?.(r)
+    paint()
+    $('play').scrollTop = 0
+    if (!field) $('back').focus({ preventScroll: true })
+  }
+  function reset(draw = true) {
+    chosen = reason = -1
+    phase = 'work'
+    msg = tone = record = ''
+    historyList = []
+    S = m.init.slice()
+    first = null
+    if (draw) {
+      save()
+      paint()
+    }
+  }
+  const bg = (flag) => (flag ? 'active' : ''),
+    pr = (flag) => ` aria-pressed="${!!flag}"`
+  const money = (v, i) => `<span class="cash c${i}">${v}</span>`
+  const panel = (img, t, f = '') => `<div class="boxy">${pic(img)}<strong>${t}</strong>${f}</div>`
+  const steps = (i, v, label, min, max, sub = '') =>
+    `<div class="stepper">${btn('inc:' + i + ':-1', ico('Minus'), '', title('Diminuir ' + label) + (v <= min ? ' disabled' : ''))}<b>${sub || v}</b>${btn('inc:' + i + ':1', ico('Plus'), '', title('Aumentar ' + label) + (v >= max ? ' disabled' : ''))}</div>`
+  const strip = (x, t) =>
+    `<div class="fill" aria-hidden="true"><i style="width:${Math.min(100, (100 * x) / t)}%"></i></div>`
+  const tokens = (i, k = 'coin') =>
+    `<div class="tokens">${range(i)
+      .map(() => pic(k))
+      .join('')}</div>`
+  function compareNow() {
+    return m.kind === 'lab' && phase === 'work' && !demo
+      ? pinCard(m, n, S, logbook(), btn, title)
+      : ''
+  }
+  function bench() {
+    if (m.kind === 'lab') return labView({ n, r, m, S, btn, pr, bg, title, pic, ico, demo })
+    if (intermediate)
+      return (inventor ? inventorBoard : advanced ? advancedBoard : intermediateBoard)({
+        m,
+        n,
+        r,
+        S,
+        chosen,
+        phase,
+        demo,
+        btn,
+        ico,
+        pic,
+        bg,
+        pr,
+        range,
+        title,
+        steps,
+        panel,
+        tokens,
+        strip,
+      })
+    const [x, y, z] = S,
+      v = m.visual || {},
+      a = v.a,
+      b = v.b
+    let h = '',
+      sub = m.calc ? m.calc(S) : '',
+      c = ''
+    const set = (i, v, l) => btn('set:' + i + ':' + v, l, bg(S[i] === v), pr(S[i] === v))
+    switch (m.kind) {
+      case 'pack':
+      case 'audit': {
+        const list = v.items || v.facts
+        h = `<div class="pickGrid">${list.map(([art, label, val], i) => btn('flip:' + i, pic(art) + '<span>' + label + (val === undefined ? '' : '<strong>' + cash(val) + '</strong>') + '</span>' + ico(S[i] ? 'CircleCheck' : 'Plus'), 'tagChoice ' + bg(S[i]), pr(S[i]))).join('')}</div>`
+        h += `<div class="bag">${pic(m.kind === 'audit' ? 'shield' : n === 3 ? 'backpack' : 'factory')}<span>${m.kind === 'audit' ? 'Marcados' : n === 3 ? 'Mochila' : 'PIB da vila'}</span>${list.map(([art], i) => (S[i] ? pic(art) : '<i></i>')).join('')}</div>`
+        break
+      }
+      case 'plans':
+        h = `<div class="duo">${v.rows.map(([name, day, gain], i) => `<div class="boxy ${y === i ? 'chosen' : ''}">${pic(i ? 'clock' : 'calendar')}<strong>${name}</strong>${x & (1 << i) ? '<b>Libera no dia ' + day + '</b><small>Ganho possível · ' + cash(gain) + '</small>' + set(1, i, y === i ? '✓ Escolhido' : 'Escolher') : btn('see:' + (1 << i), ico('BookOpen') + ' Abrir', '', title('Abrir ' + name))}</div>`).join('')}</div>`
+        c = '<small>Simulação com datas e ganhos fictícios.</small>'
+        break
+      case 'prices':
+        h = `<div class="priceTable"><span>Produto</span><span>Antes</span><span>Hoje</span>${v.goods.map(([art, name, old, now], i) => `<span>${pic(art)}${name}</span><span>${cash(old)}</span>${btn('flip:' + i, S[i] ? cash(now) + ' ' + (now > old ? '↑' : '↓') : 'Trocar', bg(S[i]), pr(S[i]) + title(name + ' · ' + (S[i] ? cash(now) : 'Ver novo preço')))}`).join('')}</div>`
+        c =
+          '<div class="move">' +
+          ['Caiu', 'Subiu', 'Ficou igual'].map((l, i) => set(3, i, l)).join('') +
+          '</div>'
+        break
+      case 'date':
+        if (v.age)
+          h = `<div class="calendarBox">${[5, 20]
+            .map(
+              (span, i) =>
+                `<div class="age"><b>${i ? 'RendA+' : 'Educa+'}</b>${span - Math.min(span, x)} ${span - x === 1 ? 'ano restante' : 'anos restantes'}</div><div class="ticks">${range(
+                  20,
+                )
+                  .map(
+                    (k) =>
+                      `<i class="${k >= span ? 'void' : k < x ? 'spent' : 'free'}">${k >= span ? '' : k < x ? '✓' : ''}</i>`,
+                  )
+                  .join('')}</div>`,
+            )
+            .join('')}<small>Cada quadrinho representa um ano.</small></div>`
+        else
+          h = `<div class="calendarBox"><div class="calTitle">${pic('calendar')}<strong>Depósito do mês passado<br>Aniversário · dia 12</strong></div><div class="dateStrip">${range(
+            6,
+          )
+            .map(
+              (k) =>
+                `<i class="${10 + k === x ? 'now' : ''}">${10 + k}${k === 2 ? pic('coin') : ''}</i>`,
+            )
+            .join(
+              '',
+            )}</div><b>${x < 12 ? 'Rendimento a caminho' : '✓ Rendimento na conta'}</b></div>`
+        h += steps(
+          0,
+          x,
+          v.age ? 'anos' : 'dia',
+          v.lo,
+          v.max,
+          v.age ? x + (x === 1 ? ' ano' : ' anos') : 'Dia ' + x,
+        )
+        break
+      case 'rate':
+        h = `<div class="calendarBox">${pic('dial')}<strong>CDI do exemplo · 10%</strong><div class="ticks ten">${range(
+          10,
+        )
+          .map((i) => `<i class="${i < x ? 'spent' : 'free'}">${i < x ? '✓' : ''}</i>`)
+          .join('')}</div>${steps(0, x, 'blocos', 0, 10, x + ' de 10')}</div>`
+        break
+      case 'race':
+        h = `<div class="race">${['Simples', 'Compostos']
+          .map((t, i) => {
+            const sum = i ? 100 * 1.1 ** x : 100 + 10 * x
+            return `<div>${pic(i ? 'plant' : 'coin')}<div><strong>${t}</strong><b>${cash(sum)}</b>${strip(sum - 100, 48)}<small>Ganho · ${cash(sum - 100)}</small></div></div>`
+          })
+          .join('')}</div>${steps(0, x, 'rodadas', 1, 4, 'Rodada ' + x)}`
+        c = '<small>As barras comparam só os ganhos.</small>'
+        break
+
+      case 'link':
+        h = `<div class="cards">${m.ids
+          .map((i) => {
+            const [art, label, desc] = m.rows[i],
+              used = S.indexOf(i)
+            return btn(
+              'pick:' + i,
+              pic(art) +
+                '<strong>' +
+                label +
+                '</strong><span>' +
+                desc +
+                '</span>' +
+                (used >= 0 ? '<b>Bilhete ' + (used + 1) + '</b>' : ''),
+              'pick ' + bg(chosen === i) + (used >= 0 ? ' used' : ''),
+              pr(chosen === i),
+            )
+          })
+          .join('')}</div>`
+        sub =
+          chosen >= 0
+            ? m.rows[chosen][1] + ' · Toque em um bilhete.'
+            : S.filter((i) => i >= 0).length + ' de ' + S.length + ' bilhetes preenchidos'
+        c = `<div class="tickets">${m.facts.map((text, i) => btn('place:' + i, `<b>${i + 1}</b><span>${text}<strong>${S[i] < 0 ? 'Encaixe aqui' : m.rows[S[i]][1] + ' ×'}</strong></span>${S[i] >= 0 ? pic(m.rows[S[i]][0]) : ico('ArrowDown')}`, S[i] >= 0 ? 'placed' : '')).join('')}</div>`
+        break
+      case 'pay': {
+        h = `<div class="store"><div class="awning"></div><div class="stand">${pic(v.a)}<span>${v.item}<strong>${r === 2 && !demo ? 'R$ 11 ou ' : ''}R$ ${v.p}</strong></span></div>
+ <div class="till" data-drop="pay"><strong>Caixa</strong><div>${
+   S.map((num, i) =>
+     range(num)
+       .map(() =>
+         btn(
+           'inc:' + i + ':-1',
+           money(m.labels[i], i),
+           'piece',
+           title('Devolver ' + cash(m.labels[i])),
+         ),
+       )
+       .join(''),
+   ).join('') || '<span>Coloque o dinheiro aqui</span>'
+}</div></div></div>
+ <div class="purse">${pic('wallet')}${m.labels.map((p, i) => btn('inc:' + i + ':1', money(p, i), 'walletButton', title('Pagar ' + cash(p)) + (S[0] + 2 * S[1] + 5 * S[2] + p > 12 ? ' disabled' : ''))).join('')}</div>`
+        c =
+          '<div class="first">Carteira · ' +
+          cash(12 - S[0] - 2 * S[1] - 5 * S[2]) +
+          ' disponíveis</div>'
+        if (first)
+          c +=
+            '<div class="first">Primeiro pagamento' +
+            first.map((v, i) => (v ? ' · ' + v + ' × R$ ' + m.labels[i] : '')).join('') +
+            '</div>'
+        break
+      }
+      case 'pix':
+        h = `<div class="duo">${panel('lia', 'Lia · ' + cash(a - x), strip(a - x, a + b))}${panel('leo', 'Leo · ' + cash(b + x), strip(b + x, a + b))}</div>
+ <div class="move">${btn('inc:0:-1', ico('ArrowLeft') + ' Devolver', '', !x ? 'disabled' : '')}${btn('inc:0:1', 'Enviar R$ 1 ' + ico('ArrowRight'), 'primary', x === a ? 'disabled' : '')}</div>`
+        c = '<div class="first">Pix de Lia para Leo · ' + cash(x) + '</div>'
+        break
+      case 'ledger':
+        h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+        break
+      case 'shop':
+        h = `<div class="duo">${v.offers.map(([u, p, f], i) => `<div class="boxy ${z === i ? 'chosen' : ''}"><strong>Loja ${i ? 'B' : 'A'}</strong>${tokens(u, v.fruit)}<b>${u} por R$ ${p}</b><small>${cash(p / u)} por unidade</small><small>Entrega · R$ ${f}</small>${steps(i, S[i], 'pacotes de ' + (i ? 'B' : 'A'), 0, 7, S[i] + ' pac.')}<b>${u * S[i]} un. · R$ ${v.cost(i, S[i])}</b>${set(2, i, z === i ? '✓ Minha loja' : 'Escolher ' + (i ? 'B' : 'A'))}</div>`).join('')}</div>`
+        break
+      case 'weeks':
+        h = panel(
+          'bike',
+          'Meta · ' + cash(a),
+          strip(b + x * v.d, a) +
+            '<b>' +
+            cash(b + x * v.d) +
+            ' no cofrinho</b>' +
+            steps(0, x, 'semanas', 0, 8, x + ' sem.'),
+        )
+        break
+      case 'split':
+        h = `<div class="loose">${v.total - x - y ? btn('selectCoin', tokens(v.total - x - y), 'freeMoney ' + bg(chosen === 9), title('Selecionar uma moeda') + pr(chosen === 9)) : ''}<strong>${v.total - x - y} ${v.total - x - y === 1 ? 'livre' : 'livres'}</strong></div><div class="duo">${['Lanche', 'Guardar'].map((l, i) => `<div class="boxy destination" data-zone="${i}">${btn('dropCoin:' + i, pic(i ? 'pig' : 'juice') + '<strong>' + l + '</strong>', 'put ' + (chosen === 9 ? 'target' : ''), title('Colocar uma moeda em ' + l) + (x + y >= v.total ? ' disabled' : ''))}${tokens(S[i])}${steps(i, S[i], l, 0, S[i] + v.total - x - y)}</div>`).join('')}</div>`
+        if (chosen === 9) sub = 'Escolha o lanche ou o cofrinho.'
+        break
+      case 'fraction':
+        h = `<div class="boxy"><strong>Todo · R$ ${a}</strong><div class="parts">${S.map((v, i) => btn('flip:' + i, (n === 7 ? tokens(m.visual.t) : '<b class=fracTag>' + 100 / m.visual.d + '%</b>') + 'R$ ' + m.visual.t, bg(v), pr(v))).join('')}</div><b>${S.filter(Boolean).length} de ${v.d} partes · ${(S.filter(Boolean).length * 100) / v.d}%</b></div>`
+        break
+      case 'growth':
+        h = `<div class="duo">${panel('plant', 'Início', cash(a))}${panel('jar', 'Após ' + (v.period - 1) + (v.period === 2 ? ' rodada' : ' rodadas'), cash(v.prev))}</div><div class="move">${m.opts.map((p, i) => set(0, i, cash(p))).join('')}</div>`
+        c = `<div class="first">1ª rodada · ${cash(a)} + ${cash(v.gain)} = ${cash(a + v.gain)}</div>`
+        break
+      case 'bill':
+        c =
+          '<div class="first">À vista · ' +
+          cash(v.p) +
+          '<br>Com ' +
+          x +
+          (x === 1 ? ' parcela' : ' parcelas') +
+          ' · ' +
+          cash(v.c + x * b) +
+          '</div>'
+        h = panel(
+          'calendar',
+          'Entrada · ' + cash(v.c),
+          `<div class="months">${range(Math.max(5, x))
+            .map((i) => `<b class="${i < x ? 'checked' : ''}">${i < x ? cash(b) : '—'}</b>`)
+            .join('')}</div>` + steps(0, x, 'parcelas', 0, 6, x + ' parcelas'),
+        )
+        break
+      case 'result':
+        h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
+        c =
+          '<div class="first">Distribuição · ' +
+          cash(v.div) +
+          '<br>Custos · ' +
+          cash(v.fee) +
+          '</div>' +
+          (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+        break
+      case 'power':
+        h = panel(
+          'basket',
+          x + (x === 1 ? ' livro' : ' livros'),
+          tokens(x, 'book') + steps(0, x, 'livros', 0, 15) + strip(x * b, a),
+        )
+        break
+      case 'time':
+        h = `<div class="times"><strong>Prazo · dia ${v.day}</strong>${v.start
+          .map((p, i) =>
+            set(
+              0,
+              i,
+              `<b>${i ? 'B' : 'A'} · dia ${p}</b>${range(5)
+                .map(
+                  (k) =>
+                    `<i class="${k + 1 >= p ? 'free' : ''} ${k + 1 === v.day ? 'due' : ''}">${k + 1}</i>`,
+                )
+                .join('')}`,
+            ),
+          )
+          .join('')}<small>Verde · disponível &nbsp; 🟡 · prazo</small></div>`
+        break
+    }
+    if (m.kind === 'link' && phase !== 'work')
+      sub = m.facts
+        .map(
+          (t, i) => '<span class="summaryPair">' + t + ' <b>→ ' + m.rows[S[i]][1] + '</b></span>',
+        )
+        .join('')
+    return [h + '<div class="sumline">' + sub + '</div>', c]
+  }
+  function reasons() {
+    return m.proof
+  }
+  function summary() {
+    return (
+      '<div class="recap"><div>' +
+      pic(DATA[n - 1][1]) +
+      '<b>Antes</b></div><p>' +
+      m.q +
+      '</p><div>' +
+      pic('graph') +
+      '<b>' +
+      (inventor ? 'Pergunta final' : 'O que mudou?') +
+      '</b></div><p>' +
+      m.ask +
+      '</p></div>'
+    )
+  }
+  function prediction(final = false) {
+    if (!m.forecast) return ''
+    const [prompt] = m.forecast,
+      chosen = logbook().guess
+    if (final)
+      return chosen && m.prediction
+        ? '<div class="testSummary"><b>' +
+            prompt +
+            '</b><br>Minha previsão · ' +
+            m.forecast[chosen] +
+            '<br>O teste mostrou · ' +
+            escapeText(m.prediction) +
+            '</div>'
+        : ''
+    if (phase === 'why')
+      return chosen
+        ? '<div class="forecast"><b>' +
+            prompt +
+            '</b><span>Minha previsão · ' +
+            m.forecast[chosen] +
+            '</span></div>'
+        : ''
+    return (
+      '<div class="forecast"><b>' +
+      prompt +
+      '</b><div class="move">' +
+      [1, 2]
+        .map((i) => btn('forecast:' + i, m.forecast[i], bg(chosen === i), pr(chosen === i)))
+        .join('') +
+      '</div></div>'
+    )
+  }
+  function casesCard(done) {
+    return (
+      '<div class="evidenceFile resultFile"><div>' +
+      pic(DATA[n - 1][1]) +
+      '<strong>' +
+      (done ? 'Sua decisão' : 'Você descobriu') +
+      '</strong></div><p>' +
+      (done ? m.ask : m.evidence) +
+      '</p><b>' +
+      ico('Check') +
+      (done ? m.proof[reason] : 'Montagem conferida') +
+      '</b></div>'
+    )
+  }
+  function evidence() {
+    if (m.evidence) return casesCard(false)
+    if (advanced) {
+      const facts =
+        inventor && m.kind === 'compare'
+          ? m.visual.rows.map(
+              ([label], i) => label + ' · ' + m.visual.show(m.visual.values(S)[i], i),
+            )
+          : m.kind === 'review'
+            ? m.visual.items.filter((_, i) => S[i])
+            : scenes[n - 1]
+      return (
+        '<div class="evidenceFile"><div>' +
+        pic(DATA[n - 1][1]) +
+        '<strong>O caso que você conferiu</strong></div><p>' +
+        m.q +
+        '</p>' +
+        facts.map((t) => '<b>' + ico('Check') + t + '</b>').join('') +
+        '</div>'
+      )
+    }
+
+    const [a, cap, b, cap2] = scenes[n - 1]
+    return `<div class="evidence">${[
+      [a, cap],
+      [b, cap2],
+    ]
+      .map(([k, label]) => `<div>${pic(k)}<b>${label}</b></div>`)
+      .join('')}</div>`
+  }
+  function paint() {
+    const [board, extra] = bench(),
+      [name] = DATA[n - 1],
+      wonNow = phase === 'win',
+      isWhy = phase === 'why',
+      text = demo ? (innerWidth < 741 ? demoText() : m.q) : msg || m.q
+    const active = root.activeElement?.dataset.do,
+      scroll = $('play').scrollTop
+    $('play').innerHTML = `<div class="top">
+ ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
+ ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
+ <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${escapeText(text)}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && m.evidence ? casesCard(true) : advanced && wonNow && r === 2 ? summary() : board}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (advancedInventor ? (m.evidence ? 'Decisão' : 'E se…') : m.evidence ? 'E se…' : inventor ? 'Sua conclusão' : 'E se mudar?') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
+ ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
+ ${
+   demo
+     ? demoPanel() +
+       (advanced ? '<div class="demoDetail" inert>' : '<div style="display:contents" inert>') +
+       extra +
+       '</div>'
+     : isWhy
+       ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
+           .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+           .join('')}</div>`
+       : wonNow
+         ? `<h2>${Object.keys(book.done).length === games.length * 3 ? 'Mapa completo · ' + games.length * 3 + ' estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${prediction(true) || (m.evidence || ['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+         : `<h2>${m.goal}</h2>${extra}${m.forecast && !record && !msg ? btn('words', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : inventor && r === 1 && !record && !msg && !historyList.length && !logbook().text && !logbook().tests.length && S.join() === m.init.join() ? '<small class="predict">O que vai mudar? Se quiser, anote sua previsão no caderno.</small>' : ''}${record && (!inventor || (record !== snapshot() && !['ledger', 'pair', 'inspect'].includes(m.kind))) && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+}</div></div></article>
+ <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen') + (inventor ? '<span class="labText">Caderno</span>' : ''), '', title(inventor ? 'Caderno de investigação' : 'Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+    if (m.kind === 'lab') {
+      const side = root.querySelector('#play .side')
+      if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
+        $('work').insertAdjacentHTML(
+          'beforeend',
+          btn('table', ico('BookOpen') + ' Consultar dados', 'example'),
+        )
+      }
+      if (
+        phase === 'work' &&
+        !demo &&
+        m.kind === 'lab' &&
+        side.querySelector('.previous') &&
+        m.curve
+      )
+        side.querySelector('.previous').remove()
+      if (!demo && m.kind === 'lab') {
+        if (wonNow) {
+          const action = side.querySelector('button[data-do=map]')
+          action.insertAdjacentHTML(
+            'beforebegin',
+            btn('variant', ico('RotateCcw') + ' Testar outra opção', 'example variant'),
+          )
+        }
+        if (phase === 'work' && !msg) {
+          const ready = historyList.length || S.join() !== m.init.join(),
+            pin = compareNow()
+          if (pin || ready) side.querySelector('.predict')?.remove()
+          if (pin) side.insertAdjacentHTML('beforeend', pin)
+          else if (ready)
+            side.insertAdjacentHTML(
+              'beforeend',
+              btn('pin', ico('BookOpen') + ' Guardar teste', 'example pinTest'),
+            )
+        }
+      }
+      if (!demo && phase === 'work' && m.kind === 'lab') {
+        const controls = [...side.querySelectorAll('button[data-do=table],.pinTest,.predict')]
+        if (controls.length > 1) {
+          const actions = document.createElement('div')
+          actions.className = 'labActions'
+          controls[0].before(actions)
+          actions.append(...controls)
+        }
+      }
+
+      if (exploring && !demo) {
+        $('check').textContent = 'Voltar ao resultado'
+        side.querySelector('.meta').firstChild.textContent = 'Teste livre · ★ conquistada'
+      }
+    }
+    if (
+      m.kind !== 'lab' &&
+      !demo &&
+      m.forecast &&
+      (historyList.length || S.join() !== m.init.join())
+    ) {
+      const entryPoint = root.querySelector('.predict')
+      if (entryPoint && (innerWidth < 741 || innerHeight >= 800))
+        entryPoint.innerHTML = ico('BookOpen') + ' Anotar resultado'
+      else entryPoint?.remove()
+    }
+    if (!demo && !wonNow && investigating && [42, 43].includes(n)) {
+      const place = $('play').querySelector('.side h2')
+      const dest =
+        phase === 'work' && r !== 2 ? $('play').querySelector('.instrument .meterTitle') : place
+      dest.insertAdjacentHTML(
+        dest === place ? 'afterend' : 'beforeend',
+        btn('table', 'Mês a mês', 'example monthKey', title('Conferir valores mês a mês')),
+      )
+    }
+    if (field) {
+      $('back').hidden = true
+      $('progress').hidden = true
+      $('check').hidden = !demo && ((r !== 2 && !m.evidence) || isWhy)
+      if (!demo && (r === 2 || m.evidence) && !isWhy) $('check').textContent = 'Explicar'
+    }
+    if (inventor && phase === 'work' && !demo && tone === 'warn') {
+      for (const mark of marks) {
+        const [type, index] = mark.split('-')
+        const box = root.querySelectorAll(
+          type === 'bilhete'
+            ? '.tickets button'
+            : type === 'frase'
+              ? '.report button'
+              : type === 'linha'
+                ? '.pairlist>div'
+                : '#work .boxy',
+        )[Number(index)]
+        box?.classList.add('revisit')
+        box?.setAttribute('aria-invalid', 'true')
+      }
+    }
+    if (wonNow) $('bulb').hidden = true
+    if (wonNow && count(n) < 3) $('retry').hidden = true
+    $('play').scrollTop = scroll
+    if (active) {
+      const find = (k) => $('play').querySelector('[data-do="' + k + '"]:not(:disabled)')
+      const counterpart = active.startsWith('inc:')
+        ? active.split(':').slice(0, 2).join(':') + ':' + -Number(active.split(':')[2])
+        : null
+      const next =
+        active === 'demo'
+          ? 'pauseDemo'
+          : active === 'check' && wonNow
+            ? 'next'
+            : active === 'pauseDemo' && stage === 3
+              ? 'againDemo'
+              : 'check'
+      const el =
+        (inventor && active?.startsWith('see:') && m.kind === 'inspect'
+          ? find('set:1:' + (active === 'see:1' ? 0 : 1))
+          : null) ||
+        find(active) ||
+        find(counterpart) ||
+        find(next)
+      if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
+    }
+    $('announce').textContent =
+      (msg || m.q) +
+      ' ' +
+      (phase === 'work' && !demo
+        ? $('work').querySelector('.sumline')?.innerText || ''
+        : phase === 'why'
+          ? m.ask
+          : '')
+  }
+  function nextLabel() {
+    return Object.keys(book.done).length === games.length * 3
+      ? 'Ver mapa'
+      : count(n) < 3
+        ? 'Próxima estrela'
+        : n === games.length || host.noNext
+          ? 'Voltar'
+          : 'Próxima atividade'
+  }
+  function feedback(t, type = 'warn') {
+    msg = t
+    tone = type
+    paint()
+    $('play').scrollTop = 0
+    if (phase === 'why' && type === 'ok') {
+      root.querySelector('.choices button')?.focus({ preventScroll: true })
+      if (advanced && innerWidth < 741)
+        root.querySelector('.side')?.scrollIntoView({ block: 'nearest' })
+    }
+    if (advanced && phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root
+        .querySelector('.stars .current svg')
+        ?.animate(
+          [
+            { transform: 'scale(.7)' },
+            { transform: 'scale(1.4) rotate(15deg)' },
+            { transform: 'none' },
+          ],
+          { duration: 620, easing: 'ease-out' },
+        )
+    }
+  }
+
+  function check() {
+    if (exploring) return enter(n, r)
+    if (phase === 'why' && reason < 0) return feedback('Escolha uma explicação antes de conferir.')
+    if (m.kind === 'link' && S.includes(-1))
+      return feedback(
+        'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque em uma ficha e depois nesse bilhete.',
+      )
+    if (!intermediate && n === 1 && r === 2) {
+      const value = S[0] + 2 * S[1] + 5 * S[2]
+      if (value !== 9) return feedback(m.calc(S))
+      if (!first) {
+        first = S.slice()
+        S = m.init.slice()
+        historyList = []
+        save()
+        return feedback('Primeiro pagamento certo. Agora use outra combinação de peças.', 'ok')
+      }
+      if (first.join() === S.join())
+        return feedback(
+          'As peças são as mesmas. Troque uma nota por moedas ou junte moedas em uma nota.',
+        )
+    }
+    if (field) {
+      phase = 'why'
+      save()
+      return paint()
+    }
+    if (S.every((v, i) => m.init[i] === v)) return feedback(m.goal)
+    return transact(async () => {
+      clearTimeout(delay)
+      await queue.catch(() => {})
+      const play = makePlay()
+      const reply = await host.submit(r, play)
+      if (life.signal.aborted) return
+      dirty = false
+      marks = reply.marks || []
+      if (reply.passed) {
+        book.done[key()] = 1
+        book.draft[key()] = { play, feedback: reply.feedback }
+        phase = 'win'
+        ;[m.success, m.why, m.prediction] = String(reply.feedback || 'Estrela conquistada!').split(
+          '\n',
+        )
+        return feedback(m.success, 'ok')
+      }
+      if (reply.marks?.includes('justificar')) {
+        phase = 'why'
+        save()
+        return feedback(reply.feedback, 'ok')
+      }
+      if (!reply.marks?.includes('justificativa')) {
+        phase = 'work'
+        reason = -1
+        record = inventor ? snapshot() : m.calc(S)
+      }
+      feedback(reply.feedback || m.h)
+    })
+  }
+  function change([a, i, j]) {
+    if (phase !== 'work') return
+    if (
+      m.kind === 'trade' &&
+      a === 'set' &&
+      i === 1 &&
+      j &&
+      m.visual.start + (S[0] === 2 ? m.visual.sale - 1 : S[0] * m.visual.sale) < m.visual.p
+    )
+      return feedback(
+        S[0]
+          ? 'Ainda falta R$ 1. Desfaça a venda e compare com a outra proposta.'
+          : 'O dinheiro ainda não é suficiente. Quem quer comprar a pipa?',
+      )
+    if (a === 'pick') {
+      chosen = chosen === i ? -1 : i
+      msg = tone = ''
+      paint()
+      return
+    }
+    const old = S.slice(),
+      tradeStart = investigating && flightOfTrade(a, i, j, m, root)
+    const pos = (where) =>
+      root.querySelector(where + ' [data-do="flip:' + i + '"] img')?.getBoundingClientRect()
+    const origin = m.kind === 'kit' ? pos(S[i] ? '.crate' : '.stock') : null
+    const movesFunds = ['village', 'payPix'].includes(m.kind) && a === 'inc'
+    const sourceIndex = Number(m.kind === 'payPix' ? j < 0 : j > 0)
+    const startPoint = movesFunds
+      ? root.querySelectorAll('.flowAccounts img')[sourceIndex].getBoundingClientRect()
+      : null
+    const motionBars = '.outbars b,.weights span,.stack i'
+    const labWidths =
+      m.kind === 'lab'
+        ? Array.from($('work').querySelectorAll(motionBars), (k) => [k.style.width, k.style.flex])
+        : null
+    const oldNote =
+      m.money && j < 0
+        ? $('work')
+            .querySelectorAll('.notes')
+            [i]?.querySelectorAll('.has')
+            [old[i] - 1]?.getBoundingClientRect()
+        : null
+    const oldWidths = Array.from($('work').querySelectorAll('.fill i'), (k) => k.style.width)
+    const transfer = m.kind === 'pay' && a === 'inc'
+    if (m.kind === 'split') chosen = -1
+    const splitting = m.kind === 'split' && a === 'inc'
+    const zone = j === 1 ? '.freeMoney .pic' : '[data-zone="' + i + '"] .tokens .pic'
+    const source = splitting
+      ? root.querySelector(zone)
+      : transfer
+        ? root.querySelector('[data-do="inc:' + i + ':' + j + '"] .cash')
+        : a === 'place' && chosen >= 0
+          ? root.querySelector('[data-do="pick:' + chosen + '"] img')
+          : null
+    const from = source?.getBoundingClientRect()
+    const returned = a === 'place' && chosen < 0 && S[i] >= 0 ? S[i] : -1
+    const fromTicket =
+      returned >= 0
+        ? root.querySelector('[data-do="place:' + i + '"] img')?.getBoundingClientRect()
+        : null
+    if (a === 'place') {
+      if (chosen < 0 && S[i] < 0) return feedback('Primeiro toque na ficha que quer colocar aqui.')
+      if (chosen >= 0 && S.includes(chosen)) S[S.indexOf(chosen)] = S[i]
+      S[i] = chosen
+      chosen = -1
+    }
+    if (a === 'inc') {
+      S[i] += j
+      if (m.kind === 'window') S[1] = -1
+    }
+    if (a === 'toggle') {
+      S[0] ^= 1 << i
+      S[1] |= 1 << i
+    }
+
+    if (a === 'flip') {
+      S[i] = +!S[i]
+      if (m.kind === 'prices') S[3] = -1
+      if (m.kind === 'basket') S[4] = -1
+    }
+    if (a === 'set') {
+      S[i] = j
+      if (intermediate && m.kind === 'growth') S[1] |= 1 << j
+    }
+    if (a === 'see') S[0] |= i
+    if (S.join() !== old.join()) {
+      historyList.push(old)
+      if (historyList.length > 50) historyList.shift()
+    }
+    msg = tone = ''
+    save()
+    paint()
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (labWidths) {
+        $('work')
+          .querySelectorAll(motionBars)
+          .forEach((el, t) => {
+            if (!labWidths[t]) return
+            const [width, flex] = labWidths[t]
+            if (width && el.style.width !== width)
+              el.animate([{ width }, { width: el.style.width }], {
+                duration: 380,
+                easing: 'ease-out',
+              })
+            if (flex && el.style.flex !== flex)
+              el.animate(
+                [{ flexGrow: parseFloat(flex) }, { flexGrow: parseFloat(el.style.flex) }],
+                { duration: 380, easing: 'ease-out' },
+              )
+          })
+
+        if (m.money && a === 'inc') {
+          const card = $('work').querySelectorAll('.controlA')[i]
+          if (j === 1)
+            card.querySelectorAll('.has')[S[i] - 1]?.animate(
+              [
+                { transform: 'translateY(-32px) rotate(-15deg)', opacity: 0 },
+                { transform: 'none', opacity: 1 },
+              ],
+              { duration: 420 },
+            )
+          if (oldNote) {
+            const node = document.createElement('div')
+            node.className = 'returnedNote'
+            node.textContent = i ? 10 : 5
+            node.style.cssText =
+              'top:' +
+              oldNote.top +
+              'px;left:' +
+              oldNote.left +
+              'px;width:' +
+              oldNote.width +
+              'px;height:' +
+              oldNote.height +
+              'px;background:' +
+              (i ? '#ffd893' : '#a0eada')
+            root.append(node)
+            node.animate(
+              [
+                { transform: 'none', opacity: 1 },
+                { transform: 'translateY(-46px) rotate(15deg)', opacity: 0 },
+              ],
+              { duration: 370 },
+            ).onfinish = () => node.remove()
+          }
+        }
+        if (m.kind === 'lab')
+          $('work')
+            .querySelector('.sumline')
+            .animate([{ transform: 'scale(.96)' }, { transform: 'none' }], { duration: 210 })
+      }
+      if (m.kind === 'measure' && a === 'inc') {
+        const card = $('work').querySelectorAll('.meters .boxy')[i]
+        const target = card.querySelectorAll('.exists,.picked')
+        if (j > 0)
+          target[target.length - 1]?.animate(
+            [
+              { transform: 'translateY(-32px) scale(.4)', opacity: 0.2 },
+              { transform: 'none', opacity: 1 },
+            ],
+            { duration: 360 },
+          )
+        else
+          card
+            .querySelector('strong:last-of-type')
+            ?.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 260 })
+      }
+      $('work')
+        .querySelectorAll('.fill i')
+        .forEach((el, t) => {
+          if (oldWidths[t] && el.style.width !== oldWidths[t])
+            el.animate([{ width: oldWidths[t] }, { width: el.style.width }], {
+              duration: 380,
+              easing: 'ease-out',
+            })
+        })
+      if (origin) {
+        const end = pos(S[i] ? '.crate' : '.stock')
+        if (end) {
+          const img = document.createElement('img')
+          img.src = ART[m.visual.products[i][0]]
+          img.alt = ''
+          img.className = 'flight'
+          img.style.cssText =
+            'position:fixed;left:' +
+            origin.x +
+            'px;top:' +
+            origin.y +
+            'px;width:' +
+            origin.width +
+            'px;height:' +
+            origin.height +
+            'px;pointer-events:none;z-index:110;'
+          frame.append(img)
+          img.animate(
+            [
+              { transform: 'translate(0,0)' },
+              {
+                transform: `translate(${end.x - origin.x + (end.width - origin.width) / 2}px,${end.y - origin.y + (end.height - origin.height) / 2}px) scale(${end.width / origin.width})`,
+              },
+            ],
+            { duration: 390, easing: 'ease-in-out' },
+          ).onfinish = () => img.remove()
+        }
+      }
+      if (m.kind === 'measure' && a === 'inc') {
+        const card = $('work').querySelectorAll('.meters .boxy')[i]
+        const target = card.querySelectorAll('.exists,.picked')
+        if (j > 0)
+          target[target.length - 1]?.animate(
+            [
+              { transform: 'translateY(-32px) scale(.4)', opacity: 0.2 },
+              { transform: 'none', opacity: 1 },
+            ],
+            { duration: 360 },
+          )
+        else
+          card
+            .querySelector('strong:last-of-type')
+            ?.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 260 })
+      }
+      if (fromTicket) {
+        const to = root
+          .querySelector('[data-do="pick:' + returned + '"] img')
+          ?.getBoundingClientRect()
+        if (to) {
+          const flight = document.createElement('img')
+          flight.alt = ''
+          flight.src = ART[m.rows[returned][0]]
+          flight.className = 'flight'
+          flight.style.cssText =
+            'left:' +
+            fromTicket.x +
+            'px;top:' +
+            fromTicket.y +
+            'px;width:' +
+            fromTicket.width +
+            'px;height:' +
+            fromTicket.height +
+            'px'
+          frame.append(flight)
+          flight.animate(
+            [
+              { transform: 'none' },
+              {
+                transform:
+                  'translate(' +
+                  (to.x - fromTicket.x + (to.width - fromTicket.width) / 2) +
+                  'px,' +
+                  (to.y - fromTicket.y + (to.height - fromTicket.height) / 2) +
+                  'px) scale(' +
+                  to.width / fromTicket.width +
+                  ')',
+              },
+            ],
+            { duration: 430, easing: 'ease-in-out' },
+          ).onfinish = () => flight.remove()
+        }
+      }
+      if (movesFunds) {
+        const dest = root
+          .querySelectorAll('.flowAccounts img')
+          [1 - sourceIndex].getBoundingClientRect()
+        const coin = document.createElement('div')
+        coin.className = 'flyingAmount'
+        coin.innerHTML = pic('coin') + M(m.kind === 'payPix' ? 2 : 1)
+        coin.style.left = startPoint.left + startPoint.width / 2 - 39 + 'px'
+        coin.style.top = startPoint.top + startPoint.height / 2 + 'px'
+        frame.append(coin)
+        const dx = dest.left - startPoint.left
+        coin.animate(
+          [
+            { transform: 'translate(0,0)' },
+            { transform: 'translate(' + dx / 2 + 'px,-52px)' },
+            { transform: 'translate(' + dx + 'px,0)' },
+          ],
+          { duration: 550, easing: 'ease-in-out' },
+        ).onfinish = () => coin.remove()
+      }
+    }
+    if (
+      m.kind === 'trade' &&
+      a === 'set' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      if (investigating) {
+        tradeAfter(tradeStart, i, j, root, ART)
+        if ((i === 0 && j > 0) || (i === 1 && !j))
+          root.querySelectorAll('.pocket .tokens img').forEach((coin, k) => {
+            coin.animate(
+              [
+                { transform: 'translateY(-48px) scale(.55)', opacity: 0 },
+                { transform: 'none', opacity: 1 },
+              ],
+              { duration: 300, delay: k * 32, fill: 'backwards' },
+            )
+          })
+      } else {
+        const obj = $('mygoods').querySelector('img')
+        obj.animate(
+          [
+            { transform: 'translateX(' + (i ? 80 : -70) + 'px) scale(.74)', opacity: 0.3 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 380, easing: 'ease-out' },
+        )
+      }
+    }
+    if (from && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const dest = splitting
+        ? root.querySelector(
+            j === 1 ? '[data-zone="' + i + '"] .tokens .pic:last-child' : '.freeMoney .pic',
+          )
+        : transfer
+          ? root.querySelector('[data-do="inc:' + i + ':' + -j + '"] .cash')
+          : root.querySelector('[data-do="place:' + i + '"] img')
+      if (!dest) return
+      const to = dest.getBoundingClientRect(),
+        ghost = source.cloneNode(true)
+      ghost.classList.add('flight')
+      ghost.style.cssText =
+        'left:' +
+        from.x +
+        'px;top:' +
+        from.y +
+        'px;width:' +
+        from.width +
+        'px;height:' +
+        from.height +
+        'px'
+      frame.append(ghost)
+      ghost.animate(
+        [
+          { transform: 'translate(0,0)' },
+          {
+            transform:
+              'translate(' +
+              (to.x - from.x) +
+              'px,' +
+              (to.y - from.y) +
+              'px) scale(' +
+              to.width / from.width +
+              ')',
+          },
+        ],
+        { duration: 380, easing: 'ease-in-out' },
+      ).onfinish = () => ghost.remove()
+    }
+  }
+
+  const entries = new Map()
+  const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+  const noteKey = () => 'zero.inventor.' + host.attemptId + '.' + key()
+  function logbook() {
+    if (!entries.has(key())) {
+      let text = ''
+      try {
+        if (host.attemptId) text = sessionStorage.getItem(noteKey()) || ''
+      } catch {}
+      entries.set(key(), { text, tests: [], trials: [] })
+    }
+    return entries.get(key())
+  }
+  function snapshot(state = S) {
+    if (m.kind === 'lab') return labSnapshot(m, n, state)
+    const richer = (investigating && detailNotes(state, m, detail)) || detail(state, m)
+    if (richer) return richer
+    const v = m.visual
+    if (m.kind === 'link')
+      return state.map((id, i) => i + 1 + ' · ' + (id < 0 ? '…' : m.rows[id][1])).join(' / ')
+    if (m.kind === 'kit' && !state.some(Boolean)) return 'Cesta vazia · ' + m.calc(state)
+    if (m.kind === 'kit')
+      return (
+        v.products
+          .filter((_, i) => state[i])
+          .map((t) => t[1])
+          .join(' + ') +
+        ' → ' +
+        m.calc(state)
+      )
+    if (m.kind === 'ledger' && !state.some(Boolean)) return 'Nenhum registro · ' + m.calc(state)
+    if (m.kind === 'ledger')
+      return (
+        v.arr
+          .filter((_, i) => state[i])
+          .map((t) => t[1])
+          .join(' + ') +
+        ' → ' +
+        m.calc(state)
+      )
+    if (m.kind === 'review')
+      return v.items.filter((_, i) => state[i]).join(' ') || 'Nenhuma evidência selecionada.'
+    if (m.kind === 'test') return v.show(state[0]) + ' → ' + m.calc(state)
+    if (m.kind === 'measure')
+      return state[0] + ' × R$ 5 + ' + state[1] + ' × R$ 10 → ' + m.calc(state)
+    return m.calc(state)
+  }
+  function compareLog() {
+    const item = logbook()
+    if (item.tests.length < 2) return
+    if (advancedInventor) {
+      const [first, second] = item.trials
+      if (!first || !second) return
+      const changed = second.flatMap((value, i) => (value === first[i] ? [] : [i]))
+      $('compareNote').textContent =
+        m.kind === 'lab'
+          ? (changed.length === 1
+              ? 'Você mudou só um dado. ' + m.controls[changed[0]].label + '. '
+              : 'Mais de um dado mudou. Tente isolar um deles. ') +
+            resultOf(m, n, first) +
+            ' → ' +
+            resultOf(m, n, second)
+          : 'Compare as posições ' +
+            changed.map((i) => i + 1).join(' e ') +
+            '. Que pista mudou sua decisão?'
+      return
+    }
+    const old = item.trials?.[0],
+      recent = item.trials?.[1]
+    if (
+      !old ||
+      !recent ||
+      ![old, recent].every(
+        (a) =>
+          Array.isArray(a) &&
+          a.length === S.length &&
+          a.every((x) => Number.isInteger(x) && Math.abs(x) <= 20),
+      )
+    )
+      return
+    let tip = 'O que mudou entre os dois testes?'
+    const moneyDiff = (x, label) =>
+      label +
+      (Math.abs(x) < 0.005
+        ? ' ficou igual.'
+        : (x > 0 ? ' aumentou ' : ' diminuiu ') + cash(Math.abs(x)) + '.')
+    if (m.kind === 'kit')
+      tip = moneyDiff(
+        old.reduce((sum, x, i) => sum + (x - recent[i]) * m.visual.products[i][2], 0),
+        'O saldo',
+      )
+    if (m.kind === 'payPix')
+      tip = moneyDiff(2 * (recent[0] - old[0]), 'O saldo da loja') + ' A soma continua em R$ 30.'
+    if (m.kind === 'race') {
+      const delta = (t) => m.visual.compound(t) - m.visual.simple(t)
+      tip = moneyDiff(delta(recent[0]) - delta(old[0]), 'A diferença entre os saldos')
+    }
+    if (investigating) {
+      if (m.kind === 'test') {
+        const [a, b] = [old[0], recent[0]]
+        tip = 'Compare os resultados. ' + m.visual.show(a) + ' → ' + m.visual.show(b) + '.'
+        if (n === 41) tip = moneyDiff((b - a) * 200, 'O saldo final')
+        if ([12, 43, 46].includes(n))
+          tip = 'Compare a variação. ' + m.calc(old) + ' → ' + m.calc(recent) + '.'
+        if (n === 45)
+          tip = 'A massa útil mudou de ' + num(a * 675) + ' g para ' + num(b * 675) + ' g.'
+      }
+      if (m.kind === 'basket')
+        tip = moneyDiff(
+          m.visual.arr.reduce((k, [p], i) => k + (recent[i] - old[i]) * p, 0),
+          'O preço de A',
+        )
+    } else {
+      if (m.kind === 'test' && n === 43 && r === 1)
+        tip = moneyDiff(-9 * (recent[0] - old[0]), 'O custo da cesta')
+      if (m.kind === 'test' && n === 41)
+        tip = moneyDiff(-25 * (recent[0] - old[0]), 'O saldo livre')
+      if (m.kind === 'test' && n === 45 && r === 1)
+        tip =
+          'A massa útil mudou de ' + num(old[0] * 675) + ' g para ' + num(recent[0] * 675) + ' g.'
+      if (m.kind === 'test' && (n === 9 || n === 42))
+        tip = moneyDiff((recent[0] - old[0]) * (n === 42 ? 22.5 : 10), 'O saldo')
+    }
+    if (m.kind === 'weeks') tip = moneyDiff((recent[0] - old[0]) * m.visual.d, 'O valor guardado')
+    if (m.kind === 'measure')
+      tip = moneyDiff((recent[0] - old[0]) * 5 + (recent[1] - old[1]) * 10, 'O total')
+    if (m.kind === 'ledger')
+      tip = moneyDiff(
+        old.reduce((sum, x, i) => sum + (recent[i] - x) * m.visual.arr[i][0], 0),
+        'O total',
+      )
+    $('compareNote').textContent = investigating ? drift(old, recent, tip, m, n) : tip
+  }
+
+  function journal() {
+    const [word, definition, example] = games[n - 1].words
+    $('library').innerHTML =
+      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${research ? prediction(phase === 'win') : ''}<label for="hyp">Minha previsão ou explicação</label><textarea rows="2" maxlength="280" id="hyp" placeholder="Se eu mudar… acho que… porque…"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div>${research ? '<small class="keepTwo">O caderno guarda os dois últimos testes desta estrela.</small>' : ''}<ol id="savedTests"  aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    $('library').setAttribute('aria-label', 'Caderno de investigação')
+    $('hyp').value = logbook().text
+    $('hyp').oninput = () => {
+      logbook().text = $('hyp').value
+      try {
+        if (host.attemptId) sessionStorage.setItem(noteKey(), logbook().text)
+      } catch {}
+    }
+    showTests()
+    $('library').showModal()
+  }
+  function showTests() {
+    $('savedTests').replaceChildren(
+      ...logbook().tests.map((t, i) => {
+        const li = document.createElement('li'),
+          entry = logbook()
+        li.textContent = t
+        const trial = entry.trials?.[i]
+        if (phase === 'work' && entry.trials?.length === entry.tests.length && trial) {
+          const b = document.createElement('button')
+          b.type = 'button'
+          b.dataset.do = 'recall:' + i
+          b.setAttribute('aria-label', 'Retomar teste ' + (i + 1))
+          if (S.join() === trial.join()) {
+            b.textContent = 'Atual'
+            b.disabled = true
+          } else b.textContent = 'Retomar'
+          li.append(b)
+        }
+        return li
+      }),
+    )
+    $('compareNote').textContent = ''
+    $('library').querySelector('[data-do=recordTest]').hidden = phase === 'win'
+    $('clearTest').hidden = phase === 'win' || !logbook().tests.length
+    compareLog()
+  }
+
+  function words() {
+    if (inventor) return journal()
+    const [word, definition, example] = games[n - 1].words
+    $('library').innerHTML =
+      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de palavras</small><h2 id="word">${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    $('library').setAttribute('aria-label', 'Caderno de palavras')
+    $('library').showModal()
+  }
+  listen($('library'), 'close', () => {
+    silence()
+    $('library').removeAttribute('aria-label')
+  })
+  function adult() {
+    $('library').innerHTML =
+      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${inventor ? games[n - 1].skill : advanced ? games[n - 1].objective : m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
+    $('library').showModal()
+  }
+  function run(str) {
+    if (busy) return
+    if (inventor) {
+      if (str.startsWith('forecast:') && m.forecast && phase === 'work') {
+        const j = +str.slice(-1),
+          entry = logbook()
+        entry.guess = entry.guess === j ? undefined : j
+        save()
+        for (const el of $('library').querySelectorAll('.forecast button')) {
+          const active = entry.guess === +el.dataset.do.slice(-1)
+          el.classList.toggle('active', active)
+          el.setAttribute('aria-pressed', active)
+        }
+        const predict = root.querySelector('button.predict')
+        if (predict && !historyList.length && S.join() === m.init.join())
+          predict.innerHTML =
+            ico('BookOpen') + (entry.guess ? ' Rever previsão' : ' Fazer previsão')
+        return
+      }
+      if (str.startsWith('recall:') && phase === 'work') {
+        const stored = logbook().trials?.[Number(str.split(':')[1])]
+        if (!stored) return
+        historyList.push(S.slice())
+        S = stored.slice()
+        chosen = reason = -1
+        msg = tone = record = ''
+        $('library').close()
+        save()
+        paint()
+        $('play').scrollTop = 0
+        $('notebook').focus({ preventScroll: true })
+        return
+      }
+      if (str === 'clearTest') {
+        logbook().pin = false
+        const entry = logbook()
+        entry.tests.pop()
+        entry.trials?.pop()
+        save()
+        showTests()
+        $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
+        return
+      }
+      if (str === 'unpin') {
+        logbook().pin = false
+        paint()
+        return
+      }
+      if (str === 'recordTest' || str === 'pin' || str === 'variant') {
+        const entry = logbook(),
+          s = snapshot(),
+          same = entry.trials.at(-1)?.join() === S.join()
+        if (!same) {
+          entry.tests = [...entry.tests, s].slice(-2)
+          entry.trials = [...entry.trials, S.slice()].slice(-2)
+        }
+        if (str !== 'recordTest') {
+          silence()
+          entry.pin = true
+          if (str === 'variant') {
+            // A estrela já foi registrada. Explorar outros valores não altera a tentativa concluída.
+            exploring = true
+            phase = 'work'
+            reason = -1
+            historyList = []
+            record = ''
+          }
+          msg = tone = ''
+          save()
+          paint()
+          $('work').querySelector('button:not(:disabled)')?.focus({ preventScroll: true })
+          if (innerWidth < 741) root.querySelector('.pinCard')?.scrollIntoView({ block: 'nearest' })
+          return
+        }
+        showTests()
+        save()
+        $('library').querySelector('[data-do="recordTest"]').textContent = same
+          ? 'Já registrado'
+          : 'Registrado ✓'
+        return
+      }
+    }
+    const [a, b, c] = str.split(':'),
+      i = +b,
+      j = +c
+    if (advancedInventor && demo && stage === 3 && (a === 'tell' || a === 'listen'))
+      return speaking ? silence() : say(demoText())
+    if (intermediate && demo && (a === 'tell' || a === 'listen')) {
+      const turnOn = !narrated
+      silence()
+      narrated = turnOn
+      paused = !turnOn
+      paint()
+      showStep()
+      return
+    }
+    if (['listen', 'readWord'].includes(a) && speaking) return silence()
+    if (a === 'words') {
+      silence()
+      return words()
+    }
+    if (a === 'table' && m.kind === 'lab') {
+      silence()
+      return ledgerView({ m, n, r, S, $, btn })
+    }
+    if (a === 'table' && investigating && [42, 43].includes(n)) {
+      silence()
+      return timelineTable({
+        n,
+        r,
+        S,
+        $,
+        btn,
+        visual: inventorModel(games[n - 1].rounds[1], 1, true).visual,
+      })
+    }
+    if (a === 'readWord') return say([...games[n - 1].words.slice(0, 3), ...(m.forecast || [])])
+
+    silence()
+    if (a === 'map') return leave()
+    if (a === 'page') {
+      menu(i)
+      return $('trail')
+        .querySelector('[data-do="page:' + i + '"]')
+        .focus({ preventScroll: true })
+    }
+    if (a === 'enter') return transact(() => host.open(i))
+    if (a === 'level') {
+      if (demo) endDemo(true)
+      if (i === r || field) return
+      return transact(async () => {
+        await flush()
+        enter(n, i)
+      })
+    }
+    if (a === 'adult') {
+      if (demo) {
+        paused = true
+        paint()
+        showStep()
+      }
+      return adult()
+    }
+    if (a === 'close') return $('library').close()
+    if (
+      demo &&
+      ['listen', 'voice', 'prompt', 'adult', 'pauseDemo', 'demoPrev', 'demoNext'].includes(a)
+    ) {
+      paused = a === 'pauseDemo' ? !paused : true
+      if (a === 'demoPrev' || a === 'demoNext')
+        return jumpStep(Math.min(3, Math.max(0, stage + (a === 'demoPrev' ? -1 : 1))))
+      paint()
+      showStep()
+      if (a === 'pauseDemo') return
+      if (a === 'voice' || a === 'listen' || a === 'prompt') return say(demoText())
+    }
+    if (a === 'listen') {
+      if (!$('trail').hidden)
+        return say(
+          'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
+        )
+      return say(
+        phase === 'why'
+          ? [
+              ...(advanced ? [m.evidence || m.q] : []),
+              ...(advancedInventor && m.kind === 'review'
+                ? m.visual.items.filter((_, i) => S[i])
+                : []),
+              m.ask || 'Como você explicaria o resultado?',
+              ...reasons(),
+            ]
+          : phase === 'win'
+            ? m.evidence
+              ? [m.ask, m.proof[reason], m.why]
+              : [advanced && r === 2 ? m.ask : m.success, m.why]
+            : [
+                m.q,
+                m.goal,
+                ...(intermediate
+                  ? inventor
+                    ? m.kind === 'lab'
+                      ? labSpeech(m, n, S)
+                      : inventorSpeech(m, S)
+                    : readData(m, S)
+                  : m.facts
+                    ? [...m.facts, ...m.ids.map((k) => m.rows[k][1] + '. ' + m.rows[k][2])]
+                    : (m.visual?.facts || m.visual?.items || m.visual?.goods || []).map(
+                        (t) => t[1],
+                      )),
+              ],
+      )
+    }
+    if (a === 'voice' || a === 'prompt')
+      return say(a === 'prompt' ? (phase === 'why' ? m.ask : m.q) : msg || m.q)
+    if (a === 'endDemo') return endDemo(true)
+    if (a === 'againDemo') {
+      const voice = narrated
+      endDemo(false)
+      startDemo()
+      if (voice) run('tell')
+      return
+    }
+    if (demo) return
+    if (a === 'demo') return startDemo()
+    if (a === 'next')
+      return count(n) < 3
+        ? enter(
+            n,
+            range3.find((l) => !won(n, l)),
+          )
+        : n === games.length || host.noNext
+          ? leave()
+          : transact(() => host.open(n + 1))
+    if (a === 'barter')
+      return feedback('Leo não quer a pipa. Procure uma pessoa que queira comprá-la.')
+    if (a === 'hint') {
+      if (!exploring) host.onHint?.(r)
+      if (!field) save()
+      const words = games[n - 1].words
+      feedback(
+        m.cue && phase === 'why'
+          ? msg === m.cue
+            ? words[1]
+            : m.cue
+          : inventor && phase === 'why' && msg === words[3]
+            ? words[1]
+            : advanced
+              ? phase === 'why'
+                ? words[3]
+                : msg === m.h
+                  ? advancedInventor && words[2] === m.h
+                    ? words[1]
+                    : words[2]
+                  : m.h
+              : intermediate && phase === 'why'
+                ? msg === words[3]
+                  ? words[2]
+                  : words[3]
+                : m.h,
+        'hinting',
+      )
+      return
+    }
+    if (a === 'restart') {
+      if (phase === 'win') return transact(() => host.restart())
+      if (advancedInventor) logbook().pin = false
+      if (m.forecast) logbook().guess = undefined
+      reset()
+      $('play').scrollTop = 0
+      return
+    }
+    if (a === 'undo') {
+      if (phase === 'why') {
+        phase = 'work'
+        reason = -1
+      } else if (historyList.length) S = historyList.pop()
+      chosen = -1
+      msg = tone = ''
+      save()
+      paint()
+      return
+    }
+    if (a === 'selectCoin') return change(['pick', 9])
+    if (a === 'dropCoin') {
+      if (S[0] + S[1] < m.visual.total) {
+        chosen = -1
+        change(['inc', i, 1])
+      }
+      return
+    }
+    if (a === 'why') {
+      reason = i
+      msg = advanced
+        ? 'Confira sua escolha com os dados do caso.'
+        : intermediate
+          ? 'Confira se a explicação combina com as duas pistas.'
+          : ''
+      tone = ''
+      save()
+      paint()
+      return
+    }
+    if (a === 'check') return check()
+    change([a, i, j])
+  }
+  if (advancedInventor) {
+    listen(root, 'input', (e) => {
+      const el = e.target
+      if (busy || !el.matches('.labRange') || demo || phase !== 'work') return
+      const i = +el.dataset.index
+      if (el.dataset.before === undefined) {
+        el.dataset.before = S[i]
+        silence()
+      }
+      S[i] = +el.value
+      const tmp = document.createElement('div')
+      tmp.innerHTML = bench()[0]
+      const old = $('work')
+      for (const q of [
+        '.weights',
+        '.wtext',
+        '.readingA',
+        '.sumline',
+        '.chartA',
+        '.outbars',
+        '.journey',
+        '.stack',
+        '.keyStack',
+      ]) {
+        if (tmp.querySelector(q)) old.querySelector(q).replaceWith(tmp.querySelector(q))
+      }
+      const pin = root.querySelector('.pinCard')
+      if (pin && compareNow()) pin.outerHTML = compareNow()
+      const c = tmp.querySelectorAll('.controlA')[i],
+        k = old.querySelectorAll('.controlA')[i]
+      for (const q of ['.moveA', '.ticks']) k.querySelector(q).replaceWith(c.querySelector(q))
+      el.setAttribute('aria-valuetext', m.controls[i].show(m.values(S)[i]))
+    })
+    listen(root, 'change', (e) => {
+      const el = e.target
+      if (
+        busy ||
+        !el.matches('.labRange') ||
+        demo ||
+        phase !== 'work' ||
+        el.dataset.before === undefined
+      )
+        return
+      const i = +el.dataset.index,
+        old = S.slice()
+      old[i] = +el.dataset.before
+      if (old.join() !== S.join()) {
+        historyList.push(old)
+        if (historyList.length > 50) historyList.shift()
+      }
+      msg = tone = ''
+      save()
+      paint()
+      root
+        .querySelectorAll('.labRange')
+        [Array.from(m.controls.slice(0, i)).filter((c) => c.values.length >= 5).length]?.focus({
+          preventScroll: true,
+        })
+    })
+  }
+  if (inventor) {
+    listen(root, 'input', (e) => {
+      const el = e.target
+      if (el.id !== 'adjust' || demo || phase !== 'work') return
+      if (el.dataset.before === undefined) {
+        el.dataset.before = S[0]
+        silence()
+      }
+      const x = Number(el.value),
+        v = m.visual
+      S[0] = x
+      el.setAttribute('aria-valuetext', v.show(x))
+      root.querySelectorAll('.blocks i').forEach((tick, i) => {
+        tick.classList.toggle('painted', i < x)
+      })
+      for (const q of ['.meterTitle b', '.stepper b']) root.querySelector(q).textContent = v.show(x)
+      root.querySelector('.reading').textContent = v.detail(x).replaceAll('R$ ', 'R$\u00a0')
+      root.querySelector('.sumline').textContent = m.calc(S)
+      root
+        .querySelector('.contrastLab')
+        ?.replaceWith(
+          document
+            .createRange()
+            .createContextualFragment(
+              (investigating ? investigationLab : miniLab)(n, r, x, v, strip),
+            ),
+        )
+      const buttons = root.querySelectorAll('.stepper button')
+      buttons[0].disabled = x === 0
+      buttons[1].disabled = x === v.hi
+    })
+    listen(root, 'change', (e) => {
+      const el = e.target
+      if (el.id !== 'adjust' || demo || phase !== 'work' || el.dataset.before === undefined) return
+      const previous = Number(el.dataset.before)
+      if (S[0] !== previous) {
+        historyList.push([previous])
+        if (historyList.length > 50) historyList.shift()
+      }
+      msg = tone = ''
+      save()
+      paint()
+      $('adjust')?.focus({ preventScroll: true })
+    })
+  }
+  const live = document.createElement('div')
+  live.id = 'announce'
+  live.className = 'screenOnly'
+  live.setAttribute('aria-live', 'polite')
+  live.setAttribute('aria-atomic', 'true')
+  frame.append(live)
+  listen(root, 'click', (e) => {
+    const b = e.target.closest('button[data-do]')
+    if (b && !b.disabled) run(b.dataset.do)
+  })
+
+  let paused = false,
+    narrated = false
+  const demoText = () => (m.lines || demoLines[m.kind])[stage]
+  function startDemo() {
+    saved = {
+      S,
+      first,
+      phase,
+      historyList,
+      msg,
+      tone,
+      reason,
+      record,
+      chosen,
+      m,
+      scroll: $('play').scrollTop,
+    }
+    demo = true
+    stage = 0
+    paused = false
+    narrated = false
+    if (intermediate) {
+      if (m.kind === 'trade')
+        m = {
+          ...m,
+          q: investigating
+            ? 'Veja como o dinheiro passa da venda para a compra.'
+            : 'No exemplo, Lia vende a pipa, paga a bola e desfaz a compra.',
+        }
+      if (m.kind === 'link')
+        m = {
+          ...m,
+          q: 'Um exemplo com o primeiro bilhete. ' + m.facts[0],
+          facts: [m.facts[0]],
+          init: [-1],
+        }
+    } else {
+      if (m.kind === 'pack' && n === 3)
+        m = {
+          ...m,
+          q: 'No exemplo, teste quanto custam dois produtos.',
+          example: [
+            ['flip', 2],
+            ['flip', 1],
+            ['flip', 2],
+          ],
+        }
+      if (m.kind === 'race')
+        m = { ...m, q: 'No exemplo, avance as duas contas e compare os ganhos.', init: [2] }
+      if (m.kind === 'date' && n === 29)
+        m = { ...m, q: 'No exemplo, acompanhe os dias depois do crédito.', init: [13] }
+      if (m.kind === 'audit')
+        m = {
+          ...m,
+          q: 'No exemplo, pratique marcar e desmarcar opções.',
+          visual: {
+            ...m.visual,
+            facts: [
+              ['book', 'Livro'],
+              ['pencil', 'Lápis'],
+              ['ball', 'Bola'],
+              ['kite', 'Pipa'],
+            ],
+          },
+        }
+      if (m.kind === 'pay')
+        m = {
+          ...m,
+          visual: { p: 6, a: 'bread', item: 'pão' },
+          q: 'No exemplo, o pão custa seis reais.',
+          calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
+        }
+      if (m.kind === 'link')
+        m = {
+          ...m,
+          q: 'Lia vai desenhar. Escolha o que ela precisa.',
+          ids: [1, 0],
+          rows: [
+            ['pencil', 'Lápis', 'Serve para escrever e desenhar.'],
+            ['ball', 'Bola', 'Serve para jogar.'],
+          ],
+          facts: ['Desenhar no papel.'],
+          init: [-1],
+          example: [
+            ['pick', 0],
+            ['place', 0],
+            ['place', 0],
+          ],
+        }
+    }
+    reset(false)
+    paint()
+    $('play').scrollTop = 0
+    showStep()
+  }
+  function jumpStep(i) {
+    clearTimeout(timer)
+    if (i === stage + 1) {
+      const act = m.example[stage]
+      stage++
+      change(act)
+    } else {
+      reset(false)
+      stage = 0
+      while (stage < i) change(m.example[stage++])
+      paint()
+    }
+    showStep()
+  }
+  function showStep() {
+    clearTimeout(timer)
+    if (!demo) return
+    if (narrated && !paused) {
+      const step = stage
+      say(demoText(), () => {
+        if (!demo || paused || step !== stage || stage === 3) return
+        timer = setTimeout(() => {
+          if (demo && narrated && !paused && step === stage) jumpStep(stage + 1)
+        }, 850)
+      })
+    }
+    if (stage === 3) return
+    const act = m.example[stage],
+      el = $('inside').querySelector('[data-do="' + act.join(':') + '"]')
+    el?.classList.add('pointer')
+    if (advanced && innerWidth < 741) el?.scrollIntoView({ block: 'nearest' })
+    if (!paused && !narrated)
+      timer = setTimeout(
+        () => {
+          if (demo && !paused) jumpStep(stage + 1)
+        },
+        Math.max(3300, demoText().length * 75),
+      )
+  }
+  function endDemo(redraw) {
+    silence()
+    clearTimeout(timer)
+    demo = false
+    ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m } = saved)
+    if (redraw) {
+      paint()
+      $('play').scrollTop = saved.scroll
+      $('play').querySelector('[data-do="demo"]')?.focus({ preventScroll: true })
+    }
+  }
+  function demoPanel() {
+    if (intermediate)
+      return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(4)
+        .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
+        .join(
+          '',
+        )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+
+    return `<div class="demoBox"><div class="demoProgress">${range(4)
+      .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
+      .join(
+        '',
+      )}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+  }
+  listen(document, 'visibilitychange', () => {
+    if (document.hidden) {
+      silence()
+      if (demo) {
+        paused = true
+        paint()
+        showStep()
+      }
+    }
+  })
+
+  let drag = null
+  listen(root, 'pointerdown', (e) => {
+    const el = e.target.closest('.pick,.walletButton,.freeMoney,.stock button,.crate button')
+    if (!el || demo || phase !== 'work' || el.disabled || drag || !e.isPrimary) return
+    drag = { el, x: e.clientX, y: e.clientY, id: e.pointerId }
+  })
+  listen(root, 'pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return
+    if (!drag.ghost) {
+      const g = document.createElement('div')
+      drag.ghost = g
+      g.className = 'ghost'
+      g.setAttribute('aria-hidden', 'true')
+      g.innerHTML = (drag.el.querySelector('.pic') || drag.el.firstElementChild).outerHTML
+      frame.append(g)
+    }
+    drag.ghost.style.left = e.clientX + 'px'
+    drag.ghost.style.top = e.clientY + 'px'
+  })
+  listen(root, 'pointerup', (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    const d = drag
+    drag = null
+    if (!d.ghost) return
+    d.ghost.remove()
+    if (!d.el.isConnected) return
+    const target = root.elementFromPoint(e.clientX, e.clientY)
+    if (
+      inventor &&
+      m.kind === 'kit' &&
+      ((d.el.closest('.stock') && target?.closest('.crate')) ||
+        (d.el.closest('.crate') && target?.closest('.stock')))
+    ) {
+      const i = Number(d.el.dataset.do.split(':')[1])
+      if (Boolean(S[i]) === Boolean(d.el.closest('.crate'))) run('flip:' + i)
+    } else if (d.el.classList.contains('freeMoney') && target?.closest('[data-zone]'))
+      run('dropCoin:' + target.closest('[data-zone]').dataset.zone)
+    else if (d.el.classList.contains('pick') && target?.closest('[data-do^="place:"]')) {
+      chosen = +d.el.dataset.do.split(':')[1]
+      run(target.closest('button').dataset.do)
+    } else if (d.el.classList.contains('walletButton') && target?.closest('.till'))
+      run(d.el.dataset.do)
+    else {
+      const prevent = (e) => {
+        e.stopImmediatePropagation()
+        e.preventDefault()
+      }
+      d.el.addEventListener('click', prevent, { once: true, capture: true })
+      setTimeout(() => d.el.removeEventListener('click', prevent, true), 250)
+    }
+  })
+  listen(window, 'blur', () => {
+    drag?.ghost?.remove()
+    drag = null
+  })
+  listen(root, 'pointercancel', () => {
+    drag?.ghost?.remove()
+    drag = null
+  })
+  listen(root, 'keydown', (e) => {
+    if (e.key === 'Escape' && !$('library').open && !$('play').hidden)
+      demo ? endDemo(true) : leave()
+  })
+
+  if (host.screen === 'map') {
+    menu()
+    if (host.warning)
+      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  } else enter(host.game, host.level)
+  return {
+    audio(active, failed) {
+      if (active) {
+        started = true
+        clearTimeout(fallback)
+      }
+      if (!active && afterVoice && (started || failed)) {
+        const next = afterVoice
+        clearTimeout(fallback)
+        afterVoice = undefined
+        next()
+      }
+      audioUI(active)
+      if (failed) notice('A voz não está disponível agora. Você pode continuar lendo.')
+    },
+    destroy() {
+      life.abort()
+      clearTimeout(fallback)
+      afterVoice = undefined
+      clearTimeout(timer)
+      clearTimeout(delay)
+      if (dirty) void flush().catch(() => {})
+      host.stop()
+      root.replaceChildren()
+    },
+  }
+}

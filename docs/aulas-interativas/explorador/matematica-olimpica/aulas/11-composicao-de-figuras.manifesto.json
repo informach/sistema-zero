@@ -29,45 +29,137 @@
       "plannedVideo": "Título: Mover sem mudar\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 6."
     },
     {
-      "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 4 linhas e 3 colunas. 4 vezes 3 é igual a 12 unidades quadradas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cubra o retângulo com as 3 peças: sem buraco e sem passar da borda.",
+                "hints": [
+                  "Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.",
+                  "Ficou algum buraco? Uma peça passou da borda?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_area",
+                  "momento": 1,
+                  "colunas": 3,
+                  "linhas": 4,
+                  "pecas": [
+                    {
+                      "w": 3,
+                      "h": 1,
+                      "cor": "azul"
+                    },
+                    {
+                      "w": 1,
+                      "h": 3,
+                      "cor": "laranja"
+                    },
+                    {
+                      "w": 3,
+                      "h": 2,
+                      "cor": "amarela"
+                    }
+                  ],
+                  "cartas": [7, 12, 14]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_area",
+                  "area": 12,
+                  "whys": [
+                    {
+                      "value": 14,
+                      "text": "14 é o contorno. A área conta os quadradinhos de dentro.",
+                      "marca": "contorno"
+                    },
+                    {
+                      "value": 7,
+                      "text": "Some todos os quadradinhos, não só uma linha e uma coluna.",
+                      "marca": "linha"
+                    }
+                  ],
+                  "explanation": "Isso! 4 linhas de 3: 12 quadradinhos. A área é 12."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: ficou algum buraco? Uma peça passou da borda? Conte os quadradinhos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 7 por 6?",
+                "hints": [
+                  "Conte uma linha: 7. Quantas linhas de 7 há?",
+                  "Tirar o pedaço diminui o que sobra."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_area",
+                  "momento": 2,
+                  "colunas": 7,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "cartas": [13, 42, 48],
+                  "cartasSobra": [36, 42, 48]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_area",
+                  "area": 42,
+                  "whys": [
+                    {
+                      "value": 13,
+                      "text": "7 mais 6 não conta os quadradinhos: são 6 linhas de 7.",
+                      "marca": "linhas"
+                    },
+                    {
+                      "value": 48,
+                      "text": "48 passou. Cada linha tem 7 quadradinhos: conte as linhas.",
+                      "marca": "linhas"
+                    }
+                  ],
+                  "proximo": "Isso, 42! Agora tire o pedaço: arraste para fora ou toque nele.",
+                  "sobra": 36,
+                  "whysSobra": [
+                    {
+                      "value": 42,
+                      "text": "42 era antes de tirar.",
+                      "marca": "buraco"
+                    },
+                    {
+                      "value": 48,
+                      "text": "Tirar diminui. O pedaço saiu do retângulo.",
+                      "marca": "buraco"
+                    }
+                  ],
+                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "37.0"
-              },
-              {
-                "id": "b",
-                "label": "38.0"
-              },
-              {
-                "id": "c",
-                "label": "39.0"
-              },
-              {
-                "id": "d",
-                "label": "40.0"
-              },
-              {
-                "id": "e",
-                "label": "36.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Área total 42, menos 6: 36."
-          }
-        ]
-      }
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-composicao-de-figuras.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +248,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
@@ -168,20 +274,7 @@
         "version": 1,
         "blockIds": ["video-11-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

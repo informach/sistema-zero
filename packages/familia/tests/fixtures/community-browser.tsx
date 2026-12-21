@@ -4,19 +4,20 @@ import { SpaceViewClient } from '../../src/components/familia/community/space-vi
 
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
 
-/** 1.8: a Comunidade do Família, o fórum dos adultos como a própria página. */
+/**
+ * Um espaço da Comunidade em `/comunidade/[slug]` (o `SpaceViewClient`, com canais, tópicos e a
+ * conversa ao lado) e a grade fechada do Mural (`?mural=1`). O fórum dos adultos é a própria
+ * Comunidade desde a Mesa da família, lote 5 (`tests/mesa-comunidade-browser.mjs`).
+ */
 function Fixture() {
   const params = new URLSearchParams(window.location.search)
   return (
     <AppRouterContext.Provider value={router as never}>
       <SpaceViewClient
+        showcase={params.has('mural')}
         slug={params.get('slug') ?? 'clube-dos-criadores-adulto'}
         viewerId="22222222-aaaa-4222-8222-222222222222"
         initialChannel={params.get('canal')}
-        embedded={{
-          title: 'Comunidade',
-          lead: 'Troque experiências com famílias que vivem desafios parecidos com os seus.',
-        }}
       />
     </AppRouterContext.Provider>
   )

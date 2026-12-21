@@ -29,7 +29,7 @@ import {
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import { studioProjectIndexName } from '@sistemazero/core/studio/project-index-name'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
-import { MOLDA_LIMITS } from '@sistemazero/molda/assets'
+import { MOLDA_LIMITS, MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import { readSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { admitRegionalProjectAssets } from '@sistemazero/studio/pinta-regional-admission'
@@ -374,7 +374,15 @@ async function verifyMolda(
   signal: AbortSignal,
 ) {
   const { ticket, request } = intent
-  if (ticket.encoding.kind !== 'molda_document' || request.formatVersion !== 2) invalid()
+  // 2 a 6 (17/12/2026, 6 desde o Visionário): a página da aula declara a geração do documento com o piso do passo
+  // publicado (`lessonMoldaDeclaredFormatVersion`), nunca acima do que o Molda lê.
+  if (
+    ticket.encoding.kind !== 'molda_document' ||
+    !Number.isSafeInteger(request.formatVersion) ||
+    request.formatVersion < 2 ||
+    request.formatVersion > MOLDA_MAX_READ_VERSION
+  )
+    invalid()
   const verified = await readBlob(
     storage,
     ticket.storageKey,
@@ -384,9 +392,12 @@ async function verifyMolda(
   )
   const raw: unknown = JSON.parse(verified.text)
   const read = readSceneDocument(raw)
+  if (read.status !== 'valid') invalid()
+  const canonical = sceneToJson(read.document)
   if (
-    read.status !== 'valid' ||
-    canonicalJson(sceneToJson(read.document)) !== canonicalJson(raw) ||
+    // O documento nunca é de uma geração acima da declarada (o leitor antigo o abriria cortado).
+    canonical.formatVersion > request.formatVersion ||
+    canonicalJson(canonical) !== canonicalJson(raw) ||
     (await moldaContentFingerprint(raw)) !== request.contentFingerprint
   )
     invalid()

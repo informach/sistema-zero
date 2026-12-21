@@ -1,9 +1,15 @@
 /** Contratos privados sintéticos + armazenamento dublê + codecs reais. Não são provas Auth/R2 reais. */
-import { expect, mock, test } from 'bun:test'
+import { afterEach, expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import {
   NumberedCreationRequestSchema,
   NumberedCreationTicketSchema,
@@ -11,6 +17,7 @@ import {
 import { createTextureAsset, assetToJson as moldaJson } from '@sistemazero/molda/assets'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createAsset, assetToJson as pintaJson } from '@sistemazero/pinta/assets'
+import { saveSceneVersion } from '../../molda/src/scene/sceneVersions'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -63,7 +70,10 @@ function blob(
     cancelled: () => cancelled,
   }
 }
-function documentFixture(kind: 'pinta' | 'molda1' | 'molda2', itemId: string) {
+function documentFixture(
+  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' | 'molda6',
+  itemId: string,
+) {
   if (kind === 'pinta') {
     const asset = {
       ...createAsset({ kind: 'pixel-sprite', name: 'heroi', frameSize: 16 }),
@@ -82,19 +92,54 @@ function documentFixture(kind: 'pinta' | 'molda1' | 'molda2', itemId: string) {
       formatVersion: 1,
     }
   }
-  const scene = {
+  const plain = {
     ...createLessonSceneDocument({ start: { kind: 'empty' }, modelName: 'Casa', id: itemId }),
     createdAt: base,
     updatedAt: base,
   }
+  // molda3: a cena com uma versão nomeada do Construtor (o gravador só escreve 3 no passo B).
+  // molda4: a cena com o trabalho do Inventor (o gravador só escreve 4 com `INVENTOR_FORMATO`).
+  // molda5: a cena com o trabalho do Arquiteto (o gravador só escreve 5 com `ARQUITETO_FORMATO`).
+  // molda6: a cena com o trabalho do Visionário (o gravador só escreve 6 com `VISIONARIO_FORMATO`).
+  const scene =
+    kind === 'molda3'
+      ? saveSceneVersion(plain, { name: 'Primeira', now: base, id: 'v1' })
+      : kind === 'molda4'
+        ? {
+            ...plain,
+            formatVersion: 4 as const,
+            credits: [{ id: 'c1', kind: 'mim' as const, text: 'Fiz a casa' }],
+          }
+        : kind === 'molda5'
+          ? {
+              ...plain,
+              formatVersion: 5 as const,
+              arquiteto: {
+                pendencias: [{ id: 'p1', texto: 'Telhado', lado: 'minima' as const }],
+              },
+            }
+          : kind === 'molda6'
+            ? {
+                ...plain,
+                formatVersion: 6 as const,
+                visionario: { escala: 0.5 as const, proximo: 'Testar com a turma' },
+              }
+            : plain
+  if (!scene) throw new Error('não guardou a versão')
+  const json = sceneToJson(scene)
   return {
-    text: JSON.stringify(sceneToJson(scene)),
+    text: JSON.stringify(json),
     name: scene.name,
     documentKind: scene.kind,
-    formatVersion: 2,
+    formatVersion: json.formatVersion,
   }
 }
-function fixture(kind: 'pinta' | 'molda1' | 'molda2' = 'molda1', child = false) {
+function fixture(
+  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' | 'molda6' = 'molda1',
+  child = false,
+  /** A versão declarada, quando difere da do JSON (o piso do passo publicado). */
+  declared?: number,
+) {
   let now = base
   const id = randomUUID(),
     creator = randomUUID(),
@@ -141,7 +186,7 @@ function fixture(kind: 'pinta' | 'molda1' | 'molda2' = 'molda1', child = false) 
     document = documentFixture(kind, itemId),
     text = document.text,
     gzip = gzipSync(text),
-    formatVersion = document.formatVersion,
+    formatVersion = declared ?? document.formatVersion,
     name = document.name,
     documentKind = document.documentKind,
     request = NumberedCreationRequestSchema.parse({
@@ -267,11 +312,30 @@ function fixture(kind: 'pinta' | 'molda1' | 'molda2' = 'molda1', child = false) 
     },
   }
 }
+const gravaPublicado = CONSTRUTOR_FORMATO.grava
+const inventorPublicado = INVENTOR_FORMATO.grava
+const arquitetoPublicado = ARQUITETO_FORMATO.grava
+const visionarioPublicado = VISIONARIO_FORMATO.grava
+afterEach(() => {
+  CONSTRUTOR_FORMATO.grava = gravaPublicado
+  INVENTOR_FORMATO.grava = inventorPublicado
+  ARQUITETO_FORMATO.grava = arquitetoPublicado
+  VISIONARIO_FORMATO.grava = visionarioPublicado
+})
 test.each([
   'pinta',
   'molda1',
   'molda2',
+  'molda3',
+  'molda4',
+  'molda5',
+  'molda6',
 ] as const)('documento %s usa codec real e mantém hashes gzip/JSON distintos', async (kind) => {
+  // O passo B do rollout liga a gravação do formato 3 (e do 4 e do 5); o `afterEach` volta ao publicado.
+  if (kind === 'molda3') CONSTRUTOR_FORMATO.grava = true
+  if (kind === 'molda4') INVENTOR_FORMATO.grava = true
+  if (kind === 'molda5') ARQUITETO_FORMATO.grava = true
+  if (kind === 'molda6') VISIONARIO_FORMATO.grava = true
   const f = fixture(kind),
     intent = f.capture(),
     proof = await verifyNativeNumberedUpload({
@@ -282,6 +346,10 @@ test.each([
         return blob(f.gzip)
       },
     })
+  if (kind === 'molda3') expect(f.ticket.metadata.formatVersion).toBe(3)
+  if (kind === 'molda4') expect(f.ticket.metadata.formatVersion).toBe(4)
+  if (kind === 'molda5') expect(f.ticket.metadata.formatVersion).toBe(5)
+  if (kind === 'molda6') expect(f.ticket.metadata.formatVersion).toBe(6)
   expect(proof.gzipSha256).toBe(sha(f.gzip))
   expect(proof.jsonSha256).toBe(sha(f.text))
   expect(proof.gzipSha256).not.toBe(proof.jsonSha256)
@@ -759,4 +827,35 @@ test('abort cancela stream; indisponibilidade não expõe cause, chave privada o
   expect(error).toBeInstanceOf(NativeNumberedFileUnavailableError)
   expect(error).not.toHaveProperty('cause')
   expect(error instanceof Error ? error.message : '').not.toContain('confidencial')
+})
+// 18/12/2026: a criação livre do Molda declara a geração do JSON com o piso do passo publicado
+// (`moldaDeclaredFormatVersion`). A criança que apagou a última versão manda um JSON 2 para um item
+// que a conta já tem em 4: a declarada 4 passa; o JSON acima da declarada continua recusado.
+test('Molda livre: declarada acima do JSON passa; JSON acima da declarada é recusado', async () => {
+  for (const declared of [3, 4, 5, 6]) {
+    const f = fixture('molda2', false, declared)
+    expect(JSON.parse(f.text).formatVersion).toBe(2)
+    const proof = await verifyNativeNumberedUpload({
+      intent: f.capture(),
+      signal: new AbortController().signal,
+      open: async () => blob(f.gzip),
+    })
+    expect(proof.verifiedFormatVersion).toBe(declared)
+  }
+  ARQUITETO_FORMATO.grava = true
+  const acima = fixture('molda5', false, 4)
+  expect(JSON.parse(acima.text).formatVersion).toBe(5)
+  expect(
+    await failed(() =>
+      verifyNativeNumberedUpload({
+        intent: acima.capture(),
+        signal: new AbortController().signal,
+        open: async () => blob(acima.gzip),
+      }),
+    ),
+  ).toBeInstanceOf(NativeNumberedFileInvalidError)
+  // Acima do que o Molda lê (6 desde o Visionário), nem a intenção é aceita.
+  expect(await failed(async () => fixture('molda2', false, 7).capture())).toBeInstanceOf(
+    NativeNumberedFileFormatError,
+  )
 })

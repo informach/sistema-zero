@@ -1,0 +1,127 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-8",
+  "title": "O caminho do sinal",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma letra luminosa\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Toque para ouvir\n\nRelacionar a entrada de uma ação à saída produzida pelo aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Envie a letra e depois mostre na tela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Envie a letra A para a placa.",
+                "hints": ["Procure a tecla com a letra A.", "Em que parte a letra pode aparecer?"],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "letra",
+                  "historia": "A placa do clube espera uma letra. Quando aperto uma tecla, envio um pedido. Isso é uma entrada. Quando a letra aparece, vejo a resposta. É uma saída. Precisamos ligar a entrada que manda uma letra e a saída que mostra a letra.",
+                  "titulo": "Uma letra luminosa",
+                  "depois": "O A entrou. Ligue a saída para ver a letra."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "letra",
+                  "planos": [[0, 1]],
+                  "ajuste": "A câmera manda imagens. Use a tecla para mandar a letra.",
+                  "tente": "Na caixa de som você pode ouvir. Onde dá para ver?",
+                  "explanation": "A tecla enviou a letra. A tela mostrou o A."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um toque entra e um som sai.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Envie o toque para a campainha.",
+                "hints": ["Um botão recebe o toque.", "Qual peça toca o sino?"],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "som",
+                  "historia": "A campainha tem outro caminho. Quero tocar um botão para ouvir um sino. Qual parte percebe meu toque? Para receber a resposta com os ouvidos, o que preciso ligar? Acompanhe o sinal do botão até o som.",
+                  "titulo": "Toque para ouvir",
+                  "depois": "Por onde deve sair o som do sino?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "som",
+                  "planos": [[1, 0]],
+                  "ajuste": "A tela de saída só mostra. Use o botão da campainha.",
+                  "tente": "Para ouvir, ligue a caixa de som.",
+                  "explanation": "Seu toque entrou. A caixa respondeu com o som do sino."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma letra luminosa",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Toque para ouvir",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Relacionar a entrada de uma ação à saída produzida pelo aparelho.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

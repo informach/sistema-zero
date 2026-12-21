@@ -1,0 +1,320 @@
+{
+  "version": 5,
+  "courseSlug": "educacao-financeira-realizador-responsaveis",
+  "lessonSlug": "educacao-financeira-realizador-responsaveis-simulado-final",
+  "title": "Simulado final de Educação financeira",
+  "blocks": [
+    {
+      "key": "orientacao",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Escolha uma resposta por questão ou marque **Deixar em branco**. Revise suas escolhas antes de entregar. O resultado e os comentários aparecem após o envio. A conclusão pede sete acertos em dez questões."
+      }
+    },
+    {
+      "key": "simulado-final",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 70,
+        "questions": [
+          {
+            "id": "questao-1",
+            "prompt": "Num exemplo fictício, o jovem tem R$ 75. Precisa guardar R$ 30 para transporte e quer comprar dois jogos de R$ 25 cada. Que pergunta ajuda a construir um plano?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Após reservar o transporte, o que cabe e quanto sobra?"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Qual jogo você prefere comprar primeiro com os R$ 75?"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Você consegue adiar o transporte para que os jogos caibam?"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Pode registrar apenas o valor de um jogo para comparar com o saldo?"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "A reserva deixa R$ 45. Comparar cenários dentro desse limite permite ao jovem decidir sem contar o mesmo dinheiro duas vezes."
+          },
+          {
+            "id": "questao-2",
+            "prompt": "O jovem escolheu uma caixa de 300 g de R$ 9 em vez de uma de 500 g de R$ 14 porque a primeira custa menos. Qual conversa ajuda se a meta é comparar preço para a mesma quantidade?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Quanto falta pagar para chegar ao preço da caixa maior?"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Qual embalagem é melhor em qualquer compra, independentemente do uso?"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Quanto custam 100 g em cada caixa? Quanto você vai usar?"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Qual caixa tem a etiqueta de preço menor?"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "A comparação por 100 g dá R$ 3 e R$ 2,80. A decisão de compra ainda pode considerar a quantidade útil e o dinheiro disponível."
+          },
+          {
+            "id": "questao-3",
+            "prompt": "Uma etiqueta de R$ 120 mostra desconto de 25%. O jovem subtrai R$ 25 do preço. Que apoio preserva a autonomia?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Pedir que aceite que o preço final é R$ 90 sem representar o desconto"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Pedir que represente R$ 120 como o todo e encontre a quarta parte"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Pedir que subtraia R$ 25 de outros preços para consolidar a regra"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Comparar dois descontos sem mostrar o preço inicial"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "A porcentagem se refere ao preço inicial. Uma quarta parte de R$ 120 é R$ 30."
+          },
+          {
+            "id": "questao-4",
+            "prompt": "O jovem compara R$ 360 à vista com R$ 80 de entrada e quatro parcelas de R$ 75. Ele diz que o plano parcelado sai por R$ 300. Qual apoio faz sentido?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Retirar a entrada para que a comparação use só as parcelas"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Dizer para escolher sempre a menor cobrança mensal"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Transformar o total à vista em quatro partes e ignorar a proposta do contrato"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Montar uma linha do tempo com a entrada e as quatro parcelas e pedir que some os pagamentos"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "O custo total das parcelas com a entrada é R$ 380. A linha do tempo mostra todas as saídas que precisam entrar na comparação."
+          },
+          {
+            "id": "questao-5",
+            "prompt": "O jovem guardou R$ 100 para um item de R$ 100. Um mês depois, o item custa R$ 110 e o saldo é R$ 105. O que pedir que ele observe?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Comparar somente o saldo inicial e o atual"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Comparar o preço atual com a taxa mensal expressa em pontos"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Comparar o saldo e o preço do mesmo item nas duas datas"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Registrar R$ 5 de ganho e concluir que o objetivo foi alcançado"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "O saldo aumentou, mas agora faltam R$ 5 para o mesmo item. O poder de compra para essa meta diminuiu."
+          },
+          {
+            "id": "questao-6",
+            "prompt": "Em um jogo, uma meta vence em 15 dias. A opção de maior rendimento libera fichas em 30 dias. Qual pergunta ajuda a decidir?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Quando as fichas ficam disponíveis em cada opção? E em que dia você precisa delas?"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Qual opção tem a taxa maior quando olhamos apenas o cartaz?"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Qual opção o colega mais experiente escolheu?"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Se a taxa for maior, a meta pode usar o dinheiro mesmo antes do resgate?"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "É preciso verificar a disponibilidade na data da meta. Uma regra de rendimento favorável não adianta para uma despesa anterior ao resgate."
+          },
+          {
+            "id": "questao-7",
+            "prompt": "Uma mensagem diz que o jovem deve informar um código para resgatar um prêmio hoje. Qual combinado vale ensaiar?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Testar o link com um código antigo para saber se a oferta existe"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Responder à mensagem para pedir confirmação da identidade"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Esperar a última hora e compartilhar o código se a oferta continuar na tela"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Não enviar o código e conferir pelo canal oficial com um adulto de confiança"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-4"],
+            "explanation": "A pausa quebra a pressão. Um canal independente da mensagem permite verificar o pedido sem expor o código."
+          },
+          {
+            "id": "questao-8",
+            "prompt": "A criança pergunta quanto a família deve depois de uma atividade sobre empréstimos. Como manter a conversa educativa sem expor dados pessoais ou atribuir a ela as decisões da casa?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Mostrar todas as obrigações da família e pedir que escolha qual deixa de ser paga"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Simular uma dívida fictícia e explicar que os adultos decidem em casa"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Mudar o assunto sempre que aparecer a palavra dívida"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Pedir que compare os gastos da família com os dos colegas"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-2"],
+            "explanation": "Uma situação fictícia permite discutir compromissos e alternativas preservando a privacidade e o papel da criança."
+          },
+          {
+            "id": "questao-9",
+            "prompt": "No simulado, o jovem errou três itens sobre preço por unidade, mas acertou os de soma de despesas. Como usar esse resultado?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Comparar novas embalagens e pedir que explique a unidade usada"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Rever todas as operações de adição antes de olhar os itens errados"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Guardar apenas a nota para comparar com a dos amigos"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Repetir a mesma prova até que ele memorize as letras"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-1"],
+            "explanation": "O padrão aponta para a escolha de uma unidade comum. Um caso novo permite observar se a relação foi compreendida."
+          },
+          {
+            "id": "questao-10",
+            "prompt": "O jovem está inseguro com educação financeira e só tem uma janela curta por semana. Qual plano permite observar avanço?",
+            "choices": [
+              {
+                "id": "opcao-1",
+                "label": "Fazer um simulado inteiro a cada encontro, mesmo que fique pela metade"
+              },
+              {
+                "id": "opcao-2",
+                "label": "Medir avanço apenas pela velocidade de resposta"
+              },
+              {
+                "id": "opcao-3",
+                "label": "Resolver um caso curto por semana e rever com o jovem a justificativa que ele anotou"
+              },
+              {
+                "id": "opcao-4",
+                "label": "Pedir que acompanhe decisões reais da família sem orientação"
+              },
+              {
+                "id": "blank",
+                "label": "Deixar em branco"
+              }
+            ],
+            "correctChoiceIds": ["opcao-3"],
+            "explanation": "Um caso breve com registro de raciocínio favorece a continuidade e dá evidência para ajustar o próximo encontro."
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "simulado-final",
+      "title": "Simulado final",
+      "objective": "Orientar escolhas financeiras fictícias, identificar riscos e apoiar uma retomada com autonomia.",
+      "intent": "closing",
+      "blockKeys": ["orientacao", "simulado-final"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["simulado-final"]
+      }
+    }
+  ]
+}

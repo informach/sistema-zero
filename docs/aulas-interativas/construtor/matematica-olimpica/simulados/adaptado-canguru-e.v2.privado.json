@@ -1,0 +1,226 @@
+{
+  "id": "adaptado-canguru-e",
+  "titulo": "Canguru E adaptado",
+  "band": "construtor",
+  "versao": 2,
+  "questoes": 24,
+  "pausas": [8, 16],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Centavos que viram reais",
+      "aula": 19,
+      "prompt": "Dedé tem 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Quanto dinheiro ele tem?",
+      "correctChoice": "C",
+      "answer": "R$ 2,70",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Frações equivalentes com o mesmo inteiro",
+      "aula": 4,
+      "prompt": "Os murais são iguais. Ana dividiu o seu em 10 partes iguais e pintou 4. Caio dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?",
+      "correctChoice": "A",
+      "answer": "2",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Porcentagem que falta",
+      "aula": 13,
+      "prompt": "Cheio, o tanque leva 60 litros. Agora ele está 75% cheio. Quantos litros faltam para encher o tanque?",
+      "correctChoice": "E",
+      "answer": "15",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Andar no plano com coordenadas",
+      "aula": 10,
+      "prompt": "No mapa, o barco está no ponto (2, 3). Ele anda 3 casas para a direita e 1 casa para cima. Em que ponto ele chega?",
+      "correctChoice": "B",
+      "answer": "(5, 4)",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Ângulos retos nos polígonos",
+      "aula": 25,
+      "prompt": "Quantos cantos com ângulo reto há, ao todo, nas cinco figuras desenhadas na malha?",
+      "correctChoice": "D",
+      "answer": "11",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Média é repartir igualmente",
+      "aula": 11,
+      "prompt": "A tabela mostra quantas maçãs cada criança colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada uma fica?",
+      "correctChoice": "B",
+      "answer": "6",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Ampliar multiplica, não soma",
+      "aula": 2,
+      "prompt": "Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?",
+      "correctChoice": "A",
+      "answer": "30 cm",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Troco com centavos",
+      "aula": 18,
+      "prompt": "Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?",
+      "correctChoice": "C",
+      "answer": "R$ 4,65",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Volume contado em cubinhos",
+      "aula": 6,
+      "prompt": "Quantos cubinhos faltam para esta construção virar um bloco completo de 3 por 3 por 3 cubinhos? Não há buracos escondidos.",
+      "correctChoice": "D",
+      "answer": "9",
+      "points": 4
+    },
+    {
+      "numero": 10,
+      "tema": "Proporção com duas grandezas",
+      "aula": 14,
+      "prompt": "Uma torneira enche 12 litros em 3 minutos. Duas torneiras iguais a essa, abertas juntas, enchem quantos litros em 5 minutos?",
+      "correctChoice": "E",
+      "answer": "40",
+      "points": 4
+    },
+    {
+      "numero": 11,
+      "tema": "Três regiões: só um, os dois e nenhum",
+      "aula": 16,
+      "prompt": "Dos 40 convidados da festa, 26 comeram bolo, 21 tomaram sorvete e 4 não comeram nenhum dos dois. Quantos comeram só bolo?",
+      "correctChoice": "A",
+      "answer": "15",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "O resto mostra a posição no ciclo",
+      "aula": 21,
+      "prompt": "Lia escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?",
+      "correctChoice": "B",
+      "answer": "letra A",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Contar placares com uma tabela",
+      "aula": 9,
+      "prompt": "No jogo entre Azul e Verde, cada time marcou de 0 a 3 gols. Em quantos placares diferentes o Azul venceu?",
+      "correctChoice": "C",
+      "answer": "6",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Somar intervalos iguais de tempo",
+      "aula": 23,
+      "prompt": "O primeiro ônibus sai às 6h40. Depois, sai um ônibus a cada 25 minutos. A que horas sai o 5º ônibus?",
+      "correctChoice": "D",
+      "answer": "8h20",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Mesmo contorno, áreas diferentes",
+      "aula": 8,
+      "prompt": "Com 18 metros de cerca, Dedé vai cercar uma horta retangular com lados de metros inteiros. Qual é a maior área possível, em metros quadrados?",
+      "correctChoice": "E",
+      "answer": "20",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Chance como fração",
+      "aula": 4,
+      "prompt": "A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?",
+      "correctChoice": "B",
+      "answer": "5/8",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Um contraexemplo derruba a regra",
+      "aula": 12,
+      "prompt": "Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?",
+      "correctChoice": "D",
+      "answer": "7 vezes 1",
+      "points": 5
+    },
+    {
+      "numero": 18,
+      "tema": "Pior caso com as gavetas",
+      "aula": 15,
+      "prompt": "Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?",
+      "correctChoice": "A",
+      "answer": "15",
+      "points": 5
+    },
+    {
+      "numero": 19,
+      "tema": "O que não muda na troca",
+      "aula": 7,
+      "prompt": "Na lousa estão os números de 1 a 12. Ana apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?",
+      "correctChoice": "C",
+      "answer": "78",
+      "points": 5
+    },
+    {
+      "numero": 20,
+      "tema": "Código com pistas",
+      "aula": 17,
+      "prompt": "O cadeado abre com um código de 3 algarismos diferentes. Use as pistas do quadro. Qual é o código?",
+      "correctChoice": "E",
+      "answer": "719",
+      "points": 5
+    },
+    {
+      "numero": 21,
+      "tema": "Da planificação ao sólido",
+      "aula": 25,
+      "prompt": "Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?",
+      "correctChoice": "B",
+      "answer": "8",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Padrão que cresce, de trás para frente",
+      "aula": 3,
+      "prompt": "Cada figura é a borda de um quadrado de quadradinhos: a 1ª tem 8, a 2ª tem 12, a 3ª tem 16. Qual figura tem 100 quadradinhos?",
+      "correctChoice": "D",
+      "answer": "24ª figura",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "O menor caminho com obstáculos",
+      "aula": 10,
+      "prompt": "O robô anda de casa em casa, para cima, para baixo ou para os lados, sem entrar nas pedras. Qual é o menor número de passos da saída à chegada?",
+      "correctChoice": "A",
+      "answer": "14",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Provar que menos cores não bastam",
+      "aula": 24,
+      "prompt": "Dedé vai pintar o mapa: regiões que têm fronteira não podem ter a mesma cor. Qual é o menor número de cores de que ele precisa?",
+      "correctChoice": "C",
+      "answer": "4",
+      "points": 5
+    }
+  ]
+}

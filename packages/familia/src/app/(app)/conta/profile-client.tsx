@@ -9,6 +9,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import { FIELD_CONTROL, PASSWORD_CONTROL, ProfileField } from '@/components/community/profile/field'
+import { ContaGaveta } from '@/components/familia/account/conta-gaveta'
 import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { UserView } from '@/lib/types'
@@ -27,6 +28,9 @@ const ProfileSchema = z.object({
     }, 'Telefone inválido. Use DDD + número.'),
 })
 
+/** A frase da gaveta "Senha" (a senha é opcional desde 15/11/2026). */
+const SENHA_APOIO = 'Trocar a senha ou entrar só com código por e-mail'
+
 const PasswordSchema = z
   .object({
     currentPassword: z.string().min(1, 'Informe a senha atual'),
@@ -38,8 +42,21 @@ const PasswordSchema = z
     path: ['confirm'],
   })
 
-/** "Dados pessoais": nome, sobrenome e telefone. O e-mail é o vínculo com as compras e não muda. */
-export function PersonalDataSection({ user, readOnly }: { user: UserView; readOnly: boolean }) {
+/**
+ * "Dados pessoais": nome, sobrenome e telefone. O e-mail é o vínculo com as compras e não muda.
+ * Mesa da família, lote 6 (prancha `Conta`): três campos numa linha, o e-mail embaixo e a frase do
+ * certificado e do apelido ao lado do botão.
+ */
+export function PersonalDataSection({
+  user,
+  readOnly,
+  apelido = null,
+}: {
+  user: UserView
+  readOnly: boolean
+  /** O apelido público (Auth), para a frase "o apelido … é o que aparece nas publicações". */
+  apelido?: string | null
+}) {
   const router = useRouter()
   const [firstName, setFirstName] = useState(user.firstName)
   const [lastName, setLastName] = useState(user.lastName)
@@ -77,12 +94,15 @@ export function PersonalDataSection({ user, readOnly }: { user: UserView; readOn
   }
 
   return (
-    <section id="dados" aria-labelledby="perfil-dados" className="sz-card scroll-mt-28 p-6 md:p-8">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-        <h2 id="perfil-dados" className="sz-h3">
-          Dados pessoais
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
+    <section id="dados" aria-labelledby="perfil-dados" className="sz-card scroll-mt-28 p-6 md:p-7">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="perfil-dados" className="sz-h2">
+            Dados pessoais
+          </h2>
+          <span className="text-[0.85rem] text-muted-foreground">Só você vê</span>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
           <ProfileField id="firstName" label="Nome" error={errors.firstName}>
             <Input
               id="firstName"
@@ -113,25 +133,45 @@ export function PersonalDataSection({ user, readOnly }: { user: UserView; readOn
               className={FIELD_CONTROL}
             />
           </ProfileField>
-          <ProfileField id="email" label="E-mail" hint="O e-mail não muda por aqui.">
-            <Input
-              id="email"
-              type="email"
-              readOnly
-              value={user.email}
-              className={cn(FIELD_CONTROL, 'bg-background text-muted-foreground')}
-            />
-          </ProfileField>
         </div>
+        <ProfileField
+          id="email"
+          label="E-mail"
+          hint={
+            <>
+              O e-mail não muda por aqui. Para trocar, fale com a equipe em{' '}
+              <a href="/ajuda" className="sz-link">
+                Ajuda
+              </a>
+              .
+            </>
+          }
+        >
+          <Input
+            id="email"
+            type="email"
+            readOnly
+            value={user.email}
+            className={cn(FIELD_CONTROL, 'bg-(--chao-2) text-muted-foreground')}
+          />
+        </ProfileField>
         {readOnly ? (
           <p className="text-[0.9rem] text-muted-foreground">
             Sessão de suporte somente leitura: os dados não podem ser salvos.
           </p>
         ) : null}
-        <button type="submit" disabled={saving || readOnly} className="sz-btn self-start">
-          {saving ? <Spinner /> : null}
-          Salvar dados
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="min-w-0 flex-1 basis-[18rem] text-[0.85rem] text-muted-foreground">
+            Seu nome completo vai no certificado.
+            {apelido
+              ? ` O apelido “${apelido}” é o que aparece nas publicações.`
+              : ' Nas publicações aparece o seu apelido.'}
+          </p>
+          <button type="submit" disabled={saving || readOnly} className="sz-btn min-h-11">
+            {saving ? <Spinner /> : null}
+            Salvar
+          </button>
+        </div>
       </form>
     </section>
   )
@@ -200,37 +240,29 @@ export function PasswordSection({
 
   if (!passwordSet)
     return (
-      <section
-        id="senha"
-        aria-labelledby="perfil-senha"
-        className="sz-card scroll-mt-28 flex flex-col gap-4 p-6 md:p-8"
-      >
-        <h2 id="perfil-senha" className="sz-h3">
-          Criar senha
-        </h2>
+      <ContaGaveta id="senha" titulo="Senha" apoio={SENHA_APOIO}>
+        <h3 className="sz-h3">Criar senha</h3>
         <p className="text-[0.9rem] text-muted-foreground">
           A senha é opcional: você já entra pelo código enviado ao seu e-mail. Se quiser uma senha,
-          crie pelo mesmo código, em “Esqueci minha senha”. Depois disso, você sai de todos os
-          aparelhos e entra de novo.
+          crie pelo mesmo código, em “Esqueci a senha”. Depois disso, você sai de todos os aparelhos
+          e entra de novo.
         </p>
         {impersonating ? (
           <p className="text-[0.9rem] text-muted-foreground">
             Numa sessão de suporte a senha não pode ser criada.
           </p>
         ) : (
-          <a href="/esqueci-senha" className="sz-btn self-start">
+          <a href="/esqueci-senha" className="sz-btn min-h-11 self-start">
             Criar senha pelo código do e-mail
           </a>
         )}
-      </section>
+      </ContaGaveta>
     )
 
   return (
-    <section id="senha" aria-labelledby="perfil-senha" className="sz-card scroll-mt-28 p-6 md:p-8">
+    <ContaGaveta id="senha" titulo="Senha" apoio={SENHA_APOIO}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-        <h2 id="perfil-senha" className="sz-h3">
-          Alterar senha
-        </h2>
+        <h3 className="sz-h3">Alterar senha</h3>
         <ProfileField
           id="currentPassword"
           label="Senha atual"
@@ -285,11 +317,15 @@ export function PasswordSection({
           </a>
           .
         </p>
-        <button type="submit" disabled={saving || impersonating} className="sz-btn self-start">
+        <button
+          type="submit"
+          disabled={saving || impersonating}
+          className="sz-btn min-h-11 self-start"
+        >
           {saving ? <Spinner /> : null}
           Alterar senha
         </button>
       </form>
-    </section>
+    </ContaGaveta>
   )
 }

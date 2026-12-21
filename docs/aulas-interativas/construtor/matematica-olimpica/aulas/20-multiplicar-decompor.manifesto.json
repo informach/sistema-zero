@@ -13,40 +13,156 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 20-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "390.0"
-              },
-              {
-                "id": "b",
-                "label": "391.0"
-              },
-              {
-                "id": "c",
-                "label": "392.0"
-              },
-              {
-                "id": "d",
-                "label": "393.0"
-              },
-              {
-                "id": "e",
-                "label": "394.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 26,
+                  "altura": 15,
+                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
+                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 200
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 100
+                    },
+                    {
+                      "certo": 30
+                    },
+                    {
+                      "certo": 390,
+                      "erros": [
+                        {
+                          "valor": 230,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 190,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 330,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 290,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390."
+                }
               }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "As parcelas são 200, 100, 60 e 30; a soma é 390."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 34,
+                  "altura": 12,
+                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
+                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#b5470a"
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 300
+                    },
+                    {
+                      "certo": 40
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 408,
+                      "erros": [
+                        {
+                          "valor": 308,
+                          "fala": "Faltaram dois retângulos: 30 × 2 e 4 × 10."
+                        },
+                        {
+                          "valor": 108,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 368,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 348,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +196,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

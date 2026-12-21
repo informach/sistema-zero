@@ -211,8 +211,8 @@ export interface MergeAttemptDependent {
 
 /**
  * Depois das tentativas, na ordem: a vaga de S na dupla da tentativa movida (sem ela, F ficaria
- * com a tentativa e S na dupla), a evidência que S registrou nela e as revisões do projeto que S
- * gravou (a autoria vai para F; o resto da linha fica igual).
+ * com a tentativa e S na dupla), a evidência que S registrou nela, as revisões do projeto que S
+ * gravou (a autoria vai para F; o resto da linha fica igual) e a nota do responsável no item c.
  */
 export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] = [
   {
@@ -223,6 +223,21 @@ export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] 
   },
   { table: 'participation_evidence', owner: 'actor', key: [], follows: 'attempt' },
   { table: 'attempt_project_revisions', owner: 'writer', key: [], follows: 'attempt_or_session' },
+  // A nota do responsável no item c (18/12/2026) vai com a tentativa; sem id, a volta acha a linha
+  // pelo dono, a tentativa e o passo (a chave primária).
+  {
+    table: 'activity_assessment_grades',
+    owner: 'profile',
+    key: ['attempt_id', 'step_id'],
+    follows: 'attempt',
+  },
+  // O plano da prova do Arquiteto (18/12/2026) vai com a tentativa; a chave é a tentativa.
+  {
+    table: 'activity_assessment_plans',
+    owner: 'profile',
+    key: ['attempt_id'],
+    follows: 'attempt',
+  },
 ]
 
 /** Uma tabela que fica em S, só contada; `count` soma várias numa contagem só do recibo. */
@@ -254,6 +269,14 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'creation_exports', owner: 'profile' },
   // O desenho da aula fica com o arquivo, que está na pasta de S (`creations/<S>/aula-desenhos/`).
   { table: 'lesson_learner_drawings', owner: 'profile' },
+  // Os arquivos que o responsável mandou ficam com o arquivo, que está na pasta de S
+  // (`creations/<S>/envios-do-responsavel/`); o pendente que S não trouxe o responsável manda de novo.
+  { table: 'guardian_creation_drops', owner: 'profile' },
+  // As marcas dos jogos do Estúdio ficam com os jogos de que falam, que ficam em S.
+  { table: 'studio_game_marks', owner: 'profile' },
+  // Não transferir consentimento para compartilhar nem substituir a escolha do outro perfil.
+  { table: 'activity_assessment_share_links', owner: 'profile' },
+  { table: 'realizador_placements', owner: 'profile' },
   // O último resultado dos casos de teste fica com os projetos de que fala (em S); a próxima
   // rodada em F grava o dela.
   { table: 'studio_student_test_runs', owner: 'subject' },

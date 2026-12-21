@@ -48,14 +48,24 @@
 [engaging, energetic, conversational voice] Use a representação que ajudar a organizar os dados e registre uma previsão. Identifique as condições e a pergunta antes de decidir. A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor. Pause para preparar sua ideia. Depois continue para conferir. 36<37<49, então a raiz fica entre 6 e 7. Compare o raciocínio com o modelo. Apoio de leitura continua disponível. Quando terminar, clique em Concluir aula.
 ```
 
-## Verificação formativa
+## Faça você na aula
 
-A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor.
+Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
 
-**Referência para quem acompanha:** 36<37<49, então a raiz fica entre 6 e 7.
+Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
 
-## Experiência ou aplicação breve
+### Explore o caso
 
-Reta numérica e quadrados de áreas conhecidas; confrontar previsão, valor exato e aproximação.
+Entre quais inteiros consecutivos fica a raiz de 37?
 
-**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.
+**Apoio.** Procure quadrados perfeitos consecutivos que cercam 37.
+
+**Resposta e devolutiva.** 6 e 7. 36 e 49 cercam 37. Suas raízes são 6 e 7.
+
+### Aplique em outro caso
+
+Qual expressão é igual a √50?
+
+**Apoio.** Separe um fator quadrado perfeito dentro do radical.
+
+**Resposta e devolutiva.** 5√2. 50 = 25 × 2, então √50 = √25 × √2 = 5√2.

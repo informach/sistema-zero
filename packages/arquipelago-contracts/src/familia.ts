@@ -93,6 +93,8 @@ export type SemanaDaFamiliaParaOsPais = z.infer<typeof SemanaDaFamiliaParaOsPais
 /**
  * As permissões de visita da família (ECA Digital, Lei 15.211/2025, art. 21: interação restrita
  * por padrão, os pais liberam). O serviço confere estas permissões nas visitas e nas fotos.
+ * Desde 16/12/2026 é a regra da FAMÍLIA: cada criança pode ter a sua (`PermissoesDaCriancaSchema`)
+ * e quem não tem segue esta.
  */
 export const PermissoesDaFamiliaSchema = z.strictObject({
   visitasDeIrmaos: z.boolean(),
@@ -101,9 +103,66 @@ export const PermissoesDaFamiliaSchema = z.strictObject({
 })
 export type PermissoesDaFamilia = z.infer<typeof PermissoesDaFamiliaSchema>
 
+// ── Permissões por criança (16/12/2026, Mesa da família, lote 3) ───────────────────────────────
+
+/**
+ * A escolha guardada para UMA criança (a página da criança no app Família, "No Arquipélago").
+ * Criança sem escolha própria segue a da família (`permissoesDaCrianca`).
+ */
+export const PermissoesDaCriancaSchema = PermissoesDaFamiliaSchema.extend({ perfilId: z.uuid() })
+export type PermissoesDaCrianca = z.infer<typeof PermissoesDaCriancaSchema>
+
+/**
+ * `GET /arquipelago/familia/permissoes?porCrianca=1`: a regra da família (os três campos, como
+ * sempre) e as crianças com escolha própria. Sem `?porCrianca=1` a resposta continua só com os três
+ * campos: as telas de antes leem com o `PermissoesDaFamiliaSchema`, que é estrito. `porCrianca` é
+ * opcional para o app e o serviço subirem em qualquer ordem (o serviço de antes não o manda).
+ */
+export const PermissoesDaFamiliaPorCriancaSchema = PermissoesDaFamiliaSchema.extend({
+  porCrianca: z
+    .array(PermissoesDaCriancaSchema)
+    .max(PERFIS_DA_FAMILIA_MAXIMO)
+    .refine(
+      (lista) => new Set(lista.map((c) => c.perfilId.toLowerCase())).size === lista.length,
+      'Criança repetida.',
+    )
+    .optional(),
+})
+export type PermissoesDaFamiliaPorCrianca = z.infer<typeof PermissoesDaFamiliaPorCriancaSchema>
+
+/**
+ * `PUT /arquipelago/familia/permissoes`: os três campos e, opcional, o `perfilId`. Com ele, grava
+ * só daquela criança (o serviço confere que ela é da família da sessão); sem ele, a regra da
+ * família, como antes. `porCrianca` é aceito e ignorado, para quem devolve o que leu com um
+ * interruptor trocado.
+ */
+export const PedidoDePermissoesSchema = PermissoesDaFamiliaPorCriancaSchema.extend({
+  perfilId: z.uuid().optional(),
+})
+export type PedidoDePermissoes = z.infer<typeof PedidoDePermissoesSchema>
+
+/**
+ * O que vale para uma criança: a escolha dela, ou a da família quando ela não tem uma. Visita de
+ * irmão pede o "sim" das DUAS crianças (o serviço confere as duas; vale o "não" de qualquer uma).
+ */
+export function permissoesDaCrianca(
+  permissoes: PermissoesDaFamiliaPorCrianca,
+  perfilId: string,
+): PermissoesDaFamilia {
+  const id = perfilId.toLowerCase()
+  const propria = permissoes.porCrianca?.find((c) => c.perfilId.toLowerCase() === id)
+  const p = propria ?? permissoes
+  return {
+    visitasDeIrmaos: p.visitasDeIrmaos,
+    visitasDeOutrasCriancas: p.visitasDeOutrasCriancas,
+    fotosNoClube: p.fotosNoClube,
+  }
+}
+
 /**
  * Fotos no Clube (N08b, 30/10/2026): o que a criança lê da permissão da conta dela em
- * `GET /arquipelago/clube`. Adulto e conta sem escolha guardada recebem `false`.
+ * `GET /arquipelago/clube`. Adulto e conta sem escolha guardada recebem `false`. Desde
+ * 16/12/2026 é a permissão que vale para ELA (`permissoesDaCrianca`).
  */
 export const VERSAO_DAS_FOTOS_NO_CLUBE = 1
 export const FotosNoClubeDoJogadorSchema = z.strictObject({

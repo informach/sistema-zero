@@ -1,4 +1,5 @@
-import { beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { FAIXA_NO_PIXEL, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -12,6 +13,21 @@ import type { MapLevel } from './mapTools/mapLevels'
 import { MapLevelSelect } from './TilemapPanels'
 
 beforeEach(clearIdbMock)
+
+// Os testes do vetor na caixa comum usam o Inventor do passo A (sem a tela própria dele); com o
+// passo B, o vetor do Inventor abre no editor da faixa (`inventorEditorUi.test.tsx`).
+// O pixel daqui é o do editor comum: com `FAIXA_NO_PIXEL` ele abre a casca da faixa
+// (`faisca/pixel/faiscaPixelEditorUi.test.tsx`).
+const inventorPublicado = INVENTOR_FORMATO.grava
+const noPixelPublicado = FAIXA_NO_PIXEL.liga
+beforeEach(() => {
+  INVENTOR_FORMATO.grava = false
+  FAIXA_NO_PIXEL.liga = false
+})
+afterEach(() => {
+  INVENTOR_FORMATO.grava = inventorPublicado
+  FAIXA_NO_PIXEL.liga = noPixelPublicado
+})
 
 test('mapa adapta a faixa automaticamente e conserva a expansão durante a edição', () => {
   function MapOptions({ band }: { band: 'faisca' | 'inventor' }) {
@@ -34,7 +50,12 @@ test('mapa adapta a faixa automaticamente e conserva a expansão durante a ediç
   expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
 })
 
-for (const kind of ['pixel', 'vector'] as const) {
+// O vetor da Faísca (16/12/2026), o do Explorador e o do Construtor (17/12/2026) abrem no editor
+// próprio da faixa, sem "Mais ferramentas": o vetor segue coberto pelo Inventor, que mantém a caixa.
+for (const [kind, band] of [
+  ['pixel', 'faisca'],
+  ['vector', 'inventor'],
+] as const) {
   test(`${kind}: descobrir e recolher preserva o instrumento escolhido e o documento`, async () => {
     const asset =
       kind === 'pixel'
@@ -45,7 +66,7 @@ for (const kind of ['pixel', 'vector'] as const) {
       <PintaApp
         persistence={persistence}
         adapter={{
-          presentation: creatorPedagogicalPresentation('pinta', 'faisca'),
+          presentation: creatorPedagogicalPresentation('pinta', band),
           initialAssetId: asset.id,
         }}
       />,
@@ -93,7 +114,7 @@ test('Mais ferramentas não revela instrumento negado pela aula', async () => {
   )
 })
 
-test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica', async () => {
+test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica (só personagem ou cenário)', async () => {
   const persistence = createMemoryPersistence()
   render(
     <PintaApp
@@ -105,12 +126,16 @@ test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica'
     expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
   )
   fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+  // A pergunta da Faísca (17/12/2026): personagem ou cenário, com figura e palavra.
+  fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
+  // O desenho vetorial da Faísca abre no editor da faixa (o trilho "Instrumentos").
   await waitFor(() =>
-    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+    expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
   )
   const saved = await persistence.listAllAssets()
   expect(saved.length).toBe(1)
-  expect(saved[0]?.name).toBe('meu-desenho')
+  // O cenário nasce "meu-cenario" (19/12/2026, decisão dela: a galeria mostra "meu cenário").
+  expect(saved[0]?.name).toBe('meu-cenario')
   expect(saved[0]?.kind).toBe('vector-background')
   if (saved[0]?.kind === 'vector-background') expect(saved[0].shapes).toEqual([])
 })

@@ -47,6 +47,56 @@ type Component = FamilyAccountSubscribeQuoteView['components'][number]
 export const WORKSHOP_UNAVAILABLE = 'A venda das oficinas ainda não está aberta.'
 
 /**
+ * O pedido visto pela conta (assinatura, biblioteca, oficina e criança extra): por componente pago,
+ * entregue ou em conferência, e o Pix da cobrança única aberta lido do Payments. Nenhum id de
+ * pagamento nem motivo interno sai.
+ */
+export async function presentFamilyAccountOrder(
+  order: FamilyOrderView,
+  account: CurrentFamilyAccountAuthority,
+  pixCharges: PixCharges,
+): Promise<FamilyAccountSubscribeOrderView> {
+  const charges = await Promise.all(
+    order.charges.map(async (charge) => {
+      account.assertCurrent()
+      const pix =
+        charge.kind === 'one_time' && charge.state === 'dispatched' && charge.paymentId
+          ? await pixCharges.pix(charge.paymentId)
+          : null
+      account.assertCurrent()
+      return {
+        kind: charge.kind,
+        state: charge.state,
+        amountCents: charge.amountCents,
+        pix,
+      }
+    }),
+  )
+  account.assertCurrent()
+  const components = order.components.map((component) => ({
+    componentId: component.componentId,
+    description: component.description,
+    recurring: component.fundingKind === 'recurring',
+    paid: component.fundingState === 'funded',
+    delivered: component.deliveryState === 'completed',
+    inReview: component.reviewReason !== null || component.deliveryState === 'needs_review',
+    period: component.period,
+  }))
+  const view: FamilyAccountSubscribeOrderView = {
+    orderId: order.orderId,
+    state: order.state,
+    inReview: order.state === 'needs_review' || components.some((item) => item.inReview),
+    saleTotalCents: order.saleTotalCents,
+    appliedCreditCents: order.appliedCreditCents,
+    newMoneyCents: order.newMoneyCents,
+    components,
+    charges,
+  }
+  account.assertCurrent()
+  return view
+}
+
+/**
  * A assinatura do pacote pela CONTA da sessão do Família (proposta Família: "Um único pacote,
  * vendido por duas portas"; as duas portas levam à conta). Cotar: a família vem do Auth
  * (`buyerFamily` + `assertCurrent`), a cobertura do Members, as ofertas dos códigos do pacote no
@@ -83,49 +133,8 @@ export function createAccountSubscribe(
   const newId = deps.newId ?? randomUUID
   const clock = deps.clock ?? (() => new Date())
 
-  async function present(
-    order: FamilyOrderView,
-    account: CurrentFamilyAccountAuthority,
-  ): Promise<FamilyAccountSubscribeOrderView> {
-    const charges = await Promise.all(
-      order.charges.map(async (charge) => {
-        account.assertCurrent()
-        const pix =
-          charge.kind === 'one_time' && charge.state === 'dispatched' && charge.paymentId
-            ? await deps.pix.pix(charge.paymentId)
-            : null
-        account.assertCurrent()
-        return {
-          kind: charge.kind,
-          state: charge.state,
-          amountCents: charge.amountCents,
-          pix,
-        }
-      }),
-    )
-    account.assertCurrent()
-    const components = order.components.map((component) => ({
-      componentId: component.componentId,
-      description: component.description,
-      recurring: component.fundingKind === 'recurring',
-      paid: component.fundingState === 'funded',
-      delivered: component.deliveryState === 'completed',
-      inReview: component.reviewReason !== null || component.deliveryState === 'needs_review',
-      period: component.period,
-    }))
-    const view: FamilyAccountSubscribeOrderView = {
-      orderId: order.orderId,
-      state: order.state,
-      inReview: order.state === 'needs_review' || components.some((item) => item.inReview),
-      saleTotalCents: order.saleTotalCents,
-      appliedCreditCents: order.appliedCreditCents,
-      newMoneyCents: order.newMoneyCents,
-      components,
-      charges,
-    }
-    account.assertCurrent()
-    return view
-  }
+  const present = (order: FamilyOrderView, account: CurrentFamilyAccountAuthority) =>
+    presentFamilyAccountOrder(order, account, deps.pix)
 
   return {
     async quoteForAccount(
@@ -499,8 +508,13 @@ export function createAccountSubscribe(
     ): Promise<FamilyAccountSubscribeOrderView> {
       account.assertAccount(accountId)
       account.assertFor('subscribe-status', raw)
-      const { orderId } = FamilyAccountSubscribeStatusRequestSchema.parse(raw)
-      return present(await deps.orders.status(accountId, orderId, account), account)
+      // Só o BFF, quando a resposta se perde antes de devolver o orderId, usa a segunda
+      // forma. A consulta continua assinada, restrita à conta e sem efeitos de pagamento.
+      const lookup = FamilyAccountSubscribeStatusRequestSchema.or(
+        FamilyAccountSubscribeOrderRequestSchema.pick({ idempotencyKey: true, quoteId: true }),
+      ).parse(raw)
+      const reference = 'orderId' in lookup ? lookup.orderId : lookup
+      return present(await deps.orders.status(accountId, reference, account), account)
     },
   }
 }
