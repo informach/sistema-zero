@@ -1,6 +1,6 @@
 # Conferir antes de divulgar
 
-Analisar uma resposta de IA e verificar uma alegação de certificação com uma fonte independente.
+Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.
 
 EM13CO10 · EM13CO14 · EM13CO20 · EM13CO05
 
@@ -30,4 +30,4 @@ Um assistente de inteligência artificial escreveu que há dez vagas. O document
 
 ## Para observar
 
-Identifique uma frase sem suporte e indique qual documento observaria. Registre o uso de IA e o que você mesmo conferiu.
+Identifique uma frase sem suporte e indique qual documento observaria. Registre o uso de inteligência artificial e o que você mesmo conferiu.

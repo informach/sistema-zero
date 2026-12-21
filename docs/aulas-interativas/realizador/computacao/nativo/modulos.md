@@ -40,7 +40,7 @@ Calcular a ocupação por intervalo e testar o que muda quando as chegadas se co
 
 ### Aula 9. Conferir antes de divulgar
 
-Analisar uma resposta de IA e verificar uma alegação de certificação com uma fonte independente. EM13CO10, EM13CO14, EM13CO20, EM13CO05.
+Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente. EM13CO10, EM13CO14, EM13CO20, EM13CO05.
 
 ### Aula 10. Automação com teste
 

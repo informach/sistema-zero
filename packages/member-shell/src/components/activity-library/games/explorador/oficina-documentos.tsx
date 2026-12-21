@@ -124,7 +124,7 @@ export function Documento({ c, p, q, passo }: { c: Cenario; p: Plano; q: Quadro;
               <strong>Seu aviso • {item(1)} vagas disponíveis</strong>
             </p>
           )}
-          {escolha(2) && d === 1 && <p>Rascunho com IA e revisão humana</p>}
+          {escolha(2) && d === 1 && <p>Rascunho automático com revisão humana</p>}
         </section>
       )
     case 'boletim':
