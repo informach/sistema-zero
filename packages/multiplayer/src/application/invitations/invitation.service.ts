@@ -12,7 +12,7 @@ import {
   newInvitationCode,
   type PendingAdmissions,
 } from '@sistemazero/core/multiplayer/invitation'
-import { and, desc, eq, gt, inArray, isNull, lte } from 'drizzle-orm'
+import { and, count, desc, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -331,7 +331,9 @@ export class InvitationService {
       const now = this.deps.clock()
       this.assertHost(actor, room)
       if (!this.open(room, now)) return refuse('STALE_GENERATION')
-      if (profileId === room.hostProfileId) return refuse('RULES_INVALID')
+      // Ninguém expulsa quem hospeda nem o autor (quem herdou a vez não tira o dono da sala).
+      if (profileId === room.hostProfileId || profileId === room.authorProfileId)
+        return refuse('RULES_INVALID')
       await context.db
         .insert(roomBlocks)
         .values({
@@ -432,25 +434,40 @@ export class InvitationService {
       if (!seat) return refuse('INVITE_INVALID')
     }
     const since = new Date(now.getTime() - 24 * 60 * 60_000)
-    const recent = await this.deps.db
-      .select({ roomId: reports.roomId, status: reports.status })
-      .from(reports)
-      .where(and(eq(reports.reporterProfileId, profileId), gt(reports.createdAt, since)))
-    if (recent.length >= MAX_REPORTS_PER_DAY) return refuse('RATE_LIMITED')
-    if (
-      recent.filter((row) => row.roomId === room.id && row.status === 'open').length >=
-      MAX_OPEN_REPORTS_PER_ROOM
-    )
-      return refuse('RATE_LIMITED')
-    await this.deps.db.insert(reports).values({
-      id: randomUUID(),
-      roomId: room.id,
-      reporterProfileId: profileId,
-      reason,
-      status: 'open',
-      correlationId: randomUUID(),
-      createdAt: now,
+    // Contar e gravar sob a trava de quem denuncia: dois pedidos juntos não passam do limite.
+    const accepted = await this.deps.db.transaction(async (transaction) => {
+      await transaction.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`mp.report:${profileId}`},0))`,
+      )
+      const [today] = await transaction
+        .select({ total: count() })
+        .from(reports)
+        .where(and(eq(reports.reporterProfileId, profileId), gt(reports.createdAt, since)))
+      if ((today?.total ?? 0) >= MAX_REPORTS_PER_DAY) return false
+      // As abertas desta sala contam até a equipe fechar, sem janela de tempo.
+      const [open] = await transaction
+        .select({ total: count() })
+        .from(reports)
+        .where(
+          and(
+            eq(reports.reporterProfileId, profileId),
+            eq(reports.roomId, room.id),
+            eq(reports.status, 'open'),
+          ),
+        )
+      if ((open?.total ?? 0) >= MAX_OPEN_REPORTS_PER_ROOM) return false
+      await transaction.insert(reports).values({
+        id: randomUUID(),
+        roomId: room.id,
+        reporterProfileId: profileId,
+        reason,
+        status: 'open',
+        correlationId: randomUUID(),
+        createdAt: now,
+      })
+      return true
     })
+    if (!accepted) return refuse('RATE_LIMITED')
     return { reported: true as const }
   }
 

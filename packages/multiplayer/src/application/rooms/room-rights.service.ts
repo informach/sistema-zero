@@ -42,7 +42,8 @@ export class RoomRightsService {
     }
     // Expulsa desta sala: sai mesmo que o aviso da expulsão não tenha chegado à sala.
     if (standing.state === 'removed') return { kind: 'denied', code: 'SPACE_FORBIDDEN' }
-    if (standing.state === 'exempt' || profileId.toLowerCase() === opened.hostProfileId)
+    // O autor responde pelos direitos da sala; quem herdou a vez de anfitrião segue conferido.
+    if (standing.state === 'exempt' || profileId.toLowerCase() === opened.authorProfileId)
       return { kind: 'exempt' }
     const participant = standing.participant
     const now = this.deps.clock()

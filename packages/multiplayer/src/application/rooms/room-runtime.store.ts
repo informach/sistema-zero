@@ -1,6 +1,6 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
-import { and, asc, desc, eq, gt, inArray, ne } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, inArray } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
 import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
@@ -718,15 +718,25 @@ export class RoomRuntimeStore implements JournalStore {
    * Passa a vez de anfitrião (5.3c) quando quem hospeda sai de vez: a pessoa conectada há mais
    * tempo (`joinedAt`, depois `profileId`), que não foi expulsa e não hospeda outra sala (a vaga de
    * anfitrião acompanha a sala em cascata; a chave primária barra quem já hospeda). Autor, slot e
-   * cota não mudam. `null`: ninguém elegível (a sala fica sem anfitrião e fecha no prazo).
+   * cota não mudam. Só conta quem a sala tem conectado agora (`present`): o banco pode ainda não
+   * ter a saída de quem acabou de sair.
+   * - `none`: ninguém elegível (a sala fica sem anfitrião e fecha no prazo);
+   * - `stale`: a sala mudou (outra geração ou dono, ou quem hospedava ainda tem lugar): a sala
+   *   confere de novo depois, sem contar o prazo.
    */
   async transferHost(
     roomId: string,
     generation: number,
     departing: string,
-  ): Promise<string | null> {
+    present: readonly string[],
+  ): Promise<{ kind: 'transferred'; profileId: string } | { kind: 'none' } | { kind: 'stale' }> {
+    const leaving = departing.toLowerCase()
+    const eligible = [...new Set(present.map((id) => id.toLowerCase()))].filter(
+      (id) => id !== leaving,
+    )
+    if (!eligible.length) return { kind: 'none' }
     const known = await this.scope(roomId)
-    if (!known || known.hostProfileId !== departing.toLowerCase()) return null
+    if (!known || known.hostProfileId !== leaving) return { kind: 'stale' }
     const candidates = await this.deps.db
       .select({ profileId: roomParticipants.profileId })
       .from(roomParticipants)
@@ -734,7 +744,7 @@ export class RoomRuntimeStore implements JournalStore {
         and(
           eq(roomParticipants.roomId, roomId.toLowerCase()),
           eq(roomParticipants.status, 'connected'),
-          ne(roomParticipants.profileId, departing.toLowerCase()),
+          inArray(roomParticipants.profileId, eligible),
         ),
       )
       .orderBy(asc(roomParticipants.joinedAt), asc(roomParticipants.profileId))
@@ -750,12 +760,20 @@ export class RoomRuntimeStore implements JournalStore {
           const room = await context.lockRoom(roomId.toLowerCase())
           if (
             !room ||
-            room.hostProfileId !== departing.toLowerCase() ||
+            room.hostProfileId !== leaving ||
             room.generation !== generation ||
             room.processId !== this.deps.processId ||
             (room.status !== 'lobby' && room.status !== 'running')
           )
             return 'stop' as const
+          // Quem hospedava ainda tem lugar (a saída não gravou ou está voltando): não passa a vez.
+          const [still] = await context.db
+            .select({ status: roomParticipants.status })
+            .from(roomParticipants)
+            .where(
+              and(eq(roomParticipants.roomId, room.id), eq(roomParticipants.profileId, leaving)),
+            )
+          if (still && still.status !== 'left') return 'stop' as const
           const [seat] = await context.db
             .select({ status: roomParticipants.status })
             .from(roomParticipants)
@@ -778,10 +796,10 @@ export class RoomRuntimeStore implements JournalStore {
           return profileId
         },
       )
-      if (next === 'stop') return null
-      if (next !== 'skip') return next
+      if (next === 'stop') return { kind: 'stale' }
+      if (next !== 'skip') return { kind: 'transferred', profileId: next }
     }
-    return null
+    return { kind: 'none' }
   }
 
   /**

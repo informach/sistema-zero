@@ -5,7 +5,7 @@ import {
   type HostingDecisionRequest,
   HostingDecisionResponseSchema,
 } from '@sistemazero/core/multiplayer/hosting-decision'
-import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import type { MultiplayerActor } from '../../domain/actor'
 import type {
   HostingDecision,
@@ -202,7 +202,12 @@ export class HostOrTeamSeats implements Pick<HostingPolicy, 'authorizeSeat'> {
     admitted: boolean
     now: Date
   }): Promise<HostingDecision> {
-    if (input.actor.subjectId.toLowerCase() === input.room.hostProfileId.toLowerCase())
+    // Só o autor entra sem outra pergunta (os direitos dele são os da sala, reconferidos por ela).
+    // Quem herdou a vez de anfitrião (5.3c) entra como entrou antes: pelo pedido aprovado.
+    if (
+      input.actor.subjectId.toLowerCase() ===
+      roomOriginAuthor(input.room.origin).profileId.toLowerCase()
+    )
       return {
         allowed: true,
         policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
