@@ -72,8 +72,8 @@ export function KidsBand({
         className={cn(
           // 48px de respiro vertical: o chip do cabeçalho e o primeiro cartão das faixas
           // ficam a essa distância do topo nas telas-modelo (medido).
-          'mx-auto w-full px-5 py-10 md:px-10 md:py-12 lg:px-16',
-          larga ? 'max-w-[85rem]' : 'max-w-[73.25rem]',
+          'mx-auto w-full px-(--kids-content-gutter) py-10 md:py-12',
+          larga ? 'max-w-[85rem]' : 'max-w-(--kids-content-width)',
           innerClassName,
         )}
       >

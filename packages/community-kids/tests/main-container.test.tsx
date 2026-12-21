@@ -1,5 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, mock } from 'bun:test'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 
 /**
  * Contrato de LAYOUT do `MainContainer` para apps embarcados. "App embarcado NÃO rola a
@@ -25,7 +25,7 @@ mock.module('next/navigation', () => ({
 }))
 
 const { MainContainer } = await import('../src/components/kids/main-container')
-const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
+const { FocusModeProvider, useFocusMode } = await import('../src/components/kids/focus-mode')
 const { EMBEDDED_APP_FRAME, EMBEDDED_STUDIO_FRAME } = await import(
   '../src/components/kids/embedded-app-loading'
 )
@@ -98,6 +98,49 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
       // O puxador saiu do host: o botão do menu mora na barra da ferramenta.
       expect(main.querySelector('button')).toBeNull()
       cleanup()
+    }
+  })
+
+  it.each([
+    '/pinta',
+    '/molda',
+    '/estudio',
+    '/pensa',
+  ])('Faísca em %s restaura a galeria ao fechar o editor de borda a borda', (path) => {
+    pathname = path
+    const raiz = document.documentElement
+    const faixaAnterior = raiz.dataset.szFaixaPlataforma
+    raiz.dataset.szFaixaPlataforma = 'faisca'
+    function Ferramenta() {
+      const { galleryNav, setWorkspaceActive } = useFocusMode()
+      return (
+        <button type="button" onClick={() => setWorkspaceActive(galleryNav)}>
+          {galleryNav ? 'Abrir editor' : 'Voltar à galeria'}
+        </button>
+      )
+    }
+    try {
+      const view = render(
+        <FocusModeProvider viewerId="perfil-teste">
+          <MainContainer>
+            <Ferramenta />
+          </MainContainer>
+        </FocusModeProvider>,
+      )
+      const main = view.getByRole('main')
+      expect(main.classList.contains('lg:pb-0')).toBe(true)
+      fireEvent.click(view.getByRole('button', { name: 'Abrir editor' }))
+      expect(main.classList.contains('md:h-dvh')).toBe(true)
+      expect(main.classList.contains('md:pb-0')).toBe(true)
+      expect(main.classList.contains('w-full')).toBe(true)
+      expect(main.className).not.toContain('max-w-')
+      expect(main.className).not.toContain('px-')
+      fireEvent.click(view.getByRole('button', { name: 'Voltar à galeria' }))
+      expect(main.classList.contains('lg:pb-0')).toBe(true)
+    } finally {
+      cleanup()
+      if (faixaAnterior === undefined) delete raiz.dataset.szFaixaPlataforma
+      else raiz.dataset.szFaixaPlataforma = faixaAnterior
     }
   })
 
