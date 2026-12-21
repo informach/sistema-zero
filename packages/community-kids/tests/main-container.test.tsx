@@ -175,7 +175,7 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     expect(cls.filter((t) => /^(md:)?p[xytlr]?-/.test(t) && !t.includes('pb-'))).toEqual([])
   })
 
-  it('a AULA guarda o padding: ela não foi convertida em faixas', () => {
+  it('a aula gravada dá mais espaço aos puxadores em telas maiores', () => {
     const main = mainFor('/cursos/meu-curso/aulas/aula-1')
     expect(main.className).toContain('w-full')
     // Fundo LISO (telas-modelo de 11/09/2026): a textura de pontinhos saiu.
@@ -184,7 +184,16 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     // a aula é do member-shell e o kids só a veste por CSS a partir daqui.
     expect(main.className).toContain('kids-aula')
     expect(main.className).toContain('px-4')
+    expect(main.classList.contains('md:px-(--kids-lesson-gutter)')).toBe(true)
+    expect(main.classList.contains('md:[--kids-lesson-gutter:2.5rem]')).toBe(true)
+    expect(main.classList.contains('lg:[--kids-lesson-gutter:2.75rem]')).toBe(true)
     expect(main.className).not.toContain('max-w-5xl')
+  })
+
+  it('a sala da oficina ao vivo conserva o padding original', () => {
+    const main = mainFor('/oficinas/aulas/oficina-1')
+    expect(main.classList.contains('md:px-8')).toBe(true)
+    expect(main.className).not.toContain('--kids-lesson-gutter')
   })
 
   it('o PAR main ↔ frames: os dois frames carregam o piso min-h-[34rem] + overflow-hidden', () => {

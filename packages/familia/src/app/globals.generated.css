@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 37e8806884a234b42f96d04352986c03ce9b25a59ab71ed791a8307e10fc103a
+ * Fontes SHA-256: 831ca1401ab25b93dbda0608e161bcf6b00e276be676d0a0933062bf9ca453d5
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -4248,7 +4248,7 @@ body[data-print="game-card"] .game-card-print :where(.sz-community-chrome) {
     transition: padding-right 0.3s ease-in-out;
   }
   :where(body:has(.sz-lesson-ui)) .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) {
-    padding-right: calc(2rem + var(--lesson-outline-width));
+    padding-right: calc(var(--kids-lesson-gutter, 2rem) + var(--lesson-outline-width));
   }
   :where(body:has(.sz-lesson-ui)) .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive {
     right: var(--lesson-outline-width);
