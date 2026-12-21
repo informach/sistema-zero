@@ -10,6 +10,7 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'arquiteto-avancado': 'Arquiteto · Avançado',
   'arquiteto-intermediario': 'Arquiteto · Intermediário',
   'arquiteto-basico': 'Arquiteto · Básico',
   'inventor-intermediario': 'Inventor · Intermediário',
@@ -26,6 +27,7 @@ const nomes: Record<Nivel, string> = {
   'construtor-intermediario': 'Construtor · Intermediário',
 }
 const arquivos: Partial<Record<Nivel, string>> = {
+  'arquiteto-avancado': 'Mostra-em-Movimento',
   'arquiteto-intermediario': 'Estudio-em-Rede',
   'arquiteto-basico': 'Festival-em-Codigo',
   'inventor-avancado': 'Horta-em-Rede',
@@ -136,11 +138,18 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
+        const mostra = nivel === 'arquiteto-avancado'
+        if (mostra && data.type === 'fonte') {
+          window.open('https://sidra.ibge.gov.br/tabela/9587', '_blank', 'noopener,noreferrer')
+          return
+        }
         if (
           arquivo &&
-          (data.type === 'observacoes' || ((inventor || arquiteto) && data.type === 'diario')) &&
+          (data.type === 'observacoes' ||
+            (mostra && data.type === 'proposta') ||
+            ((inventor || arquiteto) && data.type === 'diario')) &&
           typeof data.text === 'string' &&
-          data.text.length <= (data.type === 'diario' ? 85000 : 12000)
+          data.text.length <= (data.type === 'diario' ? (mostra ? 160000 : 85000) : 12000)
         ) {
           const link = document.createElement('a')
           const url = URL.createObjectURL(
@@ -148,7 +157,11 @@ export function MapaComputacao({
           )
           link.href = url
           link.download =
-            data.type === 'diario' ? `${arquivo}-Diario.txt` : `Observacoes-${arquivo}.txt`
+            data.type === 'proposta'
+              ? 'Proposta-de-acesso.txt'
+              : data.type === 'diario'
+                ? `${arquivo}-Diario.txt`
+                : `Observacoes-${arquivo}.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -342,25 +355,27 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'arquiteto-intermediario'
-            ? 'Não deu para abrir o Estúdio em Rede agora.'
-            : nivel === 'arquiteto-basico'
-              ? 'Não deu para abrir o Festival em Código agora.'
-              : nivel === 'inventor-avancado'
-                ? 'Não deu para abrir a Horta em Rede agora.'
-                : nivel === 'inventor-intermediario'
-                  ? 'Não deu para abrir a Missão Órbita agora.'
-                  : nivel === 'inventor-basico'
-                    ? 'Não deu para abrir o Rali Lunar agora.'
-                    : nivel?.startsWith('construtor-')
-                      ? 'Não deu para abrir a feira agora.'
-                      : nivel === 'explorador-avancado'
-                        ? 'Não deu para abrir o parque agora.'
-                        : nivel === 'explorador-intermediario'
-                          ? 'Não deu para abrir a estação agora.'
-                          : nivel === 'explorador-basico'
-                            ? 'Não deu para abrir a vila agora.'
-                            : 'Não deu para abrir as ilhas agora.'
+          nivel === 'arquiteto-avancado'
+            ? 'Não deu para abrir a Mostra em Movimento agora.'
+            : nivel === 'arquiteto-intermediario'
+              ? 'Não deu para abrir o Estúdio em Rede agora.'
+              : nivel === 'arquiteto-basico'
+                ? 'Não deu para abrir o Festival em Código agora.'
+                : nivel === 'inventor-avancado'
+                  ? 'Não deu para abrir a Horta em Rede agora.'
+                  : nivel === 'inventor-intermediario'
+                    ? 'Não deu para abrir a Missão Órbita agora.'
+                    : nivel === 'inventor-basico'
+                      ? 'Não deu para abrir o Rali Lunar agora.'
+                      : nivel?.startsWith('construtor-')
+                        ? 'Não deu para abrir a feira agora.'
+                        : nivel === 'explorador-avancado'
+                          ? 'Não deu para abrir o parque agora.'
+                          : nivel === 'explorador-intermediario'
+                            ? 'Não deu para abrir a estação agora.'
+                            : nivel === 'explorador-basico'
+                              ? 'Não deu para abrir a vila agora.'
+                              : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)

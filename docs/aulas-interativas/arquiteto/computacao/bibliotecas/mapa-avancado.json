@@ -1,0 +1,126 @@
+{
+  "biblioteca": "computacao-arquiteto-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-arquiteto-avancado-rede",
+      "titulo": "A rede da mostra",
+      "bncc": ["EF09CO01", "EF08CO05"],
+      "rodadas": ["Uma árvore de caminhos", "Duas rotas, uma ponte", "O corredor fechou"],
+      "evidencias": [
+        "Programa a busca em largura e acompanha a árvore.",
+        "Coordena rotas paralelas sem disputar uma ligação.",
+        "Combina desvio e espera. No simulador, testa uma rede desconectada."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-arquiteto-avancado-pastas",
+      "titulo": "Pasta dentro de pasta",
+      "bncc": ["EF08CO01"],
+      "rodadas": ["Onde parar?", "Descer e voltar", "A trilha completa"],
+      "evidencias": [
+        "Define os casos de parada.",
+        "Programa uma chamada recursiva que reduz o problema.",
+        "Rastreia chamadas aninhadas e o retorno de uma pasta vazia."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-arquiteto-avancado-modulos",
+      "titulo": "Módulos da mostra",
+      "bncc": ["EF69CO04", "EF69CO06"],
+      "rodadas": ["Da fila ao aviso", "Uma função para duas salas", "Mudou a lotação"],
+      "evidencias": [
+        "Encadeia três módulos pelo resultado de cada um.",
+        "Programa um limite variável e atualiza o estado.",
+        "Testa o algoritmo com dados variados e lista vazia."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-arquiteto-avancado-bilheterias",
+      "titulo": "Duas bilheterias",
+      "bncc": ["EF69CO09", "EF08CO05"],
+      "rodadas": ["Trabalho em paralelo", "A última vaga", "Uma cópia atrasada"],
+      "evidencias": [
+        "Distingue tarefas independentes e acesso concorrente.",
+        "Protege a atualização até a reserva terminar.",
+        "Detecta dado desatualizado e define uma reconciliação."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-arquiteto-avancado-ar",
+      "titulo": "Qualidade do ar",
+      "bncc": ["EF08CO04"],
+      "rodadas": ["Um registro por hora", "Sem leitura não é zero", "Conecte ao painel"],
+      "evidencias": [
+        "Escolhe uma estrutura que conserva tempo, local e valor.",
+        "Calcula a média sem converter ausência em zero.",
+        "Integra o módulo de cálculo e comunica o alcance dos dados."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-arquiteto-avancado-acesso",
+      "titulo": "Mapa de acessibilidade",
+      "bncc": ["EF09CO02"],
+      "rodadas": ["Cruze duas camadas", "Programe a passagem", "Chegou uma vistoria"],
+      "evidencias": [
+        "Relaciona dados de duas camadas pelo identificador.",
+        "Automatiza a seleção de trajetos com duas condições.",
+        "Revisa o trajeto diante de uma contribuição simulada e explica a mudança."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-arquiteto-avancado-grafico",
+      "titulo": "O gráfico convence?",
+      "bncc": ["EF08CO11"],
+      "rodadas": ["O dobro de visitas?", "De onde veio o dado?", "Refaça a publicação"],
+      "evidencias": [
+        "Diferencia crescimento real e recorte visual.",
+        "Compara precisão, finalidade, viés e relevância de duas fontes.",
+        "Corrige a visualização e escolhe linguagem adequada ao público."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-arquiteto-avancado-bairro",
+      "titulo": "O problema do bairro",
+      "bncc": ["EF09CO06"],
+      "rodadas": ["Cidade e estado", "Uma rua pode ser diferente", "Prioridade de ação"],
+      "evidencias": [
+        "Compara município e estado com fonte e unidade identificadas.",
+        "Reconhece o limite geográfico da fonte pública.",
+        "Seleciona prioridade e indicador. Na proposta opcional, explica como intervir e quem se beneficia."
+      ]
+    },
+    {
+      "numero": 9,
+      "atividade": "computacao-arquiteto-avancado-trabalho",
+      "titulo": "Tecnologia e trabalho",
+      "bncc": ["EF09CO07", "EF09CO08"],
+      "rodadas": ["Quem consegue acessar?", "Quem define as regras?", "Uma objeção ao plano"],
+      "evidencias": [
+        "Relaciona acesso desigual à infraestrutura e ao custo.",
+        "Avalia efeitos políticos, culturais e profissionais da automação.",
+        "Propõe uma alternativa ambiental e social diante de uma objeção."
+      ]
+    },
+    {
+      "numero": 10,
+      "atividade": "computacao-arquiteto-avancado-estrutura",
+      "titulo": "Destino da estrutura",
+      "bncc": ["EF69CO12"],
+      "rodadas": ["Antes da primeira tela", "Quanto custa mais um ano?", "Depois da mostra"],
+      "evidencias": [
+        "Rastreia produção, transporte e consumo de recursos.",
+        "Relaciona gasto, duração, suporte e reuso.",
+        "Distingue reuso seguro e destinação especializada."
+      ]
+    }
+  ]
+}
