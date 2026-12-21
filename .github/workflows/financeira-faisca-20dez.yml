@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'b06f387d4c044d67a4fa8ffc5330e2fa03e76dc6'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '6e7ebf99b9fed7c2cd2b8f8a3e4af0d17a11c1b8'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -103,7 +103,7 @@ jobs:
            const libs=refs(track).filter(x=>x.kind==='library')
            assert((!rota||((track.status==='published'||track.status==='draft')&&track.name==='Computação · Realizador'))&&libs.length<=4&&libs.length===new Set(libs.map(l=>l.id)).size,'ordem')
            assert((await call('/age-bands')).areas.some(x=>x.slug==='computacao'&&!x.archived),'area')
-           assert(docs.length===15&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+'-aula-'+(i+1)&&d.blocks.length===3&&d.sections.length===3&&d.blocks[2].content.required&&d.blocks[2].content.activity.momentos.length===2&&d.blocks[2].content.activity.momentos.every(m=>m.interaction.config.mechanic==='aula_vs_computacao')),'manifestos')
+           assert(docs.length===15&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+'-aula-'+(i+1)&&d.blocks.length===3&&d.sections.length===3&&d.blocks[2].content.required&&d.blocks[2].content.activity.momentos.length===2&&d.blocks[2].content.activity.momentos.every(m=>m.interaction.config.mechanic==='aula_rl_computacao')),'manifestos')
            const modelo=(await call('/courses?q=educacao-financeira-faisca&limit=100&offset=0')).items.find(x=>x.slug==='educacao-financeira-faisca')
            const ref=await call('/courses/'+modelo.id)
            const midias=(await call('/lessons/'+ref.modules[0].lessons[0].id+'/draft/published')).document.blocks.filter(b=>b.content.kind==='video')
