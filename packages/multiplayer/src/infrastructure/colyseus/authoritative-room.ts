@@ -1057,27 +1057,17 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     }
 
     /**
-     * Grava no banco o estado "sem anfitrião" atual, na fila das gravações (depois de uma troca de
-     * anfitrião já enfileirada, a gravação de quem hospedava não vale mais e nada muda). Erro: fica
-     * pendente e a limpeza tenta de novo a cada segundo.
+     * Grava no banco o estado "sem anfitrião" atual, na fila das gravações. O estado mudou durante a
+     * gravação: grava o novo em seguida. Erro: fica pendente e a limpeza tenta de novo a cada segundo.
      */
     async #storeHostless() {
       const runtime = this.#runtime
       if (!runtime || this.#ending || this.#hostlessStored || this.#storingHostless) return
       this.#storingHostless = true
-      const wall = this.#hostlessWall
-      const host = runtime.opened.hostProfileId
+      let again = false
       try {
-        await this.#write(() =>
-          deps.store.markHostless(
-            runtime.opened.roomId,
-            runtime.opened.generation,
-            host,
-            wall === null ? null : new Date(wall),
-          ),
-        )
-        // O estado mudou enquanto gravava: a próxima volta grava o novo.
-        if (this.#hostlessWall === wall) this.#hostlessStored = true
+        await this.#write(() => this.#writeHostless(runtime))
+        again = !this.#hostlessStored
       } catch (error) {
         log('room.hostless_write_failed', {
           roomId: this.roomId,
@@ -1086,6 +1076,23 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       } finally {
         this.#storingHostless = false
       }
+      if (again) void this.#storeHostless()
+    }
+
+    /**
+     * Grava o estado lido na hora da gravação (não o de quando entrou na fila), em nome de quem
+     * hospeda agora. `false` do banco: a sala mudou (outro anfitrião ou dono) e não há o que gravar
+     * em nome deste anfitrião.
+     */
+    async #writeHostless(runtime: RoomRuntime) {
+      const wall = this.#hostlessWall
+      await deps.store.markHostless(
+        runtime.opened.roomId,
+        runtime.opened.generation,
+        runtime.opened.hostProfileId,
+        wall === null ? null : new Date(wall),
+      )
+      if (this.#hostlessWall === wall) this.#hostlessStored = true
     }
 
     /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */
@@ -1145,6 +1152,16 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       let released = false
       try {
         await this.#confirming
+        // O estado "sem anfitrião" vai junto: a sala retomada lê o que o banco tem. Falha aqui não
+        // impede soltar a posse (a retomada recomeça o prazo do zero, no pior caso).
+        await this.#writes
+        if (!this.#hostlessStored)
+          await this.#writeHostless(runtime).catch((error) =>
+            log('room.hostless_write_failed', {
+              roomId: this.roomId,
+              name: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
         await runtime.durability.commit()
         try {
           await runtime.durability.checkpoint(() => runtime.authority.capture(), true)

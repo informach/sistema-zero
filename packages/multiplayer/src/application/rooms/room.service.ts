@@ -379,6 +379,15 @@ export class RoomService {
         const reservationId = randomUUID()
         const reservationUntil = new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.seatReservationMs)
         const mine = active.find((p) => p.profileId === profileId)
+        // Sem anfitrião (5.5): ninguém novo entra; só volta quem hospedava (e pode receber a vez de
+        // volta) e quem já joga ou caiu. Quem só reservou e nunca entrou no jogo conta como novo: a
+        // sala recusaria a conexão dele. Aqui nem a reserva sai.
+        if (
+          room.hostlessSince !== null &&
+          profileId !== room.hostProfileId &&
+          (!mine || mine.status === 'reserved')
+        )
+          return refuse('INVITE_INVALID')
         if (mine) {
           // Reconexão e reenvio conservam lugar e época; só a reserva de conexão é renovada, e
           // quem já joga continua jogando.
@@ -391,10 +400,6 @@ export class RoomService {
           })
           return grantView(row.slot, reservationId, reservationUntil, room.generation)
         }
-        // Sem anfitrião (5.5): ninguém novo entra; só volta quem hospedava (e pode receber a vez de
-        // volta). A sala recusaria a conexão de qualquer forma; aqui nem a reserva sai.
-        if (room.hostlessSince !== null && profileId !== room.hostProfileId)
-          return refuse('INVITE_INVALID')
         if (active.length >= MULTIPLAYER_LIMITS_V1.playersPerRoom) return refuse('PLAYER_LIMIT')
         const taken = new Set(active.map((p) => p.slot))
         const slot = [1, 2, 3, 4].find((n) => !taken.has(n))

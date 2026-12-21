@@ -256,3 +256,52 @@ dbTest(
   },
   120_000,
 )
+
+dbTest(
+  '5.5: a sala sem anfitrião retomada por outro processo continua recusando gente nova; quem hospedava volta',
+  async () => {
+    const { rig, host, two, roomId, crash, startB } = await scenario()
+    const hostlessOf = async () => {
+      const [row] = await rig.db.sql<{ since: string | null }[]>`
+        select hostless_since::text as since from multiplayer.rooms where id=${roomId}`
+      return row?.since ?? null
+    }
+    // O segundo cai (lugar guardado) e quem hospeda sai de vez: ninguém conectado recebe a vez.
+    await two.room!.leave(false)
+    await untilAsync(async () => {
+      const [row] = await rig.db.sql<{ status: string }[]>`
+        select status from multiplayer.room_participants
+         where room_id=${roomId} and profile_id=${two.actor.subjectId}`
+      return row?.status === 'reconnecting'
+    }, 'queda gravada')
+    await host.room!.leave(true)
+    await untilAsync(async () => (await hostlessOf()) !== null, 'estado gravado')
+    const since = await hostlessOf()
+    await crash()
+
+    rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+    const b = await startB()
+    await untilAsync(
+      async () => {
+        const row = await roomRow(rig, roomId)
+        return row.generation === 2 && row.status === 'running'
+      },
+      'sala retomada na geração nova',
+      RECOVERY_WINDOW_MS,
+    )
+    // O processo novo herda o mesmo começo (o prazo continua) e a reserva segue recusando.
+    expect(await hostlessOf()).toBe(since)
+    const newcomer = new Player(b)
+    const refused = await newcomer.reserve(roomId, 2)
+    expect(refused.status).toBe(404)
+    expect((refused.body as { error?: { code?: string } }).error?.code).toBe('INVITE_INVALID')
+    // Quem hospedava volta no processo novo: a sala tem anfitrião de novo e o banco apaga.
+    const host2 = new Player(b, host.actor)
+    await host2.join(roomId, 2)
+    await untilAsync(async () => (await hostlessOf()) === null, 'estado apagado')
+    await newcomer.join(roomId, 2)
+    expect(newcomer.closedWith).toBeNull()
+    expect(await roomRow(rig, roomId)).toMatchObject({ generation: 2, close_reason: null })
+  },
+  120_000,
+)

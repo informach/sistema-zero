@@ -808,7 +808,8 @@ export class RoomRuntimeStore implements JournalStore {
 
   /**
    * Grava (ou apaga, com `null`) desde quando a sala está sem anfitrião (5.5). Vale só para quem
-   * hospeda (`hostProfileId`) nesta geração e processo; o começo gravado não anda para a frente.
+   * hospeda (`hostProfileId`) nesta geração e processo. Grava o valor exato: a sala manda um começo
+   * só por episódio, e um episódio novo não herda o começo do anterior.
    * `false`: a sala mudou (outro anfitrião, geração ou dono) e nada foi gravado.
    */
   markHostless(
@@ -825,14 +826,10 @@ export class RoomRuntimeStore implements JournalStore {
         (room.status !== 'lobby' && room.status !== 'running')
       )
         return false
-      const next =
-        since === null || room.hostlessSince === null || since < room.hostlessSince
-          ? since
-          : room.hostlessSince
-      if (next?.getTime() === room.hostlessSince?.getTime()) return true
+      if (since?.getTime() === room.hostlessSince?.getTime()) return true
       await context.db
         .update(rooms)
-        .set({ hostlessSince: next, updatedAt: this.deps.clock() })
+        .set({ hostlessSince: since, updatedAt: this.deps.clock() })
         .where(and(eq(rooms.id, room.id), eq(rooms.generation, generation)))
       return true
     })

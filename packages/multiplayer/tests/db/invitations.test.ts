@@ -479,9 +479,14 @@ dbTest(
     const { invitation } = await invitations.issue(host, room.roomId)
     const seatedChild = childOf(host, 'Sentada')
     const newcomer = childOf(host, 'Chegando')
+    const onlyReserved = childOf(host, 'Reservou')
     await seated(ctx, seatedChild, invitation.code)
-    const asked = await invitations.request(newcomer, invitation.code)
-    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    for (const person of [newcomer, onlyReserved]) {
+      const asked = await invitations.request(person, invitation.code)
+      await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    }
+    // Recebeu a reserva antes, mas nunca conectou (nunca entrou no jogo).
+    await rooms.reserveSeat(onlyReserved, { roomId: room.roomId, generation: room.generation })
     const hostlessOf = async () => {
       const [row] = await rig.db.sql<{ since: string | null }[]>`
         select hostless_since::text as since from multiplayer.rooms where id=${room.roomId}`
@@ -505,15 +510,19 @@ dbTest(
     )
     expect(await hostlessOf()).toBeNull()
     expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(true)
-    // O começo gravado não anda para a frente (o prazo de fechamento não se estende).
+    // O banco guarda o valor exato que a sala manda (um começo por episódio).
     const later = new Date(since.getTime() + 5_000)
     expect(await store.markHostless(room.roomId, room.generation, host.subjectId, later)).toBe(true)
+    expect(await hostlessOf()).toBe(later.getTime())
+    expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(true)
     expect(await hostlessOf()).toBe(since.getTime())
     const seat = (person: MultiplayerActor) =>
       rooms.reserveSeat(person, { roomId: room.roomId, generation: room.generation })
     // Gente nova não recebe reserva, mesmo com o pedido aprovado.
     expect(await refusalCode(seat(newcomer))).toBe('INVITE_INVALID')
     expect(await seatsOf(rig, newcomer.subjectId)).toBe(0)
+    // Quem só reservou conta como novo (a sala recusaria a conexão): a reserva não é renovada.
+    expect(await refusalCode(seat(onlyReserved))).toBe('INVITE_INVALID')
     // Quem já tem lugar volta (reconexão), e quem hospedava também.
     const back = await seat(seatedChild)
     expect(back.playerSlot).toBeGreaterThan(0)
