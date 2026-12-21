@@ -1,6 +1,7 @@
 'use client'
 
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
@@ -41,6 +42,7 @@ export function MapaComputacao({
   }, [])
   const voice = useNarracaoZappy(false, onPart)
   const narracao = voice.hospedada && voice.temVoz
+  const fallback = useFallbackNavegador()
   const latest = useRef(voice)
   latest.current = voice
   const [request, setRequest] = useState<number | null>(null)
@@ -169,7 +171,11 @@ export function MapaComputacao({
         if (horta && data.type === 'boletim') {
           try {
             const { baixarBoletim } = await import('./boletim')
-            await baixarBoletim(data, signal)
+            await baixarBoletim(
+              data,
+              signal,
+              !narracao ? 'desativada' : fallback ? 'com-fallback' : 'zappy',
+            )
           } catch {
             if (!signal.aborted) channel.port1.postMessage({ type: 'boletimErro' })
           }
@@ -323,7 +329,7 @@ export function MapaComputacao({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao, nivel])
+  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
   if (failure)
     return (
       <KidsAccessUnavailable

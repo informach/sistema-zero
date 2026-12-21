@@ -62,7 +62,7 @@ O mural não envia o boletim à turma. Com autorização, compartilhem a página
 
 1. Importar [avancado.json](avancado.json) com a chave `computacao-inventor-avancado`. Conferir os títulos, a variante **Explorar a Horta em Rede** e o [mapa de evidências](mapa-avancado.json). Publicar as seis atividades, a biblioteca e seu vínculo na trilha de Computação do Inventor.
 2. Verificar a gravação e a retomada das 18 estrelas pela conta. Rascunhos, diário, pesquisa e edições ficam no navegador por aluno, biblioteca e revisões. Os textos livres não integram a resposta à API. Sem uma capa local, o aluno pode recompô-la preservando as estrelas.
-3. Abrir **Para o adulto**, conferir as oito habilidades, testar o registro e baixar o boletim. As duas faixas de áudio da página exportada foram sintetizadas com Piper pt_BR-faber-medium.
+3. Abrir **Para o adulto**, conferir as oito habilidades, testar o registro e baixar o boletim. Conferir as duas pautas. O boletim incorpora a voz do Zappy para o texto fixo do simulador. Se ela faltar e a contingência estiver habilitada, o botão usa a leitura do navegador quando disponível. Com voz desativada, a transcrição fica disponível. Título e observação não entram na síntese.
 
 ## Manutenção
 

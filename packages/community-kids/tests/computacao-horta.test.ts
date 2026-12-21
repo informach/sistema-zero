@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
@@ -10,6 +10,7 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import { resetVozDoZappyNaPlataformaForTests } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import icons from '../public/computacao-inventor/avancado/icons.json'
 import roteiro from '../public/computacao-inventor/avancado/roteiro.json'
 import { prepararBoletim } from '../src/components/kids/computacao/boletim'
@@ -238,4 +239,49 @@ test('os três níveis da faixa mapeiam as 21 habilidades previstas para o 6º e
       ),
     ),
   )
+})
+
+test('o boletim só sintetiza o artigo fixo e respeita a política de voz do Kids', async () => {
+  const signal = new AbortController().signal
+  const edicao = { head: '<Título>', caption: '<script>observação</script>', topic: 0, number: 1 }
+  const textos: string[][] = []
+  const mp3 = 'https://audio.example.invalid/zappy.mp3'
+  const mock = spyOn(globalThis, 'fetch').mockImplementation(
+    Object.assign(
+      async (input: unknown, init?: RequestInit) => {
+        const url = String(input)
+        if (url.endsWith('.svg'))
+          return new Response('<svg/>', { headers: { 'content-type': 'image/svg+xml' } })
+        if (url === mp3) return new Response('ID3', { headers: { 'content-type': 'audio/mpeg' } })
+        if (url.endsWith('/api/voz-zappy/falas')) {
+          textos.push(JSON.parse(String(init?.body)).textos)
+          return Response.json({ audios: [textos.length === 1 ? mp3 : null] })
+        }
+        throw Error('Recurso inesperado')
+      },
+      { preconnect: globalThis.fetch.preconnect },
+    ),
+  )
+  resetVozDoZappyNaPlataformaForTests()
+  try {
+    const silencioso = await prepararBoletim(edicao, signal, 'desativada')
+    expect(silencioso).not.toMatch(/<audio|<script/)
+    expect(textos).toEqual([])
+    const zappy = await prepararBoletim(edicao, signal, 'com-fallback')
+    expect(zappy).toContain('data:audio/mpeg;base64,SUQz')
+    expect(zappy).not.toContain('<script>')
+    expect(zappy).toContain('&lt;Título&gt;')
+    const outra = { ...edicao, topic: 1 }
+    const semFallback = await prepararBoletim(outra, signal, 'zappy')
+    expect(semFallback).not.toMatch(/<audio|<script/)
+    const fallback = await prepararBoletim(outra, signal, 'com-fallback')
+    expect(fallback).toContain("script-src 'sha256-")
+    expect(fallback).toContain("getElementById('artigo').textContent")
+    expect(fallback).not.toContain('<script>observação')
+    expect(textos.every((t) => t.length === 1 && roteiro.articles.includes(t[0]!))).toBe(true)
+    expect(textos.slice(0, 2)).toEqual(roteiro.articles.map((t) => [t]))
+  } finally {
+    mock.mockRestore()
+    resetVozDoZappyNaPlataformaForTests()
+  }
 })
