@@ -8579,7 +8579,7 @@
   border-radius: 1.1rem;
   background: #fff;
 }
-.pensa-planner .pz-fxg-continuar__foto .pz-fxg-capa {
+.pensa-planner :is(.fx-projeto__foto, .pz-fxg-continuar__foto) .pz-fxg-capa {
   inset: 0;
   border-radius: inherit;
 }
