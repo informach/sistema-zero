@@ -87,13 +87,14 @@ export function ProgressiveThumb({
   } else if (preview?.kind === 'sky') {
     content = <SkyThumb params={preview.params} />
   } else if (preview?.kind === 'model' && preview.projection) {
+    const cover = fit === 'cover'
     content = (
       <svg
         viewBox={preview.projection.viewBox}
         role="img"
         aria-label={label}
-        preserveAspectRatio="xMidYMid meet"
-        className="size-full p-2"
+        preserveAspectRatio={cover ? 'xMidYMid slice' : 'xMidYMid meet'}
+        className={cover ? 'size-full' : 'size-full p-2'}
       >
         {preview.projection.polygons.map((polygon, index) => (
           <polygon
