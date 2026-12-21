@@ -10,11 +10,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '68898ce581a17a67107f5794985ac6902851a410'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6cf597fe88c31dc6c9de36d4103cdd495a8e27c8'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      SOURCE: a21941f96de10e5125e307c61069ce9410706734
+      SOURCE: 0865687c1e5a96add6ee87ed33947eec2f936d4f
       RAILWAY_API: https://backboard.railway.com/graphql/v2
       RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
       STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
@@ -114,14 +114,5 @@ jobs:
             RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
           }
 
-          # Aproveitar a implantação deste mesmo commit que o Railway já iniciou.
-          id=d2344d39-2e5a-44ff-a8b5-689c34d7154f
-          body=$(jq -nc --arg id "$id" '{query:"query($id:String!){deployment(id:$id){id projectId environmentId serviceId status meta}}",variables:{id:$id}}')
-          current=$(gql "$body")
-          jq -e --arg id "$id" --arg sha "$SOURCE" --arg sid "${SVC_ID[community-kids]}" --arg eid "$STAGING_ENV_ID" --arg pid "$RAILWAY_PROJECT_ID" '.data.deployment | .id==$id and .serviceId==$sid and .environmentId==$eid and .projectId==$pid and .meta.commitHash==$sha' <<< "$current" >/dev/null
-          case "$(jq -r .data.deployment.status <<< "$current")" in
-            INITIALIZING|QUEUED|WAITING|BUILDING|DEPLOYING|SUCCESS) DEP[community-kids]="$id";echo "Conferir build já iniciado para $SOURCE" ;;
-            FAILED|CRASHED) conferir_staging;disparar community-kids ;;
-            *) exit 1 ;;
-          esac
+          disparar community-kids
           esperar community-kids
