@@ -10766,7 +10766,7 @@ function openBox(html) {
 }
 function adult() {
   openBox(
-    '<h2>Trabalho em dupla</h2><p>Em dupla, uma pessoa propõe um plano e outra verifica se ele atende às condições. Invertam os papéis no segundo teste. Mude apenas uma condição e compare com a previsão no diário. Uma explicação pode ser oral.</p><h3>Missão da equipe</h3><p>' +
+    '<h2>Revisar o plano</h2><p>Proponha um plano e confira se ele atende a todas as condições. Mude apenas uma condição e compare com a previsão no diário. Uma explicação pode ser oral.</p><h3>Missão da equipe</h3><p>' +
       esc(bridges[game][0]) +
       '</p><p>' +
       all(game).filter(complete).length +

@@ -879,7 +879,7 @@ function show(mode) {
     html =
       '<h2>' +
       name +
-      '</h2><p>Primeiro, crie uma gota. Passe a vez para quem vai movê-la e retirá-la. Depois troquem de papel.</p><div aria-live="polite">' +
+      '</h2><p>Crie uma gota. Depois programe a queda e a retirada. Teste as etapas em sequência.</p><div aria-live="polite">' +
       cloudBoard(studio.n) +
       note(studio.state, 'signal') +
       '</div><div class="steps">' +
@@ -1031,7 +1031,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>O mural e as medições são locais. Complete a criação em dupla, a consulta a um ponto real e a circulação autorizada do boletim fora do simulador.</p><p>' +
+      '<p>O mural e as medições são locais. A atividade é individual. A colaboração real, a consulta externa e a circulação autorizada são extensões opcionais com mediação.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
@@ -1486,7 +1486,7 @@ function compareValves(x) {
     })
     .join('')
   return (
-    '<small>Experimento em dupla</small><h2>Laboratório da rega</h2><p>Uma pessoa muda a leitura do sensor. A outra prevê quais regras abrem a válvula. Depois troquem de papel.</p>' +
+    '<small>Experimento individual</small><h2>Laboratório da rega</h2><p>Mude a leitura do sensor, preveja quais regras abrem a válvula e teste.</p>' +
     '<fieldset><legend>Umidade do solo</legend>' +
     options('water', ['30%', '39%', '40%', '41%', '60%'], [30, 39, 40, 41, 60]) +
     '</fieldset><fieldset><legend>Tempo</legend>' +
@@ -1695,7 +1695,7 @@ function rain() {
     return block(
       cloudBoard(info?.n || 0) +
         note(info ? info.state : 'Uma gota · três rotinas', info ? 'signal' : '') +
-        note('Em dupla · um cria, o outro move e retira.', 'minor'),
+        note('Crie a gota, mova e retire.', 'minor'),
       build(),
     )
   }
@@ -1810,7 +1810,7 @@ function sensorGame() {
     board,
     r === 1
       ? build()
-      : cap('users', 'Revisão em dupla') +
+      : cap('users', 'Revisão da regra') +
           group(
             0,
             'Abrir a válvula se…',
@@ -1818,7 +1818,7 @@ function sensorGame() {
             'vertical',
           ) +
           group(1, 'Minha previsão', ['A e C', 'Só A', 'A e B', 'A, B e C'], 'two') +
-          note('Proposta da dupla · pule onde vai chover.', 'minor'),
+          note('Nova condição · pule onde vai chover.', 'minor'),
   )
 }
 function network() {

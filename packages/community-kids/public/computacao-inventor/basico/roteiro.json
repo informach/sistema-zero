@@ -7,7 +7,7 @@
       "bncc": "EF06CO01 · EF06CO05 · EF06CO02",
       "icon": "trophy",
       "area": "Programação",
-      "adult": "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+      "adult": "Use a tabela para localizar a primeira diferença. Convide o estudante a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
       "stops": ["Tipos de dados", "Programe o placar", "Duas partidas"],
       "rounds": [
         [
@@ -65,7 +65,7 @@
       "bncc": "EF06CO09",
       "icon": "messages-square",
       "area": "Comunicação",
-      "adult": "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+      "adult": "A conversa é uma simulação. O estudante relata o que observou, refaz o teste com base no relato e confere se faltou alguma informação.",
       "stops": ["Investigar", "Reescrever", "Combinar um teste"],
       "rounds": [
         [
@@ -94,7 +94,7 @@
       "bncc": "EF07CO08",
       "icon": "heart-handshake",
       "area": "Convivência",
-      "adult": "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+      "adult": "A sala é simulada. Observe se o estudante reconhece os dois pontos de vista e propõe um teste que atenda aos dois.",
       "stops": ["Ouvir", "Discordar", "Testar ideias"],
       "rounds": [
         [
@@ -113,7 +113,7 @@
           "Uma solução para testar",
           "Crie uma chegada que sinalize o fim e deixe o placar livre. Escolha como a turma vai avaliar a proposta e simule o teste.",
           "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?",
-          "O grupo percebeu o fim e conseguiu ler a pontuação. A resposta da equipe simulada é um ponto de partida para testar com colegas reais."
+          "Na simulação, o grupo percebeu o fim e conseguiu ler a pontuação. Sua proposta atende às duas necessidades."
         ]
       ],
       "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
@@ -172,7 +172,7 @@
     "fact": "Descreva o que cobriu os pontos. Evite atribuir uma intenção a quem fez o jogo.",
     "request": "Qual frase sugere uma mudança que a colega pode testar sem ser atacada?",
     "reply": "Reconheça o trabalho de Iara e diga apenas o que você conseguiu verificar.",
-    "follow": "Ainda falta observar outra situação. Proponha um teste que vocês possam fazer em conjunto.",
+    "follow": "Ainda falta observar outra situação. Proponha um novo teste para a equipe simulada.",
     "views": "Volte às mensagens e compare cada motivo com as palavras da pessoa que escreveu.",
     "other": "Essa frase não representa a preocupação de quem pensa diferente. Leia o motivo da outra pessoa.",
     "respect": "Apresente uma razão para a sua escolha. Evite julgar a pessoa ou a habilidade dela.",

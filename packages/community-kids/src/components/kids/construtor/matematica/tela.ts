@@ -81,7 +81,7 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
     .replaceAll('Construtor', band)
-    .replaceAll('Para o adulto', band === 'Visionário' ? 'Trabalho em dupla' : 'Para o adulto')
+    .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')
     .replace('data-band="construtor"', `data-band="${theme}"`)
     .replaceAll('Básico', levelNames[level])
     .replace(

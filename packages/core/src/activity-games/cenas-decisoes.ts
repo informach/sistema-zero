@@ -352,7 +352,7 @@ const scenes = [
       initial: 4,
       deposit: 0,
       intro: 'Tem quatro na caixa. Nada entra e nada sai.',
-      ask: 'Passe a vez. Depois, abra a caixa.',
+      ask: 'Toque no relógio. Depois, abra a caixa.',
       question: 'Quantas há agora?',
       options: ['3', '4', '5'],
       demo: 'hold',

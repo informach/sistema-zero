@@ -1409,7 +1409,7 @@ function plans() {
         options(['ring', 'go'])
     else
       out =
-        title(s.passed ? '2 · Pessoa do som' : '1 · Pessoa do caminho', true) +
+        title(s.passed ? '2 · Programe o som' : '1 · Escolha o caminho', true) +
         (s.passed
           ? '<div class="handoff">' +
             fig(s.direction) +

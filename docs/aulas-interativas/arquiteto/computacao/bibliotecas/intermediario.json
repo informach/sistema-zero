@@ -91,7 +91,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -311,13 +311,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
-          "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?"
+          "Leia o contrato antes de executar. Observe se o estudante testa um ingresso vencido e uma fila vazia.",
+          "Como escrever sua regra para prever o resultado sem ver os blocos?"
         ],
         "professionalGuidance": [
           "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
-          "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
-          "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?"
+          "Leia o contrato antes de executar. Observe se o estudante testa um ingresso vencido e uma fila vazia.",
+          "Como escrever sua regra para prever o resultado sem ver os blocos?"
         ],
         "variants": [
           {
@@ -337,7 +337,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -455,7 +455,7 @@
                         "ou": "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
                         "outra": "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado."
                       },
-                      "explanation": "Descrição e programa coincidiram nos três testes. Compartilhe a regra com uma dupla."
+                      "explanation": "Descrição e programa coincidiram nos três testes. Qual caso mais exigiu atenção?"
                     }
                   }
                 },
@@ -486,7 +486,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
+              "rationale": "Leia o contrato antes de executar. Observe se o estudante testa um ingresso vencido e uma fila vazia.",
               "objective": "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -579,7 +579,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -830,7 +830,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1067,7 +1067,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1309,7 +1309,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1554,7 +1554,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1774,12 +1774,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+          "Os termos são fictícios. Compare as necessidades de edição e revisão. Observe se o estudante prevê uma objeção e testa a regra com uma nova função.",
           "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?"
         ],
         "professionalGuidance": [
           "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
-          "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+          "Os termos são fictícios. Compare as necessidades de edição e revisão. Observe se o estudante prevê uma objeção e testa a regra com uma nova função.",
           "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?"
         ],
         "variants": [
@@ -1800,7 +1800,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1947,7 +1947,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+              "rationale": "Os termos são fictícios. Compare as necessidades de edição e revisão. Observe se o estudante prevê uma objeção e testa a regra com uma nova função.",
               "objective": "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -2040,7 +2040,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2261,12 +2261,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+          "Crie um cartaz com autorização e crédito. O mural é simulado. Para uma extensão opcional de circulação real, use uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
           "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?"
         ],
         "professionalGuidance": [
           "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
-          "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+          "Crie um cartaz com autorização e crédito. O mural é simulado. Para uma extensão opcional de circulação real, use uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
           "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?"
         ],
         "variants": [
@@ -2287,7 +2287,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2434,7 +2434,7 @@
                         "repasse": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
                         "aberto": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado."
                       },
-                      "explanation": "Cartaz no mural simulado da turma. Para circular de verdade, combinem a publicação com o educador."
+                      "explanation": "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador."
                     }
                   }
                 },
@@ -2465,7 +2465,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+              "rationale": "Crie um cartaz com autorização e crédito. O mural é simulado. Para uma extensão opcional de circulação real, use uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
               "objective": "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."

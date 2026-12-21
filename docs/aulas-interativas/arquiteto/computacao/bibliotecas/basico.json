@@ -91,7 +91,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -336,7 +336,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -576,7 +576,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -816,7 +816,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1056,7 +1056,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1219,11 +1219,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Debate do evento",
-        "description": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em simulação e em dupla.",
+        "description": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em uma conversa simulada.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em simulação e em dupla.",
+            "observableResult": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em uma conversa simulada.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1267,12 +1267,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.",
+          "A conversa é simulada. Observe se o estudante retoma o argumento apresentado, propõe uma mudança e responde à objeção. Um debate real mediado é opcional e deve ser observado à parte.",
           "Qual parte da sua proposta mudou depois de ouvir a objeção? Que critério orientou a mudança?"
         ],
         "professionalGuidance": [
-          "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em simulação e em dupla.",
-          "Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.",
+          "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em uma conversa simulada.",
+          "A conversa é simulada. Observe se o estudante retoma o argumento apresentado, propõe uma mudança e responde à objeção. Um debate real mediado é opcional e deve ser observado à parte.",
           "Qual parte da sua proposta mudou depois de ouvir a objeção? Que critério orientou a mudança?"
         ],
         "variants": [
@@ -1293,7 +1293,7 @@
             "estimatedMinutes": 6,
             "prerequisites": [],
             "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1419,7 +1419,7 @@
                         "late": "Se a oficina acabar às quatro, ainda sobram quinze minutos para embarcar? Teste a opção antes do som.",
                         "tight": "Se a oficina acabar às quatro, ainda sobram quinze minutos para embarcar? Teste a opção antes do som."
                       },
-                      "explanation": "Luz das treze às catorze, depois som até as quinze. Sobra uma hora para embarcar. Compare a solução com a de uma dupla."
+                      "explanation": "Luz das treze às catorze, depois som até as quinze. Sobra uma hora para embarcar. Que outro horário funcionaria?"
                     }
                   }
                 },
@@ -1450,8 +1450,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.",
-              "objective": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em simulação e em dupla.",
+              "rationale": "A conversa é simulada. Observe se o estudante retoma o argumento apresentado, propõe uma mudança e responde à objeção. Um debate real mediado é opcional e deve ser observado à parte.",
+              "objective": "Formular uma crítica respeitosa e negociar outra proposta diante de uma objeção, em uma conversa simulada.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

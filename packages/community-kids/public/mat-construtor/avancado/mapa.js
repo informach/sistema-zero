@@ -721,7 +721,7 @@ const data = [
     ],
   ],
   [
-    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nDesenhe o mapa visto de cima, com os lugares importantes.',
+    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nDesenhe o mapa visto de cima, com os lugares importantes.',
     [],
     'Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático.',
     [],
@@ -732,12 +732,12 @@ const data = [
     [
       'Mapa visto de cima com os lugares principais (0–2)',
       'Instruções com direção inicial, quantidades e viradas (0–3)',
-      'Teste com outra pessoa e ajustes registrados (0–2)',
+      'Teste do percurso e ajustes registrados (0–2)',
       'Explicação do que confundiu e por quê (0–1)',
     ],
   ],
   [
-    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nEscreva as instruções com direção inicial, quantidades e viradas.',
+    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nEscreva as instruções com direção inicial, quantidades e viradas.',
     [],
     'Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático.',
     [],
@@ -748,12 +748,12 @@ const data = [
     [
       'Mapa visto de cima com os lugares principais (0–2)',
       'Instruções com direção inicial, quantidades e viradas (0–3)',
-      'Teste com outra pessoa e ajustes registrados (0–2)',
+      'Teste do percurso e ajustes registrados (0–2)',
       'Explicação do que confundiu e por quê (0–1)',
     ],
   ],
   [
-    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nPeça a alguém para seguir as instruções e anote o que precisou mudar.',
+    'Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nSiga suas instruções sem olhar o mapa. Anote onde chegou e o que precisou mudar.',
     [],
     'Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático.',
     [],
@@ -764,7 +764,7 @@ const data = [
     [
       'Mapa visto de cima com os lugares principais (0–2)',
       'Instruções com direção inicial, quantidades e viradas (0–3)',
-      'Teste com outra pessoa e ajustes registrados (0–2)',
+      'Teste do percurso e ajustes registrados (0–2)',
       'Explicação do que confundiu e por quê (0–1)',
     ],
   ],

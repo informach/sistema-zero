@@ -6311,11 +6311,11 @@
       "contentVersion": 103,
       "content": {
         "title": "O mapa do meu caminho",
-        "description": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.",
+        "description": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.",
+            "observableResult": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -6367,11 +6367,11 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Localizar e mover. Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.",
+          "Habilidade de referência: Localizar e mover. Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -6409,7 +6409,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6420,7 +6420,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6453,7 +6453,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6464,7 +6464,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6497,7 +6497,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nPeça a alguém para seguir as instruções e anote o que precisou mudar.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nSiga suas instruções sem olhar o mapa. Anote onde chegou e o que precisou mudar.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6508,7 +6508,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6568,7 +6568,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6579,7 +6579,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6612,7 +6612,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6623,7 +6623,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6656,7 +6656,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.\n\nPeça a alguém para seguir as instruções e anote o que precisou mudar.",
+                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nSiga suas instruções sem olhar o mapa. Anote onde chegou e o que precisou mudar.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -6667,7 +6667,7 @@
                       "rubric": [
                         "Mapa visto de cima com os lugares principais (0–2)",
                         "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste com outra pessoa e ajustes registrados (0–2)",
+                        "Teste do percurso e ajustes registrados (0–2)",
                         "Explicação do que confundiu e por quê (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
@@ -6716,8 +6716,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Cria um mapa e um algoritmo verbal para outra pessoa, testa a execução e revisa informações que se mostraram insuficientes.",
-              "objective": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva as instruções para outra pessoa e teste se ela chega.",
+              "rationale": "Cria um mapa e um algoritmo verbal, testa a execução e revisa informações que se mostraram insuficientes.",
+              "objective": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
               "prerequisites": [
                 "Identificar direções a partir de um referencial explicitado e acompanhar deslocamentos."
               ],
@@ -6808,7 +6808,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo.",
+          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -7757,7 +7757,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-          "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis.",
+          "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
@@ -9119,7 +9119,7 @@
         "homeGuidance": [
           "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
           "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-          "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo.",
+          "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo.",
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [

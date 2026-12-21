@@ -736,12 +736,12 @@ function info(adult) {
               '</p></details>',
           )
           .join('') +
-        tool('duet', 'Desenho em dupla', 'users', 'duetLink') +
+        tool('duet', 'Desenho em código', 'users', 'duetLink') +
         '<p>' +
         (stored
           ? 'As estrelas ficam na conta. Os rascunhos e as preferências ficam neste navegador.'
           : 'As estrelas ficam na conta. Os rascunhos duram até fechar a página.') +
-        ' A rede, a pesquisa e as permissões são simuladas. Os votos e os desenhos em dupla ficam na atividade. Na esteira, convide um colega para mudar a fila e testar a regra.</p>' +
+        ' A rede, a pesquisa e as permissões são simuladas. Os votos e desenhos ficam na atividade. Na esteira, a criança pode imaginar uma nova fila e prever a saída.</p>' +
         (data.manual ? tool('file', 'Baixar ficha do mural', 'download') : '') +
         btn('close', 'Voltar ao mapa', 'Voltar ao mapa', 'main')
       : zappy('celebrating') +
@@ -758,7 +758,7 @@ function info(adult) {
         '</p>' +
         listenBtn() +
         '</div>' +
-        (id === 3 ? tool('duet', 'Desenho em dupla', 'users', 'duetLink') : '') +
+        (id === 3 ? tool('duet', 'Desenho em código', 'users', 'duetLink') : '') +
         '<div class="actions">' +
         tool('close', 'Mapa', 'layout-grid') +
         btn(
@@ -863,7 +863,7 @@ function beginStudio() {
   silence()
   studio = { back, step: 0, source: blank, copy: blank, checked: false }
   modal.className = 'duet'
-  modal.setAttribute('aria-label', 'Desenho em dupla')
+  modal.setAttribute('aria-label', 'Desenho em código')
   if (!modal.open) modal.showModal()
   showDuet(true)
 }
@@ -903,8 +903,8 @@ function showDuet(read = false) {
     '</div>'
   modal.innerHTML =
     btn('duetBack', 'Voltar', icon('x'), 'close') +
-    '<small>Oficina da Feira · Em dupla</small><h2 tabindex="-1">' +
-    ['Crie uma mensagem', 'Sua vez de decifrar', 'Mensagem recebida!'][step] +
+    '<small>Oficina da Feira · Código</small><h2 tabindex="-1">' +
+    ['Crie uma mensagem', 'Decifre o código', 'Mensagem recebida!'][step] +
     '</h2><p role="status">' +
     text +
     '</p><div class="workshop"><div><strong>' +
@@ -923,7 +923,7 @@ function showDuet(read = false) {
     listenBtn() +
     tool(
       'duetNext',
-      done ? 'Trocar papéis' : step ? 'Conferir' : 'Passar a vez',
+      done ? 'Novo desenho' : step ? 'Conferir' : 'Esconder desenho',
       done ? 'repeat-2' : step ? 'check' : 'send',
       'main',
       !step && source === blank,

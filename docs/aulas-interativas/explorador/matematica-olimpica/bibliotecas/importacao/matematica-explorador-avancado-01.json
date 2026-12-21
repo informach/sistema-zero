@@ -17,11 +17,11 @@
       "contentVersion": 103,
       "content": {
         "title": "Meu problema desenhado",
-        "description": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
+        "description": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
+            "observableResult": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -71,7 +71,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Resolver com desenho. Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
+          "Habilidade de referência: Resolver com desenho. Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -109,7 +109,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nEscreva ou conte o problema que você inventou.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nEscreva ou conte o problema que você inventou.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -121,7 +121,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -153,7 +153,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nDesenhe a situação e faça a conta olhando o desenho.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nDesenhe a situação e faça a conta olhando o desenho.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -165,7 +165,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -197,7 +197,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nExplique a resposta com uma frase para alguém da família.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nExplique a resposta em uma frase.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -209,7 +209,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -268,7 +268,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nEscreva ou conte o problema que você inventou.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nEscreva ou conte o problema que você inventou.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -280,7 +280,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -312,7 +312,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nDesenhe a situação e faça a conta olhando o desenho.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nDesenhe a situação e faça a conta olhando o desenho.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -324,7 +324,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -356,7 +356,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.\n\nExplique a resposta com uma frase para alguém da família.",
+                    "prompt": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.\n\nExplique a resposta em uma frase.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -368,7 +368,7 @@
                         "Problema inventado com uma pergunta clara (0–2)",
                         "Desenho que mostra a situação (0–3)",
                         "Conta e resposta corretas (0–2)",
-                        "Explicação para outra pessoa (0–1)"
+                        "Explicação clara dos passos (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -417,7 +417,7 @@
               },
               "status": "reviewed",
               "rationale": "Constrói uma situação própria e precisa manter coerência entre enunciado, representação, conta e explicação, assumindo a escolha das relações do problema.",
-              "objective": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique para alguém da família.",
+              "objective": "Invente um problema com uma situação da sua casa (pratos na mesa, brinquedos na caixa, pessoas no carro). Resolva desenhando, escreva a conta e explique como chegou à resposta.",
               "prerequisites": [
                 "Representar quantidades por desenhos ou objetos e relacionar cada representação à história."
               ],
@@ -452,11 +452,11 @@
       "contentVersion": 103,
       "content": {
         "title": "Meu colar de padrões",
-        "description": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
+        "description": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
+            "observableResult": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -512,7 +512,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Sequências. Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
+          "Habilidade de referência: Sequências. Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -550,7 +550,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nMonte o padrão e desenhe as primeiras 15 peças.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nMonte o padrão e desenhe as primeiras 15 peças.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -562,7 +562,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -594,7 +594,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nEscreva qual é o pedaço que se repete.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nEscreva qual é o pedaço que se repete.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -606,7 +606,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -638,7 +638,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nDescubra a 20ª peça sem montar até lá e confira montando.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nDescubra a 20ª peça sem montar até lá e confira montando.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -650,7 +650,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -709,7 +709,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nMonte o padrão e desenhe as primeiras 15 peças.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nMonte o padrão e desenhe as primeiras 15 peças.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -721,7 +721,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -753,7 +753,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nEscreva qual é o pedaço que se repete.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nEscreva qual é o pedaço que se repete.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -765,7 +765,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -797,7 +797,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.\n\nDescubra a 20ª peça sem montar até lá e confira montando.",
+                    "prompt": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.\n\nDescubra a 20ª peça sem montar até lá e confira montando.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -809,7 +809,7 @@
                         "Padrão montado e desenhado (0–2)",
                         "Pedaço que se repete identificado (0–2)",
                         "20ª peça prevista corretamente (0–3)",
-                        "Explicação para alguém da família (0–1)"
+                        "Explicação do raciocínio (0–1)"
                       ],
                       "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
                     },
@@ -858,7 +858,7 @@
               },
               "status": "reviewed",
               "rationale": "Exige criar a regra, prever a vigésima peça sem montar toda a fila e conferir depois, justificando a ligação entre unidade e posição.",
-              "objective": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Desafie alguém da família a descobrir o pedaço que se repete e a dizer qual é a 20ª peça.",
+              "objective": "Invente um padrão com cores ou objetos (feijões, botões, lápis) e monte uma fila com pelo menos 15 peças. Marque o pedaço que se repete e preveja qual será a 20ª peça.",
               "prerequisites": [
                 "Acompanhar posições e quantidades em uma sequência, com objetos ou apontamento quando necessário."
               ],

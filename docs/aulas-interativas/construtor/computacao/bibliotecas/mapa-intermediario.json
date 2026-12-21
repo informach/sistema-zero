@@ -47,7 +47,7 @@
       "evidencias": [
         "Codifica e guarda o desenho.",
         "Edita um bit e envia uma cópia.",
-        "Decodifica a versão recebida. No desafio em dupla, cria um desenho e testa a transmissão com outra pessoa."
+        "Decodifica a versão recebida. No desafio opcional, cria um desenho e o reconstrói pelo código."
       ]
     },
     {

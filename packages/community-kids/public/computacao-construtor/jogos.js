@@ -1528,7 +1528,7 @@ function manual() {
       tool('cover', 'Personalizar capa', 'pencil-line', 'editDone') +
       note(
         'book-open',
-        'Você pode abrir o guia pelo mapa e testar as instruções com outra pessoa.',
+        'Você pode abrir o guia pelo mapa e seguir as instruções sem olhar o modelo.',
       ) +
       '</div>'
     )
