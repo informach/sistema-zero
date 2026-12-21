@@ -1,4 +1,4 @@
-name: Computação do Realizador • catálogo de staging
+name: Computação • famílias e educadores • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'ef5aa00646ea7d32297babe4fe67dffe76bb530f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '50e819f17b2d59e5b9eba5a5cdf2583002bb0f4c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -23,10 +23,12 @@ jobs:
             .railway
             scripts/ci
             scripts/release
-            docs/aulas-interativas/realizador/computacao/nativo
+            docs/aulas-interativas/pais/computacao/nativo
+            docs/aulas-interativas/educadores/computacao/nativo
+            docs/aulas-interativas/computacao/_producao
             docs/aulas-interativas/matematica-olimpica/producao
       - uses: ./.github/actions/setup-railway
-      - name: Curso de Computação do Realizador
+      - name: Curso de Computação • famílias e educadores
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -42,7 +44,7 @@ jobs:
            try{
             let output=''
             try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:320000,maxBuffer:10485760})
             }catch(e){output=String(e.stdout??'')}
             const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
             if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
@@ -78,196 +80,20 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=false
-           const slug='computacao-realizador'
-           const title='Computação • Realizador: Oficina do Bairro'
-           const subtitle='Organize as inscrições de uma oficina, proteja os dados e teste uma agenda de atendimento.'
-           const description='Em quinze aulas para adultos e EJA, pratique a organização de arquivos, construa regras, investigue falhas e confira informações. Simule um carrinho, compare filas e leve uma agenda que funciona sem internet.'
-           const modulos=[{title:'Da inscrição à lista',summary:'Recupere um arquivo, organize inscrições e compare regras de atendimento.'},{title:'Sistemas e decisões',summary:'Entenda a rede, proteja dados e confira previsões e respostas automáticas.'},{title:'Atendimento e projeto',summary:'Programe um carrinho, pratique a colaboração e crie uma agenda para dois turnos.'}]
-           const limites=[0,5,10,15]
-           const {docs,matriz}=p.payload
-           const codigos=[...new Set(Object.values(matriz).flat().map(r=>r.code))].sort()
-           if(codigos.length!==26||!codigos.every(c=>/^EM13CO[0-9]{2}$/.test(c))||docs.some(d=>!matriz[d.lessonSlug]?.length))throw Error('matriz')
-           const report={sha:process.env.RAILWAY_GIT_COMMIT_SHA,aplicar,resumo:[]}
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           let etapa='escopo'
-           const assert=(x,code)=>{if(!x)throw Error('pc-'+code)}
-           try{
-           assert(report.sha==='141403855f68635198738eb46851d5061cf78cf2','versao')
-           const tracks=(await call('/band-tracks')).tracks.filter(t=>!t.archived&&t.areaSlug==='computacao'&&t.ageBand==='realizador'&&t.audience==='kids')
-           assert(tracks.length<=1,'trilha')
-           let rota=tracks.length?'/band-tracks/'+tracks[0].id:null
-           const track=rota?await call(rota):{items:[]}
-           const refs=d=>d.items.map(({kind,id,challenge,unitId})=>({kind,id,challenge,unit:unitId??null}))
-           const libs=refs(track).filter(x=>x.kind==='library')
-           assert((!rota||((track.status==='published'||track.status==='draft')&&track.name==='Computação · Realizador'))&&libs.length<=4&&libs.length===new Set(libs.map(l=>l.id)).size,'ordem')
-           const area=(await call('/age-bands')).areas.find(x=>x.slug==='computacao'&&!x.archived)
-           assert(area&&area.audience==='learners'&&['visionario','realizador'].includes(area.toBand),'area')
-           report.area=[area.fromBand,area.toBand]
-           assert(docs.length===15&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+'-aula-'+(i+1)&&d.blocks.length===3&&d.sections.length===3&&d.blocks[2].content.required&&d.blocks[2].content.activity.momentos.length===2&&d.blocks[2].content.activity.momentos.every(m=>m.interaction.config.mechanic==='aula_rl_computacao')),'manifestos')
-           const modelo=(await call('/courses?q=educacao-financeira-faisca&limit=100&offset=0')).items.find(x=>x.slug==='educacao-financeira-faisca')
-           const ref=await call('/courses/'+modelo.id)
-           const midias=(await call('/lessons/'+ref.modules[0].lessons[0].id+'/draft/published')).document.blocks.filter(b=>b.content.kind==='video')
-           assert(midias.length===2&&midias.every(v=>v.content.durationSeconds===2&&same(v.content,midias[0].content)&&new URL(v.content.src).hostname==='player.vimeo.com'),'video')
-           const midia=new URL(midias[0].content.src).pathname.split('/').at(-1)
-           assert(/^\d+$/.test(midia),'vimeo')
-           const existente=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
-           assert(existente.length<=1,'colisao')
-           let course=existente[0]
-           const itens=id=>[{kind:'course',id,challenge:false,unit:null},...libs]
-           assert(same(refs(track),libs)||(course&&same(refs(track),itens(course.id))),'referencias')
-           report.antes=[course?.status??'novo',libs.length,docs.length,midias.length]
-           if(!aplicar&&!course)return report
-           etapa='criar curso'
-           if(!course)course=await call('/courses','POST',{slug,title,subtitle,description,status:'draft',audience:'kids',learner:'child',modality:'recorded',sequentialLock:false,videoBeforeActivity:false})
-           const pathCurso='/courses/'+course.id
-           const get=()=>call(pathCurso)
-           let tree=await get()
-           const valido=t=>t.slug===slug&&t.title===title&&t.subtitle===subtitle&&t.description===description&&t.audience==='kids'&&t.learner==='child'&&t.modality==='recorded'&&!t.sequentialLock&&!t.videoBeforeActivity&&['draft','published'].includes(t.status)&&t.modules.length<=3&&t.modules.every((m,j)=>m.title===modulos[j].title&&m.lessons.length<=limites[j+1]-limites[j]&&m.lessons.every((l,i)=>l.slug===docs[limites[j]+i]?.lessonSlug&&l.title===docs[limites[j]+i]?.title))
-           assert(valido(tree),'curso')
-           if(!aplicar&&tree.status==='draft'){
-           report.modulos=tree.modules.map(m=>m.lessons.length)
-           return report
+           const report={sha:process.env.RAILWAY_GIT_COMMIT_SHA,cursos:[],trilhas:[]}
+           const tracks=(await call('/band-tracks')).tracks.filter(t=>!t.archived&&(/educador|professor|pais|responsáveis/i.test(t.name)||t.audience==='adult'&&t.areaSlug==='computacao'))
+           for(const t of tracks){
+            const x=await call('/band-tracks/'+t.id)
+            report.trilhas.push([x.name,x.status,x.ageBand,x.areaSlug,x.audience,x.items.map(b=>b.kind)])
            }
-           const criar=aplicar&&tree.status==='draft'
-           if(criar){
-           etapa='modulo'
-           for(const m of modulos.slice(tree.modules.length))await call(pathCurso+'/modules','POST',m)
-           etapa='faixa da area'
-           if(area.toBand==='visionario'){
-           const atual=await call('/learning-areas/computacao','PATCH',{toBand:'realizador'})
-           assert(atual.slug===area.slug&&atual.audience===area.audience&&atual.fromBand===area.fromBand&&atual.toBand==='realizador','area-ampliada')
-           report.areaDepois=[atual.fromBand,atual.toBand]
-           }
-           etapa='faixa'
-           await call(pathCurso+'/band-markings','PUT',{ageBand:'realizador',allAges:false,primaryArea:'computacao',supportCourseId:null,bnccCodes:[],socioSkills:[]})
-           tree=await get()
-           }
-           assert(valido(tree)&&tree.modules.length===3,'modulo')
-           for(const [i,doc] of docs.entries()){
-           etapa='criar aula '+(i+1)
-           const row={aula:i+1}
-           report.resumo.push(row)
-           const j=i<5?0:i<10?1:2
-           const mod=tree.modules[j]
-           let l=mod.lessons[i-limites[j]]
-           if(!l&&criar)l=await call('/modules/'+mod.id+'/lessons','POST',{slug:doc.lessonSlug,title:doc.title,isPublished:false})
-           assert(l&&l.slug===doc.lessonSlug,'aula')
-           const path='/lessons/'+l.id
-           etapa='referencias aula '+(i+1)
-           const refsPath=path+'/curriculum-refs'
-           const readRefs=async()=> (await call(refsPath)).refs.map(({code,text})=>({code,text}))
-           const gravadas=await readRefs()
-           const previstas=matriz[l.slug]
-           if(!gravadas.length&&criar)await call(refsPath,'PUT',{refs:previstas})
-           assert(same(await readRefs(),previstas),'referencias-aula')
-           row.refs=previstas.length
-           const rota=path+'/draft'
-           const current=()=>call(rota)
-           const preview=document=>call(path+'/import-preview','POST',{document,mode:'preserve'})
-           let ed=await current()
-           const pratica=doc.blocks[2].content
-           const praticaOk=document=>document.blocks.length===3&&document.sections.length===3&&document.blocks.some(b=>same(b.content,pratica)&&document.sections.some(s=>s.intent==='application'&&s.completion?.blockIds.includes(b.id)))
-           const publicada=document=>praticaOk(document)&&document.blocks.filter(b=>b.content.kind==='video'&&same(b.content,midias[0].content)).length===2
-           const checkAutoria=d=>praticaOk(d)&&d.plannedVideos.length===2&&d.plannedVideos.every((v,i)=>v.videoId===null&&v.instructions===doc.blocks[i].plannedVideo)&&d.blocks.filter(b=>b.content.kind==='video'&&!b.content.src).length===2
-           async function importar(document,pre){
-             assert(criar&&pre.fingerprint===ed.revision&&!pre.removedExamples.length&&(!pre.removedSections.length||isEmptyInitialSection(l.id,ed,pre)),'previa')
-             ed=await call(path+'/import-learning','POST',{document,mode:'preserve',expectedFingerprint:ed.revision,operationId:crypto.randomUUID()})
-           }
-           etapa='manifesto'
-           const inicial=await preview(doc)
-           assert(ed.document.title===doc.title&&ed.document.slug===doc.lessonSlug&&!ed.canUndoRestore&&!ed.document.attachments.length,'rascunho')
-           if(!ed.document.blocks.length){
-           assert(!l.isPublished&&inicial.blocks.every(x=>x.action==='create'),'inicial')
-           await importar(doc,inicial)
-           }else assert(inicial.blocks.every(x=>x.action==='preserve')&&same(inicial.sections,ed.document.sections),'existente')
-           const autoria=await current()
-           assert(autoria.revision===ed.revision&&checkAutoria(autoria.document),'autoria')
-           if(l.isPublished){
-           assert(publicada((await call(rota+'/published')).document),'online')
-           row.ok=true;continue
-           }
-           assert(criar,'somente leitura')
-           const orig=autoria.document.blocks.filter(b=>b.content.kind==='video')
-           const qa=structuredClone(doc)
-           const chave=k=>k.startsWith('video-')?'qa-'+k:k
-           for(const b of qa.blocks.filter(b=>b.plannedVideo)){
-             b.key=chave(b.key)
-             b.plannedVideo='Homologação • '+b.plannedVideo
-           }
-           for(const s of qa.sections){
-             s.blockKeys=s.blockKeys.map(chave)
-             if(s.completion)s.completion.blockIds=s.completion.blockIds.map(chave)
-           }
-           etapa='midia de teste'
-           const tmp=await preview(qa)
-           const videos=tmp.blocks.filter(x=>x.action==='create').map(x=>({id:x.id,content:midias[0].content}))
-           const compat=(pre,from,to)=>pre.blocks.filter(x=>x.action==='create').length===2&&pre.blocks.filter(x=>x.action==='remove').length===2&&pre.blocks.every(x=>x.action==='preserve'||(x.action==='remove'&&from.some(b=>b.id===x.id))||(x.action==='create'&&to.some(b=>b.id===x.id)))
-           assert(compat(tmp,orig,videos),'planejamento')
-           await importar(qa,tmp)
-           try{
-           const teste=await current()
-           assert(teste.revision===ed.revision&&praticaOk(teste.document),'troca')
-           const plans=teste.document.plannedVideos
-           assert(plans.length===2&&plans.every(v=>!v.videoId&&videos.some(b=>v.blockId===b.id)),'identidade')
-           async function patch(change){
-           ed=await call(rota,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})
-           }
-           for(const b of videos)await patch({type:'block',block:b})
-           await patch({type:'planned-videos',plannedVideos:plans.map(v=>({...v,videoId:midia}))})
-           etapa='validacao'
-           const candidato=await current()
-           assert(candidato.revision===ed.revision&&publicada(candidato.document)&&same(tmp.sections,candidato.document.sections),'candidato')
-           const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[midia]})
-           const issues=await call(rota+'/validate','POST',cmd())
-           assert(!issues.length,'pendencias')
-           etapa='publicar aula'
-           ed=await call(rota+'/publish','POST',cmd())
-           assert(publicada((await call(rota+'/published')).document),'publicada')
-           row.ok=true
-           }finally{
-           const voltar=await preview(doc)
-           assert(compat(voltar,videos,orig)&&same(voltar.sections,autoria.document.sections),'retorno')
-           await importar(doc,voltar)
-           const final=await current()
-           assert(final.revision===ed.revision&&same(final.document,autoria.document),'releitura')
-           row.autoria=true
-           }
-           }
-           etapa='marcacoes curriculares'
-           const faixa=await call(pathCurso+'/band-markings')
-           report.bncc=faixa.bncc.map(x=>x.code).sort()
-           assert(faixa.ageBand==='realizador'&&faixa.primaryArea==='computacao'&&same(report.bncc,codigos),'bncc')
-           etapa='publicar curso'
-           tree=await get()
-           const completo=t=>valido(t)&&t.modules.length===3&&t.modules.every((m,j)=>m.lessons.length===limites[j+1]-limites[j]&&m.lessons.every(l=>l.isPublished))
-           assert(completo(tree),'publicacoes')
-           if(criar)await call(pathCurso,'PATCH',{slug,title,status:'published',audience:'kids',learner:'child',subtitle,description,coverImageUrl:tree.coverImageUrl,version:tree.version})
-           tree=await get()
-           assert(tree.status==='published'&&completo(tree),'curso-publicado')
-           etapa='trilha'
-           const items=itens(tree.id)
-           if(!rota&&aplicar){
-             const outras=(await call('/band-tracks')).tracks.filter(t=>!t.archived&&t.areaSlug==='computacao'&&t.ageBand==='realizador'&&t.audience==='kids')
-             assert(!outras.length,'concorrencia')
-             const nova=await call('/band-tracks','POST',{name:'Computação · Realizador',objective:subtitle,audience:'kids',ageBand:'realizador',areaSlug:'computacao',items})
-             rota='/band-tracks/'+nova.id
-             assert(same(refs(nova),items),'nova-trilha')
-             await call(rota,'PATCH',{version:nova.version,status:'published'})
-           }else if(aplicar&&(same(refs(track),libs)||track.status==='draft'))await call(rota,'PATCH',{version:track.version,items,status:'published'})
-           assert(rota,'trilha-ausente')
-           const fim=await call(rota)
-           assert(fim.status==='published'&&same(refs(fim),items),'ordem-final')
-           report.depois=[tree.status,tree.modules.map(m=>m.lessons.length),fim.status,fim.items.map(x=>x.kind),same(refs(fim).slice(1),libs)]
-           }catch(e){
-           report.falha=etapa
-           report.motivo=/^pc-[a-z -]+$/.test(e.message)?e.message:e.message.match(/: (\d{3}) /)?.[1]??'API'
+           for (const slug of ['educacao-financeira-realizador-responsaveis','educacao-financeira-realizador-educadores','apoiar-a-preparacao-matematica','ensinar-matematica-olimpica','computacao-realizador-responsaveis','computacao-realizador-educadores']){
+            const m=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.find(x=>x.slug===slug)
+            if(!m){report.cursos.push([slug,'novo']);continue}
+            const c=await call('/courses/'+m.id)
+            const b=await call('/courses/'+m.id+'/band-markings')
+            report.cursos.push([c.slug,c.status,c.audience,c.learner,c.modality,b.ageBand,b.allAges,b.primaryArea,b.bncc.length,c.modules.map(x=>x.lessons.filter(l=>l.isPublished).length)])
            }
            return report
           }
-          const docs=Array.from({length:15},(_,i)=>read(dir+'realizador/computacao/nativo/aula-'+(i+1)+'.manifesto.json'))
-          const recibo=request(source,async(p,payload)=>run({...p,payload}),{docs,matriz:read(dir+"realizador/computacao/nativo/referencias-bncc.json")})
-          console.log('CONFERENCIA '+JSON.stringify(recibo))
-          if(recibo.falha)throw Error('Conferir recibo')
+          console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,payload)=>run({...p,payload}),{})))
           NODE
