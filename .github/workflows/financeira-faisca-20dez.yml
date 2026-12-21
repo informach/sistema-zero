@@ -6,17 +6,17 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: operacao-catalogo-staging-20dez
+  group: leitura-certificados-staging
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '50759a8298a03479f7606a9fc24b88fc4c3e3c84'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '85403d90082f110d6455d63bae4fef0bc5104325'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: e78530d4f36082aae554dc9ea8ee046722d8dc44
+          ref: e4d547f148e32505107e775c1f929a6763531126
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -86,77 +86,19 @@ jobs:
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
            const [a,b]=p.payload,slug=a.courseSlug
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const check=(v,msg)=>{if(!v)throw Error(msg)}
-           const out={slug,done:[]}
-           try{
-           check(['apoiar-a-preparacao-matematica','educacao-financeira-realizador-responsaveis'].includes(slug)&&b.courseSlug===slug&&b.lessonSlug===slug+'-simulado-final','escopo')
            const c=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.find(c=>c.slug===slug)
            const t=await call('/courses/'+c.id)
-           const ls=t.modules.flatMap(m=>m.lessons)
-           check(t.status==='published'&&ls.at(-1).slug===b.lessonSlug&&ls.at(-2).slug===a.lessonSlug,'ordem')
-           const operations=[]
-           for(const m of [b,a]){
-           const l=ls.find(l=>l.slug===m.lessonSlug)
-           const path='/lessons/'+l.id,draft=path+'/draft',quiz=m===b
-           let ed=await call(draft)
-           const live=(await call(draft+'/published')).document, old=ed.document
-           const blocks=(d,k)=>d.blocks.filter(b=>b.content.kind===k)
-           const matches=d=>d.blocks.length===m.blocks.length&&d.sections.length===m.sections.length&&m.blocks.every((x,i)=>x.plannedVideo?d.blocks[i].content.kind==='video':same(x.content,d.blocks[i].content))&&m.sections.every((s,i)=>{
-           const ids=keys=>keys.map(k=>d.blocks[m.blocks.findIndex(x=>x.key===k)].id)
-           return same(ids(s.blockKeys),d.sections[i].blockIds)&&same(ids(s.completion.blockIds),d.sections[i].completion.blockIds)
-           })
-           check(l.isPublished&&!ed.canUndoRestore&&!old.attachments.length&&!live.attachments.length&&old.slug===m.lessonSlug&&old.title===m.title,'edicao')
-           if(matches(live)&&matches(old)){out.done.push('preservada');continue}
-           const media=blocks(live,'video'),pending=old.plannedVideos
-           check(media.length===pending.length&&media.every((v,i)=>v.content.durationSeconds===2&&new URL(v.content.src).origin==='https://player.vimeo.com'&&v.id===pending[i].blockId&&pending[i].videoId===null),'midia')
-           check(quiz?blocks(live,'quiz').length===1&&same(blocks(live,'quiz')[0].content,m.blocks[1].content):blocks(live,'certificate').length===1&&same(blocks(live,'certificate')[0].content,b.blocks.at(-1).content),'fonte')
+           const results=[]
+           for(const m of [a,b]){
+           const l=t.modules.flatMap(m=>m.lessons).find(l=>l.slug===m.lessonSlug)
+           const path='/lessons/'+l.id
+           const ed=await call(path+'/draft'), live=(await call(path+'/draft/published')).document
            const diff=await call(path+'/import-preview','POST',{document:m,mode:'preserve'})
-           check(diff.fingerprint===ed.revision&&!diff.removedSections.length&&!diff.removedExamples.length,'previa')
-           const changes=diff.blocks.filter(x=>x.action!=='preserve')
-           if(!matches(old)){
-           check(changes.map(x=>x.action).join()===(quiz?'create':slug.startsWith('apoiar')?'retire':'update,create,create,retire')&&(quiz||changes.at(-1).label==='certificado'),'mudancas')
-           if(!quiz&&changes.length>1)check(blocks(old,'dialogue').at(-1).id===changes[0].id,'ponte')
+           const info=d=>[d.blocks.map(b=>b.content.kind),d.attachments.length,d.plannedVideos.length]
+           results.push({id:m.lessonSlug,canUndo:ed.canUndoRestore,draft:info(ed.document),live:info(live),edits:diff.blocks.filter(x=>x.action!='preserve').map(x=>[x.action,x.label]),videos:live.blocks.filter(x=>x.content.kind==='video').map((x,i)=>[x.content.durationSeconds,ed.document.plannedVideos.findIndex(t=>t.blockId===x.id),!!ed.document.plannedVideos[i]?.videoId,ed.document.blocks.findIndex(t=>t.id===x.id),!!ed.document.blocks.find(t=>t.id===x.id)?.content.src]),removed:diff.removedSections.length})
            }
-           operations.push(async()=>{
-           if(!matches(old)){
-           const r=await call(path+'/import-learning','POST',{document:m,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
-           ed=await call(draft)
-           check(r.revision===ed.revision,'concorrencia')
-           }
-           const original=ed.document
-           check(matches(original)&&same(original.plannedVideos,pending),'conteudo')
-           const patch=async change=>{ed=await call(draft,'PATCH',{expectedRevision:ed.revision,operationId:crypto.randomUUID(),change})}
-           const ids=media.map(v=>new URL(v.content.src).pathname.split('/').at(-1))
-           const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[...new Set(ids)]})
-           const changed=[]
-           let linked=false
-           try{
-           for(const block of media){
-           const before=original.blocks.find(v=>v.id===block.id)
-           check(before&&!before.content.src,'video')
-           await patch({type:'block',block:{...before,content:{...before.content,src:block.content.src,durationSeconds:2}}})
-           changed.push(before)
-           }
-           if(pending.length){await patch({type:'planned-videos',plannedVideos:pending.map((v,i)=>({...v,videoId:ids[i]}))});linked=true}
-           const issues=await call(draft+'/validate','POST',cmd())
-           check(!issues.length,issues[0]?.message??'validacao')
-           ed=await call(draft+'/publish','POST',cmd())
-           const fresh=(await call(draft+'/published')).document
-           check(matches(fresh)&&blocks(fresh,'video').every((x,i)=>x.content.src===media[i].content.src),'releitura')
-           out.done.push({aula:m.lessonSlug,certificado:blocks(fresh,'certificate').length,praticas:blocks(fresh,'interactive').length,quiz:blocks(fresh,'quiz').length})
-           }finally{
-           for(const block of changed)await patch({type:'block',block})
-           if(linked)await patch({type:'planned-videos',plannedVideos:pending})
-           check(same((await call(draft)).document,original),'restauracao')
-           }
-           })
-           }
-           for(const op of operations)await op()
-           }catch(e){out.error=String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,145)}
-           return out
+           return results
           }
           const pairs=[['pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa','pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao'],['pais/educacao-financeira/nativo/aula-20','pais/educacao-financeira/nativo/simulado-final-formacao']]
-          for(const pair of pairs){const r=request(source,async(p,payload)=>run({...p,payload}),pair.map(f=>read(dir+f+'.manifesto.json')));console.log('CONFERENCIA '+JSON.stringify(r));if(r.error||r.done.length!==2)process.exitCode=1}
+          for(const pair of pairs)console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,payload)=>run({...p,payload}),pair.map(f=>read(dir+f+'.manifesto.json')))))
           NODE
