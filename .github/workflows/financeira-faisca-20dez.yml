@@ -6,17 +6,17 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: operacao-catalogo-staging-20dez
+  group: leitura-certificados-staging
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '9f1cfb739c009f2dc3f8e4518e077c96498eaf78'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '967a8e527930ff4f16819bf6cf4b67ac925f515e'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 4daaf1698f85bff12fa4a3ead708033008d0abce
+          ref: 4849ee4d8d11f8d98ccd9ca80114cf37250ee0f7
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -28,6 +28,7 @@ jobs:
             docs/aulas-interativas/educacao-financeira/_producao
             docs/aulas-interativas/visionario/computacao/bibliotecas
             docs/aulas-interativas/realizador/computacao/bibliotecas
+            docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao
             docs/aulas-interativas/pais/computacao/nativo
             docs/aulas-interativas/educadores/computacao/nativo
             docs/aulas-interativas/computacao/_producao
@@ -83,63 +84,22 @@ jobs:
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          async function assess(p,call){
-           const reports=[]
-           for(const [slug,count] of [['ensinar-matematica-olimpica',11],['educacao-financeira-realizador-educadores',21],['computacao-realizador-educadores',22]]){
-           const r={slug};reports.push(r)
-           const check=(v,msg)=>{if(!v)throw Error(msg)}
-           try{
-           const courses=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(t=>t.slug===slug)
-           check(courses.length===1,'curso')
-           const id=courses[0].id,path='/courses/'+id
-           const c=await call(path)
-           r.meta=[c.origin,c.destination,c.status,c.audience,c.learner]
-           const ls=c.modules.flatMap(m=>m.lessons)
-           check(c.origin==='app_specific'&&c.audience==='adult'&&c.learner==='child'&&c.status==='published'&&ls.length===count&&ls.every(l=>l.isPublished),'origem')
-           const db=new Bun.SQL(process.env.DATABASE_URL)
-           try{
-           const [stats]=await db.begin('read only',tx=>tx`select
-           exists (select 1 from members.lesson_completions where course_id=${id}::uuid)
-           or exists (select 1 from members.lesson_progress where course_id=${id}::uuid)
-           or exists (select 1 from members.studio_submissions where course_id=${id}::uuid)
-           or exists (select 1 from members.course_ratings where course_id=${id}::uuid)
-           or exists (select 1 from members.lesson_material_downloads where course_id=${id}::uuid)
-           or exists (select 1 from members.certificates_issued where course_id=${id}::uuid) as history,
-           exists (select 1 from members.entitlements where status='active' and (position(${id} in snapshot::text)>0 or position(${slug} in snapshot::text)>0)) as specific`)
-           r.stats=stats
-           }finally{await db.close()}
-           if(c.destination==='escola'||!p.apply)continue
-           check(!r.stats.history&&!r.stats.specific&&c.destination==='familia','historico')
-           let current=c
-           const update=async body=>{
-           const {version,title,slug,subtitle,description,coverImageUrl,salesPageUrl,status}=current
-           current=await call(path,'PATCH',{version,title,slug,subtitle,description,coverImageUrl,salesPageUrl,status,...body})
-           return current
+          const source=original.replace('return perform(p, call)','return exam(p,call)')+'\n'+exam.toString()
+          async function exam(p,call){
+           const manifest=p.manifest
+           const slug='avaliacao-mirim-2-fase-2'
+           if(manifest.library.slug!==slug||manifest.activities.length!==1||manifest.activities[0].key!=='exam.mo.mirim-2-fase-2')throw Error('escopo')
+           const preview=await call('/activity-manifests/preview','POST',{manifest,targetLibraryId:null})
+           const item=preview.items[0]
+           const r={version:manifest.contentVersion,lib:preview.library.status,status:item.status,fields:Object.keys(item),reason:item.reason}
+           if(preview.library.libraryId){
+           const lib=await call('/activity-libraries/'+preview.library.libraryId)
+           r.live=[lib.state,lib.publishedActivityCount]
            }
-           const fresh=await call(path)
-           check(fresh.version===c.version&&Number.isInteger(c.version),'concorrencia')
-           await update({status:'draft'})
-           try{
-           const edited=await update({distribution:'escola'})
-           check(edited.destination==='escola','destino')
-           await update({status:'published'})
-           }catch(e){
-           const t=await call(path)
-           if(t.status==='draft'&&t.version===current.version){
-           if(t.destination!=='familia')await update({distribution:'familia'})
-           await update({status:'published'})
-           }
-           throw e
-           }
-           const end=await call(path)
-           check(end.status==='published'&&end.destination==='escola'&&end.modules.flatMap(m=>m.lessons).map(x=>x.id).join()===ls.map(x=>x.id).join(),'releitura')
-           r.updated=[end.status,end.destination]
-           }catch(e){r.error=String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,130)}
-           }
-           return reports
+           return r
           }
-          for(const row of request(source,async p=>run({...p,apply:true}),null)){
-           console.log('CONFERENCIA '+JSON.stringify(row));if(row.error)process.exitCode=1
+          for(const n of [2,3]){
+           const manifest=read(dir+'construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v'+n+'.json')
+           console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,manifest)=>run({...p,manifest}),manifest)))
           }
           NODE
