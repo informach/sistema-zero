@@ -307,3 +307,83 @@ dbTest(
   },
   30_000,
 )
+
+async function hostOf(harness: RoomsHarness, roomId: string) {
+  const [row] = await harness.rig.db.sql<{ host_profile_id: string }[]>`
+    select host_profile_id from multiplayer.rooms where id=${roomId}`
+  return row?.host_profile_id
+}
+
+dbTest(
+  '5.3c: quem hospeda e o próximo saem quase juntos; a vez fica com quem segue na sala',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness)
+    const next = new Player(harness)
+    const stays = new Player(harness)
+    for (const player of [host, next, stays]) await player.join(roomId, generation)
+    // Sem esperar uma saída pela outra: o banco ainda vê o próximo conectado durante a troca.
+    await Promise.all([host.room!.leave(true), next.room!.leave(true)])
+    await untilAsync(
+      async () => (await hostOf(harness, roomId)) === stays.actor.subjectId,
+      'a vez com quem ficou',
+    )
+    await Bun.sleep(1_500)
+    expect(await hostOf(harness, roomId)).toBe(stays.actor.subjectId)
+    expect(stays.closedWith).toBeNull()
+  },
+  60_000,
+)
+
+dbTest(
+  '5.3c: falha passageira do banco na troca não fecha a sala; a vez passa na nova tentativa',
+  async () => {
+    let failures = 1
+    const harness = await rooms({
+      wrapRuntimeStore: wrapping('transferHost', async (original, args) => {
+        if (failures-- > 0) throw new Error('banco fora do ar')
+        return original(...args)
+      }),
+    })
+    const { host, roomId, generation } = await openRoom(harness)
+    const next = new Player(harness)
+    for (const player of [host, next]) await player.join(roomId, generation)
+    await host.room!.leave(true)
+    await untilAsync(
+      async () => (await hostOf(harness, roomId)) === next.actor.subjectId,
+      'a vez na nova tentativa',
+    )
+    expect(failures).toBeLessThan(0)
+    expect(next.closedWith).toBeNull()
+    // Gente nova segue entrando (a sala nunca ficou sem anfitrião).
+    await new Player(harness).join(roomId, generation)
+  },
+  60_000,
+)
+
+dbTest(
+  '5.3c: sem ninguém conectado, quem caiu volta no prazo e recebe a vez',
+  async () => {
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness)
+    const dropped = new Player(harness)
+    for (const player of [host, dropped]) await player.join(roomId, generation)
+    await dropped.room!.leave(false)
+    await untilAsync(
+      async () =>
+        (await participant(harness, roomId, dropped.actor.subjectId))?.status === 'reconnecting',
+      'queda gravada',
+    )
+    await host.room!.leave(true)
+    // A sala fica sem anfitrião (ninguém conectado), mas quem caiu ainda tem lugar no jogo.
+    await Bun.sleep(1_500)
+    expect(await hostOf(harness, roomId)).toBe(host.actor.subjectId)
+    await dropped.join(roomId, generation)
+    await untilAsync(
+      async () => (await hostOf(harness, roomId)) === dropped.actor.subjectId,
+      'a vez com quem voltou',
+    )
+    expect(dropped.closedWith).toBeNull()
+  },
+  60_000,
+)

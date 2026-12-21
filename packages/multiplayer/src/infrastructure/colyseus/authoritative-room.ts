@@ -187,6 +187,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     /** Desde quando a sala está sem anfitrião e sem ninguém para a vez (`null`: tem anfitrião). */
     #hostlessSince: number | null = null
     #handingOver = false
+    /** Quem hospedava e saiu de vez, esperando a vez passar (a varredura tenta de novo). */
+    #hostGone: string | null = null
     /** O anfitrião já entrou nesta sala (antes disso, não ter anfitrião conectado não é saída). */
     #hostSeen = false
     #timers: ReturnType<typeof setInterval>[] = []
@@ -216,7 +218,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#emptySince = now()
       this.#lastCheckpointSeq = runtime.authority.seq
       // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
-      if (runtime.recovered) this.#waiting = true
+      // Na sala retomada o anfitrião já existia: se não voltar, a vez passa adiante.
+      if (runtime.recovered) {
+        this.#waiting = true
+        this.#hostSeen = true
+      }
       this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
       this.#timers.push(
@@ -262,10 +268,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending) throw new RoomRefusal('STALE_GENERATION')
       const profileId = options?.profileId
-      // Sem anfitrião, a sala não recebe gente nova (só quem hospedava pode voltar no prazo).
+      // Sem anfitrião, a sala não recebe gente nova: só volta quem já tem lugar no jogo (quem
+      // hospedava ou quem caiu e volta no prazo; ao voltar, pode receber a vez).
       if (
         this.#hostlessSince !== null &&
-        (typeof profileId !== 'string' || profileId.toLowerCase() !== runtime.opened.hostProfileId)
+        (typeof profileId !== 'string' ||
+          (profileId.toLowerCase() !== runtime.opened.hostProfileId &&
+            !this.#holdsSlot(profileId.toLowerCase())))
       )
         throw new RoomRefusal('STALE_GENERATION')
       if (typeof profileId !== 'string' || !UUID.test(profileId))
@@ -329,8 +338,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#refuse(client, refusalOf(error))
       }
       // Quem entrou por pedido aprovado é reconferido: na entrada e de tempos em tempos. Reconexão
-      // conserva a vigia que já existe; a equipe e quem abriu a sala só precisam conferir o bloqueio.
-      if (deps.rights?.recheckSeat && !this.#seatRights.has(seat.profileId)) {
+      // conserva a vigia existente. A equipe continua sujeita à verificação de bloqueio.
+      // O autor fica de fora: os direitos dele são os da sala. Quem herdou a vez segue conferido.
+      if (
+        deps.rights?.recheckSeat &&
+        seat.profileId !== runtime.opened.authorProfileId &&
+        !this.#seatRights.has(seat.profileId)
+      ) {
         const wall = wallClock()
         this.#seatRights.set(
           seat.profileId,
@@ -340,6 +354,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       // Quem hospedava voltou no prazo: a sala tem anfitrião de novo.
       if (seat.profileId === runtime.opened.hostProfileId) {
         this.#hostlessSince = null
+        this.#hostGone = null
         this.#hostSeen = true
       }
       this.#emptySince = null
@@ -364,7 +379,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         this.#broadcastInfo()
         await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
-        if (profileId === runtime.opened.hostProfileId) await this.#handOver(profileId)
+        if (profileId === runtime.opened.hostProfileId) {
+          this.#hostGone = profileId
+          await this.#handOver()
+        }
         return
       }
       // Queda: o lugar e a época ficam guardados pelo prazo de reconexão (a volta passa de novo
@@ -453,11 +471,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         const host = runtime.opened.hostProfileId
         if (
           this.#hostSeen &&
-          this.#hostlessSince === null &&
+          this.#hostGone === null &&
           !this.#bindings.has(host) &&
           !rows.some((row) => row.profileId === host)
-        )
-          void this.#handOver(host)
+        ) {
+          this.#hostGone = host
+          void this.#handOver()
+        }
       } catch (error) {
         log('room.sweep_failed', {
           roomId: this.roomId,
@@ -833,6 +853,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       if (verdict === 'recheck') void this.#recheckRights(wall)
       if (this.#hostlessSince !== null && now() - this.#hostlessSince >= HOSTLESS_CLOSE_MS)
         return this.#end('host-left', ROOM_CLOSE_CODES.ended, true)
+      // A vez ainda não passou (erro do banco, ninguém conectado ou alguém voltando): tenta de novo.
+      if (this.#hostGone !== null) void this.#handOver()
       for (const [profileId, watch] of this.#seatRights) {
         const seatVerdict = watch.next(wall)
         if (seatVerdict === 'expired') {
@@ -940,36 +962,68 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       )
     }
 
-    /**
-     * Quem hospeda saiu de vez (5.3c): a vez passa a quem está conectado há mais tempo, no banco;
-     * a sala aberta passa a reconhecer o novo anfitrião. Sem ninguém elegível (ou sem resposta do
-     * banco), a sala fica sem anfitrião, não recebe gente nova e fecha no prazo.
-     */
-    async #handOver(departing: string) {
+    /** Alguém desta pessoa ocupa um lugar no jogo (conectado agora ou guardado para a volta). */
+    #holdsSlot(profileId: string): boolean {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || this.#handingOver) return
+      if (!runtime) return false
+      return PLAYER_SLOTS.some((slot) =>
+        runtime.authority.occupant(slot)?.startsWith(`${profileId}:`),
+      )
+    }
+
+    /** Quem tem conexão viva na sala agora. */
+    #present(): string[] {
+      return [...this.#bindings.entries()]
+        .filter(([, binding]) => this.#bySession.has(binding.client.sessionId))
+        .map(([profileId]) => profileId)
+    }
+
+    /**
+     * Quem hospeda saiu de vez (5.3c): a vez passa a quem está conectado há mais tempo, entre quem
+     * a sala tem conectado agora; a sala aberta passa a reconhecer o novo anfitrião. Sem ninguém
+     * elegível, a sala fica sem anfitrião, não recebe gente nova e fecha no prazo. Erro do banco ou
+     * sala mudada não contam o prazo: a limpeza tenta de novo a cada segundo.
+     */
+    async #handOver() {
+      const runtime = this.#runtime
+      const departing = this.#hostGone
+      if (!runtime || !departing || this.#ending || this.#handingOver) return
       this.#handingOver = true
+      let changed = false
       try {
-        const next = await this.#write(() =>
-          deps.store.transferHost(runtime.opened.roomId, runtime.opened.generation, departing),
+        const result = await this.#write(() =>
+          deps.store.transferHost(
+            runtime.opened.roomId,
+            runtime.opened.generation,
+            departing,
+            this.#present(),
+          ),
         )
-        if (next) {
-          runtime.opened.hostProfileId = next
+        // O banco é a verdade: a vez passou, mesmo que quem hospedava tenha voltado agora.
+        if (result.kind === 'transferred') {
+          runtime.opened.hostProfileId = result.profileId
           this.#hostlessSince = null
+          // Quem recebeu a vez saiu enquanto a troca rodava: a vez segue adiante.
+          this.#hostGone = this.#present().includes(result.profileId) ? null : result.profileId
+          changed = true
           log('room.host_transferred', { roomId: this.roomId })
-        } else {
-          this.#hostlessSince ??= now()
+        } else if (
+          result.kind === 'none' &&
+          this.#hostGone === departing &&
+          this.#hostlessSince === null
+        ) {
+          this.#hostlessSince = now()
+          changed = true
           log('room.hostless', { roomId: this.roomId })
         }
       } catch (error) {
-        this.#hostlessSince ??= now()
         log('room.host_transfer_failed', {
           roomId: this.roomId,
           name: error instanceof Error ? error.name : 'unknown',
         })
       } finally {
         this.#handingOver = false
-        this.#broadcastInfo()
+        if (changed) this.#broadcastInfo()
       }
     }
 

@@ -330,7 +330,9 @@ export class InvitationService {
       const now = this.deps.clock()
       this.assertHost(actor, room)
       if (!this.open(room, now)) return refuse('STALE_GENERATION')
-      if (profileId === room.hostProfileId) return refuse('RULES_INVALID')
+      // O novo anfitrião não pode expulsar o autor da sala.
+      if (profileId === room.hostProfileId || profileId === room.authorProfileId)
+        return refuse('RULES_INVALID')
       await context.db
         .insert(roomBlocks)
         .values({

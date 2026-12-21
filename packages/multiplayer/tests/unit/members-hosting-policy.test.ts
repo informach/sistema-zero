@@ -192,6 +192,15 @@ describe('lugares na 5.1', () => {
         now: NOW,
       }),
     ).toMatchObject({ allowed: true })
+    // Quem herdou a vez de anfitrião (5.3c) não entra sem pergunta: só o autor tem passe livre.
+    expect(
+      await seats.authorizeSeat({
+        actor: { subjectId: OTHER, accountId: OTHER, role: 'customer', delegatedSession: false },
+        room: { ...room, hostProfileId: OTHER },
+        admitted: false,
+        now: NOW,
+      }),
+    ).toEqual({ allowed: false, reason: 'SPACE_FORBIDDEN' })
   })
 })
 
@@ -283,8 +292,11 @@ describe('reconferência de sala aberta', () => {
   })
 })
 
+/** O projeto de outra pessoa (a sala em que a criança participa). */
+const othersProject: RoomOrigin = { ...saved, accountId: OTHER, profileId: OTHER }
+
 describe('participar (5.3a)', () => {
-  const room = { roomId: OTHER, origin: saved, hostProfileId: OTHER }
+  const room = { roomId: OTHER, origin: othersProject, hostProfileId: OTHER }
 
   test('quem tem o pedido aprovado entra pela decisão de participar, com a sessão da borda', async () => {
     const { policy, seen } = policyWith(() =>
@@ -351,8 +363,9 @@ describe('reconferência por lugar (5.3c)', () => {
   const opened = {
     roomId: OTHER,
     generation: 1,
+    authorProfileId: OTHER,
     hostProfileId: OTHER,
-    origin: saved,
+    origin: othersProject,
     manifest: { engine: { language: 'javascript' } },
     accessEnd: null,
     recheckAt: null,
@@ -407,13 +420,18 @@ describe('reconferência por lugar (5.3c)', () => {
     ).toEqual({ kind: 'allowed', accessEnd: later, recheckAt: later })
   })
 
-  test('o novo anfitrião continua sujeito aos limites da participação', async () => {
+  test('quem herdou a vez de anfitrião (5.3c) segue reconferido; o autor não', async () => {
+    const inherited = { ...opened, hostProfileId: PROFILE } as OpenedRoom
     expect(
       await seats({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }).recheckSeat(
-        { ...opened, hostProfileId: PROFILE },
+        inherited,
         PROFILE,
       ),
     ).toEqual({ kind: 'denied', code: 'PARENT_PERMISSION_REQUIRED' })
+    const authored = { ...opened, authorProfileId: PROFILE } as OpenedRoom
+    expect(await seats(new Error('não pergunta')).recheckSeat(authored, PROFILE)).toEqual({
+      kind: 'exempt',
+    })
   })
 
   test('sem pedido aprovado (anfitrião, equipe) o lugar fica fora da reconferência', async () => {
