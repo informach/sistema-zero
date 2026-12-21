@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,23 +475,23 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
@@ -501,8 +501,8 @@
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio,#observacoesMostra > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio,#observacoesMostra,#observacoesDados > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -528,6 +528,14 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> O estudante testa a chegada, justifica sua preferência e considera o outro ponto de vista antes de propor uma mudança. Use somente o caso fictício.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesDados"><summary>Festival em Dados · O que observar nas 8 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Modelo e dados</b> Peça uma previsão antes de mudar a capacidade da fila. Compare o resultado com o caso em que o atendimento parou. Diferencie a fila restante da espera em minutos.</p>
+    <p><b>Decisões</b> Observe quais fontes sustentam a manchete e quais limites o estudante explicou no infográfico. Os dados são fictícios.</p>
+    <p><b>Uso individual</b> Todos os papéis são simulados. O estudante pode revisar o próprio material e baixar uma cópia. Nenhuma publicação, denúncia ou troca com outra pessoa é exigida.</p></div>
+    <div id="observaveisDados"></div><output aria-live="polite" id="avancoDados">0 de 8 habilidades observadas</output>
+    <button type="button" id="salvarDados">Baixar registro em texto</button> <button type="button" id="focoDados">Ver as 8 habilidades deste nível</button></details>
     <details id="observacoesMostra"><summary>Mostra em Movimento · O que observar nas 10 atividades</summary>
     <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -673,7 +681,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 104 atividades.
+        manifestos de 112 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -2853,7 +2861,7 @@
         'Básico',
         'O sistema em uma página',
         'Transforme um processo complexo em infográfico ou mapa navegável.',
-        'Outro leitor reconstitui a solução e identifica um limite com o material.',
+        'O estudante relê o infográfico, reconstitui um turno e identifica o limite da previsão. Pode fazer a revisão sozinho.',
         '',
         'Básico',
         'Explicar uma rotina em um guia visual de uma página.',
@@ -4490,30 +4498,146 @@
           ],
         ],
       ],
-      EM13CO01: [],
+      EM13CO01: [
+        [
+          'Básico',
+          'Uma peça reaproveitável',
+          ['Aproveite o contador', 'Pessoas, não leituras', 'Teste de regressão'],
+          'Reutilizar um contador, compor filtros e testar listas vazias, cancelamentos e reentradas.',
+          'Manifesto',
+          [
+            'Reutiliza um contador e filtra registros cancelados.',
+            'Adapta o programa e preserva a compatibilidade entre as etapas.',
+            'Testa lista vazia, dados repetidos e um caso comum.',
+          ],
+        ],
+      ],
       EM13CO02: [],
       EM13CO03: [],
       EM13CO04: [],
       EM13CO05: [],
       EM13CO06: [],
       EM13CO07: [],
-      EM13CO08: [],
-      EM13CO09: [],
+      EM13CO08: [
+        [
+          'Básico',
+          'O novo compartilhamento',
+          ['Depois da atualização', 'Uma prévia privada', 'Um pedido suspeito'],
+          'Revisar permissões após uma atualização e reagir a uma solicitação indevida de código.',
+          'Manifesto',
+          [
+            'Localiza duas mudanças que aumentam a exposição.',
+            'Restringe o acesso sem impedir a visualização autorizada.',
+            'Reconhece a suspeita, simula a denúncia e procura ajuda segura.',
+          ],
+        ],
+      ],
+      EM13CO09: [
+        [
+          'Básico',
+          'Profissões em transformação',
+          ['Mesa de som', 'Rota de entrega', 'Quem decide?'],
+          'Avaliar ferramentas digitais usadas no som e na logística e distinguir medição de decisão profissional.',
+          'Manifesto',
+          [
+            'Usa um medidor e reconhece o papel da escuta profissional.',
+            'Cruza a recomendação digital com uma restrição do trabalho.',
+            'Distingue automação de responsabilidade nas duas profissões.',
+          ],
+        ],
+      ],
       EM13CO10: [],
-      EM13CO11: [],
+      EM13CO11: [
+        [
+          'Básico',
+          'A previsão da fila',
+          ['Um turno de cada vez', 'Chuva no festival', 'A pausa que faltava'],
+          'Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.',
+          'Manifesto',
+          [
+            'Ordena as operações e acompanha os quatro saldos.',
+            'Isola uma variável e compara a previsão com a execução.',
+            'Reproduz a série observada e revê a hipótese de capacidade constante.',
+          ],
+        ],
+      ],
       EM13CO12: [],
-      EM13CO13: [],
-      EM13CO14: [],
+      EM13CO13: [
+        [
+          'Básico',
+          'A previsão da fila',
+          ['Um turno de cada vez', 'Chuva no festival', 'A pausa que faltava'],
+          'Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.',
+          'Manifesto',
+          [
+            'Ordena as operações e acompanha os quatro saldos.',
+            'Isola uma variável e compara a previsão com a execução.',
+            'Reproduz a série observada e revê a hipótese de capacidade constante.',
+          ],
+        ],
+        [
+          'Básico',
+          'Quanto tempo na fila?',
+          ['Encontre as esperas longas', 'Uma média verificável', 'De volta à fonte'],
+          'Filtrar registros, calcular a média sem substituir ausências por zero e comparar representações.',
+          'Manifesto',
+          [
+            'Reproduz uma consulta sobre local e duração.',
+            'Calcula a média e informa a cobertura.',
+            'Alterna representações e recupera o registro que sustenta a conclusão.',
+          ],
+        ],
+      ],
+      EM13CO14: [
+        [
+          'Básico',
+          'Segunda fonte',
+          ['Quem publicou primeiro?', 'O recorte do anúncio', 'O que podemos afirmar?'],
+          'Rastrear uma notícia, comparar horários equivalentes e distinguir coincidência de causa.',
+          'Manifesto',
+          [
+            'Reconstrói a cadeia entre registro, anúncio e republicação.',
+            'Identifica o recorte de dados usado para promover o aplicativo.',
+            'Distingue evidência descritiva de alegação causal.',
+          ],
+        ],
+      ],
       EM13CO15: [],
       EM13CO16: [],
       EM13CO17: [],
       EM13CO18: [],
       EM13CO19: [],
       EM13CO20: [],
-      EM13CO21: [],
+      EM13CO21: [
+        [
+          'Básico',
+          'O sistema em uma página',
+          ['Um mapa do processo', 'Uma legenda útil', 'Pronto para circular?'],
+          'Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão.',
+          'Manifesto',
+          [
+            'Organiza visualmente entrada, processo e saída.',
+            'Seleciona título e escala que permitem reconstruir o resultado.',
+            'Produz um objeto digital com representação, legenda e limite explícito.',
+          ],
+        ],
+      ],
       EM13CO22: [],
       EM13CO23: [],
-      EM13CO24: [],
+      EM13CO24: [
+        [
+          'Básico',
+          'Atenção e bem-estar',
+          ['Foco com um canal aberto', 'Pausas no ensaio', 'Depois do evento'],
+          'Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais.',
+          'Manifesto',
+          [
+            'Relaciona notificações, interrupção e disponibilidade.',
+            'Planeja pausas e interpreta a maior duração contínua de uso.',
+            'Relaciona uso noturno e descanso sem deduzir um diagnóstico.',
+          ],
+        ],
+      ],
       EM13CO25: [],
       EM13CO26: [],
     },
@@ -4725,7 +4849,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Avançado'
     by('observacoesMostra').open = true
   }
-  band.selectedIndex = festival || estudio || mostra ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const dados = document.documentElement.dataset.faixa === 'dados'
+  if (dados) {
+    level.value = 'Básico'
+    by('observacoesDados').open = true
+  }
+  band.selectedIndex = dados ? 5 : festival || estudio || mostra ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -5301,7 +5430,75 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarMostra').hidden = !mostra
+  const dadosObservations = {
+    EM13CO01: 'Mostra o que conservou, o que adaptou e os testes de compatibilidade.',
+    EM13CO08: 'Prevê o risco novo, ajusta privacidade e demonstra onde reportar uma suspeita.',
+    EM13CO09: 'Distingue uma mudança de ferramenta de uma mudança na responsabilidade da pessoa.',
+    EM13CO11: 'Revisa uma hipótese após o teste e explica o papel do modelo numa investigação.',
+    EM13CO13: 'Justifica qual representação responde à pergunta e reproduz a consulta.',
+    EM13CO14: 'Avalia autoria, construção, propósito e consistência antes de usar a informação.',
+    EM13CO21:
+      'O estudante relê o infográfico, reconstitui um turno e identifica o limite da previsão. Pode fazer a revisão sozinho.',
+    EM13CO24: 'Relaciona uma configuração concreta ao uso e propõe um ajuste sem diagnóstico.',
+  }
+  const dadosPrompts = Object.fromEntries(rows.map((r) => [r[0], r[9]]))
+  by('observaveisDados').innerHTML = Object.entries(dadosObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Básico' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        dadosPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisDados').onchange = () =>
+    (by('avancoDados').textContent =
+      document.querySelectorAll('#observaveisDados input:checked').length +
+      ' de 8 habilidades observadas')
+  by('salvarDados').onclick = () => {
+    const notes = [
+      'Computação · Visionário · Básico',
+      'Festival em Dados',
+      by('avancoDados').textContent,
+      '',
+    ]
+    for (const item of by('observaveisDados').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesDados').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoDados').onclick = () => {
+    clearFilters()
+    level.value = 'Básico'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarDados').hidden = !dados
   function render() {
+    by('observacoesDados').hidden = band.value !== 'Visionário' || (!!level.value && level.value !== 'Básico')
+
     by('observacoesMostra').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Avançado')
 
     by('observacoesEstudio').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Intermediário')
@@ -5360,7 +5557,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. A pesquisa real é uma extensão opcional com acompanhamento.',
       'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. A prática individual de EF07CO03 e EF07CO05 não comprova colaboração. Em uma extensão opcional, observe a contribuição de cada participante.',
       'As 33 habilidades do Arquiteto estão nos manifestos. São seis no Básico, 14 no Intermediário e 13 no Avançado. Nos projetos EF08CO04 e EF09CO02, observe uma colaboração real separadamente, em extensão opcional.',
-      'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
+      'O Festival em Dados trabalha oito das 26 habilidades do Ensino Médio. Outras 11 estão previstas no Intermediário e sete no Avançado.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
     ][band.selectedIndex]
     const visible = items.filter(

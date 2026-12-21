@@ -1,0 +1,469 @@
+{
+  "title": "Festival em Dados",
+  "label": "Computação · Visionário · Básico",
+  "games": [
+    {
+      "title": "A previsão da fila",
+      "area": "Modelagem por turnos",
+      "bncc": "EM13CO11 · EM13CO13",
+      "icon": "list-ordered",
+      "adult": "O modelo começa com duas pessoas. As chegadas ocorrem antes do atendimento. Cada turno dura cinco minutos. Compare ocupação, atendimento e fila restante. Os dados são fictícios.",
+      "ask": "Qual hipótese explica a diferença entre o previsto e o observado? Como você testaria outra explicação?",
+      "rounds": [
+        [
+          "Um turno de cada vez",
+          "Monte o programa da portaria. Inclua quem chegou no turno, atenda até três pessoas e registre a fila que ficou.",
+          "Some as chegadas ao saldo anterior. Atenda até o limite, sem deixar o saldo negativo.",
+          "O saldo de um turno passa para o próximo. Em quatro turnos, a equipe atendeu doze pessoas e duas ficaram na fila.",
+          "A ordem muda o resultado. Antes de atender, inclua quem acabou de chegar. Registre o saldo por último."
+        ],
+        [
+          "Chuva no festival",
+          "Na chuva, chegaram duas pessoas a mais no terceiro turno. Altere essa entrada e preveja a fila ao fim do quarto turno.",
+          "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez.",
+          "Com duas chegadas extras e o mesmo limite, a fila final passou de duas para quatro pessoas.",
+          "Revise a nova entrada e transporte o saldo de cada turno para o próximo. A previsão é para o fim do quarto turno."
+        ],
+        [
+          "A pausa que faltava",
+          "Sem chuva, a portaria fez uma pausa de um turno. Compare os saldos com a simulação. Quando foi a pausa e qual hipótese falhou?",
+          "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?",
+          "A pausa no segundo turno explica os cinco que ficaram. O teste mostra por que vale confrontar o modelo com observações.",
+          "A diferença começa no primeiro turno em que a fila observada supera a prevista. As chegadas foram medidas."
+        ]
+      ]
+    },
+    {
+      "title": "Quanto tempo na fila?",
+      "area": "Consulta e visualização",
+      "bncc": "EM13CO13",
+      "icon": "chart-no-axes-column",
+      "adult": "Os tempos simulam a diferença entre a emissão da senha e a chamada. Uma leitura ausente permanece na tabela. O filtro e a soma permitem reproduzir o cálculo.",
+      "ask": "Que dado falta para comparar as duas entradas com mais segurança? Deixe uma consulta que outra pessoa consiga repetir.",
+      "rounds": [
+        [
+          "Encontre as esperas longas",
+          "Filtre só as senhas da entrada Norte que esperaram mais de cinco minutos. Confira quais registros sobraram.",
+          "O sinal de maior exclui o próprio cinco. Um traço significa que a chamada não foi registrada.",
+          "As senhas N2 e N4 atendem aos dois critérios. O filtro preserva a identificação dos registros.",
+          "Verifique a entrada e o limite da consulta. Quem esperou cinco minutos não passou de cinco."
+        ],
+        [
+          "Uma média verificável",
+          "Calcule a média do Norte. Marque as leituras que devem entrar na conta e indique o resultado em minutos.",
+          "Use os tempos de espera que foram medidos. Some os valores e divida pela quantidade de leituras válidas.",
+          "Cinco, oito e onze somam vinte e quatro. A média é de oito minutos, com três das quatro senhas medidas.",
+          "Não descarte uma medição válida nem transforme a ausência em zero. Confira também o divisor."
+        ],
+        [
+          "De volta à fonte",
+          "Qual senha teve a maior espera registrada? Compare as duas entradas e deixe aberta a vista que mostra as durações pelo comprimento.",
+          "As barras começam em zero. Compare as alturas e confirme o código da senha na tabela.",
+          "A senha N4 esperou onze minutos. O gráfico facilita comparar durações e a tabela permite verificar o registro.",
+          "Use as barras para comparar todas as durações. Observe os códigos, inclusive os da entrada Sul."
+        ]
+      ]
+    },
+    {
+      "title": "Uma peça reaproveitável",
+      "area": "Reuso de módulos",
+      "bncc": "EM13CO01",
+      "icon": "blocks",
+      "adult": "O contador antigo soma itens de uma lista. A atividade pede uma adaptação por vez e inclui uma lista vazia. Os blocos operam de cima para baixo.",
+      "ask": "Qual parte do programa você manteve? Que entrada faria a nova versão falhar?",
+      "rounds": [
+        [
+          "Aproveite o contador",
+          "O contador antigo soma os itens da lista. Monte um programa de dois blocos para contar entradas válidas, inclusive reentradas.",
+          "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu.",
+          "O filtro adapta a entrada. O contador antigo ainda serve e as reentradas continuam na conta.",
+          "Use apenas o filtro necessário e o contador. Contar antes de filtrar transforma a lista em um número."
+        ],
+        [
+          "Pessoas, não leituras",
+          "Agora conte pessoas diferentes com ao menos uma leitura válida. Um código cancelado pode aparecer de novo como válido.",
+          "A remoção de repetições mantém a primeira leitura de cada código. Pense no que acontece com o código B.",
+          "Filtrar antes de tirar repetições preservou o ingresso válido de B. O contador recebeu três códigos diferentes.",
+          "Se eliminar duplicatas primeiro, a leitura cancelada pode tomar o lugar da válida. Termine com o contador."
+        ],
+        [
+          "Teste de regressão",
+          "Preveja a saída do novo contador para cada lote. Verifique se ele ainda funciona sem leituras e com repetições.",
+          "Uma lista vazia dá zero. Se um código aparece duas vezes entre os válidos, conte uma só pessoa.",
+          "O mesmo programa passou nos três lotes. Testar um caso vazio ajuda a evitar erros ao reutilizar código.",
+          "Ignore leituras canceladas e conte cada código válido uma única vez em cada lote."
+        ]
+      ]
+    },
+    {
+      "title": "O novo compartilhamento",
+      "area": "Privacidade e proteção",
+      "bncc": "EM13CO08",
+      "icon": "shield-check",
+      "adult": "Ambiente fictício sem links ativos, localização real ou envio de mensagens. Compare os padrões de duas versões e exercite o caminho de ajuda.",
+      "ask": "Que mudança no aplicativo faria você rever as permissões? O que verificaria antes de compartilhar?",
+      "rounds": [
+        [
+          "Depois da atualização",
+          "Compare as versões do aplicativo. Marque as duas permissões que passaram a expor mais informações de quem publicou.",
+          "Compare cada linha. Uma legenda que já era visível para os convidados não mudou.",
+          "A versão nova abre o acesso pelo link e inclui a localização. O conteúdo da legenda ficou igual.",
+          "Marque o que mudou no alcance do link e nos dados anexados. Deixe de fora o que permaneceu igual."
+        ],
+        [
+          "Uma prévia privada",
+          "Configure a prévia para que só convidados possam ver a imagem, sem localização e sem permissão de edição.",
+          "Quem recebe o link não precisa editar a imagem. Confira os três controles antes de compartilhar.",
+          "Os convidados podem ver a imagem sem receber coordenadas nem acesso de edição.",
+          "Confira quem entra, se a localização acompanha a foto e se alguém consegue alterar o original."
+        ],
+        [
+          "Um pedido suspeito",
+          "Uma mensagem pede seu código de acesso. Sem responder, use as ferramentas do aplicativo para denunciar e buscar ajuda pelo canal oficial.",
+          "Abra as opções da mensagem. Registre a suspeita e procure o suporte pelo próprio aplicativo.",
+          "A suspeita foi registrada na simulação. O canal oficial não precisa do seu código para receber o alerta.",
+          "Evite responder ou usar contatos enviados pelo remetente. Registre a denúncia e peça ajuda pelo aplicativo."
+        ]
+      ]
+    },
+    {
+      "title": "Profissões em transformação",
+      "area": "Ferramentas e decisões",
+      "bncc": "EM13CO09",
+      "icon": "sliders-horizontal",
+      "adult": "Duas rotinas simuladas, de operação de áudio e de logística, mostram o que os instrumentos medem e o que cabe a quem decide.",
+      "ask": "Em qual das duas rotinas uma pessoa precisa de informação que a ferramenta não recebeu? Dê um exemplo.",
+      "rounds": [
+        [
+          "Mesa de som",
+          "No ensaio, ajuste o ganho para levar o pico de voz à faixa verde. Depois escolha como validar o som.",
+          "Some o ajuste ao pico. A faixa verde inclui as duas extremidades. O medidor não detecta toda distorção audível.",
+          "O medidor orientou o ajuste. A escuta do ensaio continua necessária para avaliar a qualidade.",
+          "Leve o pico à faixa combinada e confira o resultado com os ouvidos. O número sozinho não garante qualidade."
+        ],
+        [
+          "Rota de entrega",
+          "A entrega precisa chegar em até vinte minutos. Confira o aviso mais recente e escolha a rota aberta mais rápida.",
+          "O mapa automático ainda mostra a ponte. Confira o aviso da operação antes de comparar os tempos.",
+          "A rota pelo parque leva dezoito minutos e evita a ponte. Um aviso recente mudou a recomendação automática.",
+          "O menor tempo do aplicativo usa uma passagem fechada. A alternativa também precisa cumprir o prazo."
+        ],
+        [
+          "Quem decide?",
+          "Distribua as quatro tarefas entre ferramentas digitais e responsáveis pelas decisões do evento.",
+          "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas.",
+          "A tecnologia mede e sugere. A equipe considera o contexto e assume a decisão final.",
+          "Separe o que é medido ou calculado de uma decisão que exige avaliação do contexto."
+        ]
+      ]
+    },
+    {
+      "title": "Segunda fonte",
+      "area": "Leitura crítica",
+      "bncc": "EM13CO14",
+      "icon": "newspaper",
+      "adult": "As publicações, o patrocinador e os dados da portaria são fictícios. Verifique autoria, recorte de horários e finalidade antes da conclusão.",
+      "ask": "Que comparação você pediria antes de atribuir uma mudança ao aplicativo?",
+      "rounds": [
+        [
+          "Quem publicou primeiro?",
+          "Abra as publicações e reconstrua o caminho da informação, do registro original até a última republicação.",
+          "Procure quem mediu os tempos. O anúncio cita esse registro e o perfil de notícias repete o anúncio.",
+          "A portaria mediu. A marca usou parte do relatório e o canal repetiu o anúncio. Três publicações não são três medições.",
+          "Examine os créditos das três fontes. Comece pelo registro de quem fez a coleta."
+        ],
+        [
+          "O recorte do anúncio",
+          "A marca diz que o aplicativo reduziu a espera pela metade. Selecione as duas medições que ela comparou para anunciar essa queda.",
+          "O anúncio compara dez e cinco minutos. Confira os horários de cada medição.",
+          "Comparar o pico de sexta com o início de sábado dá uma redução de cinquenta por cento, mas mistura horários.",
+          "Localize os dois valores citados na propaganda e confira o dia e a hora de cada um."
+        ],
+        [
+          "O que podemos afirmar?",
+          "Compare os dois dias no mesmo horário de pico. Escolha uma manchete sustentada pelos registros e pelo tipo de estudo.",
+          "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo.",
+          "A espera média caiu um minuto no pico observado. O registro não demonstra qual foi a causa.",
+          "Compare o mesmo horário e evite atribuir a mudança a uma causa que o relatório não testou."
+        ]
+      ]
+    },
+    {
+      "title": "O sistema em uma página",
+      "area": "Comunicação visual",
+      "bncc": "EM13CO21",
+      "icon": "panels-top-left",
+      "adult": "O estudante cria um infográfico do modelo de fila e escolhe sua aparência. A revisão pode ser feita pelo próprio estudante. O material pode ser baixado, sem publicação.",
+      "ask": "Que aviso daria a quem vai visitar o festival? Escreva uma frase curta para acompanhar o gráfico.",
+      "rounds": [
+        [
+          "Um mapa do processo",
+          "Organize o infográfico para que um visitante entenda o que entra no modelo, o que a equipe faz e qual saldo sobra.",
+          "Comece com a fila e as chegadas. Mostre o atendimento antes de exibir o saldo.",
+          "A sequência mostra como seis pessoas disponíveis se tornam três atendimentos e três pessoas à espera.",
+          "Uma pessoa que lê da esquerda para a direita precisa encontrar os dados antes do resultado."
+        ],
+        [
+          "Uma legenda útil",
+          "Monte a legenda para o público identificar o que as barras medem e quanto tempo dura cada turno.",
+          "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos.",
+          "A legenda informa quantidade, unidade e duração. O leitor pode conferir o movimento da fila.",
+          "Use pessoas na fila como unidade das barras e identifique a duração real de cada turno."
+        ],
+        [
+          "Pronto para circular?",
+          "Escolha uma cor e uma ressalva que ajude o público a interpretar a previsão. Depois, personalize o infográfico para baixar.",
+          "A previsão usa o mesmo limite de atendimento em todos os turnos. Pense no que uma pausa mudaria.",
+          "O infográfico reúne processo, dados e limite da previsão. Você pode baixar o resultado para revisar ou apresentar.",
+          "Inclua a condição que pode alterar a previsão e escolha um estilo para o material."
+        ]
+      ]
+    },
+    {
+      "title": "Atenção e bem-estar",
+      "area": "Hábitos digitais",
+      "bncc": "EM13CO24",
+      "icon": "bell",
+      "adult": "Os horários e alertas são fictícios. Os efeitos variam entre pessoas. Evite inferir um diagnóstico ou pedir relatos de saúde.",
+      "ask": "Que ajuste você manteria em outro cenário? Qual consequência vale observar antes de decidir?",
+      "rounds": [
+        [
+          "Foco com um canal aberto",
+          "Durante o estudo, silencie as redes sociais sem perder o aviso urgente da organização. Confira a linha do tempo.",
+          "Os avisos de rede aparecem em roxo. O aviso urgente tem um losango e precisa continuar visível.",
+          "Os avisos sociais foram adiados. O canal de urgência permaneceu disponível sem interromper o estudo a cada postagem.",
+          "Silenciar tudo também elimina o aviso necessário. Mantenha só o canal de urgência ativo."
+        ],
+        [
+          "Pausas no ensaio",
+          "Planeje duas pausas para mudar de posição em uma hora de ensaio. Neste exercício, cada bloco de tela pode durar até vinte minutos.",
+          "Divida a hora em três blocos de duração igual. Toque nos horários para incluir ou retirar pausas.",
+          "As pausas dividem o período em três blocos. Mudar o foco do olhar e a posição pode aliviar o desconforto.",
+          "Compare os intervalos antes, entre e depois das duas pausas. O limite vale para todos os blocos."
+        ],
+        [
+          "Depois do evento",
+          "A reprodução automática prolongou a sessão até tarde. Ajuste o aplicativo e escolha o que observar para avaliar a mudança.",
+          "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso.",
+          "Desligar a reprodução automática pode facilitar a decisão de parar. Um registro de horários ajuda a avaliar o efeito, sem dar diagnóstico.",
+          "Uma configuração não garante como alguém vai se sentir. Use um registro de uso e descanso para comparar os dias."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Ordena as operações e acompanha os quatro saldos.",
+      "Isola uma variável e compara a previsão com a execução.",
+      "Reproduz a série observada e revê a hipótese de capacidade constante."
+    ],
+    [
+      "Reproduz uma consulta sobre local e duração.",
+      "Calcula a média e informa a cobertura.",
+      "Alterna representações e recupera o registro que sustenta a conclusão."
+    ],
+    [
+      "Reutiliza um contador e filtra registros cancelados.",
+      "Adapta o programa e preserva a compatibilidade entre as etapas.",
+      "Testa lista vazia, dados repetidos e um caso comum."
+    ],
+    [
+      "Localiza duas mudanças que aumentam a exposição.",
+      "Restringe o acesso sem impedir a visualização autorizada.",
+      "Reconhece a suspeita, simula a denúncia e procura ajuda segura."
+    ],
+    [
+      "Usa um medidor e reconhece o papel da escuta profissional.",
+      "Cruza a recomendação digital com uma restrição do trabalho.",
+      "Distingue automação de responsabilidade nas duas profissões."
+    ],
+    [
+      "Reconstrói a cadeia entre registro, anúncio e republicação.",
+      "Identifica o recorte de dados usado para promover o aplicativo.",
+      "Distingue evidência descritiva de alegação causal."
+    ],
+    [
+      "Organiza visualmente entrada, processo e saída.",
+      "Seleciona título e escala que permitem reconstruir o resultado.",
+      "Produz um objeto digital com representação, legenda e limite explícito."
+    ],
+    [
+      "Relaciona notificações, interrupção e disponibilidade.",
+      "Planeja pausas e interpreta a maior duração contínua de uso.",
+      "Relaciona uso noturno e descanso sem deduzir um diagnóstico."
+    ]
+  ],
+  "msg": {
+    "intro": "Escolha uma das oito atividades. Cada atividade tem três rodadas.",
+    "finish": "Você concluiu as vinte e quatro rodadas do festival.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora."
+  },
+  "more": [
+    "Há duas pessoas no início. Chegam quatro, duas, cinco e uma pessoa nos quatro turnos. É possível atender até três por turno.",
+    "O terceiro turno tinha cinco chegadas. O limite continua em três atendimentos por turno.",
+    "Os saldos observados foram três, cinco, sete e cinco. A capacidade normal é de três por turno.",
+    "No Norte, os tempos são cinco, oito, um registro ausente e onze minutos. No Sul são três, nove e seis.",
+    "As leituras de N um, N dois, N três e N quatro são cinco, oito, um registro ausente e onze minutos.",
+    "No Norte, as senhas de um a quatro têm cinco, oito, um registro ausente e onze minutos. No Sul, os tempos são três, nove e seis.",
+    "A lista contém A, B cancelado, A, C e D. O contador transforma a lista em um número.",
+    "A lista contém A, B cancelado, B válido, A e C. Ao tirar repetições, só fica a primeira leitura de cada código.",
+    "O primeiro lote está vazio. O segundo contém A, A e B cancelado. O terceiro contém A, B cancelado, B válido e A.",
+    "Antes, apenas convidados viam a imagem e a localização ficava oculta. Agora quem recebe o link vê a imagem com localização. A legenda continua visível.",
+    "Ajuste o público, a localização e a permissão de edição.",
+    "Uma conta desconhecida oferece acesso aos bastidores em troca de um código.",
+    "O pico inicial é de menos oito decibéis. A meta vai de menos seis a menos quatro, incluindo os dois limites.",
+    "A ponte leva doze minutos, o parque dezoito e o centro vinte e três. A ponte foi interditada depois da atualização do mapa.",
+    "Separe a medição do pico e a aprovação do som. Faça o mesmo com o cálculo da viagem e a autorização da rota.",
+    "O canal Giro cita a marca Veloz. A marca cita a portaria, que registrou os tempos de espera.",
+    "A marca diz que o tempo passou de dez para cinco minutos. Na sexta foram seis e dez minutos. No sábado, cinco e nove.",
+    "O pico foi às dezoito horas nos dois dias. Nesse horário a espera foi de dez minutos na sexta e nove no sábado.",
+    "Duas pessoas já esperam e quatro chegam. A equipe atende três pessoas.",
+    "A fila restante foi de três, duas, quatro e duas pessoas. Os turnos duraram cinco minutos.",
+    "A previsão supõe até três atendimentos por turno sem interrupções.",
+    "Há cinco avisos sociais e um aviso urgente em uma hora.",
+    "Distribua duas pausas entre os minutos dez, vinte, trinta, quarenta e cinquenta.",
+    "Às dez e meia da noite, há três vídeos de quinze minutos na fila."
+  ],
+  "why": [
+    [
+      "O atendimento usou apenas a fila inicial. Inclua quem chegou no turno antes de atender.",
+      "O saldo foi anotado cedo demais. Qual operação muda a quantidade de pessoas que ficam?"
+    ],
+    [
+      "A chuva alterou só o terceiro turno. O número registrado antes era cinco. Acrescente as duas chegadas extras.",
+      "A entrada está correta. Leve a fila restante do terceiro turno para o quarto antes de fazer a previsão."
+    ],
+    [
+      "Compare os saldos observados e calculados, começando no primeiro turno. Onde eles deixam de coincidir?",
+      "O turno está certo. As chegadas foram registradas. Qual suposição sobre o trabalho da equipe falhou?"
+    ],
+    [
+      "A pergunta trata só da entrada Norte. Confira a coluna de entrada antes de aplicar o limite.",
+      "A senha N1 esperou exatamente cinco minutos. O pedido é por tempos maiores que cinco."
+    ],
+    [
+      "O traço não mede uma espera de zero minutos. Retire a senha sem chamada e inclua os três tempos registrados.",
+      "As leituras estão certas. Divida a soma pelo número de tempos válidos, sem contar a senha que ficou sem registro."
+    ],
+    [
+      "A barra mais alta representa a maior espera. Compare o número acima dela com as outras e confira a senha abaixo."
+    ],
+    [
+      "O contador já devolveu um número. O filtro precisa receber uma lista. Mude a ordem.",
+      "Neste painel, uma reentrada também vale. Só as leituras canceladas devem ficar de fora."
+    ],
+    [
+      "A primeira leitura de B foi cancelada. Se tirar repetições agora, a segunda leitura de B desaparece.",
+      "O contador devolve um número. Deixe para contar depois que terminar de filtrar os códigos."
+    ],
+    [
+      "No lote vazio, ninguém passou pelo leitor. Que valor deve aparecer no painel?",
+      "No segundo lote, A entrou duas vezes e B foi cancelado. Conte pessoas diferentes.",
+      "No terceiro lote, B também tem uma leitura válida. Verifique o que ficou depois de tirar as repetições."
+    ],
+    ["A legenda já era visível. Compare o público e a localização antes e depois da atualização."],
+    [
+      "Quem recebe o link pode repassá-lo. Restrinja o público à lista de convidados.",
+      "Os convidados já estão definidos. Agora verifique se a imagem leva coordenadas.",
+      "A prévia serve apenas para consulta. Confira se os convidados ainda podem mudar o arquivo."
+    ],
+    [
+      "O pedido de código é suspeito. Não responda. Use a ferramenta de denúncia da própria mensagem.",
+      "A denúncia está registrada. O contato sugerido pelo remetente é confiável? Procure ajuda dentro do aplicativo."
+    ],
+    [
+      "O pico ainda está abaixo da faixa do ensaio. Aumente o ganho e observe o medidor.",
+      "O pico passou do limite superior. Reduza o ganho e teste de novo.",
+      "O pico está na faixa. Que teste ajuda a perceber uma distorção que o número não revela?"
+    ],
+    [
+      "O mapa é anterior ao aviso de interdição. A rota mais rápida só vale se estiver aberta.",
+      "Essa rota evita a ponte, mas passa do prazo de vinte minutos. Teste outra passagem."
+    ],
+    [
+      "Qual instrumento lê o sinal em decibéis?",
+      "O medidor não escuta o ensaio. Quem responde pela aprovação do som?",
+      "O aplicativo usa tempos de viagem para estimar a chegada. Quem faz esse cálculo?",
+      "A interdição chegou depois da atualização do mapa. Quem responde pela decisão de seguir?"
+    ],
+    [
+      "Quem mediu a espera antes que a informação virasse anúncio? Procure o registro original.",
+      "O canal cita a campanha da marca. Qual dos dois precisava ter publicado primeiro?"
+    ],
+    [
+      "A propaganda usa uma espera de dez minutos na sexta. Qual é o outro valor citado?",
+      "A propaganda termina com cinco minutos no sábado. Volte ao primeiro valor usado na comparação."
+    ],
+    [
+      "A pergunta é sobre o pico. Confira a que horas a entrada ficou mais cheia nos dois dias.",
+      "A queda pela metade mistura horários diferentes. Compare os dois valores da mesma coluna.",
+      "O lançamento coincidiu com uma queda. A portaria isolou o efeito do aplicativo de outras mudanças?"
+    ],
+    [
+      "O leitor precisa conhecer o tamanho da fila e as chegadas antes de acompanhar o atendimento.",
+      "Antes de mostrar o saldo, indique quantas pessoas foram atendidas."
+    ],
+    [
+      "O número de atendimentos foi constante. O que varia de uma barra para a outra?",
+      "O título já identifica a quantidade. Confira a duração de cada turno no registro."
+    ],
+    [
+      "Lembre o teste em que a equipe fez uma pausa. O que mudou na quantidade de pessoas que ficaram?",
+      "Duas pessoas ficaram na fila em um cenário. O que pode acontecer se a capacidade mudar?"
+    ],
+    [
+      "Os alertas de rede ainda interrompem o estudo. Adie as notificações que podem esperar.",
+      "A rede está silenciada. Confira se o aviso urgente ainda consegue chegar."
+    ],
+    [
+      "O primeiro bloco ficou longo. Antecipe a primeira pausa.",
+      "Confira a distância entre as duas pausas. O bloco do meio também tem limite.",
+      "A sessão continua até completar uma hora. Confira o tempo depois da última pausa."
+    ],
+    [
+      "O próximo vídeo ainda começa sem uma decisão sua. Que configuração muda esse comportamento?",
+      "Curtidas medem reações de outras pessoas. Qual registro ajuda a comparar o descanso?",
+      "O ajuste pode ajudar, mas não garante o fim do cansaço. Escolha algo que possa observar ao longo do tempo."
+    ]
+  ],
+  "answers": [
+    [2, 1, 0],
+    [7, 4],
+    [1, 1],
+    [1, 2],
+    [8],
+    [1, 3],
+    [1, 0],
+    [1, 2, 0],
+    [0, 1, 2],
+    [],
+    [1, 0, 0],
+    [1, 1],
+    [3, 1],
+    [1],
+    [0, 1, 0, 1],
+    [1, 2, 0],
+    [],
+    [1, 1],
+    [1, 2, 0],
+    [1, 0],
+    [-2, 1],
+    [0, 1],
+    [],
+    [0, 1]
+  ],
+  "marks": {
+    "4": [0, 1, 3],
+    "9": [0, 1],
+    "16": [1, 2],
+    "22": [1, 3]
+  },
+  "sequences": {
+    "0": ["Anotar o saldo", "Atender até 3", "Somar chegadas"],
+    "6": ["Contar itens", "Só válidos", "Tirar repetições"],
+    "7": ["Contar itens", "Só válidos", "Tirar repetições"],
+    "15": ["Canal Giro", "Portaria", "Marca Veloz"],
+    "18": ["Saldo na fila", "Fila e chegadas", "Atendimentos"]
+  }
+}
