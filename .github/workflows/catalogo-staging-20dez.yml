@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f6c393bb3f7c2ac6e2138053c2e7f5c5a97619d4'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '9fd2d8edd6f7bfc26e58d5bb45b220a97a702d10'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 260457c412d2920faefe497f6df111c411d45214
+          ref: 8ec3d7d88853f3ebe84b8173e2eeaccd36300187
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -56,7 +56,7 @@ jobs:
           const math=dir+'matematica-olimpica/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
-          const comp=['visionario-basico'].map(id=>{
+          const comp=['visionario-intermediario'].map(id=>{
           const [b,n]=id.split('-')
           const m=read(dir+b+'/computacao/bibliotecas/'+n+'.json')
           if(m.library.slug!=='computacao-'+id)throw Error('fonte')
@@ -85,7 +85,7 @@ jobs:
            try{
            const manifest=p.manifest,slug=manifest.library.slug
            const ageBand=slug.split('-')[1]
-           const expected={'computacao-visionario-basico': 8}[slug]
+           const expected={'computacao-visionario-intermediario': 10}[slug]
            if(!expected||manifest.sourceNamespace!=='informach.computacao'||manifest.activities.length!==expected||manifest.activities.some(x=>x.sourceNamespace!=='informach.computacao'||x.content.record.ageBand!==ageBand||x.content.record.learningArea!=='computacao'||x.content.variants.length!==1||x.content.variants.some(v=>v.steps.length!==3)))throw Error('escopo')
            const ownedLibrarySlugs=[slug]
            phase='previa'
@@ -161,8 +161,8 @@ jobs:
            const base='computacao-'+ageBand
            const courses=(await call('/courses?q='+base+'&limit=100&offset=0')).items.filter(x=>x.slug===base&&x.status==='published')
            if(courses.length!==1||track.items[0].id!==courses[0].id||track.items[0].kind!=='course')throw Error('curso')
-           const slugs=['basico', 'simulado-final'].map(level=>base+'-'+level)
-           const counts=[8, 1]
+           const slugs=['basico', 'intermediario', 'simulado-final'].map(level=>base+'-'+level)
+           const counts=[8, 10, 1]
            const unit=track.items[0].unitId??null
            if(track.items.some(x=>x.state!=='live'||(x.unitId??null)!==unit))throw Error('unidades')
            const items=[{kind:'course',id:courses[0].id,challenge:track.items[0].challenge,unit}]
@@ -175,7 +175,7 @@ jobs:
            }
            const match=(t,expected)=>t.items.length===expected.length&&t.items.every((x,i)=>x.id===expected[i].id&&x.kind===expected[i].kind&&x.challenge===expected[i].challenge&&(x.unitId??null)===expected[i].unit&&x.state==='live')
            if(!match(track,items)){
-           if(!match(track,[items[0]]))throw Error('itens anteriores')
+           if(!match(track,[items[0],items[1],items[3]]))throw Error('itens anteriores')
            await call(path,'PATCH',{version:track.version,status:'published',items})
            }
            const live=await call(path)
