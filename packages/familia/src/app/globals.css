@@ -22,6 +22,7 @@
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/faisca-games.css";
+@import "../../../member-shell/src/styles/pratica-financeira.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` de onde os `--pen-*` abaixo
    derivam. ⚠️ Valor Pen NÃO se repete aqui — ele nasce no registro de `packages/ui/src/tokens`
    e a cor escolhida no perfil chega por `data-sz-palette` no <html>. */

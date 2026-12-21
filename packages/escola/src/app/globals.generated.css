@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: dd4eac229d120fed55a84485362fb174c391c122097c055f92445c880cf071a5
+ * Fontes SHA-256: bf416177ed0199135f788ba2172c76f24ced352a944e023c28961494d852d37f
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -17,6 +17,7 @@
 @import "../../../pensa/src/styles/pensa.css";
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/faisca-games.css";
+@import "../../../member-shell/src/styles/pratica-financeira.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca
    `--sz-kids-*` que o tema das aulas lê (`theme-kids.css` importa o `community-kids-theme.css`).
    A cor NÃO se repete aqui: ela nasce no registro de `packages/ui/src/tokens`, e o <html> fixa
