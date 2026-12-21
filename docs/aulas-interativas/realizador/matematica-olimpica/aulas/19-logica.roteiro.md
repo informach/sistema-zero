@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Comece pelo plano: toque na placa e leia a regra.
 
-Se toda peça metálica é pesada e a peça observada é pesada, o que se conclui sobre o material?
+### Agora outro caso
 
-**Apoio.** Imagine um exemplo de objeto pesado feito de outro material.
-
-**Resposta e devolutiva.** Pode ser de outro material. A regra só vai de metálica para pesada, e não no sentido inverso.
-
-### Aplique em outro caso
-
-Se todo item frágil precisa de proteção e um item não precisa de proteção, então ele é frágil?
-
-**Apoio.** Pergunte se um item frágil poderia estar entre os desprotegidos sem contrariar a regra.
-
-**Resposta e devolutiva.** Não. Ser frágil obrigaria a proteção. Sem essa necessidade, a fragilidade contradiria a regra.
+Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.

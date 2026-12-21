@@ -13,68 +13,185 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 53-conjuntos.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>24</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>21</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>27</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Marque em ambas as listas as mesmas três pessoas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "24"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: some e retire a interseção: 13 mais 11 menos 3 é igual a 21.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
+                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 1,
+                  "a": 13,
+                  "b": 11,
+                  "ab": 3,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
+                    "opcoes": ["Dá 24", "Dá menos"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa equipe, 9 pessoas falam inglês, 7 falam espanhol e 4 falam as duas línguas. Quantas falam pelo menos uma das duas?",
+                    "metodos": [
+                      "Somar e tirar quem foi contado duas vezes",
+                      "Somar os dois grupos: 9 + 7 = 16",
+                      "Perguntar no grupo do trabalho"
+                    ],
+                    "pergunta": "O que garante que são 12 pessoas?",
+                    "razoes": [
+                      "Porque 12 é menor que 16.",
+                      "Porque sempre se tira o menor número dos dados.",
+                      "Só inglês 5, as duas 4, só espanhol 3: 5 + 4 + 3 = 12."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "13 conta também os 3 do meio. Só A é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: 13 usam A; tire os 3 que estão no meio."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "11 conta também os 3 do meio. Só B é sem eles."
+                        }
+                      ],
+                      "outro": "Confira: 11 usam B; tire os 3 que estão no meio."
+                    },
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Os 3 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Faltou o meio: os 3 que usam os dois."
+                        }
+                      ],
+                      "outro": "Some as três regiões: 10, 3 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 9 + 7 − 4 = 12. Quem fala as duas conta uma vez só.",
+                      "16 conta duas vezes as 4 pessoas que falam as duas línguas.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede a conta com 9, 7 e 4."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser menor não basta: 11 também é, e a conta 9 + 7 − 4 dá 12, não 11.",
+                      "Sai quem está nos dois grupos, não o menor. Com 9, 7 e 0 nos dois, são 16.",
+                      "Isso! 10 + 3 + 8 = 21. Os 3 do meio contam uma vez só."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "21"
-            },
-            {
-              "id": "c",
-              "label": "27"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o desenho precisa distinguir só A, ambos, só B e nenhum.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "config": {
+                  "mechanic": "aula_con_aros",
+                  "momento": 2,
+                  "a": 15,
+                  "b": 12,
+                  "ab": 5,
+                  "lacunas": [2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num mutirão de documentos, 30 pessoas tiraram RG, 18 tiraram CPF e 10 tiraram os dois. Quantas pessoas foram atendidas?",
+                    "metodos": [
+                      "Contar as senhas distribuídas no dia",
+                      "Somar e tirar uma vez os 10: 30 + 18 − 10",
+                      "Tirar os 10 duas vezes: 30 + 18 − 10 − 10"
+                    ],
+                    "pergunta": "Por que dá para confiar em 38?",
+                    "razoes": [
+                      "Só RG 20, os dois 10, só CPF 8: 20 + 10 + 8 = 38.",
+                      "Porque o total passa do maior grupo, 30.",
+                      "Porque 38 é a soma menos alguma coisa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_aros",
+                  "registro": [
+                    {
+                      "certo": 22,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Os 5 do meio foram contados duas vezes."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "Tirou o meio duas vezes."
+                        }
+                      ],
+                      "outro": "Conte cada região uma vez: só A, o meio e só B."
+                    }
+                  ],
+                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: as senhas não estão nos dados. Os dados são 30, 18 e 10.",
+                      "É a mesma matemática da aula: 30 + 18 − 10 = 38. Quem tirou os dois conta uma vez.",
+                      "Dá 28 e apaga quem tirou os dois documentos: essas 10 pessoas também foram atendidas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                      "Passar de 30 não basta: 48 também passa, e conta 10 pessoas duas vezes.",
+                      "Não serve tirar qualquer coisa: só sai quem foi contado duas vezes, os 10."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "13 + 11 contou três pessoas duas vezes. Subtraia 3."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Doze pessoas fazem uma atividade. Sete fazem A e oito fazem B. Todas fazem ao menos uma. Quantas fazem ambas?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use o total real para achar quanto foi contado em dobro.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Doze pessoas fazem uma atividade. Sete fazem A e oito fazem B. Todas fazem ao menos uma. Quantas fazem ambas?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "4"
-            },
-            {
-              "id": "b",
-              "label": "5"
-            },
-            {
-              "id": "c",
-              "label": "3"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "7 + 8 = 15 contagens para 12 pessoas. A diferença é 3."
+          ]
         }
       }
     }
@@ -111,17 +228,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

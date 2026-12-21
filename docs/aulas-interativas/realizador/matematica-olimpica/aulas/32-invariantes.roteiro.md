@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.
 
-Começando em 7, uma operação soma ou subtrai 4. É possível chegar a 22?
+### Agora outro caso
 
-**Apoio.** Compare os restos por 4 no início e no destino.
-
-**Resposta e devolutiva.** Não, 7 e 22 deixam restos diferentes por 4. O resto fica 3. Já 22 deixa resto 2.
-
-### Aplique em outro caso
-
-Troque dois números vizinhos em uma fila. O que essa operação sempre conserva?
-
-**Apoio.** Separe propriedades da ordem de propriedades do conjunto de valores.
-
-**Resposta e devolutiva.** A soma de todos os números. Trocar posições não muda os valores que entram na soma.
+Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).

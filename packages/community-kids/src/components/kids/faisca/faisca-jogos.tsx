@@ -52,7 +52,9 @@ import {
   Camera,
   ChartBar,
   ChartBarBig,
+  ChartBarStacked,
   ChartColumn,
+  ChartColumnIncreasing,
   ChartNoAxesColumn,
   ChartPie,
   ChartSpline,
@@ -123,6 +125,7 @@ import {
   Star,
   Sticker,
   Table2,
+  Timer,
   TrainFront,
   TramFront,
   TrendingUp,
@@ -356,6 +359,14 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_vis_separadores: SeparatorVertical,
   aula_vis_entre_quadrados: SquareRadical,
   aula_vis_tabela_casos: Table2,
+  aula_rea_caminhos: Route,
+  aula_rea_duracao: Timer,
+  aula_rea_vistas: Box,
+  aula_rea_barras: ChartBarStacked,
+  aula_rea_fios: Ruler,
+  aula_rea_mediana: ChartColumnIncreasing,
+  aula_rea_balanca: Scale,
+  aula_rea_giros: RotateCw,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */

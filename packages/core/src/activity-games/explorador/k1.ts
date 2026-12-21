@@ -489,6 +489,15 @@ export const CON_CICLO_REALCES = ['sobra', 'outro', 'ultimo', 'meio'] as const
  * marcado. 2º: “+1 bloco” pula um bloco na régua (a tela recusa passar da posição) e “Parar aqui”
  * para no último que cabe. 3º: com `lacunas`, o registro “23 = 7 blocos de 3 + ☐” (a sobra);
  * depois, escolher a figura da posição (três botões desenhados).
+ *
+ * Duas opções do Realizador, desligadas por padrão (os outros cursos não mudam):
+ * - `sobraZero` (R12): a posição fecha um bloco e o registro da sobra dá 0 (“24 = 8 blocos de 3 +
+ *   0”). As falas do registro seguem o protótipo: “quanto sobra depois deles?” e “Sobra 0: o 8º
+ *   bloco termina no 24”.
+ * - `mesmo` (R26): o 4º passo, “Mesmo símbolo”. Depois da figura certa, tocar, entre as posições
+ *   `de` e `ate` (depois da perguntada), a única com a mesma figura (`mesmo` na jogada): a
+ *   diferença até a perguntada é um bloco inteiro. A régua vai até `ate`; a fala que pede o passo
+ *   e o porquê de cada posição errada ficam na solução (marcas `etapa-4`, `mesmo` e `mesmo-<p>`).
  */
 const cicloConfig = z
   .strictObject({
@@ -504,6 +513,13 @@ const cicloConfig = z
     marcado: z.boolean(),
     /** O registro da sobra: uma lacuna. */
     lacunas: lacunas.optional(),
+    /** A posição fecha um bloco: a sobra do registro é 0 (Realizador R12). */
+    sobraZero: z.literal(true).optional(),
+    /** O passo “Mesmo símbolo” entre as posições `de` e `ate` (Realizador R26). */
+    mesmo: z
+      .strictObject({ de: xint(11, 99), ate: xint(12, 99) })
+      .readonly()
+      .optional(),
     card: card.optional(),
     ...KIT_CONFIG,
   })
@@ -520,6 +536,8 @@ const cicloPlay = z
     registro: kregistro,
     /** A figura escolhida para a posição. */
     figura: figura.nullable(),
+    /** A posição tocada no passo “Mesmo símbolo” (só com `mesmo` na config). */
+    mesmo: xint(1, 99).nullable().optional(),
     ...KIT_JOGADA,
   })
   .readonly()
@@ -543,6 +561,17 @@ const cicloSolution = z
       )
       .max(2)
       .readonly(),
+    /** O passo “Mesmo símbolo”: a fala que o pede e o porquê de cada posição errada. */
+    mesmo: z
+      .strictObject({
+        pedido: xshortText,
+        porques: z
+          .array(z.strictObject({ posicao: xint(1, 99), text: xshortText }).readonly())
+          .max(5)
+          .readonly(),
+      })
+      .readonly()
+      .optional(),
     explanation: xexplanation,
     card: cardSolution.optional(),
     ...KIT_SOLUCAO,
@@ -551,9 +580,38 @@ const cicloSolution = z
 type CicloConfig = z.infer<typeof cicloConfig>
 type CicloPlay = z.infer<typeof cicloPlay>
 
-/** O fim da régua: o fim do bloco da posição perguntada. */
-export const conCicloRegua = (config: Readonly<{ bloco: readonly unknown[]; posicao: number }>) =>
-  Math.ceil(config.posicao / config.bloco.length) * config.bloco.length
+/** O fim da régua: o fim do bloco da posição perguntada (com `mesmo`, até o fim do passo). */
+export const conCicloRegua = (
+  config: Readonly<{
+    bloco: readonly unknown[]
+    posicao: number
+    mesmo?: Readonly<{ ate: number }>
+  }>,
+) =>
+  Math.max(
+    Math.ceil(config.posicao / config.bloco.length) * config.bloco.length,
+    config.mesmo?.ate ?? 0,
+  )
+/** As posições do passo “Mesmo símbolo” (de `de` a `ate`), ou nenhuma. */
+export const conCicloMesmoPosicoes = (
+  config: Readonly<{ mesmo?: Readonly<{ de: number; ate: number }> }>,
+) =>
+  config.mesmo
+    ? Array.from(
+        { length: config.mesmo.ate - config.mesmo.de + 1 },
+        (_, k) => (config.mesmo?.de ?? 0) + k,
+      )
+    : []
+/** A posição do passo “Mesmo símbolo” com a mesma figura da perguntada (diferença: blocos inteiros). */
+export const conCicloMesmo = (
+  config: Readonly<{
+    bloco: readonly unknown[]
+    posicao: number
+    mesmo?: Readonly<{ de: number; ate: number }>
+  }>,
+): number | null =>
+  conCicloMesmoPosicoes(config).find((p) => (p - config.posicao) % config.bloco.length === 0) ??
+  null
 /** A figura de uma posição (1, 2, 3…). */
 export const conCicloFigura = (
   config: Readonly<{ bloco: readonly SaltosFigura[] }>,
@@ -570,6 +628,21 @@ const cicloBlocoPronto = (config: CicloConfig, play: CicloPlay) => {
 const listaPosicoes = (de: number, ate: number) => {
   const lista = Array.from({ length: Math.max(0, ate - de + 1) }, (_, k) => `o ${de + k}`)
   return lista.length > 1 ? `${lista.slice(0, -1).join(', ')} e ${lista.at(-1)}` : (lista[0] ?? '')
+}
+
+/**
+ * A fala depois dos blocos (sem registro) ou do registro certo: “Sobram 2: o 22 e o 23.”; com
+ * `sobraZero`, “Sobra 0: o 8º bloco termina no 24.”; com `mesmo` e sobra 1, “Sobra 1: só o 25, o
+ * 1º depois do 24.”
+ */
+function cicloSobraFala(config: CicloConfig, blocos: number, comRegistro: boolean) {
+  const pos = config.posicao
+  const fimB = blocos * config.bloco.length
+  const sobra = pos - fimB
+  if (!comRegistro) return `${blocos} blocos chegam ao ${fimB}.`
+  if (config.sobraZero) return `Sobra 0: o ${blocos}º bloco termina no ${pos}.`
+  if (config.mesmo && sobra === 1) return `Sobra 1: só o ${pos}, o 1º depois do ${fimB}.`
+  return `Sobram ${sobra}: ${listaPosicoes(fimB + 1, pos)}.`
 }
 
 const ciclo = defineExplorador(
@@ -589,6 +662,16 @@ const ciclo = defineExplorador(
         return [['posicao'], 'A posição perguntada fica depois da fila.']
       if (config.lacunas && config.lacunas.length !== 1)
         return [['lacunas'], 'O registro do ciclo tem uma lacuna: a sobra.']
+      if (config.sobraZero && (!config.lacunas || config.posicao % k))
+        return [['sobraZero'], 'Com sobra zero, a posição fecha um bloco e há o registro.']
+      if (config.mesmo) {
+        const { de, ate } = config.mesmo
+        if (de <= config.posicao || ate < de || ate - de > 4)
+          return [['mesmo'], 'O passo do mesmo símbolo tem de 1 a 5 posições depois da perguntada.']
+        const iguais = conCicloMesmoPosicoes(config).filter((p) => (p - config.posicao) % k === 0)
+        if (iguais.length !== 1)
+          return [['mesmo'], 'No passo do mesmo símbolo, só uma posição tem a mesma figura.']
+      }
       return null
     },
     solutionIssue(config, solution) {
@@ -606,6 +689,15 @@ const ciclo = defineExplorador(
         )
       )
         return 'Os porquês são das figuras erradas do bloco.'
+      if (Boolean(config.mesmo) !== Boolean(solution.mesmo))
+        return 'O passo do mesmo símbolo precisa estar na config e na solução.'
+      if (solution.mesmo) {
+        const posicoes = conCicloMesmoPosicoes(config)
+        const certa = conCicloMesmo(config)
+        const tocadas = solution.mesmo.porques.map((item) => item.posicao)
+        if (!xunique(tocadas) || tocadas.some((p) => p === certa || !posicoes.includes(p)))
+          return 'Os porquês são das posições erradas do passo do mesmo símbolo.'
+      }
       return registroIssue(config.lacunas, solution.registro, solution.realce, CON_CICLO_REALCES)
     },
     initialPlay: (config) => ({
@@ -615,12 +707,20 @@ const ciclo = defineExplorador(
       parou: false,
       registro: [],
       figura: null,
+      ...(config.mesmo ? { mesmo: null } : {}),
       ...kitJogadaInicial(config),
     }),
     playIssue(config, play) {
       const kit = kitPlayIssue(config, play)
       if (kit) return kit
       const k = config.bloco.length
+      if (play.mesmo != null) {
+        const { de, ate } = config.mesmo ?? { de: 0, ate: -1 }
+        if (!config.mesmo) return 'Esta aula não tem o passo do mesmo símbolo.'
+        if (play.mesmo < de || play.mesmo > ate) return 'Posição fora do passo.'
+        if (play.figura !== conCicloFigura(config, config.posicao))
+          return 'Primeiro o símbolo da posição.'
+      }
       if (config.marcado && play.marcados.length) return 'O bloco já vem marcado.'
       if (play.marcados.some((i) => i >= config.mostra)) return 'Cartão desconhecido.'
       if ((play.blocos || play.parou) && !cicloBlocoPronto(config, play)) return 'Primeiro o bloco.'
@@ -672,20 +772,31 @@ const ciclo = defineExplorador(
         })
         if (registro.tipo === 'falta')
           return xnotYet(
-            `${play.blocos} blocos chegam ao ${fimB}. Complete o registro: quanto sobra até o ${pos}?`,
+            config.sobraZero
+              ? `${play.blocos} blocos chegam ao ${fimB}. Complete o registro: quanto sobra depois deles?`
+              : `${play.blocos} blocos chegam ao ${fimB}. Complete o registro: quanto sobra até o ${pos}?`,
             summary,
             ['etapa-3', 'registro'],
           )
         if (registro.tipo === 'errado') return registro.avaliacao
         if (play.figura === null)
           return xnotYet(
-            solution.registro
-              ? `Sobram ${pos - fimB}: ${listaPosicoes(fimB + 1, pos)}. Qual símbolo fica no ${pos}?`
-              : `${play.blocos} blocos chegam ao ${fimB}. Qual símbolo fica no ${pos}?`,
+            `${cicloSobraFala(config, play.blocos, Boolean(solution.registro))} Qual símbolo fica no ${pos}?`,
             summary,
             ['etapa-3', 'escolha'],
           )
-        if (play.figura === solution.figura) return xok(solution.explanation, summary)
+        if (play.figura === solution.figura) {
+          if (!solution.mesmo) return xok(solution.explanation, summary)
+          if (play.mesmo == null)
+            return xnotYet(solution.mesmo.pedido, summary, ['etapa-4', 'mesmo'])
+          if (play.mesmo === conCicloMesmo(config)) return xok(solution.explanation, summary)
+          const porque = solution.mesmo.porques.find((item) => item.posicao === play.mesmo)
+          return xnotYet(
+            porque?.text ?? `Compare com o ${pos}: a diferença precisa ser um bloco inteiro.`,
+            summary,
+            ['etapa-4', 'mesmo', `mesmo-${play.mesmo}`],
+          )
+        }
         const porque = solution.porques.find((item) => item.figura === play.figura)
         return xnotYet(porque?.text ?? `Conte os blocos até o ${pos}.`, summary, [
           'etapa-3',
@@ -706,6 +817,7 @@ const ciclo = defineExplorador(
       if (novos.length > 0 && cicloBlocoPronto(config, after)) return true
       if (after.parou && !before.parou) return true
       if (after.figura !== null && after.figura !== before.figura) return true
+      if (after.mesmo != null && after.mesmo !== before.mesmo) return true
       return kDigitou(before.registro, after.registro) || kEscolheuPorque(before, after)
     },
   },

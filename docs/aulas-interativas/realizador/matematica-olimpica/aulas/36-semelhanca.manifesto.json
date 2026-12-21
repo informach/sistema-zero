@@ -29,68 +29,175 @@
       "plannedVideo": "Título: Semelhança para argumentar\n\nFala integral e direção visual no roteiro 36-semelhanca.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Cada lado de uma figura semelhante foi ampliado por fator 3. Por que fator a área cresce?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>9</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Imagine uma malha: a ampliação acontece em duas direções.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Cada lado de uma figura semelhante foi ampliado por fator 3. Por que fator a área cresce?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "3"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: razão 2, área do menor 6. A razão das áreas é 2 × 2 = 4: área 24.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
+                "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 1,
+                  "figura": "retangulo",
+                  "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "O lado dobra. Quantas cópias do menor cobrem o maior?",
+                    "opcoes": ["2 cópias", "4 cópias", "8 cópias"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma foto de 10 cm × 15 cm vai ser ampliada com os dois lados multiplicados por 2. Quantas vezes a área aumenta?",
+                    "metodos": [
+                      "Dobrar: a área aumenta 2 vezes",
+                      "Pedir o orçamento na gráfica",
+                      "Usar o fator ao quadrado: 2 × 2"
+                    ],
+                    "pergunta": "Por que a área multiplica por 4?",
+                    "razoes": [
+                      "Porque a foto tem 4 cantos.",
+                      "Os dois lados dobram: 20 × 30 = 600, e 600 ÷ 150 = 4.",
+                      "Porque ampliar sempre multiplica a área por 4."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 24,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "Conte só as cópias dentro do maior."
+                        }
+                      ],
+                      "outro": "O lado é que dobrou. Conte as cópias que cobrem o maior."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 = 6 × 2 usa o fator do lado. São 4 cópias de 6."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "6 + 4 soma. São 4 cópias, cada uma de área 6."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 = 6 × 6. São 4 cópias de 6."
+                        }
+                      ],
+                      "outro": "Cada cópia tem área 6. Junte as 4."
+                    }
+                  ],
+                  "explanation": "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "× 2 vale para cada lado. A área usa os dois lados, e os dois dobram juntos.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto a área cresce.",
+                      "É a mesma matemática da aula: lados × 2, área × 4. 150 cm² viram 600 cm²."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Um triângulo tem 3 cantos e, com os lados × 2, a área também vira × 4.",
+                      "Isso! Área 24: o lado dobrou e a área ficou 4 vezes maior.",
+                      "Depende do fator: com os lados × 3, a área vira × 9, não × 4."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "6"
-            },
-            {
-              "id": "c",
-              "label": "9"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: razão 2 e área 9 → 36. A área multiplica por 4, não por 2.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.",
+                "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
+                "config": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "momento": 2,
+                  "figura": "isosceles",
+                  "plano": ["Ligar os lados", "Área do maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Agora o menor tem área 12. O número de cópias muda?",
+                    "opcoes": ["Continua 4", "Vira 8"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma parede de 12 m² gasta 2 litros de tinta. Outra, com a mesma forma, tem as medidas dobradas. Quantos litros ela gasta?",
+                    "metodos": [
+                      "Área × 4: 48 m², então 8 litros",
+                      "Dobrar a tinta: 4 litros",
+                      "Comprar uma lata a mais por garantia"
+                    ],
+                    "pergunta": "O que garante os 8 litros?",
+                    "razoes": [
+                      "Porque a tinta sempre dobra quando a parede cresce.",
+                      "Porque 12 × 2 = 24 m².",
+                      "A tinta segue a área: 12 × 4 = 48 m², e 48 m² gastam 4 × 2 = 8 litros."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_semelhanca",
+                  "areaMaior": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 = 12 × 2 usa o fator do lado. Veja: 2 cópias cobrem só metade."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 = 12 × 3: três cópias ainda não cobrem o maior."
+                        }
+                      ],
+                      "outro": "O lado dobrou. Quantas cópias de área 12 cobrem o maior?"
+                    }
+                  ],
+                  "explanation": "Área 48: o lado dobrou e cabem 4 cópias de área 12.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: medidas × 2, área × 4. São 48 m² e 8 litros.",
+                      "Dobrar vale para as medidas. A tinta segue a área, que cresce mais que o dobro.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos litros a parede pede."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não há essa regra: com as medidas × 3, a área vira × 9, e a tinta também.",
+                      "24 m² seria dobrar uma medida só. Com as duas dobradas, 12 vira 48.",
+                      "Área 48: o lado dobrou e cabem 4 cópias de área 12."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A área muda por 3 × 3."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas figuras semelhantes têm razão linear 2. A menor tem perímetro 17 e área 12. Qual par descreve a maior?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Perímetro 34 e área 48</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Perímetro 34 e área 24</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Perímetro 68 e área 48</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Aplique um fator ao contorno e o quadrado do fator à superfície.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Duas figuras semelhantes têm razão linear 2. A menor tem perímetro 17 e área 12. Qual par descreve a maior?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Perímetro 34 e área 48"
-            },
-            {
-              "id": "b",
-              "label": "Perímetro 34 e área 24"
-            },
-            {
-              "id": "c",
-              "label": "Perímetro 68 e área 48"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "O perímetro dobra. A área quadruplica."
+          ]
         }
       }
     },
@@ -187,15 +294,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +320,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

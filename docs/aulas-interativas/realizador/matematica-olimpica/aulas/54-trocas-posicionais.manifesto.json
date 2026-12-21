@@ -13,68 +13,189 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 54-trocas-posicionais.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>O número 4.006 tem zero dezenas. Ao reagrupá-lo para calcular 4.006 − 1.756, qual troca pode ser feita primeiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Trocar 1 dezena por 10 unidades</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Trocar 1 centena por 10 dezenas</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Trocar 1 milhar por 10 centenas</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Comece pela maior ordem que tem unidades disponíveis para trocar.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "O número 4.006 tem zero dezenas. Ao reagrupá-lo para calcular 4.006 − 1.756, qual troca pode ser feita primeiro?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Trocar 1 dezena por 10 unidades"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: reagrupe pelas ordens e subtraia. Dá 2250; somando 1756, volta a 4006.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.",
+                "hints": [
+                  "Comece pelas unidades. Se em cima tem menos, troque 1 ficha da ordem de cima."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 1,
+                  "a": 4006,
+                  "b": 1756,
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "4006 − 1756 dá mais ou menos que 2000?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "situacao": {
+                    "contexto": "Você tinha R$ 2.005 na conta e pagou um aluguel de R$ 1.380. Quanto sobrou? Confira antes de anotar.",
+                    "metodos": [
+                      "Tirar o menor do maior em cada ordem",
+                      "Olhar o saldo no aplicativo do banco",
+                      "Trocar quando falta e conferir somando"
+                    ],
+                    "pergunta": "O que garante que sobraram R$ 625?",
+                    "razoes": [
+                      "Porque 625 é menor que 1.380.",
+                      "625 + 1.380 = 2.005: a soma de volta reconstrói o saldo.",
+                      "Porque as trocas sempre diminuem o resultado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 2
+                    },
+                    {
+                      "certo": 4006,
+                      "erros": [
+                        {
+                          "valor": 494,
+                          "fala": "Para conferir, some: 2250 mais 1756."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Dá 1.385: nas dezenas, 0 − 8 virou 8 − 0. Quando falta, é preciso trocar.",
+                      "Faz sentido na vida, mas não responde: a pergunta é fazer e conferir a conta.",
+                      "É a mesma matemática da aula: 2.005 − 1.380 = 625, e 625 + 1.380 volta a 2.005."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Ser menor não prova: 525 também é, e 525 + 1.380 = 1.905, não 2.005.",
+                      "Isso! 4006 − 1756 = 2250, e 2250 + 1756 volta a 4006.",
+                      "A troca não muda o valor: 1 centena vale o mesmo que 10 dezenas."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Trocar 1 centena por 10 dezenas"
-            },
-            {
-              "id": "c",
-              "label": "Trocar 1 milhar por 10 centenas"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 10 unidades formam 1 dezena, 10 dezenas 1 centena e 10 centenas 1 milhar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "hints": [
+                  "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                ],
+                "config": {
+                  "mechanic": "aula_con_trocas",
+                  "momento": 2,
+                  "a": 3005,
+                  "b": 1248,
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "3005 − 1248 vai precisar de troca?",
+                    "opcoes": ["Vai", "Não vai"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma obra recebeu 3.000 tijolos e já usou 1.465. Quantos tijolos restam no canteiro?",
+                    "metodos": [
+                      "Trocar a partir do milhar e conferir somando",
+                      "Calcular no olho, pelo tamanho da pilha",
+                      "Pôr 0 onde não dá para tirar"
+                    ],
+                    "pergunta": "Por que dá para confiar em 1.535?",
+                    "razoes": [
+                      "Porque 1.535 fica perto da metade de 3.000.",
+                      "Porque sempre se tira o menor algarismo do maior.",
+                      "1.535 + 1.465 = 3.000: somar o que saiu reconstrói o total."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_trocas",
+                  "registro": [
+                    {
+                      "certo": 1757,
+                      "erros": [
+                        {
+                          "valor": 2243,
+                          "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
+                        },
+                        {
+                          "valor": 1767,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        },
+                        {
+                          "valor": 1857,
+                          "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
+                        }
+                      ],
+                      "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
+                    },
+                    {
+                      "certo": 3005,
+                      "erros": [
+                        {
+                          "valor": 509,
+                          "fala": "Para conferir, some: 1757 mais 1248."
+                        }
+                      ],
+                      "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
+                    }
+                  ],
+                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 3.000 − 1.465 = 1.535, e 1.535 + 1.465 = 3.000.",
+                      "Faz sentido na vida, mas não responde: a pilha dá uma ideia, não o número exato.",
+                      "Dá 2.000 e esquece as trocas: 0 − 5 não é 0. Troque 1 milhar e desça até as unidades."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Perto não prova: 1.500 também fica, e 1.500 + 1.465 = 2.965, não 3.000.",
+                      "Assim 0 − 5 vira 5 − 0 e o resultado erra. Quando falta, troca-se da ordem de cima.",
+                      "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A primeira troca cria 10 centenas, das quais uma pode ser convertida em dezenas."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Para calcular 3.002 − 1.098, troque um milhar, depois uma centena e depois uma dezena. Quantas unidades ficam disponíveis antes de subtrair?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>2</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Registre a passagem pelas quatro ordens. Já havia 2 unidades antes das trocas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Para calcular 3.002 − 1.098, troque um milhar, depois uma centena e depois uma dezena. Quantas unidades ficam disponíveis antes de subtrair?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "12"
-            },
-            {
-              "id": "b",
-              "label": "10"
-            },
-            {
-              "id": "c",
-              "label": "2"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A última troca acrescenta 10 unidades às 2 que já estavam na unidade."
+          ]
         }
       }
     }
@@ -111,17 +232,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

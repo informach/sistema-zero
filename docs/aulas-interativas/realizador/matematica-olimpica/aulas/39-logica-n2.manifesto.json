@@ -29,68 +29,173 @@
       "plannedVideo": "Título: Lógica para argumentar\n\nFala integral e direção visual no roteiro 39-logica-n2.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se um arquivo foi enviado, aparece uma confirmação. Não apareceu confirmação. O que segue dessa regra?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>O arquivo foi enviado</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>O aplicativo mudou de cor</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>O arquivo não foi enviado</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Pergunte se um envio bem-sucedido poderia ficar sem confirmação pela regra.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se um arquivo foi enviado, aparece uma confirmação. Não apareceu confirmação. O que segue dessa regra?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "O arquivo foi enviado"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo triângulo.",
+                  "O cartão é um triângulo. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "O cartão é triângulo. Dá para saber como ele é por dentro sem virar?",
+                    "opcoes": ["Dá, pela regra", "Só virando"]
+                  },
+                  "situacao": {
+                    "contexto": "Regras do condomínio: toda vaga coberta tem tomada, e toda vaga com tomada aceita carro elétrico. A vaga 12 é coberta. Aceita?",
+                    "metodos": [
+                      "Encadear: coberta → tomada → elétrico",
+                      "Não dá para saber se a vaga tem tomada",
+                      "Perguntar ao síndico"
+                    ],
+                    "pergunta": "O que garante a resposta?",
+                    "razoes": [
+                      "Cada regra vale para todas: a 12 entra na 1ª, e o resultado entra na 2ª.",
+                      "Vagas cobertas costumam ser as melhores.",
+                      "Toda vaga que aceita elétrico é coberta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma dedução da aula, em cadeia: coberta dá tomada, e tomada dá carro elétrico. Aceita.",
+                      "Dá, sim: a 1ª regra garante a tomada em toda vaga coberta. Aí a 2ª regra vale.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que as regras garantem."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "Costume não garante: o que liga coberta a elétrico são as 2 regras, uma após a outra.",
+                      "Isso é a recíproca, que ninguém disse: uma vaga descoberta com tomada também aceita."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "O aplicativo mudou de cor"
-            },
-            {
-              "id": "c",
-              "label": "O arquivo não foi enviado"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Concluir"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "Agora a pista vem ao contrário: o cartão é listrado. A conclusão continua garantida?",
+                    "opcoes": ["Continua", "Não continua"]
+                  },
+                  "situacao": {
+                    "contexto": "O procedimento do estoque manda todo item vencido para a caixa vermelha. Um item está na caixa vermelha. Ele está vencido, com certeza?",
+                    "metodos": [
+                      "Sim: a caixa vermelha é dos vencidos",
+                      "Ver se outro item pode ir para a vermelha",
+                      "Cheirar o produto para ver"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "A maioria dos itens da caixa vermelha está vencida.",
+                      "\"Vencido → vermelha\" e \"vermelha → vencido\" dizem a mesma coisa.",
+                      "O procedimento só diz para onde vão os vencidos: não proíbe outros ali."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Isso troca a hipótese: o procedimento diz vencido → vermelha, e não vermelha → vencido.",
+                      "É a mesma ideia da aula: um item avariado na vermelha não quebra o procedimento. Não é certeza.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que o procedimento garante."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Maioria não é todos: 1 item avariado na vermelha já basta para dizer não.",
+                      "Não dizem: um item avariado na vermelha cumpre a 1ª frase e derruba a 2ª.",
+                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Pela regra dada, o envio exigiria confirmação. Sem confirmação, não houve envio."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se o alarme tocar, a luz acende. A luz está acesa. Pode-se garantir que o alarme tocou?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Não, a luz pode ter outra causa</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sim, é a única possibilidade</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Não, logo o alarme não tocou</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Teste uma causa diferente que também poderia acender a luz.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se o alarme tocar, a luz acende. A luz está acesa. Pode-se garantir que o alarme tocou?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Não, a luz pode ter outra causa"
-            },
-            {
-              "id": "b",
-              "label": "Sim, é a única possibilidade"
-            },
-            {
-              "id": "c",
-              "label": "Não, logo o alarme não tocou"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A regra dá uma condição suficiente para acender a luz, não uma condição necessária."
+          ]
         }
       }
     },
@@ -187,15 +292,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -212,5 +317,6 @@
         "blockIds": ["video-39-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -13,68 +13,240 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 66-espaco-volumes.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma pirâmide tem base de área 90 e altura 2. Qual é o volume?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>180</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>92</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>60</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare com o prisma de mesma base e altura.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma pirâmide tem base de área 90 e altura 2. Qual é o volume?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "180"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pirâmide tem base 90 e altura 2. V = 90 × 2 ÷ 3 = 60.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o prisma de base 90 e altura 2, uma camada por vez.",
+                "hints": [
+                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 1,
+                  "largura": 10,
+                  "profundidade": 9,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
+                  },
+                  "situacao": {
+                    "contexto": "Na cozinha, um copo de medida cônico e um cilíndrico têm a mesma boca e a mesma altura. O cilíndrico leva 300 ml. E o cônico?",
+                    "metodos": [
+                      "Tirar a metade: o cone é mais fino",
+                      "Dividir o volume do cilindro por 3",
+                      "Encher no olho e ver se transborda"
+                    ],
+                    "pergunta": "O que garante os 100 ml?",
+                    "razoes": [
+                      "Porque todo copo cônico leva 100 ml.",
+                      "Porque o cone tem a mesma boca do cilindro.",
+                      "Mesma base e mesma altura: o cone é um terço do cilindro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 180,
+                      "erros": [
+                        {
+                          "valor": 92,
+                          "fala": "90 + 2 soma. São 2 camadas de 90: 90 × 2."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "90 é uma camada só. O prisma tem 2 camadas."
+                        }
+                      ],
+                      "outro": "Conte: são 2 camadas de 90 cubinhos."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é a área da base, e também a metade do prisma. A pirâmide enche um terço."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é um terço da base. A pirâmide é um terço do prisma todo."
+                        }
+                      ],
+                      "outro": "Três pirâmides fazem 180. Divida 180 em 3 partes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 90,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 30,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "Isso! O prisma tem 180, e a pirâmide enche um terço: 60.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Metade daria 150 ml. Com mesma base e altura, 3 cones enchem o cilindro: é um terço.",
+                      "É a mesma matemática da aula: mesma base e mesma altura, um terço. 300 ÷ 3 = 100 ml.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos ml, antes de encher."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não há esse padrão: junto de um cilindro de 600 ml, o cone igual levaria 200 ml.",
+                      "Só a boca não basta: com metade da altura, o cone levaria 50 ml, não 100.",
+                      "Isso! O prisma tem 180, e a pirâmide enche um terço: 60."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "92"
-            },
-            {
-              "id": "c",
-              "label": "60"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: identifique a base e a altura perpendicular. V = Ab × h ÷ 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
+                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 2,
+                  "largura": 8,
+                  "profundidade": 6,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["O prisma", "Encher", "O volume"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "Base menor (48), mesma altura. O volume passa de 60?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa obra, um monte de areia tem forma de pirâmide, com base quadrada de 3 m por 3 m e 2 m de altura. Quantos m³ de areia há?",
+                    "metodos": [
+                      "Base vezes altura, dividido por 3",
+                      "Base vezes altura: 9 × 2 = 18 m³",
+                      "Pedir um caminhão e ver se dá"
+                    ],
+                    "pergunta": "Por que dividir por 3 serve aqui?",
+                    "razoes": [
+                      "Porque volume em m³ sempre se divide por 3.",
+                      "A pirâmide é um terço da caixa de mesma base e altura: 18 ÷ 3 = 6.",
+                      "Porque a altura, 2 m, é menor que 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 é o prisma inteiro."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é a área da base."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Um terço de 96, e não de 48."
+                        }
+                      ],
+                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 96,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: base 3 × 3 = 9 m², e 9 × 2 ÷ 3 = 6 m³.",
+                      "18 m³ é uma caixa com essa base e altura. A pirâmide é um terço dela.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos m³ há no monte."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não: uma caixa de 3 × 3 × 2 tem 18 m³, sem dividir. O ÷ 3 é da pirâmide.",
+                      "A pirâmide tem 32: um terço do prisma de 96.",
+                      "A altura não decide: com 6 m, ainda seria um terço da caixa, 54 ÷ 3 = 18 m³."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Volume = 90 × 2 ÷ 3 = 60."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um cilindro tem raio 2, altura 5 e base circular. Qual expressão dá seu volume?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>20π</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10π</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>40π</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Primeiro calcule a área do círculo e depois multiplique pela altura.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um cilindro tem raio 2, altura 5 e base circular. Qual expressão dá seu volume?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "20π"
-            },
-            {
-              "id": "b",
-              "label": "10π"
-            },
-            {
-              "id": "c",
-              "label": "40π"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Área da base = π × 2² = 4π. Cinco camadas dão 20π."
+          ]
         }
       }
     }
@@ -111,17 +283,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

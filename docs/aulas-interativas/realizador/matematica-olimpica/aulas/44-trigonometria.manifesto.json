@@ -29,68 +29,199 @@
       "plannedVideo": "Título: Medir sem alcançar\n\nFala integral e direção visual no roteiro 44-trigonometria.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um triângulo tem dois lados de 10 e 6, com ângulo de 30 graus entre eles. Qual sua área?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>30</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>60</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use metade do produto dos lados e o seno do ângulo entre eles.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um triângulo tem dois lados de 10 e 6, com ângulo de 30 graus entre eles. Qual sua área?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "30"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: catetos 15 e 20, hipotenusa 25. Seno = oposto/hipotenusa = 3/5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Catetos 15 e 20. Qual é o seno de θ, o ângulo oposto ao 15? Primeiro, a hipotenusa.",
+                "hints": ["Ache o ângulo θ primeiro: o oposto fica de frente para ele."],
+                "config": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "momento": 1,
+                  "oposto": 15,
+                  "adjacente": 20,
+                  "plano": ["A hipotenusa", "Oposto e hipotenusa", "Simplificar"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Catetos 15 e 20. A hipotenusa vai passar de 30?",
+                    "opcoes": ["Passa de 30", "Fica abaixo de 30"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma rampa de 13 m sobe 5 m de altura e avança 12 m no chão. Qual é o seno do ângulo entre a rampa e o chão?",
+                    "metodos": [
+                      "Altura (oposta ao ângulo) ÷ rampa",
+                      "Usar o avanço no chão: 12/13",
+                      "Ver se a rampa parece íngreme"
+                    ],
+                    "pergunta": "Por que o seno é 5/13?",
+                    "razoes": [
+                      "5 é o menor lado.",
+                      "A altura de 5 m fica de frente para o ângulo do chão, e 13 é a hipotenusa.",
+                      "Seno é sempre o lado em pé sobre o deitado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "15 + 20 soma os lados: 35 × 35 = 1225, não 625."
+                        }
+                      ]
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "Em cima fica o oposto: é o 15 que você divide."
+                        }
+                      ],
+                      "outro": "Que número divide 15 e 25 ao mesmo tempo? Divida o 15 por ele."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 = 20 ÷ 5 viria do adjacente. Embaixo fica a hipotenusa 25."
+                        }
+                      ],
+                      "outro": "Divida o 25 pelo mesmo número que dividiu o 15."
+                    }
+                  ],
+                  "explanation": "Isso! sen θ = 15/25 = 3/5.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: o oposto é a altura, 5; a hipotenusa é a rampa, 13. Seno = 5/13.",
+                      "Os 12 m no chão encostam no ângulo: são o adjacente. O oposto é a altura, 5 m.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede a razão entre os lados."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "O tamanho não decide: para o ângulo do alto, o oposto é o 12, e o seno é 12/13.",
+                      "Isso! sen θ = 15/25 = 3/5.",
+                      "Em pé sobre deitado dá 5/12, que é a tangente. O seno divide pela hipotenusa, 13."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "15"
-            },
-            {
-              "id": "c",
-              "label": "60"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: lados 6 e 12 com 30°. Área = 6 × 12 × 1/2 ÷ 2 = 18.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Lados 8 e 8 com 30° entre eles. Qual é a área? Comece pela altura.",
+                "hints": [
+                  "No triângulo pequeno, a altura fica de frente para o 30°, e a hipotenusa é 8."
+                ],
+                "config": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "momento": 2,
+                  "lado": 8,
+                  "plano": ["A altura", "A área"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Lados 8 e 8 com 30° entre eles. A altura vai ser a metade do lado?",
+                    "opcoes": ["É a metade", "É o lado todo"]
+                  },
+                  "situacao": {
+                    "contexto": "Um terreno triangular tem dois lados de 20 m e 30 m, com ângulo de 30° entre eles. Qual é a área do terreno?",
+                    "metodos": [
+                      "Fazer 20 × 30 ÷ 2 = 300 m²",
+                      "Comparar com o terreno do vizinho",
+                      "Altura com sen 30°, depois base × altura ÷ 2"
+                    ],
+                    "pergunta": "O que garante os 150 m²?",
+                    "razoes": [
+                      "A altura é 30 × sen 30° = 15, e a área é base × altura ÷ 2.",
+                      "Área de triângulo é sempre lado × lado ÷ 2.",
+                      "A calculadora dá sen 30 ≈ −0,99: é só usar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_trigonometria",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é o lado inclinado: a hipotenusa do triângulo pequeno. A altura fica de frente para o 30°."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Perto de 6,9 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Perto de 6,9 é o pedaço deitado, encostado no 30°: o adjacente. A altura é o oposto."
+                        }
+                      ],
+                      "outro": "No triângulo pequeno: sen 30° = altura ÷ 8."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "8 × 4 = 32 é o retângulo. O triângulo é metade dele."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "8 × 8 usa o lado inclinado como altura. A altura é a medida em pé: 4."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "8 + 4 soma. A área do triângulo é base × altura ÷ 2."
+                        }
+                      ],
+                      "outro": "Área do triângulo: base × altura ÷ 2, com base 8 e altura 4."
+                    }
+                  ],
+                  "explanation": "Área 16: a altura é 8 · sen 30° = 4, e 8 × 4 ÷ 2 = 16.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Isso vale com ângulo reto. Com 30°, a altura é só 30 × sen 30°, bem menos que 30.",
+                      "Faz sentido na vida, mas não responde: a área sai dos lados e do ângulo.",
+                      "É a mesma matemática da aula: altura 30 × 1/2 = 15 m; área 20 × 15 ÷ 2 = 150 m²."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Área 16: a altura é 8 · sen 30° = 4, e 8 × 4 ÷ 2 = 16.",
+                      "Só com ângulo reto entre os lados. Com 30°, 300 m² passa do real.",
+                      "Esse é o 30 em radianos, não em graus. Em graus, sen 30° = 1/2."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "10 × 6 × sen(30°)/2 = 15."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Em um triângulo retângulo, o cateto oposto ao ângulo mede 3 e a hipotenusa mede 5. Qual é o seno?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4/5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>5/3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3/5</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Identifique a razão entre oposto e hipotenusa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Em um triângulo retângulo, o cateto oposto ao ângulo mede 3 e a hipotenusa mede 5. Qual é o seno?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "4/5"
-            },
-            {
-              "id": "b",
-              "label": "5/3"
-            },
-            {
-              "id": "c",
-              "label": "3/5"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Seno é cateto oposto dividido pela hipotenusa."
+          ]
         }
       }
     },
@@ -187,15 +318,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar relacionar ângulos e medidas, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +344,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

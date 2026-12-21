@@ -24,14 +24,20 @@ export const corQ1 = (ligado: boolean) => (ligado ? COR.tinta : Q1_CINZA)
  */
 export const acertouQ1 = (
   marks: ReadonlySet<string>,
-  play: Readonly<{ revisaoLinha?: number | null; fronteiraCaso?: number | null }>,
+  play: Readonly<{
+    revisaoLinha?: number | null
+    fronteiraCaso?: number | null
+    situacaoMetodo?: number | null
+  }>,
   passou: boolean,
 ) =>
   passou ||
   marks.has('revisao') ||
   play.revisaoLinha != null ||
   marks.has('fronteira') ||
-  play.fronteiraCaso != null
+  play.fronteiraCaso != null ||
+  marks.has('situacao') ||
+  play.situacaoMetodo != null
 
 /**
  * A primeira lacuna que ainda não está confirmada (vazia, ou com o número que o servidor marcou

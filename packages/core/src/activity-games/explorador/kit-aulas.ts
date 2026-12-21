@@ -38,6 +38,13 @@ import {
  *   fronteira ou o contraexemplo), a fala de cada caso, a condição certa e a fala de cada condição
  *   (a da certa é a festa). A jogada traz o caso tocado (`fronteiraCaso`) e a condição escolhida
  *   (`fronteiraCondicao`).
+ * - O passo do Realizador, também desligado por padrão: `situacao`, levar a ideia para uma situação
+ *   nova do dia a dia adulto (no lugar do `porque`, da `revisao` e da `fronteira`). A config traz a
+ *   situação (`contexto`), os 3 caminhos possíveis, a pergunta da razão e as 3 razões; a solução
+ *   privada traz o caminho que usa a mesma matemática da aula, a fala de cada caminho (a dos outros
+ *   separa “parece com a vida” de “é a mesma matemática”), a razão certa e a fala de cada razão (a
+ *   da certa é a festa). A jogada traz o caminho tocado (`situacaoMetodo`) e a razão escolhida
+ *   (`situacaoRazao`).
  *
  * `kAvalia` embrulha a conferência do brinquedo: pede a previsão antes de tudo; com o brinquedo
  * certo, pede o porquê (marca `porque`, mais `previsao-certa` ou `previsao-diferente`); o porquê
@@ -49,7 +56,10 @@ import {
  * do brinquedo certo pede o caso (marca `fronteira`); um caso que não testa devolve a fala dele
  * (`fronteira-caso-<i>`); o caso certo devolve a fala dele e pede a condição
  * (`fronteira-condicao`); a condição errada devolve o porquê dela (`fronteira-condicao-<i>`); a
- * certa passa. A comparação da previsão vai junto, como na revisão.
+ * certa passa. A comparação da previsão vai junto, como na revisão. Com `situacao`, do mesmo
+ * jeito: pede o caminho (marca `situacao`); um caminho que não usa a mesma matemática devolve a fala
+ * dele (`situacao-metodo-<i>`); o certo devolve a fala dele e pede a razão (`situacao-razao`); a
+ * razão errada devolve o porquê dela (`situacao-razao-<i>`); a certa passa.
  */
 
 /** O plano curto (2 a 4 passos de até 30 letras). */
@@ -120,6 +130,36 @@ export const kfronteiraSolucao = z
     falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
   })
   .readonly()
+/**
+ * A situação nova do Realizador (pública): um caso do dia a dia adulto, 3 caminhos possíveis (um
+ * usa a mesma matemática da aula) e as 3 razões para a escolha. `pedido` é a fala que abre a
+ * situação.
+ */
+export const ksituacao = z
+  .strictObject({
+    contexto: z.string().trim().min(1).max(140),
+    pedido: z.string().trim().min(1).max(160).optional(),
+    metodos: z.array(z.string().trim().min(1).max(60)).length(3).refine(xunique).readonly(),
+    pergunta: z.string().trim().min(1).max(140),
+    razoes: z.array(z.string().trim().min(1).max(140)).length(3).refine(xunique).readonly(),
+  })
+  .readonly()
+/**
+ * Na solução (privada): o caminho que usa a mesma matemática, a fala de cada caminho, a razão certa
+ * e a fala de cada razão (a da certa é a comemoração).
+ */
+export const ksituacaoSolucao = z
+  .strictObject({
+    metodo: xint(0, 2),
+    falasMetodos: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+    certa: xint(0, 2),
+    falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+  })
+  .readonly()
+/** A fala que abre a situação quando a config não traz `pedido`. */
+export const K_SITUACAO_PEDIDO =
+  'Agora uma situação do dia a dia: toque no caminho que usa a mesma matemática da aula.'
+
 /** A fala que abre a fronteira quando a config não traz `pedido`. */
 export const K_FRONTEIRA_PEDIDO =
   'Isso vale sempre? Toque no caso que testa a afirmação de verdade.'
@@ -135,6 +175,7 @@ export const KIT_CONFIG = {
   porque: xporque.optional(),
   revisao: krevisao.optional(),
   fronteira: kfronteira.optional(),
+  situacao: ksituacao.optional(),
 } as const
 /** Os campos do kit na solução. */
 export const KIT_SOLUCAO = {
@@ -142,6 +183,7 @@ export const KIT_SOLUCAO = {
   porque: xporqueSolucao.optional(),
   revisao: krevisaoSolucao.optional(),
   fronteira: kfronteiraSolucao.optional(),
+  situacao: ksituacaoSolucao.optional(),
 } as const
 /** Os campos do kit na jogada. */
 export const KIT_JOGADA = {
@@ -151,6 +193,8 @@ export const KIT_JOGADA = {
   revisaoCorrecao: xint(0, 2).nullable().optional(),
   fronteiraCaso: xint(0, 2).nullable().optional(),
   fronteiraCondicao: xint(0, 2).nullable().optional(),
+  situacaoMetodo: xint(0, 2).nullable().optional(),
+  situacaoRazao: xint(0, 2).nullable().optional(),
 } as const
 
 export type KitConfig = Readonly<{
@@ -160,12 +204,14 @@ export type KitConfig = Readonly<{
   porque?: z.infer<typeof xporque>
   revisao?: z.infer<typeof krevisao>
   fronteira?: z.infer<typeof kfronteira>
+  situacao?: z.infer<typeof ksituacao>
 }>
 export type KitSolucao = Readonly<{
   previsao?: number
   porque?: z.infer<typeof xporqueSolucao>
   revisao?: z.infer<typeof krevisaoSolucao>
   fronteira?: z.infer<typeof kfronteiraSolucao>
+  situacao?: z.infer<typeof ksituacaoSolucao>
 }>
 export type KitJogada = Readonly<{
   previsao?: number | null
@@ -174,6 +220,8 @@ export type KitJogada = Readonly<{
   revisaoCorrecao?: number | null
   fronteiraCaso?: number | null
   fronteiraCondicao?: number | null
+  situacaoMetodo?: number | null
+  situacaoRazao?: number | null
 }>
 
 /** A jogada inicial do kit (espalhe na `initialPlay` da mecânica). */
@@ -182,6 +230,7 @@ export const kitJogadaInicial = (config: KitConfig): KitJogada => ({
   ...(config.porque ? { porque: null } : {}),
   ...(config.revisao ? { revisaoLinha: null, revisaoCorrecao: null } : {}),
   ...(config.fronteira ? { fronteiraCaso: null, fronteiraCondicao: null } : {}),
+  ...(config.situacao ? { situacaoMetodo: null, situacaoRazao: null } : {}),
 })
 
 /** Erros editoriais do kit, entre a config e a solução (use no `solutionIssue`). */
@@ -193,8 +242,8 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
   if (config.previsao && solution.previsao !== undefined) {
     if (solution.previsao >= config.previsao.opcoes.length)
       return 'A previsão certa é uma das opções.'
-    if (!config.porque && !config.revisao && !config.fronteira)
-      return 'Quem prevê também explica: a previsão vem com o porquê, a revisão ou a fronteira.'
+    if (!config.porque && !config.revisao && !config.fronteira && !config.situacao)
+      return 'Quem prevê também explica: a previsão vem com o porquê, a revisão, a fronteira ou a situação.'
   }
   if (Boolean(config.revisao) !== Boolean(solution.revisao))
     return 'A revisão precisa estar na config e na solução.'
@@ -211,6 +260,10 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
     return 'A fronteira precisa estar na config e na solução.'
   if (config.fronteira && (config.porque || config.revisao))
     return 'Uma aula tem o porquê, a revisão ou a fronteira, só um deles.'
+  if (Boolean(config.situacao) !== Boolean(solution.situacao))
+    return 'A situação precisa estar na config e na solução.'
+  if (config.situacao && (config.porque || config.revisao || config.fronteira))
+    return 'Uma aula tem o porquê, a revisão, a fronteira ou a situação, só um deles.'
   return null
 }
 
@@ -230,6 +283,8 @@ export function kitPlayIssue(config: KitConfig, play: KitJogada): string | null 
     return 'Linha fora da revisão.'
   if (!config.fronteira && (play.fronteiraCaso != null || play.fronteiraCondicao != null))
     return 'Esta aula não tem fronteira.'
+  if (!config.situacao && (play.situacaoMetodo != null || play.situacaoRazao != null))
+    return 'Esta aula não tem situação.'
   return null
 }
 
@@ -243,6 +298,11 @@ export const kEscolheuFronteira = (before: KitJogada, after: KitJogada) =>
   (after.fronteiraCaso != null && after.fronteiraCaso !== before.fronteiraCaso) ||
   (after.fronteiraCondicao != null && after.fronteiraCondicao !== before.fronteiraCondicao)
 
+/** A pessoa acabou de tocar num caminho ou numa razão da situação: decide na hora. */
+export const kEscolheuSituacao = (before: KitJogada, after: KitJogada) =>
+  (after.situacaoMetodo != null && after.situacaoMetodo !== before.situacaoMetodo) ||
+  (after.situacaoRazao != null && after.situacaoRazao !== before.situacaoRazao)
+
 /**
  * A criança acabou de tocar num cartão do “Por quê?” (ou numa linha ou correção da revisão, ou num
  * caso ou condição da fronteira): decide na hora. Sem revisão nem fronteira na jogada, é só o
@@ -251,7 +311,8 @@ export const kEscolheuFronteira = (before: KitJogada, after: KitJogada) =>
 export const kEscolheuPorque = (before: KitJogada, after: KitJogada) =>
   (after.porque != null && after.porque !== before.porque) ||
   kEscolheuRevisao(before, after) ||
-  kEscolheuFronteira(before, after)
+  kEscolheuFronteira(before, after) ||
+  kEscolheuSituacao(before, after)
 
 /** A marca que compara a previsão com o que aconteceu (para o “Por quê?”). */
 export function kMarcaPrevisao(
@@ -278,6 +339,7 @@ export function kAvalia(
   if (jogo.result !== 'passed') return jogo
   if (config.revisao && solution.revisao) return kAvaliaRevisao(config, solution, play, jogo)
   if (config.fronteira && solution.fronteira) return kAvaliaFronteira(config, solution, play, jogo)
+  if (config.situacao && solution.situacao) return kAvaliaSituacao(config, solution, play, jogo)
   if (!config.porque) return jogo
   const avaliado = xporqueAvalia(config, solution, play.porque, jogo)
   if (avaliado.result === 'passed') return avaliado
@@ -364,6 +426,47 @@ function kAvaliaFronteira(
     resposta.falas[condicao] ?? 'Essa condição não basta.',
     `Condição ${condicao + 1}.`,
     comMarca(['fronteira', 'fronteira-condicao', `fronteira-condicao-${condicao}`]),
+  )
+}
+
+/** A situação nova, depois do brinquedo certo (veja `kAvalia`). */
+function kAvaliaSituacao(
+  config: KitConfig,
+  solution: KitSolucao,
+  play: KitJogada,
+  jogo: FaiscaGameEvaluation,
+): FaiscaGameEvaluation {
+  const situacao = config.situacao
+  const resposta = solution.situacao
+  if (!situacao || !resposta) return jogo
+  const marca = kMarcaPrevisao(config, solution, play)
+  const comMarca = (marks: string[]) => (marca ? [...marks, marca] : marks)
+  const metodo = play.situacaoMetodo
+  if (metodo == null)
+    return xnotYet(
+      situacao.pedido ?? K_SITUACAO_PEDIDO,
+      'Acertou o brinquedo; falta a situação nova.',
+      comMarca(['situacao']),
+    )
+  if (metodo !== resposta.metodo)
+    return xnotYet(
+      resposta.falasMetodos[metodo] ?? 'Este caminho não usa a mesma matemática.',
+      `Caminho ${metodo + 1}.`,
+      comMarca(['situacao', `situacao-metodo-${metodo}`]),
+    )
+  const razao = play.situacaoRazao
+  if (razao == null)
+    return xnotYet(
+      resposta.falasMetodos[metodo] ?? situacao.pergunta,
+      `Achou o caminho ${metodo + 1}; falta a razão.`,
+      comMarca(['situacao', 'situacao-razao']),
+    )
+  if (razao === resposta.certa)
+    return xok(resposta.falas[razao] ?? jogo.feedback, `Razão ${razao + 1}.`)
+  return xnotYet(
+    resposta.falas[razao] ?? 'Essa razão não explica a escolha.',
+    `Razão ${razao + 1}.`,
+    comMarca(['situacao', 'situacao-razao', `situacao-razao-${razao}`]),
   )
 }
 

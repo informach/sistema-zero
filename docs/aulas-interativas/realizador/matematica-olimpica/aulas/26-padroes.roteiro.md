@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Estrela, círculo, quadrado... O 25 tem estrela? Primeiro toque no bloco que se repete.
 
-Uma figura da etapa n tem n linhas de n pontos. Qual expressão conta os pontos?
+### Agora outro caso
 
-**Apoio.** Compare as primeiras malhas e observe que os dois lados crescem juntos.
-
-**Resposta e devolutiva.** n². Cada uma das n linhas tem n pontos. O produto é n².
-
-### Aplique em outro caso
-
-Uma fileira de n mesas usa duas cadeiras em cada mesa e mais uma em cada ponta. Qual é a regra?
-
-**Apoio.** Separe a parte que varia com n da parte fixa das pontas.
-
-**Resposta e devolutiva.** 2n + 2. São 2n cadeiras ao longo das mesas e mais duas nas pontas.
+Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.

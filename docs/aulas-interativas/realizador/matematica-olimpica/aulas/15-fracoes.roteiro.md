@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.
 
-Utilize metade de um lote de 36 peças e depois um terço do restante. Quantas sobram?
+### Agora outro caso
 
-**Apoio.** Marque duas referências: o lote inicial e a metade que restou.
-
-**Resposta e devolutiva.** 12. Sobram 18 após a metade. Retirar um terço dessas 18, isto é, 6, deixa 12.
-
-### Aplique em outro caso
-
-Metade de 20 folhas e um terço de 30 foram usados. Qual foi a quantidade total usada?
-
-**Apoio.** Calcule cada fração em relação ao seu próprio inteiro.
-
-**Resposta e devolutiva.** 20. Metade de 20 é 10 e um terço de 30 também é 10.
+Agora são 24 peças. Use a metade, depois um terço do que restou.

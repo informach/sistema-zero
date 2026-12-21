@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.
 
-Uma grade de 26 por 15 é dividida em (20 + 6) por (10 + 5). Qual é a soma das quatro áreas?
+### Agora outro caso
 
-**Apoio.** Associe cada parte de um lado a cada parte do outro.
-
-**Resposta e devolutiva.** 390. 200 + 100 + 60 + 30 = 390.
-
-### Aplique em outro caso
-
-Use 19 × 12 como (20 − 1) × 12. Qual ajuste é necessário após 20 × 12?
-
-**Apoio.** Veja uma faixa inteira de largura 1 que sai da grade.
-
-**Resposta e devolutiva.** Subtrair 12. Retirar uma coluna de 12 células de 240 deixa 228.
+Agora 34 por 12, sem nenhuma área pronta. Corte os lados.

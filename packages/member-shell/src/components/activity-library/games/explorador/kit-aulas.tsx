@@ -132,6 +132,7 @@ type KitConfigTela = Readonly<{
   porque?: Readonly<{ pergunta: string; itens: readonly string[] }>
   revisao?: RevisaoTela
   fronteira?: FronteiraTela
+  situacao?: SituacaoTela
 }>
 type KitJogadaTela = Readonly<{
   previsao?: number | null
@@ -140,6 +141,16 @@ type KitJogadaTela = Readonly<{
   revisaoCorrecao?: number | null
   fronteiraCaso?: number | null
   fronteiraCondicao?: number | null
+  situacaoMetodo?: number | null
+  situacaoRazao?: number | null
+}>
+/** A situação nova do Realizador, como a config pública traz. */
+export type SituacaoTela = Readonly<{
+  contexto: string
+  pedido?: string
+  metodos: readonly string[]
+  pergunta: string
+  razoes: readonly string[]
 }>
 /** A fronteira do Visionário, como a config pública traz. */
 export type FronteiraTela = Readonly<{
@@ -168,7 +179,9 @@ export type RevisaoTela = Readonly<{
  * escolhe a correção (`onDecide` com `revisaoLinha` / `revisaoCorrecao`). No Visionário, a
  * fronteira abre do mesmo jeito (`fronteira` nas marcas): a pessoa toca o caso que testa a
  * afirmação e depois a condição que a deixa verdadeira (`onDecide` com `fronteiraCaso` /
- * `fronteiraCondicao`). O brinquedo vai em `children`, nas coordenadas do quadro.
+ * `fronteiraCondicao`). No Realizador, a situação nova abre do mesmo jeito (`situacao` nas marcas):
+ * a pessoa toca o caminho que usa a mesma matemática e depois a razão (`onDecide` com
+ * `situacaoMetodo` / `situacaoRazao`). O brinquedo vai em `children`, nas coordenadas do quadro.
  */
 export function QuadroAula<P extends KitJogadaTela>({
   config,
@@ -202,6 +215,9 @@ export function QuadroAula<P extends KitJogadaTela>({
   const fronteira = config.fronteira
   const fronteiraAberta =
     Boolean(fronteira) && !prevendo && (marks.has('fronteira') || play.fronteiraCaso != null)
+  const situacao = config.situacao
+  const situacaoAberta =
+    Boolean(situacao) && !prevendo && (marks.has('situacao') || play.situacaoMetodo != null)
   return (
     <div style={varsTema(tema)}>
       <Quadro largura={AULA_LARGURA} altura={AULA_ALTURA} fundo={tema.board} borda={false}>
@@ -261,6 +277,19 @@ export function QuadroAula<P extends KitJogadaTela>({
             tema={tema}
             onCaso={(indice) => decide({ ...play, fronteiraCaso: indice, fronteiraCondicao: null })}
             onCondicao={(indice) => decide({ ...play, fronteiraCondicao: indice })}
+          />
+        ) : null}
+        {situacaoAberta && situacao ? (
+          <SituacaoAula
+            situacao={situacao}
+            metodo={play.situacaoMetodo ?? null}
+            razao={play.situacaoRazao ?? null}
+            marks={marks}
+            passou={disabled}
+            prevista={prevista}
+            tema={tema}
+            onMetodo={(indice) => decide({ ...play, situacaoMetodo: indice, situacaoRazao: null })}
+            onRazao={(indice) => decide({ ...play, situacaoRazao: indice })}
           />
         ) : null}
       </Quadro>
@@ -928,6 +957,227 @@ export function FronteiraAula({
             >
               <strong style={{ ...BALOO, fontSize: 26, lineHeight: 1.2, color: '#5b3d00' }}>
                 Toque no caso que testa a afirmação de verdade.
+              </strong>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+/**
+ * A situação nova do Realizador: à esquerda, o caso do dia a dia (“Situação nova”) e os 3
+ * caminhos possíveis; à direita, a comparação com a previsão e, depois de achar o caminho que usa
+ * a mesma matemática, a pergunta e as 3 razões. Um caminho que não serve (`situacao-metodo-<i>`)
+ * treme; o certo, achado (`situacao-razao` ou passou), ganha o selo “mesma ideia”; a razão errada
+ * (`situacao-razao-<i>`) treme e fica vermelha; a certa, depois de passar, verde.
+ */
+export function SituacaoAula({
+  situacao,
+  metodo,
+  razao,
+  marks,
+  passou,
+  prevista,
+  tema,
+  onMetodo,
+  onRazao,
+}: Readonly<{
+  situacao: SituacaoTela
+  metodo: number | null
+  razao: number | null
+  marks: ReadonlySet<string>
+  passou: boolean
+  prevista: string | undefined
+  tema: TemaAula
+  onMetodo: (indice: number) => void
+  onRazao: (indice: number) => void
+}>) {
+  const comparacao = comparaPrevisao(prevista, marks)
+  const razoando = metodo != null && (passou || marks.has('situacao-razao'))
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center"
+      style={{ background: '#ffffff', zIndex: 50 }}
+    >
+      <section
+        aria-label="Situação nova"
+        className="fg-pop flex"
+        style={{ width: 1100, gap: 20, alignItems: 'stretch' }}
+      >
+        <div
+          className="flex flex-col"
+          style={{
+            flex: '1 1 0',
+            minWidth: 0,
+            padding: '20px 24px 24px',
+            gap: 12,
+            borderRadius: 32,
+            background: '#ffffff',
+            boxShadow: `0 0 0 3px ${tema.edge}, 0 10px 0 3px ${tema.edge}`,
+          }}
+        >
+          <span
+            className="flex flex-none items-center self-start"
+            style={{
+              ...BALOO,
+              height: 34,
+              padding: '0 16px',
+              borderRadius: 999,
+              background: tema.main,
+              color: '#fff',
+              fontSize: 19,
+            }}
+          >
+            Situação nova
+          </span>
+          <div
+            className="flex flex-col"
+            style={{ padding: '12px 16px', gap: 4, borderRadius: 18, background: tema.light }}
+          >
+            <span style={{ ...NUNITO, fontSize: 14, fontWeight: 800, color: tema.deep }}>
+              NO DIA A DIA
+            </span>
+            <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: COR.tinta }}>
+              {situacao.contexto}
+            </strong>
+          </div>
+          <span style={{ ...NUNITO, fontSize: 16, fontWeight: 800, color: tema.deep }}>
+            Caminhos possíveis
+          </span>
+          {situacao.metodos.map((texto, indice) => {
+            const tremendo =
+              !razoando && metodo === indice && marks.has(`situacao-metodo-${indice}`)
+            const achado = razoando && metodo === indice
+            return (
+              <button
+                key={texto}
+                type="button"
+                disabled={passou || razoando}
+                aria-pressed={metodo === indice}
+                onClick={() => onMetodo(indice)}
+                className={cn(
+                  'flex w-full items-center border-0 text-left active:translate-y-1',
+                  tremendo && 'fg-wrong',
+                )}
+                style={{
+                  minHeight: 62,
+                  padding: '8px 16px',
+                  gap: 12,
+                  borderRadius: 18,
+                  cursor: passou || razoando ? 'default' : 'pointer',
+                  background: achado ? '#fff7d6' : tremendo ? COR.vermelhoClaro : '#ffffff',
+                  boxShadow: achado
+                    ? '0 0 0 4px #e8b400'
+                    : tremendo
+                      ? `0 0 0 4px ${COR.vermelho}`
+                      : `0 0 0 3px ${tema.edge}, 0 5px 0 3px ${tema.edge}`,
+                }}
+              >
+                <span
+                  style={{
+                    ...BALOO,
+                    flex: '1 1 auto',
+                    fontSize: 22,
+                    lineHeight: 1.15,
+                    color: COR.tinta,
+                  }}
+                >
+                  {texto}
+                </span>
+                {achado ? (
+                  <span
+                    className="flex-none"
+                    style={{ ...NUNITO, fontSize: 16, fontWeight: 900, color: '#8a5a00' }}
+                  >
+                    mesma ideia
+                  </span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+        <div className="flex flex-col" style={{ flex: '1 1 0', minWidth: 0, gap: 12 }}>
+          <span
+            role="status"
+            style={{
+              ...NUNITO,
+              fontSize: 17,
+              minHeight: 22,
+              fontWeight: 800,
+              color: comparacao.certa ? COR.verdeEscuro : '#8a5a00',
+            }}
+          >
+            {comparacao.texto}
+          </span>
+          {razoando ? (
+            <>
+              <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: tema.deep }}>
+                {situacao.pergunta}
+              </strong>
+              {situacao.razoes.map((texto, indice) => {
+                const errado = razao === indice && marks.has(`situacao-razao-${indice}`)
+                const ok = passou && razao === indice
+                return (
+                  <button
+                    key={texto}
+                    type="button"
+                    disabled={passou}
+                    aria-pressed={razao === indice}
+                    onClick={() => onRazao(indice)}
+                    className={cn(
+                      'flex w-full items-center border-0 text-left active:translate-y-1',
+                      errado && 'fg-wrong',
+                    )}
+                    style={{
+                      minHeight: 76,
+                      padding: '10px 18px 10px 12px',
+                      gap: 14,
+                      borderRadius: 22,
+                      cursor: passou ? 'default' : 'pointer',
+                      background: ok ? COR.verdeClaro : errado ? COR.vermelhoClaro : '#ffffff',
+                      boxShadow: ok
+                        ? `0 0 0 4px ${COR.verde}`
+                        : errado
+                          ? `0 0 0 4px ${COR.vermelho}`
+                          : `0 0 0 3px ${tema.edge}, 0 6px 0 3px ${tema.edge}`,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid flex-none place-items-center"
+                      style={{
+                        ...BALOO,
+                        width: 42,
+                        height: 42,
+                        borderRadius: 14,
+                        background: tema.light,
+                        color: tema.deep,
+                        fontSize: 23,
+                      }}
+                    >
+                      {'ABC'[indice]}
+                    </span>
+                    <span style={{ ...NUNITO, fontSize: 19, lineHeight: 1.2, color: COR.tinta }}>
+                      {texto}
+                    </span>
+                  </button>
+                )
+              })}
+            </>
+          ) : (
+            <div
+              className="grid flex-1 place-items-center text-center"
+              style={{
+                padding: 24,
+                borderRadius: 28,
+                background: '#fff7d6',
+                boxShadow: '0 0 0 3px #f1d37a',
+              }}
+            >
+              <strong style={{ ...BALOO, fontSize: 26, lineHeight: 1.2, color: '#5b3d00' }}>
+                Qual caminho usa a mesma matemática da aula?
               </strong>
             </div>
           )}

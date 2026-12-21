@@ -3,6 +3,8 @@
 import {
   conCicloBlocos,
   conCicloFigura,
+  conCicloMesmo,
+  conCicloMesmoPosicoes,
   conCicloRegua,
 } from '@sistemazero/core/activity-games/explorador/k1'
 import { SALTOS_NOMES, type SaltosFigura } from '@sistemazero/core/activity-games/explorador/x1'
@@ -30,6 +32,11 @@ import type { ExploradorGameProps } from './tipos'
  * régua (a tela recusa passar da posição) e “Parar aqui” para no último que cabe. 3º: o registro
  * da sobra (momento 1) e a escolha da figura, desenhada. O porquê acende o que conta: as posições
  * que sobram (`sobra`), o bloco a mais (`outro`), o último bloco (`ultimo`), o meio (`meio`).
+ *
+ * Opções do Realizador (desligadas por padrão): com `sobraZero` (R12), a posição fecha um bloco e
+ * o registro aceita 0; com `mesmo` (R26), depois da figura certa vem o 4º passo, “Mesmo símbolo”:
+ * os botões das posições de `de` a `ate` (protótipo `R26-Ciclo`); a errada treme (`mesmo-<p>`) e a
+ * certa abre a figura nela também.
  */
 
 const FIGURAS: Readonly<Record<SaltosFigura, readonly [string, string]>> = {
@@ -85,7 +92,16 @@ export function ConCicloGame({
   const fimB = play.blocos * k
   const quantas = config.lacunas?.length ?? 0
   const sobraCerta = play.registro[0] != null && !marks.has('lacuna-0')
-  const escolhendo = play.parou && (quantas === 0 || sobraCerta)
+  const figuraAlvo = conCicloFigura(config, pos) ?? 'estrela'
+  const posMesmo = conCicloMesmo(config)
+  /** O passo “Mesmo símbolo” (R26): aberto depois da figura certa. */
+  const noMesmo =
+    Boolean(config.mesmo) &&
+    play.parou &&
+    (quantas === 0 || sobraCerta) &&
+    play.figura === figuraAlvo
+  const achouMesmo = noMesmo && play.mesmo === posMesmo
+  const escolhendo = play.parou && (quantas === 0 || sobraCerta) && !noMesmo
   const aberta = play.parou && quantas > 0 && !sobraCerta && !parado ? 0 : null
   const teclado = useTeclado({
     onSay,
@@ -98,7 +114,11 @@ export function ConCicloGame({
     if (parado) return
     if (blocoPronto)
       return onSay(
-        play.parou ? 'Siga o plano: agora a sobra.' : 'O bloco já está marcado. Agora pule blocos.',
+        noMesmo && config.mesmo
+          ? `Agora toque nos números de ${config.mesmo.de} a ${config.mesmo.ate}.`
+          : play.parou
+            ? 'Siga o plano: agora a sobra.'
+            : 'O bloco já está marcado. Agora pule blocos.',
       )
     if (i >= k) return decide({ ...play, marcados: [...base, i] })
     if (base.includes(i)) return onSay('Esse já está no bloco.')
@@ -132,7 +152,11 @@ export function ConCicloGame({
       timers.limpar()
       setTremeBotao(true)
       timers.depois(() => setTremeBotao(false), 600)
-      return onSay(`Ainda cabe mais um bloco antes do ${pos}.`)
+      return onSay(
+        config.sobraZero
+          ? `Ainda cabe mais um bloco inteiro até o ${pos}.`
+          : `Ainda cabe mais um bloco antes do ${pos}.`,
+      )
     }
     decide({ ...play, marcados: base, parou: true })
   }
@@ -148,16 +172,21 @@ export function ConCicloGame({
       )
     decide({ ...play, figura })
   }
+  function mesmo(p: number) {
+    if (parado || achouMesmo) return
+    decide({ ...play, mesmo: p })
+  }
 
   const realceSobra = marks.has('sobra')
   const realceOutro = marks.has('outro')
   const realceUltimo = marks.has('ultimo')
   const realceMeio = marks.has('meio')
   const passou = disabled && play.figura !== null
-  const figuraAlvo = conCicloFigura(config, pos) ?? 'estrela'
+  /** A figura da posição aparece no fim, ou já no passo “Mesmo símbolo”. */
+  const aberto = passou || noMesmo
   const mostraSobra = play.parou && (realceSobra || sobraCerta)
   const blocoAMais = ruim || realceOutro
-  const passo = !blocoPronto ? 0 : !play.parou ? 1 : 2
+  const passo = !blocoPronto ? 0 : !play.parou ? 1 : noMesmo ? 3 : 2
 
   return (
     <QuadroAula
@@ -229,7 +258,7 @@ export function ConCicloGame({
       </TextoK1>
       <span
         role="img"
-        aria-label={`Posição ${pos}: ${passou ? SALTOS_NOMES[figuraAlvo] : 'escondida'}`}
+        aria-label={`Posição ${pos}: ${aberto ? SALTOS_NOMES[figuraAlvo] : 'escondida'}`}
         className="flex flex-col items-center"
         style={{
           ...em(1012, CY, CW + 8, CH),
@@ -237,15 +266,15 @@ export function ConCicloGame({
           boxSizing: 'border-box',
           gap: 2,
           borderRadius: 20,
-          background: passou ? '#fff' : tema.main,
-          boxShadow: passou
+          background: aberto ? '#fff' : tema.main,
+          boxShadow: aberto
             ? `0 0 0 5px ${COR.verde}`
             : `0 0 0 4px ${COR.amarelo}, 0 6px 0 4px ${tema.step}`,
           zIndex: 6,
         }}
       >
-        <span style={{ ...BALOO, fontSize: 26, color: passou ? '#c2410c' : '#fff' }}>{pos}</span>
-        {passou ? (
+        <span style={{ ...BALOO, fontSize: 26, color: aberto ? '#c2410c' : '#fff' }}>{pos}</span>
+        {aberto ? (
           <Figura figura={figuraAlvo} tamanho={58} />
         ) : (
           <span style={{ ...BALOO, fontSize: 52, color: '#fff' }}>?</span>
@@ -320,7 +349,7 @@ export function ConCicloGame({
       ) : null}
       {Array.from({ length: N }, (_, j) => {
         const p = j + 1
-        const alvo = p === pos
+        const alvo = p === pos || (achouMesmo && p === posMesmo)
         const fecha = p <= fimB && p % k === 0
         const dentro = p <= fimB
         const sobra = mostraSobra && p > fimB && p <= pos
@@ -469,6 +498,54 @@ export function ConCicloGame({
                 }}
               >
                 <Figura figura={figura} tamanho={84} />
+              </button>
+            )
+          })}
+        </>
+      ) : null}
+      {noMesmo && config.mesmo ? (
+        <>
+          <TextoK1
+            left={502}
+            top={388}
+            largura={164}
+            tamanho={24}
+            cor={tema.deep}
+            style={{ whiteSpace: 'normal' }}
+          >
+            {`De ${config.mesmo.de} a ${config.mesmo.ate}, onde há ${SALTOS_NOMES[figuraAlvo]}?`}
+          </TextoK1>
+          {conCicloMesmoPosicoes(config).map((p, i) => {
+            const certa = achouMesmo && p === posMesmo
+            const errada = play.mesmo === p && marks.has(`mesmo-${p}`)
+            return (
+              <button
+                key={p}
+                type="button"
+                aria-label={`Posição ${p}${certa ? `: ${SALTOS_NOMES[figuraAlvo]}` : ''}`}
+                aria-pressed={play.mesmo === p}
+                disabled={parado}
+                onClick={() => mesmo(p)}
+                className={cn(
+                  'flex flex-col items-center justify-center border-0 p-0 active:translate-y-1',
+                  errada && 'fg-wrong',
+                )}
+                style={{
+                  ...em(672 + i * 96, 388, 84, 96),
+                  gap: 2,
+                  borderRadius: 22,
+                  background: certa ? COR.verdeClaro : errada ? COR.vermelhoClaro : '#fff',
+                  boxShadow: certa
+                    ? `0 0 0 5px ${COR.verde}, 0 8px 0 5px ${COR.verdeEscuro}`
+                    : errada
+                      ? `0 0 0 5px ${COR.vermelho}, 0 8px 0 5px ${COR.vermelhoEscuro}`
+                      : `0 0 0 3px ${tema.edge}, 0 8px 0 3px ${tema.edge}`,
+                  cursor: parado ? 'default' : 'pointer',
+                  zIndex: 8,
+                }}
+              >
+                <span style={{ ...BALOO, fontSize: 34, lineHeight: 1, color: tema.deep }}>{p}</span>
+                {certa ? <Figura figura={figuraAlvo} tamanho={40} /> : null}
               </button>
             )
           })}

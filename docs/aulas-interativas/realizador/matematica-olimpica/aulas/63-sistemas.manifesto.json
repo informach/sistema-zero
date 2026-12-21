@@ -13,68 +13,303 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 63-sistemas.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois ingressos inteiros e um reduzido custam R$ 28. Um inteiro e um reduzido custam R$ 17. Quanto custa o inteiro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 17</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 14</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 11</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Coloque as compras lado a lado e procure o item que foi acrescentado.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois ingressos inteiros e um reduzido custam R$ 28. Um inteiro e um reduzido custam R$ 17. Quanto custa o inteiro?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "R$ 17"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: subtraia as duas relações: resta um ingresso inteiro, de valor 11.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª.",
+                "hints": ["Leve a 2ª barra até a 1ª: a parte igual some e sobra 1 inteiro."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 1,
+                  "inteiro": 11,
+                  "reduzido": 6,
+                  "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Tirando a 2ª barra da 1ª, o que sobra?",
+                    "opcoes": ["1 inteiro", "1 reduzido", "Nada"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma corrida de app cobra uma taxa fixa mais um valor por km. 8 km saíram por R$ 26 e 5 km, por R$ 17. Quanto custa cada km?",
+                    "metodos": [
+                      "Dividir 26 por 8",
+                      "Tirar uma corrida da outra",
+                      "Ver no app quanto costuma dar"
+                    ],
+                    "pergunta": "O que garante que o km custa R$ 3?",
+                    "razoes": [
+                      "Porque R$ 3 é um preço comum de km.",
+                      "Porque 26 dividido por 8 dá perto de 3.",
+                      "A taxa igual some na diferença: 3 km = R$ 9. E a taxa dá R$ 2 nas duas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "Tire, não some: sobra 28 − 17."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Dividir 28 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "28 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 é a 2ª barra toda: inteiro mais reduzido."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 28 menos 17."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 17,
+                          "fala": "17 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "Tire, não some: 17 − 11."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 17. Tire o 11."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 45,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 9,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 14,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 17,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 17,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 11,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 28,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Isso! Inteiro 11, reduzido 6: 22 + 6 = 28 e 11 + 6 = 17.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "26 ÷ 8 = 3,25 põe a taxa dentro do km. Com 17 ÷ 5 daria 3,40: não bate.",
+                      "É a mesma matemática da aula: a taxa some, e 3 km custam 26 − 17 = 9. Cada km, R$ 3.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o preço de 1 km nestas corridas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Costume não prova: com 8 km a R$ 26 e 5 km a R$ 17, quem decide é a conta.",
+                      "26 ÷ 8 = 3,25 e 17 ÷ 5 = 3,40: dividir mistura a taxa. Ficar perto foi acaso.",
+                      "Isso! Inteiro 11, reduzido 6: 22 + 6 = 28 e 11 + 6 = 17."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "R$ 14"
-            },
-            {
-              "id": "c",
-              "label": "R$ 11"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira o mesmo par de valores nas duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços.",
+                "hints": ["Tire a 2ª da 1ª: o que sobra é 1 inteiro."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 2,
+                  "inteiro": 13,
+                  "reduzido": 8,
+                  "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora 34 e 21. A conta 34 − 21 ainda dá o inteiro?",
+                    "opcoes": ["Ainda dá", "Não dá mais"]
+                  },
+                  "situacao": {
+                    "contexto": "As contas de luz e de água somam R$ 250, e a de luz é R$ 70 mais cara que a de água. Quanto é a conta de luz?",
+                    "metodos": [
+                      "Usar o valor do mês passado",
+                      "Dividir 250 por 2: R$ 125 cada",
+                      "Juntar as duas condições"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "Porque a luz costuma ser a conta mais cara.",
+                      "160 + 90 = 250 e 160 − 90 = 70: o par vale nas duas condições.",
+                      "Porque 160 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 55,
+                          "fala": "Tire, não some: sobra 34 − 21."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Dividir 34 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "34 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 é a 2ª barra toda: inteiro mais reduzido."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 34 menos 21."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 21,
+                          "fala": "21 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Tire, não some: 21 − 13."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 21. Tire o 13."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 55,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 17,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 21,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 21,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 13,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 34,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Inteiro 13, reduzido 8: 26 + 8 = 34 e 13 + 8 = 21.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: as contas deste mês têm outros valores.",
+                      "125 e 125 não têm R$ 70 de diferença: a 2ª condição falha.",
+                      "É a mesma matemática da aula: luz + água = 250 e luz − água = 70 dão 2 × luz = 320. Luz: R$ 160."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Ser a mais cara não fixa o valor: 140 e 110 também, e a diferença é 30, não 70.",
+                      "Inteiro 13, reduzido 8: 26 + 8 = 34 e 13 + 8 = 21.",
+                      "150 também é redondo e falha: 150 + 100 = 250, mas 150 − 100 = 50, não 70."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A diferença de R$ 11 corresponde a um ingresso inteiro."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas caixas pequenas e uma grande custam R$ 35. Uma pequena e uma grande custam R$ 27. Quanto custa a grande?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 19</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 27</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use a diferença para achar a pequena e volte a uma compra original.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Duas caixas pequenas e uma grande custam R$ 35. Uma pequena e uma grande custam R$ 27. Quanto custa a grande?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 19"
-            },
-            {
-              "id": "b",
-              "label": "R$ 8"
-            },
-            {
-              "id": "c",
-              "label": "R$ 27"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A pequena vale R$ 8. Assim, a grande vale R$ 27 − R$ 8 = R$ 19."
+          ]
         }
       }
     }
@@ -111,17 +346,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

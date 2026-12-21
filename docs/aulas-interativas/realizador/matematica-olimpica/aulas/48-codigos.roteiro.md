@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.
 
-Duas caixas iguais e mais 6 fichas somam 20. Quantas fichas há em cada caixa?
+### Agora outro caso
 
-**Apoio.** Retire as fichas soltas antes de repartir o restante.
-
-**Resposta e devolutiva.** 7. Sobram 14 fichas em caixas iguais. Cada uma recebe 7.
-
-### Aplique em outro caso
-
-Um código é obtido dobrando um número e somando 8. O código foi 24. Qual o número?
-
-**Apoio.** Desfaça as operações na ordem inversa.
-
-**Resposta e devolutiva.** 8. Primeiro tire 8 e depois divida o restante por 2.
+Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.

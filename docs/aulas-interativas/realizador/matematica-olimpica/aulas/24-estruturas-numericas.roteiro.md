@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.
 
-Duas luzes piscam a cada 8 e 12 segundos. Acendem juntas agora. Quando voltam a coincidir pela primeira vez?
+### Agora outro caso
 
-**Apoio.** Liste múltiplos dos dois períodos em duas linhas.
-
-**Resposta e devolutiva.** 24 s. 24 é o primeiro múltiplo comum positivo de 8 e 12.
-
-### Aplique em outro caso
-
-Qual o maior comprimento inteiro de pedaços iguais para dividir fitas de 24 e 36 cm sem sobra?
-
-**Apoio.** Procure o maior divisor que cabe exatamente nas duas medidas.
-
-**Resposta e devolutiva.** 12 cm. 12 divide 24 e 36 e é o maior divisor comum.
+Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.

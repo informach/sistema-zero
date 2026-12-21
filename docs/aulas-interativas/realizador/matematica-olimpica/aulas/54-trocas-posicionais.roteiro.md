@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Comece pelas unidades: 6 − 6. Escreva o resultado embaixo da conta.
 
-O número 4.006 tem zero dezenas. Ao reagrupá-lo para calcular 4.006 − 1.756, qual troca pode ser feita primeiro?
+### Agora outro caso
 
-**Apoio.** Comece pela maior ordem que tem unidades disponíveis para trocar.
-
-**Resposta e devolutiva.** Trocar 1 milhar por 10 centenas. A primeira troca cria 10 centenas, das quais uma pode ser convertida em dezenas.
-
-### Aplique em outro caso
-
-Para calcular 3.002 − 1.098, troque um milhar, depois uma centena e depois uma dezena. Quantas unidades ficam disponíveis antes de subtrair?
-
-**Apoio.** Registre a passagem pelas quatro ordens. Já havia 2 unidades antes das trocas.
-
-**Resposta e devolutiva.** 12. A última troca acrescenta 10 unidades às 2 que já estavam na unidade.
+Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.

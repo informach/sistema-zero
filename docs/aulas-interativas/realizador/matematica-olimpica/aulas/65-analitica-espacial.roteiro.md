@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+P anda na reta t(1, 2, 3). Qual t põe P no plano x + y + z = 36? Substitua primeiro.
 
-Na reta (x,y,z) = (t,2t,3t), qual t produz um ponto com x + y + z = 24?
+### Agora outro caso
 
-**Apoio.** Substitua as três coordenadas na condição do plano.
-
-**Resposta e devolutiva.** 4. A soma vira 6t. Portanto 6t = 24 e t = 4.
-
-### Aplique em outro caso
-
-O ponto (2,4,6) da reta anterior pertence ao plano x + y + z = 15?
-
-**Apoio.** Some os componentes e confronte a condição necessária.
-
-**Resposta e devolutiva.** Não, a soma é 12. 2 + 4 + 6 = 12. Pertencer à reta não basta para satisfazer a equação do plano.
+Agora o plano é x + y + z = 24. Qual t põe P nele?

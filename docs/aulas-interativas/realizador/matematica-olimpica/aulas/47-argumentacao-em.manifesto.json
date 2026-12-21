@@ -29,68 +29,176 @@
       "plannedVideo": "Título: Escrever uma prova\n\nFala integral e direção visual no roteiro 47-argumentacao-em.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual justificativa prova que somar dois ímpares sempre dá um par?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Mostrar apenas 3 + 5 = 8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Escrever como 2a + 1 e 2b + 1 e fatorar 2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Dizer que sempre aconteceu nos testes</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare um exemplo isolado com uma representação que vale para qualquer ímpar.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual justificativa prova que somar dois ímpares sempre dá um par?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Mostrar apenas 3 + 5 = 8"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de (3, 9), a + 1 e b − 1 conservam a soma 12; (5, 8) soma 13. (5, 7) dá.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
+                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 1,
+                  "montes": [3, 9],
+                  "alvo": [5, 8],
+                  "jogadas": 3,
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma cozinha de restaurante tem 12 pessoas em 2 turnos: 5 de manhã e 7 à tarde. Remanejar só muda gente de turno. Dá para ficar 6 e 8?",
+                    "metodos": [
+                      "Comparar o total antes e depois",
+                      "Testar 3 remanejamentos e ver se dá",
+                      "Perguntar à gerência se cabe"
+                    ],
+                    "pergunta": "O que garante que não dá?",
+                    "razoes": [
+                      "Porque 6 e 8 são números pares.",
+                      "Mudar de turno não muda o total: sempre 12. E 6 + 8 = 14.",
+                      "Porque a tarde não pode passar de 7 pessoas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 27,
+                          "fala": "Aqui é somar, não multiplicar: 3 mais 9."
+                        }
+                      ],
+                      "outro": "Some as duas quantidades da 1ª dupla: 3 e 9."
+                    },
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 + 8 não dá 12. Conte de novo: 5 mais 8."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Aqui é somar, não multiplicar: 5 mais 8."
+                        }
+                      ],
+                      "outro": "Confira: some 5 e 8."
+                    }
+                  ],
+                  "explanation": "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: remanejar mantém 12 pessoas, e 6 + 8 = 14. Não dá.",
+                      "3 testes sem achar 6 e 8 não provam nada: falta dizer o que nunca muda.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se a conta fecha."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "4 e 8 também são pares, e (4, 8) sai de (5, 7) com 1 troca. O que decide é o total.",
+                      "Isso! A soma fica sempre 12, e (5, 8) soma 13. Não dá para chegar.",
+                      "Pode: passando 1 da manhã, fica (4, 8). O que barra o (6, 8) é o total 12."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Escrever como 2a + 1 e 2b + 1 e fatorar 2"
-            },
-            {
-              "id": "c",
-              "label": "Dizer que sempre aconteceu nos testes"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: começa com 5 e cada jogada põe ou tira 2. Todos ficam ímpares; 12 é par.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um monte de 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 12.",
+                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
+                "config": {
+                  "mechanic": "aula_inv_invariante",
+                  "momento": 2,
+                  "montes": [5],
+                  "alvo": [12],
+                  "jogadas": 4,
+                  "lacunas": [1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
+                  "tema": "#6b4fa0",
+                  "sobraNoDesenho": true,
+                  "previsao": {
+                    "pergunta": "Agora um monte de 5 e jogadas de +2 ou −2. Dá para chegar a 12?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa loja, tudo custa R$ 4, R$ 6 ou R$ 10. Somando só esses preços, uma compra pode dar exatamente R$ 51?",
+                    "metodos": [
+                      "Ver se 51 divide por 4, por 6 ou por 10",
+                      "Pedir para o caixa somar de novo",
+                      "Ver se cada preço é par ou ímpar"
+                    ],
+                    "pergunta": "Por que dá para confiar no \"não dá\"?",
+                    "razoes": [
+                      "Cada preço par mantém a soma par, e 51 é ímpar.",
+                      "Porque R$ 51 é caro demais para essa loja.",
+                      "Porque nenhum preço termina em 1."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_invariante",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "+2 ou −2 põe ou tira um par inteiro: a peça sem par não sai."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Os 2 que entram formam um par novo: a sobra não muda."
+                        }
+                      ],
+                      "outro": "A jogada mexe só em pares: a sobra continua a de antes."
+                    }
+                  ],
+                  "explanation": "Isso! Todo número do jogo é ímpar, e 12 é par: não dá.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "46 também não divide por nenhum e sai: 6 + 10 + 10 + 10 + 10. Dividir não decide.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se 51 pode sair dessas somas.",
+                      "É a mesma matemática da aula: somar pares sempre dá par, e 51 é ímpar. Não dá."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Todo número do jogo é ímpar, e 12 é par: não dá.",
+                      "Não é o valor: R$ 50 sai com 5 itens de R$ 10. O que barra é 51 ser ímpar.",
+                      "Nenhum termina em 2, e 12 = 6 + 6 sai. O final não decide; ser par, sim."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A soma é 2(a + b + 1), múltiplo de 2 para quaisquer inteiros a e b."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual informação é necessária para conferir uma solução que usa “divida ambos os lados por x”?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Que x é positivo</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Que x é um número inteiro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Que x é diferente de zero</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Identifique a hipótese que torna a operação permitida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual informação é necessária para conferir uma solução que usa “divida ambos os lados por x”?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Que x é positivo"
-            },
-            {
-              "id": "b",
-              "label": "Que x é um número inteiro"
-            },
-            {
-              "id": "c",
-              "label": "Que x é diferente de zero"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Divisão por zero não é definida. Sinal e integralidade não são exigidos."
+          ]
         }
       }
     },
@@ -187,15 +295,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar escrever para que outra pessoa possa conferir, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -212,5 +320,6 @@
         "blockIds": ["video-47-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
 }

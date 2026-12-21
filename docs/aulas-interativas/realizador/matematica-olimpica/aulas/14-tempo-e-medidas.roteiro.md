@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A sessão começa às 8h20 e termina às 10h10. Ande pela linha do tempo até a bandeira.
 
-Um atendimento começa às 13h45 e acaba às 15h10. Quanto dura?
+### Agora outro caso
 
-**Apoio.** Use a passagem pelas 14h como um ponto intermediário.
-
-**Resposta e devolutiva.** 85 min. São 15 minutos até 14h e mais 70 até 15h10.
-
-### Aplique em outro caso
-
-Um mapa de escala 1:200 representa 6 cm. Qual é a distância real em metros?
-
-**Apoio.** Primeiro calcule em centímetros, depois mude de unidade.
-
-**Resposta e devolutiva.** 12 m. 6 × 200 = 1.200 cm, ou 12 m.
+Agora começa às 8h30 e termina às 10h10. Ande e depois digite o total.

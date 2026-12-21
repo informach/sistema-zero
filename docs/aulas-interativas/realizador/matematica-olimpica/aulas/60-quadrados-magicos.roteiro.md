@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 1 a 9.
 
-Um quadrado mágico 3 por 3 usa os números de 1 a 9 só uma vez. Qual soma aparece em cada linha?
+### Agora outro caso
 
-**Apoio.** Some todos os valores e reparta entre as três linhas iguais.
-
-**Resposta e devolutiva.** 15. A soma total é 45. Cada linha tem 45 ÷ 3 = 15.
-
-### Aplique em outro caso
-
-Se somar 2 a cada número desse quadrado, qual será a nova soma de uma linha?
-
-**Apoio.** Conte quantos números da linha recebem o acréscimo.
-
-**Resposta e devolutiva.** 21. Cada linha tem três números. Ela ganha 3 × 2 = 6 e passa de 15 a 21.
+Agora os números vão de 2 a 10. Quanto soma cada linha? Use o teclado.

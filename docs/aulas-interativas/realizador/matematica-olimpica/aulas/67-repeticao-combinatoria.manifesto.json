@@ -13,68 +13,196 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 67-repeticao-combinatoria.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Distribua 4 peças idênticas em três caixas diferentes. Caixas vazias são permitidas. Quantos arranjos há?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>81</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Represente as peças em fila com dois separadores que podem ficar juntos.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Distribua 4 peças idênticas em três caixas diferentes. Caixas vazias são permitidas. Quantos arranjos há?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "15"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 6 peças e duas barras. Escolher 2 lugares em 8: C(8, 2) = 28.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "6 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.",
+                "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
+                "config": {
+                  "mechanic": "aula_vis_separadores",
+                  "momento": 1,
+                  "pecas": 6,
+                  "listar": 3,
+                  "plano": ["Pôr os separadores", "Listar algumas", "Contar sem listar"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "6 peças iguais em 3 caixas, vazia vale. Quantas distribuições?",
+                    "opcoes": ["Menos de 20", "De 20 a 40", "Mais de 40"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma equipe de 3 pessoas vai dividir 8 plantões iguais de fim de semana; alguém pode ficar sem nenhum. Quantas divisões há?",
+                    "metodos": [
+                      "Fazer um rodízio, como sempre",
+                      "Fazer 10 × 9 = 90",
+                      "Pensar em 8 plantões e 2 separadores"
+                    ],
+                    "pergunta": "O que garante que são 45?",
+                    "razoes": [
+                      "Cada divisão vira uma única fila com 2 separadores, e cada fila, uma divisão.",
+                      "Porque com 3 pessoas são sempre 45 divisões.",
+                      "Porque cada pessoa faz no máximo 8 plantões."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_separadores",
+                  "filas": 28,
+                  "registro": [
+                    {
+                      "certo": 28,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "8 × 7 = 56 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 seria sem caixa vazia. Aqui vale: a fila 6, 0, 0 também conta."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 era com 4 peças, em 6 posições. Agora são 8 posições."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "8 × 8 deixa os 2 separadores na mesma posição. Não pode."
+                        }
+                      ],
+                      "outro": "Faça 8 × 7 e divida por 2. Cada fila é uma escolha de 2 posições."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "vazia"
+                    }
+                  ],
+                  "explanation": "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas divisões existem.",
+                      "90 conta cada divisão 2 vezes: trocar os 2 separadores dá a mesma fila. Falta ÷ 2.",
+                      "É a mesma matemática da aula: 10 lugares, 2 separadores. 10 × 9 ÷ 2 = 45."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 2 separadores em 8 posições: 8 × 7 ÷ 2 = 28 distribuições.",
+                      "Depende dos plantões: com 6 plantões e as mesmas 3 pessoas, são 28.",
+                      "Vale, mas não conta: 9 opções por pessoa dariam 9 × 9 × 9 = 729, sem somar 8."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "12"
-            },
-            {
-              "id": "c",
-              "label": "81"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 4 peças e duas barras em 6 lugares: C(6, 2) = 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 5 peças e 7 posições. Monte uma fila com os 2 separadores.",
+                "hints": ["Cada fila é uma escolha de 2 posições em 7 para os separadores."],
+                "config": {
+                  "mechanic": "aula_vis_separadores",
+                  "momento": 2,
+                  "pecas": 5,
+                  "plano": ["Pôr os separadores", "Contar as filas"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "De 6 para 5 peças. As distribuições...",
+                    "opcoes": ["Caem 1", "Caem 7", "Não mudam"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma padaria tem 3 tipos de pão de queijo. Você leva 7, podendo repetir o tipo. Quantas escolhas diferentes de quantidades há?",
+                    "metodos": [
+                      "Pensar em 7 pães e 2 separadores",
+                      "Pedir o de sempre",
+                      "Contar sem tipo vazio: 6 × 5 ÷ 2 = 15"
+                    ],
+                    "pergunta": "Por que dá para confiar no 36?",
+                    "razoes": [
+                      "Porque 36 é 6 × 6, um quadrado.",
+                      "Tipo vazio vale, e cada escolha é uma fila de 7 pães e 2 separadores.",
+                      "Porque a ordem de pegar os pães importa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_separadores",
+                  "filas": 21,
+                  "registro": [
+                    {
+                      "certo": 21,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "7 × 6 = 42 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Caixa vazia vale: a fila 5, 0, 0 também conta. 6 é sem caixa vazia."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "28 era com 6 peças, em 8 posições. Agora são 7 posições."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 seria com 4 peças, em 6 posições. Agora são 7 posições."
+                        },
+                        {
+                          "valor": 49,
+                          "fala": "7 × 7 deixa os 2 separadores na mesma posição. Não pode."
+                        }
+                      ],
+                      "outro": "São 7 posições. Escolha 2 para os separadores: 7 × 6, e divida por 2."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 6,
+                      "marca": "vazia"
+                    }
+                  ],
+                  "explanation": "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 9 lugares, 2 separadores. 9 × 8 ÷ 2 = 36.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas escolhas existem.",
+                      "15 seria levando pelo menos 1 de cada tipo. Aqui um tipo pode ficar de fora."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Coincidência: com 6 pães seriam 8 × 7 ÷ 2 = 28, que não é quadrado.",
+                      "21 filas: 2 separadores em 7 posições, 7 × 6 ÷ 2 = 21.",
+                      "Se a ordem importasse, seriam 3 × 3 × … = 2.187. Aqui só contam as quantidades."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Escolhem-se duas posições para os separadores entre seis: C(6,2) = 15."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Agora use 6 peças idênticas nas mesmas três caixas, com pelo menos uma em cada. Quantos arranjos há?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>28</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Coloque uma peça obrigatória em cada caixa antes de contar o restante.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Agora use 6 peças idênticas nas mesmas três caixas, com pelo menos uma em cada. Quantos arranjos há?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "28"
-            },
-            {
-              "id": "b",
-              "label": "10"
-            },
-            {
-              "id": "c",
-              "label": "6"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Sobram três peças livres. Com duas divisórias em cinco posições há C(5,2) = 10."
+          ]
         }
       }
     }
@@ -111,17 +239,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

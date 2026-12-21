@@ -1,6 +1,12 @@
 'use client'
 
-import { tabelaCasa, tabelaContas } from '@sistemazero/core/activity-games/explorador/k2'
+import {
+  type TABELA_MOLDURAS,
+  type TABELA_SIMBOLOS,
+  tabelaCasa,
+  tabelaContas,
+  tabelaFalaPronta,
+} from '@sistemazero/core/activity-games/explorador/k2'
 import { useState } from 'react'
 import {
   K2_APAGADO,
@@ -24,10 +30,15 @@ import type { ExploradorGameProps } from './tipos'
  * todos os pares (“2 × 5 = ☐☐”) e os que podem (“10 − 1 = ☐☐”), ou só os que podem.
  * O porquê acende no material: o número de casas de cada linha (`contas-todas`), o número de pares
  * permitidos de cada linha (`contas`), o X que pisca (`proibido`).
+ *
+ * Opções do Realizador (desligadas por padrão): a 6ª moldura, o pentágono (R18: casas mais
+ * estreitas, 100 × 84, e o registro abaixo da 3ª linha); o 5º símbolo, o raio (R30: linhas mais
+ * baixas, 68); e a tabela sem par proibido (`proibido: null`, R30): o registro “5 × 3 = ☐☐” vai à
+ * direita da tabela, com “cada símbolo com cada moldura” (protótipo `R30-Tabela`).
  */
 
-type Simbolo = 'estrela' | 'lua' | 'coracao' | 'gota'
-type Moldura = 'circulo' | 'quadrado' | 'triangulo' | 'losango' | 'hexagono'
+type Simbolo = (typeof TABELA_SIMBOLOS)[number]
+type Moldura = (typeof TABELA_MOLDURAS)[number]
 
 const SIMBOLO: Readonly<Record<Simbolo, { d: string; f: string; s: string; nome: string }>> = {
   estrela: {
@@ -54,6 +65,12 @@ const SIMBOLO: Readonly<Record<Simbolo, { d: string; f: string; s: string; nome:
     s: '#14628a',
     nome: 'gota',
   },
+  raio: {
+    d: 'M13.5 2 L4.5 13.5 H11 L9.5 22 L19.5 9.5 H13 Z',
+    f: '#ff8a3d',
+    s: '#c95f17',
+    nome: 'raio',
+  },
 }
 /** A moldura: o nome e onde o símbolo cabe dentro dela (centro e tamanho, na caixa de 60). */
 const MOLDURA: Readonly<Record<Moldura, { nome: string; cx: number; cy: number; t: number }>> = {
@@ -62,6 +79,7 @@ const MOLDURA: Readonly<Record<Moldura, { nome: string; cx: number; cy: number; 
   triangulo: { nome: 'triângulo', cx: 30, cy: 37, t: 23 },
   losango: { nome: 'losango', cx: 30, cy: 30, t: 26 },
   hexagono: { nome: 'hexágono', cx: 30, cy: 30, t: 30 },
+  pentagono: { nome: 'pentágono', cx: 30, cy: 33, t: 26 },
 }
 
 function FormaMoldura({ m, cor, w }: Readonly<{ m: Moldura; cor: string; w: number }>) {
@@ -70,6 +88,7 @@ function FormaMoldura({ m, cor, w }: Readonly<{ m: Moldura; cor: string; w: numb
   if (m === 'quadrado') return <rect x="6" y="6" width="48" height="48" rx="5" {...comum} />
   if (m === 'triangulo') return <path d="M30 4 L56 53 H4 Z" {...comum} />
   if (m === 'losango') return <path d="M30 3 L57 30 L30 57 L3 30 Z" {...comum} />
+  if (m === 'pentagono') return <path d="M30 4 L56 23 L46 55 H14 L4 23 Z" {...comum} />
   return <path d="M30 4 L53 17 V43 L30 56 L7 43 V17 Z" {...comum} />
 }
 
@@ -93,7 +112,17 @@ function Par({ s, m, cor }: Readonly<{ s: Simbolo; m: Moldura; cor: string }>) {
 
 /** A geometria da tabela (coordenadas do quadro). */
 const G = { x0: 32, top: 80, cw: 110, sw: 104, hh: 64, gap: 8 } as const
-const REG_Y = 394
+/**
+ * A geometria de cada tabela: 5 símbolos (R30) têm linhas de 68 e o cabeçalho de 56; 6 molduras
+ * (R18), casas de 100 × 84; as outras, como sempre (100 de altura com 2 símbolos; 80 com mais).
+ */
+function geometria(simbolos: number, molduras: number) {
+  if (simbolos > 4) return { ...G, top: 78, hh: 56, ch: 68 }
+  if (molduras > 5) return { ...G, cw: 100, ch: 84 }
+  return { ...G, ch: simbolos <= 2 ? 100 : 80 }
+}
+/** O registro da direita, na tabela sem proibido (R30). */
+const REG_X = 580
 
 export function TabelaGame({
   config,
@@ -109,9 +138,11 @@ export function TabelaGame({
   const parado = disabled || mode === 'still'
   const tema = temaAula(config.tema)
   const { simbolos, molduras, contas } = config
-  const ch = simbolos.length <= 2 ? 100 : 80
+  const g = geometria(simbolos.length, molduras.length)
+  const { ch } = g
   const { todas, permitidos } = tabelaContas(config)
-  const [pi, pj] = config.proibido
+  const [pi, pj] = config.proibido ?? [-1, -1]
+  const semProibido = !config.proibido
   const casas = new Set(play.casas)
   const cheia = play.casas.length >= permitidos
   const registro = play.registro
@@ -134,12 +165,22 @@ export function TabelaGame({
   })
   const ultima = contas.length - 1
   const comTodos = contas.includes('todos')
-  const passo = reg.feita(ultima) ? 2 : comTodos ? (reg.feita(0) ? 1 : 0) : cheia ? 1 : 0
+  const passo = reg.feita(ultima)
+    ? 2
+    : comTodos && !semProibido
+      ? reg.feita(0)
+        ? 1
+        : 0
+      : cheia
+        ? 1
+        : 0
   /** Contar: os pares permitidos se numeram quando a rodada termina com o registro certo. */
   const numerar = config.momento === 1 && disabled && reg.feita(ultima)
 
-  const x = (j: number) => G.x0 + G.sw + G.gap + j * (G.cw + G.gap)
-  const y = (i: number) => G.top + G.hh + G.gap + i * (ch + G.gap)
+  const x = (j: number) => g.x0 + g.sw + g.gap + j * (g.cw + g.gap)
+  const y = (i: number) => g.top + g.hh + g.gap + i * (ch + g.gap)
+  /** O registro de baixo: 34 abaixo da última linha (394 na tabela 2 × 5). */
+  const REG_Y = y(simbolos.length - 1) + ch + 34
   const proibido = (i: number, j: number) => i === pi && j === pj
 
   function marca(lista: readonly (readonly [number, number])[]) {
@@ -151,11 +192,7 @@ export function TabelaGame({
     setUltimo(tabelaCasa(config, i, j))
     onPlay({ ...play, casas: casasDepois })
     if (casasDepois.length >= permitidos) {
-      onSay(
-        comTodos
-          ? 'Tabela pronta. Registro: quantos pares há ao todo, contando o proibido?'
-          : 'Tabela pronta. Quantos pares podem ser feitos?',
-      )
+      onSay(tabelaFalaPronta(config))
       return
     }
     const s = SIMBOLO[simbolos[i] ?? 'estrela'].nome
@@ -220,7 +257,7 @@ export function TabelaGame({
           aria-label={`Moldura ${MOLDURA[m].nome}`}
           className="grid place-items-center"
           style={{
-            ...em(x(j), G.top, G.cw, G.hh),
+            ...em(x(j), g.top, g.cw, g.hh),
             borderRadius: '18px 18px 8px 8px',
             background: tema.light,
           }}
@@ -244,7 +281,7 @@ export function TabelaGame({
               onClick={() => tocaLinha(i)}
               className="grid place-items-center border-0 p-0"
               style={{
-                ...em(G.x0, y(i), G.sw, ch),
+                ...em(g.x0, y(i), g.sw, ch),
                 borderRadius: '18px 8px 8px 18px',
                 background: linhaCheia ? '#d9efe4' : '#fff',
                 boxShadow: `0 0 0 3px ${tema.edge}, 0 5px 0 3px ${tema.edge}`,
@@ -279,7 +316,7 @@ export function TabelaGame({
                     onClick={() => tocaCasa(i, j)}
                     className="grid place-items-center border-0 p-0"
                     style={{
-                      ...em(x(j), y(i), G.cw, ch),
+                      ...em(x(j), y(i), g.cw, ch),
                       borderRadius: 12,
                       background: ehProibido ? '#fde8e6' : on ? '#f2faf6' : '#fff',
                       boxShadow: anel,
@@ -290,24 +327,24 @@ export function TabelaGame({
                   >
                     {ehProibido ? (
                       <svg
-                        width={G.cw - 8}
+                        width={g.cw - 8}
                         height={ch - 8}
-                        viewBox={`0 0 ${G.cw - 8} ${ch - 8}`}
+                        viewBox={`0 0 ${g.cw - 8} ${ch - 8}`}
                         aria-hidden="true"
                       >
                         <g
                           opacity=".45"
-                          transform={`translate(${(G.cw - 8 - pz) / 2} ${(ch - 8 - pz) / 2}) scale(${pz / 60})`}
+                          transform={`translate(${(g.cw - 8 - pz) / 2} ${(ch - 8 - pz) / 2}) scale(${pz / 60})`}
                         >
                           <Par s={s} m={m} cor={tema.deep} />
                         </g>
                         <path
-                          d={`M16 12 L${G.cw - 24} ${ch - 20} M${G.cw - 24} 12 L16 ${ch - 20}`}
+                          d={`M16 12 L${g.cw - 24} ${ch - 20} M${g.cw - 24} 12 L16 ${ch - 20}`}
                           stroke={COR.vermelho}
                           strokeWidth="8"
                           strokeLinecap="round"
                         />
-                        <g transform={`translate(${G.cw - 40} ${ch - 42})`}>
+                        <g transform={`translate(${g.cw - 40} ${ch - 42})`}>
                           <rect
                             x="2"
                             y="12"
@@ -381,7 +418,38 @@ export function TabelaGame({
         )
       })}
 
-      {config.momento === 1 || contas.length > 1 ? (
+      {semProibido ? (
+        <>
+          <RotuloK2 left={REG_X} top={84} cor={tema.deep}>
+            Registro
+          </RotuloK2>
+          <RotuloK2 left={REG_X} top={112} largura={240} tamanho={17} cor={COR.cinzaTexto}>
+            cada símbolo com cada moldura
+          </RotuloK2>
+          <TextoK2
+            left={REG_X}
+            top={170}
+            altura={50}
+            tamanho={44}
+            cor={cheia || reg.feita(0) ? K2_TINTA : K2_APAGADO}
+          >
+            {`${simbolos.length} × ${molduras.length} =`}
+          </TextoK2>
+          <LacunaK2
+            i={0}
+            teclado={reg.teclado}
+            registro={registro}
+            algarismos={config.registro}
+            errada={reg.errada}
+            marks={marks}
+            tema={tema}
+            left={REG_X}
+            top={234}
+            disabled={parado || !cheia}
+            rotulo={`Pares ao todo: ${registro[0] ?? 'vazia'}`}
+          />
+        </>
+      ) : config.momento === 1 || contas.length > 1 ? (
         <>
           <RotuloK2 left={32} top={REG_Y - 4} cor={tema.deep}>
             Registro

@@ -17,11 +17,6 @@ const chaves = ['faca-voce-explorar', 'faca-voce-aplicar']
 const antiga = 'verificacao'
 const tituloRoteiro = '\n## Faça você na aula\n'
 const cursos = {
-  realizador: {
-    pasta: 'realizador/matematica-olimpica/aulas',
-    aulas: 68,
-    objetivo: 'Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.',
-  },
   pais: {
     pasta: 'pais/apoiar-a-preparacao-matematica',
     aulas: 8,

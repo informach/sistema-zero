@@ -29,68 +29,208 @@
       "plannedVideo": "Título: Porcentagens de trás para frente\n\nFala integral e direção visual no roteiro 20-porcentagem.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um preço de R$ 200 sobe 25%. Qual é o novo preço?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 225</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 250</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 150</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>O acréscimo é calculado sobre o preço de partida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um preço de R$ 200 sobe 25%. Qual é o novo preço?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "R$ 225"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 200 vezes 1,2 vezes 0,75 é igual a 180.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 200.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 200,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 200?",
+                    "opcoes": ["Volta a 200", "Fica acima", "Fica abaixo"]
+                  },
+                  "situacao": {
+                    "contexto": "A passagem de ônibus subiu de R$ 5,00 para R$ 6,00. De quantos por cento foi o aumento?",
+                    "metodos": [
+                      "Dividir R$ 1 pelo preço novo, R$ 6",
+                      "Comparar R$ 1 com o preço antigo, R$ 5",
+                      "Ver quanto pesa no fim do mês"
+                    ],
+                    "pergunta": "Por que a base é R$ 5?",
+                    "razoes": [
+                      "O aumento é comparado ao preço de antes: ele é o 100% da conta.",
+                      "Porque 5 é o número menor.",
+                      "Porque porcentagem é sempre sobre R$ 100."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 é 10%, uma coluna só. 20% são duas colunas."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 200. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 240,
+                      "outro": "Confira: 200 mais os 40 do aumento."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 50,
+                          "fala": "Os 25% são do novo valor, 240."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta 240 em 4 partes iguais."
+                    },
+                    {
+                      "certo": 180,
+                      "outro": "Confira: 240 menos os 60 que saíram."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 200? Use o teclado.",
+                    "Isso: 20% de 200 é 40. Agora 200 + 40.",
+                    "200 aumentou para 240. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 240. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 240?",
+                    "Isso: um quarto de 240 é 60. Agora 240 − 60."
+                  ],
+                  "explanation": "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
+                  "previsao": 2,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "1 ÷ 6 dá uns 17%, mas o aumento se mede sobre o preço de antes, a base.",
+                      "É a mesma matemática da aula: R$ 1 de R$ 5 é um quinto, 20%. A base é o valor de antes.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a porcentagem do aumento."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
+                      "Não é pelo tamanho: numa queda de R$ 6 para R$ 5, a base seria R$ 6, o maior.",
+                      "Por cento é a cada 100 partes da base: aqui os 100% são os R$ 5 de antes."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "R$ 250"
-            },
-            {
-              "id": "c",
-              "label": "R$ 150"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 400."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 400,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Com 400, o dobro de 200, o resultado é o dobro de 180?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aluguel de R$ 1.000 sobe 10% num ano e mais 10% no ano seguinte, sobre o valor novo. Quanto fica o aluguel?",
+                    "metodos": [
+                      "10% de 1.000, depois 10% de 1.100",
+                      "Somar as taxas: 1.000 + 20%",
+                      "Pagar o que o dono do imóvel pedir"
+                    ],
+                    "pergunta": "O que garante os R$ 1.210?",
+                    "razoes": [
+                      "Dois aumentos de 10% são sempre um de 20%.",
+                      "Aluguel sempre sobe mais que o combinado.",
+                      "O 2º aumento usa o valor novo como 100%: 1.000 × 1,1 × 1,1 = 1.210."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 360,
+                      "erros": [
+                        {
+                          "valor": 380,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Aumentar 20% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 480,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 20% de 400 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                    "Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 1.000 vira 1.100, e 10% de 1.100 é 110. Fica R$ 1.210.",
+                      "Dá 1.200, mas o 2º aumento é sobre 1.100, não sobre 1.000. Faltam R$ 10.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto o aluguel deve ficar."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "1.000 com 20% dá 1.200; com 10% e 10% dá 1.210: o 2º aumento usa a base nova.",
+                      "Isso é opinião sobre aluguel: a conta depende só das taxas e de qual é a base.",
+                      "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Um quarto de 200 vale 50. O novo preço é 250."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um preço de R$ 200 sobe 25% e depois cai 20% do novo valor. Onde termina?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 210</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 190</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 200</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use o preço atualizado como base da redução.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um preço de R$ 200 sobe 25% e depois cai 20% do novo valor. Onde termina?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 210"
-            },
-            {
-              "id": "b",
-              "label": "R$ 190"
-            },
-            {
-              "id": "c",
-              "label": "R$ 200"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Após subir vai a 250. Tirar 20% de 250, ou 50, volta a 200."
+          ]
         }
       }
     },
@@ -187,15 +327,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar a porcentagem precisa de uma base, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +353,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.
 
-Use 12 quadrados sem sobreposição para formar um retângulo com lados inteiros. Qual perímetro é mínimo?
+### Agora outro caso
 
-**Apoio.** Liste os pares de fatores de 12 e compare as somas.
-
-**Resposta e devolutiva.** 14. Entre 1×12, 2×6 e 3×4, o menor contorno é 2(3 + 4) = 14.
-
-### Aplique em outro caso
-
-Repita com 18 quadrados. Que lados minimizam o perímetro?
-
-**Apoio.** Compare os pares que multiplicam 18 sem repetir os invertidos.
-
-**Resposta e devolutiva.** 3 e 6. As somas dos pares são 19, 11 e 9. Assim, 3 e 6 minimizam o contorno.
+Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.

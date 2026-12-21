@@ -29,68 +29,184 @@
       "plannedVideo": "Título: Contar com estratégia\n\nFala integral e direção visual no roteiro 38-combinacoes.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um código de duas letras usa A, B ou C e permite repetição. Quantos códigos existem?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>9</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Conte as opções em cada posição do código.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um código de duas letras usa A, B ou C e permite repetição. Quantos códigos existem?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "6"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2 objetos e 2 separadores. Escolher 2 posições em 4: total 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
+                "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 1,
+                  "objetos": 2,
+                  "plano": ["Pôr os separadores", "Listar todas", "Contar sem listar"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "2 objetos iguais em 3 caixas. Quantas distribuições?",
+                    "opcoes": ["Menos de 9", "9", "Mais de 9"]
+                  },
+                  "situacao": {
+                    "contexto": "Você vai marcar 2 folgas iguais em 3 semanas, e pode pôr as 2 na mesma semana. De quantos jeitos dá para marcar?",
+                    "metodos": [
+                      "3 × 3 = 9: cada folga escolhe a semana",
+                      "Folgas e 2 separadores: 2 lugares em 4",
+                      "Marcar quando a chefia liberar"
+                    ],
+                    "pergunta": "Por que os separadores contam certo?",
+                    "razoes": [
+                      "Porque são 2 folgas e 3 semanas: 2 × 3 = 6.",
+                      "Porque nenhuma semana pode ficar sem folga.",
+                      "Cada fila de folgas e separadores é um jeito, e cada jeito vira uma só fila."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "4 × 3 = 12 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "3 × 3 = 9 trata os 2 objetos como diferentes. Confira na lista."
+                        }
+                      ],
+                      "outro": "Faça 4 × 3 e divida por 2. Confira com a lista."
+                    }
+                  ],
+                  "explanation": "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "As folgas são iguais: folga 1 na semana A e 2 na B é o mesmo que o contrário.",
+                      "É a mesma matemática da aula: 4 × 3 ÷ 2 = 6 jeitos de marcar as folgas.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos jeitos existem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Bate por acaso: com 3 folgas e 3 semanas, 3 × 3 = 9, mas são 10 jeitos.",
+                      "Pode: as 2 folgas na mesma semana deixam outras vazias, e isso conta.",
+                      "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "9"
-            },
-            {
-              "id": "c",
-              "label": "3"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 3 objetos, 2 separadores, 2 posições em 5: total 10.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 objetos e 6 posições. Monte uma fila com os 2 separadores.",
+                "hints": ["Cada fila é uma escolha de 2 posições em 6 para os separadores."],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 2,
+                  "objetos": 4,
+                  "plano": ["Pôr os separadores", "Contar as filas"],
+                  "tema": "#a3271f",
+                  "previsao": {
+                    "pergunta": "De 2 para 4 objetos. As distribuições...",
+                    "opcoes": ["Dobram", "Mais que dobram", "Menos que dobram"]
+                  },
+                  "situacao": {
+                    "contexto": "4 caixas iguais de água vão para 3 setores de uma obra, e algum setor pode ficar sem. Quantas distribuições existem?",
+                    "metodos": [
+                      "4 caixas e 2 separadores: 2 lugares em 6",
+                      "Mandar mais para o setor que pedir",
+                      "3 × 3 × 3 × 3 = 81"
+                    ],
+                    "pergunta": "O que garante as 15 distribuições?",
+                    "razoes": [
+                      "Porque a ordem dos setores não importa.",
+                      "Caixas iguais e setores com nome: cada fila de 6 lugares é uma distribuição.",
+                      "Porque nenhum setor fica vazio."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "6 × 5 = 30 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                        },
+                        {
+                          "valor": 81,
+                          "fala": "3 × 3 × 3 × 3 trata os objetos como diferentes. Aqui eles são iguais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Caixa vazia vale: a fila 4, 0, 0 também conta. 3 é sem caixa vazia."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 era com 2 objetos, em 4 posições. Agora são 6 posições."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 seria com 3 objetos, em 5 posições. Agora são 6 posições."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "6 × 6 deixa os 2 separadores na mesma posição. Não pode."
+                        }
+                      ],
+                      "outro": "São 6 posições. Escolha 2 para os separadores: 6 × 5, e divida por 2."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "vazia"
+                    }
+                  ],
+                  "explanation": "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 6 × 5 ÷ 2 = 15 jeitos de distribuir.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas distribuições existem.",
+                      "Isso trata as caixas como diferentes. Iguais, trocar duas de setor não muda nada."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Importa: 3 caixas no setor A e 1 no B é diferente de 1 no A e 3 no B.",
+                      "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15.",
+                      "Setor vazio entra: 4, 0, 0 é uma distribuição. Sem vazio seriam só 3."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "As duas posições têm três opções cada. O total é 3 × 3."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>E se as duas letras precisarem ser diferentes?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>9</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>A segunda posição perde exatamente a letra já usada na primeira.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "E se as duas letras precisarem ser diferentes?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "9"
-            },
-            {
-              "id": "b",
-              "label": "3"
-            },
-            {
-              "id": "c",
-              "label": "6"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "São três escolhas para a primeira e duas para a segunda: 6."
+          ]
         }
       }
     },
@@ -187,15 +303,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +329,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

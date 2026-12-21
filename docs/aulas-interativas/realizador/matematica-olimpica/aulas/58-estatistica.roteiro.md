@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda.
 
-Quatro tempos de espera foram 2, 4, 6 e 20. Qual par traz média e mediana nessa ordem?
+### Agora outro caso
 
-**Apoio.** Calcule a média pelo total e a mediana pelas posições centrais.
-
-**Resposta e devolutiva.** 8 e 5. 32 ÷ 4 = 8. A mediana é (4 + 6)/2 = 5.
-
-### Aplique em outro caso
-
-Se o 20 do conjunto anterior passa a 40, o que acontece com as duas medidas?
-
-**Apoio.** Confira a ordem e o total separadamente.
-
-**Resposta e devolutiva.** A média sobe e a mediana fica 5. O total aumenta, mas as duas posições centrais continuam 4 e 6.
+A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.
 
-Há 5 cores e 3 formatos. Quantas combinações não usam a cor verde?
+### Agora outro caso
 
-**Apoio.** Conte o total e retire todos os formatos associados ao verde.
-
-**Resposta e devolutiva.** 12. Das 15 combinações, 3 usam verde. Restam 12.
-
-### Aplique em outro caso
-
-Entre 20 pessoas, 7 vieram a pé e as demais não vieram a pé. Quantas estão no caso complementar?
-
-**Apoio.** Divida o grupo em duas partes sem sobreposição.
-
-**Resposta e devolutiva.** 13. O evento complementar corresponde às 20 − 7 pessoas restantes.
+Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.

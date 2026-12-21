@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.
 
-Um retângulo tem lados 6 e 8. Qual a diagonal?
+### Agora outro caso
 
-**Apoio.** Desenhe a diagonal como a hipotenusa de um triângulo retângulo.
-
-**Resposta e devolutiva.** 10. 6² + 8² = 100, então a diagonal mede 10.
-
-### Aplique em outro caso
-
-Uma escada de 13 m encosta numa parede a 12 m de altura. Qual é a distância do pé à parede?
-
-**Apoio.** A escada é a hipotenusa. Subtraia os quadrados para achar o cateto.
-
-**Resposta e devolutiva.** 5 m. 13² − 12² = 25. A distância é a raiz, 5.
+Agora lado 20 e diagonal 52. Toque na hipotenusa.

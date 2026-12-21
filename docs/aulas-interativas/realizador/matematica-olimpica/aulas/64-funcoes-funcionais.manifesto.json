@@ -13,68 +13,169 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 64-funcoes-funcionais.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Para inteiros, f(x + y) = f(x) + f(y) e f(1) = 6. Quanto vale f(5)?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>30</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>11</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>36</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Escreva 5 como soma de cinco parcelas iguais a 1.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Para inteiros, f(x + y) = f(x) + f(y) e f(1) = 6. Quanto vale f(5)?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "30"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: f(1) = 6. Somar 1 a si mesmo 5 vezes dá f(5) = 5 · f(1) = 30.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "f(x + y) = f(x) + f(y) e f(1) = 6. Escolha x e y para revelar f(5).",
+                "hints": ["Use entradas que a tabela já tem. Com x = 1 e y = 1, sai f(2)."],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 1,
+                  "f1": 6,
+                  "alvo": 5,
+                  "plano": ["Escolher x e y", "Registrar o novo", "Chegar a f(5)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "f(1) = 6. Quanto você acha que vale f(5)?",
+                    "opcoes": ["6 + 5 = 11", "5 × 6 = 30", "Não dá para saber"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa gráfica, a tinta de 2 pedidos juntos é a soma da tinta de cada um. 3 caixas de folhetos gastam 12 ml. Quanto gastam 5 caixas?",
+                    "metodos": [
+                      "Somar 2 ao 12: são 2 caixas a mais",
+                      "Achar 1 caixa e juntar 5 vezes",
+                      "Comprar um cartucho a mais, por garantia"
+                    ],
+                    "pergunta": "O que garante os 20 ml?",
+                    "razoes": [
+                      "Juntar pedidos soma a tinta: 5 caixas são 1 + 1 + 1 + 1 + 1, de 4 ml cada.",
+                      "Porque mais caixas sempre gastam mais tinta.",
+                      "Porque toda gráfica gasta 4 ml por caixa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 6
+                    },
+                    {
+                      "certo": 12
+                    },
+                    {
+                      "certo": 18
+                    },
+                    {
+                      "certo": 24
+                    },
+                    {
+                      "certo": 30
+                    }
+                  ],
+                  "explanation": "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "12 + 2 = 14 soma caixas com mililitros. 2 caixas gastam 2 × 4 = 8 ml, não 2.",
+                      "É a mesma matemática da aula: 3 caixas = 12 ml, então 1 caixa = 4 ml. 5 caixas = 20 ml.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto 5 caixas gastam."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! f(5) = 30: cada escolha somou saídas que a tabela já tinha.",
+                      "Gastar mais não diz quanto: 14 ml também é mais que 12, e está errado.",
+                      "Os 4 ml saíram destes dados: 12 ÷ 3. Com outro folheto, o gasto por caixa muda."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "11"
-            },
-            {
-              "id": "c",
-              "label": "36"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: f(5) = 5 · f(1). Aqui f(1) = 7 e o alvo é f(4).",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(1) = 7. Escolha x e y até revelar f(4).",
+                "hints": ["Some saídas que você já conhece até chegar a f(4)."],
+                "config": {
+                  "mechanic": "aula_vis_funcional",
+                  "momento": 2,
+                  "f1": 7,
+                  "alvo": 4,
+                  "plano": ["Escolher x e y", "Chegar a f(4)"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Agora f(1) vira 7 e o alvo é f(4). Como fica f(4)?",
+                    "opcoes": ["4 × 7 = 28", "7 + 4 = 11", "4 × 6 = 24"]
+                  },
+                  "situacao": {
+                    "contexto": "Um estacionamento cobra R$ 5 de entrada mais R$ 3 por hora. 2 horas custam R$ 11. Quanto custam 4 horas?",
+                    "metodos": [
+                      "Dobrar: 2 × R$ 11 = R$ 22",
+                      "Pagar e ver no comprovante",
+                      "Separar a entrada e somar só as horas"
+                    ],
+                    "pergunta": "Por que R$ 17, e não R$ 22?",
+                    "razoes": [
+                      "Porque estacionamento sempre dá desconto.",
+                      "Só a parte por hora soma: 4 h = 2 h + 2 h. A entrada é paga uma vez.",
+                      "Porque 17 é ímpar, como 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_funcional",
+                  "tabela": [
+                    {
+                      "certo": 0
+                    },
+                    {
+                      "certo": 7
+                    },
+                    {
+                      "certo": 14
+                    },
+                    {
+                      "certo": 21
+                    },
+                    {
+                      "certo": 28
+                    },
+                    {
+                      "certo": 35
+                    }
+                  ],
+                  "explanation": "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Dobrar cobra a entrada 2 vezes: 22 = 5 + 5 + 12. A entrada é uma só.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto vai custar antes de pagar.",
+                      "É a mesma matemática da aula: só as horas somam, 4 × 3 = 12. Com a entrada, R$ 17."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não é desconto: 1 hora custa 5 + 3 = R$ 8, mais que a metade de 11.",
+                      "f(4) = 28: as escolhas certas revelaram a regra, 4 × 7.",
+                      "3 horas custam 5 + 9 = R$ 14, que é par: ser ímpar ou par não decide."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A regra transforma f(5) em cinco parcelas f(1). O valor é 30."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Para uma função aditiva nos inteiros com f(1) = 6, quanto vale f(−2)?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>−12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>−6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use que 2 + (−2) = 0 e que a aditividade força f(0) = 0.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Para uma função aditiva nos inteiros com f(1) = 6, quanto vale f(−2)?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "12"
-            },
-            {
-              "id": "b",
-              "label": "−12"
-            },
-            {
-              "id": "c",
-              "label": "−6"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "f(2) vale 12. A soma com f(−2) precisa dar zero."
+          ]
         }
       }
     }
@@ -111,17 +212,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

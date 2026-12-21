@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+6 peças iguais, 3 caixas. Ponha os 2 separadores: toque num separador e depois numa posição.
 
-Distribua 4 peças idênticas em três caixas diferentes. Caixas vazias são permitidas. Quantos arranjos há?
+### Agora outro caso
 
-**Apoio.** Represente as peças em fila com dois separadores que podem ficar juntos.
-
-**Resposta e devolutiva.** 15. Escolhem-se duas posições para os separadores entre seis: C(6,2) = 15.
-
-### Aplique em outro caso
-
-Agora use 6 peças idênticas nas mesmas três caixas, com pelo menos uma em cada. Quantos arranjos há?
-
-**Apoio.** Coloque uma peça obrigatória em cada caixa antes de contar o restante.
-
-**Resposta e devolutiva.** 10. Sobram três peças livres. Com duas divisórias em cinco posições há C(5,2) = 10.
+Agora 5 peças e 7 posições. Monte uma fila com os 2 separadores.

@@ -4,6 +4,7 @@ import {
   areaBorda,
   areaContas,
   areaContorno,
+  areaFalaAntes,
   areaFalaTirou,
   areaMedidas,
 } from '@sistemazero/core/activity-games/explorador/k2'
@@ -33,6 +34,10 @@ import { useX3Arrasto } from './x3-comum'
  * No Inventor (`contorno: true`, aula 12): a borda da figura pintada e o contador “contorno: 24”
  * embaixo da malha. Tirar o pedaço redesenha a borda em volta do buraco (ela pisca) e o contador
  * mostra o contorno de agora (num canto, o mesmo); no erro do contorno, os dois ficam vermelhos.
+ *
+ * No Realizador (`mede: 'contorno'`, aula 17): o registro é do contorno, em cm (“6 + 4 + 6 + 4 =
+ * ☐☐” antes de tirar o canto, “sem o canto = ☐☐” depois); o contador mostra “?” até a lacuna do
+ * momento estar certa, e a borda nova pisca de novo no erro dela (`borda-nova`).
  */
 
 /** O canto da malha (coordenadas do quadro) e a bandeja “fora”. */
@@ -59,6 +64,7 @@ export function AreaGame({
   const contas = areaContas(config)
   const medidas = areaMedidas(config)
   const comTotal = contas.includes('total')
+  const medeContorno = config.mede === 'contorno'
   /** O quadradinho: maior no retângulo menor (como no protótipo, 60 e 52). */
   const C = linhas <= 5 ? 60 : 52
   const registro = play.registro
@@ -84,11 +90,15 @@ export function AreaGame({
   const antesDeTirar = fim < 0 ? contas : contas.slice(0, fim)
   const prontoTirar = antesDeTirar.every((_, i) => reg.feita(i))
   const passo = tirou ? 2 : comTotal && prontoTirar ? 1 : 0
+  /** Medindo o contorno, o contador só mostra o número depois da lacuna do momento certa. */
+  const contornoVisivel =
+    !medeContorno || (tirou ? fim >= 0 && reg.feita(fim) : prontoTirar && antesDeTirar.length > 0)
+  const contornoTexto = contornoVisivel ? String(areaContorno(config, tirou)) : '?'
 
   function tirar() {
     if (parado || tirou) return
     if (!prontoTirar) {
-      onSay(`Primeiro a área toda: complete ${linhas} × ${colunas} no registro.`)
+      onSay(areaFalaAntes(config))
       return
     }
     onPlay({ ...play, tirou: true })
@@ -132,14 +142,21 @@ export function AreaGame({
   const linhasMarcadas = marks.has('linhas')
   const contorno = marks.has('contorno')
   const buraco = marks.has('buraco')
+  const bordaNova = marks.has('borda-nova')
   const w = colunas * C
   const h = linhas * C
   const texto = (conta: (typeof contas)[number]) =>
-    conta === 'total'
-      ? `${linhas} × ${colunas} =`
-      : comTotal
-        ? `${medidas.total} − ${medidas.pedaco} =`
-        : 'sobram'
+    medeContorno
+      ? conta === 'total'
+        ? `${colunas} + ${linhas} + ${colunas} + ${linhas} =`
+        : 'sem o canto ='
+      : conta === 'total'
+        ? `${linhas} × ${colunas} =`
+        : comTotal
+          ? `${medidas.total} − ${medidas.pedaco} =`
+          : 'sobram'
+  /** A coluna do registro (medindo o contorno, mais à esquerda: a conta é mais longa). */
+  const regX = medeContorno ? 476 : 552
   return (
     <QuadroAula
       config={config}
@@ -205,6 +222,7 @@ export function AreaGame({
       {config.contorno ? (
         <>
           <svg
+            key={bordaNova ? 'borda-nova' : 'borda'}
             aria-hidden="true"
             width="1152"
             height="552"
@@ -215,7 +233,8 @@ export function AreaGame({
               inset: 0,
               pointerEvents: 'none',
               zIndex: 9,
-              animation: tirou && !contorno ? 'k2-brilha .6s ease-in-out 3' : undefined,
+              animation:
+                (tirou && !contorno) || bordaNova ? 'k2-brilha .6s ease-in-out 3' : undefined,
             }}
           >
             <path
@@ -233,7 +252,7 @@ export function AreaGame({
           </svg>
           <div
             role="status"
-            aria-label={`Contorno: ${areaContorno(config, tirou)}`}
+            aria-label={`Contorno: ${contornoTexto}`}
             className={cn('flex items-center', contorno && 'fg-wrong')}
             style={{
               ...em(OX, 472, undefined, 60),
@@ -265,7 +284,7 @@ export function AreaGame({
                 color: tema.main,
               }}
             >
-              {areaContorno(config, tirou)}
+              {contornoTexto}
             </span>
           </div>
         </>
@@ -393,8 +412,8 @@ export function AreaGame({
         : null}
 
       {comTotal ? (
-        <RotuloK2 left={552} top={84} cor={tema.deep}>
-          Registro
+        <RotuloK2 left={regX} top={84} cor={tema.deep}>
+          {medeContorno ? 'Registro do contorno, em cm' : 'Registro'}
         </RotuloK2>
       ) : (
         <RotuloK2 left={552} top={80} largura={280} cor={tema.deep} tamanho={20}>
@@ -407,10 +426,10 @@ export function AreaGame({
         return (
           <div key={conta}>
             <TextoK2
-              left={552}
+              left={regX}
               top={top}
               altura={70}
-              tamanho={40}
+              tamanho={medeContorno ? 36 : 40}
               cor={i > 0 && !reg.feita(i - 1) ? K2_APAGADO : K2_TINTA}
             >
               {texto(conta)}
@@ -426,7 +445,15 @@ export function AreaGame({
               left={730}
               top={top}
               disabled={parado || !liberada}
-              rotulo={`${conta === 'total' ? 'A área toda' : 'O que sobra'}: ${registro[i] ?? 'vazia'}`}
+              rotulo={`${
+                medeContorno
+                  ? conta === 'total'
+                    ? 'O contorno'
+                    : 'O contorno sem o canto'
+                  : conta === 'total'
+                    ? 'A área toda'
+                    : 'O que sobra'
+              }: ${registro[i] ?? 'vazia'}`}
             />
           </div>
         )
