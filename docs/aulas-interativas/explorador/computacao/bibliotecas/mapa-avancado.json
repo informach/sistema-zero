@@ -16,7 +16,7 @@
     },
     {
       "numero": 2,
-      "atividade": "computacao-explorador-avancado-caminho-som",
+      "atividade": "computacao-explorador-avancado-dupla",
       "titulo": "Caminho e som",
       "bncc": ["EF03CO03", "EF03CO02"],
       "rodadas": ["Duas partes, uma missão", "Junte os dois planos", "O sino mudou"],

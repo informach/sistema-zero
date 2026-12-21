@@ -19,7 +19,8 @@ const sourceNamespace = 'informach.computacao'
 const temas = [
   ['sino', 'pc-repeticao', 'Testar uma condição de parada perto, longe e já na partida.'],
   [
-    'caminho-som',
+    // A chave já identifica as tentativas da atividade. O título visível vem do roteiro.
+    'dupla',
     'pc-repeticao',
     'Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.',
   ],
