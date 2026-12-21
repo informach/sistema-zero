@@ -1533,12 +1533,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. A consulta a uma licença real é opcional e requer um adulto.",
           "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?"
         ],
         "professionalGuidance": [
           "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
-          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+          "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. A consulta a uma licença real é opcional e requer um adulto.",
           "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?"
         ],
         "variants": [
@@ -1701,7 +1701,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+              "rationale": "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. A consulta a uma licença real é opcional e requer um adulto.",
               "objective": "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."

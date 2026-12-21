@@ -37,7 +37,7 @@ O **Parque das Descobertas** reúne seis missões para crianças de 7 e 8 anos. 
 | Pare no sino | Testa a regra com o sino perto, longe e na partida. Nesse último caso, o robô precisa tocar uma vez sem andar. | EF03CO02 e EF03CO03 |
 | Caminho e som | Separa movimento e toque, testa a direção e programa o som na chegada. | EF03CO03 e EF03CO02 |
 | A história do tucano | Guarda a cena escolhida em três formatos, edita o verbo e compara o resultado com o áudio original. | EF03CO05 |
-| Busca acompanhada | Busca por palavras e por assunto, depois compara duas pistas para localizar o ninho. Completar a prática em dois navegadores reais. | EF03CO07 |
+| Busca no acervo | Busca por palavras e por assunto, depois compara duas pistas para localizar o ninho. A prática em dois navegadores reais é uma extensão opcional acompanhada. | EF03CO07 |
 | Antes de compartilhar | Respeita a recusa do colega, escolhe quem recebe a foto e prevê o que um repasse ainda revelaria. | EF03CO09 |
 | O show das luzes | Combina direção e condição de parada para acender as luzes uma vez na estrela. | EF03CO02 e EF03CO03 |
 

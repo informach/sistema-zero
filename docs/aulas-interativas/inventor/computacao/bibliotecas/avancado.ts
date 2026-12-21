@@ -39,7 +39,7 @@ const temas = [
   [
     'destino',
     'pc-logica-decisoes',
-    'Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.',
+    'Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.',
   ],
   [
     'boletim',

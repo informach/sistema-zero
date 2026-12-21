@@ -984,11 +984,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Destino das peças",
-        "description": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+        "description": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+            "observableResult": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1032,12 +1032,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
           "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
         ],
         "professionalGuidance": [
-          "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
-          "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
           "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
         ],
         "variants": [
@@ -1200,8 +1200,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-              "objective": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+              "rationale": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+              "objective": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],
@@ -1409,7 +1409,7 @@
                         "open": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
                         "skip": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho."
                       },
-                      "explanation": "Edição no mural local. Baixe a página para apresentar à turma com autorização. Peça uma resposta sobre o que aprenderam."
+                      "explanation": "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
                     }
                   }
                 },

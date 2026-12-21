@@ -48,7 +48,7 @@ export const parque = [
   'Pare no sino',
   'Caminho e som',
   'A história do tucano',
-  'Busca acompanhada',
+  'Busca no acervo',
   'Antes de compartilhar',
   'O show das luzes',
 ] as const
