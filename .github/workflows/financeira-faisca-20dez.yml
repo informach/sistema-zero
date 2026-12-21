@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: operacao-catalogo-staging-20dez
+  group: leitura-certificados-staging
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'cbac3b29de547be5100caa308d50b5570aeaf9f3'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '7563c3c386b5db32cb5c11b021466dc06a00bd87'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
