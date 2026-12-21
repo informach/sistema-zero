@@ -193,3 +193,9 @@ bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
 ```
 
 Na prévia do Admin, conferir as duas práticas, a transição depois do segundo vídeo e a preservação das referências de mídia e dos materiais. Nos fundamentos, alternar entre as condições e retomar a mesma aula para verificar a restauração. Conferir a devolutiva de uma tentativa incorreta e a conclusão com as duas práticas corretas.
+
+### Prática financeira dos adultos
+
+Nas páginas dos cursos de Educação financeira para responsáveis (Família) e educadores (Escola), quem tem acesso de estudo encontra três bibliotecas opcionais. A prévia editorial, a conta infantil e a recusa de acesso não recebem o painel. Cada biblioteca tem 12 casos de resposta aberta. Os critérios servem à autoavaliação. A resposta pessoal é mantida na página. Apenas as chaves dos casos revistos ficam no navegador por usuário e curso. Elas não contam para nota, certificado ou progresso das aulas.
+
+Ao atualizar as seis fontes, execute `bun docs/aulas-interativas/educacao-financeira/_producao/bibliotecas-adultas.ts` na raiz. A projeção entregue pelo servidor utiliza a variante de cada público. Rode novamente com `--check` para conferir os 72 casos. Esta modalidade dispensa a concessão de bibliotecas do Kids aos adultos.

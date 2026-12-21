@@ -1,0 +1,133 @@
+.fin-pratica {
+  background: var(--card, #fff);
+  color: var(--foreground, #183044);
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--border, #ccdbe4);
+  border-radius: 20px;
+  margin-block: 16px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.fin-pratica :is(h2, h3, h4, legend) {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 800;
+  margin-block: 4px 12px;
+}
+.fin-pratica h2,
+.fin-pratica button span,
+.fin-bar,
+.fin-pratica fieldset label,
+.fin-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fin-bar,
+.fin-pratica button span {
+  justify-content: space-between;
+}
+.fin-pratica :is(svg, input) {
+  flex-shrink: 0;
+}
+.fin-pratica p {
+  margin: 10px 0 14px;
+}
+.fin-niveis,
+.fin-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 12px;
+}
+.fin-pratica button {
+  border: 1px solid var(--border, #c8d9e4);
+  font-weight: 750;
+  text-align: left;
+  background: var(--background, #f4f8fc);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 46px;
+  cursor: pointer;
+  color: inherit;
+}
+.fin-pratica small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: block;
+  margin-block: 6px;
+}
+.fin-pratica progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #098475;
+}
+.fin-pratica dialog {
+  max-height: 88dvh;
+  width: min(94vw, 740px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 30px);
+  border-radius: 22px;
+  border: 0;
+  background: var(--card, #fff);
+  color: inherit;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.fin-pratica dialog::backdrop {
+  background: #0e2438aa;
+}
+.fin-pratica button:hover {
+  border-color: #078170;
+}
+.fin-pratica :is(button, textarea, input):focus-visible {
+  outline: 3px solid #dc8c1f;
+  outline-offset: 3px;
+}
+.fin-pratica textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #7794a6;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 6px;
+  font: inherit;
+  background: var(--background, #fff);
+  color: inherit;
+}
+.fin-pratica fieldset {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+.fin-pratica fieldset label {
+  margin-block: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.fin-pratica input {
+  width: 20px;
+  height: 20px;
+  accent-color: #007467;
+}
+.fin-retorno {
+  border-inline-start: 4px solid #088374;
+  margin-block: 20px;
+  padding-left: 16px;
+}
+.fin-acoes {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.fin-acoes button:last-child {
+  color: white;
+  background: #006d61;
+}
+.fin-pratica button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.fin-lista svg {
+  display: inline;
+  color: #078170;
+  width: 19px;
+}
