@@ -209,7 +209,12 @@ export function FaiscaGameMomentos({
                 aria-hidden
                 className={cn('size-5', momentoFeito(i) && 'fill-current text-amber-400')}
               />
-              <span className={cn(i !== index && 'sr-only sm:not-sr-only')}>{m.title}</span>
+              <span className={cn(i !== index && 'sr-only sm:not-sr-only')}>
+                {m.interaction.config.mechanic === 'aula_rl_computacao' &&
+                m.title === 'Como no vídeo'
+                  ? 'Primeiro teste'
+                  : m.title}
+              </span>
             </li>
           ))}
         </ol>

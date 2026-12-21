@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { type InteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
+import { readFileSync } from 'node:fs'
+import {
+  type InteractiveBlock,
+  isInteractiveBlock,
+  publicInteractiveBlock,
+} from '@sistemazero/core/learning'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { InteractiveLessonBlock } from '../src/components/learning-activity'
 
@@ -64,4 +69,24 @@ describe('o jogo da Faísca dentro da aula', () => {
   test('o bloco com a solução não chega ao player', () => {
     expect(marcacao(completo)).toContain('precisa de uma configuração válida')
   })
+})
+
+test('Oficina do Bairro também serve às formações com leitura e sem vídeo', () => {
+  for (const role of ['pais', 'educadores']) {
+    const doc = JSON.parse(
+      readFileSync(
+        import.meta.dir +
+          '/../../../docs/aulas-interativas/' +
+          role +
+          '/computacao/nativo/aula-1.manifesto.json',
+        'utf8',
+      ),
+    )
+    const block = doc.blocks[1].content
+    if (!isInteractiveBlock(block)) throw Error('Prática ausente')
+    const html = marcacao(publicInteractiveBlock(block))
+    expect(html).toContain('Primeiro teste')
+    expect(html).not.toContain('Como no vídeo')
+    expect(html).toContain('Agora outro caso')
+  }
 })
