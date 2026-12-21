@@ -84,7 +84,14 @@ export const cena = [
   'Guia do visitante',
   'Revisão antes da mostra',
 ] as const
+export const rali = [
+  'Um placar confiável',
+  'A foto em pacotes',
+  'Revisão entre colegas',
+  'Duas opiniões',
+] as const
 const niveis = {
+  'inventor-basico': rali,
   'construtor-avancado': cena,
   'construtor-intermediario': oficina,
   'construtor-basico': feira,
@@ -119,6 +126,7 @@ const variante: Record<Nivel, string> = {
   'construtor-basico': 'Explorar a feira',
   'construtor-intermediario': 'Explorar a oficina',
   'construtor-avancado': 'Explorar a mostra',
+  'inventor-basico': 'Explorar o Rali Lunar',
 }
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
@@ -129,7 +137,14 @@ export function ordemDosJogos(items: readonly Item[]) {
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
     if (
-      item?.ageBand !== (construtor ? 'construtor' : explorador ? 'explorador' : 'faisca') ||
+      item?.ageBand !==
+        (nivel === 'inventor-basico'
+          ? 'inventor'
+          : construtor
+            ? 'construtor'
+            : explorador
+              ? 'explorador'
+              : 'faisca') ||
       item.learningArea !== 'computacao'
     )
       return null

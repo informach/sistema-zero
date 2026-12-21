@@ -9,6 +9,7 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'inventor-basico': 'Inventor · Básico',
   basico: 'Faísca · Básico',
   intermediario: 'Faísca · Intermediário',
   avancado: 'Faísca · Avançado',
@@ -57,13 +58,16 @@ export function MapaComputacao({
     const controller = new AbortController()
     const { signal } = controller
     const channel = new MessageChannel()
+    const rali = nivel === 'inventor-basico'
     const feira = nivel.startsWith('construtor-')
     const key = [
-      feira
-        ? 'sz.computacao.construtor.v1'
-        : nivel.startsWith('explorador-')
-          ? 'sz.computacao.explorador.v1'
-          : 'sz.computacao.faisca.v1',
+      rali
+        ? 'sz.computacao.inventor.v1'
+        : feira
+          ? 'sz.computacao.construtor.v1'
+          : nivel.startsWith('explorador-')
+            ? 'sz.computacao.explorador.v1'
+            : 'sz.computacao.faisca.v1',
       subject,
       library,
       ...items.map((i) => i.revisionId),
@@ -120,22 +124,26 @@ export function MapaComputacao({
           return
         }
         if (
-          nivel === 'construtor-avancado' &&
-          data.type === 'observacoes' &&
+          ((nivel === 'construtor-avancado' && data.type === 'observacoes') ||
+            (rali && (data.type === 'observacoes' || data.type === 'diario'))) &&
           typeof data.text === 'string' &&
-          data.text.length <= 12000
+          data.text.length <= (data.type === 'diario' ? 85000 : 12000)
         ) {
           const link = document.createElement('a')
           const url = URL.createObjectURL(
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
           link.href = url
-          link.download = 'Observacoes-Feira-em-Cena.txt'
+          link.download = rali
+            ? data.type === 'diario'
+              ? 'Rali-Lunar-Diario.txt'
+              : 'Observacoes-Rali-Lunar.txt'
+            : 'Observacoes-Feira-em-Cena.txt'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
         }
-        if (feira && data.type === 'manual') {
+        if ((feira || rali) && data.type === 'manual') {
           // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
           if (
             !(data.png instanceof Blob) ||
@@ -146,8 +154,9 @@ export function MapaComputacao({
           const link = document.createElement('a')
           const url = URL.createObjectURL(data.png)
           link.href = url
-          link.download =
-            nivel === 'construtor-avancado'
+          link.download = rali
+            ? 'Rali-Lunar-Chegada.png'
+            : nivel === 'construtor-avancado'
               ? data.game === 0
                 ? 'Meu-piso.png'
                 : data.game === 6
@@ -178,7 +187,7 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (feira || nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
+          (rali || feira || nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
         ) {
           // A matriz só é carregada ao abrir a área do adulto.
           try {
@@ -274,15 +283,17 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel?.startsWith('construtor-')
-            ? 'Não deu para abrir a feira agora.'
-            : nivel === 'explorador-avancado'
-              ? 'Não deu para abrir o parque agora.'
-              : nivel === 'explorador-intermediario'
-                ? 'Não deu para abrir a estação agora.'
-                : nivel === 'explorador-basico'
-                  ? 'Não deu para abrir a vila agora.'
-                  : 'Não deu para abrir as ilhas agora.'
+          nivel === 'inventor-basico'
+            ? 'Não deu para abrir o Rali Lunar agora.'
+            : nivel?.startsWith('construtor-')
+              ? 'Não deu para abrir a feira agora.'
+              : nivel === 'explorador-avancado'
+                ? 'Não deu para abrir o parque agora.'
+                : nivel === 'explorador-intermediario'
+                  ? 'Não deu para abrir a estação agora.'
+                  : nivel === 'explorador-basico'
+                    ? 'Não deu para abrir a vila agora.'
+                    : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -294,7 +305,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'inventor-basico' || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }

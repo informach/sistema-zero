@@ -1,0 +1,58 @@
+{
+  "biblioteca": "computacao-inventor-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-inventor-basico-placar",
+      "titulo": "Um placar confiável",
+      "bncc": ["EF06CO01", "EF06CO05", "EF06CO02"],
+      "rodadas": ["Separe os dados", "Monte o programa", "Ache o primeiro erro"],
+      "evidencias": [
+        "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+        "Monta sequência, repetição e condição. Compara previsão e resultado.",
+        "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-inventor-basico-pacotes",
+      "titulo": "A foto em pacotes",
+      "bncc": ["EF06CO07"],
+      "rodadas": ["Da pista até a base", "Fora de ordem", "Uma falha na rede"],
+      "evidencias": [
+        "Divide uma imagem e acompanha os pacotes pelos roteadores.",
+        "Reordena dados no destino usando identificadores.",
+        "Identifica a lacuna e solicita uma retransmissão."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-inventor-basico-revisao",
+      "titulo": "Revisão entre colegas",
+      "bncc": ["EF06CO09"],
+      "rodadas": ["O que aconteceu?", "Reescreva o recado", "Responda à colega"],
+      "evidencias": [
+        "Compara a mesma pista em duas telas e reproduz a falha relatada.",
+        "Reformula a crítica com evidência e proposta concreta.",
+        "Responde com respeito e combina nova verificação."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-inventor-basico-opinioes",
+      "titulo": "Duas opiniões",
+      "bncc": ["EF07CO08"],
+      "rodadas": [
+        "Qual é a preocupação?",
+        "Uma discordância respeitosa",
+        "Uma solução para testar"
+      ],
+      "evidencias": [
+        "Distingue duas opiniões e seus motivos.",
+        "Reconstitui a posição alheia antes de discordar.",
+        "Testa uma solução que atende às duas necessidades."
+      ]
+    }
+  ]
+}

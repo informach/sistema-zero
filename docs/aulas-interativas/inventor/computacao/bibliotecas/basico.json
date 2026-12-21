@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-inventor-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-inventor-basico",
+    "title": "Computação • Inventor • Básico",
+    "description": "Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-placar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Um placar confiável",
+        "description": "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monta sequência, repetição e condição. Compara previsão e resultado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+          "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
+        ],
+        "professionalGuidance": [
+          "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
+          "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+          "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Separe os dados",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Separe os dados Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+                    "hints": [
+                      "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "types-012021-1",
+                          "label": "Apelidos como texto, pontos como números, bônus lógico e total numérico"
+                        },
+                        {
+                          "id": "types-012021-0",
+                          "label": "Total como texto"
+                        },
+                        {
+                          "id": "mixed",
+                          "label": "Tipos de entrada trocados"
+                        },
+                        {
+                          "id": "types-012021-2",
+                          "label": "Total lógico"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "types-012021-1",
+                      "feedbackByChoiceId": {
+                        "types-012021-0": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
+                        "mixed": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
+                        "types-012021-2": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                      },
+                      "explanation": "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Monte o programa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte o programa Monte o programa e preveja o total. Cada estrela vale dois pontos extras. Use Passo para ver um lance por vez.",
+                    "hints": [
+                      "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "loop-6",
+                          "label": "Acumular com bônus e prever 6"
+                        },
+                        {
+                          "id": "loop-8",
+                          "label": "Acumular com bônus e prever 8"
+                        },
+                        {
+                          "id": "loop-12",
+                          "label": "Acumular com bônus e prever 12"
+                        },
+                        {
+                          "id": "replace",
+                          "label": "Substituir a soma pelo lance"
+                        },
+                        {
+                          "id": "sequence",
+                          "label": "Iniciar ou repetir fora de ordem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "loop-8",
+                      "feedbackByChoiceId": {
+                        "loop-6": "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela.",
+                        "loop-12": "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela.",
+                        "replace": "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela.",
+                        "sequence": "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela."
+                      },
+                      "explanation": "A soma dos três lances é seis. Uma estrela acrescentou dois. O programa terminou com oito pontos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Ache o primeiro erro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ache o primeiro erro Rode o teste. Toque na primeira linha em que os totais diferem. Mude a regra e execute outra vez.",
+                    "hints": [
+                      "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "line3-points-1",
+                          "label": "Início da segunda partida, zerar pontos por partida"
+                        },
+                        {
+                          "id": "line3-points-0",
+                          "label": "Zerar somente ao abrir"
+                        },
+                        {
+                          "id": "line3-points-2",
+                          "label": "Zerar a cada lance"
+                        },
+                        {
+                          "id": "nickname",
+                          "label": "Zerar o apelido"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Marcar outra linha"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "line3-points-1",
+                      "feedbackByChoiceId": {
+                        "line3-points-0": "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido.",
+                        "line3-points-2": "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido.",
+                        "nickname": "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido.",
+                        "other": "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido."
+                      },
+                      "explanation": "As duas partidas começaram em zero. O apelido ficou guardado e cada total usou só seus próprios lances."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+              "objective": "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-pacotes",
+      "contentVersion": 1,
+      "content": {
+        "title": "A foto em pacotes",
+        "description": "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Divide uma imagem e acompanha os pacotes pelos roteadores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reordena dados no destino usando identificadores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Identifica a lacuna e solicita uma retransmissão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Divida a foto. Envie um par por cada caminho e observe por quais equipamentos ele passa.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
+        ],
+        "professionalGuidance": [
+          "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
+          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Da pista até a base",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da pista até a base Divida a foto. Envie um par por cada caminho e observe por quais equipamentos ele passa.",
+                    "hints": [
+                      "Cada caminho passa por um roteador. Troque de caminho no segundo envio. A base precisa receber quatro pacotes."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "a",
+                          "label": "Via A"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Via B"
+                        },
+                        {
+                          "id": "base",
+                          "label": "Receber os quatro pacotes na base"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [["a", "base"], ["b", "base"]],
+                      "explanation": "A foto foi dividida e cada pacote passou por equipamentos até a base. O número indica sua posição na imagem."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Fora de ordem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Fora de ordem Na base, os pacotes se misturaram. Toque nas peças na ordem da foto, da esquerda para a direita, linha por linha.",
+                    "hints": [
+                      "A etiqueta mostra a posição original. Na primeira linha ficam os pacotes um e dois. Você pode desfazer a última escolha."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "p4",
+                          "label": "Pacote 4"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "Pacote 2"
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Pacote 1"
+                        },
+                        {
+                          "id": "p3",
+                          "label": "Pacote 3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A numeração recuperou a imagem mesmo com a entrega fora de ordem. O desenho atravessa as bordas das peças."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma falha na rede",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma falha na rede A foto nova tem seis partes. Localize o pacote ausente, peça o reenvio e confira a imagem reconstruída.",
+                    "hints": [
+                      "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "packet-1",
+                          "label": "Reenviar pacote 1"
+                        },
+                        {
+                          "id": "packet-2",
+                          "label": "Reenviar pacote 2"
+                        },
+                        {
+                          "id": "packet-3",
+                          "label": "Reenviar pacote 3"
+                        },
+                        {
+                          "id": "packet-4",
+                          "label": "Reenviar pacote 4"
+                        },
+                        {
+                          "id": "packet-5",
+                          "label": "Reenviar pacote 5"
+                        },
+                        {
+                          "id": "packet-6",
+                          "label": "Reenviar pacote 6"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "packet-5",
+                      "feedbackByChoiceId": {
+                        "packet-1": "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição.",
+                        "packet-2": "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição.",
+                        "packet-3": "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição.",
+                        "packet-4": "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição.",
+                        "packet-6": "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição."
+                      },
+                      "explanation": "O pacote que faltava completou a foto. Foi suficiente reenviar só aquela parte."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+              "objective": "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-revisao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Revisão entre colegas",
+        "description": "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara a mesma pista em duas telas e reproduz a falha relatada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reformula a crítica com evidência e proposta concreta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Responde com respeito e combina nova verificação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+          "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
+        ],
+        "professionalGuidance": [
+          "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
+          "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+          "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O que aconteceu?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que aconteceu? Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+                    "hints": [
+                      "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "single",
+                          "label": "Testar em apenas uma tela"
+                        },
+                        {
+                          "id": "ice-mobile",
+                          "label": "Comparar as duas telas no gelo e reproduzir a falha no celular"
+                        },
+                        {
+                          "id": "other",
+                          "label": "Outra condição de teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ice-mobile",
+                      "feedbackByChoiceId": {
+                        "single": "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?",
+                        "other": "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?"
+                      },
+                      "explanation": "Na pista de gelo, os pontos aparecem no computador e ficam cobertos no celular. Agora a equipe pode repetir o teste."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Reescreva o recado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Reescreva o recado Troque o recado “Tá tudo errado!” por três trechos. Diga onde testou, o que viu e o que sugere.",
+                    "hints": [
+                      "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "report-230",
+                          "label": "Contexto, observação e proposta"
+                        },
+                        {
+                          "id": "sequence",
+                          "label": "Contexto e observação fora de ordem"
+                        },
+                        {
+                          "id": "attack",
+                          "label": "Culpar a colega ou exigir uma mudança"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "report-230",
+                      "feedbackByChoiceId": {
+                        "sequence": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
+                        "attack": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar."
+                      },
+                      "explanation": "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Responda à colega",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Responda à colega Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+                    "hints": [
+                      "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "reply-01",
+                          "label": "Confirmar a leitura no celular e propor testar o computador"
+                        },
+                        {
+                          "id": "reply-11",
+                          "label": "Generalizar para qualquer aparelho"
+                        },
+                        {
+                          "id": "reply-00",
+                          "label": "Deixar a tarefa para a colega"
+                        },
+                        {
+                          "id": "reply-10",
+                          "label": "Generalizar e transferir a tarefa"
+                        },
+                        {
+                          "id": "untested",
+                          "label": "Responder sem testar a mudança"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "reply-01",
+                      "feedbackByChoiceId": {
+                        "reply-11": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
+                        "reply-00": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
+                        "reply-10": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
+                        "untested": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
+                      },
+                      "explanation": "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+              "objective": "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-opinioes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas opiniões",
+        "description": "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue duas opiniões e seus motivos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reconstitui a posição alheia antes de discordar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa uma solução que atende às duas necessidades.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Leia as mensagens. Escolha o que cada pessoa quer conseguir na chegada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+          "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
+          "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+          "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual é a preocupação?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é a preocupação? Leia as mensagens. Escolha o que cada pessoa quer conseguir na chegada.",
+                    "hints": [
+                      "Procure o motivo, além da preferência. Uma pessoa quer perceber o fim da corrida. A outra quer ler a pontuação."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "reasons-01",
+                          "label": "Davi quer perceber o fim e Mel quer ler os pontos"
+                        },
+                        {
+                          "id": "reasons-10",
+                          "label": "Inverter os motivos"
+                        },
+                        {
+                          "id": "reasons-00",
+                          "label": "Ambos querem perceber o fim"
+                        },
+                        {
+                          "id": "reasons-11",
+                          "label": "Ambos querem ler os pontos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "reasons-01",
+                      "feedbackByChoiceId": {
+                        "reasons-10": "Procure o motivo, além da preferência. Uma pessoa quer perceber o fim da corrida. A outra quer ler a pontuação.",
+                        "reasons-00": "Procure o motivo, além da preferência. Uma pessoa quer perceber o fim da corrida. A outra quer ler a pontuação.",
+                        "reasons-11": "Procure o motivo, além da preferência. Uma pessoa quer perceber o fim da corrida. A outra quer ler a pontuação."
+                      },
+                      "explanation": "Você identificou duas necessidades diferentes. Destacar a chegada e manter a pontuação legível são objetivos legítimos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma discordância respeitosa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma discordância respeitosa Escolha uma posição. Reconheça o motivo de quem pensa diferente e explique sua preferência sem desqualificar ninguém.",
+                    "hints": [
+                      "Releia a mensagem da outra pessoa. Retome a preocupação dela antes de defender o que você prefere."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "respect",
+                          "label": "Reconhecer a outra necessidade e justificar a própria escolha"
+                        },
+                        {
+                          "id": "distort",
+                          "label": "Atribuir outro motivo à pessoa"
+                        },
+                        {
+                          "id": "attack",
+                          "label": "Desqualificar a pessoa em vez de defender a proposta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "respect",
+                      "feedbackByChoiceId": {
+                        "distort": "Releia a mensagem da outra pessoa. Retome a preocupação dela antes de defender o que você prefere.",
+                        "attack": "Releia a mensagem da outra pessoa. Retome a preocupação dela antes de defender o que você prefere."
+                      },
+                      "explanation": "Você discordou de uma ideia e reconheceu o motivo da outra pessoa. As duas posições podem contribuir para o projeto."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma solução para testar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma solução para testar Crie uma chegada que sinalize o fim e deixe o placar livre. Escolha como a turma vai avaliar a proposta e simule o teste.",
+                    "hints": [
+                      "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "readable",
+                          "label": "Testar uma faixa ou faíscas que sinalizam a chegada e preservam a leitura"
+                        },
+                        {
+                          "id": "cover",
+                          "label": "Cobrir a pontuação"
+                        },
+                        {
+                          "id": "absent",
+                          "label": "Omitir o sinal"
+                        },
+                        {
+                          "id": "vote",
+                          "label": "Apenas votar ou não testar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "readable",
+                      "feedbackByChoiceId": {
+                        "cover": "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?",
+                        "absent": "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?",
+                        "vote": "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?"
+                      },
+                      "explanation": "O grupo percebeu o fim e conseguiu ler a pontuação. A resposta da equipe simulada é um ponto de partida para testar com colegas reais."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+              "objective": "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}
