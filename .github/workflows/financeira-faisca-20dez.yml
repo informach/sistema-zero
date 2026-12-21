@@ -1,4 +1,4 @@
-name: Computação • famílias e educadores • catálogo de staging
+name: Cursos e bibliotecas • catálogo de staging
 on:
   push:
     branches: ['ops/financeira-faisca-20dez']
@@ -10,25 +10,30 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'db2e802cfebb30575e56685dbfb4be0e36c2998c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'cbac3b29de547be5100caa308d50b5570aeaf9f3'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 30b1fcde85623439dd2f6790c3876f021a2dd3ce
+          ref: 0865687c1e5a96add6ee87ed33947eec2f936d4f
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
             .railway
             scripts/ci
             scripts/release
+            docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/avaliacao
+            docs/aulas-interativas/pais/educacao-financeira/nativo
+            docs/aulas-interativas/educacao-financeira/_producao
+            docs/aulas-interativas/visionario/computacao/bibliotecas
+            docs/aulas-interativas/realizador/computacao/bibliotecas
             docs/aulas-interativas/pais/computacao/nativo
             docs/aulas-interativas/educadores/computacao/nativo
             docs/aulas-interativas/computacao/_producao
             docs/aulas-interativas/matematica-olimpica/producao
       - uses: ./.github/actions/setup-railway
-      - name: Curso de Computação • famílias e educadores
+      - name: Curso de Cursos e bibliotecas
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -79,124 +84,21 @@ jobs:
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
-          async function lessons(p,call) {
-           const aplicar=false
-           const {docs,matriz,course}=p.payload
-           const {slug,title,audience,learner,distribution}=course
-           const teacher=slug==='computacao-realizador-educadores'
-           const report={slug,aplicar,service:process.env.RAILWAY_GIT_COMMIT_SHA,published:0,refs:0,practices:0}
-           const same=(a,b)=>Bun.deepEquals(a,b,true)
-           const check=(value,reason)=>{if(!value)throw Error('review-'+reason)}
-           let stage='scope'
-           try{
-           check(['141403855f68635198738eb46851d5061cf78cf2','8024603bda7ca8df6e514ecf22ccc1d1ff1cdeae','30b1fcde85623439dd2f6790c3876f021a2dd3ce'].includes(report.service),'version')
-           check(teacher ? audience==='adult'&&learner==='child'&&distribution==='escola':slug==='computacao-realizador-responsaveis'&&audience==='kids'&&learner==='parents'&&distribution==='familia','distribution')
-           check(docs.length===22&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+(i===21?'-simulado-final':'-aula-'+(i+1))&&d.version===5&&d.blocks.every(b=>!!b.content)&&(
-           i===21?d.blocks.length===2&&d.blocks[1].content.kind==='quiz'&&d.blocks[1].content.questions.length===10&&d.blocks[1].content.passingScore===70&&d.sections[0].completion.blockIds.join()==='simulado-final':
-           d.blocks.length===5&&d.sections.length===2&&d.sections.flatMap(s=>s.completion.blockIds).join()==='faca-voce,mediacao'&&d.blocks.filter(b=>b.content.kind==='interactive'&&b.content.required).length===2&&matriz[d.lessonSlug]?.length)),'documents')
-           const attrs={slug,title,audience,learner,distribution,modality:'recorded',sequentialLock:false,videoBeforeActivity:false,
-           subtitle:teacher?'Planeje aulas, teste soluções e observe como a turma aprende Computação.':'Acompanhe as descobertas de crianças e adolescentes, com e sem tela.',
-           description:teacher?'Da Educação Infantil ao Ensino Médio, experimente estratégias de ensino alinhadas à BNCC Computação. Planeje intervenções, investigue erros e avalie soluções em 21 aulas práticas e um simulado final.':'Aprenda a oferecer pistas sem resolver pela criança. Em 21 aulas, explore jogos de lógica, privacidade, segurança digital e projetos em família. Teste suas decisões em um simulado final.'}
-           const modules=[
-           {title:'Regras e registros',summary:'Compare arquivos, organize pedidos e investigue condições de limite.'},
-           {title:'Redes, dados e automação',summary:'Teste a conexão, proteja informações e confira o resultado de uma regra.'},
-           {title:'Projetos e convivência',summary:'Programe um carrinho, planeje a colaboração e compare soluções.'},
-           {title:teacher?'Prática docente':'Acompanhamento em família',summary:'Seis oficinas por etapa escolar e um simulado final com dez situações.'}]
-           const limits=[0,5,10,15,22]
-           stage='course'
-           const list=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(x=>x.slug===slug)
-           check(list.length<=1,'duplicated')
-           let c=list[0]
-           if(!c&&aplicar)c=await call('/courses','POST',{...attrs,status:'draft'})
-           check(c,'missing')
-           const path='/courses/'+c.id
-           const get=()=>call(path)
-           const valid=t=>Object.entries(attrs).every(([k,v])=>(k==='distribution'?t.destination:t[k])===v)&&t.origin==='app_specific'&&['draft','published'].includes(t.status)&&t.modules.length<=4&&t.modules.every((m,j)=>m.title===modules[j].title&&m.lessons.length<=limits[j+1]-limits[j]&&m.lessons.every((l,i)=>l.slug===docs[limits[j]+i].lessonSlug&&l.title===docs[limits[j]+i].title))
-           let tree=await get()
-           report.target=[tree.audience,tree.learner,tree.destination,tree.origin]
-           check(valid(tree),'metadata')
-           const create=aplicar&&tree.status==='draft'
-           stage='modules'
-           if(create)for(const m of modules.slice(tree.modules.length))await call(path+'/modules','POST',m)
-           tree=await get()
-           check(valid(tree)&&tree.modules.length===4,'modules')
-           for(const [i,d] of docs.entries()){
-            const j=i<5?0:i<10?1:i<15?2:3
-            const mod=tree.modules[j]
-            let l=mod.lessons[i-limits[j]]
-            report.lesson=i+1
-            stage='lesson'
-            if(!l&&create)l=await call('/modules/'+mod.id+'/lessons','POST',{slug:d.lessonSlug,title:d.title,isPublished:false})
-            check(l&&l.slug===d.lessonSlug,'lesson')
-            const lesson='/lessons/'+l.id, draft=lesson+'/draft'
-            if(i<21){
-             stage='curriculum'
-             const readRefs=async()=> (await call(lesson+'/curriculum-refs')).refs.map(({code,text})=>({code,text}))
-             let got=await readRefs()
-             const refs=matriz[d.lessonSlug]
-             if(!got.length&&create&&!l.isPublished){
-              await call(lesson+'/curriculum-refs','PUT',{refs})
-              got=await readRefs()
-             }
-             check(same(got,refs),'refs')
-             report.refs+=got.length
-            }
-            stage='import'
-            let ed=await call(draft)
-            check(ed.document.slug===l.slug&&ed.document.title===d.title&&!ed.canUndoRestore&&!ed.document.attachments.length&&!ed.document.plannedVideos.length,'draft')
-            const matches=doc=>doc.blocks.length===d.blocks.length&&d.blocks.every((b,n)=>same(b.content,doc.blocks[n].content))&&doc.sections.length===d.sections.length&&d.sections.every((s,n)=>{
-              const r=doc.sections[n],ids=keys=>keys.map(k=>doc.blocks[d.blocks.findIndex(b=>b.key===k)].id)
-              return r.title===s.title&&r.objective===s.objective&&r.intent===s.intent&&same(ids(s.blockKeys),r.blockIds)&&same(ids(s.completion.blockIds),r.completion?.blockIds)
-            })
-            if(!ed.document.blocks.length){
-             check(create&&!l.isPublished,'blank')
-             const pre=await call(lesson+'/import-preview','POST',{document:d,mode:'preserve'})
-             check(pre.fingerprint===ed.revision&&!pre.removedExamples.length&&(!pre.removedSections.length||isEmptyInitialSection(l.id,ed,pre))&&pre.blocks.every(b=>b.action==='create'),'preview')
-             await call(lesson+'/import-learning','POST',{document:d,mode:'preserve',expectedFingerprint:ed.revision,operationId:crypto.randomUUID()})
-             ed=await call(draft)
-            }
-            stage='content'
-            check(matches(ed.document),'content')
-            if(!l.isPublished){
-             check(create,'unpublished')
-             const cmd=()=>({expectedRevision:ed.revision,operationId:crypto.randomUUID(),readyVideoIds:[]})
-             stage='validation'
-             const issues=await call(draft+'/validate','POST',cmd())
-             if(issues.length)report.issues=issues.map(x=>x.message?.slice(0,120))
-             check(!issues.length,'validation')
-             stage='publish'
-             await call(draft+'/publish','POST',cmd())
-            }
-            stage='readback'
-            const live=(await call(draft+'/published')).document
-            check(matches(live),'published')
-            report.published++
-            report.practices+=live.blocks.filter(b=>b.content.kind==='interactive').length
+          async function lessons(p,call){
+           const [a,b]=p.payload,slug=a.courseSlug
+           const c=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.find(c=>c.slug===slug)
+           const t=await call('/courses/'+c.id)
+           const results=[]
+           for(const m of [a,b]){
+           const l=t.modules.flatMap(m=>m.lessons).find(l=>l.slug===m.lessonSlug)
+           const path='/lessons/'+l.id
+           const ed=await call(path+'/draft'), live=(await call(path+'/draft/published')).document
+           const diff=await call(path+'/import-preview','POST',{document:m,mode:'preserve'})
+           const info=d=>[d.blocks.map(b=>b.content.kind),d.attachments.length,d.plannedVideos.length]
+           results.push({id:m.lessonSlug,canUndo:ed.canUndoRestore,draft:info(ed.document),live:info(live),edits:diff.blocks.map(x=>[x.action,x.label]),removed:diff.removedSections.length})
            }
-           stage='publish-course'
-           tree=await get()
-           const complete=t=>valid(t)&&t.modules.length===4&&t.modules.every((m,j)=>m.lessons.length===limits[j+1]-limits[j]&&m.lessons.every(l=>l.isPublished))
-           check(complete(tree),'incomplete')
-           if(create)await call(path,'PATCH',{...attrs,coverImageUrl:tree.coverImageUrl,status:'published',version:tree.version})
-           tree=await get()
-           check(tree.status==='published'&&complete(tree),'course-publication')
-           report.modules=tree.modules.map(m=>m.lessons.length)
-           report.status=tree.status
-           }catch(e){
-           report.error=stage
-           report.detail=e.message.match(/^review-[a-z]+$/)?.[0]??e.message.match(/: (\d{3}) /)?.[1]??'API'
-           report.code=e.message.match(/"code":"([A-Z_]+)"/)?.[1]
-           }
-           return report
+           return results
           }
-          const all=read(dir+'computacao/_producao/catalogo-nativo.json').courses
-          if(all.length!==2)throw Error('Escopo')
-          let error=false
-          for(const {folder,lessons,slug,title,audience,learner,distribution} of all){
-           const docs=lessons.map(read)
-           const r=request(source,async(p,payload)=>run({...p,payload}),{docs,matriz:read(folder+'/referencias-bncc.json'),course:{slug,title,audience,learner,distribution}})
-           console.log('CONFERENCIA '+JSON.stringify(r))
-           if(r.error)error=true
-          }
-          if(error)throw Error('Conferir o recibo editorial')
+          const pairs=[['pais/apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa','pais/apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao'],['pais/educacao-financeira/nativo/aula-20','pais/educacao-financeira/nativo/simulado-final-formacao']]
+          for(const pair of pairs)console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,payload)=>run({...p,payload}),pair.map(f=>read(dir+f+'.manifesto.json')))))
           NODE
