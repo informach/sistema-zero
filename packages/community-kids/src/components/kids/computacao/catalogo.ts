@@ -46,7 +46,7 @@ export const estacao = [
 export const festas = { ride: 'Passeio de trem', dance: 'Dança do robô' } as const
 export const parque = [
   'Pare no sino',
-  'Dupla em ação',
+  'Caminho e som',
   'A história do tucano',
   'Busca acompanhada',
   'Antes de compartilhar',

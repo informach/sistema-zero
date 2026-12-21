@@ -1733,7 +1733,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Passe a vez. Depois, abra a caixa.",
+                    "prompt": "Toque no relógio. Depois, abra a caixa.",
                     "hints": ["O tempo passou. Alguma ficha entrou ou saiu?"],
                     "kind": "faisca_game",
                     "config": {

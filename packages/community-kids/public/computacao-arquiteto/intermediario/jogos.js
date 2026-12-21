@@ -998,7 +998,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>O mural é local. Para acompanhar negociação e circulação real, use uma dupla e uma rede pedagógica fechada com autorização. Não use dados pessoais.</p><p>' +
+      '<p>O mural é local. O estudante resolve a simulação sozinho. Uma troca real é opcional e exige rede fechada, mediação e autorização. Não use dados pessoais.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +

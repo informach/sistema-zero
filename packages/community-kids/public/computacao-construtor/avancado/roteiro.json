@@ -5,7 +5,7 @@
     {
       "title": "Um piso inteiro",
       "bncc": "EF04CO03",
-      "adult": "Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.",
+      "adult": "A criança prevê quantas peças serão usadas, programa o piso e confere a previsão. Depois pode mudar o tamanho no laboratório.",
       "rounds": [
         [
           "Uma fileira de azulejos",
@@ -57,7 +57,7 @@
     {
       "title": "Atendimento da feira",
       "bncc": "EF15CO02",
-      "adult": "Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.",
+      "adult": "A criança monta a rotina e acompanha cada visitante. Na última rodada, observe como adapta a regra.",
       "rounds": [
         [
           "Organize a recepção",
@@ -67,7 +67,7 @@
         ],
         [
           "Uma regra para a fila",
-          "Com um colega, programe a recepção. Quem tem ingresso entra. Os demais vão ao balcão.",
+          "Programe a recepção. Quem tem ingresso entra. Os demais vão ao balcão.",
           "A regra precisa rodar para cada pessoa. Escolha o destino de quem tem ingresso.",
           "Cada pessoa passou pelo mesmo teste. A resposta decidiu o caminho."
         ],
@@ -83,7 +83,7 @@
     {
       "title": "Montagem em equipe",
       "bncc": "EF15CO04",
-      "adult": "Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.",
+      "adult": "Observe se a criança sabe explicar de que resultado cada etapa precisa para começar. Pode testar outra ordem para verificar.",
       "rounds": [
         [
           "Separe as tarefas",
@@ -109,7 +109,7 @@
     {
       "title": "O mapa em trânsito",
       "bncc": "EF15CO05",
-      "adult": "Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.",
+      "adult": "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
       "rounds": [
         [
           "Guarde o caminho",
@@ -161,7 +161,7 @@
     {
       "title": "Um trabalho que mudou",
       "bncc": "EF05CO10",
-      "adult": "Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.",
+      "adult": "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
       "rounds": [
         [
           "Entreviste Joana",
@@ -213,7 +213,7 @@
     {
       "title": "Guia do visitante",
       "bncc": "EF15CO08",
-      "adult": "Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.",
+      "adult": "Na visita simulada, como chegar à oficina de Arte sem escadas? A criança pode refazer o percurso seguindo apenas seu guia.",
       "rounds": [
         [
           "Busque uma rota sem escadas",
@@ -234,7 +234,7 @@
           "Seu guia está pronto para a revisão. Ele mostra caminho, horário e fontes."
         ]
       ],
-      "ask": "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?"
+      "ask": "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?"
     },
     {
       "title": "Revisão antes da mostra",
@@ -338,7 +338,7 @@
     "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
     "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?",
     "Quando seria melhor usar o mapa em rede do que a cópia salva?",
-    "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?",
+    "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?",
     "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?"
   ],
   "msg": {

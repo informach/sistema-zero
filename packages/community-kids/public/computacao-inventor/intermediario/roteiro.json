@@ -153,7 +153,7 @@
       "bncc": "EF07CO09",
       "stops": ["Reconhecer", "Apoiar", "Debater"],
       "icons": ["messages-square", "heart-handshake", "users"],
-      "adult": "Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+      "adult": "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
       "ask": "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?",
       "rounds": [
         [
@@ -172,7 +172,7 @@
           "Uma decisão em grupo",
           "Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
           "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
-          "Vocês combinaram apoio em particular e ajuda pelo canal oficial. Agora debatam com um adulto o que muda quando a publicação continua circulando."
+          "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
         ]
       ]
     }

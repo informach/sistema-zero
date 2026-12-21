@@ -413,7 +413,7 @@ const robo = defineExplorador(
     label: 'Para onde o robô vai?',
     guide: {
       skill: 'A direita de quem anda',
-      home: 'A direita do robô depende de para onde ele olha. Brinquem de robô: a criança dá os comandos e você anda.',
+      home: 'A direita do robô depende de para onde ele olha. A criança pode desenhar comandos para o robô e seguir suas próprias setas.',
     },
     configIssue(config) {
       const cartao = cartaoIssue(config, ['seta'])
@@ -793,7 +793,7 @@ const grafico = defineExplorador(
     label: 'A tabela da turma',
     guide: {
       skill: 'Ler gráficos e tabelas',
-      home: 'A legenda diz quanto vale cada figura. Façam um gráfico de votos da família e perguntem quem ganhou e por quanto.',
+      home: 'A legenda diz quanto vale cada figura. A criança pode inventar votos, montar um gráfico e contar quem ganhou e por quanto.',
     },
     configIssue(config) {
       const cartao = cartaoIssue(config, ['numero'])

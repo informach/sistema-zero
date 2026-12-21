@@ -359,7 +359,7 @@ const voltas = defineExplorador(
     label: 'O robô e as voltas',
     guide: {
       skill: 'Direção de quem anda e giros repetidos',
-      home: 'Brinquem de robô: a criança dá os comandos e você anda. Erre de propósito para a criança consertar o programa.',
+      home: 'A criança desenha comandos para o robô e segue o roteiro. Pode trocar uma seta, testar o efeito e corrigir o programa.',
     },
     configIssue(config) {
       const cartao = cartaoIssue(config, ['seta'])
@@ -766,7 +766,7 @@ const pesquisa = defineExplorador(
     label: 'A pesquisa da escola',
     guide: {
       skill: 'Tabela de dupla entrada e o valor do meio',
-      home: 'Façam uma pesquisa em família (fruta × adulto/criança) numa tabela de duas entradas.',
+      home: 'A criança pode criar uma pesquisa fictícia sobre frutas e organizar os votos de adultos e crianças numa tabela de duas entradas.',
     },
     configIssue(config) {
       const cartao = cartaoIssue(config, ['numero'])

@@ -75,7 +75,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     fala: 'O robô só entende Frente, Direita e Esquerda. Para onde ele vai?',
     rodadas: ['Leve o robô à padaria', 'O robô de frente para você', 'Cartão A–E'],
     ajudar: [
-      'Brinquem de robô de verdade: a criança dá os comandos e você anda.',
+      'A criança pode desenhar comandos e caminhar seguindo as próprias setas.',
       'Pergunte: “A direita de quem? Do robô ou sua?”.',
       'Deixe ela ver o robô andar e errar antes de mudar o programa.',
     ],
@@ -103,7 +103,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     ajudar: [
       'Peça para a criança dizer o que a legenda conta.',
       'Pergunte: “Por quantos votos a maçã ganhou?”.',
-      'Façam um gráfico de votos da família no papel.',
+      'Crie votos fictícios e faça um gráfico no papel.',
     ],
     observar: [
       'Olha a legenda antes de completar a coluna?',
@@ -224,7 +224,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     ajudar: [
       'Pergunte: “Qual carta vale mais nas dezenas?”.',
       'Depois de acertar, olhem juntos a lista de todos os números possíveis.',
-      'Joguem com cartas de 0 a 9: quem forma o maior?',
+      'Escolha duas cartas de 0 a 9 e forme o maior número.',
     ],
     observar: [
       'Põe a maior carta nas dezenas logo de primeira?',
@@ -393,7 +393,7 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
     rodadas: ['Duas pistas', 'A regra da caixa', 'Cartão A–E'],
     ajudar: [
       'Pergunte: “As duas pistas acendem verde?”.',
-      'Na regra da caixa, leiam a regra juntos: ela fala só dos triângulos.',
+      'A regra da caixa fala só dos triângulos.',
       'No cartão, descubram primeiro o triângulo.',
     ],
     observar: [
@@ -537,7 +537,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
     fala: 'Códigos de duas letras sem repetir: como saber que não falta nenhum?',
     rodadas: ['Prove que acabou', 'Preveja o longe', 'Cartão A–E'],
     ajudar: [
-      'Inventem senhas de duas letras com as iniciais da família. Quantas dá para fazer sem repetir letra?',
+      'A criança pode inventar códigos de duas letras com as iniciais de três personagens. Quantas dá para fazer sem repetir letra?',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
       'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
     ],
@@ -631,7 +631,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
     fala: 'Patas, cartões e idades: prove que só uma resposta serve.',
     rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
     ajudar: [
-      'Brinquem de “verdade ou não”: “todo mundo aqui usa óculos”. Basta uma pessoa para derrubar?',
+      'Desenhe três pessoas, uma sem óculos. Isso basta para refutar a frase “todas usam óculos”?',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
       'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
     ],

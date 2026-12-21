@@ -651,7 +651,8 @@ function render() {
             ? 'Desvie das pedras escuras. Use ↶ para desfazer um passo.'
             : 'Use as setas para traçar o percurso. O norte fica para cima.'
     if (g === 12)
-      ins = 'Ensaie seu caminho na malha e faça o registro em papel. Teste com outra pessoa.'
+      ins =
+        'Ensaie seu caminho na malha e faça o registro em papel. Refaça o caminho pelas suas instruções.'
     if (i === 42) ins = 'Escolha o ponto rosa e compare as rotas guardadas. Quantas passam por ele?'
     if (i === 58)
       ins = 'Use as setas na ordem dada. Compare a altura final com o ponto verde de partida.'
@@ -1496,7 +1497,7 @@ function submitCase() {
   if (oral) {
     const strategies =
       i >= 40 && i <= 54
-        ? ['Fiz a experiência', 'Mostrei meu registro', 'Conversei com alguém']
+        ? ['Fiz a experiência', 'Revisei meu registro', 'Expliquei o resultado']
         : ['Mostrei um exemplo', 'Expliquei a regra', 'Comparei duas ideias']
     answer = 'Autoavaliação · ' + strategies[s.strategy] + '. ' + evidence().slice(0, 600)
   }

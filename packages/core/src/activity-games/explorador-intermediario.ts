@@ -71,7 +71,7 @@ export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'voltas',
     island: 2,
     skill: 'Direção de quem anda e giros repetidos',
-    home: 'Brinquem de robô: a criança dá os comandos e você anda. Erre de propósito para a criança consertar o programa.',
+    home: 'A criança desenha comandos para o robô e segue o roteiro. Pode trocar uma seta, testar o efeito e corrigir o programa.',
     basico: 6,
   },
   {
@@ -89,7 +89,7 @@ export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'pesquisa',
     island: 2,
     skill: 'Tabela de dupla entrada e o valor do meio',
-    home: 'Façam uma pesquisa em família (fruta × adulto/criança) numa tabela de duas entradas.',
+    home: 'A criança pode criar uma pesquisa fictícia sobre frutas e organizar os votos de adultos e crianças numa tabela de duas entradas.',
     basico: 8,
   },
   {
@@ -143,7 +143,7 @@ export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'cofre',
     island: 4,
     skill: 'Pistas com soma, diferença e “todo”',
-    home: 'Joguem “regra da caixa”: invente uma regra e a criança diz o que pode e o que não pode entrar.',
+    home: 'A criança inventa uma regra para a caixa e separa o que pode entrar do que deve ficar de fora.',
     basico: 14,
   },
   {

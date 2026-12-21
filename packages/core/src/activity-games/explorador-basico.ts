@@ -64,7 +64,7 @@ export const EXPLORADOR_BASICO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'robo',
     island: 2,
     skill: 'A direita de quem anda',
-    home: 'A direita do robô depende de para onde ele olha. Brinquem de robô: a criança dá os comandos e você anda.',
+    home: 'A direita do robô depende de para onde ele olha. A criança pode desenhar comandos para o robô e seguir suas próprias setas.',
   },
   {
     number: 7,
@@ -80,7 +80,7 @@ export const EXPLORADOR_BASICO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'grafico',
     island: 2,
     skill: 'Ler gráficos e tabelas',
-    home: 'A legenda diz quanto vale cada figura. Façam um gráfico de votos da família e perguntem quem ganhou e por quanto.',
+    home: 'A legenda diz quanto vale cada figura. A criança pode inventar votos, montar um gráfico e contar quem ganhou e por quanto.',
   },
   {
     number: 9,
@@ -160,6 +160,6 @@ export const EXPLORADOR_BASICO_STOPS: readonly FaiscaTrailStop[] = [
     mechanic: 'algarismos',
     island: 5,
     skill: 'O maior e o menor',
-    home: 'A maior carta vai nas dezenas. Joguem com cartas de 0 a 9: quem forma o maior número de dois algarismos?',
+    home: 'A maior carta vai nas dezenas. A criança pode tirar duas cartas de 0 a 9 e formar o maior número possível.',
   },
 ]

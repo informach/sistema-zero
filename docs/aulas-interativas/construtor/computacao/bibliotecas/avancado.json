@@ -65,12 +65,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.",
+          "A criança prevê quantas peças serão usadas, programa o piso e confere a previsão. Depois pode mudar o tamanho no laboratório.",
           "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?"
         ],
         "professionalGuidance": [
           "Programar fileiras com repetições aninhadas e testar a parada por contagem ou pela borda.",
-          "Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.",
+          "A criança prevê quantas peças serão usadas, programa o piso e confere a previsão. Depois pode mudar o tamanho no laboratório.",
           "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?"
         ],
         "variants": [
@@ -243,7 +243,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Em dupla, uma pessoa prevê quantas peças serão usadas e a outra programa. Troquem os papéis e mudem o tamanho no laboratório.",
+              "rationale": "A criança prevê quantas peças serão usadas, programa o piso e confere a previsão. Depois pode mudar o tamanho no laboratório.",
               "objective": "Programar fileiras com repetições aninhadas e testar a parada por contagem ou pela borda.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -552,12 +552,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.",
+          "A criança monta a rotina e acompanha cada visitante. Na última rodada, observe como adapta a regra.",
           "Como testar a regra se chegar alguém sem ingresso no meio da fila?"
         ],
         "professionalGuidance": [
           "Ordenar a recepção, repetir uma condição para a fila e prever uma exceção.",
-          "Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.",
+          "A criança monta a rotina e acompanha cada visitante. Na última rodada, observe como adapta a regra.",
           "Como testar a regra se chegar alguém sem ingresso no meio da fila?"
         ],
         "variants": [
@@ -627,7 +627,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma regra para a fila Com um colega, programe a recepção. Quem tem ingresso entra. Os demais vão ao balcão.",
+                    "prompt": "Uma regra para a fila Programe a recepção. Quem tem ingresso entra. Os demais vão ao balcão.",
                     "hints": [
                       "A regra precisa rodar para cada pessoa. Escolha o destino de quem tem ingresso."
                     ],
@@ -725,7 +725,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Uma pessoa monta a rotina e a outra acompanha cada visitante. Na última rodada, peça que a criança adapte a regra sozinha.",
+              "rationale": "A criança monta a rotina e acompanha cada visitante. Na última rodada, observe como adapta a regra.",
               "objective": "Ordenar a recepção, repetir uma condição para a fila e prever uma exceção.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -792,12 +792,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.",
+          "Observe se a criança sabe explicar de que resultado cada etapa precisa para começar. Pode testar outra ordem para verificar.",
           "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?"
         ],
         "professionalGuidance": [
           "Decompor a montagem do palco, testar o som e combinar as partes na ordem necessária.",
-          "Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.",
+          "Observe se a criança sabe explicar de que resultado cada etapa precisa para começar. Pode testar outra ordem para verificar.",
           "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?"
         ],
         "variants": [
@@ -965,7 +965,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Distribuam a montagem, a confirmação e o aviso. Peça que cada participante explique de que resultado precisa para começar.",
+              "rationale": "Observe se a criança sabe explicar de que resultado cada etapa precisa para começar. Pode testar outra ordem para verificar.",
               "objective": "Decompor a montagem do palco, testar o som e combinar as partes na ordem necessária.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1032,12 +1032,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.",
+          "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
           "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
         ],
         "professionalGuidance": [
           "Codificar o trajeto em bits, transmitir o desvio com setas e recuperar o caminho.",
-          "Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.",
+          "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
           "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
         ],
         "variants": [
@@ -1204,7 +1204,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Usem dois papéis para transmitir a rota. Uma pessoa dita as setas e a outra desenha. Comparem o que se perde ao tirar a legenda ou o ponto de partida.",
+              "rationale": "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
               "objective": "Codificar o trajeto em bits, transmitir o desvio com setas e recuperar o caminho.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1519,12 +1519,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.",
+          "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
           "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
         ],
         "professionalGuidance": [
           "Contar em quadrinhos o ganho, o risco e o impacto de uma mudança no trabalho.",
-          "Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.",
+          "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
           "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
         ],
         "variants": [
@@ -1695,7 +1695,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Entrevista fictícia com Joana, fotógrafa. Após montar os quadrinhos, convide a criança a entrevistar um adulto e recontar outra mudança com as próprias palavras.",
+              "rationale": "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
               "objective": "Contar em quadrinhos o ganho, o risco e o impacto de uma mudança no trabalho.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1993,13 +1993,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.",
-          "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?"
+          "Na visita simulada, como chegar à oficina de Arte sem escadas? A criança pode refazer o percurso seguindo apenas seu guia.",
+          "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?"
         ],
         "professionalGuidance": [
           "Consultar fontes e produzir um guia com rota sem escadas e horário atualizado.",
-          "Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.",
-          "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?"
+          "Na visita simulada, como chegar à oficina de Arte sem escadas? A criança pode refazer o percurso seguindo apenas seu guia.",
+          "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?"
         ],
         "variants": [
           {
@@ -2181,7 +2181,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Pergunta da visita simulada. Como chegar à oficina de Arte sem escadas? Depois, pesquisem uma rota real com um adulto e façam um guia para outra pessoa.",
+              "rationale": "Na visita simulada, como chegar à oficina de Arte sem escadas? A criança pode refazer o percurso seguindo apenas seu guia.",
               "objective": "Consultar fontes e produzir um guia com rota sem escadas e horário atualizado.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."

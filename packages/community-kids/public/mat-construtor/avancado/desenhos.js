@@ -645,7 +645,7 @@ function compareIdea() {
   const close = btn('Voltar à montagem', 'library.close()')
   let steps = ['Mostrei um exemplo', 'Expliquei a regra', 'Comparei duas ideias']
   if (i >= 40 && i <= 54)
-    steps = ['Fiz a experiência', 'Mostrei meu registro', 'Conversei com alguém']
+    steps = ['Fiz a experiência', 'Revisei meu registro', 'Expliquei o resultado']
   library.innerHTML =
     '<div class=panelHead><h2>Como você pensou?</h2>' +
     btn('×', 'library.close()', false, 'aria-label="Fechar"') +

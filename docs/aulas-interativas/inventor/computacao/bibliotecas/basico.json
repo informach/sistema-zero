@@ -77,12 +77,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+          "Use a tabela para localizar a primeira diferença. Convide o estudante a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
           "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
         ],
         "professionalGuidance": [
           "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
-          "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+          "Use a tabela para localizar a primeira diferença. Convide o estudante a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
           "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
         ],
         "variants": [
@@ -280,7 +280,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+              "rationale": "Use a tabela para localizar a primeira diferença. Convide o estudante a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
               "objective": "Classificar entradas e saída, programar uma soma com repetição e condição e corrigir o início da segunda partida.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -605,12 +605,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+          "A conversa é uma simulação. O estudante relata o que observou, refaz o teste com base no relato e confere se faltou alguma informação.",
           "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
         ],
         "professionalGuidance": [
           "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
-          "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+          "A conversa é uma simulação. O estudante relata o que observou, refaz o teste com base no relato e confere se faltou alguma informação.",
           "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
         ],
         "variants": [
@@ -793,7 +793,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+              "rationale": "A conversa é uma simulação. O estudante relata o que observou, refaz o teste com base no relato e confere se faltou alguma informação.",
               "objective": "Comparar duas telas para reproduzir uma falha e comunicar o resultado com uma proposta de revisão respeitosa.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -860,12 +860,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+          "A sala é simulada. Observe se o estudante reconhece os dois pontos de vista e propõe um teste que atenda aos dois.",
           "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
         ],
         "professionalGuidance": [
           "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
-          "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+          "A sala é simulada. Observe se o estudante reconhece os dois pontos de vista e propõe um teste que atenda aos dois.",
           "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
         ],
         "variants": [
@@ -1017,7 +1017,7 @@
                         "absent": "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?",
                         "vote": "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?"
                       },
-                      "explanation": "O grupo percebeu o fim e conseguiu ler a pontuação. A resposta da equipe simulada é um ponto de partida para testar com colegas reais."
+                      "explanation": "Na simulação, o grupo percebeu o fim e conseguiu ler a pontuação. Sua proposta atende às duas necessidades."
                     }
                   }
                 },
@@ -1048,7 +1048,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+              "rationale": "A sala é simulada. Observe se o estudante reconhece os dois pontos de vista e propõe um teste que atenda aos dois.",
               "objective": "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."

@@ -247,10 +247,10 @@
     },
     {
       "sourceNamespace": "informach.computacao",
-      "key": "computacao-explorador-avancado-dupla",
+      "key": "computacao-explorador-avancado-caminho-som",
       "contentVersion": 1,
       "content": {
-        "title": "Dupla em ação",
+        "title": "Caminho e som",
         "description": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
         "objectives": [
           {
@@ -270,7 +270,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Testa a direção separadamente e combina com a dupla o momento do toque.",
+            "statement": "Testa a direção separadamente e programa o momento do toque.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -305,12 +305,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
         "professionalGuidance": [
           "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
-          "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
         "variants": [
@@ -375,7 +375,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O sino está à direita. Como chegar e tocar só uma vez?",
-                    "hints": ["Siga na direção do sino. A dupla deve fazer o som só na chegada."],
+                    "hints": ["Siga na direção do sino. Faça o som só na chegada."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -400,9 +400,9 @@
                     "solution": {
                       "answerId": "right-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
-                        "right-each": "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
-                        "left-last": "Siga na direção do sino. A dupla deve fazer o som só na chegada."
+                        "left-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "right-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "left-last": "Siga na direção do sino. Faça o som só na chegada."
                       },
                       "explanation": "A seta levou o robô ao sino. O som veio só no final!"
                     }
@@ -413,7 +413,7 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Troquem de papel",
+                "title": "O sino mudou",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -421,7 +421,7 @@
                     "version": 1,
                     "prompt": "O sino passou para a esquerda. Como chegar e tocar só uma vez?",
                     "hints": [
-                      "Olhem a direção da seta. Depois confiram em que momento o toque acontece."
+                      "Olhe a direção da seta. Depois confira em que momento o toque acontece."
                     ],
                     "kind": "choice",
                     "config": {
@@ -447,11 +447,11 @@
                     "solution": {
                       "answerId": "left-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
-                        "right-last": "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
-                        "right-each": "Olhem a direção da seta. Depois confiram em que momento o toque acontece."
+                        "left-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-last": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece."
                       },
-                      "explanation": "Vocês adaptaram as partes e o plano inteiro funcionou!"
+                      "explanation": "Você ajustou as partes e o plano inteiro funcionou!"
                     }
                   }
                 },
@@ -482,7 +482,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+              "rationale": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
               "objective": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],

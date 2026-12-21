@@ -36,7 +36,7 @@ A pergunta que orienta as dez atividades é “Como uma regra pode cuidar de tod
 | A vez de imprimir | EF05CO07 | Ordena dois pedidos e retoma o trabalho sem duplicar a impressão. |
 | Quem organiza a cabine? | EF15CO07 | Distingue o papel do aplicativo e o do sistema operacional no uso da câmera. |
 
-Em **Desenho em dupla**, uma pessoa cria uma imagem e a outra recebe apenas o código no mesmo aparelho. O desafio é opcional, não registra estrelas extras e fica disponível após a atividade 4 e em **Para o adulto**. O painel da BNCC contém uma lista de observação para o adulto. As marcações duram enquanto o painel estiver aberto. A rede, as permissões dos equipamentos e a pesquisa são simuladas.
+Em **Desenho em código**, a criança cria uma imagem e a reconstrói usando apenas o código. O desafio é opcional, não registra estrelas extras e fica disponível após a atividade 4 e em **Para o adulto**. O painel da BNCC contém uma lista de observação para o adulto. As marcações duram enquanto o painel estiver aberto. A rede, as permissões dos equipamentos e a pesquisa são simuladas.
 
 ## Avançado • Feira em Cena
 
@@ -55,7 +55,7 @@ A turma prepara uma feira, programa um piso, organiza o atendimento e orienta vi
 | Guia do visitante | EF15CO08 | Combina dados e expressão visual para orientar uma visitante. |
 | Revisão antes da mostra | EF15CO09 | Monta a versão autorizada com atribuição. |
 
-A grafia EF05CO011 segue o anexo da BNCC. As pesquisas, a entrevista, as permissões e a rede são simuladas. Em **Para o adulto**, abra a conferência da BNCC para acompanhar a comparação de fontes reais e a atividade em dupla. O registro das dez observações pode ser baixado em texto antes de fechar o painel. As estrelas indicam rodadas concluídas. A aprendizagem exige observação da criança.
+A grafia EF05CO011 segue o anexo da BNCC. As pesquisas, a entrevista, as permissões e a rede são simuladas. Em **Para o adulto**, abra a conferência da BNCC para acompanhar a comparação de fontes reais e a simulação da fila. O registro das dez observações pode ser baixado em texto antes de fechar o painel. As estrelas indicam rodadas concluídas. A aprendizagem exige observação da criança.
 
 ## Publicação e verificação
 

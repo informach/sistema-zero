@@ -2773,7 +2773,7 @@ const data = [
         'Explicação de como recuperar x e discussão de casos de falha (0–2)',
         'Texto que outra pessoa consegue seguir e repetir (0–1)',
       ],
-      q: 'Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.',
+      q: 'Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nEscreva o truque passo a passo e teste com três números diferentes.',
       o: [],
       e: 'Meu truque é dobrar e somar 3. As entradas 1, 3 e 8 produzem 5, 9 e 19.',
       limit: 4000,
@@ -2789,7 +2789,7 @@ const data = [
         'Explicação de como recuperar x e discussão de casos de falha (0–2)',
         'Texto que outra pessoa consegue seguir e repetir (0–1)',
       ],
-      q: 'Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.',
+      q: 'Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nChame o número pensado de x e escreva a expressão que cada passo produz, até o resultado final.',
       o: [],
       e: 'Se começo com x, obtenho 2x. Depois da soma, o resultado é 2x + 3.',
       limit: 4000,
@@ -2805,7 +2805,7 @@ const data = [
         'Explicação de como recuperar x e discussão de casos de falha (0–2)',
         'Texto que outra pessoa consegue seguir e repetir (0–1)',
       ],
-      q: 'Invente um truque: peça a alguém que pense um número, faça algumas operações e diga o resultado, e você adivinha o número. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.',
+      q: 'Invente um truque. Escolha um número, faça algumas operações e descubra como recuperar o número inicial a partir do resultado. Depois explique por que o truque sempre funciona.\n\nMostre, com a expressão, como recuperar x a partir do resultado e diga se existe algum número para o qual o truque falha.',
       o: [],
       e: 'Do resultado y, subtraio 3 e divido por 2. Recupero x para qualquer número real porque o divisor nunca é zero.',
       limit: 4000,
@@ -3472,10 +3472,10 @@ const data = [
       rubric: [
         'Origem, unidade e coordenadas registradas com clareza (0–2)',
         'Pistas com deslocamentos corretos e uma distância bem calculada (0–3)',
-        'Teste com outra pessoa e análise dos erros (0–2)',
+        'Teste das pistas e análise dos erros (0–2)',
         'Mapa que outra pessoa consegue reproduzir (0–1)',
       ],
-      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
+      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nDefina a origem e a unidade e registre as coordenadas dos três objetos.",
       o: [],
       e: 'Escolhi o canto inferior esquerdo como origem e cada quadrícula vale 1 m. A mesa está em (1,1), a cadeira em (4,5) e a porta em (6,0).',
       limit: 4000,
@@ -3488,10 +3488,10 @@ const data = [
       rubric: [
         'Origem, unidade e coordenadas registradas com clareza (0–2)',
         'Pistas com deslocamentos corretos e uma distância bem calculada (0–3)',
-        'Teste com outra pessoa e análise dos erros (0–2)',
+        'Teste das pistas e análise dos erros (0–2)',
         'Mapa que outra pessoa consegue reproduzir (0–1)',
       ],
-      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
+      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nEscreva pistas que usem deslocamento (direita, cima) e ao menos uma distância em linha reta calculada por Pitágoras.",
       o: [],
       e: 'Da mesa à cadeira são 3 m à direita e 4 m acima. Em linha reta, a distância é √(3² + 4²) = 5 m.',
       limit: 4000,
@@ -3504,10 +3504,10 @@ const data = [
       rubric: [
         'Origem, unidade e coordenadas registradas com clareza (0–2)',
         'Pistas com deslocamentos corretos e uma distância bem calculada (0–3)',
-        'Teste com outra pessoa e análise dos erros (0–2)',
+        'Teste das pistas e análise dos erros (0–2)',
         'Mapa que outra pessoa consegue reproduzir (0–1)',
       ],
-      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para alguém encontrar um 'tesouro'. Depois teste com outra pessoa.\n\nPeça a alguém que siga as pistas; registre onde errou e o que na pista causou o erro.",
+      q: "Desenhe uma malha sobre a planta de um cômodo ou do quintal, marque três objetos com coordenadas e escreva pistas só com deslocamentos e distâncias para localizar um 'tesouro'. Cubra o destino e teste as pistas.\n\nSiga as pistas desde a origem. Registre onde chegou e corrija qualquer pista ambígua.",
       o: [],
       e: 'Uma pista como “ande três” permite mais de uma direção. Diga de onde partir, em que sentido ir e quanto vale cada unidade.',
       limit: 4000,
@@ -4739,7 +4739,7 @@ function openBox(html) {
 }
 function adult() {
   openBox(
-    '<h2>Para acompanhar</h2><p>Em dupla, uma pessoa propõe um plano e outra verifica se ele atende às condições. Invertam os papéis no segundo teste. Mude apenas uma condição e compare com a previsão no diário. Uma explicação pode ser oral.</p><h3>Ponte</h3><p>' +
+    '<h2>Para acompanhar</h2><p>Proponha um plano e confira se ele atende a todas as condições. Mude apenas uma condição e compare com a previsão no diário. Uma explicação pode ser oral.</p><h3>Ponte</h3><p>' +
       games[game][4] +
       '</p><p>' +
       all(game).filter(complete).length +

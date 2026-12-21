@@ -902,7 +902,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>As reservas e os relatos são fictícios. A conversa é um ensaio local. Conduza o debate com uma dupla para observar a participação real.</p><p>' +
+      '<p>As reservas e os relatos são fictícios. A conversa é um ensaio local. Um debate real mediado é opcional e pode ser observado à parte.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +

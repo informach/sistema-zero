@@ -534,13 +534,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma pessoa faz o papel de Bia e outra segue as figuras. Toquem o sino, esperem a porta abrir e entrem. Na última rodada, troquem duas peças.",
-          "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?"
+          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+          "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?"
         ],
         "professionalGuidance": [
           "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
-          "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?",
-          "Uma pessoa faz o papel de Bia e outra segue as figuras. Toquem o sino, esperem a porta abrir e entrem. Na última rodada, troquem duas peças."
+          "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
+          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo."
         ],
         "variants": [
           {
@@ -697,7 +697,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?",
+              "rationale": "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
               "objective": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
               "prerequisites": [
                 "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
@@ -764,13 +764,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Combinem um gesto e uma figura para sair. Imite o gesto e peça à criança que aponte o desenho correspondente. Troquem de papel.",
+          "A criança escolhe um gesto e uma figura para sair. Pode fazer o gesto e apontar o desenho correspondente.",
           "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?"
         ],
         "professionalGuidance": [
           "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
           "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?",
-          "Combinem um gesto e uma figura para sair. Imite o gesto e peça à criança que aponte o desenho correspondente. Troquem de papel."
+          "A criança escolhe um gesto e uma figura para sair. Pode fazer o gesto e apontar o desenho correspondente."
         ],
         "variants": [
           {
