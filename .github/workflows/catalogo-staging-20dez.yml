@@ -1,0 +1,129 @@
+name: Staging • Kids • miniaturas da Faísca PR 653
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '614412609849df6e90551f58c1248db2b4b3cb63'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      SOURCE: 01ff400049bc2b3c6f5180e036f86190d07bb869
+      STAGING_TIP: dd96138f1604f793380452c7ea75c4c9ed1b8f19
+      ACTIVE: 4daaf1698f85bff12fa4a3ead708033008d0abce
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: staging
+          fetch-depth: 60
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .github/workflows
+            .railway
+            scripts
+            docs/aulas-interativas
+            packages
+            patches
+      - name: Conferir origem e escopo, sem alterações de infraestrutura
+        run: |
+          test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$STAGING_TIP"
+          git merge-base --is-ancestor "$SOURCE" HEAD
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git merge-base --is-ancestor "$ACTIVE" HEAD
+          git diff --exit-code "$ACTIVE" HEAD -- packages/auth packages/members packages/core packages/studio-runtime .railway .github scripts bun.lock package.json
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Verificar o PR e as experiências
+        run: |
+          (cd packages/pensa && bun test ./src/board/faisca/FaiscaGallery.test.tsx)
+          (cd packages/pinta && bun test ./src/components/gallery/faisca/faiscaGalleryUi.test.tsx)
+          (cd packages/molda && bun test ./src/components/gallery/faisca/faiscaModelsGalleryUi.test.tsx ./src/components/gallery/GalleryScreen.faisca.test.tsx)
+          (cd packages/studio && bun test ./src/projects/faisca/faisca.test.ts ./src/projects/faisca/faiscaModels.test.ts ./src/projects/ProjectList.hostChrome.test.tsx)
+          bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
+          (cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts ./tests/aulas-financeiras.test.ts)
+          (cd packages/community-kids && bun test ./tests/computacao-*.test.ts ./tests/zappy-ouvir-plataforma.test.tsx ./tests/main-container.test.tsx ./tests/faisca-home.test.tsx)
+          (cd packages/familia && bun test ./tests/package-lock-parent-course.test.tsx)
+      - name: Provar CORS do R2 público
+        working-directory: packages/admin
+        env:
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: bun run r2:cors:public:check
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar staging e validar a origem do Members e atualizar somente Kids
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          conferir_staging() {
+            test "$(git rev-parse HEAD)" = "$SOURCE"
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$STAGING_TIP"
+            node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs'
+          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
+          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
+          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
+          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
+          console.log('Autodeploy conferido',check.checked)
+          NODE
+          }
+          conferir_staging
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
+          conferir_staging
+          declare -A SVC_ID=(
+            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
+          )
+          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
+
+          declare -A DEP=()
+          disparar() {
+            local s="$1"
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
+              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
+            RESP=$(gql "$BODY")
+            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
+            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
+            DEP[$s]="$ID"
+            echo "  $s → deployment $ID"
+          }
+
+          # Uma consulta readonly por round para toda a onda, com backoff da API.
+          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
+          esperar() {
+            local entries='[]' s
+            for s in "$@"; do
+              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
+                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
+            done
+            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
+          }
+
+          check=$(jq -nc --arg sid "${SVC_ID[community-kids]}" --arg eid "$STAGING_ENV_ID" --arg pid "$RAILWAY_PROJECT_ID"             '{query:"query($s:String!,$e:String!,$input:DeploymentListInput!){serviceInstance(serviceId:$s,environmentId:$e){activeDeployments{status meta}} deployments(input:$input,first:1){edges{node{id}}}}",variables:{s:$sid,e:$eid,input:{serviceId:$sid,environmentId:$eid,projectId:$pid,status:{notIn:["SUCCESS","FAILED","CRASHED","REMOVED","SKIPPED"]}}}}')
+          gql "$check" | jq -e --arg sha "$ACTIVE" '(.errors == null) and (.data.deployments.edges == []) and (.data.serviceInstance.activeDeployments | length == 1 and .[0].status == "SUCCESS" and .[0].meta.commitHash == $sha)'
+          disparar community-kids
+          esperar community-kids
