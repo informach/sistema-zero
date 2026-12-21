@@ -43,6 +43,7 @@ import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
   checkChallengeAccessReadonly,
+  getAvatarReadonly,
   getChallengeReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
@@ -199,6 +200,8 @@ export default async function HomePage() {
   // mais larga; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
   const faiscaInicio =
     !arquiteto && visual !== 'explorador' && !jeitoDeProjeto(visual) && band === 'faisca'
+  const avatar =
+    faiscaInicio && user?.activeProfile ? await getAvatarReadonly().catch(() => null) : null
   const mostraAvisoFamilia = Boolean(user?.activeProfile) && band !== 'realizador'
   return (
     <>
@@ -245,6 +248,7 @@ export default async function HomePage() {
         ) : band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}
+            avatarPhotoUrl={avatar?.status === 200 ? avatar.body?.photoUrl : null}
             model={model}
             creations={learning.sources.creations
               .flatMap((read) => read.items)

@@ -1,5 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
+import { FaiscaEspacoTopo } from '../src/components/kids/faisca/faisca-espaco'
 import { bandTabletBar } from '../src/components/kids/faisca/faisca-nav'
 import { FamilyWatchNotice } from '../src/components/kids/family-watch-notice'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
@@ -25,13 +26,14 @@ const novidade: MyCourseView = {
 
 function renderHome(
   sources = emptyHome(),
-  extra: { novidade?: MyCourseView; aviso?: boolean } = {},
+  extra: { novidade?: MyCourseView; aviso?: boolean; avatarPhotoUrl?: string | null } = {},
 ) {
   const model = homeModel(sources)
   return render(
     <PlatformSupports viewerId="viewer" band="faisca" readOnly={false}>
       <FaiscaHome
         greetName="Lia"
+        avatarPhotoUrl={extra.avatarPhotoUrl}
         pintaAvailable
         model={model}
         creations={sources.creations.flatMap((read) => read.items)}
@@ -49,6 +51,30 @@ test('primeira vez: o Zappy se apresenta e o Começar leva à primeira proposta'
   expect(view.getByRole('link', { name: 'Começar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByRole('link', { name: 'Quero desenhar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByText('Um adulto fica com você.')).toBeTruthy()
+})
+
+test.each([
+  '/avatar-lia.webp',
+  null,
+])('a porta Meu espaço usa o mesmo retrato da página do perfil (%s)', (avatarPhotoUrl) => {
+  const inicio = renderHome(emptyHome(), { avatarPhotoUrl })
+  const porta = inicio.getByRole('link', { name: 'Meu espaço' })
+  expect(porta.getAttribute('href')).toBe('/perfil')
+  expect(porta.hasAttribute('data-segurar-para-ouvir')).toBe(true)
+  const espaco = render(
+    <FaiscaEspacoTopo nome="Lia" fotoDoAvatar={avatarPhotoUrl} trilhas={null} />,
+  )
+  const retrato = espaco.container.querySelector('[data-avatar-do-espaco]')
+  if (avatarPhotoUrl) {
+    expect(porta.querySelector('img')?.getAttribute('src')).toBe(avatarPhotoUrl)
+    expect(retrato?.querySelector('img')?.getAttribute('src')).toBe(avatarPhotoUrl)
+  } else {
+    expect(porta.querySelector('img')).toBeNull()
+    expect(porta.querySelector('svg title')?.textContent).toBe('Avatar padrão')
+    expect(porta.querySelector('svg:has(title)')?.outerHTML).toBe(
+      retrato?.querySelector('svg:has(title)')?.outerHTML,
+    )
+  }
 })
 
 test('retomar: o Continuar abre o trabalho e as criações aparecem com a ferramenta', () => {

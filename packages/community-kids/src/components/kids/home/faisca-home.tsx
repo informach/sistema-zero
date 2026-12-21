@@ -30,6 +30,7 @@ import {
   type FaiscaParte,
   ZappyFala,
 } from '../faisca/faisca-parts'
+import { KidsAvatar } from '../kids-avatar'
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
@@ -46,6 +47,7 @@ export const UMA_PARTE_NAO_VEIO = 'Uma parte não veio agora.'
  */
 export function FaiscaHome({
   greetName,
+  avatarPhotoUrl,
   model,
   creations,
   liveSlot,
@@ -54,6 +56,7 @@ export function FaiscaHome({
   avisoFamilia,
 }: {
   greetName: string | null
+  avatarPhotoUrl?: string | null
   model: ReturnType<typeof homeModel>
   creations: readonly HomeCreation[]
   liveSlot?: ReactNode
@@ -105,7 +108,7 @@ export function FaiscaHome({
           href="/perfil"
           parte="espaco"
           titulo="Meu espaço"
-          desenho={<KidsMascot expression="happy" className="size-36" />}
+          desenho={<KidsAvatar photoUrl={avatarPhotoUrl} size="xl" className="size-36" />}
         />
       </nav>
       {!primeiraVez && novidade ? <FaiscaNovidade course={novidade} /> : null}
