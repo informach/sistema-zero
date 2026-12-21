@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: leitura-certificados-staging
+  group: operacao-catalogo-staging-20dez
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '967a8e527930ff4f16819bf6cf4b67ac925f515e'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '24356b3cfbf25dc9f70e09ced10e9cf1cf492203'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -86,20 +86,54 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return exam(p,call)')+'\n'+exam.toString()
           async function exam(p,call){
-           const manifest=p.manifest
-           const slug='avaliacao-mirim-2-fase-2'
-           if(manifest.library.slug!==slug||manifest.activities.length!==1||manifest.activities[0].key!=='exam.mo.mirim-2-fase-2')throw Error('escopo')
-           const preview=await call('/activity-manifests/preview','POST',{manifest,targetLibraryId:null})
-           const item=preview.items[0]
-           const r={version:manifest.contentVersion,lib:preview.library.status,status:item.status,fields:Object.keys(item),reason:item.reason}
-           if(preview.library.libraryId){
-           const lib=await call('/activity-libraries/'+preview.library.libraryId)
-           r.live=[lib.state,lib.publishedActivityCount]
+           const check=(v,msg)=>{if(!v)throw Error(msg)}
+           const slug='avaliacao-mirim-2-fase-2', key='exam.mo.mirim-2-fase-2'
+           let phase='fontes'
+           try{
+           const [old,manifest]=p.pair
+           const steps=m=>m.activities[0].content.variants[0].steps.map(x=>x.workspace.interaction)
+           for(const [i,m]of p.pair.entries())check(m.library.slug===slug&&m.activities.length===1&&m.activities[0].key===key&&m.contentVersion===2+i&&steps(m).length===15,'escopo')
+           const original=steps(old),revised=steps(manifest)
+           const validate=a=>a.length===15&&a.every((t,i)=>t.kind==='choice'&&t.prompt===original[i].prompt&&t.config.choices.filter(x=>x.id!=='blank').length===5&&t.config.choices.find(x=>x.id===t.solution.answerId)?.label===String(original[i].solution.value)&&!t.hints.length)
+           check(validate(revised),'questoes')
+           const verify=m=>call('/activity-manifests/preview','POST',{manifest:m,targetLibraryId:null})
+           phase='previa'
+           const a=await verify(old),b=await verify(manifest)
+           const libraryId=b.library.libraryId,item=b.items[0],activityId=item.activityId
+           check(libraryId&&activityId&&b.items.length===1&&item.key===key,'ids')
+           const lib=()=>call('/activity-libraries/'+libraryId)
+           const valid=l=>l.slug===slug&&l.state==='published'&&l.activityCount===1&&l.publishedActivityCount===1
+           check(valid(await lib()),'acervo')
+           const active=async()=>(await call('/library-activities/'+activityId+'/revisions')).find(r=>r.current)
+           const current=await active()
+           check(current?.id,'revisao inicial')
+           let draftId=item.draftId
+           if(item.status==='update'){
+           check(a.library.libraryId===libraryId&&a.items[0].activityId===activityId&&a.items[0].status==='unchanged'&&a.library.status==='unchanged'&&b.library.status==='update','edicao anterior')
+           phase='atualizacao'
+           const result=await call('/activity-manifests/apply','POST',{manifest,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:b.fingerprint,resolutions:[]})
+           check(result.items[0].status==='updated'&&result.items[0].activityId===activityId&&result.libraryId===libraryId,'edicao')
+           draftId=result.items[0].draftId
+           }else check(item.status==='unchanged'&&b.library.status==='unchanged','divergente')
+           phase='previsualizacao'
+           const draft=await call('/activity-drafts/'+draftId)
+           check(draft.libraryId===libraryId&&draft.activityId===activityId,'rascunho')
+           const made=await call('/activity-drafts/'+draftId+'/previews','POST',{requestId:crypto.randomUUID(),draftId,expectedVersion:draft.version})
+           const {preview,content}=await call('/activity-previews/'+made.id)
+           check(preview.ready&&preview.draftVersion===draft.version&&content.variants.length===1&&validate(content.variants[0].steps.map(x=>x.workspace.interaction)),'conteudo')
+           if(current.contentSha256!==preview.contentSha256){
+           phase='revisao'
+           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:crypto.randomUUID(),previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Mirim 2, segunda fase. Verificação automatizada dos 15 enunciados e respostas contra a edição anterior, das cinco alternativas por item e do player. Sem teste com estudantes.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'O resultado da versão numérica corresponde à única alternativa correta.'})))})
+           phase='publicacao'
+           const revision=await call('/activity-drafts/'+draftId+'/publish','POST',{requestId:crypto.randomUUID(),draftId,expectedVersion:draft.version,expectedCurrentRevisionId:current.id,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
+           check(revision.publishedBy===p.actorId,'operador')
            }
-           return r
+           phase='confirmacao'
+           check((await active()).contentSha256===preview.contentSha256&&valid(await lib())&&(await verify(manifest)).items[0].status==='unchanged','releitura')
+           return {slug,state:'published',version:3,questions:15,choices:5}
+           }catch(e){return {phase,error:String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,156)}}
           }
-          for(const n of [2,3]){
-           const manifest=read(dir+'construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v'+n+'.json')
-           console.log('CONFERENCIA '+JSON.stringify(request(source,async(p,manifest)=>run({...p,manifest}),manifest)))
-          }
+          const pair=[2,3].map(n=>read(dir+'construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v'+n+'.json'))
+          const r=request(source,async(p,pair)=>run({...p,pair}),pair)
+          console.log('CONFERENCIA '+JSON.stringify(r));if(r.error)process.exitCode=1
           NODE
