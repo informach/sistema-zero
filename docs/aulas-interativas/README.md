@@ -21,7 +21,7 @@ Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas
 | [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
 | [Arquiteto(a) de Mundos](arquiteto/README.md) | [Computação • Básico, Intermediário e Avançado](arquiteto/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
 | [Visionário](visionario/README.md) | [Computação • Básico, Intermediário e Avançado](visionario/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
-| [Realizador](realizador/README.md) | Educação financeira e Matemática olímpica, com três percursos de simulados de Matemática |
+| [Realizador](realizador/README.md) | [Computação em três níveis](realizador/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica, com três percursos de simulados de Matemática |
 | [Gênio da Criação](genio/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
 | [Lenda](lenda/README.md) | Especialização e participação; sem nova missão obrigatória |
 | [Para pais](pais/README.md) | Transformando o vilão em aliado, Como ajudar seu filho autista a lidar com frustrações e evitar crises, Tecnologia para aprender a vida toda, [Pensar também se treina](pais/pensar-tambem-se-treina/README.md), Matemática e Educação financeira |

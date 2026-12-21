@@ -136,7 +136,7 @@ describe('Molda da Faísca: a galeria "Meus modelos"', () => {
 
     // Tirar e desfazer: volta sem apagar.
     const alvo = ladrilhos()[0]
-    const nome = alvo?.querySelector('.mld-fxg-desenho__nome')?.textContent ?? ''
+    const nome = alvo?.querySelector('.fx-projeto__nome')?.textContent ?? ''
     fireEvent.click(screen.getByRole('button', { name: T.mais(nome) }))
     fireEvent.click(screen.getByRole('button', { name: T.tirar }))
     await screen.findByText(T.tirou)
@@ -188,8 +188,7 @@ describe('Molda da Faísca: as marcas do host (lote 3)', () => {
       },
     }
   }
-  const nomes = () =>
-    ladrilhos().map((li) => li.querySelector('.mld-fxg-desenho__nome')?.textContent)
+  const nomes = () => ladrilhos().map((li) => li.querySelector('.fx-projeto__nome')?.textContent)
 
   test('o tirado some da lista; os outros ficam', async () => {
     const carro = makeModel({ id: 'carro', name: 'carro' })

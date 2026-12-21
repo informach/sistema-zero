@@ -45,7 +45,7 @@ export function courseAction(course: Pick<StudyCourseDetailView, 'progress'>): s
   return course.progress.completedLessons > 0 ? 'Continuar' : 'Começar'
 }
 
-export function CursoView({ data }: { data: CursoData }) {
+export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.ReactNode }) {
   const back = sectionBack(data.section)
   if (data.state === 'forbidden')
     return (
@@ -94,6 +94,7 @@ export function CursoView({ data }: { data: CursoData }) {
           ) : null
         }
       />
+      {pratica}
       <div className="escola-cols">
         <div className="escola-wide">
           {course.modules.length === 0 ? (

@@ -42,7 +42,7 @@ function Caminho() {
  * certificado; e, ao lado, os materiais, "Travou em algum ponto?" (a dúvida sobre o curso, que
  * vira conversa em Recados) e "Avaliar o curso". Só desenho: os dados chegam lidos (`readCurso`).
  */
-export function CursoView({ data }: { data: CursoData }) {
+export function CursoView({ data, pratica }: { data: CursoData; pratica?: React.ReactNode }) {
   const { course } = data
   const [saved, setSaved] = useState(data.saved)
   const next = nextLessonOf(course)
@@ -153,6 +153,7 @@ export function CursoView({ data }: { data: CursoData }) {
         ) : null}
       </header>
 
+      {pratica}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section
           aria-labelledby="aulas"

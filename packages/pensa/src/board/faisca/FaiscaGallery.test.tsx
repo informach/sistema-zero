@@ -24,9 +24,9 @@ function gallery(
     onDelete: mock(async (_id: string) => true as unknown),
     onDuplicate: mock(async (_id: string) => true),
   }
-  const view = render(
+  const tela = (ideias: readonly FaiscaGalleryItem[]) => (
     <FaiscaGallery
-      items={items}
+      items={ideias}
       readOnly={false}
       listen={(_textos, rotulo, textoLivre) => (
         <button type="button" data-livre={textoLivre ? 'sim' : 'nao'}>
@@ -36,9 +36,14 @@ function gallery(
       undoMs={40}
       {...handlers}
       {...props}
-    />,
+    />
   )
-  return { ...handlers, view }
+  const view = render(tela(items))
+  return {
+    ...handlers,
+    view,
+    atualizar: (ideias: readonly FaiscaGalleryItem[]) => view.rerender(tela(ideias)),
+  }
 }
 
 function ladrilho(id: string): HTMLElement {
@@ -103,11 +108,26 @@ describe('Faísca: Minhas ideias (galeria de 19/12/2026)', () => {
   test('"⋯": só "Fazer uma cópia" e "Tirar daqui"', async () => {
     const { onDuplicate } = gallery(ITEMS)
     fireEvent.click(screen.getByRole('button', { name: T.mais('Robô no espaço') }))
-    const itens = [...document.querySelectorAll('.pz-fxg-menu__item')].map((b) => b.textContent)
+    const itens = [...document.querySelectorAll('.fx-projeto-menu__item')].map((b) => b.textContent)
     expect(itens).toEqual([T.copiar, T.tirar])
     fireEvent.click(screen.getByRole('button', { name: T.copiar }))
     await screen.findByText(T.copiou)
     expect(onDuplicate).toHaveBeenCalledWith('b')
+  })
+
+  test('o menu preserva o foco durante atualizações e Escape volta ao botão de ações', () => {
+    const { atualizar } = gallery(ITEMS)
+    const gatilho = screen.getByRole('button', { name: T.mais('Robô no espaço') })
+    fireEvent.click(gatilho)
+    const copiar = screen.getByRole('button', { name: T.copiar })
+    expect(document.activeElement).toBe(copiar)
+    const tirar = screen.getByRole('button', { name: T.tirar })
+    tirar.focus()
+    atualizar([{ ...ITEMS[0]!, title: 'Outra ideia' }, ITEMS[1]!])
+    expect(document.activeElement).toBe(tirar)
+    fireEvent.keyDown(tirar, { key: 'Escape' })
+    expect(gatilho.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(gatilho)
   })
 
   test('tirar some na hora, "Desfazer" traz de volta e, sem desfazer, sai depois', async () => {

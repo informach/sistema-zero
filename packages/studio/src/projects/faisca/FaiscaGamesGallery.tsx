@@ -1,5 +1,6 @@
 import { pensaIdeaBoardId } from '@sistemazero/core/pensa/faisca'
 import { CREATOR_GALLERY_EMPTY } from '@sistemazero/ui/creator-gallery-band'
+import { FaiscaProjectCard } from '@sistemazero/ui/faisca-project-card'
 import type { JSX, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { StageFigure, TableFigure } from '../../components/projects/CenaVivaStartDialog'
@@ -130,16 +131,6 @@ function IconeJogar(): JSX.Element {
   return (
     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
-    </svg>
-  )
-}
-
-function IconeMais(): JSX.Element {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <circle cx="5" cy="12" r="2.2" />
-      <circle cx="12" cy="12" r="2.2" />
-      <circle cx="19" cy="12" r="2.2" />
     </svg>
   )
 }
@@ -338,7 +329,7 @@ function MenuItem({
   return (
     <button
       type="button"
-      className={`sz-fx-menu__item${variant ? ` sz-fx-menu__item--${variant}` : ''}`}
+      className={`fx-projeto-menu__item${variant ? ` fx-projeto-menu__item--${variant}` : ''}`}
       onPointerDown={hold.onPointerDown}
       onPointerUp={hold.onPointerUp}
       onPointerLeave={hold.onPointerLeave}
@@ -348,7 +339,7 @@ function MenuItem({
         onSelect()
       }}
     >
-      <span className="sz-fx-menu__icone">{icon}</span>
+      <span className="fx-projeto-menu__icone">{icon}</span>
       {label}
     </button>
   )
@@ -375,96 +366,65 @@ function GameTile({
   onCopy: () => void
   onRemove: () => void
 }): JSX.Element {
-  const menuRef = useRef<HTMLDivElement | null>(null)
-  const triggerRef = useRef<HTMLButtonElement | null>(null)
   const prefetch = () => prefetchMode(summary.mode, summary.programmingLanguage)
-  useEffect(() => {
-    if (!menuOpen) return
-    const onDown = (event: PointerEvent) => {
-      const target = event.target as Node | null
-      if (target && (menuRef.current?.contains(target) || triggerRef.current?.contains(target)))
-        return
-      onCloseMenu()
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      event.preventDefault()
-      onCloseMenu()
-      triggerRef.current?.focus()
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [menuOpen, onCloseMenu])
   const idea = pensaIdeaBoardId(summary.id) !== null
   return (
-    <li className="sz-fx-jogo" data-sz-faisca-game={summary.id}>
-      <button
-        type="button"
-        className="fx-bloco sz-fx-jogo__foto"
-        aria-label={summary.name}
-        aria-busy={opening || undefined}
-        disabled={opening}
-        onPointerEnter={prefetch}
-        onPointerDown={prefetch}
-        onClick={onOpen}
-      >
-        {summary.thumbDataUrl ? (
-          <img src={summary.thumbDataUrl} alt="" width={640} height={480} loading="lazy" />
-        ) : (
-          <FiguraSemFoto place={place} />
-        )}
-        {place ? (
-          <span className="sz-fx-selo" data-lugar={place}>
-            <IconeLugar place={place} />
-            {FAISCA_PLACE_LABEL[place]}
-          </span>
-        ) : null}
-        {idea ? (
-          <span className="sz-fx-selo sz-fx-selo--ideia">
-            <IconeIdeia />
-            {FAISCA_GALLERY_TEXT.ideia}
-          </span>
-        ) : null}
-        {opening ? (
-          <span className="sz-fx-jogo__abrindo">{FAISCA_GALLERY_TEXT.abrindo}</span>
-        ) : null}
-      </button>
-      <div className="sz-fx-jogo__linha">
-        <span className="sz-fx-jogo__nome">{summary.name}</span>
+    <FaiscaProjectCard
+      name={summary.name}
+      openEvents={{ onPointerEnter: prefetch, onPointerDown: prefetch }}
+      onOpen={onOpen}
+      openingLabel={opening ? FAISCA_GALLERY_TEXT.abrindo : undefined}
+      color="var(--sz-fx-estudio)"
+      stepColor="var(--sz-fx-estudio-degrau)"
+      attributes={{ 'data-sz-faisca-game': summary.id }}
+      thumbnail={
+        <>
+          {' '}
+          {summary.thumbDataUrl ? (
+            <img src={summary.thumbDataUrl} alt="" width={640} height={480} loading="lazy" />
+          ) : (
+            <FiguraSemFoto place={place} />
+          )}
+          {place ? (
+            <span className="fx-projeto__selo" data-lugar={place}>
+              <IconeLugar place={place} />
+              {FAISCA_PLACE_LABEL[place]}
+            </span>
+          ) : null}
+          {idea ? (
+            <span className="fx-projeto__selo sz-fx-selo--ideia">
+              <IconeIdeia />
+              {FAISCA_GALLERY_TEXT.ideia}
+            </span>
+          ) : null}
+        </>
+      }
+      listen={
         <FaiscaListen
           textos={[summary.name]}
           rotulo={`Ouvir ${summary.name}`}
           textoLivre
           compacto
         />
-        <button
-          ref={triggerRef}
-          type="button"
-          className="sz-fx-mais"
-          aria-label={`Mais coisas para ${summary.name}`}
-          aria-expanded={menuOpen}
-          onClick={onToggleMenu}
-        >
-          <IconeMais />
-        </button>
-      </div>
-      {menuOpen ? (
-        <div ref={menuRef} className="sz-fx-menu">
-          <MenuItem label={FAISCA_GALLERY_TEXT.copiar} icon={<IconeCopia />} onSelect={onCopy} />
-          <MenuItem
-            label={FAISCA_GALLERY_TEXT.tirar}
-            variant="tirar"
-            icon={<IconeTirar />}
-            onSelect={onRemove}
-          />
-        </div>
-      ) : null}
-    </li>
+      }
+      menu={{
+        label: `Mais coisas para ${summary.name}`,
+        open: menuOpen,
+        onToggle: onToggleMenu,
+        onClose: onCloseMenu,
+        children: (
+          <>
+            <MenuItem label={FAISCA_GALLERY_TEXT.copiar} icon={<IconeCopia />} onSelect={onCopy} />
+            <MenuItem
+              label={FAISCA_GALLERY_TEXT.tirar}
+              variant="tirar"
+              icon={<IconeTirar />}
+              onSelect={onRemove}
+            />
+          </>
+        ),
+      }}
+    />
   )
 }
 

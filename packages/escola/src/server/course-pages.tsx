@@ -1,3 +1,5 @@
+import { PraticaFinanceira } from '@sistemazero/member-shell/components/pratica-financeira'
+import { bibliotecasFinanceiras } from '@sistemazero/member-shell/server/bibliotecas-financeiras'
 import 'server-only'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
@@ -48,7 +50,21 @@ export async function escolaCoursePage(section: CourseSection, slug: string) {
   const owner = courseSectionOf(read.body)
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaCourseHref(owner, slug))
-  return <CursoView data={{ section, state: 'ok', course: read.body }} />
+  const bibliotecas = section === 'formacao' ? bibliotecasFinanceiras('escola', read.body) : null
+  return (
+    <CursoView
+      data={{ section, state: 'ok', course: read.body }}
+      pratica={
+        bibliotecas ? (
+          <PraticaFinanceira
+            key={access.user.id}
+            viewer={access.user.id}
+            bibliotecas={bibliotecas}
+          />
+        ) : null
+      }
+    />
+  )
 }
 
 export async function escolaLessonPage(section: CourseSection, slug: string, lessonId: string) {

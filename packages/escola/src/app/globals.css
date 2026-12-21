@@ -14,6 +14,7 @@
 @import "../../../pensa/src/styles/pensa.css";
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/faisca-games.css";
+@import "../../../member-shell/src/styles/pratica-financeira.css";
 /* Paleta canônica (`@sistemazero/ui`): os `--sz-community-*` e, desde a A4, os apelidos de marca
    `--sz-kids-*` que o tema das aulas lê (`theme-kids.css` importa o `community-kids-theme.css`).
    A cor NÃO se repete aqui: ela nasce no registro de `packages/ui/src/tokens`, e o <html> fixa

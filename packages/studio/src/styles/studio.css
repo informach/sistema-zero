@@ -4624,9 +4624,6 @@
       0 4px 0 2px var(--sz-card-step, #b9c6d9);
   }
   .sz-fx-voltar:focus-visible,
-  .sz-fx-mais:focus-visible,
-  .sz-fx-menu__item:focus-visible,
-  .sz-fx-jogo__foto:focus-visible,
   .sz-fx-modelo__escolher:focus-visible {
     outline: 4px solid var(--sz-ink, #0f1a33);
     outline-offset: 4px;
@@ -4858,31 +4855,6 @@
     padding: 0;
     list-style: none;
   }
-  .sz-fx-jogo {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-  .sz-fx-jogo__foto {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 0;
-    border: 0;
-    cursor: pointer;
-    --fx-cor: var(--sz-fx-estudio);
-    --fx-degrau: var(--sz-fx-estudio-degrau);
-  }
-  .sz-fx-jogo__foto > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
   .sz-fx-jogo__figura {
     position: absolute;
     inset: 0;
@@ -4894,120 +4866,10 @@
     height: 6rem;
     color: var(--sz-fx-estudio);
   }
-  .sz-fx-selo {
-    position: absolute;
-    top: 0.625rem;
-    inset-inline-start: 0.625rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.3125rem 0.75rem 0.3125rem 0.5rem;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.9375rem;
-    color: #fff;
-    background: var(--sz-fx-estudio);
-    box-shadow: 0 0 0 2px #fff;
-  }
-  .sz-fx-selo[data-lugar="outro"] {
-    background: var(--sz-ink-muted, #46536e);
-  }
-  .sz-fx-selo--ideia {
+  .fx-projeto__selo.sz-fx-selo--ideia {
     inset-inline-start: auto;
     inset-inline-end: 0.625rem;
     background: var(--sz-fx-pensa);
-  }
-  .sz-fx-jogo__abrindo {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: rgb(15 26 51 / 0.62);
-    color: #fff;
-    font-weight: 900;
-    font-size: 1.375rem;
-  }
-  .sz-fx-jogo__linha {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .sz-fx-jogo__nome {
-    flex: 1;
-    min-width: 0;
-    padding-inline-start: 0.25rem;
-    font-weight: 800;
-    font-size: 1.3125rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .sz-fx-mais {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 0;
-    border-radius: 1.125rem;
-    background: #fff;
-    color: var(--sz-ink, #0f1a33);
-    cursor: pointer;
-    box-shadow:
-      0 0 0 2px var(--sz-line, #d6deea),
-      0 4px 0 2px var(--sz-card-step, #b9c6d9);
-  }
-  .sz-fx-menu {
-    position: absolute;
-    inset-inline-end: 0;
-    bottom: 4.5rem;
-    z-index: 5;
-    display: flex;
-    width: 17rem;
-    box-sizing: border-box;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.625rem;
-    border-radius: 1.5rem;
-    background: #fff;
-    box-shadow:
-      0 0 0 2px var(--sz-line, #d6deea),
-      0 6px 0 2px var(--sz-card-step, #b9c6d9),
-      0 18px 40px rgb(15 26 51 / 0.18);
-  }
-  .sz-fx-menu__item {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    width: 100%;
-    min-height: 3.75rem;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: 1rem;
-    background: #fff;
-    color: var(--sz-ink, #0f1a33);
-    font: inherit;
-    font-weight: 800;
-    font-size: 1.25rem;
-    text-align: start;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .sz-fx-menu__item:hover {
-    background: var(--sz-over-action, #e2ebff);
-  }
-  .sz-fx-menu__icone {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.75rem;
-    background: var(--sz-over-action, #e2ebff);
-    color: var(--sz-fx-estudio);
-  }
-  .sz-fx-menu__item--tirar .sz-fx-menu__icone {
-    background: #fde8ef;
-    color: #a3134f;
   }
   .sz-fx-ver-mais {
     align-self: center;
@@ -5232,7 +5094,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sz-fx-jogo__foto,
   .sz-fx-comeco {
     transition: none;
   }
