@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena) {
+    :is(#observacoes,#observacoesCena,#observacoesRali) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,28 +475,34 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
     .practical p {margin-top:.5rem}
     #salvarCena {margin-bottom:.5rem}
+  #salvarRali {margin-bottom:.5rem}
+    .probe {margin:0 0 1rem;padding:0 .4rem}
+    .probe p {margin:.26rem 0 .45rem;font-weight:730}
+    .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
+    #observacoesRali {border-color:#c5b1fa}
+    #observacoesRali > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -513,6 +519,14 @@
     </div>
     <div class="stats" id="stats"></div>
     <p id="scope"></p>
+    <details id="observacoesRali"><summary>Rali Lunar · O que observar nas 4 atividades</summary>
+    <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Guarde o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Placar em dupla</b> Uma pessoa define três lances no laboratório. A outra prevê o total e aponta, passo a passo, o que o placar deve guardar. Troquem uma entrada, repitam e invertam os papéis.</p>
+    <p><b>Pacotes em papel</b> Dividam um desenho em seis cartões numerados. Duas pessoas entregam as peças por caminhos diferentes. Retirem uma e peçam a quem recebeu que identifique qual precisa ser reenviada.</p>
+    <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> Cada pessoa testa a chegada, apresenta sua preferência e repete a razão da outra antes de propor uma mudança. Usem uma situação fictícia e evitem expor relatos pessoais.</p></div>
+    <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
+    <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
     <details id="observacoesCena"><summary>Feira em Cena · O que observar nas 10 atividades</summary>
     <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. As marcações duram até a página ser recarregada e não alteram o progresso do jogo.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -598,7 +612,7 @@
       </p>
       <p>
         <b>Manifesto</b>
-        indica que a atividade consta na implementação revisada do Faísca, do Explorador ou do Construtor.
+        indica que a atividade consta na implementação revisada do Faísca, do Explorador, do Construtor ou do Inventor.
         <b>Plano</b> indica o que ainda exige verificação em atividade implementada. A contagem usa
         o nível principal do código. Retomadas aparecem dentro da mesma ficha.
       </p>
@@ -611,7 +625,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 62 atividades.
+        manifestos de 66 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3660,15 +3674,80 @@
           ],
         ],
       ],
-      EF06CO01: [],
-      EF06CO02: [],
+      EF06CO01: [
+        [
+          'Básico',
+          'Um placar confiável',
+          ['Separe os dados', 'Monte o programa', 'Ache o primeiro erro'],
+          'Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.',
+          'Manifesto',
+          [
+            'Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.',
+            'Monta sequência, repetição e condição. Compara previsão e resultado.',
+            'Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido.',
+          ],
+        ],
+      ],
+      EF06CO02: [
+        [
+          'Básico',
+          'Um placar confiável',
+          ['Separe os dados', 'Monte o programa', 'Ache o primeiro erro'],
+          'Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.',
+          'Manifesto',
+          [
+            'Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.',
+            'Monta sequência, repetição e condição. Compara previsão e resultado.',
+            'Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido.',
+          ],
+        ],
+      ],
       EF06CO03: [],
       EF06CO04: [],
-      EF06CO05: [],
+      EF06CO05: [
+        [
+          'Básico',
+          'Um placar confiável',
+          ['Separe os dados', 'Monte o programa', 'Ache o primeiro erro'],
+          'Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.',
+          'Manifesto',
+          [
+            'Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.',
+            'Monta sequência, repetição e condição. Compara previsão e resultado.',
+            'Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido.',
+          ],
+        ],
+      ],
       EF06CO06: [],
-      EF06CO07: [],
+      EF06CO07: [
+        [
+          'Básico',
+          'A foto em pacotes',
+          ['Da pista até a base', 'Fora de ordem', 'Uma falha na rede'],
+          'Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.',
+          'Manifesto',
+          [
+            'Divide uma imagem e acompanha os pacotes pelos roteadores.',
+            'Reordena dados no destino usando identificadores.',
+            'Identifica a lacuna e solicita uma retransmissão.',
+          ],
+        ],
+      ],
       EF06CO08: [],
-      EF06CO09: [],
+      EF06CO09: [
+        [
+          'Básico',
+          'Revisão entre colegas',
+          ['O que aconteceu?', 'Reescreva o recado', 'Responda à colega'],
+          'A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.',
+          'Manifesto',
+          [
+            'Compara a mesma pista em duas telas e reproduz a falha relatada.',
+            'Reformula a crítica com evidência e proposta concreta.',
+            'Responde com respeito e combina nova verificação.',
+          ],
+        ],
+      ],
       EF06CO10: [],
       EF07CO01: [],
       EF07CO02: [],
@@ -3677,7 +3756,20 @@
       EF07CO05: [],
       EF07CO06: [],
       EF07CO07: [],
-      EF07CO08: [],
+      EF07CO08: [
+        [
+          'Básico',
+          'Duas opiniões',
+          ['Qual é a preocupação?', 'Uma discordância respeitosa', 'Uma solução para testar'],
+          'A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.',
+          'Manifesto',
+          [
+            'Distingue duas opiniões e seus motivos.',
+            'Reconstitui a posição alheia antes de discordar.',
+            'Testa uma solução que atende às duas necessidades.',
+          ],
+        ],
+      ],
       EF07CO09: [],
       EF07CO10: [],
       EF07CO11: [],
@@ -3742,6 +3834,12 @@
       EM13CO26: [],
     },
     review = {
+      EF07CO08: "Retoma o motivo de quem discorda, defende uma ideia sem ataque e testa a solução com as duas pessoas.",
+      EF06CO09: "Transforma uma crítica vaga em relato verificável e combina uma ação com um colega.",
+      EF06CO07: "Explica como os números permitem montar a foto após a passagem por roteadores e identifica o pacote ausente.",
+      EF06CO02: "Monta o laço com seleção, testa com e sem bônus e localiza o primeiro erro em uma segunda partida.",
+      EF06CO05: "Identifica entradas, tipos e o total numérico de saída. Pergunte o que acontece se o ganho de pontos vier escrito como apelido.",
+      EF06CO01: "Agrupa apelidos, números e valores lógicos. Pergunte por que o apelido “07” não participa da soma.",
       EF15CO09: "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?",
       EF15CO08: "Peça a alguém para seguir seu guia. Que informação ajudaria se a pessoa estivesse com pressa?",
       EF05CO011: "Quando seria melhor usar o mapa em rede do que a cópia salva?",
@@ -3878,7 +3976,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     [axis, ['Pensamento computacional', 'Mundo digital', 'Cultura digital']],
   ])
     for (const v of arr) el.add(new Option(v, v))
-  band.selectedIndex = document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const rali = document.documentElement.dataset.faixa === 'inventor'
+  if (rali) {
+    level.value = 'Básico'
+    by('observacoesRali').open = true
+  }
+  band.selectedIndex = rali ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -4000,7 +4103,83 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('expand').focus()
     by('total').scrollIntoView({ block: 'center' })
   }
+  const raliObservations = {
+    EF06CO01:
+      'Agrupa apelidos, números e valores lógicos. Pergunte por que o apelido “07” não participa da soma.',
+    EF06CO05:
+      'Identifica entradas, tipos e o total numérico de saída. Pergunte o que acontece se o ganho de pontos vier escrito como apelido.',
+    EF06CO02:
+      'Monta o laço com seleção, testa com e sem bônus e localiza o primeiro erro em uma segunda partida.',
+    EF06CO07:
+      'Explica como os números permitem montar a foto após a passagem por roteadores e identifica o pacote ausente.',
+    EF06CO09: 'Transforma uma crítica vaga em relato verificável e combina uma ação com um colega.',
+    EF07CO08:
+      'Retoma o motivo de quem discorda, defende uma ideia sem ataque e testa a solução com as duas pessoas.',
+  }
+  const prompts = {
+    EF06CO01: 'Se trocarmos “07” por “15”, o placar deve ganhar pontos? Por quê?',
+    EF06CO05: 'Qual é a entrada que você mudaria para aumentar a saída em dois pontos?',
+    EF06CO02:
+      'Mostre onde o programa repete uma ação e onde toma uma decisão. O que muda se zerar a cada lance?',
+    EF06CO07:
+      'O pacote 3 chegou duas vezes e o 5 não chegou. Como completar a foto sem enviar tudo de novo?',
+    EF06CO09:
+      'Que detalhes do teste ajudam outra pessoa a repetir o erro? Como pediria uma nova verificação?',
+    EF07CO08:
+      'Que motivo a outra pessoa apresentou? Como testar uma proposta que respeite as duas necessidades?',
+  }
+  by('observaveisRali').innerHTML = Object.entries(raliObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Básico' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        prompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisRali').onchange = () =>
+    (by('avancoRali').textContent =
+      document.querySelectorAll('#observaveisRali input:checked').length +
+      ' de 6 habilidades observadas')
+  by('salvarRali').onclick = () => {
+    const notes = ['Computação · Inventor · Básico', 'Rali Lunar', by('avancoRali').textContent, '']
+    for (const item of by('observaveisRali').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesRali').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoRali').onclick = () => {
+    clearFilters()
+    level.value = 'Básico'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarRali').hidden = !rali
   function render() {
+    by('observacoesRali').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Básico')
+
     const advanced = level.value ? level.value === 'Avançado' : document.documentElement.dataset.nivel === 'avancado'
     by('observacoesCena').hidden = band.value !== 'Construtor' || !advanced
 
@@ -4045,7 +4224,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
-      'Planejamento para o 6º e o 7º ano. Verifique a execução da tarefa e como a pessoa explica suas escolhas.',
+      'O Rali Lunar trabalha as seis habilidades do Básico. As sete do Intermediário e as oito do Avançado estão no plano. Complete as conversas simuladas com prática em dupla.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
