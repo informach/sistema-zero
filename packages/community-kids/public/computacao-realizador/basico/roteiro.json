@@ -1,0 +1,224 @@
+{
+  "level": "Básico",
+  "title": "Balcão da cooperativa",
+  "goal": "Organize a recepção, confira os dados e proteja quem usa o serviço.",
+  "games": [
+    {
+      "slug": "vagas",
+      "title": "Reservas sem duplicar",
+      "bncc": [
+        "EM13CO01",
+        "EM13CO02"
+      ],
+      "context": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+      "order": [
+        "Liberar só o saldo positivo",
+        "Ler limite e inscrições válidas",
+        "Subtrair inscrições do limite"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "O que deve ser calculado antes de anunciar vagas?",
+      "prompt": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
+      "param": "Novos pedidos",
+      "min": 0,
+      "max": 12,
+      "target": 7,
+      "model": "saldo",
+      "out": "Vagas livres",
+      "formula": "12 − 5 − pedidos. Um saldo negativo indica excesso.",
+      "transfer": "Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
+      "choices": [
+        "Copiar as sete vagas da sala anterior",
+        "Subtrair os lugares das inscrições",
+        "Trocar os dois dados e manter a regra"
+      ],
+      "correct": 2,
+      "why": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro."
+    },
+    {
+      "slug": "cadastro",
+      "title": "A lista de presença",
+      "bncc": [
+        "EM13CO12",
+        "EM13CO13"
+      ],
+      "context": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+      "order": [
+        "Agrupar pelo código do cartão",
+        "Contar grupos diferentes",
+        "Carregar leituras do turno"
+      ],
+      "sequence": [
+        2,
+        0,
+        1
+      ],
+      "hint": "A chave identifica uma pessoa. Uma linha identifica uma passagem.",
+      "prompt": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
+      "param": "Leituras descartadas",
+      "min": 0,
+      "max": 8,
+      "target": 4,
+      "model": "lista",
+      "out": "Pessoas contabilizadas",
+      "formula": "Cada leitura extra descartada reduz o total em um.",
+      "transfer": "Os códigos são A, B, A, C e B. Que resumo publicar?",
+      "choices": [
+        "Três cartões distintos e cinco leituras",
+        "Dois cartões porque só dois se repetem",
+        "Cinco pessoas diferentes"
+      ],
+      "correct": 0,
+      "why": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta."
+    },
+    {
+      "slug": "contato",
+      "title": "O formulário mínimo",
+      "bncc": [
+        "EM13CO08",
+        "EM13CO26"
+      ],
+      "context": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+      "order": [
+        "Restringir acesso à equipe responsável",
+        "Selecionar só os campos necessários",
+        "Definir a finalidade da lista"
+      ],
+      "sequence": [
+        2,
+        1,
+        0
+      ],
+      "hint": "A finalidade determina o que é necessário. A permissão vem sobre essa seleção.",
+      "prompt": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
+      "param": "Campos removidos",
+      "min": 0,
+      "max": 8,
+      "target": 6,
+      "model": "campos",
+      "out": "Campos mantidos",
+      "formula": "Mais campos ampliam a exposição. Remover campos essenciais impede a chamada.",
+      "transfer": "Um contato pede o código de acesso em nome da coordenação. Como proceder?",
+      "choices": [
+        "Divulgar a mensagem com os dados da turma",
+        "Enviar metade do código para confirmar",
+        "Recusar, avisar e conferir pelo canal oficial"
+      ],
+      "correct": 2,
+      "why": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido."
+    },
+    {
+      "slug": "comunicado",
+      "title": "O aviso corrigido",
+      "bncc": [
+        "EM13CO14",
+        "EM13CO20"
+      ],
+      "context": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+      "order": [
+        "Conferir a data e o horário vigentes",
+        "Localizar o comunicado original",
+        "Publicar a errata nos canais usados"
+      ],
+      "sequence": [
+        1,
+        0,
+        2
+      ],
+      "hint": "Um compartilhamento recente pode citar um aviso antigo.",
+      "prompt": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
+      "param": "Novos grupos avisados",
+      "min": 0,
+      "max": 6,
+      "target": 4,
+      "model": "errata",
+      "out": "Grupos ainda sem correção",
+      "formula": "Conte destinatários distintos. Ir além dos seis repete grupos.",
+      "transfer": "Qual é a melhor atualização no mural simulado?",
+      "choices": [
+        "Publicar horário correto, data, fonte e versão substituída",
+        "Apagar a captura e não avisar quem a recebeu",
+        "Repassar a captura mais compartilhada"
+      ],
+      "correct": 0,
+      "why": "A errata permite reconhecer a informação anterior e verificar o novo horário."
+    },
+    {
+      "slug": "acesso",
+      "title": "Um painel para todos",
+      "bncc": [
+        "EM13CO15",
+        "EM13CO21"
+      ],
+      "context": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+      "order": [
+        "Identificar o que cada cor representa",
+        "Testar a leitura sem ver as cores",
+        "Associar rótulos e valores às categorias"
+      ],
+      "sequence": [
+        0,
+        2,
+        1
+      ],
+      "hint": "Primeiro descubra qual informação se perde.",
+      "prompt": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
+      "param": "Novos rótulos",
+      "min": 0,
+      "max": 7,
+      "target": 5,
+      "model": "grafico",
+      "out": "Barras sem rótulo",
+      "formula": "Compare as sete categorias com as que já têm alternativa em texto.",
+      "transfer": "A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
+      "choices": [
+        "A terça é sempre o dia de maior procura",
+        "Terça teve 12 e quarta 8, uma queda de 4",
+        "O verde supera o azul"
+      ],
+      "correct": 1,
+      "why": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias."
+    },
+    {
+      "slug": "pausa",
+      "title": "O grupo do turno",
+      "bncc": [
+        "EM13CO23",
+        "EM13CO24",
+        "EM13CO25"
+      ],
+      "context": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+      "order": [
+        "Testar o acordo e revisar as exceções",
+        "Ouvir os turnos sobre interrupções",
+        "Combinar o que é urgente e quem atende"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Uma regra para todos precisa considerar quem está de plantão.",
+      "prompt": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
+      "param": "Avisos adiados",
+      "min": 0,
+      "max": 10,
+      "target": 8,
+      "model": "pausa",
+      "out": "Interrupções à noite",
+      "formula": "Os dois alertas essenciais precisam continuar chegando à pessoa de plantão.",
+      "transfer": "Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
+      "choices": [
+        "Repostar o ataque para discutir com todos",
+        "Acolher em privado, registrar o mínimo e acionar a moderação",
+        "Exigir que todos mantenham alertas ligados"
+      ],
+      "correct": 1,
+      "why": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso."
+    }
+  ]
+}

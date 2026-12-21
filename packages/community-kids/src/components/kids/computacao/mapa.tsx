@@ -10,6 +10,10 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'realizador-basico': 'Realizador · Básico',
+  'realizador-intermediario': 'Realizador · Intermediário',
+  'realizador-avancado': 'Realizador · Avançado',
+
   'visionario-avancado': 'Visionário · Avançado',
   'visionario-intermediario': 'Visionário · Intermediário',
   'visionario-basico': 'Visionário · Básico',
@@ -30,6 +34,10 @@ const nomes: Record<Nivel, string> = {
   'construtor-intermediario': 'Construtor · Intermediário',
 }
 const arquivos: Partial<Record<Nivel, string>> = {
+  'realizador-basico': 'Realizador-basico',
+  'realizador-intermediario': 'Realizador-intermediario',
+  'realizador-avancado': 'Realizador-avancado',
+
   'visionario-avancado': 'Mostra-Sustentavel',
   'visionario-intermediario': 'Cidade-em-Movimento',
   'visionario-basico': 'Festival-em-Dados',
@@ -167,7 +175,8 @@ export function MapaComputacao({
           arquivo &&
           (data.type === 'observacoes' ||
             (mostra && data.type === 'proposta') ||
-            ((inventor || arquiteto || visionario) && data.type === 'diario')) &&
+            ((inventor || arquiteto || visionario || nivel.startsWith('realizador-')) &&
+              data.type === 'diario')) &&
           typeof data.text === 'string' &&
           data.text.length <=
             (data.type === 'diario' ? (mostra || visionario ? 160000 : 85000) : 12000)
@@ -387,33 +396,35 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'visionario-avancado'
-            ? 'Não deu para abrir a Mostra Sustentável agora.'
-            : nivel === 'visionario-intermediario'
-              ? 'Não deu para abrir a Cidade em Movimento agora.'
-              : nivel === 'visionario-basico'
-                ? 'Não deu para abrir o Festival em Dados agora.'
-                : nivel === 'arquiteto-avancado'
-                  ? 'Não deu para abrir a Mostra em Movimento agora.'
-                  : nivel === 'arquiteto-intermediario'
-                    ? 'Não deu para abrir o Estúdio em Rede agora.'
-                    : nivel === 'arquiteto-basico'
-                      ? 'Não deu para abrir o Festival em Código agora.'
-                      : nivel === 'inventor-avancado'
-                        ? 'Não deu para abrir a Horta em Rede agora.'
-                        : nivel === 'inventor-intermediario'
-                          ? 'Não deu para abrir a Missão Órbita agora.'
-                          : nivel === 'inventor-basico'
-                            ? 'Não deu para abrir o Rali Lunar agora.'
-                            : nivel?.startsWith('construtor-')
-                              ? 'Não deu para abrir a feira agora.'
-                              : nivel === 'explorador-avancado'
-                                ? 'Não deu para abrir o parque agora.'
-                                : nivel === 'explorador-intermediario'
-                                  ? 'Não deu para abrir a estação agora.'
-                                  : nivel === 'explorador-basico'
-                                    ? 'Não deu para abrir a vila agora.'
-                                    : 'Não deu para abrir as ilhas agora.'
+          nivel.startsWith('realizador-')
+            ? 'Não foi possível abrir a oficina. Tente de novo.'
+            : nivel === 'visionario-avancado'
+              ? 'Não deu para abrir a Mostra Sustentável agora.'
+              : nivel === 'visionario-intermediario'
+                ? 'Não deu para abrir a Cidade em Movimento agora.'
+                : nivel === 'visionario-basico'
+                  ? 'Não deu para abrir o Festival em Dados agora.'
+                  : nivel === 'arquiteto-avancado'
+                    ? 'Não deu para abrir a Mostra em Movimento agora.'
+                    : nivel === 'arquiteto-intermediario'
+                      ? 'Não deu para abrir o Estúdio em Rede agora.'
+                      : nivel === 'arquiteto-basico'
+                        ? 'Não deu para abrir o Festival em Código agora.'
+                        : nivel === 'inventor-avancado'
+                          ? 'Não deu para abrir a Horta em Rede agora.'
+                          : nivel === 'inventor-intermediario'
+                            ? 'Não deu para abrir a Missão Órbita agora.'
+                            : nivel === 'inventor-basico'
+                              ? 'Não deu para abrir o Rali Lunar agora.'
+                              : nivel?.startsWith('construtor-')
+                                ? 'Não deu para abrir a feira agora.'
+                                : nivel === 'explorador-avancado'
+                                  ? 'Não deu para abrir o parque agora.'
+                                  : nivel === 'explorador-intermediario'
+                                    ? 'Não deu para abrir a estação agora.'
+                                    : nivel === 'explorador-basico'
+                                      ? 'Não deu para abrir a vila agora.'
+                                      : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -425,7 +436,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }

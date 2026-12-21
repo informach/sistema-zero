@@ -7,3 +7,5 @@ Cursos e materiais para quem tem 18 anos ou mais (adultos e EJA).
 - [Computação · Oficina do Bairro](computacao/roteiros/README.md) reúne 15 aulas, 30 práticas e uma [matriz de evidências da BNCC Computação](computacao/roteiros/BNCC.md).
 
 Os cursos de pais e responsáveis e de professores e educadores ficam nas respectivas pastas, separados do percurso do aluno.
+
+As [três bibliotecas de Computação](computacao/bibliotecas/README.md) apresentam 18 situações de trabalho e vida em comunidade.
