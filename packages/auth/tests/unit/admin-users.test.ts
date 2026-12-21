@@ -219,6 +219,19 @@ describe('UpdateUserService — guards hierárquicos', () => {
     expect(record?.revokedAt).not.toBeNull()
   })
 
+  test('Multiplayer 5.5c: suspender ou bloquear avisa as salas na hora; mudar o nome não', async () => {
+    const notices: string[] = []
+    const notifying = new UpdateUserService(users, refreshTokens, silentLogger, (id) =>
+      notices.push(id),
+    )
+    const target = makeUser({ role: 'customer', status: 'active' })
+    users.seed(target)
+    await notifying.execute({ targetId: target.id, actor: admin, changes: { firstName: 'Outro' } })
+    expect(notices).toEqual([])
+    await notifying.execute({ targetId: target.id, actor: admin, changes: { status: 'suspended' } })
+    expect(notices).toEqual([target.id])
+  })
+
   test('version defasada → VersionConflictError (409)', async () => {
     const target = makeUser({ role: 'customer', version: 5 })
     users.seed(target)

@@ -39,7 +39,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   sessão própria (`x-auth-regular-session-id` do adulto, `x-auth-kids-session-id` do estudante), o
   ator a traz em `session` com a conta dona dela, e cada reserva grava em
   `room_participants.session_*`; o Members a prova no Auth (`own-regular-session` ou
-  `learner-storage`). Lugar sem sessão nega; negação isolada é perguntada de novo após 500 ms. A troca de anfitrião
+  `learner-storage`). Lugar sem sessão nega; negação isolada é perguntada de novo após 500 ms.
+- **Aviso imediato (5.5c, `core/multiplayer/profile-revocation`).** O Members (chaves dos pais,
+  matrícula revogada ou vencida pelo `onToolOwnershipInvalidated`) e o Auth (conta suspensa ou
+  bloqueada, perfil arquivado, guarda retirada) mandam `POST /internal/v1/revocations` com o token
+  próprio `MP_REVOCATION_TOKEN` (nunca o interno entre os nós). O `RevocationService` acha as
+  salas abertas da conta ou com lugar das pessoas (pela sessão gravada) e manda o nó dono
+  reconferir já (`/internal/v1/rooms/:id/recheck` → `recheckNow` → `RightsWatch.demand`). O aviso
+  não tira ninguém: a regra de sempre decide. Falha do aviso só registra; a reconferência
+  periódica continua valendo. Sala da equipe (sem prazo nem reconferência) não reconfere. A troca de anfitrião
   apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
   prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a

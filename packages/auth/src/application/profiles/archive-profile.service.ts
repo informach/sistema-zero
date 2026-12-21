@@ -18,6 +18,8 @@ export class ArchiveProfileService {
   constructor(
     private readonly profiles: ProfileRepository,
     private readonly clock: () => Date,
+    /** Multiplayer (5.5c): o perfil arquivado sai das salas na hora (não espera nem falha). */
+    private readonly multiplayerNotice?: (profileId: string) => void,
   ) {}
 
   async execute(cmd: ArchiveProfileCommand): Promise<void> {
@@ -33,5 +35,6 @@ export class ArchiveProfileService {
       now,
     )
     if (!archived) throw new ProfileNotFoundError()
+    this.multiplayerNotice?.(input.profileId)
   }
 }

@@ -7,6 +7,7 @@ import {
   MAX_PENDING_ADMISSIONS_PER_ROOM,
 } from '@sistemazero/core/multiplayer/invitation'
 import { InvitationService } from '../../src/application/invitations/invitation.service'
+import { RevocationService } from '../../src/application/rooms/revocation.service'
 import { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
@@ -611,5 +612,55 @@ dbTest(
     expect(await invitations.seatStanding(room.roomId, child.subjectId)).toMatchObject({
       session: null,
     })
+  },
+)
+
+dbTest(
+  '5.5c: o aviso alcança as salas da conta e os lugares das pessoas, e só as abertas',
+  async () => {
+    const ctx = await setup()
+    const { rig, invitations, host, room, rooms, store } = ctx
+    const { invitation } = await invitations.issue(host, room.roomId)
+    // A criança entrou pelo aparelho de outra responsável (a sessão é da conta dela).
+    const coGuardian = randomUUID()
+    const child: MultiplayerActor = {
+      ...childOf(host, 'Avisada'),
+      session: { kind: 'study', sessionId: randomUUID(), accountId: coGuardian },
+    }
+    const asked = await invitations.request(child, invitation.code)
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+    const reached: string[] = []
+    const service = new RevocationService({
+      db: rig.db.orm,
+      owner: async () => 'self' as const,
+      recheck: async (roomId) => {
+        reached.push(roomId)
+      },
+    })
+    const notify = async (accountId: string | null, profileIds: string[]) => {
+      reached.length = 0
+      const receipt = await service.notify({ accountId, profileIds, reason: 'account_status' })
+      return { receipt, reached: [...reached] }
+    }
+    // A conta autora da sala.
+    expect(await notify(host.accountId, [])).toEqual({
+      receipt: { rooms: 1 },
+      reached: [room.roomId],
+    })
+    // O perfil de quem tem lugar, e a conta dona da sessão com que ele entrou.
+    expect((await notify(null, [child.subjectId])).reached).toEqual([room.roomId])
+    expect((await notify(coGuardian, [])).reached).toEqual([room.roomId])
+    // Quem não tem nada nesta sala não a alcança.
+    expect(await notify(randomUUID(), [randomUUID()])).toEqual({
+      receipt: { rooms: 0 },
+      reached: [],
+    })
+    // Quem saiu da sala não a alcança mais pelo lugar.
+    expect(await store.left(room.roomId, child.subjectId)).toBe(true)
+    expect((await notify(coGuardian, [child.subjectId])).reached).toEqual([])
+    // Sala fechada não é avisada.
+    await store.close(room.roomId, room.generation, 'teste')
+    expect((await notify(host.accountId, [])).reached).toEqual([])
   },
 )

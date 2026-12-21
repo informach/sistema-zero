@@ -59,6 +59,11 @@ export class ParentControlsService {
      * régua da idade, o guardado e a Jornada; o `ToolAccessService`)?
      */
     private readonly tools?: { zappyInTools(profileId: string): Promise<boolean> },
+    /**
+     * Multiplayer (5.5c): as chaves mudaram, a sala reconfere a criança na hora (desligar
+     * "participar" ou "hospedar", ou o limite do dia, vale já). Não espera nem falha a gravação.
+     */
+    private readonly multiplayerNotice?: (profileId: string) => void,
   ) {}
 
   /**
@@ -123,13 +128,15 @@ export class ParentControlsService {
     const patch = parseParentControlsPatch(input)
     if (!patch) throw new ValidationError('Pedido inválido para as chaves dos pais.')
     const request = await this.authorize(actor, profileId, 'manage_consents')
-    return this.repository.save(
+    const saved = await this.repository.save(
       request.profileId,
       patch,
       request.actor.userId,
       this.clock(),
       request,
     )
+    this.multiplayerNotice?.(request.profileId)
+    return saved
   }
 
   /**

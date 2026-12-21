@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
+import {
+  type ProfileRevocation,
+  sendProfileRevocation,
+} from '@sistemazero/core/multiplayer/profile-revocation'
 import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
@@ -61,6 +65,7 @@ import { PensaIdeaMarksService } from './application/creations/pensa-idea-marks.
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { StudentTestRunsService } from './application/creations/student-test-runs.service'
 import { StudioGameMarksService } from './application/creations/studio-game-marks.service'
+import { onToolOwnershipInvalidated } from './application/creations/tool-ownership-cache'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
 import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
@@ -523,6 +528,16 @@ export async function createApplication(env: Env): Promise<Application> {
       )
     : undefined
   const clock = () => new Date()
+  // Multiplayer (5.5c): o aviso imediato ao Multiplayer, sem travar nem falhar quem grava.
+  const multiplayerNotice = (notice: ProfileRevocation) => {
+    void sendProfileRevocation(
+      { url: env.MULTIPLAYER_REVOCATION_URL, token: env.MULTIPLAYER_REVOCATION_TOKEN },
+      notice,
+    ).then((sent) => {
+      if (!sent && env.MULTIPLAYER_REVOCATION_URL)
+        logger.warn('multiplayer.revocation_failed', { reason: notice.reason })
+    })
+  }
   // Adapters
   const learningRepository = new DrizzleLearningRepository(db, studioAuthoringPolicy)
   const courses = new DrizzleCourseRepository(db)
@@ -1343,8 +1358,16 @@ export async function createApplication(env: Env): Promise<Application> {
       zappyInTools: async (profileId) =>
         (await toolAccess.capabilitiesOf({ kind: 'kids', profileId })).includes('ai'),
     },
+    // Multiplayer (5.5c): a sala reconfere a criança na hora quando as chaves mudam.
+    (profileId) =>
+      multiplayerNotice({ accountId: null, profileIds: [profileId], reason: 'parent_controls' }),
   )
   liveParentControls = parentControls
+  // Multiplayer (5.5c): matrícula revogada ou vencida (webhook, Admin): as salas da conta reconferem.
+  onToolOwnershipInvalidated((accountIds) => {
+    for (const accountId of accountIds)
+      multiplayerNotice({ accountId, profileIds: [], reason: 'access_ended' })
+  })
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).

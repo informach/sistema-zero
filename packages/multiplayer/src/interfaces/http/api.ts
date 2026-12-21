@@ -1,4 +1,11 @@
 import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
+import {
+  PROFILE_REVOCATION_PATH,
+  PROFILE_REVOCATION_TOKEN_HEADER,
+  type ProfileRevocation,
+  ProfileRevocationSchema,
+} from '@sistemazero/core/multiplayer/profile-revocation'
+import { safeEqual } from '@sistemazero/core/security'
 import type { InvitationService } from '../../application/invitations/invitation.service'
 import type {
   OwnerDecision,
@@ -27,7 +34,8 @@ const REPORT_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/reports$/i
 /** Expulsar (5.3c): quem hospeda tira uma pessoa da sala. */
 const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})\/kick$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
-const INTERNAL_ROOM_ROUTE = /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove)$/i
+const INTERNAL_ROOM_ROUTE =
+  /^\/internal\/v1\/rooms\/([0-9a-f-]{36})\/(recover|shutdown|remove|recheck)$/i
 /**
  * O pedido que um nó repassou ao dono da sala. O dono nunca repassa de novo (sem segundo salto):
  * se a sala mudou de dono no meio, a recusa é passageira e o cliente pede outra vez.
@@ -149,10 +157,20 @@ export interface HttpApiDeps {
     shutdown(roomId: string): Promise<void>
     /** Tira a pessoa da sala aberta neste processo (o aviso da expulsão vindo de outro nó). */
     remove?(roomId: string, profileId: string): Promise<void>
+    /** Reconfere na hora quem o aviso cita, na sala aberta neste processo (aviso de outro nó, 5.5c). */
+    recheck?(roomId: string, notice: ProfileRevocation): Promise<void>
     drain(nodeId: string): Promise<unknown>
     status(): Promise<unknown>
   }
   internalToken: string | undefined
+  /**
+   * Aviso imediato (5.5c): o Members e o Auth avisam por `PROFILE_REVOCATION_PATH`, com o token
+   * próprio do aviso (nunca o interno entre os nós). Sem token ou sem serviço, a rota não existe.
+   */
+  revocations?: {
+    token: string | undefined
+    service: { notify(notice: ProfileRevocation): Promise<{ rooms: number }> }
+  }
   /** Só testes: o prazo da leitura do corpo (padrão 5 s). */
   bodyDeadlineMs?: number
   ready: () => Promise<boolean>
@@ -186,6 +204,25 @@ export function createHttpApi(deps: HttpApiDeps) {
       headers: request.headers,
       body,
     })
+  }
+
+  /** O aviso imediato do Members e do Auth (5.5c): token próprio, corpo estrito. */
+  async function revocationRoute(request: Request): Promise<Response> {
+    const route = deps.revocations
+    if (!route?.token) return json(404, { error: { code: 'NOT_FOUND' } })
+    const provided = request.headers.get(PROFILE_REVOCATION_TOKEN_HEADER)
+    if (!provided || !safeEqual(provided, route.token) || request.headers.has('authorization'))
+      return json(401, { error: { code: 'UNAUTHENTICATED' } })
+    if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    try {
+      const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
+      const notice = ProfileRevocationSchema.safeParse(body)
+      if (!notice.success) return json(422, { error: { code: 'RULES_INVALID' } })
+      return json(200, await route.service.notify(notice.data))
+    } catch (error) {
+      deps.onError?.(error)
+      return json(503, UNAVAILABLE)
+    }
   }
 
   /** As rotas entre os nós e da borda: token interno obrigatório (sem token, nada). */
@@ -235,6 +272,12 @@ export function createHttpApi(deps: HttpApiDeps) {
         return json(404, { error: { code: 'NOT_FOUND' } })
       if (operation === 'shutdown') {
         await deps.internal.shutdown(roomId)
+        return json(200, { ok: true })
+      }
+      if (operation === 'recheck') {
+        const notice = ProfileRevocationSchema.safeParse(body)
+        if (!deps.internal.recheck || !notice.success) throw new RoomRefusal('RULES_INVALID')
+        await deps.internal.recheck(roomId, notice.data)
         return json(200, { ok: true })
       }
       if (operation === 'remove') {
@@ -343,6 +386,7 @@ export function createHttpApi(deps: HttpApiDeps) {
       return (await deps.ready().catch(() => false))
         ? json(200, { ok: true })
         : json(503, { ok: false })
+    if (url.pathname === PROFILE_REVOCATION_PATH) return revocationRoute(request)
     if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
     const invite =
       INVITE_ROOM_ROUTE.exec(url.pathname) ??

@@ -16,6 +16,7 @@ import {
   JOURNAL_FORMAT_VERSION,
 } from './application/recovery/checkpoint.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
+import { RevocationService } from './application/rooms/revocation.service'
 import { RoomService } from './application/rooms/room.service'
 import { RoomRightsService } from './application/rooms/room-rights.service'
 import { RoomRuntimeStore } from './application/rooms/room-runtime.store'
@@ -270,9 +271,28 @@ export function createApplication(
     policy,
     clock: overrides.clock ?? (() => new Date()),
   })
+  // Aviso imediato (5.5c): o Members e o Auth avisam; a sala dona reconfere na hora.
+  const revocations = new RevocationService({
+    db,
+    owner: async (roomId) => {
+      const decision = await routing.owner(roomId)
+      return decision.ok ? decision.owner : null
+    },
+    recheck: async (roomId, owner, notice) => {
+      if (owner === 'self') return gateway?.recheck(roomId, notice)
+      await peerRequest(owner, {
+        method: 'POST',
+        path: `/internal/v1/rooms/${roomId.toLowerCase()}/recheck`,
+        token: env.INTERNAL_API_TOKEN,
+        body: notice,
+      })
+    },
+    log,
+  })
   const handle = createHttpApi({
     rooms,
     invitations,
+    revocations: { token: env.MP_REVOCATION_TOKEN, service: revocations },
     connect: async (actor, input) => {
       if (!gateway) throw new Error('Sala ainda não está pronta.')
       const seat = await gateway.connect(actor, input)
@@ -344,6 +364,9 @@ export function createApplication(
       },
       remove: async (roomId, profileId) => {
         await gateway?.remove(roomId, profileId)
+      },
+      recheck: async (roomId, notice) => {
+        await gateway?.recheck(roomId, notice)
       },
       drain: (nodeId) => {
         if (nodeId !== processId) throw new RoomRefusal('STALE_GENERATION')

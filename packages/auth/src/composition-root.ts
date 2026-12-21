@@ -4,6 +4,10 @@ import {
   type LearnerRemovalNamespace,
 } from '@sistemazero/core/account-removal/learner'
 import { createLogger, type Logger } from '@sistemazero/core/logging'
+import {
+  type ProfileRevocation,
+  sendProfileRevocation,
+} from '@sistemazero/core/multiplayer/profile-revocation'
 import { BatchGetProfilesService } from './application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from './application/admin/batch-get-users/batch-get-users.service'
 import { CreateUserService } from './application/admin/create-user/create-user.service'
@@ -486,7 +490,19 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     logger,
   )
-  const updateUser = new UpdateUserService(users, refreshTokens, logger)
+  // Multiplayer (5.5c): o aviso imediato ao Multiplayer, sem travar nem falhar quem grava.
+  const multiplayerNotice = (notice: ProfileRevocation) => {
+    void sendProfileRevocation(
+      { url: env.MULTIPLAYER_REVOCATION_URL, token: env.MULTIPLAYER_REVOCATION_TOKEN },
+      notice,
+    ).then((sent) => {
+      if (!sent && env.MULTIPLAYER_REVOCATION_URL)
+        logger.warn('multiplayer.revocation_failed', { reason: notice.reason })
+    })
+  }
+  const updateUser = new UpdateUserService(users, refreshTokens, logger, (accountId) =>
+    multiplayerNotice({ accountId, profileIds: [], reason: 'account_status' }),
+  )
   // Exclusão física (limpeza de contas de teste): superadmin-only, guards no serviço.
   const deleteUser = new DeleteUserService(users, logger)
   const batchGetUsers = new BatchGetUsersService(users)
@@ -539,6 +555,12 @@ export async function createApplication(env: Env): Promise<Application> {
   const familyGuardians = new GuardianService(
     new DrizzleFamilyRepository(db, () => crypto.randomUUID()),
     () => new Date(),
+    ({ guardianUserId, profileId }) =>
+      multiplayerNotice({
+        accountId: guardianUserId,
+        profileIds: [profileId],
+        reason: 'guardian_changed',
+      }),
   )
   const schoolAccess = new SchoolAccessService({
     repository: schoolAccessRepository,
@@ -703,7 +725,12 @@ export async function createApplication(env: Env): Promise<Application> {
     profileAdmission,
   )
   const updateProfileDetails = new UpdateProfileDetailsService(profilesRepo, () => new Date())
-  const archiveProfile = new ArchiveProfileService(profilesRepo, () => new Date())
+  const archiveProfile = new ArchiveProfileService(
+    profilesRepo,
+    () => new Date(),
+    (profileId) =>
+      multiplayerNotice({ accountId: null, profileIds: [profileId], reason: 'profile_archived' }),
+  )
   const selectProfile = new SelectProfileService(
     profilesRepo,
     users,

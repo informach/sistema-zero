@@ -127,6 +127,20 @@ export class RoomGateway {
       .catch(() => undefined)
   }
 
+  /** Manda a sala aberta neste processo reconferir na hora quem o aviso cita (5.5c). */
+  async recheck(
+    roomId: string,
+    notice: { accountId: string | null; profileIds: readonly string[] },
+  ): Promise<void> {
+    const room = await this.#find(roomId.toLowerCase())
+    if (!room) return
+    await matchMaker
+      .remoteRoomCall(room.roomId, 'recheckNow', [
+        { accountId: notice.accountId, profileIds: [...notice.profileIds] },
+      ])
+      .catch(() => undefined)
+  }
+
   /** As salas abertas no Colyseus deste processo (o matchmaker é local: um por processo). */
   async localRooms(): Promise<string[]> {
     const rooms = await matchMaker.query({ name: AUTHORITATIVE_ROOM_NAME })

@@ -43,6 +43,11 @@ const EnvSchema = z
     MP_MEMBERS_URL: z.string().url().max(2048).optional(),
     MP_MEMBERS_HOSTING_TOKEN: z.string().trim().min(32).optional(),
     /**
+     * Aviso imediato (5.5c): o token que o Members e o Auth mandam em `PROFILE_REVOCATION_PATH`.
+     * Sem ele, a rota do aviso não existe e as salas seguem só com a reconferência periódica.
+     */
+    MP_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
+    /**
      * Retomada (6.5, MP-23): o bucket PRIVADO do R2 dos checkpoints e do diário (separado dos
      * artefatos públicos), com a conta e a credencial do serviço. Os quatro juntos, ou nenhum: sem
      * eles, nada é durável e a sala sem dono fecha. Fora da produção, `MP_CHECKPOINT_DIR` usa um

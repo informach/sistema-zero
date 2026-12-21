@@ -223,6 +223,12 @@ const EnvSchema = z
     // + GATEWAY_URL + MEMBERS_HMAC_SECRET) — sem eles é no-op silencioso (dev).
     // AUTH (S2S direto): e-mail/nome do responsável + nomes das crianças.
     AUTH_BASE_URL: z.string().url().optional(),
+    /**
+     * Multiplayer (5.5c): o aviso imediato (URL privada do serviço e o token próprio do aviso).
+     * Sem os dois, o Members não avisa e as salas seguem só com a reconferência periódica.
+     */
+    MULTIPLAYER_REVOCATION_URL: z.string().url().optional(),
+    MULTIPLAYER_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
     // Explicit operational rehearsal gate; credentials alone never enable a classroom.
     LIVE_MEDIA_READY: z
       .preprocess((value) => value === true || value === 'true' || value === '1', z.boolean())

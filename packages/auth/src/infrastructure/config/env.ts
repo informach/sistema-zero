@@ -102,6 +102,12 @@ const EnvSchema = z
     // Token interno injetado pelo gateway nas rotas `/auth/internal/*` (defesa em
     // profundidade). Vazio/ausente = checagem desligada (dev).
     AUTH_INTERNAL_TOKEN: z.string().optional(),
+    /**
+     * Multiplayer (5.5c): o aviso imediato (URL privada do serviço e o token próprio do aviso).
+     * Sem os dois, o Auth não avisa e as salas seguem só com a reconferência periódica.
+     */
+    MULTIPLAYER_REVOCATION_URL: z.string().url().optional(),
+    MULTIPLAYER_REVOCATION_TOKEN: z.string().trim().min(32).optional(),
 
     // Área de membros (S2S direto na rede interna): o auth resolve o TETO de perfis
     // kids da conta em `GET /members/internal/profile-allowance` ao criar um perfil.
