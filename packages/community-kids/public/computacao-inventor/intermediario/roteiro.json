@@ -1,0 +1,279 @@
+{
+  "title": "Missão Órbita",
+  "label": "Computação · Inventor · Intermediário",
+  "games": [
+    {
+      "title": "Uma moeda só",
+      "area": "Depuração",
+      "bncc": "EF07CO02 · EF06CO03",
+      "stops": ["Reproduzir", "Programar", "Retestar"],
+      "icons": ["bug", "code-xml", "list-checks"],
+      "adult": "No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.",
+      "ask": "Em qual instante os pontos aumentaram sem aparecer outra moeda? Como a sua regra impede isso?",
+      "rounds": [
+        [
+          "O ponto que sobrou",
+          "O carro toca a moeda A por três instantes. Rode o teste, marque a primeira diferença e escolha uma hipótese.",
+          "Uma hipótese explica o que vemos. Se fossem três moedas, por exemplo, os códigos seriam diferentes. O que a tabela mostra?",
+          "No segundo instante, o jogo contou a mesma moeda de novo. Encontramos o primeiro erro antes do placar chegar a três."
+        ],
+        [
+          "Conserte a coleta",
+          "Escolha sua regra. Toque nos blocos na ordem de execução. A mesma moeda deve valer só um ponto.",
+          "Comece pelo contato. Some um ponto e evite que a mesma moeda pontue outra vez. Há duas formas de fazer isso.",
+          "A moeda A só pontuou uma vez. Agora precisamos descobrir se o conserto também deixa uma moeda nova pontuar."
+        ],
+        [
+          "Duas moedas iguais",
+          "Adicione B. O carro vai de A para B e volta a A. Preveja o total e teste seu programa.",
+          "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram.",
+          "A valeu um ponto, B valeu outro e a volta a A não mudou o total. O conserto passou nos dois percursos."
+        ]
+      ]
+    },
+    {
+      "title": "Fichas de missão",
+      "area": "Dados",
+      "bncc": "EF07CO01",
+      "stops": ["Editar", "Buscar", "Sem resultado"],
+      "icons": ["square-pen", "search-code", "list-restart"],
+      "adult": "Cada ficha é um registro com código, nome e carga. A sequência de fichas é um vetor. No laboratório, crie uma ficha, troque a ordem do vetor e repita a busca pelo código.",
+      "ask": "Se a ficha B2 mudar de posição, o programa ainda vai encontrá-la? Por quê?",
+      "rounds": [
+        [
+          "Qual bateria mudou?",
+          "A bateria B2 ganhou duas unidades de carga. Use o código para editar só a carga dela.",
+          "Há duas baterias com o mesmo nome. Encontre o código B2 e some dois à carga inicial dessa ficha.",
+          "O código identificou a bateria certa. Seu registro mudou de carga e as outras fichas ficaram intactas."
+        ],
+        [
+          "Uma busca automática",
+          "Programe a busca por B2. Monte três blocos para percorrer o vetor e mostrar a carga certa.",
+          "Leia cada ficha. Compare o código com o pedido. Quando coincidir, mostre a carga daquela ficha.",
+          "O programa percorreu o vetor e encontrou B2 pelo código. Comparar só o nome teria escolhido a outra bateria."
+        ],
+        [
+          "E se não existir?",
+          "O rádio ficou sem carga. Teste a mesma regra com Z9, C3 e B2. Como distinguir uma ficha ausente de uma carga zero?",
+          "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor.",
+          "Z9 não existe, C3 existe com carga zero e B2 tem seis unidades. O programa distingue os três casos."
+        ]
+      ]
+    },
+    {
+      "title": "Conexões da turma",
+      "area": "Grafos",
+      "bncc": "EF07CO04",
+      "stops": ["Ligações", "Caminho", "Separação"],
+      "icons": ["network", "route", "unplug"],
+      "adult": "Cada pessoa é um vértice e cada ligação é uma aresta de mão dupla. Peça que a criança explique por que certas ligações podem ser retiradas sem dividir a rede.",
+      "ask": "Qual outra ligação você criaria para manter todo o grupo conectado se a ponte falhasse?",
+      "rounds": [
+        [
+          "Quantos vizinhos?",
+          "Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
+          "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio.",
+          "Caio tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
+        ],
+        [
+          "Uma mensagem para Eva",
+          "Toque nos nomes para levar uma mensagem de Ana até Eva usando o menor número de ligações.",
+          "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio.",
+          "O caminho mais curto usa três ligações. Um caminho pode passar por vários vértices sem precisar visitar todos."
+        ],
+        [
+          "Uma ponte na rede",
+          "Escolha uma ligação, preveja quantos grupos vão restar e retire a linha. Encontre uma que separe a rede em dois grupos.",
+          "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
+          "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
+        ]
+      ]
+    },
+    {
+      "title": "Pasta de produção",
+      "area": "Arquivos",
+      "bncc": "EF06CO08",
+      "stops": ["Organizar", "Compactar", "Recuperar"],
+      "icons": ["folder-open", "package", "file-search"],
+      "adult": "Use versões fictícias para distinguir o nome de um arquivo de seus metadados. O pacote do exercício contém uma cópia dos documentos e das fichas de autoria.",
+      "ask": "Como você provaria que recuperou a versão certa se dois documentos tivessem o mesmo nome?",
+      "rounds": [
+        [
+          "Duas versões da rota",
+          "Abra as duas rotas e compare as datas. Mova a mais recente e o mapa para a pasta da missão.",
+          "Os nomes das rotas são iguais. Compare a data de edição e examine o conteúdo antes de mover.",
+          "Você usou a data para distinguir as versões e manteve a antiga fora da pasta de envio."
+        ],
+        [
+          "Uma cópia menor",
+          "Compacte a pasta. Compare os tamanhos e escolha o que guardar na nuvem simulada para recuperar os dois arquivos depois.",
+          "O pacote inclui os documentos e os dados sobre cada um. Uma lista com os nomes não guarda os conteúdos.",
+          "A cópia compactada contém os dois arquivos. Os originais continuam no aparelho e o pacote está na nuvem simulada."
+        ],
+        [
+          "Restaure a missão",
+          "A pasta local ficou vazia. Extraia o pacote, abra a rota e use os detalhes para identificar a autoria e o destino.",
+          "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado.",
+          "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
+        ]
+      ]
+    },
+    {
+      "title": "Conta protegida",
+      "area": "Segurança",
+      "bncc": "EF07CO07",
+      "stops": ["Investigar", "Proteger", "Verificar"],
+      "icons": ["shield-alert", "lock-keyhole", "shield-check"],
+      "adult": "Os avisos e dispositivos são fictícios. Nunca peça uma senha, um código ou um relato pessoal. Pratique como chegar à ajuda pelo menu oficial de um serviço.",
+      "ask": "Se uma mensagem usasse o desenho oficial do jogo, como você verificaria o aviso com segurança?",
+      "rounds": [
+        [
+          "Um prêmio urgente",
+          "No aviso fictício, marque dois sinais de risco e escolha por onde confirmar a mensagem.",
+          "Uma tentativa de engano pode criar pressa e pedir um segredo. Procure ajuda por um caminho independente.",
+          "A pressa e o pedido de código são sinais de risco. Abrir a ajuda pelo próprio jogo evita seguir o caminho do recado."
+        ],
+        [
+          "Revise os acessos",
+          "Proteja a conta simulada. Mantenha só o tablet da equipe conectado e exija uma confirmação nas próximas entradas.",
+          "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas.",
+          "A sessão estranha foi encerrada e a verificação extra ficou ativa. A equipe manteve o próprio acesso."
+        ],
+        [
+          "Uma entrada inesperada",
+          "Simule uma nova entrada. A equipe não pediu acesso. Decida o que fazer com a solicitação e como buscar ajuda.",
+          "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial.",
+          "A solicitação foi recusada e o incidente foi encaminhado à ajuda simulada. Na vida real, faça isso com um adulto de confiança."
+        ]
+      ]
+    },
+    {
+      "title": "A conversa saiu do rumo",
+      "area": "Convivência",
+      "bncc": "EF07CO09",
+      "stops": ["Reconhecer", "Apoiar", "Debater"],
+      "icons": ["messages-square", "heart-handshake", "users"],
+      "adult": "Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+      "ask": "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?",
+      "rounds": [
+        [
+          "O padrão no grupo",
+          "Leia o histórico fictício. Marque os dois momentos que mostram humilhação repetida contra a mesma pessoa.",
+          "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento.",
+          "A exposição de Lia continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
+        ],
+        [
+          "Apoie sem espalhar",
+          "Prepare uma resposta de apoio a Lia. Simule o envio e confira quem receberia a mensagem.",
+          "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano.",
+          "A mensagem ficou só com Lia. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
+        ],
+        [
+          "Uma decisão em grupo",
+          "Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
+          "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
+          "Vocês combinaram apoio em particular e ajuda pelo canal oficial. Agora debatam com um adulto o que muda quando a publicação continua circulando."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Localiza o primeiro instante em que o resultado se afasta do esperado.",
+      "Descreve e implementa uma regra de coleta usando condição, soma e mudança de estado.",
+      "Confere a correção com uma segunda moeda e o retorno ao primeiro local."
+    ],
+    [
+      "Distingue posição, código e campos ao atualizar um registro do vetor.",
+      "Constrói um programa que percorre um vetor de registros, compara códigos e devolve um campo.",
+      "Testa uma busca sem resultado e verifica se um registro existente continua acessível."
+    ],
+    [
+      "Cria uma aresta e calcula o grau de um vértice.",
+      "Constrói um caminho válido e compara seu comprimento com uma alternativa.",
+      "Prevê a mudança no número de componentes e verifica a hipótese ao remover uma aresta."
+    ],
+    [
+      "Manipula arquivos e consulta nome, conteúdo e metadados para organizar a versão correta.",
+      "Compara tamanhos e guarda uma cópia compactada em outro local simulado.",
+      "Extrai o pacote e confere a versão restaurada pela autoria e pelo conteúdo."
+    ],
+    [
+      "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
+      "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+      "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
+    ],
+    [
+      "Distingue crítica a uma ideia de um padrão de humilhação recorrente.",
+      "Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.",
+      "Compara propostas, justifica uma decisão e combina apoio com denúncia mediada."
+    ]
+  ],
+  "msg": {
+    "hypothesis": "Olhe a coluna Moeda. O código mudou? Procure uma explicação que combine com os três instantes.",
+    "sameEdge": "Esses colegas já estão ligados. Escolha uma pessoa de cada grupo para criar uma nova ligação.",
+    "reverse": "Nesta rodada, some o ponto antes de retirar a moeda ou marcar o código. Assim, a soma ainda encontra uma moeda disponível.",
+    "nameOnly": "Se a busca parar na primeira diferença, nem chega a B2. Veja o que acontece em cada passo.",
+    "zero": "O rádio está na lista com carga zero. Que saída diferente você pode usar para um código que não existe?",
+    "checkDates": "O mapa e a rota estão na pasta. Abra também a outra versão para comparar as datas antes de concluir.",
+    "pair": "Você já marcou dois itens. Desmarque um deles para trocar.",
+    "connect": "Comece por Ana. Depois siga uma ligação de cada vez.",
+    "program": "Confira a ordem dos blocos. Primeiro vem a repetição, depois a comparação e por último a saída.",
+    "target": "O destino fica dentro do arquivo. A autoria e a data são informações sobre ele. Confira os dois lugares.",
+    "intro": "Escolha uma das seis atividades da Missão Órbita. Cada atividade tem três rodadas.",
+    "finish": "Você completou as dezoito rodadas da Missão Órbita.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
+    "first": "Compare os totais de cima para baixo. Em qual linha eles deixam de ser iguais pela primeira vez?",
+    "loop": "O jogo ainda contou a mesma moeda mais de uma vez. Veja o que acontece depois da soma.",
+    "mismatch": "O teste passou, mas a regra descrita e o programa fazem coisas diferentes. Confira o último bloco.",
+    "order": "A condição precisa vir antes das ações. Retire o bloco marcado e coloque outro no mesmo lugar.",
+    "predict": "Observe o último total. A moeda A do final já apareceu antes. Compare o resultado com sua previsão.",
+    "battery": "Confira o código e a carga. B2 começou com quatro unidades e ganhou duas. A outra bateria deve ficar como estava.",
+    "lookup": "A busca parou em A1. As duas baterias têm a mesma carga, mas o pedido era B2. Qual campo distingue as fichas?",
+    "code": "Percorra o vetor, compare a ficha e só então mostre a carga. Retire o bloco destacado para revisar.",
+    "empty": "A busca por Z9 precisa terminar sem confundir uma ausência com uma carga zero. Confira também o teste de B2.",
+    "edge": "Essa ligação não uniu os dois grupos pelos nomes pedidos. Toque novamente nas duas pontas para mudar.",
+    "degree": "Conte as ligações que saem de Caio, incluindo a que você criou.",
+    "jump": "Esses dois nomes não têm uma ligação direta. Continue a partir do último nome do caminho.",
+    "short": "Sua mensagem chegou. Há um caminho com menos ligações. Desfaça um passo e procure um atalho.",
+    "split": "O desenho continua unido por outro caminho. Teste uma ligação sem desvio.",
+    "forecast": "A linha saiu. Compare sua previsão com a quantidade de grupos que apareceram e teste de novo.",
+    "version": "Abra os detalhes das duas rotas. Compare o dia da edição e guarde apenas a mais recente junto com o mapa.",
+    "pack": "A lista permite saber os nomes, mas não restaura os conteúdos. O mapa sozinho também deixa uma parte de fora.",
+    "file": "Volte à rota extraída. Quem assinou o arquivo? Para qual cratera o texto aponta?",
+    "risk": "Observe se o recado apressa a decisão e pede um código. Um desenho bonito, sozinho, não basta para confirmar a origem.",
+    "help": "Procure ajuda por um canal que você já conhece. Não use contatos nem envie códigos pelo aviso suspeito.",
+    "devices": "Compare os aparelhos. O tablet da equipe deve ficar conectado. O acesso desconhecido deve terminar.",
+    "factor": "Uma sessão foi encerrada, mas ainda falta ativar a segunda etapa para a próxima entrada.",
+    "deny": "Se a equipe não pediu para entrar, recuse a solicitação. Nunca compartilhe um código de acesso.",
+    "pattern": "Procure a exposição repetida contra Lia. Uma sugestão para melhorar o trabalho tem outro efeito.",
+    "private": "Quem mais receberia o recado? Evite expor Lia ou repassar a imagem.",
+    "care": "A pessoa que sofreu a agressão não tem culpa. Escolha uma mensagem que ofereça ajuda sem fazer cobranças.",
+    "debate": "Escolha um motivo que combine com a ação. Precisamos tanto apoiar Lia quanto interromper a exposição com ajuda.",
+    "safe": "Repassar a imagem expõe Lia outra vez. Busque apoio e use um canal reservado com um adulto.",
+    "pause": "Você pode voltar ao mapa a qualquer momento. Se algo assim acontecer, fale com um adulto de confiança.",
+    "inspect": "Marque a primeira linha em que os pontos diferem do esperado. Que hipótese explica o resultado?",
+    "ready": "Confira o que aconteceu e compare com a sua previsão."
+  },
+  "voicesChat": [
+    "Eu falaria com Lia em particular para ela ter apoio.",
+    "Eu pediria ajuda a um adulto para interromper a circulação."
+  ],
+  "voiceCase": {
+    "12": [
+      "Aviso fictício. Você ganhou um item raro! Resgate em um minuto! Envie seu código de acesso. Tema espacial."
+    ],
+    "15": [
+      "Caso fictício. Lia ficou constrangida e parou de participar do grupo.",
+      "Segunda. Beto sugere aumentar o título do mapa.",
+      "Terça. O grupo espalha uma montagem para ridicularizar Lia.",
+      "Quarta. Mesmo após Lia pedir que parem, a montagem volta com novas piadas.",
+      "Quinta. A professora abre um canal reservado de apoio."
+    ],
+    "17": [
+      "Eu falaria com Lia em particular para ela ter apoio.",
+      "Eu pediria ajuda a um adulto para interromper a circulação."
+    ]
+  }
+}

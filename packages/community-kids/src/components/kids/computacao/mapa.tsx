@@ -9,6 +9,7 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'inventor-intermediario': 'Inventor · Intermediário',
   'inventor-basico': 'Inventor · Básico',
   basico: 'Faísca · Básico',
   intermediario: 'Faísca · Intermediário',
@@ -59,9 +60,11 @@ export function MapaComputacao({
     const { signal } = controller
     const channel = new MessageChannel()
     const rali = nivel === 'inventor-basico'
+    const orbita = nivel === 'inventor-intermediario'
+    const inventor = rali || orbita
     const feira = nivel.startsWith('construtor-')
     const key = [
-      rali
+      inventor
         ? 'sz.computacao.inventor.v1'
         : feira
           ? 'sz.computacao.construtor.v1'
@@ -73,7 +76,7 @@ export function MapaComputacao({
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const [{ html, falas }, session] = await Promise.all([
+      const [{ html, falas, pacote }, session] = await Promise.all([
         carregarTela(signal, nivel),
         conectar(library, items, signal),
       ])
@@ -125,7 +128,7 @@ export function MapaComputacao({
         }
         if (
           ((nivel === 'construtor-avancado' && data.type === 'observacoes') ||
-            (rali && (data.type === 'observacoes' || data.type === 'diario'))) &&
+            (inventor && (data.type === 'observacoes' || data.type === 'diario'))) &&
           typeof data.text === 'string' &&
           data.text.length <= (data.type === 'diario' ? 85000 : 12000)
         ) {
@@ -134,11 +137,25 @@ export function MapaComputacao({
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
           link.href = url
-          link.download = rali
+          link.download = orbita
             ? data.type === 'diario'
-              ? 'Rali-Lunar-Diario.txt'
-              : 'Observacoes-Rali-Lunar.txt'
-            : 'Observacoes-Feira-em-Cena.txt'
+              ? 'Missao-Orbita-Diario.txt'
+              : 'Observacoes-Missao-Orbita.txt'
+            : rali
+              ? data.type === 'diario'
+                ? 'Rali-Lunar-Diario.txt'
+                : 'Observacoes-Rali-Lunar.txt'
+              : 'Observacoes-Feira-em-Cena.txt'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (data.type === 'pacote' && pacote) {
+          // O arquivo contém apenas os três documentos da atividade, sem conteúdo enviado pelo iframe.
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(pacote)
+          link.href = url
+          link.download = 'missao.zip'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -187,7 +204,10 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (rali || feira || nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
+          (inventor ||
+            feira ||
+            nivel === 'explorador-intermediario' ||
+            nivel === 'explorador-avancado')
         ) {
           // A matriz só é carregada ao abrir a área do adulto.
           try {
@@ -283,17 +303,19 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'inventor-basico'
-            ? 'Não deu para abrir o Rali Lunar agora.'
-            : nivel?.startsWith('construtor-')
-              ? 'Não deu para abrir a feira agora.'
-              : nivel === 'explorador-avancado'
-                ? 'Não deu para abrir o parque agora.'
-                : nivel === 'explorador-intermediario'
-                  ? 'Não deu para abrir a estação agora.'
-                  : nivel === 'explorador-basico'
-                    ? 'Não deu para abrir a vila agora.'
-                    : 'Não deu para abrir as ilhas agora.'
+          nivel === 'inventor-intermediario'
+            ? 'Não deu para abrir a Missão Órbita agora.'
+            : nivel === 'inventor-basico'
+              ? 'Não deu para abrir o Rali Lunar agora.'
+              : nivel?.startsWith('construtor-')
+                ? 'Não deu para abrir a feira agora.'
+                : nivel === 'explorador-avancado'
+                  ? 'Não deu para abrir o parque agora.'
+                  : nivel === 'explorador-intermediario'
+                    ? 'Não deu para abrir a estação agora.'
+                    : nivel === 'explorador-basico'
+                      ? 'Não deu para abrir a vila agora.'
+                      : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -305,7 +327,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'inventor-basico' || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }
