@@ -169,3 +169,31 @@ test('o painel associa as evidências das sete habilidades ao avançado', () => 
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
 })
+
+test('ao anotar sem sinal, o foco volta à sonda mesmo sem controle numérico', () => {
+  const data = { experiments: [] }
+  let focused = false
+  const capture = runInNewContext(
+    js.slice(js.indexOf('function labMove('), js.lastIndexOf('restore()')) + ';labMove',
+    {
+      studio: { owner: 2, guess: '', signal: 1, outcome: 'Bomba desligada' },
+      data,
+      keyboard: true,
+      keepTrial: () => {},
+      show: () => {},
+      modal: {
+        querySelector: (selector: string) =>
+          selector.includes('aria-pressed')
+            ? {
+                focus: () => {
+                  focused = true
+                },
+              }
+            : null,
+      },
+    },
+  )
+  capture('capture')
+  expect(focused).toBe(true)
+  expect(data.experiments).toEqual([{ id: 2, text: 'Bomba desligada' }])
+})

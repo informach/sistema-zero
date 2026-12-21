@@ -2340,8 +2340,10 @@ function labMove(k, a) {
   if (keyboard)
     (
       modal.querySelector('[data-go="' + k + (k === 'signal' ? ':' + a : '') + '"]:enabled') ||
-      modal.querySelector('.stepper:enabled')
-    ).focus()
+      modal.querySelector('.stepper:enabled') ||
+      modal.querySelector('.labstage [aria-pressed="true"]') ||
+      modal.querySelector('.close')
+    )?.focus()
 }
 restore()
 map()
