@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '03bc202b2585b2dc0f39f26af9daaef90aad2647'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '8f26bb33d17af08ce8a8739e87632cc9e774af29'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -83,58 +83,25 @@ jobs:
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          async function assess(p,call){
-           const reports=[]
-           for(const [slug,count] of [['ensinar-matematica-olimpica',11],['educacao-financeira-realizador-educadores',21],['computacao-realizador-educadores',22]]){
-           const r={slug};reports.push(r)
-           const check=(v,msg)=>{if(!v)throw Error(msg)}
-           try{
-           const courses=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(t=>t.slug===slug)
-           check(courses.length===1,'curso')
-           const id=courses[0].id,path='/courses/'+id
-           const c=await call(path)
-           r.meta=[c.origin,c.destination,c.status,c.audience,c.learner]
-           const ls=c.modules.flatMap(m=>m.lessons)
-           check(c.origin==='app_specific'&&c.audience==='adult'&&c.learner==='child'&&c.status==='published'&&ls.length===count&&ls.every(l=>l.isPublished),'origem')
-           const db=new Bun.SQL(process.env.DATABASE_URL)
-           try{
-           const [stats]=await db.begin('read only',tx=>tx`select
-           exists (select 1 from members.lesson_completions where course_id=${id}::uuid)
-           or exists (select 1 from members.lesson_progress where course_id=${id}::uuid)
-           or exists (select 1 from members.studio_submissions where course_id=${id}::uuid)
-           or exists (select 1 from members.course_ratings where course_id=${id}::uuid)
-           or exists (select 1 from members.lesson_material_downloads where course_id=${id}::uuid)
-           or exists (select 1 from members.certificates_issued where course_id=${id}::uuid) as history,
-           exists (select 1 from members.entitlements where status='active' and (position(${id} in snapshot::text)>0 or position(${slug} in snapshot::text)>0)) as specific`)
-           r.stats=stats
-           }finally{await db.close()}
-           if(c.destination==='escola'||!p.apply)continue
-           check(!r.stats.history&&!r.stats.specific&&c.destination==='familia','historico')
-           const update=body=>call(path,'PATCH',body)
-           const fresh=await call(path)
-           check(JSON.stringify(c)===JSON.stringify(fresh),'concorrencia')
-           await update({status:'draft'})
-           try{
-           const edited=await update({distribution:'escola'})
-           check(edited.destination==='escola','destino')
-           await update({status:'published'})
-           }catch(e){
-           const t=await call(path)
-           if(t.status==='draft'){
-           if(t.destination!=='familia')await update({distribution:'familia'})
-           await update({status:'published'})
+          const trackSource=original.replace('return perform(p, call)','return inspect(p,call)')+'\n'+inspect.toString()
+          async function inspect(p,call){
+           const res=[],matrix=await call('/band-tracks')
+           for(const [band,counts] of Object.entries({faisca:[6,6,6],explorador:[6,6,6],construtor:[6,10,10],inventor:[4,6,6],arquiteto:[6,10,10],visionario:[8,10,7],realizador:[6,6,6]})){
+           const base='computacao-'+band,found=matrix.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand===band&&t.areaSlug==='computacao')
+           const r={band,items:[],ok:false}
+           res.push(r)
+           if(found.length!==1)continue
+           const track=await call('/band-tracks/'+found[0].id)
+           const expected=[base,...['basico','intermediario','avancado',band==='faisca'?'desafio-final':'simulado-final'].map(l=>base+'-'+l)]
+           for(const x of track.items){
+           const row=await call((x.kind==='course'?'/courses/':'/activity-libraries/')+x.id)
+           r.items.push([row.slug,x.state,row.status??row.state,row.publishedActivityCount??0])
            }
-           throw e
+           r.ok=track.status==='published'&&r.items.length===5&&r.items.every(([s,h,c,n],i)=>s===expected[i]&&h==='live'&&c==='published'&&n===[0,...counts,1][i])
            }
-           const end=await call(path)
-           check(end.status==='published'&&end.destination==='escola'&&end.modules.flatMap(m=>m.lessons).map(x=>x.id).join()===ls.map(x=>x.id).join(),'releitura')
-           r.updated=[end.status,end.destination]
-           }catch(e){r.error=String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,130)}
-           }
-           return reports
+           return res
           }
-          for(const row of request(source,async p=>run({...p,apply:false}),null)){
-           console.log('CONFERENCIA '+JSON.stringify(row));if(row.error)process.exitCode=1
+          for(const row of request(trackSource,async p=>run(p),null)){
+           console.log('CATALOGO '+JSON.stringify(row));if(!row.ok)process.exitCode=1
           }
           NODE
