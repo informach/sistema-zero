@@ -1,7 +1,7 @@
 <style>
 body{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}
 </style>
-<main><h3></h3><b></b><div></div><output aria-live="polite"></output></main>
+<main><h3></h3><b></b><div></div><p role="status"></p><output aria-live="polite" aria-atomic="true"></output></main>
 <script>
 (()=>{
  const data=__DATA__,main=document.querySelector("main"),area=main.querySelector("output")
@@ -9,8 +9,13 @@ body{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}
  main.querySelector("b").textContent=data.scene
  let history=[]
  function draw(){
+  main.querySelector('p').textContent = [
+    'Compare duas escolhas para continuar.',
+    'Agora experimente outra escolha.',
+    'Comparação feita. Responda à pergunta logo abaixo da atividade.'
+  ][history.length]
   area.replaceChildren()
-  main.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(history[0]===i)))
+  main.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-pressed",String(history[0]===i))})
   history.forEach((id,i)=>{
    const card=document.createElement("article")
    const [choice,result,why]=data.items[id]
@@ -32,6 +37,7 @@ body{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}
   main.querySelector("div").append(b)
  })
  addEventListener("learning:restore",e=>{
+  if(history.length)return
   const ids=e.detail?.history
   history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i==="string"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]
   draw()

@@ -43,3 +43,10 @@ As oficinas a seguir são exemplos de mediação baseados no [anexo ao Parecer C
 A cada novo contexto, anote o que a pessoa fez com modelo, com pista e de forma independente. Distingua um obstáculo de acesso de uma dificuldade com a regra. O simulado avalia decisões do adulto. Sete acertos concluem a prova e a nota não avalia a criança.
 
 Os [manifestos de autoria](./_producao/catalogo-nativo.json) incluem os percursos adultos. O cadastro da oferta e a publicação são etapas separadas. Os vídeos têm falas preparadas e aguardam gravação. Os arquivos HTML são prévias locais com correção no próprio navegador, sem envio de anotações ou certificação. Na plataforma, os simulados usam correção no servidor.
+
+## Distribuição e conclusão das aulas
+
+- A formação de responsáveis entra em Cursos para pais no Família. O cadastro usa `kids/parents` e destino `familia`. Essa combinação mantém o progresso na conta do adulto e não exibe a formação no catálogo infantil.
+- A formação de educadores entra em Formação no Escola. O cadastro usa `adult/child` e destino `escola`. A plataforma confere o vínculo de equipe escolar.
+- Cada parte começa com uma leitura curta. Na primeira, o adulto testa a situação. Na segunda, compara intervenções, responde à pergunta de aplicação e encontra a proposta sem tela. As duas práticas são necessárias. Os roteiros e as chaves dos futuros vídeos ficam separados das condições de conclusão.
+- As pistas estão disponíveis nas duas edições. O guia para impressão e o plano editável ficam na edição HTML de estudo. A edição da plataforma mantém o registro de progresso da conta e apresenta a proposta de planejamento no fechamento da aula.

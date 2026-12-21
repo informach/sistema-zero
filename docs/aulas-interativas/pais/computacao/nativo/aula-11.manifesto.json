@@ -5,27 +5,10 @@
   "title": "Um caminho seguro",
   "blocks": [
     {
-      "key": "video-1",
-      "plannedVideo": "Título: Um carrinho na oficina\n\nProgramar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a11-p01"
-    },
-    {
-      "key": "ponte-1",
+      "key": "leitura-1",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada."
-      }
-    },
-    {
-      "key": "video-2",
-      "plannedVideo": "Título: Em família · Um caminho seguro\n\nDesenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a11-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "O que a criança ainda pode descobrir por conta própria?"
+        "kind": "rich_text",
+        "markdown": "Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva. No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão."
       }
     },
     {
@@ -126,16 +109,23 @@
       }
     },
     {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Você pode brincar de robô e pedir que a criança dê os comandos. Depois de alguns passos, mude o sinal no papel. Deixe que ela diga o que o robô deveria observar antes de continuar."
+      }
+    },
+    {
       "key": "mediacao",
       "content": {
         "kind": "interactive",
         "title": "Um caminho seguro",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "hints": ["Em qual situação os dois robôs deveriam agir de formas diferentes?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma cadeira bloqueia o caminho do robô de papel. A criança insiste na sequência de ontem.\",\"scene\":\"\",\"items\":[[\"Eu movo a cadeira a cada rodada.\",\"A rota funciona só com intervenção externa.\",\"\"],[\"O que o robô percebe antes de dar o passo?\",\"A criança acrescenta uma verificação e consegue parar antes da cadeira.\",\"\"],[\"Dê o mesmo passo mais depressa.\",\"A velocidade muda e a colisão continua.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma cadeira bloqueia o caminho do robô de papel. A criança insiste na sequência de ontem.\",\"scene\":\"\",\"items\":[[\"Eu movo a cadeira a cada rodada.\",\"A rota funciona só com intervenção externa.\",\"\"],[\"O que o robô percebe antes de dar o passo?\",\"A criança acrescenta uma verificação e consegue parar antes da cadeira.\",\"\"],[\"Dê o mesmo passo mais depressa.\",\"A velocidade muda e a colisão continua.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
           "prompt": "Se o caminho está livre, como distinguir um sensor útil de um robô que nunca se move?",
@@ -162,7 +152,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente."
+        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -171,42 +161,28 @@
       "key": "parte-1",
       "title": "Um carrinho na oficina",
       "objective": "Programar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.",
-      "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
       "key": "parte-2",
       "title": "Em família · Um caminho seguro",
       "objective": "Desenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.",
-      "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2"]
-      }
-    },
-    {
-      "key": "faca-voce",
-      "title": "Faça você",
-      "objective": "Desenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.",
       "intent": "application",
-      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce", "mediacao"]
+        "blockIds": ["mediacao"]
       }
     }
   ]

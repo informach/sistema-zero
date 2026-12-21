@@ -8,8 +8,9 @@
       "slug": "computacao-realizador-responsaveis",
       "title": "Pensamento computacional em família",
       "folder": "docs/aulas-interativas/pais/computacao/nativo",
-      "audience": "adult",
+      "audience": "kids",
       "learner": "parents",
+      "distribution": "familia",
       "ageBand": null,
       "lessons": [
         "docs/aulas-interativas/pais/computacao/nativo/aula-1.manifesto.json",
@@ -340,6 +341,7 @@
       "folder": "docs/aulas-interativas/educadores/computacao/nativo",
       "audience": "adult",
       "learner": "child",
+      "distribution": "escola",
       "ageBand": null,
       "lessons": [
         "docs/aulas-interativas/educadores/computacao/nativo/aula-1.manifesto.json",

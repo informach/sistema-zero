@@ -500,9 +500,9 @@
   </style>
   <header>
     <div>
-      <button class="logo" onclick="go(-1)"><b>0</b>Sistema Zero</button>
+      <button type="button" class="logo" onclick="go(-1)"><b>0</b>Sistema Zero</button>
       <div class="row">
-        <button onclick="go(-1)">Percurso</button><button onclick="go(22)">Meu plano</button>
+        <button type="button" onclick="go(-1)">Percurso</button><button type="button" onclick="go(22)">Meu plano</button>
       </div>
     </div>
   </header>
@@ -536,7 +536,18 @@
       document.querySelector('footer').textContent = 'Prévia de estudo · Sessão temporária'
     }
     try {
-      Object.assign(state, JSON.parse(localStorage.getItem(key) || '{}'))
+      const saved = JSON.parse(localStorage.getItem(key) || '{}')
+      if (
+        saved &&
+        Number.isInteger(saved.last) &&
+        lessons[saved.last] &&
+        saved.steps &&
+        saved.exam &&
+        saved.plan
+      ) {
+        Object.assign(state, saved)
+        state.best = Math.max(state.best || 0, state.score || 0)
+      }
     } catch {
       warn()
     }
@@ -554,11 +565,11 @@
     const done = (i) => state.steps[i]?.done
     const num = (n) => String(n).padStart(2, '0')
     const btn = (label, cmd, cl = '', extra = '') =>
-      '<button class="' + cl + '" onclick="' + cmd + '" ' + extra + '>' + label + '</button>'
+      '<button type="button" class="' + cl + '" onclick="' + cmd + '" ' + extra + '>' + label + '</button>'
     const sel = (v) => 'aria-pressed="' + v + '"'
     const voice = (s) => {
       if (!('speechSynthesis' in window)) return
-      const active = speechSynthesis.speaking
+      const active = speechSynthesis.speaking || speechSynthesis.pending
       speechSynthesis.cancel()
       if (active && s === spoken) return
       spoken = s
@@ -572,7 +583,8 @@
     function home() {
       const n = lessons.filter((_, i) => done(i)).length,
         next = lessons.findIndex((_, i) => !done(i)),
-        start = !done(state.last) ? state.last : next < 0 ? 21 : next
+        resumeExam = state.inExam && !state.sent && Object.keys(state.exam).length > 0,
+        start = resumeExam ? 21 : !done(state.last) ? state.last : next < 0 ? 21 : next
       const intro = teacher
         ? 'Planeje uma investigação, teste as hipóteses da turma e identifique o que cada estudante já consegue explicar.'
         : 'Aprenda a dar uma pista, esperar uma tentativa e transformar situações do dia a dia em descobertas em família.'
@@ -585,12 +597,14 @@
         intro +
         '</p>' +
         btn(
-          n === 21 && state.passed
-            ? 'Rever o percurso →'
-            : Object.keys(state.steps).length
-              ? 'Continuar formação →'
-              : 'Começar a primeira aula →',
-          'go(' + (n === 21 && state.passed ? 0 : start) + ')',
+          resumeExam
+            ? 'Continuar simulado →'
+            : n === 21 && state.passed
+              ? 'Rever a primeira aula →'
+              : Object.keys(state.steps).length
+                ? 'Continuar formação →'
+                : 'Começar a primeira aula →',
+          !resumeExam && n === 21 && state.passed ? 'go(0,0)' : 'go(' + start + ')',
           'gold',
         ) +
         '</div>' +
@@ -600,7 +614,7 @@
         ' de 21 aulas concluídas <progress max="21" value="' +
         n +
         '" aria-label="Aulas concluídas"></progress>' +
-        (state.passed ? '✓ Simulado aprovado' : '1 simulado final') +
+        (state.passed ? '✓ Aprovação registrada' : '1 simulado final') +
         '</div><div class="row between" style="margin:0 0 16px"><h2 style="margin:0">Percurso de estudo</h2>' +
         btn('Guia de prática', 'go(23)') +
         '</div><div class="cards">' +
@@ -627,7 +641,15 @@
           )
           .join('') +
         '</div><div class="card end row between"><div><h3>Simulado final</h3>10 situações · 7 acertos para passar</div>' +
-        btn(state.sent ? 'Ver resultado' : 'Abrir simulado', 'go(21)', 'gold') +
+        btn(
+          state.sent
+            ? 'Ver resultado'
+            : Object.keys(state.exam).length
+              ? 'Continuar simulado'
+              : 'Abrir simulado',
+          'go(21)',
+          'gold',
+        ) +
         '</div>'
       )
     }
@@ -636,8 +658,10 @@
       window.speechSynthesis?.cancel()
       page = i
       if (i >= 0 && i < 21) {
+        state.inExam = false
         state.last = i
-        const a = (state.steps[i] ??= {})
+        state.steps[i] ??= {}
+        const a = state.steps[i]
         stage = s ?? a.stage ?? 0
         a.stage = stage
       }
@@ -656,7 +680,8 @@
           ?.focus({ preventScroll: true })
     }
     function current() {
-      return (state.steps[page][stage] ??= {})
+      state.steps[page][stage] ??= {}
+      return state.steps[page][stage]
     }
     function getBlock() {
       let l = lessons[page]
@@ -706,6 +731,9 @@
       else
         body =
           (transfer ? '<h2>' + (teacher ? 'Decisão em sala' : 'Conversa em família') + '</h2>' : '') +
+          (x.ok && x.repeat
+            ? '<p class="pass">Prática já concluída. Você pode testar outras ideias sem perder o progresso.</p>'
+            : '') +
           (getBlock().config ? simulation(getBlock(), x) : decision(getBlock(), x)) +
           audio
       const next =
@@ -774,6 +802,7 @@
                   ...b.items.map((i) => i[0]),
                   ...(x.hist || []).map((i) => b.items[i].slice(1).join(' ')),
                   ...(x.hist?.length === 2 ? [b.check.prompt, ...b.check.choices.map((c) => c.label)] : []),
+                  ...(x.pick != null ? [x.ok && !x.repeat ? b.check.explanation : b.hint] : []),
                 ].join('. '),
       )
     }
@@ -787,6 +816,7 @@
     }
     function pass(x) {
       x.ok = true
+      x.repeat = false
       const a = state.steps[page]
       if (Array.from({ length: labels(page).length - 2 }, (_, i) => a[i + 1]?.ok).every(Boolean))
         a.done = true
@@ -805,7 +835,7 @@
         pass(x)
         x.repeat = false
       }
-      update(x.ok && !x.repeat ? q.explanation : 'Compare as consequências e tente de novo.')
+      update(x.ok && !x.repeat ? q.explanation : getBlock().hint)
     }
     function decision(b, x) {
       let ids = x.hist || [],
@@ -818,7 +848,9 @@
         '<small>' +
         (ids.length === 2
           ? 'Compare as consequências e responda abaixo.'
-          : 'Experimente duas escolhas diferentes para liberar a pergunta.') +
+          : ids.length
+            ? 'Agora teste uma escolha diferente.'
+            : 'Experimente duas escolhas diferentes para liberar a pergunta.') +
         '</small>' +
         b.items.map(([a], i) => btn(a, 'choose(' + i + ')', 'wide', sel(ids[0] === i))).join('') +
         ids
@@ -853,8 +885,11 @@
             (x.ok && !x.repeat
               ? '<div class="pass">✓ ' + q.explanation + '</div>'
               : x.pick != null
-                ? '<div class="try">Reveja o efeito de cada escolha. Qual informação ajuda a decidir neste novo caso?</div>'
+                ? '<div class="try"><b>Tente outra vez.</b> ' + b.hint + '</div>'
                 : '')
+          : '') +
+        (!x.ok && x.pick == null && ids.length === 2
+          ? '<details><summary>Preciso de uma pista</summary>' + b.hint + '</details>'
           : '') +
         btn('Recomeçar', 'resetStep()') +
         ' '
@@ -867,6 +902,7 @@
     }
     function option(g, j) {
       const x = current()
+      if (x.ok) x.repeat = true
       x.p ??= []
       x.p[g] = j
       delete x.frames
@@ -1070,7 +1106,7 @@
     function printGuide() {
       const paper = document.querySelector('#paper')
       paper.innerHTML = guide()
-      paper.querySelectorAll('button').forEach((b) => b.remove())
+      paper.querySelectorAll('button').forEach((b) => { b.remove() })
       window.print()
     }
     function printPlan() {
@@ -1090,24 +1126,41 @@
     }
     function mark(i, j) {
       if (state.sent) return
+      state.inExam = true
       state.exam[i] = j
       save()
-      const buttons = document.querySelectorAll('#q' + i + ' button')
-      buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === j)))
+      const buttons = document.querySelectorAll('#q' + i + ' button.wide')
+      buttons.forEach((b, n) => { b.setAttribute('aria-pressed', String(n === j)) })
       document.querySelector('#count').textContent = Object.keys(state.exam).length + ' de 10 marcadas'
-      document.querySelector('#send').disabled = Object.keys(state.exam).length !== 10
+      const missing = Object.keys(state.exam).length !== 10
+      document.querySelector('#send').disabled = missing
+      document.querySelector('#missing').hidden = !missing
+    }
+    function firstMissing() {
+      const i = quiz.questions.findIndex((_, j) => state.exam[j] === undefined)
+      if (i !== -1) {
+        const target = document.querySelector('#q' + i + ' button')
+        target.focus()
+        target.scrollIntoView({ block: 'center' })
+      }
+    }
+    function readQuestion(i) {
+      const q = quiz.questions[i]
+      voice([q.prompt, ...q.choices.map((c) => c.label), state.sent ? q.explanation : ''].join('. '))
     }
     const hit = (q, i) => q.correctChoiceIds.includes(q.choices[state.exam[i]]?.id)
     function submitExam() {
       if (Object.keys(state.exam).length !== 10) return
       state.sent = true
       state.score = quiz.questions.filter(hit).length
-      if (state.score * 10 >= quiz.passingScore) state.passed = true
+      state.best = Math.max(state.best || 0, state.score)
+      state.passed = state.best * 10 >= quiz.passingScore
       go(21)
     }
     function retry() {
       state.exam = {}
       state.sent = false
+      state.inExam = true
       go(21)
     }
     function exam() {
@@ -1119,8 +1172,9 @@
           state.score +
           ' de 10 · ' +
           (state.score >= 7 ? 'Você passou!' : 'Vale rever os casos') +
+          (state.best > state.score ? '</h2><h2>Melhor resultado · ' + state.best + ' de 10' : '') +
           '</h2><p>' +
-          (state.score >= 7 && lessons.every((_, i) => done(i))
+          (state.passed && lessons.every((_, i) => done(i))
             ? 'Formação concluída. Seu próximo passo é experimentar o plano.'
             : 'Confira as explicações e retome as práticas quando quiser.') +
           '</p>' +
@@ -1128,7 +1182,12 @@
           ' ' +
           btn('Percurso', 'go(-1)') +
           '</div>'
-        : '<p>Escolha uma resposta por questão. Você pode marcar “Deixar em branco”. Confira antes de entregar. São necessários sete acertos.</p>'
+        : (state.passed
+            ? '<div class="pass">Sua aprovação anterior está preservada. Melhor resultado · ' +
+              state.best +
+              ' de 10.</div>'
+            : '') +
+          '<p>Escolha uma resposta por questão. Você pode marcar “Deixar em branco”. Confira antes de entregar. São necessários sete acertos.</p>'
       return (
         '<div class="lesson"><div class="k">' +
         course.audience +
@@ -1165,6 +1224,7 @@
                   q.explanation +
                   '</p></div>'
                 : '') +
+              ('speechSynthesis' in window ? btn('Ouvir / parar', 'readQuestion(' + i + ')') : '') +
               '</section>',
           )
           .join('') +
@@ -1174,6 +1234,12 @@
           : '<b role="status" id="count">' +
             n +
             ' de 10 marcadas</b>' +
+            btn(
+              'Ir para questão pendente',
+              'firstMissing()',
+              '',
+              'id="missing" ' + (n === 10 ? 'hidden' : ''),
+            ) +
             btn(
               'Entregar simulado',
               'submitExam()',

@@ -14,4 +14,6 @@ As primeiras 15 aulas reutilizam o bloco nativo de dois momentos do Realizador. 
 
 O HTML do bloco registra as duas decisões mais recentes como strings e só sinaliza participação ao comparar duas decisões diferentes. A resposta de aplicação é um checkpoint nativo. Mantenha a correção do simulado no servidor. A prévia local contém gabaritos para estudo offline e nunca deve ser importada como bloco avaliativo.
 
-O catálogo abrange apenas estas duas formações. O campo técnico de estudante dos educadores segue a convenção do catálogo de Educação Financeira. Ambos têm audiência adulta. Não altera preços, ofertas, bibliotecas ou matrículas.
+O catálogo abrange apenas estas duas formações. O campo técnico de estudante dos educadores segue a convenção do catálogo de Educação Financeira. O canal Família usa a combinação técnica kids/parents. A formação de professores usa adult/child e destino Escola. A participação é sempre de uma conta adulta. Não altera preços, ofertas, bibliotecas ou matrículas.
+
+As duas colunas de `pistas.txt` trazem apoio à questão de mediação de cada aula, primeiro para a família e depois para o professor. A última coluna de `oficinas.txt` contém a pista da exploração. Os roteiros de voz e as entradas de `videoParts` são material editorial pendente de gravação. Os manifestos são executáveis sem mídia provisória. Os testes de distribuição verificam a sessão adulta e o vínculo de equipe escolar.

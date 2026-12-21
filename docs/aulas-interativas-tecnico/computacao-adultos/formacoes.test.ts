@@ -9,15 +9,19 @@ import {
   publicInteractiveBlock,
   sectionCompletionIssues,
 } from '../../../packages/core/src/learning'
+import {
+  courseServesSession,
+  distributionChoiceRefusal,
+} from '../../../packages/members/src/domain/course/course-distribution'
 import catalogo from '../../aulas-interativas/computacao/_producao/catalogo-nativo.json'
 
 const raiz = resolve(import.meta.dir, '../../..')
 const ler = (path: string) => JSON.parse(readFileSync(resolve(raiz, path), 'utf8'))
 test('formações de Computação • percurso adulto e práticas de mediação distintas', () => {
   const casos = new Set<string>()
-  expect(catalogo.courses.map((c) => [c.audience, c.learner])).toEqual([
-    ['adult', 'parents'],
-    ['adult', 'child'],
+  expect(catalogo.courses.map((c) => [c.audience, c.learner, c.distribution])).toEqual([
+    ['kids', 'parents', 'familia'],
+    ['adult', 'child', 'escola'],
   ])
   for (const curso of catalogo.courses) {
     const lengths: number[][] = []
@@ -41,15 +45,13 @@ test('formações de Computação • percurso adulto e práticas de mediação 
         id: b.key,
         content: 'content' in b ? b.content : { kind: 'video' },
       }))
+      expect(doc.blocks.some((b) => 'plannedVideo' in b)).toBe(false)
+      expect(doc.sections.every((s) => s.blockKeys.length >= 2)).toBe(true)
       expect(sectionCompletionIssues(sections, blocks)).toEqual([])
       expect(doc.courseSlug).toBe(curso.slug)
       expect(doc.lessonSlug).toBe(curso.slug + '-aula-' + (i + 1))
       expect(refs[doc.lessonSlug].length).toBeGreaterThan(0)
-      expect(doc.sections.map((s) => s.completion?.blockIds)).toEqual([
-        ['video-1'],
-        ['video-2'],
-        ['faca-voce', 'mediacao'],
-      ])
+      expect(doc.sections.map((s) => s.completion?.blockIds)).toEqual([['faca-voce'], ['mediacao']])
       const exercicios = doc.blocks.flatMap((b) =>
         'content' in b && isInteractiveBlock(b.content) ? [b.content] : [],
       )
@@ -64,6 +66,7 @@ test('formações de Computação • percurso adulto e práticas de mediação 
         expect(block.required).toBe(true)
         if (j === 0 && i < 15) continue
         assert(block.activity.type === 'html' && block.checkpoint)
+        expect(block.hints).toHaveLength(1)
         expect(block.activity.html).toContain('window.learning.participated()')
         expect(JSON.stringify(publicInteractiveBlock(block))).not.toContain('correctChoiceId')
         if (j === 1) {
@@ -91,4 +94,33 @@ test('formações de Computação • percurso adulto e práticas de mediação 
     }
   }
   expect(casos.size).toBe(42)
+})
+
+test('a formação só atende a conta adulta no aplicativo correspondente', () => {
+  for (const course of catalogo.courses) {
+    const teacher = course.profile === 'realizador-educadores'
+    const expected = teacher
+      ? ({ audience: 'adult', learner: 'child', destination: 'escola' } as const)
+      : ({ audience: 'kids', learner: 'parents', destination: 'familia' } as const)
+    expect(course.audience).toEqual(expected.audience)
+    expect(course.learner).toEqual(expected.learner)
+    expect(course.distribution).toEqual(expected.destination)
+    expect(distributionChoiceRefusal(expected, expected.destination)).toBeNull()
+    const target = { origin: 'app_specific' as const, ...expected }
+    for (const app of ['escola', 'familia', 'kids'] as const) {
+      expect(
+        courseServesSession(target, { app, subjectKind: 'learner_profile', schoolStaff: false }),
+      ).toBe(false)
+      expect(
+        courseServesSession(target, { app, subjectKind: 'adult_account', schoolStaff: true }),
+      ).toBe(teacher ? app === 'escola' : app !== 'escola')
+    }
+    expect(
+      courseServesSession(target, {
+        app: 'escola',
+        subjectKind: 'adult_account',
+        schoolStaff: false,
+      }),
+    ).toBe(false)
+  }
 })

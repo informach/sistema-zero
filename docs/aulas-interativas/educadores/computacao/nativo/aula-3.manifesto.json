@@ -5,27 +5,10 @@
   "title": "Testar os limites",
   "blocks": [
     {
-      "key": "video-1",
-      "plannedVideo": "Título: O saldo de vagas\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a03-p01"
-    },
-    {
-      "key": "ponte-1",
+      "key": "leitura-1",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas."
-      }
-    },
-    {
-      "key": "video-2",
-      "plannedVideo": "Título: Na sala de aula · Testar os limites\n\nFaça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a03-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Qual decisão você quer observar na turma?"
+        "kind": "rich_text",
+        "markdown": "A quantidade de vagas livres muda ao longo do dia. O número de lugares de cada sala é diferente, mas a conta é a mesma. Da capacidade de cada turno, retire as reservas que continuam ativas. Reaproveite a regra mudando apenas os valores de entrada. O sistema aceitava novas reservas mesmo quando o saldo era zero. Reproduza a falha com dois pedidos e só uma vaga. Corrija a condição e decida quando atualizar o saldo. Observe o que acontece com a segunda pessoa."
       }
     },
     {
@@ -126,16 +109,23 @@
       }
     },
     {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Uma conta certa pode alimentar uma decisão errada. Peça um exemplo em que as duas condições dão respostas diferentes. Registre o saldo antes de decidir e depois de cada aceite."
+      }
+    },
+    {
       "key": "mediacao",
       "content": {
         "kind": "interactive",
         "title": "Testar os limites",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "hints": ["Qual valor o segundo pedido realmente consulta?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um grupo aceita pedidos quando saldo ≥ 0. Outros só testaram com saldo 5.\",\"scene\":\"\",\"items\":[[\"Dizer que a operação de subtração está errada.\",\"O grupo refaz a conta e mantém a condição defeituosa.\",\"\"],[\"Pedir uma previsão para 1 e para 0 antes de executar.\",\"Em zero as duas condições divergem. A turma encontra um contraexemplo.\",\"\"],[\"Iniciar com 10 e testar um pedido.\",\"Ambas as condições aceitam e o erro fica invisível.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um grupo aceita pedidos quando saldo ≥ 0. Outros só testaram com saldo 5.\",\"scene\":\"\",\"items\":[[\"Dizer que a operação de subtração está errada.\",\"O grupo refaz a conta e mantém a condição defeituosa.\",\"\"],[\"Pedir uma previsão para 1 e para 0 antes de executar.\",\"Em zero as duas condições divergem. A turma encontra um contraexemplo.\",\"\"],[\"Iniciar com 10 e testar um pedido.\",\"Ambas as condições aceitam e o erro fica invisível.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
           "prompt": "O grupo corrige para saldo positivo e ainda aceita duas vezes. O que investigar?",
@@ -162,7 +152,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nFaça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo."
+        "markdown": "**Para experimentar sem tela**\n\nFaça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -171,42 +161,28 @@
       "key": "parte-1",
       "title": "O saldo de vagas",
       "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
-      "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
       "key": "parte-2",
       "title": "Na sala de aula · Testar os limites",
       "objective": "Faça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.",
-      "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2"]
-      }
-    },
-    {
-      "key": "faca-voce",
-      "title": "Faça você",
-      "objective": "Faça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.",
       "intent": "application",
-      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce", "mediacao"]
+        "blockIds": ["mediacao"]
       }
     }
   ]

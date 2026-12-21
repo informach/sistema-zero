@@ -5,27 +5,10 @@
   "title": "Contar sem duplicar",
   "blocks": [
     {
-      "key": "video-1",
-      "plannedVideo": "Título: Uma lista confiável\n\nConsultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a04-p01"
-    },
-    {
-      "key": "ponte-1",
+      "key": "leitura-1",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido."
-      }
-    },
-    {
-      "key": "video-2",
-      "plannedVideo": "Título: Em família · Contar sem duplicar\n\nDesenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a04-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "O que a criança ainda pode descobrir por conta própria?"
+        "kind": "rich_text",
+        "markdown": "Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva, mesmo que o envio se repita. Para contar participantes, use só inscrições ativas e conte cada número uma vez. A tabela usa apenas códigos fictícios. A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode mudar quando você ordena a tabela. A senha continua identificando o mesmo pedido. Selecione o registro e o campo necessários, preservando os demais."
       }
     },
     {
@@ -123,16 +106,23 @@
       }
     },
     {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Uma linha a mais pode ser só uma repetição. Usem marcas inventadas para reconhecer o mesmo pedido mesmo que ele mude de posição. O nome de uma pessoa não é necessário."
+      }
+    },
+    {
       "key": "mediacao",
       "content": {
         "kind": "interactive",
         "title": "Contar sem duplicar",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "hints": ["Procure a marca que identifica um pedido mesmo se a cor mudar."],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma inscrição fictícia aparece em duas folhas. A criança contou duas pessoas pelo número de linhas.\",\"scene\":\"\",\"items\":[[\"Risque todas as fichas parecidas.\",\"Pedidos diferentes com a mesma cor podem desaparecer.\",\"\"],[\"Divida o total por dois.\",\"Dá certo por acaso se todos os pedidos estiverem duplicados.\",\"\"],[\"Que marca nos diria se é o mesmo pedido?\",\"O código se repete. Agora dá para separar reenvio de um novo pedido.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma inscrição fictícia aparece em duas folhas. A criança contou duas pessoas pelo número de linhas.\",\"scene\":\"\",\"items\":[[\"Risque todas as fichas parecidas.\",\"Pedidos diferentes com a mesma cor podem desaparecer.\",\"\"],[\"Divida o total por dois.\",\"Dá certo por acaso se todos os pedidos estiverem duplicados.\",\"\"],[\"Que marca nos diria se é o mesmo pedido?\",\"O código se repete. Agora dá para separar reenvio de um novo pedido.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
           "prompt": "Dois cartões têm a mesma cor e códigos 21 e 22. Ambos estão ativos. Quantos pedidos há?",
@@ -159,7 +149,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDesenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis."
+        "markdown": "**Para experimentar sem tela**\n\nDesenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -168,42 +158,28 @@
       "key": "parte-1",
       "title": "Uma lista confiável",
       "objective": "Consultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.",
-      "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
       "key": "parte-2",
       "title": "Em família · Contar sem duplicar",
       "objective": "Desenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis.",
-      "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2"]
-      }
-    },
-    {
-      "key": "faca-voce",
-      "title": "Faça você",
-      "objective": "Desenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis.",
       "intent": "application",
-      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce", "mediacao"]
+        "blockIds": ["mediacao"]
       }
     }
   ]

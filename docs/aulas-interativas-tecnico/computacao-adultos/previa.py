@@ -14,13 +14,13 @@ def render(out, data):
     with tempfile.TemporaryDirectory() as tmp:
         entry = Path(tmp)/'oficina.ts'
         entry.write_text(f"import {{simularOficina}} from '{engine}'; window.simularOficina=simularOficina")
-        js = subprocess.check_output(['bun','build',str(entry),'--format=iife','--minify'],text=True)
+        js = subprocess.check_output(['bun','build',str(entry),'--format=iife','--minify-whitespace'],text=True)
     for lesson in data['lessons']:
         for key in ('first','second'):
             block = lesson[key]
             if block['activity']['type'] == 'html':
                 snippet = block['activity']['html'].split('const data=')[1].split(',main=document')[0]
-                lesson[key] = dict(**json.loads(snippet),check=block['checkpoint'])
+                lesson[key] = dict(**json.loads(snippet),check=block['checkpoint'],hint=block['hints'][0])
             else:
                 lesson[key] = [m['interaction'] for m in block['activity']['momentos']]
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')

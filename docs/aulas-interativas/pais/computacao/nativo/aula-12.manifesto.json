@@ -5,27 +5,10 @@
   "title": "Dividir a criação",
   "blocks": [
     {
-      "key": "video-1",
-      "plannedVideo": "Título: Organizar o trabalho em conjunto\n\nDistribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a12-p01"
-    },
-    {
-      "key": "ponte-1",
+      "key": "leitura-1",
       "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações."
-      }
-    },
-    {
-      "key": "video-2",
-      "plannedVideo": "Título: Em família · Dividir a criação\n\nUsem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a12-p02"
-    },
-    {
-      "key": "ponte-2",
-      "content": {
-        "kind": "dialogue",
-        "pose": "speaking",
-        "text": "O que a criança ainda pode descobrir por conta própria?"
+        "kind": "rich_text",
+        "markdown": "Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse trabalho para cinco, mas os casos duvidosos ainda exigem dez minutos de revisão. Compare tempos sem retirar da pessoa responsável a possibilidade de corrigir um erro. Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontecer por comentários, sem uma reunião obrigatória. Restringir o acesso e manter versões ajuda a corrigir uma alteração indevida. O material também precisa funcionar com teclado."
       }
     },
     {
@@ -127,19 +110,26 @@
       }
     },
     {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Quando cada pessoa usa um jeito de participar, vale combinar quem propõe a mudança e quem confere. Troquem de função e deixem uma marca de onde a história parou."
+      }
+    },
+    {
       "key": "mediacao",
       "content": {
         "kind": "interactive",
         "title": "Dividir a criação",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "hints": ["Como descobrir se a história continua na ordem pretendida?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Para montar uma história em dupla, só uma pessoa consegue arrastar os quadros. A outra quer participar pelo teclado.\",\"scene\":\"\",\"items\":[[\"Compartilhem a mesma senha.\",\"O acesso fica difícil de controlar e a barreira de movimento permanece.\",\"\"],[\"Vamos escolher uma ferramenta com botões e alternar a revisão?\",\"As duas pessoas conseguem fazer e conferir mudanças em horários diferentes.\",\"\"],[\"Quem não arrasta só assiste.\",\"A segunda pessoa perde a oportunidade de ordenar a história.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Para montar uma história em dupla, só uma pessoa consegue arrastar os quadros. A outra quer participar pelo teclado.\",\"scene\":\"\",\"items\":[[\"Compartilhem a mesma senha.\",\"O acesso fica difícil de controlar e a barreira de movimento permanece.\",\"\"],[\"Vamos escolher uma ferramenta com botões e alternar a revisão?\",\"As duas pessoas conseguem fazer e conferir mudanças em horários diferentes.\",\"\"],[\"Quem não arrasta só assiste.\",\"A segunda pessoa perde a oportunidade de ordenar a história.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Uma importação economiza tempo e troca duas cenas. Que etapa conservar?",
+          "prompt": "A importação automática inverteu duas cenas da história. Que etapa conservar?",
           "choices": [
             {
               "id": "a",
@@ -163,7 +153,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nUsem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis."
+        "markdown": "**Para experimentar sem tela**\n\nUsem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -172,42 +162,28 @@
       "key": "parte-1",
       "title": "Organizar o trabalho em conjunto",
       "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
-      "intent": "explanation",
-      "blockKeys": ["video-1", "ponte-1"],
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-1"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
       "key": "parte-2",
       "title": "Em família · Dividir a criação",
       "objective": "Usem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis.",
-      "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": ["video-2"]
-      }
-    },
-    {
-      "key": "faca-voce",
-      "title": "Faça você",
-      "objective": "Usem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis.",
       "intent": "application",
-      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce", "mediacao"]
+        "blockIds": ["mediacao"]
       }
     }
   ]
