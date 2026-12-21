@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   evaluateLearning,
@@ -122,5 +122,28 @@ test('a formação só atende a conta adulta no aplicativo correspondente', () =
         schoolStaff: false,
       }),
     ).toBe(false)
+  }
+})
+
+test('as fontes das formações e os sete roteiros de Computação apontam para documentos locais existentes', () => {
+  const base = resolve(raiz, 'docs/aulas-interativas')
+  const fontes = catalogo.courses.map((c) => resolve(raiz, c.folder, '../fontes.md'))
+  const roteiros = [
+    'faisca',
+    'explorador',
+    'construtor',
+    'inventor',
+    'arquiteto',
+    'visionario',
+    'realizador',
+  ].map((faixa) => resolve(base, faixa, 'computacao/roteiros/BNCC.md'))
+  for (const arquivo of [...fontes, ...roteiros]) {
+    const texto = readFileSync(arquivo, 'utf8')
+    expect(texto).toContain('bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt)')
+    for (const [, url] of texto.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^(?:https?:|#)/.test(url)) continue
+      const destino = resolve(arquivo, '..', decodeURIComponent(url.split('#')[0]))
+      assert(existsSync(destino), arquivo + ' → ' + url)
+    }
   }
 })

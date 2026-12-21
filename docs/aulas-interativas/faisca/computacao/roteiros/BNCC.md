@@ -1,6 +1,6 @@
 # Computação · Faísca · Educação Infantil e 1º ano
 
-[Fonte curricular](../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, Educação Infantil e 1º ano.
+[Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, Educação Infantil e 1º ano.
 
 Para crianças de 5 anos, observar os objetivos da Educação Infantil em brincadeiras. Aos 6 anos, retomar com mediação as habilidades do 1º ano. Aceitar gestos, ações, figuras e palavras. Registrar o que a criança consegue fazer sozinha, com apoio e o que precisa experimentar de novo. A conclusão digital não comprova as vivências fora da tela.
 
