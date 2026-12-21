@@ -1,4 +1,4 @@
-name: Conferência editorial exclusiva de staging
+name: Staging • Estúdio em Rede do Arquiteto • aplicativos
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
@@ -10,72 +10,109 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b02c956e69b43210d85ba28c2b54654d382c928d'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e879076b8e80adf009ebd7fd1c2efda0324c57cb'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 150
+    env:
+      SOURCE: f9e4ef54876fe80042d690b8309c76e1e8aabe83
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: f9e4ef54876fe80042d690b8309c76e1e8aabe83
+          ref: staging
+          fetch-depth: 30
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
+            .github/workflows
             .railway
-            scripts/ci
-            scripts/release
+            scripts
             docs/aulas-interativas
-      - uses: ./.github/actions/setup-railway
-      - name: progress
+            packages
+            patches
+      - name: Conferir origem e escopo, sem alterações de infraestrutura
+        run: |
+          test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git merge-base --is-ancestor 52e009a49af61f7cd17d420ed8406c3562992da3 HEAD
+          git diff --exit-code 52e009a49af61f7cd17d420ed8406c3562992da3 HEAD -- packages/auth packages/members packages/core .railway .github scripts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Verificar o PR e as experiências
+        run: |
+          bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
+          (cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts ./tests/aulas-financeiras.test.ts)
+          (cd packages/community-kids && bun test ./tests/computacao-*.test.ts ./tests/zappy-ouvir-plataforma.test.tsx)
+          (cd packages/familia && bun test ./tests/package-lock-parent-course.test.tsx)
+      - name: Provar CORS do R2 público
+        working-directory: packages/admin
         env:
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: bun run r2:cors:public:check
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar staging e validar a origem do Members e atualizar somente Kids
+        env:
+          GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
-          node --input-type=module <<'NODE'
-          import {execFileSync} from 'node:child_process'
-          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
-          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
-          function remote(cmd,input){
-           const ssh=prepareSsh(process.env)
-           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
-           try{
-            let output=''
-            try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
-            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
-            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
-            return JSON.parse(result.slice(12))
-           }finally{ssh.dispose()}
-          }
-          async function inspect() {
-           const e=process.env
-           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
-           const sql=new Bun.SQL(e.DATABASE_URL)
-           try{
-            return await sql.begin('read only',async tx=>{
-              const [result]=await tx`with curso as (select id,slug from members.courses where slug='matematica-olimpica-realizador'),aulas as (select l.id,l.is_published from members.lessons l join curso c on l.course_id=c.id)
-              select (select count(*)::int from aulas where is_published) as aulas,
-              (select count(*)::int from members.entitlements e join curso c on e.course_ref in (c.id::text,c.slug)) as direct_enrollments,
-              (select count(*)::int from members.creator_journey_course_grants g join curso c on c.id=g.course_id) as journey_grants,
-              (select count(*)::int from members.access_grants g join curso c on g.resource::text like '%'||c.id::text||'%' or g.resource::text like '%'||c.slug||'%') as direct_grants,
-              (select count(*)::int from members.lesson_navigation x join aulas a on a.id=x.lesson_id) as lesson_navigation,
-          (select count(*)::int from members.learning_lesson_subjects x join aulas a on a.id=x.lesson_id) as learning_lesson_subjects,
-          (select count(*)::int from members.lesson_progress x join aulas a on a.id=x.lesson_id) as lesson_progress,
-          (select count(*)::int from members.lesson_completions x join aulas a on a.id=x.lesson_id) as lesson_completions,
-          (select count(*)::int from members.lesson_section_progress x join aulas a on a.id=x.lesson_id) as lesson_section_progress,
-          (select count(*)::int from members.lesson_block_progress x join aulas a on a.id=x.lesson_id) as lesson_block_progress,
-          (select count(*)::int from members.learning_attempts x join aulas a on a.id=x.lesson_id) as learning_attempts,
-          (select count(*)::int from members.quiz_attempts x join aulas a on a.id=x.lesson_id) as quiz_attempts,
-          (select count(*)::int from members.lesson_material_downloads x join aulas a on a.id=x.lesson_id) as lesson_material_downloads,
-          (select count(*)::int from members.lesson_learner_notes x join aulas a on a.id=x.lesson_id) as lesson_learner_notes`
-              return result
-            })
-           }finally{await sql.close()}
-          }
+          set -euo pipefail
+          conferir_staging() {
+            test "$(git branch --show-current)" = staging
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
+            node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs'
-          import {gunzipSync} from 'node:zlib'
-          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
-          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
-          console.log('CATALOGO matriculas '+JSON.stringify(data))
+          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
+          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
+          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
+          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
+          console.log('Autodeploy conferido',check.checked)
           NODE
+          }
+          conferir_staging
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
+          conferir_staging
+          declare -A SVC_ID=(
+            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
+          )
+          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
+
+          declare -A DEP=()
+          disparar() {
+            local s="$1"
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
+              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
+            RESP=$(gql "$BODY")
+            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
+            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
+            DEP[$s]="$ID"
+            echo "  $s → deployment $ID"
+          }
+
+          # Uma consulta readonly por round para toda a onda, com backoff da API.
+          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
+          esperar() {
+            local entries='[]' s
+            for s in "$@"; do
+              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
+                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
+            done
+            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
+          }
+
+          disparar community-kids
+          esperar community-kids
