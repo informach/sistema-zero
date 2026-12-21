@@ -146,9 +146,18 @@ def build(folder, role, title, audience, teacher):
     (out/'roteiros').mkdir(exist_ok=True)
     (out/'roteiros'/'falas.txt').write_text('\n\n'.join(scripts)+'\n')
     (out/'leitura.md').write_text('# '+title+'\n\n'+'\n\n'.join(reading)+'\n')
+    (out/'fontes.md').write_text(f"""# Fontes de {title}
+
+O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf), anexo ao Parecer CNE/CEB nº 2/2022, orienta a seleção das habilidades. Consulte também a [transcrição no repositório](../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt).
+
+- As aulas 1 a 15 partem da [Oficina do Bairro](../../realizador/computacao/roteiros/BNCC.md). A formação usa as habilidades do Ensino Médio como referência de aprofundamento para adultos e EJA.
+- As aulas 16 a 21 retomam a progressão da Educação Infantil ao Ensino Médio. O [mapa de cada aula](nativo/referencias-bncc.json) associa o código da habilidade ao texto de referência.
+- Os casos e as alternativas do [simulado](../../../aulas-interativas-tecnico/avaliacoes-adultas/computacao-{role}.txt) são autorais. A nota avalia a formação do adulto. Consulte os [critérios de acompanhamento](../../computacao/formacoes.md) para observar a prática.
+
+""".rstrip() + "\n")
     (out/'README.md').write_text(f"""# {title}
 
-Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json).
+Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json) · [Fontes](fontes.md).
 
 Aulas 1 a 15 utilizam as 30 experiências da Oficina do Bairro. Cada aula leva o conceito a um caso de mediação próprio deste público. As aulas 16 a 21 propõem oficinas de progressão escolar. A prática sem tela é opcional. O simulado contém dez casos inéditos. A nota pertence à formação do adulto.
 

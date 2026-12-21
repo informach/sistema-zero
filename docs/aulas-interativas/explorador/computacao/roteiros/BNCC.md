@@ -1,6 +1,6 @@
 # Computação · Explorador · 2º e 3º anos
 
-[Fonte curricular](../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 16 a 23.
+[Fonte curricular](../../../../familias-e-escolas/especificacao/bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt) · Anexo ao Parecer CNE/CEB nº 2/2022, BNCC Computação, páginas 16 a 23.
 
 O quadro relaciona as aulas às habilidades anuais da BNCC Computação. Use as observações para distinguir o que a criança fez sozinha, com apoio ou ainda precisa experimentar. Concluir a tela não comprova domínio. Em dupla, alternem quem monta, quem prevê e quem testa.
 
