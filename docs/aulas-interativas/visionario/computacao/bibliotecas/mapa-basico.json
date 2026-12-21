@@ -1,0 +1,102 @@
+{
+  "biblioteca": "computacao-visionario-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-visionario-basico-fila",
+      "titulo": "A previsão da fila",
+      "bncc": ["EM13CO11", "EM13CO13"],
+      "rodadas": ["Um turno de cada vez", "Chuva no festival", "A pausa que faltava"],
+      "evidencias": [
+        "Ordena as operações e acompanha os quatro saldos.",
+        "Isola uma variável e compara a previsão com a execução.",
+        "Reproduz a série observada e revê a hipótese de capacidade constante."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-visionario-basico-tempos",
+      "titulo": "Quanto tempo na fila?",
+      "bncc": ["EM13CO13"],
+      "rodadas": ["Encontre as esperas longas", "Uma média verificável", "De volta à fonte"],
+      "evidencias": [
+        "Reproduz uma consulta sobre local e duração.",
+        "Calcula a média e informa a cobertura.",
+        "Alterna representações e recupera o registro que sustenta a conclusão."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-visionario-basico-contador",
+      "titulo": "Uma peça reaproveitável",
+      "bncc": ["EM13CO01"],
+      "rodadas": ["Aproveite o contador", "Pessoas, não leituras", "Teste de regressão"],
+      "evidencias": [
+        "Reutiliza um contador e filtra registros cancelados.",
+        "Adapta o programa e preserva a compatibilidade entre as etapas.",
+        "Testa lista vazia, dados repetidos e um caso comum."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-visionario-basico-privacidade",
+      "titulo": "O novo compartilhamento",
+      "bncc": ["EM13CO08"],
+      "rodadas": ["Depois da atualização", "Uma prévia privada", "Um pedido suspeito"],
+      "evidencias": [
+        "Localiza duas mudanças que aumentam a exposição.",
+        "Restringe o acesso sem impedir a visualização autorizada.",
+        "Reconhece a suspeita, simula a denúncia e procura ajuda segura."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-visionario-basico-profissoes",
+      "titulo": "Profissões em transformação",
+      "bncc": ["EM13CO09"],
+      "rodadas": ["Mesa de som", "Rota de entrega", "Quem decide?"],
+      "evidencias": [
+        "Usa um medidor e reconhece o papel da escuta profissional.",
+        "Cruza a recomendação digital com uma restrição do trabalho.",
+        "Distingue automação de responsabilidade nas duas profissões."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-visionario-basico-fontes",
+      "titulo": "Segunda fonte",
+      "bncc": ["EM13CO14"],
+      "rodadas": ["Quem publicou primeiro?", "O recorte do anúncio", "O que podemos afirmar?"],
+      "evidencias": [
+        "Reconstrói a cadeia entre registro, anúncio e republicação.",
+        "Identifica o recorte de dados usado para promover o aplicativo.",
+        "Distingue evidência descritiva de alegação causal."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-visionario-basico-infografico",
+      "titulo": "O sistema em uma página",
+      "bncc": ["EM13CO21"],
+      "rodadas": ["Um mapa do processo", "Uma legenda útil", "Pronto para circular?"],
+      "evidencias": [
+        "Organiza visualmente entrada, processo e saída.",
+        "Seleciona título e escala que permitem reconstruir o resultado.",
+        "Produz um objeto digital com representação, legenda e limite explícito."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-visionario-basico-atencao",
+      "titulo": "Atenção e bem-estar",
+      "bncc": ["EM13CO24"],
+      "rodadas": ["Foco com um canal aberto", "Pausas no ensaio", "Depois do evento"],
+      "evidencias": [
+        "Relaciona notificações, interrupção e disponibilidade.",
+        "Planeja pausas e interpreta a maior duração contínua de uso.",
+        "Relaciona uso noturno e descanso sem deduzir um diagnóstico."
+      ]
+    }
+  ]
+}
