@@ -14,14 +14,14 @@
  * moram em `@sistemazero/ui/faixa-faisca.css` desde 18/12/2026 (a galeria do Estúdio da Faísca as
  * usa); o `globals.css` importa aquele antes deste.
  */
-/* As galerias ficam na régua do Criar. A regra fica fora da camada para ajustar
-   o padding horizontal dos pacotes de ferramentas. */
-html[data-sz-faixa-plataforma="faisca"]
+/* Os marcadores pertencem às galerias da Faísca e já vêm na marcação da tela.
+   A regra fica fora da camada para ajustar o padding dos pacotes de ferramentas. */
+main
 :is(
-  [data-pin-faisca-galeria],
-  [data-mld-faisca-galeria],
-  [data-sz-faisca-gallery="estudio"],
-  [data-pz-faisca-galeria]
+  .pin-fx-galeria[data-pin-faisca-galeria],
+  .mld-fxg-galeria[data-mld-faisca-galeria],
+  .sz-fx-galeria[data-sz-faisca-gallery="estudio"],
+  .pz-fxg-galeria[data-pz-faisca-galeria]
 ) {
   width: 100%;
   max-width: var(--kids-content-width);
