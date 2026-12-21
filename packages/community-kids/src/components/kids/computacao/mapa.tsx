@@ -396,7 +396,7 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel.startsWith('realizador-')
+          nivel?.startsWith('realizador-')
             ? 'Não foi possível abrir a oficina. Tente de novo.'
             : nivel === 'visionario-avancado'
               ? 'Não deu para abrir a Mostra Sustentável agora.'
