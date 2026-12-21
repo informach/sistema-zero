@@ -26,6 +26,7 @@ import {
   MyTracksList,
 } from '@/components/kids/home/track-home-cards'
 import { UltimosLancamentos } from '@/components/kids/home/ultimos-lancamentos'
+import { KidsAvatar } from '@/components/kids/kids-avatar'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
@@ -142,6 +143,16 @@ async function PersonalBandChip({
   return <BandChip band={band} catalog={catalog} large />
 }
 
+async function FaiscaAvatarDoPerfil() {
+  const avatar = await getAvatarReadonly().catch(() => null)
+  return (
+    <KidsAvatar
+      photoUrl={avatar?.status === 200 ? avatar.body?.photoUrl : null}
+      className="size-full"
+    />
+  )
+}
+
 export default async function HomePage() {
   const collection = await getHomeCourseCollection()
   if (collection?.status === 200 && collection.body?.viewMode === 'content_preview')
@@ -200,8 +211,6 @@ export default async function HomePage() {
   // mais larga; as outras faixas seguem com a lista de lançamentos e a faixa do aviso.
   const faiscaInicio =
     !arquiteto && visual !== 'explorador' && !jeitoDeProjeto(visual) && band === 'faisca'
-  const avatar =
-    faiscaInicio && user?.activeProfile ? await getAvatarReadonly().catch(() => null) : null
   const mostraAvisoFamilia = Boolean(user?.activeProfile) && band !== 'realizador'
   return (
     <>
@@ -248,7 +257,7 @@ export default async function HomePage() {
         ) : band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}
-            avatarPhotoUrl={avatar?.status === 200 ? avatar.body?.photoUrl : null}
+            avatar={user?.activeProfile ? <FaiscaAvatarDoPerfil /> : null}
             model={model}
             creations={learning.sources.creations
               .flatMap((read) => read.items)
