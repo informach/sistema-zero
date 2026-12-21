@@ -19,6 +19,8 @@ const ACCOUNT = '22222222-2222-4222-a222-222222222222'
 const PROFILE = '33333333-3333-4333-a333-333333333333'
 const OTHER = '44444444-4444-4444-a444-444444444444'
 const TOKEN = 'k'.repeat(40)
+/** A sessão de estudo que a sala guardou (5.5). */
+const STUDY = { kind: 'study', sessionId: '66666666-6666-4666-a666-666666666666' } as const
 const NOW = new Date('2027-01-10T00:00:00.000Z')
 const saved: RoomOrigin = {
   kind: 'saved-project',
@@ -156,14 +158,31 @@ describe('abertura pela regra do editor', () => {
     }
   })
 
-  test('a reconferência pergunta pelo autor, sem a sessão de quem abriu', async () => {
+  test('a reconferência pergunta pelo autor, sem borda, com a sessão que a sala guardou (5.5)', async () => {
     const { policy, seen } = policyWith(() =>
       json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
     )
     expect(
-      await policy.authorizeContinuation({ origin: saved, language: 'javascript', now: NOW }),
+      await policy.authorizeContinuation({
+        origin: saved,
+        language: 'javascript',
+        session: STUDY,
+        now: NOW,
+      }),
     ).toMatchObject({ allowed: true, accessEnd: null })
-    expect(seen[0]?.body).toMatchObject({ edge: null, author: { profileId: PROFILE } })
+    expect(seen[0]?.body).toMatchObject({
+      edge: null,
+      author: { profileId: PROFILE },
+      session: STUDY,
+    })
+    // Sala sem sessão guardada: a pergunta vai com `null`, e o Members nega.
+    await policy.authorizeContinuation({
+      origin: saved,
+      language: 'javascript',
+      session: null,
+      now: NOW,
+    })
+    expect(seen[1]?.body).toMatchObject({ session: null })
   })
 })
 
@@ -375,10 +394,10 @@ describe('reconferência por lugar (5.3c)', () => {
   type Standing =
     | { state: 'removed' }
     | { state: 'exempt' }
-    | { state: 'participant'; participant: typeof participant }
+    | { state: 'participant'; participant: typeof participant; session: typeof STUDY | null }
   function seats(
     decision: HostingDecision | Error,
-    who: Standing | Error = { state: 'participant', participant },
+    who: Standing | Error = { state: 'participant', participant, session: STUDY },
   ) {
     return new RoomRightsService({
       policy: {
@@ -387,6 +406,8 @@ describe('reconferência por lugar (5.3c)', () => {
         },
         async authorizeParticipationContinuation(input) {
           expect(input.participant).toEqual(participant)
+          // A sessão com que a pessoa reservou o lugar vai junto (5.5).
+          expect(input.session).toEqual(STUDY)
           if (decision instanceof Error) throw decision
           return decision
         },
@@ -473,11 +494,16 @@ describe('reconferência por lugar (5.3c)', () => {
       expect(await service.recheckSeat(opened, PROFILE)).toEqual({ kind: 'unavailable' })
   })
 
-  test('a pergunta ao Members vai sem sessão, pelo participante do pedido', async () => {
+  test('a pergunta ao Members vai sem borda, pelo participante do pedido e com a sessão do lugar', async () => {
     const { policy, seen } = policyWith(() =>
       json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
     )
-    await policy.authorizeParticipationContinuation({ participant, now: NOW })
-    expect(seen[0]?.body).toEqual({ purpose: 'participate', participant, edge: null })
+    await policy.authorizeParticipationContinuation({ participant, session: STUDY, now: NOW })
+    expect(seen[0]?.body).toEqual({
+      purpose: 'participate',
+      participant,
+      edge: null,
+      session: STUDY,
+    })
   })
 })

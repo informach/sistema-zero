@@ -373,6 +373,7 @@ import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createSchoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 import { createServer } from './interfaces/http/server'
 import { createLiveAuthorities } from './live-authorities.composition'
+import { multiplayerSessionProof } from './multiplayer-session-proof.composition'
 import { createNativeFreeCreations } from './native-free-creations.composition'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
@@ -2177,6 +2178,7 @@ export async function createApplication(env: Env): Promise<Application> {
         usage: usageTime,
         clock: () => new Date(),
         resolveEdgeActor: resolveStudioFreeActor,
+        sessions: multiplayerSessionProof(env, clock),
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
     },

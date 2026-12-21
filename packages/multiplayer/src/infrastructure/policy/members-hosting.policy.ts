@@ -4,6 +4,7 @@ import {
   HOSTING_DECISIONS_TOKEN_HEADER,
   type HostingDecisionRequest,
   HostingDecisionResponseSchema,
+  type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import type { MultiplayerActor } from '../../domain/actor'
@@ -61,6 +62,7 @@ export class MembersHostingPolicy implements HostingPolicy {
   async authorizeContinuation(input: {
     origin: RoomOrigin
     language: 'javascript' | 'python'
+    session: HostingSession | null
     now: Date
   }): Promise<HostingDecision> {
     if (input.origin.kind !== 'saved-project') return refused
@@ -70,6 +72,7 @@ export class MembersHostingPolicy implements HostingPolicy {
         author: authorOf(input.origin),
         language: input.language,
         edge: null,
+        session: input.session,
       },
       'host',
     )
@@ -90,6 +93,7 @@ export class MembersHostingPolicy implements HostingPolicy {
 
   async authorizeParticipationContinuation(input: {
     participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+    session: HostingSession | null
     now: Date
   }): Promise<HostingDecision> {
     return this.ask(
@@ -101,6 +105,7 @@ export class MembersHostingPolicy implements HostingPolicy {
           audience: input.participant.audience,
         },
         edge: null,
+        session: input.session,
       },
       'participate',
     )

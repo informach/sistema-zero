@@ -48,6 +48,34 @@ describe('identidade da borda', () => {
       expect(actorFromGateway(gateway({ [header]: 'x' })).delegatedSession).toBe(true)
     expect(actorFromGateway(gateway()).delegatedSession).toBe(false)
   })
+  test('5.5: a sessão própria vem da borda (estudo na criança, regular no adulto); outra não', () => {
+    const sid = '7a6b5c4d-3e2f-4a1b-8c9d-0e1f2a3b4c5d'
+    expect(
+      actorFromGateway(gateway({ 'x-auth-regular-session-id': sid.toUpperCase() })).session,
+    ).toEqual({
+      kind: 'regular',
+      sessionId: sid,
+    })
+    expect(
+      actorFromGateway(gateway({ 'x-auth-kids-context': 'student', 'x-auth-kids-session-id': sid }))
+        .session,
+    ).toEqual({ kind: 'study', sessionId: sid })
+    // Contexto Kids que não é o do estudante (suporte, escola) não tem sessão própria, nem a regular.
+    expect(
+      actorFromGateway(
+        gateway({
+          'x-auth-kids-context': 'support',
+          'x-auth-kids-session-id': sid,
+          'x-auth-regular-session-id': sid,
+        }),
+      ).session,
+    ).toBeUndefined()
+    // Sem cabeçalho ou fora do formato: sem sessão (a reconferência nega).
+    expect(actorFromGateway(gateway()).session).toBeUndefined()
+    expect(
+      actorFromGateway(gateway({ 'x-auth-regular-session-id': 'nao-e-uuid' })).session,
+    ).toBeUndefined()
+  })
   test('na sessão de perfil, a conta é a do responsável e o lugar é do perfil', () => {
     const guardian = '9b8c7d6e-5f4a-4b3c-9d2e-1f0a9b8c7d6e'
     const actor = actorFromGateway(gateway({ 'x-auth-account-id': guardian }))

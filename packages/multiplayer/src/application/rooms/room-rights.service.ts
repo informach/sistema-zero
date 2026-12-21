@@ -45,11 +45,15 @@ export class RoomRightsService {
     // O autor responde pelos direitos da sala; quem herdou a vez de anfitrião segue conferido.
     if (standing.state === 'exempt' || profileId.toLowerCase() === opened.authorProfileId)
       return { kind: 'exempt' }
-    const participant = standing.participant
+    const { participant, session } = standing
     const now = this.deps.clock()
     let decision: Awaited<ReturnType<HostingPolicy['authorizeParticipationContinuation']>>
     try {
-      decision = await this.deps.policy.authorizeParticipationContinuation({ participant, now })
+      decision = await this.deps.policy.authorizeParticipationContinuation({
+        participant,
+        session,
+        now,
+      })
     } catch {
       return { kind: 'unavailable' }
     }
@@ -69,6 +73,7 @@ export class RoomRightsService {
       decision = await this.deps.policy.authorizeContinuation({
         origin: opened.origin,
         language: opened.manifest.engine.language,
+        session: opened.authorSession,
         now,
       })
     } catch {

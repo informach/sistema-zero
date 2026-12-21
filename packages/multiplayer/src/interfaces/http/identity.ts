@@ -1,6 +1,7 @@
 import {
   HOSTING_EDGE_IDENTITY_HEADERS,
   type HostingEdgeIdentity,
+  type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import { safeEqual } from '@sistemazero/core/security'
 import type { MultiplayerActor } from '../../domain/actor'
@@ -43,11 +44,31 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     const value = headers.get(name)
     if (value) edge[name] = value
   }
+  const session = sessionFromGateway(headers)
   return {
     subjectId: id.toLowerCase(),
     accountId: (account ?? id).toLowerCase(),
     role,
     delegatedSession: DELEGATED_SESSION_HEADERS.some((name) => Boolean(headers.get(name))),
     edge: edge as HostingEdgeIdentity,
+    ...(session ? { session } : {}),
   }
+}
+
+/**
+ * A sessão própria que a borda injetou (5.5): a de estudo da criança (`x-auth-kids-session-id`,
+ * só com o contexto Kids) ou a regular do adulto (`x-auth-regular-session-id`, que a borda só põe
+ * na sessão da própria conta). Valor fora do formato não vira sessão.
+ */
+function sessionFromGateway(headers: Headers): HostingSession | null {
+  const kids = headers.get('x-auth-kids-context')
+  const study = headers.get('x-auth-kids-session-id')
+  if (kids)
+    return kids === 'student' && study && UUID.test(study)
+      ? { kind: 'study', sessionId: study.toLowerCase() }
+      : null
+  const regular = headers.get('x-auth-regular-session-id')
+  return regular && UUID.test(regular)
+    ? { kind: 'regular', sessionId: regular.toLowerCase() }
+    : null
 }

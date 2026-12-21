@@ -40,6 +40,27 @@ export const HostingAuthorSchema = z.strictObject({
 })
 export type HostingAuthor = z.infer<typeof HostingAuthorSchema>
 
+/**
+ * A sessão com que a pessoa abriu a sala ou ocupou o lugar (Etapa 5.5), guardada pelo Multiplayer.
+ * Na reconferência (`edge: null`), o Members prova no Auth que ela ainda vale: conta ativa, sessão
+ * não revogada e, na criança, o perfil ativo, a guarda e o aparelho do estudo. Suspender a conta,
+ * excluí-la ou retirar a guarda derruba a sessão, e a sala tira a pessoa.
+ * - `regular`: a sessão própria do adulto (`x-auth-regular-session-id`);
+ * - `study`: a sessão de estudo da criança (`x-auth-kids-session-id`).
+ */
+export const HostingSessionSchema = z.strictObject({
+  kind: z.enum(['regular', 'study']),
+  sessionId: IdentityUuidSchema,
+})
+export type HostingSession = z.infer<typeof HostingSessionSchema>
+
+/**
+ * Obrigatória na reconferência (sem ela, o Members nega com `session`); na abertura e na entrada a
+ * borda acabou de provar a sessão e o campo é ignorado. Opcional no formato para o Members aceitar
+ * o pedido de um Multiplayer anterior durante a mesma onda de publicação.
+ */
+const RecheckSessionField = HostingSessionSchema.nullable().optional()
+
 export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
   z.strictObject({
     purpose: z.literal('host'),
@@ -50,6 +71,7 @@ export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
      * aberta pergunta de novo pelo autor, sem sessão viva): nunca vale como prévia da equipe.
      */
     edge: HostingEdgeIdentitySchema.nullable(),
+    session: RecheckSessionField,
   }),
   /**
    * Etapa 5.2: ocupar lugar na sala de OUTRA pessoa. Não pede licença (participar não é comprar):
@@ -59,6 +81,7 @@ export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
     purpose: z.literal('participate'),
     participant: HostingAuthorSchema,
     edge: HostingEdgeIdentitySchema.nullable(),
+    session: RecheckSessionField,
   }),
 ])
 export type HostingDecisionRequest = z.infer<typeof HostingDecisionRequestSchema>
@@ -72,7 +95,11 @@ export const HOSTING_DENIAL_REASONS = [
    * da linguagem). O editor mostra o motivo exato; a sala só não abre.
    */
   'editor_rights',
-  /** Sessão que não pode abrir sala: suporte, computador, perfil de outra pessoa. */
+  /**
+   * Sessão que não pode abrir sala (suporte, computador, perfil de outra pessoa) ou, na
+   * reconferência, sessão que deixou de valer (saiu da conta, conta suspensa ou excluída, guarda
+   * retirada) ou que não veio.
+   */
   'session',
   /** A chave dos pais (participar ou hospedar) está desligada para esta criança. */
   'guardian',

@@ -99,6 +99,13 @@
       "when": 1797875798524,
       "tag": "0013_room_hostless_since",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797881414144,
+      "tag": "0014_session_proof",
+      "breakpoints": true
     }
   ]
 }

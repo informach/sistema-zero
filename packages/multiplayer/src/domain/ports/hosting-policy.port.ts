@@ -1,4 +1,5 @@
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
+import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { MultiplayerActor } from '../actor'
 
@@ -41,6 +42,8 @@ export interface HostingPolicy {
   authorizeContinuation(input: {
     readonly origin: RoomOrigin
     readonly language: 'javascript' | 'python'
+    /** A sessão do autor guardada pela sala (5.5); a regra a prova e nega se não valer. */
+    readonly session: HostingSession | null
     readonly now: Date
   }): Promise<HostingDecision>
   authorizeSeat(input: {
@@ -68,6 +71,8 @@ export interface HostingPolicy {
       readonly profileId: string
       readonly audience: 'kids' | 'adult'
     }
+    /** A sessão com que a pessoa reservou o lugar (5.5). */
+    readonly session: HostingSession | null
     readonly now: Date
   }): Promise<HostingDecision>
 }

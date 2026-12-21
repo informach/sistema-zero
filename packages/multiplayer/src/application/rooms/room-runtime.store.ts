@@ -1,4 +1,5 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
+import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { and, asc, desc, eq, gt, inArray } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
@@ -102,6 +103,8 @@ export interface OpenedRoom {
   recheckAt: Date | null
   /** Desde quando a sala está sem anfitrião (5.5); a retomada continua o mesmo prazo. */
   hostlessSince: Date | null
+  /** A sessão do autor que a reconferência prova no Auth (5.5); `null`: sem sessão própria. */
+  authorSession: HostingSession | null
 }
 
 export interface ConsumedSeat {
@@ -109,6 +112,12 @@ export interface ConsumedSeat {
   slot: number
   seatEpoch: number
 }
+
+/** A sessão do autor guardada na sala, se houver as duas colunas. */
+const authorSessionOf = (room: Room): HostingSession | null =>
+  room.authorSessionKind && room.authorSessionId
+    ? { kind: room.authorSessionKind, sessionId: room.authorSessionId }
+    : null
 
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
   throw new RoomRefusal(code)
@@ -209,6 +218,7 @@ export class RoomRuntimeStore implements JournalStore {
         accessEnd: room.accessEnd,
         recheckAt: room.rightsRecheckAt,
         hostlessSince: room.hostlessSince,
+        authorSession: authorSessionOf(room),
       }
     })
   }
@@ -562,6 +572,7 @@ export class RoomRuntimeStore implements JournalStore {
           accessEnd: claimed.accessEnd,
           recheckAt: claimed.rightsRecheckAt,
           hostlessSince: claimed.hostlessSince,
+          authorSession: authorSessionOf(claimed),
         },
         durableSeq: claimed.durableTick,
         durableCursor: claimed.durableCursor,

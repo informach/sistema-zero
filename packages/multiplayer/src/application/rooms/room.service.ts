@@ -290,6 +290,8 @@ export class RoomService {
           leaseUntil: reservedUntil,
           accessEnd: decision.accessEnd,
           rightsRecheckAt: decision.recheckAt,
+          authorSessionKind: actor.session?.kind ?? null,
+          authorSessionId: actor.session?.sessionId ?? null,
           rightsEpoch: decision.rightsEpoch,
           policyVersion: decision.policyVersion,
           rulesHash: manifest.rulesHash,
@@ -397,7 +399,9 @@ export class RoomService {
             current: mine.status,
             reservationId,
             reservationUntil,
+            session: actor.session ?? null,
           })
+          await this.followAuthorSession(context, room, profileId, actor)
           return grantView(row.slot, reservationId, reservationUntil, room.generation)
         }
         if (active.length >= MULTIPLAYER_LIMITS_V1.playersPerRoom) return refuse('PLAYER_LIMIT')
@@ -411,10 +415,32 @@ export class RoomService {
           reservationId,
           reservationUntil,
           now,
+          session: actor.session ?? null,
         })
+        await this.followAuthorSession(context, room, profileId, actor)
         return grantView(slot, reservationId, reservationUntil, room.generation)
       },
     )
+  }
+
+  /**
+   * O autor voltou à sala por outra sessão (5.5): a sala passa a viver da mais recente, para sair
+   * da conta num aparelho antigo não fechar a sala de quem continua jogando. Sem sessão própria
+   * (prévia da equipe), nada muda.
+   */
+  private async followAuthorSession(
+    context: { db: MultiplayerDatabase },
+    room: { id: string; authorProfileId: string; authorSessionId: string | null },
+    profileId: string,
+    actor: MultiplayerActor,
+  ) {
+    const session = actor.session
+    if (profileId !== room.authorProfileId || !session) return
+    if (session.sessionId === room.authorSessionId) return
+    await context.db
+      .update(rooms)
+      .set({ authorSessionKind: session.kind, authorSessionId: session.sessionId })
+      .where(eq(rooms.id, room.id))
   }
 
   /**

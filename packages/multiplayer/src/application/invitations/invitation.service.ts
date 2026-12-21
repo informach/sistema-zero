@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { TEAM_ROLES } from '@sistemazero/core/identity'
+import type { HostingSession } from '@sistemazero/core/multiplayer/hosting-decision'
 import {
   ADMISSION_REQUEST_TTL_MS,
   type AdmissionRequestView,
@@ -13,7 +14,7 @@ import {
   type PendingAdmissions,
   RoomReportSchema,
 } from '@sistemazero/core/multiplayer/invitation'
-import { and, desc, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, isNull, lte, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -377,6 +378,8 @@ export class InvitationService {
     | {
         state: 'participant'
         participant: { accountId: string; profileId: string; audience: 'kids' | 'adult' }
+        /** A sessão com que a pessoa reservou o lugar pela última vez (5.5). */
+        session: HostingSession | null
       }
   > {
     const room = roomId.toLowerCase()
@@ -400,9 +403,20 @@ export class InvitationService {
     if (!row || row.team) return { state: 'exempt' }
     // Pedido aprovado sem a identidade gravada: não dá para perguntar por ele; sai (nunca fica).
     if (!row.accountId || !row.audience) return { state: 'removed' }
+    const [seat] = await this.deps.db
+      .select({ kind: roomParticipants.sessionKind, id: roomParticipants.sessionId })
+      .from(roomParticipants)
+      .where(
+        and(
+          eq(roomParticipants.roomId, room),
+          eq(roomParticipants.profileId, person),
+          ne(roomParticipants.status, 'left'),
+        ),
+      )
     return {
       state: 'participant',
       participant: { accountId: row.accountId, profileId: person, audience: row.audience },
+      session: seat?.kind && seat.id ? { kind: seat.kind, sessionId: seat.id } : null,
     }
   }
 

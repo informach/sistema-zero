@@ -5,6 +5,7 @@ import {
   HostingDecisionRequestSchema,
   type HostingDecisionResponse,
   type HostingEdgeIdentity,
+  type HostingSession,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -55,6 +56,15 @@ export class MultiplayerHostingService {
        * a aplicação não importar a interface.
        */
       resolveEdgeActor: (edge: Edge, audience: 'kids' | 'adult') => FreeStudioActor
+      /**
+       * Prova, no Auth, da sessão que a sala guardou (5.5): `true` ainda vale; `false` deixou de
+       * valer (saiu da conta, conta suspensa ou excluída, guarda ou aparelho retirados). Erro: o
+       * Auth não respondeu, e a sala segue até o prazo que já tem.
+       */
+      sessions: {
+        regular(input: { accountId: string; sessionId: string }): Promise<boolean>
+        study(input: { accountId: string; profileId: string; sessionId: string }): Promise<boolean>
+      }
     },
   ) {}
 
@@ -63,6 +73,9 @@ export class MultiplayerHostingService {
     const subject = request.purpose === 'host' ? request.author : request.participant
     const actor = this.actorOf(subject, request.edge)
     if ('allowed' in actor) return actor
+    // Reconferência: a sessão com que a pessoa abriu a sala ou entrou tem de continuar valendo.
+    if (request.edge === null && !(await this.sessionHolds(subject, request.session ?? null)))
+      return deny('session')
     let accessEnd: Date | null = null
     if (request.purpose === 'host') {
       try {
@@ -115,6 +128,30 @@ export class MultiplayerHostingService {
       policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
       rightsEpoch: 0,
     }
+  }
+
+  /** A sessão guardada pela sala é desta pessoa, do tipo do público dela, e o Auth a reconhece. */
+  private async sessionHolds(
+    subject: HostingAuthor,
+    session: HostingSession | null,
+  ): Promise<boolean> {
+    if (!session) return false
+    if (subject.audience === 'adult')
+      return (
+        session.kind === 'regular' &&
+        (await this.deps.sessions.regular({
+          accountId: subject.accountId,
+          sessionId: session.sessionId,
+        }))
+      )
+    return (
+      session.kind === 'study' &&
+      (await this.deps.sessions.study({
+        accountId: subject.accountId,
+        profileId: subject.profileId,
+        sessionId: session.sessionId,
+      }))
+    )
   }
 
   /** O ator do editor; só a própria pessoa, na própria sessão, pede por si. */

@@ -225,6 +225,13 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - chave dos pais;
   - fim do direito em T, inclusive com a sala aberta.
 - **Sala encerrada não volta.**
+- **5.5b (21/12, Core aprovado por ela):** prova de sessão na reconferência. O contrato
+  `hosting-decision` ganhou `session` (`regular` ou `study`); a sala guarda a sessão do autor e a
+  de cada lugar; o Members prova no Auth (`own-regular-session` e `learner-storage`). Antes, a
+  reconferência não conferia conta suspensa, sessão encerrada nem guarda retirada.
+- **5.5c (aprovada):** aviso imediato `profile-revocation` de quem grava a mudança (Members: chaves
+  dos pais, fim do direito; Auth: suspensão, arquivamento, guarda) ao Multiplayer, que reconfere a
+  pessoa em todas as salas; token próprio no Railway.
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
 - **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse
