@@ -22,6 +22,7 @@ import {
 } from '../missao-saber/pedagogical-review'
 import { ACTIVITY_LAB_CATALOG } from './catalog'
 import { createActivityLabInteraction } from './editorial'
+import { individualGuidance } from './individual-guidance'
 import { ACTIVITY_LAB_SOURCE_CONTEXTS, type ActivityLabSourceContexts } from './source-contexts'
 import type { ToolFamilyId } from './types'
 
@@ -71,6 +72,7 @@ export function createActivityLabManifestEntry(
   if (!catalogFamily) throw new Error('Família de laboratório desconhecida.')
   const age = AGE_BAND_DEFINITIONS[band]
   const key = `laboratorio.${family.toLowerCase()}.${mode}`
+  const extension = individualGuidance[key]
   const classifications = missaoSaberPedagogicalClassifications(
     ACTIVITY_LAB_MANIFEST_NAMESPACE,
     key,
@@ -110,7 +112,7 @@ export function createActivityLabManifestEntry(
       professionalGuide: null,
       homeGuidance: [
         'Ajude na leitura e nos controles quando necessário. Convide a criança a dizer o que pretende mudar antes de mexer na montagem.',
-        ...primarySkill.homeSupport,
+        ...(extension ? [extension] : primarySkill.homeSupport),
         'Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação.',
       ],
       professionalGuidance: [

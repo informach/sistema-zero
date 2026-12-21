@@ -41,8 +41,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-construtor-01.json",
-      "bytes": 728212,
-      "sha256": "48646cfc438190bfc654819dd5145985adc4665df115bef1e430c502bc7e2cde",
+      "bytes": 726938,
+      "sha256": "af3ee24f59daf270f7a55e454e4128da28a01d3847f2b2c6e647ea0a12d06b9b",
       "activityKeys": [
         "laboratorio.l01.agrupar-e-contar",
         "laboratorio.l01.repartir-com-sobras",
@@ -184,8 +184,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-01.json",
-      "bytes": 971913,
-      "sha256": "3f7785d9a1c8c84249742b6c67cf3271507f55c1e4ee22db60f9c721b704df67",
+      "bytes": 971100,
+      "sha256": "c0e62eb3b6b042676fc9c778ab22d694e81baf5998663f49733e086ad643dc41",
       "activityKeys": [
         "laboratorio.l03.taxa-de-variacao",
         "laboratorio.l03.pontos-percentuais",
@@ -311,8 +311,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-01.json",
-      "bytes": 993844,
-      "sha256": "86bf762f20e3a3baf16cb199c310b2423df717579be8b902590a42dce1442856",
+      "bytes": 992672,
+      "sha256": "e2e18cd86ea6316787bcb0fccbb15f858ee1c07c27e1856b4f43e34a92fc4ab7",
       "activityKeys": [
         "laboratorio.l05.cobertura-por-triminos",
         "laboratorio.l05.cortar-completar-area",
@@ -368,8 +368,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-02.json",
-      "bytes": 985510,
-      "sha256": "11191ce1a76115bf0d1adc1218e6d0dd58d221666e82fcc194d5c7e901f93505",
+      "bytes": 985476,
+      "sha256": "b1b853d4991ae8f2ba7722e569d2893e56d171363774d2b63b3195e105963e48",
       "activityKeys": [
         "laboratorio.l11.vertice-e-extremos",
         "laboratorio.l11.relacoes-e-funcoes",
@@ -481,7 +481,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -3454,7 +3454,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -4481,7 +4481,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -4633,7 +4633,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -4698,7 +4698,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -4757,7 +4757,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -4852,7 +4852,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -5446,7 +5446,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         },
@@ -5518,7 +5518,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         }
@@ -5565,7 +5565,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         }
@@ -5613,7 +5613,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         }
@@ -5658,7 +5658,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         }
@@ -5866,7 +5866,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -5942,7 +5942,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -5966,7 +5966,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -5990,7 +5990,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6014,7 +6014,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6041,7 +6041,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6290,7 +6290,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6351,7 +6351,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6424,7 +6424,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6459,7 +6459,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6571,7 +6571,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -6732,7 +6732,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -6919,7 +6919,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -6947,7 +6947,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -6971,7 +6971,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -7002,7 +7002,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -7033,7 +7033,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         }
@@ -7456,7 +7456,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -7764,7 +7764,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -7886,7 +7886,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "Ao ver um piso, uma grade ou um colar, perguntem qual é o pedaço que se repete e qual será a cor ou forma da 10ª peça.",
-            "A criança pode inventar uma sequência de três números, explicar sua regra e dizer o próximo."
+            "Brinquem de inventar sequências de números: um diz três números, o outro descobre a regra e diz o próximo."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
@@ -8585,7 +8585,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -9173,7 +9173,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         },
@@ -9397,7 +9397,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -13614,7 +13614,7 @@
           "grades": [8, 9],
           "homeSupport": [
             "Ao dividir uma conta ou um pacote entre pessoas, pergunte quanto cabe a cada um antes de fazer a conta e peça a explicação do caminho.",
-            "A criança escolhe um número e faz duas operações. Depois desfaz cada passo e verifica se voltou ao início."
+            "Brinquem de adivinhar um número: uma pessoa pensa, faz duas operações e diz o resultado; a outra descobre o número e conta como desfez cada passo."
           ],
           "trackIds": ["obmep-n2", "canguru-c"]
         },
@@ -13633,7 +13633,7 @@
           "label": "Polinômios",
           "grades": [10, 11],
           "homeSupport": [
-            "Calcule 29 × 31 usando 30² − 1. Confira com a multiplicação direta.",
+            "Proponham uma conta como 29 × 31 e vejam quem chega primeiro usando 30² − 1.",
             "Conversem sobre por que um polinômio de grau 2 não pode ter três raízes: peçam para o estudante explicar com um gráfico."
           ],
           "trackIds": ["canguru-j"]
@@ -17941,7 +17941,7 @@
           "grades": [3, 4, 5],
           "homeSupport": [
             "No caminho de casa, peçam para a criança dizer para que lado vão virar antes de cada esquina e conferir depois.",
-            "A criança pode brincar de robô. Primeiro desenha os passos e giros, depois segue as próprias setas."
+            "Brinquem de 'robô': um dá instruções de passos e giros, o outro executa; depois troquem os papéis."
           ],
           "trackIds": ["canguru-p", "mirim-2"]
         },
