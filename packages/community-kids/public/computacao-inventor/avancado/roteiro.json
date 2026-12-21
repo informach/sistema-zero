@@ -1,0 +1,262 @@
+{
+  "title": "Horta em Rede",
+  "label": "Computação · Inventor · Avançado",
+  "games": [
+    {
+      "title": "A chuva muda de fase",
+      "area": "Programação",
+      "bncc": "EF06CO04 · EF06CO06 · EF07CO05",
+      "stops": ["Rotinas", "Duas fases", "Reutilizar"],
+      "icons": ["blocks", "cloud-rain", "repeat-2"],
+      "adult": "Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.",
+      "ask": "Que parte da outra pessoa você reutilizou? Como mudaria o ritmo sem copiar o programa?",
+      "rounds": [
+        [
+          "Da nuvem ao chão",
+          "Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
+          "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão.",
+          "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
+        ],
+        [
+          "Dois ritmos",
+          "A mesma rotina roda por 12 pulsos. Ajuste os intervalos para criar 6 gotas em A e 3 em B.",
+          "Com intervalo dois, sai uma gota nos pulsos dois, quatro e assim por diante. Quanto maior o intervalo, menos gotas.",
+          "A cria a cada dois pulsos e B a cada quatro. Só mudou o valor do intervalo."
+        ],
+        [
+          "Um novo canteiro",
+          "Reutilize a rotina em C. Faça 4 gotas em 12 pulsos. No fim, limpe só C e preserve A.",
+          "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir.",
+          "C usou intervalo três. A continuou com as próprias gotas. O mesmo programa serviu para os três canteiros."
+        ]
+      ]
+    },
+    {
+      "title": "O sensor da horta",
+      "area": "Dados e ciências",
+      "bncc": "EF07CO03",
+      "stops": ["Organizar", "Programar", "Integrar"],
+      "icons": ["list-ordered", "code-xml", "users"],
+      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.",
+      "ask": "Por que guardar os dados de cada canteiro? Que mudança veio da sua dupla e qual teste mostrou o efeito?",
+      "rounds": [
+        [
+          "Fichas do solo",
+          "Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
+          "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida.",
+          "A lista de fichas mantém cada leitura ligada ao canteiro certo."
+        ],
+        [
+          "A regra da rega",
+          "Monte um programa que passe por todas as fichas e regue só onde a umidade estiver abaixo de 40%.",
+          "Comece percorrendo as fichas. Compare cada medida antes de abrir a válvula. Quarenta não é menor que quarenta.",
+          "Só A e C estavam abaixo do limite. B ficou exatamente em quarenta e não recebeu água."
+        ],
+        [
+          "Rega sem desperdício",
+          "Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
+          "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
+          "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+        ]
+      ]
+    },
+    {
+      "title": "A mensagem chegou?",
+      "area": "Redes",
+      "bncc": "EF07CO06",
+      "stops": ["Montar", "Recuperar", "Confirmar"],
+      "icons": ["package", "rotate-ccw", "radio"],
+      "adult": "Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.",
+      "ask": "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?",
+      "rounds": [
+        [
+          "Qual é o recado?",
+          "Reconstrua a mensagem H7. Use o código e a posição para ordenar os pacotes. Um é de outro envio.",
+          "H7 é o nome do envio. A fração mostra a posição e o total. Comece em um de três.",
+          "O código separou os envios e a numeração recompôs o recado, mesmo com a chegada fora de ordem."
+        ],
+        [
+          "Uma parte sumiu",
+          "Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
+          "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
+          "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+        ],
+        [
+          "Recebido duas vezes",
+          "H9 já abriu a válvula uma vez. A confirmação se perdeu e H9 voltou. Evite uma segunda rega e encerre os envios.",
+          "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta.",
+          "O receptor reconheceu H9, não repetiu a rega e confirmou o recebimento. O transmissor parou de enviar."
+        ]
+      ]
+    },
+    {
+      "title": "O caminho do aparelho",
+      "area": "Consumo",
+      "bncc": "EF06CO10",
+      "stops": ["Produção", "Comparar", "Decidir"],
+      "icons": ["factory", "scale", "wrench"],
+      "adult": "Compare um aparelho que aceita reparo com outro que perdeu suporte. Os tempos e as massas são fictícios. O cálculo considera só a massa retirada de uso, sem estimar todas as emissões.",
+      "ask": "Quando o conserto prolonga o uso com segurança? O que mais você investigaria antes da troca?",
+      "rounds": [
+        [
+          "Antes de ligar",
+          "Reconstrua o caminho do sensor, desde a retirada de recursos naturais até o uso na horta.",
+          "O cobre sai da mina antes de virar fio. As peças precisam estar juntas para o sensor funcionar.",
+          "O sensor passou por extração, fabricação das peças, montagem e uso. Uma troca também exige recursos."
+        ],
+        [
+          "Consertar ou trocar?",
+          "O sensor tem 3 anos. Simule as duas opções. Escolha a que mantém a horta por mais 2 anos com menos descarte e calcule a diferença.",
+          "Compare as massas que saem de uso. Subtraia a massa do módulo da massa do sensor inteiro.",
+          "O reparo manteve o sensor por cinco anos no total. Saíram de uso 550 gramas a menos nesse período."
+        ],
+        [
+          "Quando o suporte acaba",
+          "O sensor funciona, mas perdeu as atualizações de segurança. Escolha um uso seguro e um destino para as peças sem uso.",
+          "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo.",
+          "O uso local aprovado prolongou a vida útil sem acesso à rede. O que não serve mais segue para coleta adequada."
+        ]
+      ]
+    },
+    {
+      "title": "Destino das peças",
+      "area": "Sustentabilidade",
+      "bncc": "EF07CO10",
+      "stops": ["Separar", "Investigar", "Verificar"],
+      "icons": ["recycle", "search", "map-pin"],
+      "adult": "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+      "ask": "Que fonte vocês usaram para confirmar um ponto real? O que ele recebe e qual impacto do descarte incorreto vocês evitam?",
+      "rounds": [
+        [
+          "Cada peça no seu lugar",
+          "Selecione um item por vez e indique o destino. A escola testou o cabo e pode usá-lo. Os outros itens chegaram ao fim da vida útil.",
+          "Reaproveite o que ainda funciona. Encaminhe a pilha inteira e o aparelho quebrado a pontos que aceitem cada material.",
+          "O cabo voltou ao uso. A pilha e o sensor seguiram para coletas próprias, sem ir ao lixo comum."
+        ],
+        [
+          "Onde entregar?",
+          "No guia fictício, abra as três fichas. Precisamos levar a pilha e o sensor no sábado, em uma só viagem. Escolha o ponto.",
+          "Compare os dias e os materiais. Um ponto perto pode estar fechado ou aceitar só um dos itens.",
+          "A oficina recebe os dois itens no sábado. A distância sozinha não decide o destino."
+        ],
+        [
+          "Uma fonte confiável",
+          "Compare as duas fontes. Escolha onde confirmar a coleta e qual risco a separação ajuda a reduzir.",
+          "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água.",
+          "A consulta deve ser confirmada com o ponto. A coleta adequada reduz riscos de contaminação e permite recuperar materiais."
+        ]
+      ]
+    },
+    {
+      "title": "Boletim da horta",
+      "area": "Autoria digital",
+      "bncc": "EF07CO11",
+      "stops": ["Criar", "Documentar", "Publicar"],
+      "icons": ["newspaper", "notebook-pen", "send"],
+      "adult": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+      "ask": "Que escolha facilitou a leitura ou a escuta? Como vocês sabem que a turma recebeu o boletim?",
+      "rounds": [
+        [
+          "Nossa edição",
+          "Escolha uma pauta, um título e uma imagem que conte a mesma história. Veja a capa se formar.",
+          "Confira se a figura mostra o assunto do título. Há duas pautas possíveis.",
+          "A imagem combina com a pauta. Agora vamos documentar de onde vieram os dados e descrever a figura."
+        ],
+        [
+          "Texto, som e fonte",
+          "Escolha a fonte e uma descrição da imagem para quem não a vê. Confira a prévia do boletim.",
+          "Os dados vieram do simulador da horta. Descreva o que aparece na imagem, sem depender só de cores.",
+          "A versão inclui fonte, descrição, texto e áudio com transcrição. Agora escolha onde ela pode circular."
+        ],
+        [
+          "O mural da turma",
+          "Revise a edição, escolha o público permitido e publique no mural de teste deste aparelho. Nada será enviado pela internet.",
+          "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
+          "Edição no mural local. Baixe a página para apresentar à turma com autorização. Peça uma resposta sobre o que aprenderam."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Decompõe o ciclo da gota e programa a integração das três rotinas.",
+      "Compara duas instâncias da rotina e calibra cada intervalo.",
+      "Aplica um terceiro parâmetro e isola a limpeza de uma cena."
+    ],
+    [
+      "Escolhe uma estrutura que associa cada canteiro à sua leitura.",
+      "Programa um laço e uma decisão, testando o valor no limite.",
+      "Integra a proposta de outra pessoa e justifica a previsão com as medições."
+    ],
+    [
+      "Usa o identificador e a posição para reconstruir um envio.",
+      "Identifica a lacuna e solicita apenas o pacote ausente.",
+      "Explica por que uma repetição precisa de identificação e confirmação."
+    ],
+    [
+      "Relaciona matérias-primas, peças e montagem ao consumo.",
+      "Compara vida útil, massa descartada e consequências de duas decisões.",
+      "Distingue obsolescência de software de falha física e avalia alternativas seguras."
+    ],
+    [
+      "Distingue reutilização e canais de coleta para pilhas e eletrônicos.",
+      "Compara locais por material aceito e horário de funcionamento.",
+      "Justifica a escolha de uma fonte e relaciona o destino ao impacto ambiental."
+    ],
+    [
+      "Compõe uma publicação escolhendo uma pauta e uma ilustração coerente.",
+      "Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.",
+      "Publica uma versão no mural local e prepara a circulação em ambiente autorizado."
+    ]
+  ],
+  "msg": {
+    "intro": "Escolha uma das seis atividades da Horta em Rede. Cada uma tem três rodadas.",
+    "finish": "Você completou as dezoito rodadas da Horta em Rede.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
+    "order": "Observe o primeiro bloco marcado. Qual ação precisa vir antes dele? Toque nele para retirar e experimente outra ordem.",
+    "rain": "Compare as gotas criadas com a meta. Para ter mais gotas, diminua o intervalo entre elas.",
+    "clear": "Compare o total antes de limpar e o que sobrou em cada cena. A deve ficar como estava e C deve ficar vazio.",
+    "field": "Falta relacionar uma medida com o lugar de onde ela veio. Troque um dos campos da ficha.",
+    "limit": "Atenção à igualdade. Se a regra incluir quarenta, o canteiro B também vai receber água.",
+    "forecast": "Compare a sua previsão com as válvulas abertas. Um canteiro precisa estar seco e sem chuva para receber água.",
+    "packet": "Compare o código antes de ler a posição. Todos os pacotes precisam pertencer ao envio pedido.",
+    "ack": "Repetir a rega desperdiça água. Ficar em silêncio faz a mensagem voltar. Confira as duas ações.",
+    "compare": "Veja quanto saiu de uso em cada opção. A horta precisa continuar funcionando nos dois anos seguintes.",
+    "offline": "Revise a conexão e o destino das peças. Manter um aparelho inseguro na rede pode trazer riscos.",
+    "waste": "Comece pelo item marcado. Se ainda funciona, pode ter outro uso. Pilhas e eletrônicos precisam de coleta adequada.",
+    "visit": "Confira os dois materiais e o dia de atendimento na ficha escolhida.",
+    "source": "Uma postagem sem autoria não confirma a coleta. Procure o responsável pela informação e pense no risco para a água e o solo.",
+    "cover": "A cena de chuva mostra as gotas. A cena de rega mostra os canteiros. Qual delas ilustra sua pauta?",
+    "credit": "Confira de onde vieram as medidas e se a descrição explica a figura para quem não consegue vê-la.",
+    "audience": "Esta edição só tem autorização para a turma. Uma página pública pode alcançar pessoas de fora.",
+    "equal": "A regra está certa. Compare a previsão com o resultado de cada canteiro. Confira a chuva em C e a umidade de B.",
+    "wrongOr": "Com OU, basta uma condição. B não tem chuva e C tem pouca umidade. Veja por que os dois também receberam água.",
+    "trigger": "A previsão bateu com o teste, mas a horta recebeu água demais. Que regra exige as duas condições ao mesmo tempo?",
+    "pos": "O código está certo. Confira a posição marcada antes da barra. Ela indica onde encaixar o pacote.",
+    "duplicate": "Esse pacote já chegou. Compare os números das partes e peça só o que ainda está faltando.",
+    "confirm": "A válvula ficou fechada, mas o transmissor não sabe que a mensagem chegou. Como encerrar o envio?",
+    "repeat": "A confirmação encerrou o envio, mas a válvula abriu duas vezes. Confira o código antes de executar a ordem.",
+    "flow": "Primeiro percorra as fichas. A comparação decide se a válvula deve abrir. O que precisa vir antes da ação marcada?",
+    "mine": "Confira a etapa marcada. O cobre vira peça, e o sensor só pode medir depois de montado.",
+    "reverse": "O reparo e a troca mantêm a horta funcionando. Compare as barras para encontrar a menor massa retirada.",
+    "wastePart": "O modo de uso é seguro. Agora reveja o destino das peças que não podem ser reaproveitadas.",
+    "other": "Esse ponto abre no sábado, mas só recebe pilhas. Confira onde levar também o sensor.",
+    "closed": "Esse ponto aceita os dois materiais. Confira se abre no dia da viagem.",
+    "damage": "A fonte está certa. Pense no que pode acontecer quando substâncias de uma pilha chegam à terra.",
+    "creditAlt": "A fonte está certa. Compare o número de canteiros e o que aconteceu em cada um com a descrição escolhida.",
+    "more": "Uma das metas passou do ponto. Aumente o intervalo no canteiro que criou gotas demais.",
+    "stopAll": "Apagar tudo também afetaria outras gotas. Procure um bloco que só retire a gota ao chegar ao chão.",
+    "pair": "Troque de papel com sua dupla ou teste a outra parte você mesmo."
+  },
+  "articles": [
+    "Em doze pulsos, a rotina criou seis gotas em A e três em B. A mesma rotina usou intervalos diferentes.",
+    "A leitura de A foi de vinte por cento. B estava no limite de quarenta. C já recebia chuva. Só A precisou de rega."
+  ],
+  "voiceCase": {},
+  "alts": [
+    "Dois canteiros. Seis gotas em A e três em B.",
+    "Três canteiros. Só A recebe rega e há chuva em C."
+  ],
+  "themes": ["Chuva", "Irrigação"]
+}

@@ -10,6 +10,7 @@ import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
   'inventor-intermediario': 'Inventor · Intermediário',
+  'inventor-avancado': 'Inventor · Avançado',
   'inventor-basico': 'Inventor · Básico',
   basico: 'Faísca · Básico',
   intermediario: 'Faísca · Intermediário',
@@ -61,7 +62,8 @@ export function MapaComputacao({
     const channel = new MessageChannel()
     const rali = nivel === 'inventor-basico'
     const orbita = nivel === 'inventor-intermediario'
-    const inventor = rali || orbita
+    const horta = nivel === 'inventor-avancado'
+    const inventor = rali || orbita || horta
     const feira = nivel.startsWith('construtor-')
     const key = [
       inventor
@@ -137,17 +139,40 @@ export function MapaComputacao({
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
           link.href = url
-          link.download = orbita
+          link.download = horta
             ? data.type === 'diario'
-              ? 'Missao-Orbita-Diario.txt'
-              : 'Observacoes-Missao-Orbita.txt'
-            : rali
+              ? 'Horta-em-Rede-Diario.txt'
+              : 'Observacoes-Horta-em-Rede.txt'
+            : orbita
               ? data.type === 'diario'
-                ? 'Rali-Lunar-Diario.txt'
-                : 'Observacoes-Rali-Lunar.txt'
-              : 'Observacoes-Feira-em-Cena.txt'
+                ? 'Missao-Orbita-Diario.txt'
+                : 'Observacoes-Missao-Orbita.txt'
+              : rali
+                ? data.type === 'diario'
+                  ? 'Rali-Lunar-Diario.txt'
+                  : 'Observacoes-Rali-Lunar.txt'
+                : 'Observacoes-Feira-em-Cena.txt'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (horta && data.type === 'reference') {
+          const sources = [
+            'https://abree.org.br/pontos-de-recebimento',
+            'https://greeneletron.org.br/onde-descartar/',
+            'https://sinir.gov.br/perfis/logistica-reversa/logistica-reversa/eletroeletronicos-e-seus-componentes/',
+          ]
+          const href = Number.isInteger(data.index) && sources[data.index]
+          if (href) window.open(href, '_blank', 'noopener,noreferrer')
+          return
+        }
+        if (horta && data.type === 'boletim') {
+          try {
+            const { baixarBoletim } = await import('./boletim')
+            await baixarBoletim(data, signal)
+          } catch {
+            if (!signal.aborted) channel.port1.postMessage({ type: 'boletimErro' })
+          }
           return
         }
         if (data.type === 'pacote' && pacote) {
@@ -303,19 +328,21 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'inventor-intermediario'
-            ? 'Não deu para abrir a Missão Órbita agora.'
-            : nivel === 'inventor-basico'
-              ? 'Não deu para abrir o Rali Lunar agora.'
-              : nivel?.startsWith('construtor-')
-                ? 'Não deu para abrir a feira agora.'
-                : nivel === 'explorador-avancado'
-                  ? 'Não deu para abrir o parque agora.'
-                  : nivel === 'explorador-intermediario'
-                    ? 'Não deu para abrir a estação agora.'
-                    : nivel === 'explorador-basico'
-                      ? 'Não deu para abrir a vila agora.'
-                      : 'Não deu para abrir as ilhas agora.'
+          nivel === 'inventor-avancado'
+            ? 'Não deu para abrir a Horta em Rede agora.'
+            : nivel === 'inventor-intermediario'
+              ? 'Não deu para abrir a Missão Órbita agora.'
+              : nivel === 'inventor-basico'
+                ? 'Não deu para abrir o Rali Lunar agora.'
+                : nivel?.startsWith('construtor-')
+                  ? 'Não deu para abrir a feira agora.'
+                  : nivel === 'explorador-avancado'
+                    ? 'Não deu para abrir o parque agora.'
+                    : nivel === 'explorador-intermediario'
+                      ? 'Não deu para abrir a estação agora.'
+                      : nivel === 'explorador-basico'
+                        ? 'Não deu para abrir a vila agora.'
+                        : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
