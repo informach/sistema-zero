@@ -15,7 +15,7 @@ Os três níveis reúnem 16 atividades e 48 rodadas. Os manifestos mapeiam as 21
 | Revisão entre colegas | EF06CO09 | Testa a mesma pista em duas telas, relata o defeito com respeito e combina a próxima verificação. |
 | Duas opiniões | EF07CO08 | Reconhece a razão de outra pessoa, defende uma escolha e testa a visibilidade da chegada e da pontuação. |
 
-A rede e os colegas são simulados. Para observar a comunicação em uma dupla real, use as perguntas da área do adulto. As observações podem ser baixadas em texto antes de fechar o painel.
+A rede e os colegas são simulados. Para observar a comunicação em uma troca real opcional, use as perguntas da área do adulto. As observações podem ser baixadas em texto antes de fechar o painel.
 
 ### Publicação e conferência
 
@@ -49,14 +49,14 @@ Seis atividades para 11 e 12 anos. O aluno escolhe uma atividade no mapa e faz a
 
 | Atividade | Habilidades | Evidência |
 | --- | --- | --- |
-| A chuva muda de fase | EF06CO04, EF06CO06, EF07CO05 | Programa e integra as rotinas em dupla. Usa intervalos diferentes em três canteiros e limpa só uma cena. |
-| O sensor da horta | EF07CO03 | Estrutura os dados, programa a rega e incorpora a sugestão da dupla. No laboratório, testa a diferença entre E e OU com umidade abaixo, no limite e acima de 40%. |
+| A chuva muda de fase | EF06CO04, EF06CO06, EF07CO05 | Programa e integra as rotinas. Usa intervalos diferentes em três canteiros e limpa só uma cena. |
+| O sensor da horta | EF07CO03 | Estrutura os dados, programa a rega e inclui a condição de chuva. No laboratório, testa a diferença entre E e OU com umidade abaixo, no limite e acima de 40%. |
 | A mensagem chegou? | EF07CO06 | Reordena os pacotes, solicita a parte ausente e confirma o recebimento sem repetir a rega. |
 | O caminho do aparelho | EF06CO10 | Reconstrói a produção do sensor e compara as consequências do reparo, da troca e da perda de suporte. |
-| Destino das peças | EF07CO10 | Compara destinos por horário e material. Com um adulto, confirma um ponto real e registra fonte e data sem fornecer endereço pessoal. |
+| Destino das peças | EF07CO10 | Compara destinos por horário e material. A consulta real é opcional, com um adulto e sem fornecer endereço pessoal. |
 | Boletim da horta | EF07CO11 | Compõe uma edição com imagem, descrição, texto, áudio e fonte. Revê o público, publica no mural local e baixa a página para apresentação. |
 
-O mural não envia o boletim à turma. Com autorização, compartilhem a página em um canal fechado e registrem uma devolutiva sem identificar pessoas. O painel do adulto permite registrar observações e exportá-las antes de sair. As estrelas sozinhas não comprovam colaboração, pesquisa de campo ou circulação.
+O mural não envia o boletim à turma. Em uma extensão opcional com autorização, compartilhem a página em um canal fechado e registrem uma devolutiva sem identificar pessoas. O painel do adulto permite registrar observações e exportá-las antes de sair. As estrelas sozinhas não comprovam colaboração, pesquisa de campo ou circulação.
 
 ### Publicação e conferência
 

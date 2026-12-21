@@ -8,8 +8,8 @@
       "bncc": "EF06CO04 · EF06CO06 · EF07CO05",
       "stops": ["Rotinas", "Duas fases", "Reutilizar"],
       "icons": ["blocks", "cloud-rain", "repeat-2"],
-      "adult": "Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.",
-      "ask": "Que parte da outra pessoa você reutilizou? Como mudaria o ritmo sem copiar o programa?",
+      "adult": "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+      "ask": "Que rotina você reutilizou? Como mudaria o ritmo sem copiar o programa?",
       "rounds": [
         [
           "Da nuvem ao chão",
@@ -37,8 +37,8 @@
       "bncc": "EF07CO03",
       "stops": ["Organizar", "Programar", "Integrar"],
       "icons": ["list-ordered", "code-xml", "users"],
-      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.",
-      "ask": "Por que guardar os dados de cada canteiro? Que mudança veio da sua dupla e qual teste mostrou o efeito?",
+      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+      "ask": "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?",
       "rounds": [
         [
           "Fichas do solo",
@@ -66,7 +66,7 @@
       "bncc": "EF07CO06",
       "stops": ["Montar", "Recuperar", "Confirmar"],
       "icons": ["package", "rotate-ccw", "radio"],
-      "adult": "Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.",
+      "adult": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
       "ask": "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?",
       "rounds": [
         [
@@ -124,8 +124,8 @@
       "bncc": "EF07CO10",
       "stops": ["Separar", "Investigar", "Verificar"],
       "icons": ["recycle", "search", "map-pin"],
-      "adult": "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-      "ask": "Que fonte vocês usaram para confirmar um ponto real? O que ele recebe e qual impacto do descarte incorreto vocês evitam?",
+      "adult": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+      "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?",
       "rounds": [
         [
           "Cada peça no seu lugar",
@@ -153,8 +153,8 @@
       "bncc": "EF07CO11",
       "stops": ["Criar", "Documentar", "Publicar"],
       "icons": ["newspaper", "notebook-pen", "send"],
-      "adult": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
-      "ask": "Que escolha facilitou a leitura ou a escuta? Como vocês sabem que a turma recebeu o boletim?",
+      "adult": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+      "ask": "Que escolha facilitou a leitura ou a escuta? Como conferir o público antes de publicar?",
       "rounds": [
         [
           "Nossa edição",
@@ -172,7 +172,7 @@
           "O mural da turma",
           "Revise a edição, escolha o público permitido e publique no mural de teste deste aparelho. Nada será enviado pela internet.",
           "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
-          "Edição no mural local. Baixe a página para apresentar à turma com autorização. Peça uma resposta sobre o que aprenderam."
+          "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
         ]
       ]
     }
@@ -186,7 +186,7 @@
     [
       "Escolhe uma estrutura que associa cada canteiro à sua leitura.",
       "Programa um laço e uma decisão, testando o valor no limite.",
-      "Integra a proposta de outra pessoa e justifica a previsão com as medições."
+      "Integra a condição de chuva à regra de umidade e justifica a previsão com as medições."
     ],
     [
       "Usa o identificador e a posição para reconstruir um envio.",
@@ -247,7 +247,7 @@
     "creditAlt": "A fonte está certa. Compare o número de canteiros e o que aconteceu em cada um com a descrição escolhida.",
     "more": "Uma das metas passou do ponto. Aumente o intervalo no canteiro que criou gotas demais.",
     "stopAll": "Apagar tudo também afetaria outras gotas. Procure um bloco que só retire a gota ao chegar ao chão.",
-    "pair": "Troque de papel com sua dupla ou teste a outra parte você mesmo."
+    "pair": "Teste cada parte e depois confira o resultado do programa inteiro."
   },
   "articles": [
     "Em doze pulsos, a rotina criou seis gotas em A e três em B. A mesma rotina usou intervalos diferentes.",

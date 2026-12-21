@@ -70,7 +70,9 @@ export function mesaDecisao(
           if (scene.mode === 'pay') return invalid('Pague primeiro o suco.')
           if (scene.mode === 'hold')
             return invalid(
-              scene.deposit ? 'Guarde as duas fichas antes de abrir.' : 'Primeiro, passe a vez.',
+              scene.deposit
+                ? 'Guarde as duas fichas antes de abrir.'
+                : 'Primeiro, toque no relógio.',
             )
         }
         if (n) return invalid('Para desfazer, toque na seta curva.')

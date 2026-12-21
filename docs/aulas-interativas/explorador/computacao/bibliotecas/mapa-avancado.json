@@ -17,12 +17,12 @@
     {
       "numero": 2,
       "atividade": "computacao-explorador-avancado-dupla",
-      "titulo": "Dupla em ação",
+      "titulo": "Caminho e som",
       "bncc": ["EF03CO03", "EF03CO02"],
-      "rodadas": ["Duas partes, uma missão", "Junte os dois planos", "Troquem de papel"],
+      "rodadas": ["Duas partes, uma missão", "Junte os dois planos", "O sino mudou"],
       "evidencias": [
         "Separa deslocamento e toque e ordena as partes.",
-        "Testa a direção separadamente e combina com a dupla o momento do toque.",
+        "Testa a direção separadamente e programa o momento do toque.",
         "Revê a direção e usa as duas partes em outra posição."
       ]
     },
@@ -41,13 +41,13 @@
     {
       "numero": 4,
       "atividade": "computacao-explorador-avancado-busca",
-      "titulo": "Busca acompanhada",
+      "titulo": "Busca no acervo",
       "bncc": ["EF03CO07"],
       "rodadas": ["O que o tucano come?", "Outra ferramenta", "Confirme em duas fontes"],
       "evidencias": [
         "Combina palavras-chave, abre uma página e localiza o dado.",
         "Usa a navegação por assunto para obter a mesma informação.",
-        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores."
+        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
       ]
     },
     {

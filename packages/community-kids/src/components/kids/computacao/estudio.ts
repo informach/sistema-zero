@@ -11,7 +11,7 @@ Entrada · fila de passes
 Enquanto houver passes, ler o primeiro. Admitir se estiver válido e ainda não usado. Senão, recusar. Registrar a decisão e remover a ficha já tratada.
 Saída · uma decisão por passe, na mesma ordem.
 
-Teste da dupla
+Teste do contrato
 1. Válido e novo
 2. Válido e usado
 3. Vencido e novo

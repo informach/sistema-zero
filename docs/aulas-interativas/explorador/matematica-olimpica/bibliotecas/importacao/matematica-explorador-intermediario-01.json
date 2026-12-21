@@ -7387,11 +7387,11 @@
       "contentVersion": 103,
       "content": {
         "title": "A coleção em dezenas",
-        "description": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
+        "description": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
+            "observableResult": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
@@ -7447,7 +7447,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Contar e comparar. Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
+          "Habilidade de referência: Contar e comparar. Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -7485,7 +7485,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nSepare a coleção em montinhos de 10 e conte os que sobram.",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nSepare a coleção em montinhos de 10 e conte os que sobram.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7529,7 +7529,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nEscreva quantas dezenas e unidades há e o número total.",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nEscreva quantas dezenas e unidades há e o número total.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7573,7 +7573,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nCompare com outra coleção: qual tem mais, e quantos a mais?",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nCompare com outra coleção: qual tem mais, e quantos a mais?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7644,7 +7644,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nSepare a coleção em montinhos de 10 e conte os que sobram.",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nSepare a coleção em montinhos de 10 e conte os que sobram.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7688,7 +7688,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nEscreva quantas dezenas e unidades há e o número total.",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nEscreva quantas dezenas e unidades há e o número total.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7732,7 +7732,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.\n\nCompare com outra coleção: qual tem mais, e quantos a mais?",
+                    "prompt": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.\n\nCompare com outra coleção: qual tem mais, e quantos a mais?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -7793,7 +7793,7 @@
               },
               "status": "reviewed",
               "rationale": "A criança escolhe dados reais, organiza dezenas e unidades e compara a diferença entre coleções; aplica relações conhecidas em um contexto próprio, sem exigir generalização.",
-              "objective": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com a coleção de alguém da família.",
+              "objective": "Escolha uma coleção da casa com mais de 20 coisas (botões, tampinhas, lápis). Faça montinhos de 10, escreva o número e compare com outra coleção que você escolher.",
               "prerequisites": [
                 "Contar coleções pequenas e reconhecer os numerais usados; representações concretas permanecem disponíveis."
               ],

@@ -19,12 +19,12 @@ const temas = [
   [
     'chuva',
     'pc-algoritmos-sequencia',
-    'Decompor a chuva em rotinas, integrá-las em dupla e reutilizar o programa com diferentes intervalos sem misturar as cenas.',
+    'Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.',
   ],
   [
     'sensor',
     'pc-dados-organizados',
-    'Representar os canteiros por fichas, programar a rega e testar com a dupla o efeito de combinar a umidade com a chuva.',
+    'Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.',
   ],
   [
     'mensagem',
@@ -39,7 +39,7 @@ const temas = [
   [
     'destino',
     'pc-logica-decisoes',
-    'Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.',
+    'Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.',
   ],
   [
     'boletim',

@@ -76,8 +76,8 @@
       "home": "A Bia está lá dentro. Como vamos entrar?",
       "steps": ["Chame a Bia", "Monte um plano", "Arrume a ordem"],
       "goal": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
-      "adult": "Uma pessoa faz o papel de Bia e outra segue as figuras. Toquem o sino, esperem a porta abrir e entrem. Na última rodada, troquem duas peças.",
-      "see": "A criança reconhece onde a sequência parou e usa as figuras para ensinar o plano a outra pessoa?",
+      "adult": "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+      "see": "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
       "rounds": [
         [
           "visit",
@@ -110,7 +110,7 @@
       "home": "Como avisar que é hora de sair, sem falar?",
       "steps": ["Combine um gesto", "Monte uma placa", "Leia os sinais"],
       "goal": "Representar a mesma ideia com um gesto e um desenho e interpretar os sinais com uma legenda.",
-      "adult": "Combinem um gesto e uma figura para sair. Imite o gesto e peça à criança que aponte o desenho correspondente. Troquem de papel.",
+      "adult": "A criança escolhe um gesto e uma figura para sair. Pode fazer o gesto e apontar o desenho correspondente.",
       "see": "Com a legenda à vista, ela reconhece os dois sinais como maneiras de transmitir a mesma ideia?",
       "rounds": [
         [

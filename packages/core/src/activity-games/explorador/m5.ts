@@ -311,7 +311,7 @@ const algarismos = defineExplorador(
     label: 'O maior número possível',
     guide: {
       skill: 'O maior e o menor',
-      home: 'A maior carta vai nas dezenas. Joguem com cartas de 0 a 9: quem forma o maior número de dois algarismos?',
+      home: 'A maior carta vai nas dezenas. A criança pode tirar duas cartas de 0 a 9 e formar o maior número possível.',
     },
     configIssue(config) {
       if (config.cards.every((value) => value === 0))

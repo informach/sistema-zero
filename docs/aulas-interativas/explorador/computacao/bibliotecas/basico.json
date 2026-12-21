@@ -309,12 +309,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e tente localizar a casa mesmo com as cores trocadas.",
           "Se a pintura mudar de novo, qual pista fica?"
         ],
         "professionalGuidance": [
           "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
-          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+          "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e tente localizar a casa mesmo com as cores trocadas.",
           "Se a pintura mudar de novo, qual pista fica?"
         ],
         "variants": [
@@ -516,7 +516,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e teste se outra pessoa consegue localizar a casa mesmo com as cores trocadas.",
+              "rationale": "Crie dois mapas com camadas diferentes. Compare o que cada um mostra e tente localizar a casa mesmo com as cores trocadas.",
               "objective": "Construir dois mapas da rua e distinguir os enfeites da pista necessária para a entrega.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],

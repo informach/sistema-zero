@@ -872,7 +872,7 @@ function info(adult) {
             (data.auto ? 'checked' : '') +
             '> Narrar cada rodada automaticamente</label>'
           : '') +
-        '<p>As estrelas registram rodadas concluídas. Ao jogar outra vez, as estrelas conquistadas ficam no mapa. Peça uma explicação para observar o que a criança compreendeu. Em dupla, troquem as funções de programar e prever o resultado. O laboratório permite mudar as dimensões do piso.</p>' +
+        '<p>As estrelas registram rodadas concluídas. Ao jogar outra vez, as estrelas conquistadas ficam no mapa. Peça uma explicação para observar o que a criança compreendeu. A criança pode prever o resultado antes de programar. O laboratório permite mudar as dimensões do piso.</p>' +
         tool('bncc', 'Conferir habilidades e evidências da BNCC', 'book-open') +
         games
           .map(
@@ -1150,7 +1150,7 @@ function showLab() {
       : 'Quantas peças vão caber?'
   modal.innerHTML =
     btn('close', 'Voltar', icon('x'), 'close') +
-    '<small>Feira em Cena · Criação livre</small><h2>Laboratório de pisos</h2><p>Escolha o tamanho, faça uma previsão e teste uma fileira de cada vez. Em dupla, troquem de papel.</p><div class="workshop">' +
+    '<small>Feira em Cena · Criação livre</small><h2>Laboratório de pisos</h2><p>Escolha o tamanho, faça uma previsão e teste uma fileira de cada vez. Mude uma medida e compare.</p><div class="workshop">' +
     mosaic(x.rows, x.cols, x.phase, x.pattern, true) +
     '<div>' +
     stepper('rows', 'Fileiras', x.rows, true) +

@@ -40,8 +40,8 @@
       "bncc": "EF69CO02 · EF69CO03",
       "stops": ["Montar", "Repetir", "Validar"],
       "icons": ["blocks", "repeat-2", "clipboard-check"],
-      "adult": "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
-      "ask": "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?",
+      "adult": "Leia o contrato antes de executar. Observe se o estudante testa um ingresso vencido e uma fila vazia.",
+      "ask": "Como escrever sua regra para prever o resultado sem ver os blocos?",
       "rounds": [
         [
           "Do ingresso à decisão",
@@ -61,7 +61,7 @@
           "Exceção no contrato",
           "Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
           "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
-          "Descrição e programa coincidiram nos três testes. Compartilhe a regra com uma dupla.",
+          "Descrição e programa coincidiram nos três testes. Qual caso mais exigiu atenção?",
           "Compare o contrato e o programa nos casos em que só uma condição é verdadeira."
         ]
       ]
@@ -232,7 +232,7 @@
       "bncc": "EF08CO09 · EF08CO10",
       "stops": ["Comparar", "Negociar", "Rever"],
       "icons": ["file-search", "users", "user-check"],
-      "adult": "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+      "adult": "Os termos são fictícios. Compare as necessidades de edição e revisão. Observe se o estudante prevê uma objeção e testa a regra com uma nova função.",
       "ask": "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?",
       "rounds": [
         [
@@ -296,7 +296,7 @@
       "bncc": "EF09CO09 · EF08CO07",
       "stops": ["Criar", "Creditar", "Compartilhar"],
       "icons": ["paintbrush", "stamp", "send"],
-      "adult": "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+      "adult": "Crie um cartaz com autorização e crédito. O mural é simulado. Para uma extensão opcional de circulação real, use uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
       "ask": "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?",
       "rounds": [
         [
@@ -317,7 +317,7 @@
           "Uma notícia corre",
           "Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
           "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
-          "Cartaz no mural simulado da turma. Para circular de verdade, combinem a publicação com o educador.",
+          "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador.",
           "Confira a agenda e o público. Um repasse sem fonte não substitui a confirmação da escola."
         ]
       ]

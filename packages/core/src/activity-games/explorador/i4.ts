@@ -430,7 +430,7 @@ const cofre = defineExplorador(
     label: 'O cofre das pistas',
     guide: {
       skill: 'Pistas com soma, diferença e “todo”',
-      home: 'Joguem “regra da caixa”: invente uma regra e a criança diz o que pode e o que não pode entrar.',
+      home: 'A criança inventa uma regra para a caixa e separa o que pode entrar do que deve ficar de fora.',
     },
     configIssue(config) {
       const issue = cardIssue(config.stage, config.card)

@@ -28,9 +28,9 @@
       ]
     },
     {
-      "title": "Dupla em ação",
+      "title": "Caminho e som",
       "bncc": "EF03CO03 · EF03CO02",
-      "adult": "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+      "adult": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
       "rounds": [
         [
           "Duas partes, uma missão",
@@ -40,15 +40,15 @@
         ],
         [
           "Junte os dois planos",
-          "Quem cuida do caminho escolhe uma seta. Teste o caminho e passe a vez.",
-          "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
+          "Escolha uma seta e teste o caminho. Depois, programe o toque.",
+          "Siga na direção do sino. Faça o som só na chegada.",
           "A seta levou o robô ao sino. O som veio só no final!"
         ],
         [
-          "Troquem de papel",
-          "O sino mudou de lado. Ajustem o caminho e combinem um único toque na chegada.",
-          "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
-          "Vocês adaptaram as partes e o plano inteiro funcionou!"
+          "O sino mudou",
+          "O sino mudou de lado. Ajuste o caminho e programe um único toque na chegada.",
+          "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+          "Você ajustou as partes e o plano inteiro funcionou!"
         ]
       ]
     },
@@ -78,13 +78,13 @@
       ]
     },
     {
-      "title": "Busca acompanhada",
+      "title": "Busca no acervo",
       "bncc": "EF03CO07",
-      "adult": "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
+      "adult": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
       "rounds": [
         [
           "O que o tucano come?",
-          "Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+          "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
           "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
           "Você encontrou a informação na página do tucano!"
         ],
@@ -155,9 +155,9 @@
   ],
   "missions": [
     ["Parada perfeita!", "Se o sino estiver um passo mais perto, o que muda?"],
-    ["A dupla conseguiu!", "Como saber se o erro está no caminho ou no som?"],
+    ["Você conseguiu!", "Como saber se o erro está no caminho ou no som?"],
     ["Uma história, três arquivos!", "Como guardar o jeito de falar do tucano?"],
-    ["Você pesquisou!", "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"],
+    ["Você pesquisou!", "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"],
     ["Foto protegida!", "O que pode acontecer se alguém repassar uma foto sem perguntar?"],
     ["O parque se iluminou!", "Que outra coisa poderia marcar o fim do caminho?"]
   ],
@@ -225,7 +225,7 @@
     "forwardHint": "Olhe o que ficou coberto na foto. O que ainda dá para ver?",
     "forwardOops": "A placa ficou coberta. Procure o que ainda aparece na foto.",
     "route": "Veja se o robô consegue chegar ao sino sem tocar.",
-    "readyPair": "Agora testem o caminho e o som juntos.",
+    "readyPair": "Agora teste o caminho e o som juntos.",
     "readyShow": "Teste o plano e veja onde as luzes acendem.",
     "readyFiles": "Você guardou as três versões. Agora confira!",
     "change": "Troque “encontrou” por outra palavra e veja como a frase fica.",
@@ -248,7 +248,7 @@
     "other": "A trilha acabou desse lado. Troque a seta para andar pelo caminho.",
     "too": "Ouviu os toques pelo caminho? O sino deve tocar só quando o robô chegar.",
     "second": "Agora escolha a outra parte da missão.",
-    "turn": "Caminho certo! Passe a vez. Quando o sino deve tocar?",
+    "turn": "Caminho certo! Quando o sino deve tocar?",
     "pair": "Teste o caminho. Quando o robô chegar, é a vez de escolher o som.",
     "wrongFile": "Esse arquivo não guarda a voz do tucano. Experimente outro formato.",
     "save": "Agora guarde os três formatos. Você pode abrir cada um para conferir.",
@@ -275,7 +275,7 @@
     "listen": "O arquivo de som guarda a voz.",
     "little": "O robô já está no sino. Será que precisa andar?",
     "noResult": "Tente outra busca.",
-    "team": "Trabalhem em dupla ou faça as duas partes.",
+    "team": "Você controla o caminho e o toque.",
     "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
     "changedGame": "O jogo mudou. Vamos refazer esta rodada?",
     "saving": "Guardando sua estrela…"
@@ -315,7 +315,7 @@
     ],
     [
       "Separa deslocamento e toque e ordena as partes.",
-      "Testa a direção separadamente e combina com a dupla o momento do toque.",
+      "Testa a direção separadamente e programa o momento do toque.",
       "Revê a direção e usa as duas partes em outra posição."
     ],
     [
@@ -326,7 +326,7 @@
     [
       "Combina palavras-chave, abre uma página e localiza o dado.",
       "Usa a navegação por assunto para obter a mesma informação.",
-      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores."
+      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
     ],
     [
       "Compara quem pode ver o álbum e limita o público.",

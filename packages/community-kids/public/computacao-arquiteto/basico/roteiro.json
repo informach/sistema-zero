@@ -153,7 +153,7 @@
       "bncc": "EF69CO11",
       "stops": ["Analisar", "Redigir", "Negociar"],
       "icons": ["align-left", "pencil", "users"],
-      "adult": "Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.",
+      "adult": "A conversa é simulada. Observe se o estudante retoma o argumento apresentado, propõe uma mudança e responde à objeção. Um debate real mediado é opcional e deve ser observado à parte.",
       "ask": "Qual parte da sua proposta mudou depois de ouvir a objeção? Que critério orientou a mudança?",
       "rounds": [
         [
@@ -172,7 +172,7 @@
           "Uma objeção da equipe",
           "O ônibus mudou de horário. Refaça a proposta sem perder a oficina de som nem atrasar o embarque.",
           "Se a oficina acabar às quatro, ainda sobram quinze minutos para embarcar? Teste a opção antes do som.",
-          "Luz das treze às catorze, depois som até as quinze. Sobra uma hora para embarcar. Compare a solução com a de uma dupla."
+          "Luz das treze às catorze, depois som até as quinze. Sobra uma hora para embarcar. Que outro horário funcionaria?"
         ]
       ]
     }

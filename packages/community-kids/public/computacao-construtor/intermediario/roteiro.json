@@ -5,7 +5,7 @@
     {
       "title": "A esteira da oficina",
       "bncc": "EF05CO03 · EF05CO04",
-      "adult": "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
+      "adult": "A regra serve para toda a fila? Na terceira rodada, peça à criança que imagine outra ordem das caixas e preveja as saídas.",
       "rounds": [
         [
           "Quem pode seguir?",
@@ -23,7 +23,7 @@
           "Uma fila surpresa",
           "Toque na única caixa que deve passar. Programe o sensor para aceitar só caixas leves e fechadas.",
           "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições.",
-          "A previsão bateu! Só a caixa A passou. Teste outra ordem com um colega."
+          "A previsão bateu! Só a caixa A passou. Imagine outra ordem e preveja a saída."
         ]
       ]
     },
@@ -96,7 +96,7 @@
         ],
         [
           "Do outro lado",
-          "Você recebeu os sinais. Toque no papel para reconstruir o desenho. Convide um colega para conferir.",
+          "Você recebeu os sinais. Toque no papel para reconstruir o desenho. Confira com o código.",
           "Pinte apenas os lugares com um. Compare o centro com a versão antiga.",
           "Os mesmos sinais e a mesma legenda reconstruíram o desenho que foi enviado."
         ]
@@ -155,7 +155,7 @@
     {
       "title": "Créditos do mural",
       "bncc": "EF05CO09",
-      "adult": "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. Peça que confiram uma licença real com um adulto.",
+      "adult": "As obras, os autores e as permissões são fictícios. O projeto exige adaptar a imagem e reproduzir o som na feira. A consulta a uma licença real é opcional e requer um adulto.",
       "rounds": [
         [
           "Uma imagem para recortar",
@@ -286,7 +286,7 @@
     [
       "Codifica e guarda o desenho.",
       "Edita um bit e envia uma cópia.",
-      "Decodifica a versão recebida. No desafio em dupla, cria um desenho e testa a transmissão com outra pessoa."
+      "Decodifica a versão recebida. No desafio opcional, cria um desenho e o reconstrói pelo código."
     ],
     [
       "Decodifica uma imagem binária.",
@@ -320,10 +320,10 @@
     ]
   ],
   "asks": [
-    "Troque a ordem das caixas com um colega. A mesma regra ainda funciona? Por quê?",
+    "Imagine as caixas em outra ordem. A mesma regra ainda funciona? Por quê?",
     "Qual ficha passa com OU e para com E? O que muda se estiver vencida?",
     "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?",
-    "Se o colega trocar o significado de 0 e 1, o que aparece?",
+    "Se você trocar o significado de 0 e 1, o que aparece?",
     "O que acontece com o desenho quando muda só um canal de um pixel?",
     "Se a equipe quiser usar os votos para outra pesquisa, o que deve fazer antes?",
     "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?",
@@ -344,10 +344,10 @@
     "ident": "Um nome revela quem votou. Para somar votos, basta saber a oficina escolhida.",
     "opt": "A turma pode participar sem obrigação. Reveja como fazer o convite.",
     "position": "A linha vem primeiro. Siga a linha marcada até a coluna indicada.",
-    "pairMake": "Pinte um desenho de nove quadrados. Depois esconda a imagem e passe o aparelho para outra pessoa.",
+    "pairMake": "Pinte os nove quadrados como quiser. Esconda o desenho e use o código para refazer a imagem.",
     "pairRead": "Reconstrua o desenho usando os sinais. Um pinta o quadrado. Zero deixa em branco.",
     "pairAgain": "Confira os quadrados marcados. Compare cada um deles com o sinal na mesma posição.",
-    "pairWin": "As duas imagens ficaram iguais. Vocês usaram a mesma regra para enviar e receber o desenho.",
+    "pairWin": "As duas imagens ficaram iguais. Você usou a mesma regra para enviar e receber o desenho.",
     "intro": "Escolha uma atividade para preparar a feira.",
     "end": "Você ganhou as trinta estrelas da oficina!",
     "resume": "Continue a oficina de onde parou.",

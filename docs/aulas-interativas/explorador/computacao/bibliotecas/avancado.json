@@ -250,7 +250,7 @@
       "key": "computacao-explorador-avancado-dupla",
       "contentVersion": 1,
       "content": {
-        "title": "Dupla em ação",
+        "title": "Caminho e som",
         "description": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
         "objectives": [
           {
@@ -270,7 +270,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Testa a direção separadamente e combina com a dupla o momento do toque.",
+            "statement": "Testa a direção separadamente e programa o momento do toque.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -305,12 +305,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
         "professionalGuidance": [
           "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
-          "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+          "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
         "variants": [
@@ -375,7 +375,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O sino está à direita. Como chegar e tocar só uma vez?",
-                    "hints": ["Siga na direção do sino. A dupla deve fazer o som só na chegada."],
+                    "hints": ["Siga na direção do sino. Faça o som só na chegada."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -400,9 +400,9 @@
                     "solution": {
                       "answerId": "right-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
-                        "right-each": "Siga na direção do sino. A dupla deve fazer o som só na chegada.",
-                        "left-last": "Siga na direção do sino. A dupla deve fazer o som só na chegada."
+                        "left-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "right-each": "Siga na direção do sino. Faça o som só na chegada.",
+                        "left-last": "Siga na direção do sino. Faça o som só na chegada."
                       },
                       "explanation": "A seta levou o robô ao sino. O som veio só no final!"
                     }
@@ -413,7 +413,7 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Troquem de papel",
+                "title": "O sino mudou",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -421,7 +421,7 @@
                     "version": 1,
                     "prompt": "O sino passou para a esquerda. Como chegar e tocar só uma vez?",
                     "hints": [
-                      "Olhem a direção da seta. Depois confiram em que momento o toque acontece."
+                      "Olhe a direção da seta. Depois confira em que momento o toque acontece."
                     ],
                     "kind": "choice",
                     "config": {
@@ -447,11 +447,11 @@
                     "solution": {
                       "answerId": "left-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
-                        "right-last": "Olhem a direção da seta. Depois confiram em que momento o toque acontece.",
-                        "right-each": "Olhem a direção da seta. Depois confiram em que momento o toque acontece."
+                        "left-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-last": "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
+                        "right-each": "Olhe a direção da seta. Depois confira em que momento o toque acontece."
                       },
-                      "explanation": "Vocês adaptaram as partes e o plano inteiro funcionou!"
+                      "explanation": "Você ajustou as partes e o plano inteiro funcionou!"
                     }
                   }
                 },
@@ -482,7 +482,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Uma pessoa cuida do caminho e outra do toque. Troquem de papel na última rodada. A criança também pode testar as duas partes sozinha.",
+              "rationale": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
               "objective": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
@@ -759,12 +759,12 @@
       "key": "computacao-explorador-avancado-busca",
       "contentVersion": 1,
       "content": {
-        "title": "Busca acompanhada",
-        "description": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+        "title": "Busca no acervo",
+        "description": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+            "observableResult": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -787,7 +787,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores.",
+            "statement": "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -803,18 +803,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+        "startingInstructions": "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-          "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "professionalGuidance": [
-          "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
-          "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-          "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"
+          "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "variants": [
           {
@@ -844,7 +844,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que o tucano come? Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+                    "prompt": "O que o tucano come? Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
                     "hints": [
                       "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
                     ],
@@ -986,8 +986,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-              "objective": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+              "rationale": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+              "objective": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

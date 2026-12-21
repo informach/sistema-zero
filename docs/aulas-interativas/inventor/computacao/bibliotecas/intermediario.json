@@ -1233,11 +1233,11 @@
       "contentVersion": 1,
       "content": {
         "title": "A conversa saiu do rumo",
-        "description": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar em grupo como buscar ajuda sem ampliar a exposição.",
+        "description": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar em grupo como buscar ajuda sem ampliar a exposição.",
+            "observableResult": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1281,12 +1281,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+          "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
           "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?"
         ],
         "professionalGuidance": [
-          "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar em grupo como buscar ajuda sem ampliar a exposição.",
-          "Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+          "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
+          "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
           "Como apoiar uma pessoa e procurar ajuda sem fazer a situação circular ainda mais?"
         ],
         "variants": [
@@ -1423,7 +1423,7 @@
                         "spread": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
                         "reason": "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição."
                       },
-                      "explanation": "Vocês combinaram apoio em particular e ajuda pelo canal oficial. Agora debatam com um adulto o que muda quando a publicação continua circulando."
+                      "explanation": "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
                     }
                   }
                 },
@@ -1454,8 +1454,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
-              "objective": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar em grupo como buscar ajuda sem ampliar a exposição.",
+              "rationale": "Leia o caso fictício. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.",
+              "objective": "Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],

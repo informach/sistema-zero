@@ -17,11 +17,11 @@
       "contentVersion": 1,
       "content": {
         "title": "A chuva muda de fase",
-        "description": "Decompor a chuva em rotinas, integrá-las em dupla e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+        "description": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Decompor a chuva em rotinas, integrá-las em dupla e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+            "observableResult": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -77,13 +77,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.",
-          "Que parte da outra pessoa você reutilizou? Como mudaria o ritmo sem copiar o programa?"
+          "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+          "Que rotina você reutilizou? Como mudaria o ritmo sem copiar o programa?"
         ],
         "professionalGuidance": [
-          "Decompor a chuva em rotinas, integrá-las em dupla e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
-          "Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.",
-          "Que parte da outra pessoa você reutilizou? Como mudaria o ritmo sem copiar o programa?"
+          "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+          "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+          "Que rotina você reutilizou? Como mudaria o ritmo sem copiar o programa?"
         ],
         "variants": [
           {
@@ -245,8 +245,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.",
-              "objective": "Decompor a chuva em rotinas, integrá-las em dupla e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
+              "rationale": "O estudante programa a criação, a queda e a retirada das gotas, testa cada rotina e integra os blocos. Como extensão opcional, duas pessoas podem criar partes diferentes e revisar a integração. Só essa troca permite observar a colaboração real.",
+              "objective": "Decompor a chuva em rotinas, integrá-las e reutilizar o programa com diferentes intervalos sem misturar as cenas.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],
@@ -264,11 +264,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O sensor da horta",
-        "description": "Representar os canteiros por fichas, programar a rega e testar com a dupla o efeito de combinar a umidade com a chuva.",
+        "description": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Representar os canteiros por fichas, programar a rega e testar com a dupla o efeito de combinar a umidade com a chuva.",
+            "observableResult": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -291,7 +291,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Integra a proposta de outra pessoa e justifica a previsão com as medições.",
+            "statement": "Integra a condição de chuva à regra de umidade e justifica a previsão com as medições.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -312,13 +312,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.",
-          "Por que guardar os dados de cada canteiro? Que mudança veio da sua dupla e qual teste mostrou o efeito?"
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "professionalGuidance": [
-          "Representar os canteiros por fichas, programar a rega e testar com a dupla o efeito de combinar a umidade com a chuva.",
-          "Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.",
-          "Por que guardar os dados de cada canteiro? Que mudança veio da sua dupla e qual teste mostrou o efeito?"
+          "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "variants": [
           {
@@ -485,8 +485,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.",
-              "objective": "Representar os canteiros por fichas, programar a rega e testar com a dupla o efeito de combinar a umidade com a chuva.",
+              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+              "objective": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],
@@ -552,12 +552,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.",
+          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "professionalGuidance": [
           "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
-          "Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.",
+          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "variants": [
@@ -725,7 +725,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.",
+              "rationale": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
               "objective": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -984,11 +984,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Destino das peças",
-        "description": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+        "description": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+            "observableResult": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1032,13 +1032,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Que fonte vocês usaram para confirmar um ponto real? O que ele recebe e qual impacto do descarte incorreto vocês evitam?"
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
         ],
         "professionalGuidance": [
-          "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
-          "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Que fonte vocês usaram para confirmar um ponto real? O que ele recebe e qual impacto do descarte incorreto vocês evitam?"
+          "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
+          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
         ],
         "variants": [
           {
@@ -1200,8 +1200,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-              "objective": "Distinguir reúso e coleta, comparar pontos de entrega e verificar com um adulto o destino real e os riscos ambientais.",
+              "rationale": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+              "objective": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],
@@ -1267,13 +1267,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
-          "Que escolha facilitou a leitura ou a escuta? Como vocês sabem que a turma recebeu o boletim?"
+          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+          "Que escolha facilitou a leitura ou a escuta? Como conferir o público antes de publicar?"
         ],
         "professionalGuidance": [
           "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
-          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
-          "Que escolha facilitou a leitura ou a escuta? Como vocês sabem que a turma recebeu o boletim?"
+          "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+          "Que escolha facilitou a leitura ou a escuta? Como conferir o público antes de publicar?"
         ],
         "variants": [
           {
@@ -1409,7 +1409,7 @@
                         "open": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
                         "skip": "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho."
                       },
-                      "explanation": "Edição no mural local. Baixe a página para apresentar à turma com autorização. Peça uma resposta sobre o que aprenderam."
+                      "explanation": "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
                     }
                   }
                 },
@@ -1440,7 +1440,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
+              "rationale": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
               "objective": "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."

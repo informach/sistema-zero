@@ -934,7 +934,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>A rede e as conversas são simuladas. Nenhuma mensagem é enviada. Para observar colaboração, proponha uma revisão em dupla com mediação.</p><p>' +
+      '<p>A rede e as conversas são simuladas. Nenhuma mensagem é enviada. A revisão é individual. Uma troca real com mediação é opcional.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
