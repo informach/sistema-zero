@@ -11,6 +11,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   const pastas: Record<Nivel, string> = {
+    'visionario-basico': '/computacao-visionario/basico/',
     'arquiteto-avancado': '/computacao-arquiteto/avancado/',
     'arquiteto-intermediario': '/computacao-arquiteto/intermediario/',
     'arquiteto-basico': '/computacao-arquiteto/basico/',

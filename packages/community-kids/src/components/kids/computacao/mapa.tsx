@@ -10,6 +10,7 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'visionario-basico': 'Visionário · Básico',
   'arquiteto-avancado': 'Arquiteto · Avançado',
   'arquiteto-intermediario': 'Arquiteto · Intermediário',
   'arquiteto-basico': 'Arquiteto · Básico',
@@ -27,6 +28,7 @@ const nomes: Record<Nivel, string> = {
   'construtor-intermediario': 'Construtor · Intermediário',
 }
 const arquivos: Partial<Record<Nivel, string>> = {
+  'visionario-basico': 'Festival-em-Dados',
   'arquiteto-avancado': 'Mostra-em-Movimento',
   'arquiteto-intermediario': 'Estudio-em-Rede',
   'arquiteto-basico': 'Festival-em-Codigo',
@@ -76,6 +78,7 @@ export function MapaComputacao({
     const channel = new MessageChannel()
     const rali = nivel === 'inventor-basico'
     const orbita = nivel === 'inventor-intermediario'
+    const festivalEmDados = nivel === 'visionario-basico'
     const arquiteto = nivel.startsWith('arquiteto-')
     const horta = nivel === 'inventor-avancado'
     const inventor = rali || orbita || horta
@@ -147,9 +150,10 @@ export function MapaComputacao({
           arquivo &&
           (data.type === 'observacoes' ||
             (mostra && data.type === 'proposta') ||
-            ((inventor || arquiteto) && data.type === 'diario')) &&
+            ((inventor || arquiteto || festivalEmDados) && data.type === 'diario')) &&
           typeof data.text === 'string' &&
-          data.text.length <= (data.type === 'diario' ? (mostra ? 160000 : 85000) : 12000)
+          data.text.length <=
+            (data.type === 'diario' ? (mostra || festivalEmDados ? 160000 : 85000) : 12000)
         ) {
           const link = document.createElement('a')
           const url = URL.createObjectURL(
@@ -210,7 +214,7 @@ export function MapaComputacao({
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
         }
-        if ((feira || rali) && data.type === 'manual') {
+        if ((feira || rali || festivalEmDados) && data.type === 'manual') {
           // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
           if (
             !(data.png instanceof Blob) ||
@@ -221,17 +225,19 @@ export function MapaComputacao({
           const link = document.createElement('a')
           const url = URL.createObjectURL(data.png)
           link.href = url
-          link.download = rali
-            ? 'Rali-Lunar-Chegada.png'
-            : nivel === 'construtor-avancado'
-              ? data.game === 0
-                ? 'Meu-piso.png'
-                : data.game === 6
-                  ? 'Tirinha-de-Joana.png'
-                  : 'Guia-do-visitante.png'
-              : nivel === 'construtor-intermediario'
-                ? 'Creditos-do-mural.png'
-                : 'Manual-da-feira.png'
+          link.download = festivalEmDados
+            ? 'Fila-do-festival.png'
+            : rali
+              ? 'Rali-Lunar-Chegada.png'
+              : nivel === 'construtor-avancado'
+                ? data.game === 0
+                  ? 'Meu-piso.png'
+                  : data.game === 6
+                    ? 'Tirinha-de-Joana.png'
+                    : 'Guia-do-visitante.png'
+                : nivel === 'construtor-intermediario'
+                  ? 'Creditos-do-mural.png'
+                  : 'Manual-da-feira.png'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -254,7 +260,8 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (arquiteto ||
+          (festivalEmDados ||
+            arquiteto ||
             inventor ||
             feira ||
             nivel === 'explorador-intermediario' ||
@@ -355,27 +362,29 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'arquiteto-avancado'
-            ? 'Não deu para abrir a Mostra em Movimento agora.'
-            : nivel === 'arquiteto-intermediario'
-              ? 'Não deu para abrir o Estúdio em Rede agora.'
-              : nivel === 'arquiteto-basico'
-                ? 'Não deu para abrir o Festival em Código agora.'
-                : nivel === 'inventor-avancado'
-                  ? 'Não deu para abrir a Horta em Rede agora.'
-                  : nivel === 'inventor-intermediario'
-                    ? 'Não deu para abrir a Missão Órbita agora.'
-                    : nivel === 'inventor-basico'
-                      ? 'Não deu para abrir o Rali Lunar agora.'
-                      : nivel?.startsWith('construtor-')
-                        ? 'Não deu para abrir a feira agora.'
-                        : nivel === 'explorador-avancado'
-                          ? 'Não deu para abrir o parque agora.'
-                          : nivel === 'explorador-intermediario'
-                            ? 'Não deu para abrir a estação agora.'
-                            : nivel === 'explorador-basico'
-                              ? 'Não deu para abrir a vila agora.'
-                              : 'Não deu para abrir as ilhas agora.'
+          nivel === 'visionario-basico'
+            ? 'Não deu para abrir o Festival em Dados agora.'
+            : nivel === 'arquiteto-avancado'
+              ? 'Não deu para abrir a Mostra em Movimento agora.'
+              : nivel === 'arquiteto-intermediario'
+                ? 'Não deu para abrir o Estúdio em Rede agora.'
+                : nivel === 'arquiteto-basico'
+                  ? 'Não deu para abrir o Festival em Código agora.'
+                  : nivel === 'inventor-avancado'
+                    ? 'Não deu para abrir a Horta em Rede agora.'
+                    : nivel === 'inventor-intermediario'
+                      ? 'Não deu para abrir a Missão Órbita agora.'
+                      : nivel === 'inventor-basico'
+                        ? 'Não deu para abrir o Rali Lunar agora.'
+                        : nivel?.startsWith('construtor-')
+                          ? 'Não deu para abrir a feira agora.'
+                          : nivel === 'explorador-avancado'
+                            ? 'Não deu para abrir o parque agora.'
+                            : nivel === 'explorador-intermediario'
+                              ? 'Não deu para abrir a estação agora.'
+                              : nivel === 'explorador-basico'
+                                ? 'Não deu para abrir a vila agora.'
+                                : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -387,7 +396,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'visionario-basico' || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }
