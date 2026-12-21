@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import avancado from '../../../../../packages/community-kids/public/computacao-realizador/avancado/roteiro.json'
 import basico from '../../../../../packages/community-kids/public/computacao-realizador/basico/roteiro.json'
@@ -186,7 +186,16 @@ for (const [nivel, lib] of Object.entries(levels)) {
     if (issues.length) throw Error(JSON.stringify(issues))
   }
   function save(name: string, value: unknown) {
-    writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
+    const path = join(import.meta.dir, name + '.json')
+    const biome = join(import.meta.dir, '../../../../../node_modules/@biomejs/biome/bin/biome')
+    const result = Bun.spawnSync([process.execPath, biome, 'format', '--stdin-file-path', path], {
+      stdin: new TextEncoder().encode(JSON.stringify(value)),
+    })
+    if (result.exitCode !== 0) throw Error(new TextDecoder().decode(result.stderr))
+    const formatted = new TextDecoder().decode(result.stdout)
+    if (process.argv.includes('--check')) {
+      if (readFileSync(path, 'utf8') !== formatted) throw Error('Manifesto desatualizado: ' + name)
+    } else writeFileSync(path, formatted)
   }
 
   save(nivel, manifest)

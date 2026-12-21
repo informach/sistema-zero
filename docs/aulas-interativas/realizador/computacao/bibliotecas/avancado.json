@@ -22,11 +22,7 @@
           {
             "key": "jogar",
             "observableResult": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -55,10 +51,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -91,15 +84,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -107,12 +94,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -133,30 +116,18 @@
                           "id": "s0",
                           "label": "Executar as funções geradas em uma venda de teste"
                         },
-                        {
-                          "id": "s1",
-                          "label": "Definir a função com uma taxa substituível"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Gerar uma função por taxa selecionada"
-                        }
+                        { "id": "s1", "label": "Definir a função com uma taxa substituível" },
+                        { "id": "s2", "label": "Gerar uma função por taxa selecionada" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Definir a função com uma taxa substituível → Gerar uma função por taxa selecionada → Executar as funções geradas em uma venda de teste"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -174,9 +145,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Taxa em porcentagem",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 13,
@@ -186,9 +155,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -206,18 +173,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "A média dos preços do dia"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "O total da última venda com desconto"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Uma função reutilizável com a taxa escolhida"
-                        }
+                        { "id": "c0", "label": "A média dos preços do dia" },
+                        { "id": "c1", "label": "O total da última venda com desconto" },
+                        { "id": "c2", "label": "Uma função reutilizável com a taxa escolhida" }
                       ]
                     },
                     "solution": {
@@ -230,19 +188,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": [],
@@ -251,19 +204,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
               "objective": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -282,11 +230,7 @@
           {
             "key": "jogar",
             "observableResult": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -315,10 +259,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -351,15 +292,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -367,12 +302,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -383,40 +314,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Atingir o limite do teste não revela o futuro da execução."
-                    ],
+                    "hints": ["Atingir o limite do teste não revela o futuro da execução."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Executar até encontrar ou atingir o limite"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Separar os inconclusivos para revisão humana"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Definir o limite de operações"
-                        }
+                        { "id": "s0", "label": "Executar até encontrar ou atingir o limite" },
+                        { "id": "s1", "label": "Separar os inconclusivos para revisão humana" },
+                        { "id": "s2", "label": "Definir o limite de operações" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s0",
-                        "s1"
-                      ],
+                      "order": ["s2", "s0", "s1"],
                       "explanation": "Definir o limite de operações → Executar até encontrar ou atingir o limite → Separar os inconclusivos para revisão humana"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -432,12 +346,7 @@
                       "Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Passos executados",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Passos executados", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 13,
                       "tolerance": 0,
@@ -446,9 +355,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -466,18 +373,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Nesta entrada ainda não houve resposta no prazo"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Nenhum programa desse tipo termina"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "O documento certamente não existe"
-                        }
+                        { "id": "c0", "label": "Nesta entrada ainda não houve resposta no prazo" },
+                        { "id": "c1", "label": "Nenhum programa desse tipo termina" },
+                        { "id": "c2", "label": "O documento certamente não existe" }
                       ]
                     },
                     "solution": {
@@ -490,19 +388,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": [],
@@ -511,19 +404,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
               "objective": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -542,11 +430,7 @@
           {
             "key": "jogar",
             "observableResult": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -575,10 +459,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -611,15 +492,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -627,12 +502,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -649,34 +520,19 @@
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Enviar ao motor a ordem de parar ou seguir"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Comparar com a margem de frenagem"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Ler a distância do sensor"
-                        }
+                        { "id": "s0", "label": "Enviar ao motor a ordem de parar ou seguir" },
+                        { "id": "s1", "label": "Comparar com a margem de frenagem" },
+                        { "id": "s2", "label": "Ler a distância do sensor" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s1",
-                        "s0"
-                      ],
+                      "order": ["s2", "s1", "s0"],
                       "explanation": "Ler a distância do sensor → Comparar com a margem de frenagem → Enviar ao motor a ordem de parar ou seguir"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -694,9 +550,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Distância de acionamento em m",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
@@ -706,9 +560,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -726,18 +578,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Reduzir a distância de acionamento para 3 m"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Acionar a partir de 7 m e testar com carga"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Acionar a partir de 5 m como antes"
-                        }
+                        { "id": "c0", "label": "Reduzir a distância de acionamento para 3 m" },
+                        { "id": "c1", "label": "Acionar a partir de 7 m e testar com carga" },
+                        { "id": "c2", "label": "Acionar a partir de 5 m como antes" }
                       ]
                     },
                     "solution": {
@@ -750,19 +593,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": [],
@@ -771,19 +609,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
               "objective": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -802,11 +635,7 @@
           {
             "key": "jogar",
             "observableResult": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -835,10 +664,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -877,15 +703,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -893,12 +713,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -909,40 +725,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Uma cópia que nunca foi restaurada ainda não foi testada."
-                    ],
+                    "hints": ["Uma cópia que nunca foi restaurada ainda não foi testada."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Simular a perda da unidade principal"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Criar uma cópia com acesso restrito"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Restaurar e conferir a última alteração"
-                        }
+                        { "id": "s0", "label": "Simular a perda da unidade principal" },
+                        { "id": "s1", "label": "Criar uma cópia com acesso restrito" },
+                        { "id": "s2", "label": "Restaurar e conferir a última alteração" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s0",
-                        "s2"
-                      ],
+                      "order": ["s1", "s0", "s2"],
                       "explanation": "Criar uma cópia com acesso restrito → Simular a perda da unidade principal → Restaurar e conferir a última alteração"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -960,9 +759,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Intervalo entre cópias em min",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
@@ -972,9 +769,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -992,18 +787,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Três minutos"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Dois minutos"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Cinco minutos"
-                        }
+                        { "id": "c0", "label": "Três minutos" },
+                        { "id": "c1", "label": "Dois minutos" },
+                        { "id": "c2", "label": "Cinco minutos" }
                       ]
                     },
                     "solution": {
@@ -1016,19 +802,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-codigos-maquinas",
           "secondaryAreas": [],
@@ -1037,19 +818,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
               "objective": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1068,11 +844,7 @@
           {
             "key": "jogar",
             "observableResult": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1101,10 +873,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1143,15 +912,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1159,12 +922,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1181,34 +940,19 @@
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Separar os pedidos por grupo"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Comparar taxas e investigar a diferença"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Dividir erros pelo total de cada grupo"
-                        }
+                        { "id": "s0", "label": "Separar os pedidos por grupo" },
+                        { "id": "s1", "label": "Comparar taxas e investigar a diferença" },
+                        { "id": "s2", "label": "Dividir erros pelo total de cada grupo" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s0",
-                        "s2",
-                        "s1"
-                      ],
+                      "order": ["s0", "s2", "s1"],
                       "explanation": "Separar os pedidos por grupo → Dividir erros pelo total de cada grupo → Comparar taxas e investigar a diferença"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1224,12 +968,7 @@
                       "Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Erros no grupo B",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Erros no grupo B", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 2,
                       "tolerance": 0,
@@ -1238,9 +977,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1258,14 +995,8 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Apenas a cor do gráfico do grupo A"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Nada, as taxas provam que o sistema é justo"
-                        },
+                        { "id": "c0", "label": "Apenas a cor do gráfico do grupo A" },
+                        { "id": "c1", "label": "Nada, as taxas provam que o sistema é justo" },
                         {
                           "id": "c2",
                           "label": "Tipos de erro, tamanho da amostra e impacto nas pessoas"
@@ -1282,19 +1013,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
@@ -1303,19 +1029,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
               "objective": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1334,11 +1055,7 @@
           {
             "key": "jogar",
             "observableResult": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1367,10 +1084,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1415,15 +1129,9 @@
             "key": "jogar",
             "title": "Explorar · Oficina de automação",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1431,12 +1139,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1447,40 +1151,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Uma etapa só pode começar quando recebe o material de que depende."
-                    ],
+                    "hints": ["Uma etapa só pode começar quando recebe o material de que depende."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Revisar a peça com a equipe antes da publicação"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Definir entregas e responsáveis no quadro comum"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Combinar dependências entre roteiro e gravação"
-                        }
+                        { "id": "s0", "label": "Revisar a peça com a equipe antes da publicação" },
+                        { "id": "s1", "label": "Definir entregas e responsáveis no quadro comum" },
+                        { "id": "s2", "label": "Combinar dependências entre roteiro e gravação" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Definir entregas e responsáveis no quadro comum → Combinar dependências entre roteiro e gravação → Revisar a peça com a equipe antes da publicação"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1498,9 +1185,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Duração do áudio em dias",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
@@ -1510,9 +1195,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1538,10 +1221,7 @@
                           "id": "c1",
                           "label": "Somar o áudio e a ilustração como se fossem sequenciais"
                         },
-                        {
-                          "id": "c2",
-                          "label": "Apagar a revisão sem avisar a equipe"
-                        }
+                        { "id": "c2", "label": "Apagar a revisão sem avisar a equipe" }
                       ]
                     },
                     "solution": {
@@ -1554,19 +1234,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
@@ -1575,19 +1250,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "advanced",
-                "to": "advanced"
-              },
+              "difficulty": { "from": "advanced", "to": "advanced" },
               "status": "reviewed",
               "rationale": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
               "objective": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],

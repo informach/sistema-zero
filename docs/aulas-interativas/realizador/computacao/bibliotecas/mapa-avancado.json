@@ -5,10 +5,7 @@
     {
       "atividade": "computacao-realizador-avancado-gerador",
       "titulo": "Uma regra que cria regras",
-      "bncc": [
-        "EM13CO01",
-        "EM13CO04"
-      ],
+      "bncc": ["EM13CO01", "EM13CO04"],
       "evidencias": [
         "Ordenar as ações de Uma regra que cria regras e justificar a dependência.",
         "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
@@ -18,10 +15,7 @@
     {
       "atividade": "computacao-realizador-avancado-limites",
       "titulo": "Quando interromper?",
-      "bncc": [
-        "EM13CO05",
-        "EM13CO10"
-      ],
+      "bncc": ["EM13CO05", "EM13CO10"],
       "evidencias": [
         "Ordenar as ações de Quando interromper? e justificar a dependência.",
         "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
@@ -31,10 +25,7 @@
     {
       "atividade": "computacao-realizador-avancado-robo",
       "titulo": "O carrinho da oficina",
-      "bncc": [
-        "EM13CO16",
-        "EM13CO02"
-      ],
+      "bncc": ["EM13CO16", "EM13CO02"],
       "evidencias": [
         "Ordenar as ações de O carrinho da oficina e justificar a dependência.",
         "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
@@ -44,11 +35,7 @@
     {
       "atividade": "computacao-realizador-avancado-replica",
       "titulo": "Falha na central",
-      "bncc": [
-        "EM13CO07",
-        "EM13CO08",
-        "EM13CO11"
-      ],
+      "bncc": ["EM13CO07", "EM13CO08", "EM13CO11"],
       "evidencias": [
         "Ordenar as ações de Falha na central e justificar a dependência.",
         "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
@@ -58,11 +45,7 @@
     {
       "atividade": "computacao-realizador-avancado-triagem",
       "titulo": "Auditoria de triagem",
-      "bncc": [
-        "EM13CO06",
-        "EM13CO12",
-        "EM13CO13"
-      ],
+      "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
       "evidencias": [
         "Ordenar as ações de Auditoria de triagem e justificar a dependência.",
         "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
@@ -72,12 +55,7 @@
     {
       "atividade": "computacao-realizador-avancado-projeto",
       "titulo": "A proposta da cooperativa",
-      "bncc": [
-        "EM13CO17",
-        "EM13CO18",
-        "EM13CO19",
-        "EM13CO22"
-      ],
+      "bncc": ["EM13CO17", "EM13CO18", "EM13CO19", "EM13CO22"],
       "evidencias": [
         "Ordenar as ações de A proposta da cooperativa e justificar a dependência.",
         "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",

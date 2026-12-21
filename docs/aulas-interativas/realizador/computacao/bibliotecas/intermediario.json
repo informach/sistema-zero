@@ -22,11 +22,7 @@
           {
             "key": "jogar",
             "observableResult": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -55,10 +51,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -91,15 +84,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -107,12 +94,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -123,40 +106,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Inclua o custo pago uma única vez antes da primeira busca."
-                    ],
+                    "hints": ["Inclua o custo pago uma única vez antes da primeira busca."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Comparar o custo total"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Fixar os registros e as consultas"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Medir montagem e buscas"
-                        }
+                        { "id": "s0", "label": "Comparar o custo total" },
+                        { "id": "s1", "label": "Fixar os registros e as consultas" },
+                        { "id": "s2", "label": "Medir montagem e buscas" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Fixar os registros e as consultas → Medir montagem e buscas → Comparar o custo total"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -172,12 +138,7 @@
                       "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Consultas",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Consultas", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 6,
                       "tolerance": 0,
@@ -186,9 +147,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -206,18 +165,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Direta com 6 operações"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Índice com 20 operações"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Índice com 2 operações"
-                        }
+                        { "id": "c0", "label": "Direta com 6 operações" },
+                        { "id": "c1", "label": "Índice com 20 operações" },
+                        { "id": "c2", "label": "Índice com 2 operações" }
                       ]
                     },
                     "solution": {
@@ -230,19 +180,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-algoritmos-sequencia",
           "secondaryAreas": [],
@@ -251,19 +196,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
               "objective": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -282,11 +222,7 @@
           {
             "key": "jogar",
             "observableResult": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -315,10 +251,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -345,15 +278,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -361,12 +288,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -377,40 +300,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Sem identificador, uma nova tentativa pode criar uma cópia."
-                    ],
+                    "hints": ["Sem identificador, uma nova tentativa pode criar uma cópia."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Enviar o pedido pelo canal seguro"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Marcar como entregue só após confirmação"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Gerar um identificador local"
-                        }
+                        { "id": "s0", "label": "Enviar o pedido pelo canal seguro" },
+                        { "id": "s1", "label": "Marcar como entregue só após confirmação" },
+                        { "id": "s2", "label": "Gerar um identificador local" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s0",
-                        "s1"
-                      ],
+                      "order": ["s2", "s0", "s1"],
                       "explanation": "Gerar um identificador local → Enviar o pedido pelo canal seguro → Marcar como entregue só após confirmação"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -422,16 +328,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
-                    "hints": [
-                      "A etapa mais lenta limita o fluxo. Não há novas entradas."
-                    ],
+                    "hints": ["A etapa mais lenta limita o fluxo. Não há novas entradas."],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Minutos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Minutos", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 8,
                       "tolerance": 0,
@@ -440,9 +339,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -460,18 +357,9 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Apagar a fila antes de verificar o recibo"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Criar um número novo para cada tentativa"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Reenviar o mesmo pedido com o mesmo identificador"
-                        }
+                        { "id": "c0", "label": "Apagar a fila antes de verificar o recibo" },
+                        { "id": "c1", "label": "Criar um número novo para cada tentativa" },
+                        { "id": "c2", "label": "Reenviar o mesmo pedido com o mesmo identificador" }
                       ]
                     },
                     "solution": {
@@ -484,19 +372,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-codigos-maquinas",
           "secondaryAreas": [],
@@ -505,19 +388,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
               "objective": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -536,11 +414,7 @@
           {
             "key": "jogar",
             "observableResult": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -569,10 +443,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -605,15 +476,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -621,12 +486,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -643,34 +504,19 @@
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Conferir a previsão com o valor observado"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Calcular a média do conjunto escolhido"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Separar semanas comparáveis"
-                        }
+                        { "id": "s0", "label": "Conferir a previsão com o valor observado" },
+                        { "id": "s1", "label": "Calcular a média do conjunto escolhido" },
+                        { "id": "s2", "label": "Separar semanas comparáveis" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s1",
-                        "s0"
-                      ],
+                      "order": ["s2", "s1", "s0"],
                       "explanation": "Separar semanas comparáveis → Calcular a média do conjunto escolhido → Conferir a previsão com o valor observado"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -688,9 +534,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Procura na terceira semana",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 17,
@@ -700,9 +544,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -724,14 +566,8 @@
                           "id": "c0",
                           "label": "Comparar semanas equivalentes e revisar com a equipe"
                         },
-                        {
-                          "id": "c1",
-                          "label": "Automatizar a escala sem checar o contexto"
-                        },
-                        {
-                          "id": "c2",
-                          "label": "Trocar os números do feriado por zero"
-                        }
+                        { "id": "c1", "label": "Automatizar a escala sem checar o contexto" },
+                        { "id": "c2", "label": "Trocar os números do feriado por zero" }
                       ]
                     },
                     "solution": {
@@ -744,19 +580,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-dados-organizados",
           "secondaryAreas": [],
@@ -765,19 +596,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
               "objective": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -796,11 +622,7 @@
           {
             "key": "jogar",
             "observableResult": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -829,10 +651,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -865,15 +684,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -881,12 +694,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -897,40 +706,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "As permissões vêm antes de qualquer entrada de dados."
-                    ],
+                    "hints": ["As permissões vêm antes de qualquer entrada de dados."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Importar em uma cópia com histórico"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Definir quem pode editar cada coluna"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Revisar divergências antes de liberar"
-                        }
+                        { "id": "s0", "label": "Importar em uma cópia com histórico" },
+                        { "id": "s1", "label": "Definir quem pode editar cada coluna" },
+                        { "id": "s2", "label": "Revisar divergências antes de liberar" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s0",
-                        "s2"
-                      ],
+                      "order": ["s1", "s0", "s2"],
                       "explanation": "Definir quem pode editar cada coluna → Importar em uma cópia com histórico → Revisar divergências antes de liberar"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -946,12 +738,7 @@
                       "Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Turnos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Turnos", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 6,
                       "tolerance": 0,
@@ -960,9 +747,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -980,18 +765,12 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Dar acesso público para escolher por votação"
-                        },
+                        { "id": "c0", "label": "Dar acesso público para escolher por votação" },
                         {
                           "id": "c1",
                           "label": "Comparar versões com a origem e registrar a decisão"
                         },
-                        {
-                          "id": "c2",
-                          "label": "Aceitar sempre a versão mais recente"
-                        }
+                        { "id": "c2", "label": "Aceitar sempre a versão mais recente" }
                       ]
                     },
                     "solution": {
@@ -1004,19 +783,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
@@ -1025,19 +799,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
               "objective": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1056,11 +825,7 @@
           {
             "key": "jogar",
             "observableResult": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1089,10 +854,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1125,15 +887,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1141,12 +897,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1163,34 +915,19 @@
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Registrar requisitos das duas equipes"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Negociar uma entrega que preserve os requisitos"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Estimar custos e dependências"
-                        }
+                        { "id": "s0", "label": "Registrar requisitos das duas equipes" },
+                        { "id": "s1", "label": "Negociar uma entrega que preserve os requisitos" },
+                        { "id": "s2", "label": "Estimar custos e dependências" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s0",
-                        "s2",
-                        "s1"
-                      ],
+                      "order": ["s0", "s2", "s1"],
                       "explanation": "Registrar requisitos das duas equipes → Estimar custos e dependências → Negociar uma entrega que preserve os requisitos"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1206,12 +943,7 @@
                       "Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Visitas",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Visitas", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 6,
                       "tolerance": 0,
@@ -1220,9 +952,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1240,18 +970,12 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Informar que sobram R$ 55 com sete visitas"
-                        },
+                        { "id": "c0", "label": "Informar que sobram R$ 55 com sete visitas" },
                         {
                           "id": "c1",
                           "label": "Mostrar que faltam R$ 55 e negociar a sétima visita"
                         },
-                        {
-                          "id": "c2",
-                          "label": "Aceitar a proposta ignorando o custo fixo"
-                        }
+                        { "id": "c2", "label": "Aceitar a proposta ignorando o custo fixo" }
                       ]
                     },
                     "solution": {
@@ -1264,19 +988,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
@@ -1285,19 +1004,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
               "objective": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1316,11 +1030,7 @@
           {
             "key": "jogar",
             "observableResult": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1349,10 +1059,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1385,15 +1092,9 @@
             "key": "jogar",
             "title": "Explorar · Central de serviços",
             "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "mastery"
-            },
+            "interactionPolicy": { "mode": "mastery" },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1401,12 +1102,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1417,40 +1114,23 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Dar crédito não substitui uma licença de uso."
-                    ],
+                    "hints": ["Dar crédito não substitui uma licença de uso."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
-                        {
-                          "id": "s0",
-                          "label": "Revisar permissões e publicar a versão aprovada"
-                        },
-                        {
-                          "id": "s1",
-                          "label": "Verificar a licença de cada obra"
-                        },
-                        {
-                          "id": "s2",
-                          "label": "Montar a peça com créditos e transcrição"
-                        }
+                        { "id": "s0", "label": "Revisar permissões e publicar a versão aprovada" },
+                        { "id": "s1", "label": "Verificar a licença de cada obra" },
+                        { "id": "s2", "label": "Montar a peça com créditos e transcrição" }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Verificar a licença de cada obra → Montar a peça com créditos e transcrição → Revisar permissões e publicar a versão aprovada"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1466,12 +1146,7 @@
                       "Cada troca resolve uma pendência diferente até acabar o material sem autorização."
                     ],
                     "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Arquivos trocados",
-                      "acceptedForms": [
-                        "integer"
-                      ]
-                    },
+                    "config": { "answerLabel": "Arquivos trocados", "acceptedForms": ["integer"] },
                     "solution": {
                       "value": 5,
                       "tolerance": 0,
@@ -1480,9 +1155,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1500,14 +1173,8 @@
                     "kind": "choice",
                     "config": {
                       "choices": [
-                        {
-                          "id": "c0",
-                          "label": "Usar só dez segundos sem verificar a licença"
-                        },
-                        {
-                          "id": "c1",
-                          "label": "Remover o nome do artista e alterar a velocidade"
-                        },
+                        { "id": "c0", "label": "Usar só dez segundos sem verificar a licença" },
+                        { "id": "c1", "label": "Remover o nome do artista e alterar a velocidade" },
                         {
                           "id": "c2",
                           "label": "Escolher faixa que permita remix e cumprir os créditos"
@@ -1524,19 +1191,14 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
           }
         ],
         "record": {
-          "levels": {
-            "from": 0,
-            "to": 12
-          },
+          "levels": { "from": 0, "to": 12 },
           "suggestedAges": null,
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
@@ -1545,19 +1207,14 @@
             {
               "ageBand": "realizador",
               "topic": "Computação",
-              "difficulty": {
-                "from": "intermediate",
-                "to": "intermediate"
-              },
+              "difficulty": { "from": "intermediate", "to": "intermediate" },
               "status": "reviewed",
               "rationale": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
               "objective": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
