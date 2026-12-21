@@ -10,6 +10,7 @@
  * Só o desenho mora aqui: a leitura, a criação, a nuvem e a caixa do responsável ficam na
  * `GalleryScreen`, que carrega este pedaço sob demanda.
  */
+import { FaiscaProjectCard } from '@sistemazero/ui/faisca-project-card'
 import type { JSX, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MoldaAssetSummary } from '../../../core/assetSummary'
@@ -241,16 +242,6 @@ function IconeContinuar(): JSX.Element {
   )
 }
 
-function IconeMais(): JSX.Element {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <circle cx="5" cy="12" r="2.2" />
-      <circle cx="12" cy="12" r="2.2" />
-      <circle cx="19" cy="12" r="2.2" />
-    </svg>
-  )
-}
-
 function IconeCopia(): JSX.Element {
   return (
     <svg
@@ -319,7 +310,7 @@ function ItemDoMenu({
   return (
     <button
       type="button"
-      className={`mld-fxg-menu__item${variante ? ` mld-fxg-menu__item--${variante}` : ''}`}
+      className={`fx-projeto-menu__item${variante ? ` fx-projeto-menu__item--${variante}` : ''}`}
       onPointerDown={segurar.onPointerDown}
       onPointerUp={segurar.onPointerUp}
       onPointerLeave={segurar.onPointerLeave}
@@ -329,7 +320,7 @@ function ItemDoMenu({
         aoEscolher()
       }}
     >
-      <span className="mld-fxg-menu__icone">{icone}</span>
+      <span className="fx-projeto-menu__icone">{icone}</span>
       {rotulo}
     </button>
   )
@@ -370,81 +361,48 @@ function Ladrilho({
   aoCopiar: () => void
   aoTirar: () => void
 }): JSX.Element {
-  const menuRef = useRef<HTMLDivElement | null>(null)
-  const gatilhoRef = useRef<HTMLButtonElement | null>(null)
   const nome = displayModelName(entry.name)
   const tipo = faiscaTipoDoModelo(entry)
-  const segurar = useSegurarParaOuvir(nome)
-  useEffect(() => {
-    if (!menuAberto) return
-    const aoTocar = (event: PointerEvent) => {
-      const alvo = event.target as Node | null
-      if (alvo && (menuRef.current?.contains(alvo) || gatilhoRef.current?.contains(alvo))) return
-      aoFecharMenu()
-    }
-    const aoTeclar = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      event.preventDefault()
-      aoFecharMenu()
-      gatilhoRef.current?.focus()
-    }
-    document.addEventListener('pointerdown', aoTocar)
-    document.addEventListener('keydown', aoTeclar)
-    menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', aoTocar)
-      document.removeEventListener('keydown', aoTeclar)
-    }
-  }, [menuAberto, aoFecharMenu])
+  const { consumir, ...openEvents } = useSegurarParaOuvir(nome)
   return (
-    <li className="mld-fxg-desenho" data-mld-faisca-modelo={entry.id}>
-      <button
-        type="button"
-        className="fx-bloco mld-fxg-desenho__foto"
-        aria-label={nome}
-        aria-busy={abrindo || undefined}
-        disabled={abrindo}
-        onPointerDown={segurar.onPointerDown}
-        onPointerUp={segurar.onPointerUp}
-        onPointerLeave={segurar.onPointerLeave}
-        onPointerCancel={segurar.onPointerCancel}
-        onClick={() => {
-          if (segurar.consumir()) return
-          aoAbrir()
-        }}
-      >
-        <Miniatura entry={entry} previews={previews} />
-        <span className="mld-fxg-selo" data-tipo={tipo}>
-          {T.selo[tipo]}
-        </span>
-        {abrindo ? <span className="mld-fxg-desenho__abrindo">{T.abrindo}</span> : null}
-      </button>
-      <div className="mld-fxg-desenho__linha">
-        <span className="mld-fxg-desenho__nome">{nome}</span>
-        <OuvirNome nome={nome} />
-        <button
-          ref={gatilhoRef}
-          type="button"
-          className="mld-fxg-mais"
-          aria-label={T.mais(nome)}
-          aria-expanded={menuAberto}
-          onClick={aoAlternarMenu}
-        >
-          <IconeMais />
-        </button>
-      </div>
-      {menuAberto ? (
-        <div ref={menuRef} className="mld-fxg-menu">
-          <ItemDoMenu rotulo={T.copiar} icone={<IconeCopia />} aoEscolher={aoCopiar} />
-          <ItemDoMenu
-            rotulo={T.tirar}
-            variante="tirar"
-            icone={<IconeTirar />}
-            aoEscolher={aoTirar}
-          />
-        </div>
-      ) : null}
-    </li>
+    <FaiscaProjectCard
+      name={nome}
+      openEvents={openEvents}
+      onOpen={() => {
+        if (!consumir()) aoAbrir()
+      }}
+      openingLabel={abrindo ? T.abrindo : undefined}
+      color="var(--mld-fxg-cor)"
+      stepColor="var(--mld-fxg-degrau)"
+      attributes={{ 'data-mld-faisca-modelo': entry.id }}
+      thumbnail={
+        <>
+          {' '}
+          <Miniatura entry={entry} previews={previews} />
+          <span className="fx-projeto__selo mld-fxg-selo" data-tipo={tipo}>
+            {T.selo[tipo]}
+          </span>
+        </>
+      }
+      listen={<OuvirNome nome={nome} />}
+      menu={{
+        label: T.mais(nome),
+        open: menuAberto,
+        onToggle: aoAlternarMenu,
+        onClose: aoFecharMenu,
+        children: (
+          <>
+            <ItemDoMenu rotulo={T.copiar} icone={<IconeCopia />} aoEscolher={aoCopiar} />
+            <ItemDoMenu
+              rotulo={T.tirar}
+              variante="tirar"
+              icone={<IconeTirar />}
+              aoEscolher={aoTirar}
+            />
+          </>
+        ),
+      }}
+    />
   )
 }
 

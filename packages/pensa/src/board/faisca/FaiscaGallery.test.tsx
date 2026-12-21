@@ -103,11 +103,22 @@ describe('Faísca: Minhas ideias (galeria de 19/12/2026)', () => {
   test('"⋯": só "Fazer uma cópia" e "Tirar daqui"', async () => {
     const { onDuplicate } = gallery(ITEMS)
     fireEvent.click(screen.getByRole('button', { name: T.mais('Robô no espaço') }))
-    const itens = [...document.querySelectorAll('.pz-fxg-menu__item')].map((b) => b.textContent)
+    const itens = [...document.querySelectorAll('.fx-projeto-menu__item')].map((b) => b.textContent)
     expect(itens).toEqual([T.copiar, T.tirar])
     fireEvent.click(screen.getByRole('button', { name: T.copiar }))
     await screen.findByText(T.copiou)
     expect(onDuplicate).toHaveBeenCalledWith('b')
+  })
+
+  test('Escape fecha o menu do card e devolve o foco ao botão de ações', () => {
+    gallery(ITEMS)
+    const gatilho = screen.getByRole('button', { name: T.mais('Robô no espaço') })
+    fireEvent.click(gatilho)
+    const copiar = screen.getByRole('button', { name: T.copiar })
+    expect(document.activeElement).toBe(copiar)
+    fireEvent.keyDown(copiar, { key: 'Escape' })
+    expect(gatilho.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(gatilho)
   })
 
   test('tirar some na hora, "Desfazer" traz de volta e, sem desfazer, sai depois', async () => {
