@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'e7444f8d6e8202750aec090aab302c5e14d03832'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'db2e802cfebb30575e56685dbfb4be0e36c2998c'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -80,7 +80,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call) {
-           const aplicar=true
+           const aplicar=false
            const {docs,matriz,course}=p.payload
            const {slug,title,audience,learner,distribution}=course
            const teacher=slug==='computacao-realizador-educadores'
