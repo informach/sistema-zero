@@ -50,9 +50,12 @@ test('as 18 rodadas e suas evidências correspondem ao roteiro e às cinco habil
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-avancado.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-explorador-avancado')
   expect(map.paradas).toHaveLength(6)
+  expect(map.paradas[1].atividade).toBe('computacao-explorador-avancado-dupla')
+  expect(map.paradas[1].titulo).toBe('Caminho e som')
   expect(games.map((g) => g.title)).toEqual([...parque])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
+    expect(map.paradas[i].atividade).toBe(library.activities[i]!.key)
     expect(game.title).toBe(g.title)
     expect(g.record?.pedagogicalClassifications?.[0]?.difficulty.from).toBe('advanced')
     expect(g.record?.ageBand).toBe('explorador')
