@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0ef99ff6d2afcdbedd1c0ea88187014e3b6d09fd'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6ee02ddb5de8ef67b4e5b140c7262d37ba0629e2'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 9f46a8c5b323ef6a1e8578b7648be2c78e9e64b5
+          ref: 56ffd0d14b8a0dd0fbc7a7f4ebded4f14bce925b
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -24,8 +24,18 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
+            docs/como-fazer
+            docs/como-fazer-adulto
+      - uses: actions/checkout@v5
+        with:
+          ref: 9f46a8c5b323ef6a1e8578b7648be2c78e9e64b5
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: |
+            docs/como-fazer
+            docs/como-fazer-adulto
       - uses: ./.github/actions/setup-railway
-      - name: labs
+      - name: help589
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -56,6 +66,7 @@ jobs:
           const math=dir+'matematica-olimpica/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
@@ -69,80 +80,50 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){const b64=gzipSync(body).toString('base64');return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)}
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const publication=readFileSync(math+'publicacao-remota.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return editorial(p,call)')+'\n'+publication+'\n'+editorial.toString()
-          async function editorial(p,call){
-           let phase='inicio'
-           try{
-           const manifest=p.manifest,slug=manifest.library.slug
-           const ageBand=slug.split('-').at(-1)
-           const total={explorador:23,construtor:38,inventor:84,arquiteto:106,visionario:128}[ageBand]
-           const expected=manifest.activities.length
-           if(!total||slug!=='missao-saber-laboratorios-'+ageBand||manifest.sourceNamespace!=='informach.missao-saber.laboratorios'||!expected||manifest.activities.some(x=>x.sourceNamespace!==manifest.sourceNamespace||x.content.record.ageBand!==ageBand||!x.content.record.pedagogicalClassifications.some(c=>c.status==='reviewed'&&c.ageBand===ageBand)||x.content.record.learningArea!=='matematica'||x.content.variants.length!==2))throw Error('escopo')
-           const ownedLibrarySlugs=[slug]
-           phase='previa'
-           const preview=await perform({...p,action:'library',previewOnly:true,ownedLibrarySlugs},call)
-           if(preview.items.length!==expected||[preview.library,...preview.items].some(x=>!['create','unchanged'].includes(x.status)))throw Error('divergencia')
-           if(preview.library.libraryId){
-           const old=await call('/activity-libraries/'+preview.library.libraryId)
-           if(old.slug!==slug||old.activityCount>total||!['draft','published'].includes(old.state))throw Error('divergencia')
-           if(old.state==='published'){
-           if(old.publishedActivityCount===total&&old.activityCount===total&&preview.items.every(x=>x.status==='unchanged'))return {slug,state:'preserved',count:total}
-           throw Error('publicada com outra composicao')
+          const source=original.replace('return perform(p, call)','return help(p,call)')+'\n'+help.toString()
+          async function help(p,call){
+           const {adult,targets}=p.payload
+           const base=adult?'/adult/help/tutorials':'/help/tutorials'
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const {tutorials}=await call(base)
+           const summary={adult,total:targets.length,current:0,updated:0,pending:[]}
+           for(const {slug,before,draft} of targets){
+           const found=tutorials.filter(t=>t.slug===slug&&t.status==='published')
+           if(found.length!==1){summary.pending.push([slug,'ausente']);continue}
+           const path=base+'/'+found[0].id
+           const t=await call(path)
+           if(t.slug!==slug||t.status!=='published'||!t.published)throw Error('identidade')
+           if(same(t.published,draft)){summary.current++;continue}
+           if(same(before,draft)||(!same(t.draft,t.published)&&!same(t.draft,draft))||!same(before,t.published)){
+           summary.pending.push([slug,t.hasUnpublishedChanges?'rascunho':'outra edição',Object.keys(before).filter(k=>!same(t.published[k],before[k])).join(',')]);continue
            }
+           const saved=same(t.draft,draft)?t:await call(path,'PATCH',{expectedRevision:t.revision,draft})
+           if(!same(saved.draft,draft)||saved.slug!==slug)throw Error('edicao')
+           await call(path+'/publish','POST',{expectedRevision:saved.revision})
+           const check=await call(path)
+           if(!same(check.published,draft)||!same(check.draft,draft)||check.status!=='published')throw Error('confirmacao')
+           summary.updated++
            }
-           if(!p.apply)return {slug,state:'preflight',count:expected}
-           phase='importacao'
-           const result=await perform({...p,action:'library',operationId:crypto.randomUUID(),ownedLibrarySlugs},call)
-           const ownedLibraryIds=[result.libraryId]
-           if(result.items.length!==expected||result.items.some(x=>!['created','unchanged'].includes(x.status)))throw Error('importacao')
-           for(const item of result.items){
-           phase='previsualizacao'
-           const entry=manifest.activities.find(a=>a.key===item.key)
-           if(!entry)throw Error('chave')
-           const [v]=await perform({...p,action:'previews',ownedLibraryIds,items:[item]},call)
-           if(!v.preview.ready)throw Error('incompleta')
-           const params={...item,...v,reviewRequestId:crypto.randomUUID(),publishRequestId:crypto.randomUUID()}
-           phase='publicacao'
-           {
-           const draft=await call('/activity-drafts/'+item.draftId)
-           const {preview,content}=await call('/activity-previews/'+v.preview.id)
-           if(draft.libraryId!==result.libraryId||draft.activityId!==item.activityId||draft.version!==v.version||!preview.ready||preview.draftVersion!==draft.version||content.title!==entry.content.title||content.record.ageBand!==ageBand||content.record.learningArea!=='matematica'||content.variants.length!==2)throw Error('rascunho')
-           const current=(await call('/library-activities/'+item.activityId+'/revisions')).find(r=>r.current)
-           if(current){
-           if(current.contentSha256!==preview.contentSha256)throw Error('divergencia')
-           continue
-           }
-           phase='revisao'
-           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:params.reviewRequestId,previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Homologação dos laboratórios de matemática em staging. Conferência da classificação, dos dois casos, do avaliador e da interface por testes automatizados. Sem teste com estudantes ou revisão independente.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'Previsão, experimentação e aplicação no novo caso conforme o contrato do laboratório e a prévia técnica.'})))})
-           phase='publicacao'
-           const revision=await call('/activity-drafts/'+draft.id+'/publish','POST',{requestId:params.publishRequestId,draftId:draft.id,expectedVersion:draft.version,expectedCurrentRevisionId:null,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
-           if(revision.approvedBy!==p.actorId||revision.publishedBy!==p.actorId)throw Error('ator')
-           }
-           }
-           if(!p.last)return {slug,state:'prepared',count:expected}
-           phase='biblioteca'
-           await publishStaging({...p,action:'publish-libraries',ownedLibrarySlugs,libraries:[{id:result.libraryId,items:total,requestId:crypto.randomUUID()}]},call)
-           const live=await call('/activity-libraries/'+result.libraryId)
-           if(live.state!=='published'||live.publishedActivityCount!==total)throw Error('incompleta')
-           return {slug,state:live.state,count:live.publishedActivityCount}
-           }catch(e){return {phase,reason:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,192)}}
+           return summary
           }
-          const files=[{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-01.json","n":50},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-02.json","n":50},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-03.json","n":6},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-construtor-01.json","n":38},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-explorador-01.json","n":23},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-inventor-01.json","n":50},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-inventor-02.json","n":34},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-01.json","n":50},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-02.json","n":50},{"path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-03.json","n":28}]
-          for(const [j,file] of files.entries()){
-           const whole=read(file.path)
-           if(file.n!==whole.activities.length)throw Error('fonte')
-           const max=true?12:48
-           for(let i=0;i<file.n;i+=max){
-           const manifest={...whole,activities:whole.activities.slice(i,i+max)}
-           const last=i+max>=file.n&&!files[j+1]?.path.includes(whole.library.slug+'-')
-           const result=request(source,async(p,obj)=>run({...p,...obj}),{manifest,last,apply:true})
-           console.log('CATALOGO lote '+JSON.stringify({j,i,last,result}))
-           if(!result.state)throw Error('Conferir antes de continuar')
-           }
+          for(const adult of [false,true]){
+           const f='docs/como-fazer'+(adult?'-adulto':'')+'/como-fazer.json'
+           const a=read('anterior/'+f),b=read(f)
+           const targets=b.tutorials.map(t=>({slug:t.slug,before:a.tutorials.find(x=>x.slug===t.slug).draft,draft:t.draft}))
+           if(targets.filter(t=>JSON.stringify(t.before)!==JSON.stringify(t.draft)).length!==1)throw Error('escopo')
+           const changed=targets.filter(t=>JSON.stringify(t.before)!==JSON.stringify(t.draft))
+           if(changed.length!==1||changed[0].slug!==(adult?"primeiros-seguir-a-jornada":"plataforma-ver-a-minha-jornada")||!changed[0].draft.steps.some(s=>s.id===(adult?"privacidade-computacao":"praticar-computacao")))throw Error("jornada")
+           const r=request(source,async(p,payload)=>run({...p,payload}),{adult,targets})
+           const {pending,...summary}=r
+           console.log('CATALOGO ajuda '+JSON.stringify({...summary,blocked:pending.length}))
+           for(const [slug,reason,fields] of pending)console.log('CATALOGO pendencia '+JSON.stringify({adult,slug,reason,fields}))
           }
           NODE
