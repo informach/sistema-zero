@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { toLearnerActivityInteraction } from '../src/activity-interactions'
 import { ACTIVITY_LAB_CATALOG } from '../src/activity-labs/catalog'
+import { individualGuidance } from '../src/activity-labs/individual-guidance'
 import {
   activityLabManifestSelection,
   createActivityLabManifestEntry,
@@ -121,4 +122,22 @@ test('arquivos gerados cobrem os mesmos 379 modos e cabem no upload de 2 MiB', a
     expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(ACTIVITY_MANIFEST_MAX_BYTES)
     expect(JSON.parse(text)).toEqual(file.manifest)
   }
+})
+
+test('as extensões individuais acompanham o modo sem editar as sugestões da fonte', () => {
+  const observed = new Set<string>()
+  for (const { family, mode } of ACTIVITY_LAB_SOURCE_CONTEXTS.modes) {
+    const key = `laboratorio.${family.toLowerCase()}.${mode}`
+    if (!Object.hasOwn(individualGuidance, key)) continue
+    const entry = createActivityLabManifestEntry(family, mode)
+    const extension = entry.content.homeGuidance?.[1] ?? ''
+    expect(extension).toBe(individualGuidance[key])
+    expect(extension).not.toMatch(
+      /em dupla|troquem os papéis|quem chega primeiro|uma pessoa pensa/i,
+    )
+    expect(observed.has(extension)).toBe(false)
+    observed.add(extension)
+  }
+  expect(observed.size).toBe(27)
+  expect(Object.keys(individualGuidance)).toHaveLength(observed.size)
 })

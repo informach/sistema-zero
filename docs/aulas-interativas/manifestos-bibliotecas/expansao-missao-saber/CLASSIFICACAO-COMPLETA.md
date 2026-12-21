@@ -205,3 +205,23 @@ revisão foi executado contra o banco da plataforma para publicar ou mover ativi
 Os conceitos institucionais de faixa, apoio e registro de aprendizagem seguem o Guia dos Perfis
 Pedagógicos e o PPP do Sistema Zero de 07/12/2026, citados na proposta inicial. A régua de três
 níveis é uma decisão editorial desta implementação, não uma escala psicométrica validada.
+
+## Revisão dos percursos individuais em 21/12/2026
+
+As 27 sugestões para casa alteradas no #632 foram conferidas por modo. A adaptação
+fica em `packages/core/src/activity-labs/individual-guidance.ts`. A captura da fonte
+continua separada para que a próxima geração preserve as sugestões do Sistema Zero.
+
+- Construtor recebeu dez propostas com desenhos, sequências, deslocamentos e objetos
+  simples. A criança pode registrar e conferir cada previsão sozinha.
+- Arquiteto recebeu cinco exemplos de equações e sistemas com verificação pela
+  substituição ou pela interpretação de unidades.
+- Visionário recebeu doze investigações. O produto de 29 por 31 ficou no modo sobre
+  identidades. Os outros modos tratam de seus próprios objetivos, como conferir
+  multiplicidades, restos, gráficos e equivalência.
+
+A comparação com os conteúdos anteriormente revisados confirmou mudanças apenas
+nas orientações para casa. As duas situações de cada laboratório, os critérios,
+as soluções, os níveis e os vínculos curriculares permanecem iguais. A conferência
+automatizada dos 896 registros e das 336 questões reservadas continua obrigatória
+para detectar alterações futuras.
