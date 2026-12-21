@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'a2837f9a1742c6da0fc4e4e5c6aa2db65c28e2a7'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '50759a8298a03479f7606a9fc24b88fc4c3e3c84'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 0865687c1e5a96add6ee87ed33947eec2f936d4f
+          ref: e78530d4f36082aae554dc9ea8ee046722d8dc44
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
