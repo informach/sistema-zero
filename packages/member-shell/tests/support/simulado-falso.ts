@@ -100,7 +100,7 @@ export const PROVAS_DO_REALIZADOR = [
 ] as const
 
 /**
- * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
+ * O caminho do manifesto vigente da prova, se existir. As do
  * Construtor vêm com o prefixo `construtor/`.
  */
 export function manifestoDoSimulado(prova: string): string | null {
@@ -128,7 +128,10 @@ export function manifestoDoSimulado(prova: string): string | null {
   )
     return null
   const caminho = construtor
-    ? resolve(PASTA_DO_CONSTRUTOR, `${prova.slice('construtor/'.length)}.v2.json`)
+    ? resolve(
+        PASTA_DO_CONSTRUTOR,
+        `${prova.slice('construtor/'.length)}.v${prova === 'construtor/mirim-2-fase-2' ? 3 : 2}.json`,
+      )
     : inventor
       ? resolve(PASTA_DO_INVENTOR, `${prova.slice('inventor/'.length)}.v2.json`)
       : arquiteto

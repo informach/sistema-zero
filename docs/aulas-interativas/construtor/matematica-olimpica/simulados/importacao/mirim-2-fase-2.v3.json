@@ -1,0 +1,1371 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-mirim-2-fase-2",
+  "contentVersion": 3,
+  "library": {
+    "slug": "avaliacao-mirim-2-fase-2",
+    "title": "Avaliação reservada · Mirim 2 · 2ª fase",
+    "description": "Simulado autoral no formato da prova Mirim 2 · 2ª fase: 15 questões com figura, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.mirim-2-fase-2",
+      "contentVersion": 3,
+      "content": {
+        "title": "Simulado · Mirim 2 · 2ª fase",
+        "description": "Simulado autoral no formato da prova Mirim 2 · 2ª fase: 15 questões com figura, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Converter horas, dias e escalas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: O bloco escondido: menos cubos para duas vistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: O que se conserva ao girar e espelhar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Pistas e um contraexemplo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: O número escondido no código.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Escolher a operação e conferir.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Trocas na conta de somar e subtrair.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Multiplicar decompondo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: A unidade de medida importa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Lados, cantos e polígonos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Frações equivalentes na reta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Porcentagem de uma base que muda.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Caminhos que evitam uma esquina.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Pior caso com duas exigências.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Partilha com o dobro, em barras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 15 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para marcar para revisar, pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Mirim 2 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 60,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "41"
+                        },
+                        {
+                          "id": "c",
+                          "label": "77"
+                        },
+                        {
+                          "id": "d",
+                          "label": "185"
+                        },
+                        {
+                          "id": "e",
+                          "label": "72"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 3 e 5 sem converter: os dias precisam virar horas antes.",
+                        "b": "Contou o dia com 12 horas, só a parte clara. Um dia inteiro tem 24 horas.",
+                        "d": "Usou 60, que é dos minutos na hora. Um dia tem 24 horas.",
+                        "e": "Você contou os três dias. Faltam as cinco horas do fim da viagem."
+                      },
+                      "explanation": "Um dia tem 24 horas. Três dias são 24 + 24 + 24 = 72 horas. Com as 5 horas a mais: 72 + 5 = 77 horas."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dias e as horas da viagem",
+                      "description": "Três cartões, cada um com um sol e uma lua e a legenda 1 dia. Depois, o sinal de mais e um relógio com a legenda 5 horas. Embaixo, a pergunta: ao todo, quantas horas.",
+                      "desenho": "co2-dias-horas",
+                      "valores": {
+                        "dias": 3,
+                        "horas": 5
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-02",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou os quadrados das duas vistas: a mesma torre pode aparecer nas duas.",
+                        "c": "Montou só a vista de frente. De lado, ainda falta cubo numa fileira de 1.",
+                        "d": "Encheu todos os lugares possíveis: esse é o maior número, não o menor.",
+                        "e": "Uma mesma torre de três cubos pode aparecer nas duas vistas. Veja se há um cubo que pode sair."
+                      },
+                      "explanation": "Uma torre de 3 serve à coluna de 3 da frente e à de 3 do lado. A torre de 2 fica na mesma fileira dela. A torre de 1 cobre uma fileira de 1 do lado; a outra fileira de 1 pede mais 1 cubo: 3 + 2 + 1 + 1 = 7."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As vistas de frente e de lado",
+                      "description": "Duas vistas de uma construção de cubos. De frente: colunas de 3, 2 e 1 cubo. De lado: colunas de 3, 1 e 1 cubo.",
+                      "desenho": "vistas-frente-lado",
+                      "valores": {
+                        "frente": [3, 2, 1],
+                        "lado": [3, 1, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-06",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6891"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1689"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1986"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9861"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9681"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Só inverteu a ordem. Girando, cada algarismo fica de cabeça para baixo: o 6 vira 9.",
+                        "b": "Trocou o 6 e o 9, mas a meia volta também leva o último algarismo para a frente.",
+                        "c": "O cartão girou. Comece a leitura pelo algarismo que ficava à direita.",
+                        "e": "As posições também mudam. Depois de girar, o 8 fica logo depois do primeiro algarismo."
+                      },
+                      "explanation": "Meia volta põe o último algarismo na frente e deixa cada um de cabeça para baixo. O 6 vira 9, o 8 continua 8, o 9 vira 6 e o 1 continua 1: 9861."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O cartão e a meia volta",
+                      "description": "Um cartão escuro com o número 1986 em algarismos de relógio digital. Uma seta curva indica meia volta. Ao lado, um cartão tracejado com quatro pontos de interrogação: o que a Lia lê.",
+                      "desenho": "co2-cartao-girado",
+                      "valores": {
+                        "numero": "1986",
+                        "legenda": "o que a Lia lê"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-07",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "27"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18"
+                        },
+                        {
+                          "id": "c",
+                          "label": "90"
+                        },
+                        {
+                          "id": "d",
+                          "label": "36"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "27 é ímpar: concorda com o Leo, não mostra o erro.",
+                        "c": "90 desmente o Leo, mas não é o menor: há números menores que também desmentem.",
+                        "d": "A soma dá nove e o número é par. Procure um número menor que também sirva.",
+                        "e": "O número precisa ter dois algarismos e ser par."
+                      },
+                      "explanation": "Para desmentir, basta um número par cujos algarismos somam 9. Em ordem: 18, 27, 36… O 18 é par e 1 + 8 = 9. Não há menor: antes dele, só o 9, que tem um algarismo."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A frase do Leo",
+                      "description": "O Leo, com um balão de fala: todo número de dois algarismos cujos algarismos somam 9 é ímpar. Embaixo, os números que ele testou: 27, 45 e 63, todos ímpares. Depois, a pergunta: o menor que desmente.",
+                      "desenho": "co2-afirmacao",
+                      "valores": {
+                        "nome": "Leo",
+                        "fala": [
+                          "Todo número de dois algarismos",
+                          "cujos algarismos somam 9",
+                          "é ímpar!"
+                        ],
+                        "exemplos": [27, 45, 63],
+                        "legenda": "o que ele testou:",
+                        "legenda2": "todos ímpares",
+                        "pergunta": "o menor que desmente: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-12",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "16"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "16 é o valor dos dois sóis juntos: falta dividir por 2.",
+                        "b": "Dividiu 20 por 2 sem tirar antes a lua da conta.",
+                        "c": "Esse é o valor da lua. Tire a lua dos 20 e divida o restante entre dois sóis.",
+                        "d": "Esse é o valor da estrela. Descubra a lua antes de procurar o sol."
+                      },
+                      "explanation": "Duas estrelas valem 14: cada estrela vale 7. Estrela e lua valem 11: a lua vale 4. Lua e dois sóis valem 20: os dois sóis valem 16, e cada sol vale 8. Confira: 4 + 8 + 8 = 20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As três contas",
+                      "description": "Três contas com figuras: estrela mais estrela é igual a 14; estrela mais lua é igual a 11; lua mais sol mais sol é igual a 20.",
+                      "desenho": "cp-codigo",
+                      "valores": {
+                        "contas": ["estrela estrela = 14", "estrela lua = 11", "lua sol sol = 20"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-17",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "40"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "144"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "23"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu as 240 por 6: esqueceu as 96 que já estão coladas.",
+                        "c": "144 são as figurinhas que faltam; a pergunta é de pacotes.",
+                        "d": "Dividiu as 96 coladas por 6: a conta é com as que faltam.",
+                        "e": "Com 23 pacotes você ganha 138 figurinhas. Ainda faltam seis."
+                      },
+                      "explanation": "Primeiro o que falta: 240 − 96 = 144 figurinhas. Depois, os pacotes: 144 dividido por 6 dá 24. Confira: 24 pacotes de 6 são 144, e 144 + 96 = 240."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O álbum e os pacotes",
+                      "description": "Três cartões: 240 lugares no álbum, 96 já coladas e 6 em cada pacote. Embaixo, a pergunta: pacotes que faltam.",
+                      "desenho": "co2-cartoes",
+                      "valores": {
+                        "valores": ["240", "96", "6"],
+                        "legendas": ["lugares no álbum", "já coladas", "em cada pacote"],
+                        "pergunta": "pacotes que faltam: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-18",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3745"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3255"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2256"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2255"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2355"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirou o menor do maior em cada coluna. 3 menos 8 não dá: é preciso trocar.",
+                        "b": "Fez as trocas pelos zeros, mas não tirou 1 do 5 do milhar.",
+                        "c": "Some sua resposta a 2748. O resultado passa do total por uma tampinha.",
+                        "e": "Ao trocar uma centena por dez dezenas, você fica com nove centenas para subtrair."
+                      },
+                      "explanation": "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas, 1 centena por 10 dezenas e 1 dezena por 10 unidades: ficam 4 milhares, 9 centenas, 9 dezenas e 13 unidades. 13 − 8 = 5, 9 − 4 = 5, 9 − 7 = 2 e 4 − 2 = 2: 2255. Confira: 2255 + 2748 = 5003."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A conta armada",
+                      "description": "A conta armada com as casas do milhar, da centena, da dezena e da unidade: 5003 menos 2748. Embaixo do traço, quatro casas vazias com ponto de interrogação.",
+                      "desenho": "co2-conta-armada",
+                      "valores": {
+                        "cima": "5003",
+                        "baixo": "2748",
+                        "sinal": "−"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-19",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "818"
+                        },
+                        {
+                          "id": "b",
+                          "label": "938"
+                        },
+                        {
+                          "id": "c",
+                          "label": "920"
+                        },
+                        {
+                          "id": "d",
+                          "label": "966"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1058"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez só 20 vezes 40 e 3 vezes 6: faltaram 20 vezes 6 e 3 vezes 40.",
+                        "b": "Fez 20 vezes 46 certo, mas nas outras 3 fileiras contou só 3 vezes 6.",
+                        "c": "Essa é a quantidade de cadeiras em 20 fileiras. Faltam três fileiras.",
+                        "d": "Você contou 20 fileiras e mais uma. Faltam outras duas de 46 lugares."
+                      },
+                      "explanation": "Separe as fileiras em 20 e 3. Em 20 fileiras: 20 vezes 46 dá 920. Em 3 fileiras: 3 vezes 46 dá 138. Juntando: 920 + 138 = 1058 cadeiras."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As cadeiras do teatro",
+                      "description": "O teatro visto de cima: o palco e fileiras de cadeiras, com reticências no meio das fileiras e entre elas. Do lado, 23 fileiras; embaixo, 46 cadeiras em cada fileira.",
+                      "desenho": "co2-teatro",
+                      "valores": {
+                        "cadeiras": 46,
+                        "fileiras": 23
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-20",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "200"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Dividiu 250 por 5: os números estão em unidades diferentes.",
+                        "c": "Contou 1 kg como 100 g. Um quilo tem 1000 gramas.",
+                        "d": "Pôs um zero a mais: 5 kg são 5000 g, não 50000 g.",
+                        "e": "Quatro pacotes formam um quilo. A saca tem cinco quilos."
+                      },
+                      "explanation": "Primeiro a mesma unidade: 5 kg são 5000 g. Em 1000 g cabem 4 pacotes de 250 g; em 5000 g cabem 5 vezes 4, que dá 20 pacotes."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A saca e o pacote",
+                      "description": "Dois cartões: 5 kg, a saca de arroz, e 250 g, cada pacote. Embaixo, a pergunta: quantos pacotes.",
+                      "desenho": "co2-cartoes",
+                      "valores": {
+                        "valores": ["5 kg", "250 g"],
+                        "legendas": ["a saca de arroz", "cada pacote"],
+                        "pergunta": "pacotes: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-22",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "18"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "6 são os lados: eles ligam cantos vizinhos.",
+                        "b": "Contou 3 por canto, mas assim cada diagonal entrou duas vezes, uma por ponta.",
+                        "d": "3 são só as diagonais que saem de um canto.",
+                        "e": "Você contou também os seis lados. Diagonais ligam apenas cantos que não são vizinhos."
+                      },
+                      "explanation": "De cada canto saem 3 diagonais: ele não se liga a si mesmo nem aos 2 vizinhos. São 6 cantos com 3 cada, 18, mas assim cada diagonal foi contada pelas duas pontas: 18 dividido por 2 dá 9."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O hexágono",
+                      "description": "Um hexágono com os 6 cantos marcados e uma diagonal tracejada de exemplo. Ao lado, a pergunta: quantas diagonais.",
+                      "desenho": "co2-poligono",
+                      "valores": {
+                        "lados": 6,
+                        "diagonais": [[0, 2]],
+                        "legenda": "tracejada:",
+                        "legenda2": "uma diagonal",
+                        "pergunta": "diagonais: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-25",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 3 tracinhos: ¾ são 3 partes de 4, e cada quarto tem 3 pedaços.",
+                        "b": "Contou o tracinho do 0 como o primeiro: o 0 é o ponto de partida.",
+                        "c": "Esse é o meio da reta. Avance mais um quarto.",
+                        "d": "O quatro diz em quantas partes iguais o inteiro foi dividido. Cada quarto ocupa três espaços."
+                      },
+                      "explanation": "Os 12 pedaços formam 4 quartos iguais, de 3 pedaços cada. Três quartos são 3 + 3 + 3 = 9 pedaços: o ¾ fica no 9º tracinho, o mesmo ponto que nove doze avos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A reta de 0 a 1",
+                      "description": "Uma reta de 0 a 1 com tracinhos que a dividem em 12 partes iguais; só o 0 e o 1 estão escritos. Embaixo, a pergunta: em qual tracinho fica o três quartos.",
+                      "desenho": "co2-reta",
+                      "valores": {
+                        "partes": 12,
+                        "marca": "¾"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-04",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma camiseta custava 80 reais. O preço subiu 25%. Depois, na promoção, baixou 25% do preço novo. Quanto ela custa agora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "80"
+                        },
+                        {
+                          "id": "b",
+                          "label": "100"
+                        },
+                        {
+                          "id": "c",
+                          "label": "75"
+                        },
+                        {
+                          "id": "d",
+                          "label": "60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "55"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Achou que subir e baixar 25% se anulam. O desconto é sobre 100, não sobre 80.",
+                        "b": "Parou no aumento: falta o desconto da promoção.",
+                        "d": "Tirou 25% dos 80 e esqueceu o aumento.",
+                        "e": "O desconto vale 25 reais. Tire esse valor do preço que já subiu."
+                      },
+                      "explanation": "25% é um quarto. Um quarto de 80 é 20: o preço foi a 100. Um quarto de 100 é 25: na promoção ficou 100 − 25 = 75 reais. A base mudou de 80 para 100."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O preço da camiseta",
+                      "description": "Uma etiqueta com 80 reais. Uma seta com sobe 25% leva a uma etiqueta com ponto de interrogação; outra seta com baixa 25% leva à última etiqueta, agora, também com ponto de interrogação.",
+                      "desenho": "co2-etiquetas",
+                      "valores": {
+                        "inicio": "80 reais",
+                        "passos": ["sobe 25%", "baixa 25%"],
+                        "legenda": "o preço da camiseta"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-13",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "19"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou todos os caminhos, inclusive os que passam pela esquina fechada.",
+                        "c": "9 são os caminhos que passam pela esquina fechada: são os proibidos.",
+                        "d": "Tirou um caminho só, mas pela esquina fechada passam vários caminhos.",
+                        "e": "Some de novo os dois caminhos de entrada na última esquina. Só a esquina fechada fica com zero."
+                      },
+                      "explanation": "Escreva em cada esquina quantos caminhos chegam até ela: cada uma soma a de baixo com a da esquerda, e a esquina fechada fica com 0. Na escola chegam 11. Confira: são 20 sem a esquina fechada, e 9 deles passam por ela."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As ruas da casa à escola",
+                      "description": "Uma malha de ruas com 3 quarteirões para a direita e 3 para cima. A casa fica embaixo à esquerda e a escola em cima à direita. A esquina 2 para a direita e 1 para cima está fechada, com um X vermelho. Setas mostram: só para a direita ou para cima.",
+                      "desenho": "co2-ruas",
+                      "valores": {
+                        "colunas": 3,
+                        "linhas": 3,
+                        "fechada": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-10",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Garantiu só as 2 vermelhas. Com 9, podem sair 7 vermelhas e 2 verdes, sem azul.",
+                        "b": "Com 3 bolas, só dá certo com sorte: a pergunta pede certeza.",
+                        "c": "Tirou todas: dá certo, mas dá com menos.",
+                        "e": "Ainda podem ter saído sete vermelhas e três verdes, sem nenhuma azul."
+                      },
+                      "explanation": "Pense no pior caso. Podem sair as 7 vermelhas e as 3 verdes: 10 bolas e nenhuma azul. A próxima só pode ser azul, e as 2 vermelhas já saíram: 11. O outro pior caso, 3 verdes, 4 azuis e 1 vermelha, tem só 8 bolas."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A caixa de bolas",
+                      "description": "Uma caixa com 14 bolas: 7 vermelhas, 4 azuis e 3 verdes. Ao lado, a legenda das cores e a pergunta: quantas tirar, sem olhar.",
+                      "desenho": "co2-caixa-bolas",
+                      "valores": {
+                        "cores": ["vermelha", "azul", "verde"],
+                        "quantas": [7, 4, 3]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-15",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "68"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "76"
+                        },
+                        {
+                          "id": "d",
+                          "label": "48"
+                        },
+                        {
+                          "id": "e",
+                          "label": "44"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "24 é uma barra só: é a parte da Ana.",
+                        "c": "Dividiu 140 em 5 barras sem tirar antes os 20 a mais do Caio.",
+                        "d": "48 é a parte da Bia; o Caio tem 20 a mais que ela.",
+                        "e": "Você acrescentou 20 à parte da Ana. O Caio recebe 20 a mais que a Bia."
+                      },
+                      "explanation": "Desenhe barras: a Ana tem 1, a Bia tem 2 e o Caio tem 2 e mais 20. Tirando os 20, sobram 120 em 5 barras iguais: cada barra vale 24. O Caio tem 24 + 24 + 20 = 68. Confira: 24 + 48 + 68 = 140."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A partilha em barras",
+                      "description": "Três linhas de barras iguais: a Ana tem 1 barra, a Bia tem 2 barras e o Caio tem 2 barras e mais um pedaço de 20. Uma chave junta tudo: 140 juntos.",
+                      "desenho": "co2-partilha",
+                      "valores": {
+                        "nomes": ["Ana", "Bia", "Caio"],
+                        "barras": [1, 2, 2],
+                        "extras": [0, 0, 20],
+                        "total": 140
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-05",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-2",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-2.v3.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.mirim-2-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "construtor-aula-02",
+            "construtor-aula-04",
+            "construtor-aula-05",
+            "construtor-aula-06",
+            "construtor-aula-07",
+            "construtor-aula-10",
+            "construtor-aula-12",
+            "construtor-aula-13",
+            "construtor-aula-15",
+            "construtor-aula-17",
+            "construtor-aula-18",
+            "construtor-aula-19",
+            "construtor-aula-20",
+            "construtor-aula-22",
+            "construtor-aula-25"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}
