@@ -85,7 +85,8 @@ export function MainContainer({ children }: { children: ReactNode }) {
   // telas-modelo de 11/09/2026: a textura de pontinhos (`kids-field`) saiu com o resto
   // da decoração de fundo.
   // A sala da oficina ao vivo é a aula com a transmissão: o mesmo regime (14/10/2026).
-  if (isLessonPath(pathname) || isLiveRoomPath(pathname)) {
+  const onLesson = isLessonPath(pathname)
+  if (onLesson || isLiveRoomPath(pathname)) {
     return (
       <main
         id="main-content"
@@ -93,7 +94,11 @@ export function MainContainer({ children }: { children: ReactNode }) {
         // `kids-aula`: gancho da PELE da aula (fundo azul-claro + cartas brancas
         // por cima). A aula é do member-shell, compartilhada com a comunidade
         // adulta, então tudo o que é kids ali entra por CSS a partir daqui.
-        className="kids-aula w-full flex-1 px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32"
+        className={`kids-aula w-full flex-1 px-4 pt-6 pb-40 md:pt-8 md:pb-32 ${
+          onLesson
+            ? 'md:px-(--kids-lesson-gutter) md:[--kids-lesson-gutter:2.5rem] lg:[--kids-lesson-gutter:2.75rem]'
+            : 'md:px-8'
+        }`}
         // `data-sz-pagina`: tela da plataforma (não um editor), onde vale a pele da faixa.
         data-sz-pagina=""
       >
