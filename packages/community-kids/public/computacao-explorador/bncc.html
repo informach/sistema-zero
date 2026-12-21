@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,34 +475,34 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
     .practical p {margin-top:.5rem}
     #salvarCena {margin-bottom:.5rem}
-  #salvarRali,#salvarOrbita,#salvarHorta {margin-bottom:.5rem}
+  #salvarRali,#salvarOrbita,#salvarHorta,#salvarFestival {margin-bottom:.5rem}
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita,#observacoesHorta {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -527,6 +527,15 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> Cada pessoa testa a chegada, apresenta sua preferência e repete a razão da outra antes de propor uma mudança. Usem uma situação fictícia e evitem expor relatos pessoais.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesFestival"><summary>Festival em Código · O que observar nas 6 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Listas</b> Comparem buscar pelo nome e pelo código. Troquem a reserva e procurem um exemplo em que o resultado mude. A busca introduz EF08CO03. A prática completa, com ordenação por inserção, pertence ao Intermediário.</p>
+    <p><b>Cadastro e vagas</b> No laboratório, comparem grupos de zero, uma e três pessoas com duas vagas. Peça ao estudante que explique a seta como uma transformação de entradas em uma resposta.</p>
+    <p><b>Privacidade e segurança</b> Usem apenas exemplos fictícios. Não abram arquivos nem solicitem contatos, senhas ou experiências pessoais. Peçam uma justificativa para restringir cada acesso.</p>
+    <p><b>Debate em dupla</b> Uma pessoa representa a comissão, a outra defende uma oficina. Troquem os papéis, apresentem uma objeção e negociem a mudança. Registrem um exemplo do que foi revisto. O diálogo simulado é um ensaio.</p></div>
+    <div id="observaveisFestival"></div><output aria-live="polite" id="avancoFestival">0 de 6 habilidades observadas</output>
+    <button type="button" id="salvarFestival">Baixar registro em texto</button> <button type="button" id="focoFestival">Ver as 6 habilidades deste nível</button></details>
     <details id="observacoesHorta"><summary>Horta em Rede · O que observar nas 6 atividades</summary>
     <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -633,7 +642,7 @@
       </p>
       <p>
         <b>Manifesto</b>
-        indica que a atividade consta na implementação revisada do Faísca, do Explorador, do Construtor ou do Inventor.
+        indica que a atividade consta na implementação revisada do Faísca, do Explorador, do Construtor, do Inventor ou do Arquiteto.
         <b>Plano</b> indica o que ainda exige verificação em atividade implementada. A contagem usa
         o nível principal do código. Retomadas aparecem dentro da mesma ficha.
       </p>
@@ -646,7 +655,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 78 atividades.
+        manifestos de 84 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3990,37 +3999,115 @@
         ],
       ],
       EF08CO01: [],
-      EF08CO02: [],
+      EF08CO02: [
+        [
+          'Básico',
+          'A fila do festival',
+          ['Quem chegou primeiro?', 'Cancelar uma reserva', 'E se ninguém aparecer?'],
+          'Use duas reservas de mesmo nome. Peça para explicar o efeito de inserir no início ou no fim. A busca por código antecipa a prática de EF08CO03. A ordenação por inserção será trabalhada no Intermediário.',
+          'Manifesto',
+          [
+            'Insere registros no fim da lista sem sobrescrever nomes iguais.',
+            'Programa a busca sequencial e preserva a ordem dos demais registros.',
+            'Trata ausência e lista vazia sem remover itens nem deixar o pedido sem resposta.',
+          ],
+        ],
+      ],
       EF08CO03: [],
       EF08CO04: [],
       EF08CO05: [],
       EF08CO06: [],
       EF08CO07: [],
-      EF08CO08: [],
+      EF08CO08: [
+        [
+          'Básico',
+          'Para que esse dado?',
+          ['O mínimo para entrar', 'Riscos diferentes', 'Quem precisa acessar?'],
+          'Todos os dados são simulados. Compare a finalidade da bilheteria com a de uma equipe de saúde. Não peça relatos pessoais ou dados de participantes.',
+          'Manifesto',
+          [
+            'Reduz a coleta aos campos necessários para uma finalidade explícita.',
+            'Distingue identificação, localização e informação sensível de saúde.',
+            'Separa públicos e justifica o risco de acesso indevido.',
+          ],
+        ],
+      ],
       EF08CO09: [],
       EF08CO10: [],
       EF08CO11: [],
       EF09CO01: [],
       EF09CO02: [],
       EF09CO03: [],
-      EF09CO04: [],
+      EF09CO04: [
+        [
+          'Básico',
+          'Um alerta inesperado',
+          ['Reconstrua o incidente', 'Dois caminhos de risco', 'Hora de interromper'],
+          'Simulação com relatos fictícios, sem arquivos, links ou credenciais. Trabalhe causa, indício e proteção. Um alerta por si só não confirma uma infecção.',
+          'Manifesto',
+          [
+            'Ordena o relato e identifica uma possível execução de software malicioso.',
+            'Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.',
+            'Interrompe a exposição e procura apoio em um canal verificado.',
+          ],
+        ],
+      ],
       EF09CO05: [],
       EF09CO06: [],
       EF09CO07: [],
       EF09CO08: [],
       EF09CO09: [],
       EF09CO10: [],
-      EF69CO01: [],
+      EF69CO01: [
+        [
+          'Básico',
+          'Cadastro do evento',
+          ['Que tipo de dado é esse?', 'Antes de importar', 'Uma linha fora do padrão'],
+          'Peça para distinguir identificação e quantidade. Altere o código para 000 e pergunte se o festival ganhou ou perdeu alguma vaga.',
+          'Manifesto',
+          [
+            'Agrupa código, quantidade e confirmação por tipo e finalidade.',
+            'Configura a importação de identificadores e soma apenas a coleção de inteiros.',
+            'Localiza uma incompatibilidade e rejeita uma conversão que alteraria o sentido.',
+          ],
+        ],
+      ],
       EF69CO02: [],
       EF69CO03: [],
       EF69CO04: [],
-      EF69CO05: [],
+      EF69CO05: [
+        [
+          'Básico',
+          'Entrada e retorno',
+          ['O que a função recebe?', 'Quantas reservas cabem?', 'Encontre um contraexemplo'],
+          'Peça para ler o diagrama da esquerda para a direita e explicar que cada linha é um novo teste. Convide a criar um caso em que uma regra incompleta falhe.',
+          'Manifesto',
+          [
+            'Especifica os tipos de vagas, pedido e confirmação.',
+            'Executa a relação entre entradas e saída e inclui a igualdade no limite.',
+            'Mostra um contraexemplo e verifica a regra corrigida com entradas novas.',
+          ],
+        ],
+      ],
       EF69CO06: [],
       EF69CO07: [],
       EF69CO08: [],
       EF69CO09: [],
       EF69CO10: [],
-      EF69CO11: [],
+      EF69CO11: [
+        [
+          'Básico',
+          'Debate do evento',
+          ['O que está em discussão?', 'Reescreva a crítica', 'Uma objeção da equipe'],
+          'Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.',
+          'Manifesto',
+          [
+            'Distingue uma crítica ao problema de um ataque ou exposição pessoal.',
+            'Reformula a crítica em uma mensagem específica, respeitosa e sem exposição.',
+            'Responde à objeção e negocia uma solução com um critério explícito.',
+          ],
+        ],
+      ],
       EF69CO12: [],
       EM13CO01: [],
       EM13CO02: [],
@@ -4050,6 +4137,12 @@
       EM13CO26: [],
     },
     review = {
+      EF69CO11: "Em uma troca mediada, reformula a crítica, ouve a objeção e oferece uma saída respeitosa.",
+      EF09CO04: "Reconhece a diferença entre um programa malicioso e um pedido enganoso. Escolhe uma forma segura de pedir ajuda.",
+      EF08CO08: "Limita os dados da portaria e justifica o acesso restrito à informação sensível.",
+      EF69CO05: "Indica os tipos das entradas e da saída. Testa a igualdade e um pedido de zero pessoas.",
+      EF69CO01: "Distingue código, contagem e confirmação pelo uso. Explica por que o código preserva zeros.",
+      EF08CO02: "Insere duas pessoas com o mesmo nome, retira só o código pedido e testa a fila vazia.",
       EF07CO11: "Cria um boletim acessível e documentado e comprova a circulação em um canal fechado autorizado.",
       EF07CO10: "Compara impactos e confirma com um adulto um destino real e sua fonte de consulta.",
       EF06CO10: "Explica o caminho dos materiais e compara vida útil, descarte e obsolescência de software.",
@@ -4222,7 +4315,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Avançado'
     by('observacoesHorta').open = true
   }
-  band.selectedIndex = rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const festival = document.documentElement.dataset.faixa === 'festival'
+  if (festival) {
+    level.value = 'Básico'
+    by('observacoesFestival').open = true
+  }
+  band.selectedIndex = festival ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -4577,7 +4675,83 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarHorta').hidden = !horta
+  const festivalObservations = {
+    EF08CO02: 'Insere duas pessoas com o mesmo nome, retira só o código pedido e testa a fila vazia.',
+    EF69CO01:
+      'Distingue código, contagem e confirmação pelo uso. Explica por que o código preserva zeros.',
+    EF69CO05:
+      'Indica os tipos das entradas e da saída. Testa a igualdade e um pedido de zero pessoas.',
+    EF08CO08: 'Limita os dados da portaria e justifica o acesso restrito à informação sensível.',
+    EF09CO04:
+      'Reconhece a diferença entre um programa malicioso e um pedido enganoso. Escolhe uma forma segura de pedir ajuda.',
+    EF69CO11:
+      'Em uma troca mediada, reformula a crítica, ouve a objeção e oferece uma saída respeitosa.',
+  }
+  const festivalPrompts = {
+    EF08CO02: 'Que caso mostra por que o nome não basta?',
+    EF69CO01: 'Por que 007 pode ser texto mesmo sendo escrito só com algarismos?',
+    EF69CO05: 'Qual pedido expõe uma falha na regra que só compara o limite?',
+    EF08CO08: 'Por que a portaria e o atendimento de saúde precisam de acessos diferentes?',
+    EF09CO04: 'Um pedido enganoso depende de instalar um programa?',
+    EF69CO11: 'Qual parte do acordo foi revista depois da objeção da dupla?',
+  }
+  by('observaveisFestival').innerHTML = Object.entries(festivalObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Básico' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        festivalPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisFestival').onchange = () =>
+    (by('avancoFestival').textContent =
+      document.querySelectorAll('#observaveisFestival input:checked').length +
+      ' de 6 habilidades observadas')
+  by('salvarFestival').onclick = () => {
+    const notes = [
+      'Computação · Arquiteto · Básico',
+      'Festival em Código',
+      by('avancoFestival').textContent,
+      '',
+    ]
+    for (const item of by('observaveisFestival').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesFestival').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoFestival').onclick = () => {
+    clearFilters()
+    level.value = 'Básico'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarFestival').hidden = !festival
   function render() {
+    by('observacoesFestival').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Básico')
+
     by('observacoesHorta').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Avançado')
 
     by('observacoesOrbita').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Intermediário')
@@ -4629,7 +4803,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
       'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. Observe também a criação em dupla, a pesquisa local e a circulação autorizada do boletim.',
-      'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
+      'O Festival em Código trabalha seis das 33 habilidades do Arquiteto. A busca por código antecipa EF08CO03, prevista no Intermediário com a ordenação por inserção. Completem a simulação do debate com uma negociação em dupla.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
     ][band.selectedIndex]

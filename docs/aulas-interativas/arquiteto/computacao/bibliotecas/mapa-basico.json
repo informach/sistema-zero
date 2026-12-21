@@ -1,0 +1,78 @@
+{
+  "biblioteca": "computacao-arquiteto-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-arquiteto-basico-fila",
+      "titulo": "A fila do festival",
+      "bncc": ["EF08CO02"],
+      "rodadas": ["Quem chegou primeiro?", "Cancelar uma reserva", "E se ninguém aparecer?"],
+      "evidencias": [
+        "Insere registros no fim da lista sem sobrescrever nomes iguais.",
+        "Programa a busca sequencial e preserva a ordem dos demais registros.",
+        "Trata ausência e lista vazia sem remover itens nem deixar o pedido sem resposta."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-arquiteto-basico-cadastro",
+      "titulo": "Cadastro do evento",
+      "bncc": ["EF69CO01"],
+      "rodadas": ["Que tipo de dado é esse?", "Antes de importar", "Uma linha fora do padrão"],
+      "evidencias": [
+        "Agrupa código, quantidade e confirmação por tipo e finalidade.",
+        "Configura a importação de identificadores e soma apenas a coleção de inteiros.",
+        "Localiza uma incompatibilidade e rejeita uma conversão que alteraria o sentido."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-arquiteto-basico-vagas",
+      "titulo": "Entrada e retorno",
+      "bncc": ["EF69CO05"],
+      "rodadas": ["O que a função recebe?", "Quantas reservas cabem?", "Encontre um contraexemplo"],
+      "evidencias": [
+        "Especifica os tipos de vagas, pedido e confirmação.",
+        "Executa a relação entre entradas e saída e inclui a igualdade no limite.",
+        "Mostra um contraexemplo e verifica a regra corrigida com entradas novas."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-arquiteto-basico-privacidade",
+      "titulo": "Para que esse dado?",
+      "bncc": ["EF08CO08"],
+      "rodadas": ["O mínimo para entrar", "Riscos diferentes", "Quem precisa acessar?"],
+      "evidencias": [
+        "Reduz a coleta aos campos necessários para uma finalidade explícita.",
+        "Distingue identificação, localização e informação sensível de saúde.",
+        "Separa públicos e justifica o risco de acesso indevido."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-arquiteto-basico-alerta",
+      "titulo": "Um alerta inesperado",
+      "bncc": ["EF09CO04"],
+      "rodadas": ["Reconstrua o incidente", "Dois caminhos de risco", "Hora de interromper"],
+      "evidencias": [
+        "Ordena o relato e identifica uma possível execução de software malicioso.",
+        "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+        "Interrompe a exposição e procura apoio em um canal verificado."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-arquiteto-basico-debate",
+      "titulo": "Debate do evento",
+      "bncc": ["EF69CO11"],
+      "rodadas": ["O que está em discussão?", "Reescreva a crítica", "Uma objeção da equipe"],
+      "evidencias": [
+        "Distingue uma crítica ao problema de um ataque ou exposição pessoal.",
+        "Reformula a crítica em uma mensagem específica, respeitosa e sem exposição.",
+        "Responde à objeção e negocia uma solução com um critério explícito."
+      ]
+    }
+  ]
+}
