@@ -1,0 +1,1709 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-visionario-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-avancado",
+    "title": "Computação • Visionário • Avançado",
+    "description": "Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-gerador",
+      "contentVersion": 1,
+      "content": {
+        "title": "Gerador de formulários",
+        "description": "Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Constrói duas transformações de descrições em código.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Gera outra versão e compara as saídas para os mesmos dados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue a alteração de uma entrada da geração de outro programa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Associe cada campo a uma regra. O gerador deve aceitar o título Horta e rejeitar um título vazio e 2,5 vagas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.",
+          "Como incluir uma regra nova sem reescrever cada formulário?"
+        ],
+        "professionalGuidance": [
+          "Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa.",
+          "Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.",
+          "Como incluir uma regra nova sem reescrever cada formulário?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Do campo ao código",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Do campo ao código Associe cada campo a uma regra. O gerador deve aceitar o título Horta e rejeitar um título vazio e 2,5 vagas.",
+                    "hints": [
+                      "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Título em texto e vagas em número inteiro"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Título em número inteiro e vagas em texto"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ambos em texto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo.",
+                        "plano-1-1": "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo."
+                      },
+                      "explanation": "Você programou um gerador. Cada descrição agora produz uma instrução de validação."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma nova oficina",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma nova oficina A oficina passou de 6 para 9 vagas. Mude a descrição e confira o programa gerado para grupos de 8, 9 e 10.",
+                    "hints": [
+                      "O número de pessoas é um dado de teste. A capacidade faz parte da regra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-8",
+                          "label": "8 vagas"
+                        },
+                        {
+                          "id": "plano-9",
+                          "label": "9 vagas"
+                        },
+                        {
+                          "id": "plano-10",
+                          "label": "10 vagas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-9",
+                      "feedbackByChoiceId": {
+                        "plano-8": "O número de pessoas é um dado de teste. A capacidade faz parte da regra.",
+                        "plano-10": "O número de pessoas é um dado de teste. A capacidade faz parte da regra."
+                      },
+                      "explanation": "A nova regra aceita 8 e 9 pessoas e ainda barra um grupo de 10. O gerador mudou o programa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Dado ou programa?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dado ou programa? O formulário já aceita de 1 a 9 pessoas. Corrija a inscrição para 7 sem mudar a regra e execute os dois testes.",
+                    "hints": ["A outra inscrição, de 10 pessoas, deve continuar recusada."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-7-7",
+                          "label": "7 pessoas, limite 7"
+                        },
+                        {
+                          "id": "plano-7-9",
+                          "label": "7 pessoas, limite 9"
+                        },
+                        {
+                          "id": "plano-5-9",
+                          "label": "5 pessoas, limite 9"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-7-9",
+                      "feedbackByChoiceId": {
+                        "plano-7-7": "A outra inscrição, de 10 pessoas, deve continuar recusada.",
+                        "plano-5-9": "A outra inscrição, de 10 pessoas, deve continuar recusada."
+                      },
+                      "explanation": "Só a entrada mudou. O mesmo programa conferiu as duas inscrições."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.",
+              "objective": "Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-limites",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quando o modelo deve parar",
+        "description": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reconstitui a alocação e identifica um pedido ignorado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara duas políticas por espera média e exclusão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Demonstra um contraexemplo e propõe revisão humana com contestação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
+          "Mesmo com menos espera, quando você recusaria a recomendação automática?"
+        ],
+        "professionalGuidance": [
+          "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+          "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
+          "Mesmo com menos espera, quando você recusaria a recomendação automática?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma vaga por horário",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma vaga por horário A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
+                    "hints": [
+                      "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Ana, vaga ocupada"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Beto, vaga ocupada"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Beto, fora do prazo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana.",
+                        "plano-1-1": "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana."
+                      },
+                      "explanation": "Ana ocupou a única opção de Beto. A rotina não procurou uma troca."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O custo de incluir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O custo de incluir Teste as duas regras. Escolha a que atende todos e calcule quanto aumenta a espera média por pessoa atendida.",
+                    "hints": [
+                      "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-40",
+                          "label": "Menos opções, 40 min"
+                        },
+                        {
+                          "id": "plano-1-60",
+                          "label": "Menos opções, 60 min"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Chegada, 0 min"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-40",
+                      "feedbackByChoiceId": {
+                        "plano-1-60": "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos.",
+                        "plano-0-0": "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos."
+                      },
+                      "explanation": "Dar prioridade a quem tem menos opções inclui Beto. A espera de 120 minutos de Ana eleva a média em 40."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Sem informação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem informação Apague o horário de Beto. Configure a resposta à falta de dados e teste se ele consegue corrigir o registro.",
+                    "hints": [
+                      "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Recusar e permitir correção"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Pedir revisão e bloquear"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Pedir revisão e permitir correção"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu.",
+                        "plano-1-1": "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu."
+                      },
+                      "explanation": "Com o pedido em revisão, Beto corrigiu o horário. Uma pessoa poderá conferir a nova proposta antes de confirmá-la."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
+              "objective": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-irrigacao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Robô de irrigação",
+        "description": "Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue entrada, processamento e atuação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Configura e testa uma regra com memória.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Simula perda de sinal, parada e recuperação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO16",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte o circuito. Escolha o componente que mede a umidade e o que envia água ao solo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.",
+          "Por que dois limites podem evitar que a bomba ligue e desligue a cada leitura?"
+        ],
+        "professionalGuidance": [
+          "Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura.",
+          "Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.",
+          "Por que dois limites podem evitar que a bomba ligue e desligue a cada leitura?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Circuito do canteiro",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Circuito do canteiro Monte o circuito. Escolha o componente que mede a umidade e o que envia água ao solo.",
+                    "hints": ["Um sensor lê uma grandeza. Um atuador muda algo no ambiente."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Sonda e lâmpada"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Relógio e bomba"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Sonda e bomba"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Um sensor lê uma grandeza. Um atuador muda algo no ambiente.",
+                        "plano-1-1": "Um sensor lê uma grandeza. Um atuador muda algo no ambiente."
+                      },
+                      "explanation": "A sonda informa a umidade. O controlador lê esse valor e pode acionar a bomba."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Dois limites",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois limites Ligue a bomba abaixo de 35% e desligue a partir de 55%. Selecione uma leitura para inspecionar o ciclo.",
+                    "hints": [
+                      "Observe a leitura de 35%. A bomba começa desligada. Em 34%, ela precisa ligar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-35-50",
+                          "label": "35% e 50%"
+                        },
+                        {
+                          "id": "plano-35-55",
+                          "label": "35% e 55%"
+                        },
+                        {
+                          "id": "plano-30-55",
+                          "label": "30% e 55%"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-35-55",
+                      "feedbackByChoiceId": {
+                        "plano-35-50": "Observe a leitura de 35%. A bomba começa desligada. Em 34%, ela precisa ligar.",
+                        "plano-30-55": "Observe a leitura de 35%. A bomba começa desligada. Em 34%, ela precisa ligar."
+                      },
+                      "explanation": "Em 34% a bomba ligou. Em 54% continuou ligada e em 55% desligou. A memória evita trocas desnecessárias."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Falha durante a rega",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Falha durante a rega A bomba estava ligada e a leitura sumiu. Programe uma parada segura e decida quando retomar o controle automático.",
+                    "hints": ["Sem leitura não dá para saber se o canteiro ainda precisa de água."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Desligar e aguardar leitura válida"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Manter estado até a leitura"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Desligar por um minuto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Sem leitura não dá para saber se o canteiro ainda precisa de água.",
+                        "plano-1-1": "Sem leitura não dá para saber se o canteiro ainda precisa de água."
+                      },
+                      "explanation": "O robô interrompeu a rega e esperou uma medição válida. A leitura de 60% manteve a bomba desligada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.",
+              "objective": "Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-projeto",
+      "contentVersion": 1,
+      "content": {
+        "title": "A mostra sustentável",
+        "description": "Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Organiza um quadro de dependências com dados, código e análise.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Integra uma contribuição simulada com histórico e atribuição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Revisa o escopo com base em prazo e dependências e registra a decisão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ordene as tarefas da mostra. Cada entrega precisa ficar pronta antes da tarefa que a utiliza.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.",
+          "Qual decisão de prazo você mudaria se a equipe recebesse mais um dia?"
+        ],
+        "professionalGuidance": [
+          "Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma.",
+          "Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.",
+          "Qual decisão de prazo você mudaria se a equipe recebesse mais um dia?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Plano de investigação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Plano de investigação Ordene as tarefas da mostra. Cada entrega precisa ficar pronta antes da tarefa que a utiliza.",
+                    "hints": [
+                      "O programa precisa da faixa de umidade. A comparação precisa de um programa funcionando."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Programar o robô"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Comparar volumes"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Definir umidade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-0", "bloco-1"],
+                      "explanation": "O plano liga Biologia, programação e análise de dados. Cada entrega tem um uso definido."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Versão com autoria",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Versão com autoria Abra a revisão de Lia. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+                    "hints": ["Uma correção muda a leitura, não a pessoa que a registrou."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Nova versão, minha medição"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Sobrescrever, medição de Lia"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Nova versão, medição de Lia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "Uma correção muda a leitura, não a pessoa que a registrou.",
+                        "plano-0-0": "Uma correção muda a leitura, não a pessoa que a registrou."
+                      },
+                      "explanation": "A nova ficha mantém o registro anterior e identifica Lia como fonte da correção."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Prazo revisto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Prazo revisto A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
+                    "hints": [
+                      "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-2-0",
+                          "label": "Adiar animação sem rever o compromisso"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "Adiar animação e justificar"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Adiar teste e justificar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2-1",
+                      "feedbackByChoiceId": {
+                        "plano-2-0": "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?",
+                        "plano-0-1": "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?"
+                      },
+                      "explanation": "O plano cabe em três dias. O registro explica por que a animação foi adiada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.",
+              "objective": "Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-defesa",
+      "contentVersion": 1,
+      "content": {
+        "title": "Defesa da proposta",
+        "description": "Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Quantifica a diferença e limita a conclusão ao piloto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Seleciona uma mídia e usa um teste para responder à objeção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Negocia escopo e critério de revisão dentro do orçamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO19",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Compare dois períodos de sete dias. Ajuste a economia em litros e escolha a afirmação que o gráfico sustenta.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.",
+          "Que nova evidência faria você ampliar o piloto para todos os canteiros?"
+        ],
+        "professionalGuidance": [
+          "Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado.",
+          "Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.",
+          "Que nova evidência faria você ampliar o piloto para todos os canteiros?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A evidência do piloto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A evidência do piloto Compare dois períodos de sete dias. Ajuste a economia em litros e escolha a afirmação que o gráfico sustenta.",
+                    "hints": [
+                      "Subtraia o consumo do robô do consumo manual. O piloto envolveu apenas um canteiro."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-20-0",
+                          "label": "20 L neste teste"
+                        },
+                        {
+                          "id": "plano-30-0",
+                          "label": "30 L neste teste"
+                        },
+                        {
+                          "id": "plano-30-1",
+                          "label": "30 L em toda estação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-30-0",
+                      "feedbackByChoiceId": {
+                        "plano-20-0": "Subtraia o consumo do robô do consumo manual. O piloto envolveu apenas um canteiro.",
+                        "plano-30-1": "Subtraia o consumo do robô do consumo manual. O piloto envolveu apenas um canteiro."
+                      },
+                      "explanation": "A diferença foi de 30 litros neste teste. Um teste não garante economia em toda estação."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma objeção",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma objeção O conselho pergunta se a bomba pode inundar a horta. Demonstre a falha do sensor e responda com a evidência adequada.",
+                    "hints": [
+                      "O gráfico mede consumo. A demonstração da falha testa o desligamento."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Mostrar a parada no teste"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Usar apenas o gráfico"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Prometer que nunca falhará"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "O gráfico mede consumo. A demonstração da falha testa o desligamento.",
+                        "plano-1-1": "O gráfico mede consumo. A demonstração da falha testa o desligamento."
+                      },
+                      "explanation": "A demonstração mostra a parada na perda do sinal. Ainda precisamos testar outras falhas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma contraproposta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma contraproposta O conselho tem R$ 180. Apresente o custo de um piloto com vistoria e responda à condição para ampliar o projeto.",
+                    "hints": [
+                      "Uma unidade custa 120 reais e a vistoria custa 40. Veja o que o conselho pede antes de ampliar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1-1",
+                          "label": "Um canteiro com vistoria e ampliação imediata"
+                        },
+                        {
+                          "id": "plano-1-1-0",
+                          "label": "Um canteiro com vistoria e nova medição antes de ampliar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-1-1-1": "Uma unidade custa 120 reais e a vistoria custa 40. Veja o que o conselho pede antes de ampliar."
+                      },
+                      "explanation": "Acordo registrado. Um canteiro com vistoria custa 160 reais. A ampliação depende dos resultados."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.",
+              "objective": "Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-direitos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Direitos na entrega",
+        "description": "Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Aplica condições de atribuição e indicação de alterações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Corrige dois usos fora da autorização registrada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Delimita a distribuição e mantém um canal de revisão dos direitos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Você adaptou as cores de uma ilustração. Monte um crédito que identifique a fonte, a licença e a mudança.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.",
+          "Por que citar quem tirou a foto não resolve a falta de autorização de imagem?"
+        ],
+        "professionalGuidance": [
+          "Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem.",
+          "Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.",
+          "Por que citar quem tirou a foto não resolve a falta de autorização de imagem?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Crédito da adaptação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Crédito da adaptação Você adaptou as cores de uma ilustração. Monte um crédito que identifique a fonte, a licença e a mudança.",
+                    "hints": [
+                      "A licença permite adaptar com atribuição. Registre também o que foi alterado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Só autora e aviso da alteração"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Crédito completo sem aviso"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Crédito completo com aviso da alteração"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A licença permite adaptar com atribuição. Registre também o que foi alterado.",
+                        "plano-1-1": "A licença permite adaptar com atribuição. Registre também o que foi alterado."
+                      },
+                      "explanation": "O crédito identifica a obra, a autora, a licença e a adaptação. A versão aponta para a fonte."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Imagem e finalidade",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Imagem e finalidade O retrato foi autorizado apenas para o mural da sala. Prepare a versão digital sem usar o rosto nem os contatos da inscrição.",
+                    "hints": [
+                      "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Desenho com telefone"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Desenho sem telefone"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Retrato sem telefone"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade.",
+                        "plano-1-1": "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade."
+                      },
+                      "explanation": "A versão usa apenas o desenho. Os telefones permanecem fora da exposição."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Termos de distribuição",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Termos de distribuição Leia as duas permissões. Escolha onde exibir a montagem com áudio e como atender um pedido de retirada.",
+                    "hints": [
+                      "As mídias têm permissões distintas. A montagem precisa respeitar ambas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Sala local e retirada registrada"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Site aberto e retirada registrada"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Sala local sem retirada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "As mídias têm permissões distintas. A montagem precisa respeitar ambas.",
+                        "plano-1-1": "As mídias têm permissões distintas. A montagem precisa respeitar ambas."
+                      },
+                      "explanation": "A sala local atende às duas autorizações. O registro permite localizar e retirar a mídia se necessário."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.",
+              "objective": "Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-avancado-exposicao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Exposição digital",
+        "description": "Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cria uma capa com mídia visual, legenda e autoria.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Integra áudio, transcrição e alternativa ao gráfico.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Publica no espaço local e verifica acesso, autoria e navegação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Escolha uma capa, combine a imagem com uma legenda verificável e inclua o crédito da ilustração.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.",
+          "Que informação da mostra precisa continuar clara para quem não puder ouvir o áudio?"
+        ],
+        "professionalGuidance": [
+          "Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente.",
+          "Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.",
+          "Que informação da mostra precisa continuar clara para quem não puder ouvir o áudio?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra Sustentável",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Componha a abertura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Componha a abertura Escolha uma capa, combine a imagem com uma legenda verificável e inclua o crédito da ilustração.",
+                    "hints": [
+                      "A ilustração representa o piloto. Uma medida local não é garantia de economia permanente."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Economia permanente com crédito"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Resultado do piloto sem crédito"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Resultado do piloto com crédito"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "A ilustração representa o piloto. Uma medida local não é garantia de economia permanente.",
+                        "plano-0-0": "A ilustração representa o piloto. Uma medida local não é garantia de economia permanente."
+                      },
+                      "explanation": "A abertura combina imagem, autoria e uma conclusão limitada à semana observada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Som e leitura",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Som e leitura Ouça ou leia o relato. Escolha a transcrição fiel e uma descrição do gráfico que funcione sem as cores.",
+                    "hints": [
+                      "A alternativa ao gráfico precisa identificar as duas medições. A transcrição preserva a informação do áudio."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Diferença com descrição por cor"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Diferença com valores dos dois métodos"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Consumo de 30 L com os dois valores"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "A alternativa ao gráfico precisa identificar as duas medições. A transcrição preserva a informação do áudio.",
+                        "plano-0-0": "A alternativa ao gráfico precisa identificar as duas medições. A transcrição preserva a informação do áudio."
+                      },
+                      "explanation": "Agora o visitante pode ler a fala e comparar os números mesmo sem ver as barras."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Publicar no aparelho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Publicar no aparelho Visite as duas telas da prévia. Confira a navegação e escolha um destino permitido para publicar a mostra neste aparelho.",
+                    "hints": [
+                      "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Site aberto"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Sala local"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta."
+                      },
+                      "explanation": "A mostra está nesta sala local. Abra pelo mapa, confira as duas telas ou baixe um cartaz sem o áudio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.",
+              "objective": "Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

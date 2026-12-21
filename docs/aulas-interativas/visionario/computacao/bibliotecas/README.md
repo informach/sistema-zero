@@ -4,7 +4,7 @@
 
 ## Evidências do Básico
 
-A seleção de oito habilidades segue a matriz da faixa. O Ensino Médio tem 26 habilidades. O Intermediário acrescenta 11 habilidades e as sete restantes estão previstas para o Avançado. A atividade da fila trabalha tanto a modelagem quanto a interpretação dos dados.
+A seleção de oito habilidades segue a matriz da faixa. O Ensino Médio tem 26 habilidades. O Intermediário acrescenta 11 habilidades e o Avançado reúne as outras sete. A atividade da fila trabalha tanto a modelagem quanto a interpretação dos dados.
 
 | Atividade | BNCC | O que observar |
 | --- | --- | --- |
@@ -53,13 +53,37 @@ A atividade de mobilidade usa quatro medições do [contador de bicicletas da po
 3. No programa de reserva, baixar uma unidade antes de verificar o estoque. Conferir o caso sem bicicleta e corrigir a sequência. Voltar à trilha e verificar a estrela na conta. Em **Simular**, fazer uma previsão e reabrir no mesmo navegador. O diário e os rascunhos ficam no dispositivo.
 4. Testar o percurso pelo teclado e por toque, baixar o gráfico e o CSV e comparar os dados. Conferir que o título escolhido no aviso é retomado na correção do mural.
 
+## Evidências do Avançado
+
+Na **Mostra Sustentável**, o estudante programa, testa e apresenta um projeto de irrigação. O mapa permite escolher qualquer uma das sete atividades. As três rodadas de cada atividade avançam em sequência. O estudante pode explicar a solução ao final ou voltar ao mapa. Os sete simuladores livres permitem registrar previsões e resultados no diário sem alterar as estrelas.
+
+| Atividade | BNCC | O que observar |
+| --- | --- | --- |
+| Gerador de formulários | EM13CO04 | Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa. |
+| Quando o modelo deve parar | EM13CO05 | Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação. |
+| Robô de irrigação | EM13CO16 | Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura. |
+| A mostra sustentável | EM13CO18 | Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma. |
+| Defesa da proposta | EM13CO19 | Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado. |
+| Direitos na entrega | EM13CO26 | Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem. |
+| Exposição digital | EM13CO22 | Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente. |
+
+As decisões sobre a fila retomam EM13CO06 e EM13CO11. A revisão de Lia e o conselho são simulados e dispensam outro participante. Para avaliar colaboração e negociação reais em EM13CO18 e EM13CO19, registre uma observação adicional em situação mediada, se houver oportunidade. Essa extensão é opcional. Os dados, as pessoas e as autorizações do projeto são fictícios.
+
+## Cadastro e conferência do Avançado
+
+1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-visionario-avancado`. Conferir os sete títulos, a variante **Explorar a Mostra Sustentável** e as 21 rodadas no [mapa de evidências](mapa-avancado.json). Publicar as atividades e a biblioteca e vinculá-la à trilha do Visionário.
+2. Em **Para o adulto**, conferir as sete habilidades do Avançado e baixar as observações. Os três níveis do Visionário contemplam os 26 códigos do Ensino Médio.
+3. No robô, comparar a leitura de 54% com os limites de desligamento de 50% e 55%. Interromper o sinal em **Simular** e registrar uma previsão. Retomar no mesmo navegador e conferir o diário.
+4. Criar uma capa, conferir a transcrição e as duas telas da mostra. Publicar na sala local e baixar o cartaz em PNG e SVG. A exposição e os textos pessoais ficam neste navegador. As estrelas são recuperadas pelas tentativas da conta. Em outro aparelho, o aluno pode refazer a exposição sem perder estrelas.
+
 ## Manutenção
 
-Os roteiros do [Básico](../../../../../packages/community-kids/public/computacao-visionario/basico/roteiro.json) e do [Intermediário](../../../../../packages/community-kids/public/computacao-visionario/intermediario/roteiro.json) contêm textos, evidências e critérios. Os geradores validam cada atividade antes de escrever os arquivos.
+Os roteiros do [Básico](../../../../../packages/community-kids/public/computacao-visionario/basico/roteiro.json), do [Intermediário](../../../../../packages/community-kids/public/computacao-visionario/intermediario/roteiro.json) e do [Avançado](../../../../../packages/community-kids/public/computacao-visionario/avancado/roteiro.json) contêm textos, evidências e critérios. Os geradores validam cada atividade antes de escrever os arquivos.
 
 ```sh
 bun docs/aulas-interativas/visionario/computacao/bibliotecas/basico.ts
 bun docs/aulas-interativas/visionario/computacao/bibliotecas/intermediario.ts
+bun docs/aulas-interativas/visionario/computacao/bibliotecas/avancado.ts
 bunx biome format --write docs/aulas-interativas/visionario/computacao/bibliotecas/*.json
 cd packages/community-kids
 bun test ./tests/computacao-*.test.ts

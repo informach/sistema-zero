@@ -6,6 +6,8 @@
 
 - [Computação · Cidade em Movimento](computacao/bibliotecas/README.md#evidências-do-intermediário) é a biblioteca intermediária com dez atividades individuais, 30 rodadas e dez simuladores.
 
+- [Computação · Mostra Sustentável](computacao/bibliotecas/README.md#evidências-do-avançado) é a biblioteca avançada com sete atividades individuais, 21 rodadas e sete simuladores.
+
 - [Matemática olímpica](matematica-olimpica/README.md) para estudantes de 15 a 17 anos.
 
 - [Educação financeira](educacao-financeira/README.md): curso em vídeo para 15 a 17 anos, com materiais de consulta, três bibliotecas de prática e simulado.
