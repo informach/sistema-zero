@@ -114,7 +114,7 @@ export function FaiscaProjectCard({
           </button>
         ) : null}
         {open && menu ? (
-          <div ref={menuRef} className="fx-projeto__menu">
+          <div ref={menuRef} role="group" aria-label={menu.label} className="fx-projeto__menu">
             {menu.children}
           </div>
         ) : null}
