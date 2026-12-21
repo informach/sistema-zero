@@ -14,6 +14,8 @@ Duas rotinas entregam o mesmo resultado nesta simulação. Uma compara cada linh
 
 **Faça você.** Escolha a rotina com menos operações para oito linhas e estime a contagem.
 
+**Rever.** Uma passagem visita cada linha uma vez. Comparar todos os pares exige uma passagem inteira para cada linha.
+
 **Pistas.** Some uma visita por linha em cada passagem. Duas passagens por oito linhas usam oito mais oito operações.
 
 ## Sinal interrompido
@@ -25,6 +27,8 @@ A associação usa uma conexão instável. Uma ferramenta abre mais rápido e pe
 **Na tela.** Interromper as duas versões depois do segundo campo. Comparar o que reaparece ao voltar.
 
 **Faça você.** Escolha a opção que recupera o trabalho e um teste que comprove isso.
+
+**Rever.** Cronometre também o trabalho que precisa ser refeito. Uma ferramenta rápida na abertura pode ser lenta na retomada.
 
 **Pistas.** O tempo de abertura é apenas uma parte da tarefa. Provoque a mesma interrupção e conte os campos recuperados.
 

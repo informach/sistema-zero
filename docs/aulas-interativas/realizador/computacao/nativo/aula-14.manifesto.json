@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.",
+              "rever": "Verifique a autorização antes do crédito. Uma licença pode exigir o nome da obra, de quem criou e a origem do material.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A ata de hoje confirma 10 h. A versão anterior, de 9 h, foi enviada ao grupo de inscritos. A autorização cobre apenas esse grupo.",
+              "rever": "Uma correção precisa alcançar quem recebeu o horário anterior. Confira o que a pessoa consegue entender sem ouvir o áudio.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

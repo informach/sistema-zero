@@ -146,3 +146,17 @@ test('As aulas entregam as 26 referências ao mapa do professor, com as posiçõ
     expect(efetivas.find((r) => r.code === code)).toMatchObject({ code, text, from: 'lessons' })
   }
 })
+test('Rever oferece um lembrete próprio em cada prática, com texto disponível para gravação', () => {
+  const voz = readFileSync(pasta + '../vozes/aulas-realizador.elevenlabs.txt', 'utf8')
+  const lembretes = new Set<string>()
+  for (const file of curso.lessonFiles) {
+    const bloco = JSON.parse(readFileSync(pasta + file, 'utf8')).blocks[2].content
+    for (const m of bloco.activity.momentos) {
+      const { config, prompt, hints } = m.interaction
+      expect([config.quadro, config.historia, prompt, ...hints]).not.toContain(m.rever)
+      expect(voz).toContain(m.rever)
+      lembretes.add(m.rever)
+    }
+  }
+  expect(lembretes.size).toBe(30)
+})

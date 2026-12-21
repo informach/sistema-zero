@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações.",
+              "rever": "Inclua no tempo total tanto a entrada dos dados quanto a conferência de possíveis duplicações.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -66,7 +66,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Só a equipe pode alterar os arquivos. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+              "rever": "Imagine uma pessoa que chega depois da reunião e usa apenas o teclado. Como ela recupera o que mudou e comenta?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

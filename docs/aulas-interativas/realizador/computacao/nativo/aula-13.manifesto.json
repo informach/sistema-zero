@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A reunião tem moderação e canal reservado. Nada será publicado. A pessoa atingida não precisa se explicar diante do grupo.",
+              "rever": "É possível acolher em particular e pedir ajuda à moderação. Pense em quem precisa receber o relato e quais dados deve levar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Às 20 h chegam dois avisos comuns e uma urgência. O próximo turno inicia às 8 h. Há uma pessoa de plantão.",
+              "rever": "Separe o que exige resposta imediata do que pode aguardar. Como o próximo turno encontrará as pendências?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

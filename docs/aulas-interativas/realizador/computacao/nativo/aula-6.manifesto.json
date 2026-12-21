@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
+              "rever": "O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.",
+              "rever": "Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

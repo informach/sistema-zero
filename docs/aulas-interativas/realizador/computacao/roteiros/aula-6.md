@@ -14,6 +14,8 @@ Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador li
 
 **Faça você.** Monte o caminho do pedido até a agenda remota.
 
+**Rever.** O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?
+
 **Pistas.** A consulta sai do aparelho. O roteador liga a rede local ao provedor.
 
 ## Um balcão pode continuar?
@@ -25,6 +27,8 @@ Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro bal
 **Na tela.** Desligar o serviço central e comparar um terminal extra com uma fila local de pendências.
 
 **Faça você.** Preserve o pedido durante a queda sem confirmar uma vaga incerta.
+
+**Rever.** Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.
 
 **Pistas.** Um segundo aparelho pode depender do mesmo serviço. Separe receber uma solicitação de garantir a vaga.
 

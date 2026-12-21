@@ -14,6 +14,8 @@ Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse tr
 
 **Faça você.** Termine em até 20 minutos, com revisão humana e possibilidade de correção.
 
+**Rever.** Inclua no tempo total tanto a entrada dos dados quanto a conferência de possíveis duplicações.
+
 **Pistas.** Some o tempo das duas etapas. O plano precisa incluir a revisão.
 
 ## Uma agenda que outra pessoa consegue revisar
@@ -25,6 +27,8 @@ Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontece
 **Na tela.** Simular a entrada de quem revisa e verificar se é possível comentar e recuperar uma versão sem mouse.
 
 **Faça você.** Permita revisar em outro horário, com teclado e sem edição pública.
+
+**Rever.** Imagine uma pessoa que chega depois da reunião e usa apenas o teclado. Como ela recupera o que mudou e comenta?
 
 **Pistas.** Quem precisa de permissão para editar? Garanta uma opção para outro horário e uma alternativa ao arrasto.
 

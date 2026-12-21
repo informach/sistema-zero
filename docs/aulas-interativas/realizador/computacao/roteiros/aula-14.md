@@ -14,6 +14,8 @@ A associação tem um gráfico próprio, um ícone com licença aberta que exige
 
 **Faça você.** Escolha um recurso autorizado e indique a autoria correspondente.
 
+**Rever.** Verifique a autorização antes do crédito. Uma licença pode exigir o nome da obra, de quem criou e a origem do material.
+
 **Pistas.** Quais dois materiais têm uma permissão conhecida? Confirme que a ficha descreve a obra escolhida.
 
 ## Corrigir o horário
@@ -25,6 +27,8 @@ O primeiro aviso dizia que a oficina começaria às nove horas. A ata mais recen
 **Na tela.** Mostrar a prévia do aviso corrigido, a transcrição e o grupo que receberia a atualização.
 
 **Faça você.** Corrija o aviso no canal de origem e permita consultar a informação sem som.
+
+**Rever.** Uma correção precisa alcançar quem recebeu o horário anterior. Confira o que a pessoa consegue entender sem ouvir o áudio.
 
 **Pistas.** Comece pela ata atualizada. Confira se o texto funciona sem áudio e se o destino é o correto.
 

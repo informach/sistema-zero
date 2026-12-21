@@ -9,6 +9,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { Documento } from './oficina-documentos'
+import { Fila } from './oficina-fila'
 import { Agenda } from './oficina-projeto'
 import { type Cenario, emFila, type Plano, type Quadro } from './oficina-simulador'
 
@@ -135,12 +136,21 @@ export function PainelOficina({ c, p, q, passo, contador, total, demo, fim, erro
         <Agenda inicio={p[0]! + 4} />
       ) : (
         <>
-          {['arquivo', 'versao', 'minimo', 'apoio', 'ia', 'boletim'].includes(c.cena) ? (
+          {q.intervalos ? (
+            <Fila intervalos={q.intervalos} explorar={fim} />
+          ) : ['arquivo', 'versao', 'minimo', 'apoio', 'ia', 'boletim'].includes(c.cena) ? (
             <Documento c={c} q={q} p={p} passo={passo} />
           ) : (
             <Grafico q={q} c={c} retorno={c.cena === 'rede' && passo > 4} />
           )}
-          {q.codigo && (
+          {q.comparacao && (
+            <div className="of-pares" role="group" aria-label="Resultados preservados">
+              {q.comparacao.map((x) => (
+                <span key={x}>{x}</span>
+              ))}
+            </div>
+          )}
+          {q.codigo && q.codigo.length > 0 && (
             <code className="of-codigo">
               {q.codigo.map((op, i) => (
                 <span key={String(i) + op}>
@@ -150,8 +160,17 @@ export function PainelOficina({ c, p, q, passo, contador, total, demo, fim, erro
               ))}
             </code>
           )}
-          <div className="ea-leitura" role="status" data-erro={erro}>
-            <strong>{q.texto}</strong>
+          <div
+            className="ea-leitura"
+            role="status"
+            tabIndex={-1}
+            aria-atomic="true"
+            data-erro={erro}
+          >
+            <strong>
+              {fim && q.intervalos ? 'Evento original • ' : ''}
+              {q.texto}
+            </strong>
             {q.nota && <small>{q.nota}</small>}
           </div>
         </>

@@ -14,6 +14,8 @@ Uma associação oferece uma oficina de pequenos reparos. Você precisa consulta
 
 **Faça você.** Guarde o aviso e comprove que ele abre sem conexão.
 
+**Rever.** Um link guarda o caminho até o site. Uma cópia completa leva o conteúdo para o aparelho. O que acontece se você desligar a rede?
+
 **Pistas.** Qual opção traz o conteúdo junto? Um nome na pasta não garante que o arquivo abre.
 
 ## Recuperar sem perder o original
@@ -25,6 +27,8 @@ A versão um da agenda estava correta. Uma alteração na versão dois apagou o 
 **Na tela.** Comparar arquivos de origem e divulgação. Mostrar o sábado reaparecendo na nova cópia.
 
 **Faça você.** Recupere o sábado em uma versão editável e preserve as anteriores.
+
+**Rever.** Antes de corrigir, confira duas coisas na origem. Ela permite editar? Ainda contém os dois dias?
 
 **Pistas.** Confira qual fonte tem os dois dias. Escolha um destino que ainda não existe.
 

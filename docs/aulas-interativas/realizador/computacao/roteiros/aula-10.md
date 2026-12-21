@@ -14,6 +14,8 @@ Uma etiqueta com o número três guarda um dado. Um gerador pode usar esse mesmo
 
 **Faça você.** Gere e execute a sequência de senhas 41, 42 e 43.
 
+**Rever.** Um programa pode produzir instruções para outro executar. Acompanhe o contador antes e depois de cada emissão.
+
 **Pistas.** O número de cópias por si só não emite uma senha. Cada emissão avança o contador uma vez.
 
 ## O teste terminou cedo
@@ -25,6 +27,8 @@ O verificador interrompe o programa depois de três passos. A rotina precisa de 
 **Na tela.** Comparar a interrupção no terceiro passo e o fim do lote no quarto. Distinguir teste local e afirmação universal.
 
 **Faça você.** Conclua o lote e interprete o limite da primeira tentativa.
+
+**Rever.** O teste parou por causa de um limite. Observe o que acontece ao permitir mais um passo antes de tirar conclusões.
 
 **Pistas.** Quantos pedidos faltavam quando o teste parou? Uma execução específica não explica todos os programas.
 

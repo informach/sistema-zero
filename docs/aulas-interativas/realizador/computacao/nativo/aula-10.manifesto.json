@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. Uma etiqueta não executa comandos.",
+              "rever": "Um programa pode produzir instruções para outro executar. Acompanhe o contador antes e depois de cada emissão.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A tarefa executa um pedido por passo. Restam quatro pedidos. A primeira tentativa parou ao atingir o limite de três passos.",
+              "rever": "O teste parou por causa de um limite. Observe o que acontece ao permitir mais um passo antes de tirar conclusões.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

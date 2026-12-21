@@ -14,6 +14,8 @@ Cada intervalo começa com as chegadas. As saídas só acontecem ao final. Uma s
 
 **Faça você.** Encontre o pico real e o saldo depois do segundo intervalo.
 
+**Rever.** O maior número de pessoas pode ocorrer antes de uma saída. Registre a ocupação a cada mudança.
+
 **Pistas.** Após o primeiro intervalo, duas pessoas permanecem. Some as próximas cinco antes de retirar três.
 
 ## Mesma procura, outra fila
@@ -24,7 +26,9 @@ Duas agendas recebem oito pessoas por hora. Se quatro chegarem em cada meia hora
 
 **Na tela.** Contrastar duas distribuições com a mesma capacidade e levar a espera para o intervalo seguinte.
 
-**Faça você.** Reproduza o dia de evento e estime a maior fila após o atendimento de cada intervalo.
+**Faça você.** Simule o evento e estime a maior fila que sobra após uma rodada de atendimento.
+
+**Rever.** Quem espera no fim da primeira meia hora entra na conta da segunda. Oito chegadas podem formar filas diferentes.
 
 **Pistas.** Use as chegadas registradas no evento. No primeiro intervalo compare seis chegadas com quatro atendimentos.
 

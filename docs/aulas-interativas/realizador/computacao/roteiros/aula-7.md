@@ -14,6 +14,8 @@ A oficina distribui uma senha numérica impressa. Para conferir presença, a rec
 
 **Faça você.** Confirme presença sem coletar dados além do necessário.
 
+**Rever.** Pense na tarefa da recepção. Para cada campo, pergunte o que a equipe deixaria de conseguir fazer sem ele.
+
 **Pistas.** Que dados a pessoa já tem na mão? Restrinja a consulta a quem confere a entrada.
 
 ## Uma mensagem inesperada
@@ -25,6 +27,8 @@ Uma mensagem afirma ser do suporte e pede um código de verificação. Esses có
 **Na tela.** Exibir só um cartão fictício, sem campo de código. Simular o encerramento e a escolha do canal.
 
 **Faça você.** Proteja a conta e confira o pedido por um caminho independente.
+
+**Rever.** Um contato pode imitar o suporte. Como você chegaria à ajuda se apagasse a mensagem recebida?
 
 **Pistas.** O código é de uso pessoal. Escolha um canal conhecido antes da mensagem.
 

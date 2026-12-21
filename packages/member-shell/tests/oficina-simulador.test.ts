@@ -8,6 +8,7 @@ import {
 import {
   calcular,
   cenarios,
+  simularFila,
   simularOficina,
 } from '../src/components/activity-library/games/explorador/oficina-simulador'
 
@@ -90,4 +91,25 @@ test('A agenda conserva lugares e pessoas, inclusive nos extremos, e preserva as
   }
   expect(validos).toEqual([5, 6])
   expect(calcular(4, 8, [5, 3])).toMatchObject({ livres: 1, espera: 1 })
+})
+test('A fila respeita o limite por turno e transporta a espera para o intervalo seguinte', () => {
+  for (let n = 0; n <= 8; n++) {
+    const [primeira, segunda] = simularFila(n)
+    expect(primeira!.chegadas + segunda!.chegadas).toBe(8)
+    expect(segunda!.anterior).toBe(primeira!.espera)
+    expect(segunda!.atendidos + primeira!.atendidos + segunda!.espera).toBe(8)
+    expect(segunda!.espera).toBe(Math.max(0, 4 - n))
+    expect(Math.max(segunda!.espera, primeira!.espera)).toBe(Math.abs(4 - n))
+  }
+  expect(simularOficina(cena(8, 1), [1, 1, 1]).at(-1)?.intervalos).toEqual(simularFila(6))
+})
+test('A comparação preserva os dois cenários apenas quando solicitada e mostra as esperas reais', () => {
+  for (let a = 0; a < 4; a++) {
+    const completa = simularOficina(cena(15, 1), [a, 0, 1]).at(-1)!
+    expect(completa.comparacao).toHaveLength(2)
+    expect(completa.comparacao![0]).toContain(Math.max(0, 2 - a) + ' em espera')
+    expect(completa.comparacao![1]).toContain(Math.max(0, a - 1) + ' em espera')
+    expect(simularOficina(cena(15, 1), [a, 0, 0]).at(-1)?.comparacao).toBeUndefined()
+    expect(simularOficina(cena(15, 1), [a, 1, 1]).at(-1)?.comparacao?.[0]).toContain('oculta')
+  }
 })

@@ -45,14 +45,14 @@ export function exportar(inicio: number, atual: number, historico: readonly numb
   const seguro = (n: number) => (opcoes.includes(n) ? n : 5)
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Agenda de atendimento · Oficina do Bairro</title><style>
- *{box-sizing:border-box}body{max-width:760px;margin:0 auto;padding:clamp(14px,4vw,36px);font:1.1rem/1.5 system-ui;background:#f1f3ff;color:#202556}h1{line-height:1.16} small{font-weight:800;letter-spacing:.08em}input{width:100%;accent-color:#3b43a6;min-height:44px}button{font:inherit;min-height:46px;border:none;border-radius:12px;font-weight:700;margin:5px;padding:10px;background:#303c86;color:white}button:first-of-type{background:#ffd765;color:#151d4a}article,li{border-radius:16px;background:white;padding:14px 18px;margin:12px 0;box-shadow:0 3px 0 #dce2f6}ol{padding-left:24px}output{font-weight:bold}p{margin:6px 0} @media print{button,input{display:none}li,article{break-inside:avoid}}</style>
+ *{box-sizing:border-box}body{max-width:760px;margin:0 auto;padding:clamp(14px,4vw,36px);font:1.1rem/1.5 system-ui;background:#f1f3ff;color:#202556}h1{line-height:1.16} small{font-weight:800;letter-spacing:.08em}input{width:100%;accent-color:#3b43a6;min-height:44px}button{font:inherit;min-height:46px;border:none;border-radius:12px;font-weight:700;margin:5px;padding:10px;background:#303c86;color:white}button:first-of-type{background:#ffd765;color:#151d4a}button:disabled{background:#e1e4ef;color:#414565}article,li{border-radius:16px;background:white;padding:14px 18px;margin:12px 0;box-shadow:0 3px 0 #dce2f6}ol{padding-left:24px}output{font-weight:bold}p{margin:6px 0} @media print{button,input{display:none}li,article{break-inside:avoid}}</style>
  <main><small>OFICINA DO BAIRRO</small><h1>Agenda de atendimento</h1>
  <p>Divida dez vagas entre os dois turnos. Cada pessoa só pode vir no horário pedido. Tente manter no máximo uma pessoa em espera em cada cenário.</p>
  <article><label for="m">Vagas de manhã</label> <output for="m" id="n"></output><input id="m" type="range" min="0" max="10" value="${seguro(atual)}"><div id="resultado" role="status"></div></article>
  <button id="salvar">Guardar divisão</button><button id="inicial">Voltar ao plano da aula</button><button id="print">Imprimir ou salvar PDF</button>
  <article>
  <h2>Experimente outra procura</h2>
- <p>Preveja o efeito de mudar os pedidos. A divisão de vagas continua a mesma da agenda acima.</p>
+ <p>Preveja o efeito de mudar os pedidos. A divisão de vagas continua a mesma da agenda acima. Imprima para guardar este teste.</p>
  <label for="pm">Pedidos de manhã</label> <output id="nm" for="pm"></output>
  <input id="pm" type="range" min="0" max="10" value="5">
  <label for="pt">Pedidos à tarde</label> <output id="nt" for="pt"></output>
@@ -75,6 +75,8 @@ export function exportar(inicio: number, atual: number, historico: readonly numb
  el('pm').oninput=el('pt').oninput=simular
  function mostrar(){
  simular()
+ el('salvar').disabled=planos.includes(+m.value)
+ el('salvar').textContent=planos.includes(+m.value)?'Divisão guardada':'Guardar divisão'
  el('n').textContent=m.value+' • à tarde '+(10-m.value)
  el('resultado').replaceChildren(...dados[+m.value].map(t=>{const p=document.createElement('p');p.textContent=t;return p}))
  el('historico').replaceChildren(...planos.map(x=>{const li=document.createElement('li');li.textContent=dados[x].join(' ');return li}))
@@ -117,6 +119,7 @@ export function Agenda({ inicio }: { inicio: number }) {
           max="10"
           value={manha}
           aria-label="Vagas de manhã"
+          aria-valuetext={manha + ' de manhã e ' + (10 - manha) + ' à tarde'}
           onChange={(e) => mudar(Number(e.target.value))}
         />
       </label>
@@ -163,8 +166,8 @@ export function Agenda({ inicio }: { inicio: number }) {
         Baixar agenda
       </button>
       <small>
-        Baixe antes de sair. No arquivo, você pode mudar também a procura de cada turno e imprimir
-        as divisões guardadas, mesmo sem internet.
+        As divisões extras duram até sair da aula. Baixe para conservá-las. No arquivo, você pode
+        mudar também a procura de cada turno e imprimir as divisões guardadas, mesmo sem internet.
       </small>
       {erro && (
         <p role="alert">Não foi possível gerar o arquivo. Tente baixar em outro navegador.</p>

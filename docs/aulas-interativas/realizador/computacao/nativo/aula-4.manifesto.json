@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido.",
+              "rever": "Duas linhas com o mesmo código podem ter vindo da mesma pessoa. Separe os cancelamentos antes de contar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,11 +69,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.",
+              "rever": "Uma linha muda de posição quando você reorganiza a tabela. Qual informação continua ligada à mesma reserva?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mude somente a senha 33 para a tarde e conserve a situação ativa.",
+                "prompt": "Passe a reserva 33 para a tarde e mantenha a inscrição ativa.",
                 "hints": ["A senha não é o número da linha.", "Mude só o campo do horário."],
                 "config": {
                   "mechanic": "aula_rl_computacao",
@@ -98,7 +98,7 @@
                   "planos": [[1, 1]],
                   "ajuste": "Confira a primeira coluna antes de editar.",
                   "tente": "O pedido continua ativo. Altere o turno.",
-                  "explanation": "O horário da senha 33 mudou. As outras duas fichas foram preservadas."
+                  "explanation": "A reserva 33 passou para a tarde. As outras duas fichas foram preservadas."
                 }
               }
             }

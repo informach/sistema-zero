@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Há 8 vagas no dia. Cada pessoa só pode comparecer no turno pedido. A tarde recebe as vagas que restam depois de reservar as da manhã.",
+              "rever": "Um lugar livre à tarde só atende quem pode ir nesse turno. Confira a fila e as vagas livres separadamente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Cenário A • 6 pedidos de manhã e 3 à tarde. B • 4 de manhã e 5 à tarde. O turno não muda. A agenda deve mostrar a espera e preservar as duas simulações.",
+              "rever": "Mantenha a mesma divisão de vagas nos dois testes. Compare o maior número de pessoas em espera antes de escolher.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

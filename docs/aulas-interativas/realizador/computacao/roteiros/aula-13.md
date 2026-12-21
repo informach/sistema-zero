@@ -14,6 +14,8 @@ Durante uma reunião virtual, alguém publica uma mensagem discriminatória. Rep
 
 **Faça você.** Apoie a pessoa e encaminhe o caso sem ampliar a exposição.
 
+**Rever.** É possível acolher em particular e pedir ajuda à moderação. Pense em quem precisa receber o relato e quais dados deve levar.
+
 **Pistas.** Pense em quem precisa ver a mensagem. Use o canal reservado e limite o registro.
 
 ## Uma pausa sem perder o fio
@@ -25,6 +27,8 @@ O grupo encerra o atendimento às dezoito horas. Uma pessoa está de plantão pa
 **Na tela.** Distribuir avisos em uma linha de tempo e mostrar a anotação de retomada.
 
 **Faça você.** Preserve o descanso da equipe e a continuidade do atendimento.
+
+**Rever.** Separe o que exige resposta imediata do que pode aguardar. Como o próximo turno encontrará as pendências?
 
 **Pistas.** Separe lembretes comuns de urgências. Depois da pausa, quem assume precisa saber o que falta.
 

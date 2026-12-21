@@ -26,11 +26,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O anúncio não cita registro. A consulta simulada ao órgão não trouxe confirmação. A ausência de resultado não prova fraude.",
+              "rever": "Comentários descrevem experiências de outras pessoas. Para conferir um reconhecimento, procure quem tem autoridade para concedê-lo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Investigue a certificação e redija uma conclusão proporcional à evidência.",
+                "prompt": "Escolha onde verificar o certificado e o que já é possível afirmar.",
                 "hints": [
                   "Uma opinião favorável confirma o reconhecimento oficial?",
                   "Sem confirmação, evite tanto a garantia quanto a acusação."
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Resumo automático • 10 vagas. Registro de hoje • 8 lugares, 2 reservas ativas. Nenhuma outra fonte foi fornecida.",
+              "rever": "Um texto gerado por inteligência artificial pode soar convincente e errar uma conta. Refazer a conta exige uma fonte independente.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

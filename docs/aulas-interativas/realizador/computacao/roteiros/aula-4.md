@@ -14,6 +14,8 @@ Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva,
 
 **Faça você.** Conte os pedidos ativos sem duplicação.
 
+**Rever.** Duas linhas com o mesmo código podem ter vindo da mesma pessoa. Separe os cancelamentos antes de contar.
+
 **Pistas.** Primeiro retire os cancelados. O código 31 entrou duas vezes na tabela.
 
 ## Mudar só uma inscrição
@@ -24,7 +26,9 @@ A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode
 
 **Na tela.** Reordenar a tabela, destacar a senha e atualizar o turno em uma linha.
 
-**Faça você.** Mude somente a senha 33 para a tarde e conserve a situação ativa.
+**Faça você.** Passe a reserva 33 para a tarde e mantenha a inscrição ativa.
+
+**Rever.** Uma linha muda de posição quando você reorganiza a tabela. Qual informação continua ligada à mesma reserva?
 
 **Pistas.** A senha não é o número da linha. Mude só o campo do horário.
 

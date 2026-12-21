@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Cada comparação ou visita custa 1 operação neste modelo. Compare todas com todas ou faça duas passagens. As duas rotinas já foram verificadas.",
+              "rever": "Uma passagem visita cada linha uma vez. Comparar todos os pares exige uma passagem inteira para cada linha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.",
+              "rever": "Cronometre também o trabalho que precisa ser refeito. Uma ferramenta rápida na abertura pode ser lenta na retomada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

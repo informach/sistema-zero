@@ -14,6 +14,8 @@ A equipe pode abrir oito lugares, distribuídos entre manhã e tarde. Há cinco 
 
 **Faça você.** Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.
 
+**Rever.** Um lugar livre à tarde só atende quem pode ir nesse turno. Confira a fila e as vagas livres separadamente.
+
 **Pistas.** O total de vagas não indica se elas estão no horário necessário. Depois de reservar cinco lugares de manhã, quantos sobram?
 
 ## Uma ferramenta para usar de novo
@@ -25,6 +27,8 @@ Agora são dez vagas. A procura pode ser maior de manhã ou à tarde. Escolha um
 **Na tela.** Comparar os dois cenários, mostrar as filas por turno e exportar uma agenda com os testes que ajudaram na decisão.
 
 **Faça você.** Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.
+
+**Rever.** Mantenha a mesma divisão de vagas nos dois testes. Compare o maior número de pessoas em espera antes de escolher.
 
 **Pistas.** Teste primeiro a maior procura de manhã e depois a maior procura da tarde. Com dez vagas, a manhã precisa de pelo menos cinco e a tarde de pelo menos quatro. Registre as duas filas.
 

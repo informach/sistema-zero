@@ -12,7 +12,9 @@ Um anúncio oferece uma formação com certificado reconhecido. Há muitos comen
 
 **Na tela.** Separar propaganda, comentário e consulta ao cadastro público simulado. Mostrar o resultado inconclusivo.
 
-**Faça você.** Investigue a certificação e redija uma conclusão proporcional à evidência.
+**Faça você.** Escolha onde verificar o certificado e o que já é possível afirmar.
+
+**Rever.** Comentários descrevem experiências de outras pessoas. Para conferir um reconhecimento, procure quem tem autoridade para concedê-lo.
 
 **Pistas.** Uma opinião favorável confirma o reconhecimento oficial? Sem confirmação, evite tanto a garantia quanto a acusação.
 
@@ -25,6 +27,8 @@ Um assistente de inteligência artificial escreveu que há dez vagas. O document
 **Na tela.** Marcar a frase inventada, consultar o documento e substituir a quantidade na prévia do aviso.
 
 **Faça você.** Corrija o número disponível e deixe claro como o aviso foi preparado.
+
+**Rever.** Um texto gerado por inteligência artificial pode soar convincente e errar uma conta. Refazer a conta exige uma fonte independente.
 
 **Pistas.** Comece pelo documento da associação. Desconte as reservas e identifique quem revisou.
 

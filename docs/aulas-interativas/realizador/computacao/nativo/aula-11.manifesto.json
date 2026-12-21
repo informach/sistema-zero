@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada.",
+              "rever": "Marque a posição do carrinho depois de cada comando. Em qual linha ele pode passar pela coluna do meio?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Pista reta • livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.",
+              "rever": "O sensor consulta a próxima casa antes do movimento. Escolha o que fazer quando o caminho está livre e quando aparece uma caixa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

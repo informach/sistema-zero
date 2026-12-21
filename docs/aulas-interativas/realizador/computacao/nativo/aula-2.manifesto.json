@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Pedidos A, B e C, nessa ordem. Há duas vagas. Cada pedido é de uma pessoa. Ninguém deve desaparecer da lista.",
+              "rever": "Anote a ordem de chegada e marque uma vaga de cada vez. Qual pedido continua na fila quando a última vaga acaba?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Um pedido por vez. Resta uma vaga. O registro da reserva diminui o saldo. O comprovante vem após o registro.",
+              "rever": "Pense no que o próximo atendente verá no sistema assim que a pessoa receber o comprovante.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

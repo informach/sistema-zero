@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "A senha já identifica o pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.",
+              "rever": "Pense na tarefa da recepção. Para cada campo, pergunte o que a equipe deixaria de conseguir fazer sem ele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -40,7 +40,7 @@
                   "cena": "minimo",
                   "historia": "A oficina distribui uma senha numérica impressa. Para conferir presença, a recepção precisa da senha e do turno. Pedir documento completo e informações de saúde sem finalidade explicada amplia a exposição. Também importa decidir quem verá a lista.",
                   "titulo": "Uma ficha mais curta",
-                  "quadro": "A senha já identifica o pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.",
+                  "quadro": "A senha de atendimento é o número do pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.",
                   "grupos": [
                     {
                       "nome": "Ficha",
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.",
+              "rever": "Um contato pode imitar o suporte. Como você chegaria à ajuda se apagasse a mensagem recebida?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

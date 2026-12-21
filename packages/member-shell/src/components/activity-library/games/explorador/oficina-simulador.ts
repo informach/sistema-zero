@@ -11,6 +11,8 @@ export type Quadro = {
   nota: string
   foco: number
   barras?: number[]
+  intervalos?: readonly Intervalo[]
+  comparacao?: string[]
   robo?: number
   caminho?: number[]
   codigo?: string[]
@@ -37,6 +39,16 @@ export function calcular(manha: number, total: number, pedidos: readonly [number
     espera: turnos.reduce((s, t) => s + t.espera, 0),
     livres: turnos.reduce((s, t) => s + t.livres, 0),
   }
+}
+type Intervalo = { chegadas: number; anterior: number; atendidos: number; espera: number }
+export function simularFila(primeiro: number): Intervalo[] {
+  let pendentes = 0
+  return [primeiro, 8 - primeiro].map((chegadas) => {
+    const anterior = pendentes
+    const atendidos = Math.min(4, anterior + chegadas)
+    pendentes = anterior + chegadas - atendidos
+    return { chegadas, anterior, atendidos, espera: pendentes }
+  })
 }
 export const cenarios = [
   [6, 3],
@@ -71,14 +83,28 @@ export function partida(c: Cenario, p: Plano) {
     case 'sensor':
       return q('Teste do sensor', itens, '', -1, { robo: 0, caminho: [0] })
     case 'agenda':
-      if (a >= 0) return divisao(a + 4, 10, cenarios[0], p[1] !== 1)
+      if (a >= 0) {
+        const r = divisao(a + 4, 10, cenarios[0], p[1] !== 1)
+        return {
+          ...r,
+          texto: 'Prévia de A • ' + r.texto,
+          nota: r.nota + ' • Teste para conferir B.',
+        }
+      }
       return q(
         'Dez vagas para dois turnos',
         ['Manhã • ?', 'Tarde • ?'],
         'Ajuste a divisão e teste os dois cenários.',
       )
     case 'acordo':
-      if (a >= 0) return divisao(a + 3, 8, [5, 3])
+      if (a >= 0)
+        return q(
+          'Divisão das oito vagas',
+          ['Manhã • ' + (a + 3), 'Tarde • ' + (5 - a)],
+          'Estime a espera antes de testar.',
+          -1,
+          { barras: [a + 3, 5 - a] },
+        )
       return q('Pedidos por turno', ['Manhã • 5', 'Tarde • 3'], 'Distribua oito vagas.', -1, {
         barras: [5, 3],
       })
@@ -221,7 +247,9 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
               'Resposta • ' + nomes[i],
               i === 0
                 ? 'A agenda chegou ao navegador.'
-                : 'A resposta volta para a rede da associação.',
+                : i === 2
+                  ? 'O provedor encaminha a resposta à associação.'
+                  : 'O roteador entrega a resposta ao aparelho que fez o pedido.',
               i,
             ),
           )
@@ -367,8 +395,15 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
             : 'Informe o incidente pelo aplicativo e proteja a conta.',
       )
     case 'ocupacao': {
-      const v = a ? [2, 4] : [4, 2, 7, 4],
-        labels = a ? ['Saída 1', 'Saída 2'] : ['Entrada 1', 'Saída 1', 'Entrada 2', 'Saída 2']
+      let pessoas = 0
+      const mudancas = [4, -2, 5, -3]
+      const v = mudancas
+        .map((n) => {
+          pessoas += n
+          return pessoas
+        })
+        .filter((_, i) => !a || i % 2 === 1)
+      const labels = a ? ['Saída 1', 'Saída 2'] : ['Entrada 1', 'Saída 1', 'Entrada 2', 'Saída 2']
       return v.map((n, i) =>
         q(
           labels[i] + ' • ' + n + ' na sala',
@@ -387,27 +422,23 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       )
     }
     case 'pico': {
-      let espera = 0
-      return (a ? [6, 2] : [4, 4]).map((n, i) => {
-        const total = espera + n
-        const atendidos = Math.min(4, total)
-        const msg = n + ' chegadas + ' + espera + ' da fila'
-        espera = total - atendidos
-        return q(
-          i + 1 + 'ª meia hora • ' + msg,
+      const etapas = simularFila(a ? 6 : 4)
+      return etapas.map(({ chegadas, anterior, atendidos, espera }, i) =>
+        q(
+          i + 1 + 'ª meia hora • ' + chegadas + ' chegadas + ' + anterior + ' da fila',
           ['Atendimento • ' + atendidos, 'Espera • ' + espera],
           i
             ? 'Maior espera • ' +
-                (a ? 2 : 0) +
+                Math.max(...etapas.map((e) => e.espera)) +
                 '   /   Sua previsão • ' +
                 nomes[1] +
                 '   /   ' +
                 nomes[2]
-            : 'A fila tem prioridade no próximo intervalo.',
+            : 'Quem ficou na fila será atendido primeiro.',
           1,
-          { barras: [atendidos, espera] },
-        )
-      })
+          { barras: [atendidos, espera], intervalos: etapas.slice(0, i + 1) },
+        ),
+      )
     }
     case 'fonte':
       return passos(
@@ -537,7 +568,9 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
           ? 'A equipe pode retomar o trabalho e conferir o que mudou.'
           : 'Quem não pôde comparecer ficou sem histórico.',
         d
-          ? 'Uma pessoa pode operar sem mouse e revisar no próprio horário.'
+          ? b
+            ? 'Uma pessoa pode operar sem mouse e revisar no próprio horário.'
+            : 'O teclado funciona, mas a revisão ainda exige presença ao vivo.'
           : 'A ação exige arrastar e exclui parte da equipe.',
       )
     case 'moderacao':
@@ -583,7 +616,16 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       )
     case 'acordo': {
       const r = divisao(a + 3, 8, [5, 3])
-      return [r, { ...r, nota: r.nota + '   /   Sua previsão • ' + b }]
+      return [
+        q(
+          'Manhã • 5 pedidos',
+          [r.itens[0]!],
+          'Confira o turno da tarde antes de somar as esperas.',
+          0,
+          { barras: [r.barras![0]!] },
+        ),
+        { ...r, foco: 1, nota: r.nota + '   /   Sua previsão • ' + b },
+      ]
     }
     case 'agenda':
       return cenarios.map((pedidos, i) => {
@@ -591,6 +633,20 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
         return {
           ...r,
           texto: 'Cenário ' + (i ? 'B' : 'A') + ' • ' + r.texto,
+          ...(i && d
+            ? {
+                comparacao: cenarios.map((dados, k) => {
+                  const resultado = calcular(a + 4, 10, dados)
+                  return (
+                    (k ? 'B' : 'A') +
+                    ' • ' +
+                    (b ? 'espera oculta' : resultado.espera + ' em espera') +
+                    ' • vagas livres ' +
+                    resultado.livres
+                  )
+                }),
+              }
+            : {}),
           nota: r.nota + (i ? (d ? '   /   A e B preservados.' : '   /   B substituiu A.') : ''),
         }
       })

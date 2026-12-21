@@ -14,6 +14,8 @@ Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de ba
 
 **Faça você.** Chegue à bancada em três movimentos sem atravessar o bloqueio.
 
+**Rever.** Marque a posição do carrinho depois de cada comando. Em qual linha ele pode passar pela coluna do meio?
+
 **Pistas.** Procure uma casa livre ao lado da saída. Depois de subir, percorra a fileira até a bancada.
 
 ## Uma caixa mudou de lugar
@@ -25,6 +27,8 @@ No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada
 **Na tela.** Exibir o sinal antes de cada ação, destacar a parada e comparar os dois finais permitidos.
 
 **Faça você.** Avance nas duas casas livres e evite a colisão na terceira.
+
+**Rever.** O sensor consulta a próxima casa antes do movimento. Escolha o que fazer quando o caminho está livre e quando aparece uma caixa.
 
 **Pistas.** Comece verificando a ação para uma casa livre. Há duas opções que impedem o avanço diante da caixa.
 

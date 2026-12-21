@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas.",
+              "rever": "Imagine uma cadeira para cada lugar. Risque uma cadeira por reserva ativa e conte as que ficaram livres.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -69,7 +69,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Começo • 1 vaga. Pedidos A e B em sequência. A cada aceite, retire uma vaga. Um pedido em espera não diminui o saldo.",
+              "rever": "Se a última vaga acabou de ser ocupada, qual valor o próximo pedido deve encontrar?",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",

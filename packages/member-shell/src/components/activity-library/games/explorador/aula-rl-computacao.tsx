@@ -133,7 +133,7 @@ export function AulaRlComputacao({
     if (!modo || pausa) return
     const t = setTimeout(
       () => controle.current(),
-      passo === total ? (demo ? 2600 : 880) : demo ? 1150 : total > 10 ? 380 : 790,
+      passo === total ? (demo ? 2600 : 880) : demo ? 1650 : 1050,
     )
     return () => clearTimeout(t)
   }, [modo, pausa, passo, total, demo])
@@ -145,6 +145,17 @@ export function AulaRlComputacao({
         ?.querySelector('.fg-balloon')
         ?.scrollIntoView?.({ block: 'nearest' })
   }, [ocupado, fim, erro])
+  useEffect(() => {
+    if (ocupado || (erro < 0 && !fim)) return
+    const el = ref.current
+    const alvo =
+      erro >= 0
+        ? el?.querySelector<HTMLElement>(
+            '[data-erro=true] button:enabled,button[data-erro=true]:enabled',
+          )
+        : el?.querySelector<HTMLElement>('.ea-leitura, .of-agenda input, .of-fila input')
+    alvo?.focus({ preventScroll: true })
+  }, [ocupado, erro, fim])
   function mudar(i: number, v: number) {
     if (bloqueado || i < 0 || p[i] === v) return
     const passos = [...p]
@@ -161,7 +172,7 @@ export function AulaRlComputacao({
   }
   const status =
     erro >= 0
-      ? 'Revise • ' + c.grupos[erro]!.nome
+      ? 'Revise • ' + c.grupos[erro]!.nome + '. Você pode ajustar só essa escolha.'
       : completo
         ? 'Pronto para testar'
         : fila

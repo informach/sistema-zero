@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.",
+              "rever": "O maior número de pessoas pode ocorrer antes de uma saída. Registre a ocupação a cada mudança.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -73,11 +73,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.",
+              "rever": "Quem espera no fim da primeira meia hora entra na conta da segunda. Oito chegadas podem formar filas diferentes.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Reproduza o dia de evento e estime a maior fila após o atendimento de cada intervalo.",
+                "prompt": "Simule o evento e estime a maior fila que sobra após uma rodada de atendimento.",
                 "hints": [
                   "Use as chegadas registradas no evento.",
                   "No primeiro intervalo compare seis chegadas com quatro atendimentos."

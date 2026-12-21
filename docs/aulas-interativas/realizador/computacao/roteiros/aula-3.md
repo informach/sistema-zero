@@ -14,6 +14,8 @@ A quantidade de vagas livres muda ao longo do dia. O número de lugares de cada 
 
 **Faça você.** Calcule as vagas livres e indique o turno que ainda pode receber uma pessoa.
 
+**Rever.** Imagine uma cadeira para cada lugar. Risque uma cadeira por reserva ativa e conte as que ficaram livres.
+
 **Pistas.** Lugar ocupado diminui o saldo. Use a mesma conta de manhã e à tarde.
 
 ## Uma vaga a mais por engano
@@ -25,6 +27,8 @@ O sistema aceitava novas reservas mesmo quando o saldo era zero. Reproduza a fal
 **Na tela.** Exibir a decisão e o saldo a cada pedido. Destacar o caso em que a sala fica superlotada.
 
 **Faça você.** Aceite o primeiro pedido e envie o segundo à espera.
+
+**Rever.** Se a última vaga acabou de ser ocupada, qual valor o próximo pedido deve encontrar?
 
 **Pistas.** Qual comparação impede aceitar com zero vagas? O segundo pedido precisa enxergar o saldo atualizado.
 

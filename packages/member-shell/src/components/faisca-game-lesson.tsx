@@ -231,7 +231,11 @@ export function FaiscaGameMomentos({
           className="flex items-center justify-between gap-3 rounded-3xl bg-primary/10 p-4 text-lg leading-relaxed"
         >
           <span>
-            <strong className="mr-2">No vídeo:</strong>
+            <strong className="mr-2">
+              {momento.interaction.config.mechanic === 'aula_rl_computacao'
+                ? 'Para lembrar'
+                : 'No vídeo:'}
+            </strong>
             {momento.rever.replace(/^\s*No vídeo:\s*/i, '')}
           </span>
           <ZappyOuvirButton textos={[momento.rever]} compacto />
