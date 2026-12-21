@@ -171,7 +171,7 @@ test('o painel associa as evidências das sete habilidades ao avançado', () => 
 })
 
 test('ao anotar sem sinal, o foco volta à sonda mesmo sem controle numérico', () => {
-  const data = { experiments: [] }
+  const data: { experiments: { id: number; text: string }[] } = { experiments: [] }
   let focused = false
   const capture = runInNewContext(
     js.slice(js.indexOf('function labMove('), js.lastIndexOf('restore()')) + ';labMove',
