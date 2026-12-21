@@ -411,6 +411,9 @@ export async function run(p) {
           status: 'draft',
           audience: c.audience,
           learner: c.learner,
+          ...(c.slug === 'educacao-financeira-realizador-educadores'
+            ? { distribution: 'escola' }
+            : {}),
           modality: 'recorded',
           sequentialLock: true,
           videoBeforeActivity: false,
