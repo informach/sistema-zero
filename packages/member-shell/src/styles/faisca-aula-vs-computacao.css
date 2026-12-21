@@ -179,3 +179,14 @@
     800 16px var(--font-nunito),
     sans-serif;
 }
+.pv-grade span[data-trilha="true"] {
+  background: #95e9bb;
+  color: #103a32;
+  border-color: #ecfcee;
+}
+.pv-codigo mark {
+  color: #112f28;
+  background: #ffe17c;
+  border-radius: 5px;
+  padding: 2px 4px;
+}

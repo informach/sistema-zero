@@ -40,7 +40,7 @@ test('A busca visita os índices e o gerador emite instruções que o robô exec
 test('O robô se move na grade e para no obstáculo ou antes dele, conforme o programa', () => {
   expect(simularPulso(cena(5), [0, 0, 1, 1]).map((x) => x.robo)).toEqual([3, 0, 1, 2])
   expect(simularPulso(cena(5), [1, 1, 0, 0]).map((x) => x.robo)).toEqual([7, 8, 5, 2])
-  expect(simularPulso(cena(5), [1, 0, 1, 0]).map((x) => x.robo)).toEqual([7, 4])
+  expect(simularPulso(cena(5), [1, 0, 1, 0]).map((x) => x.robo)).toEqual([7, 7])
   expect(simularPulso(cena(5, 1), [1, 0]).at(-1)?.foco).toBe(2)
   expect(simularPulso(cena(5, 1), [1, 1]).at(-1)?.texto).toBe('Colisão')
 })
@@ -85,4 +85,26 @@ test('O painel leva até oito registros como texto e a proposta nasce em branco'
   expect(html).toContain('id="decisao"></textarea>')
   expect(html).toContain('beforeprint')
   expect(exportarHorta(8, 2, umido)).not.toContain('id="aula"')
+})
+test('O teste de abertura não afirma que o arquivo foi salvo', () => {
+  for (const v of [0, 1])
+    expect(simularPulso(cena(2, 1), [v, 0, 0]).at(-1)?.texto).toContain('abertura')
+  expect(simularPulso(cena(2, 1), [1, 0, 1]).at(-1)?.texto).toContain('salvo')
+})
+test('Uma falha no calor continua visível depois do dia úmido', () => {
+  const t = simularPulso(cena(15, 1), [0, 1, 1])
+  expect(t.at(-1)?.itens).toEqual(['Quente • reserva de 1 L', 'Úmido • reserva de 3 L'])
+  expect(t.at(-1)?.nota).toContain('Dia quente')
+  expect(simularPulso(cena(15, 1), [2, 2, 1]).at(-1)?.texto).toContain('viável')
+  expect(simularPulso(cena(6, 1), [1, 1]).at(-1)?.texto).toContain('acima')
+})
+test('O obstáculo preserva a posição anterior e o gerador destaca cada comando', () => {
+  const t = simularPulso(cena(5), [0, 1, 1, 0])
+  expect(t.at(-1)?.caminho).toEqual([6, 3])
+  expect(t.at(-1)?.robo).toBe(3)
+  expect(
+    simularPulso(cena(3), [1, 1])
+      .slice(1)
+      .map((q) => q.instrucao),
+  ).toEqual([0, 1, 2, 3])
 })

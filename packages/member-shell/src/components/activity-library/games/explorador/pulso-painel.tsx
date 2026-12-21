@@ -28,6 +28,7 @@ function Grafico({ q, c }: { q: Quadro; c: Cenario }) {
         {Array.from({ length: 9 }, (_, i) => (
           <span
             key={'c' + String(i)}
+            data-trilha={q.caminho?.includes(i) && i !== q.robo}
             data-pos={i === q.robo ? 'robo' : i === 4 ? 'obstaculo' : i === 2 ? 'meta' : 'livre'}
           >
             {i === q.robo ? (
@@ -36,6 +37,12 @@ function Grafico({ q, c }: { q: Quadro; c: Cenario }) {
               <TriangleAlert />
             ) : i === 2 ? (
               <Radio />
+            ) : q.caminho?.includes(i) ? (
+              q.caminho.indexOf(i) === 0 ? (
+                'Base'
+              ) : (
+                q.caminho.indexOf(i)
+              )
             ) : i === 6 ? (
               'Base'
             ) : (
@@ -203,7 +210,16 @@ export function PainelPulso({ c, p, q, contador, total, demo, fim, erro }: Props
       ) : (
         <>
           <Grafico q={q} c={c} />
-          {q.codigo && <code className="pv-codigo">{q.codigo}</code>}
+          {q.codigo && (
+            <code className="pv-codigo">
+              {q.codigo.split(' → ').map((op, i) => (
+                <span key={String(i) + op}>
+                  {i > 0 ? ' → ' : ''}
+                  {q.instrucao === i ? <mark>{op}</mark> : op}
+                </span>
+              ))}
+            </code>
+          )}
           <div className="ea-leitura" role="status" data-erro={erro}>
             <strong>{q.texto}</strong>
             {q.nota && <small>{q.nota}</small>}

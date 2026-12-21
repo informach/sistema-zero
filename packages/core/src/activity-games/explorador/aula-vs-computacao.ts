@@ -151,7 +151,6 @@ const logica = defineExplorador(
     configIssue(c) {
       const forma = tamanhos[c.cena]
       if (
-        (c.previsao && c.previsao.opcoes.length > 3) ||
         c.card ||
         (c.previsao && c.previsao.opcoes.length > 3) ||
         forma.length !== c.grupos.length ||

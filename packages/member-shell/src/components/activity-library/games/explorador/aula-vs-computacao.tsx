@@ -89,6 +89,14 @@ export function AulaVsComputacao({
   const antes = [ultima, anterior].find((item) => item && item.join() !== p.join())
   const finalAnterior = antes ? simularPulso(c, antes).at(-1) : null
   const foco = useRef(false)
+  const emExecucao = useRef(false)
+  useEffect(() => {
+    if (ocupado && !emExecucao.current)
+      ref.current
+        ?.querySelector<HTMLButtonElement>('.ea-play button')
+        ?.focus({ preventScroll: true })
+    emExecucao.current = ocupado
+  }, [ocupado])
   useEffect(() => {
     if (!ocupado && foco.current) {
       foco.current = false

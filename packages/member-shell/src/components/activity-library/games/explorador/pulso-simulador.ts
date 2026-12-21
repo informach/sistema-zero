@@ -14,6 +14,8 @@ export type Quadro = {
   base?: number
   robo?: number
   codigo?: string
+  instrucao?: number
+  caminho?: number[]
   grafico?: 'linha' | 'fatias'
   limite?: number
 }
@@ -170,9 +172,13 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
     }
     case 'versao':
       return resultado(
-        a ? 'Arquivo salvo em B' : 'Ação indisponível pelo teclado',
+        !d
+          ? 'Só a abertura foi verificada'
+          : a
+            ? 'Arquivo salvo em B pelo teclado'
+            : 'Ação indisponível pelo teclado',
         (b ? 'Redes diferentes impedem isolar a versão. ' : 'Condições iguais. ') +
-          (d ? 'Teste de salvamento.' : 'Só a abertura foi testada.'),
+          (d ? 'Teste de salvamento.' : 'Falta tentar salvar pelo teclado.'),
         ['A • 1 s', 'B • 1,8 s'],
         [50, 90],
       )
@@ -199,6 +205,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
         etapas.push(
           q(i + 1 + ' • ' + op, locais, 'Leituras • ' + (dados.join(', ') || 'nenhuma'), pos, {
             codigo,
+            instrucao: i,
           }),
         )
       }
@@ -240,6 +247,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
         ),
       )
     case 'rota': {
+      const caminho = [6]
       let x = 0,
         y = 2
       for (const [i, v] of p.entries()) {
@@ -247,6 +255,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
         y -= 1 - v
         const fora = x > 2 || y < 0,
           bate = x === 1 && y === 1
+        if (!fora && !bate) caminho.push(y * 3 + x)
         etapas.push(
           q(
             fora
@@ -259,7 +268,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
             [],
             'Movimento ' + (i + 1) + ' • ' + nomes[i],
             i,
-            { robo: fora ? (y + 1 - v) * 3 + x - v : y * 3 + x },
+            { robo: caminho.at(-1)!, caminho: [...caminho] },
           ),
         )
         if (fora || bate) break
@@ -287,7 +296,11 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
       const capacidade = 6 + a * 2
       const pico = b ? 4 : 8
       return resultado(
-        pico > capacidade ? 'Segundo lote rejeitado' : '8 MB recebidos',
+        pico > capacidade
+          ? 'Segundo lote rejeitado'
+          : a + b > 1
+            ? '8 MB recebidos, custo acima do limite'
+            : '8 MB recebidos',
         'Capacidade • ' + capacidade + ' MB/min. Custo • ' + (a + b) + ' de 1 crédito.',
         ['Minuto 1 • ' + pico + ' MB', 'Minuto 2 • ' + (b ? 4 : 0) + ' MB'],
         [pico * 12.5, b ? 50 : 0],
@@ -381,7 +394,9 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
       )
     case 'plantao':
       return resultado(
-        (a ? b : 2 + b) + ' alertas noturnos aos estudantes',
+        a && b
+          ? '1 alerta noturno aos estudantes'
+          : (a ? b : 2 + b) + ' alertas noturnos aos estudantes',
         b ? 'A urgência foi enviada a estudantes.' : 'Urgência com a equipe adulta.',
         a
           ? ['8 h • resumo', '9 h • aviso', b ? '22 h • turma' : '22 h • plantão']
@@ -476,7 +491,7 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
     }
     case 'painel': {
       const ini = [5, 6, 8][a]!
-      return [quente, umido].map((dia, i) => {
+      const dias = [quente, umido].map((dia, i) => {
         const t = rega(ini, b + 1, dia)
         const saldo = t.at(-1)!.saldo
         return q(
@@ -485,7 +500,9 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
           b < 1
             ? 'Dose abaixo do mínimo'
             : t.some((x) => x.precisa && !x.abriu) || saldo < 2
-              ? 'Água insuficiente para o plano'
+              ? t.some((x) => x.precisa && !x.abriu)
+                ? 'Faltou água para uma dose inteira.'
+                : 'Reserva abaixo dos 2 L exigidos.'
               : !d
                 ? 'Falta identificar o modelo'
                 : 'Rega e reserva atendidas',
@@ -493,6 +510,18 @@ export function simularPulso(c: Cenario, p: Plano): Quadro[] {
           { valores: dia },
         )
       })
+      const falha = dias.find((_, i) => b < 1 || !d || ini - (i === 0 ? 2 : 1) * (b + 1) < 2)
+      return [
+        ...dias,
+        q(
+          falha ? 'Revise o plano' : 'Plano viável nos dois dias',
+          dias.map((x) => x.texto),
+          falha
+            ? (falha === dias[0] ? 'Dia quente • ' : 'Dia úmido • ') + falha.nota
+            : 'Rega e reserva atendidas nos dois dias',
+          falha ? dias.indexOf(falha) : -1,
+        ),
+      ]
     }
   }
 }
