@@ -227,6 +227,9 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
 - **Sala encerrada não volta.**
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
+- **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse
+  estado no banco, e a reserva de lugar passa a recusar gente nova enquanto ele durar. Hoje o estado
+  vive só na memória da sala, e a reserva é emitida para depois ser recusada na conexão.
 - **A extensão no editor continua só para admin** até as telas (MP-45 a MP-48).
 
 ### MP-16 · Aparelho `studio-play`: retirada
