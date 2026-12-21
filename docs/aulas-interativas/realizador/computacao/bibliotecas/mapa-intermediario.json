@@ -5,10 +5,7 @@
     {
       "atividade": "computacao-realizador-intermediario-custo",
       "titulo": "Tempo de busca",
-      "bncc": [
-        "EM13CO03",
-        "EM13CO06"
-      ],
+      "bncc": ["EM13CO03", "EM13CO06"],
       "evidencias": [
         "Ordenar as ações de Tempo de busca e justificar a dependência.",
         "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
@@ -18,9 +15,7 @@
     {
       "atividade": "computacao-realizador-intermediario-rede",
       "titulo": "Fila de sincronização",
-      "bncc": [
-        "EM13CO07"
-      ],
+      "bncc": ["EM13CO07"],
       "evidencias": [
         "Ordenar as ações de Fila de sincronização e justificar a dependência.",
         "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
@@ -30,10 +25,7 @@
     {
       "atividade": "computacao-realizador-intermediario-previsao",
       "titulo": "Previsão sob revisão",
-      "bncc": [
-        "EM13CO10",
-        "EM13CO11"
-      ],
+      "bncc": ["EM13CO10", "EM13CO11"],
       "evidencias": [
         "Ordenar as ações de Previsão sob revisão e justificar a dependência.",
         "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
@@ -43,10 +35,7 @@
     {
       "atividade": "computacao-realizador-intermediario-automatizar",
       "titulo": "Trabalho em equipe",
-      "bncc": [
-        "EM13CO09",
-        "EM13CO17"
-      ],
+      "bncc": ["EM13CO09", "EM13CO17"],
       "evidencias": [
         "Ordenar as ações de Trabalho em equipe e justificar a dependência.",
         "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
@@ -56,10 +45,7 @@
     {
       "atividade": "computacao-realizador-intermediario-planejar",
       "titulo": "Uma entrega possível",
-      "bncc": [
-        "EM13CO18",
-        "EM13CO19"
-      ],
+      "bncc": ["EM13CO18", "EM13CO19"],
       "evidencias": [
         "Ordenar as ações de Uma entrega possível e justificar a dependência.",
         "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
@@ -69,10 +55,7 @@
     {
       "atividade": "computacao-realizador-intermediario-publicar",
       "titulo": "Créditos em dia",
-      "bncc": [
-        "EM13CO22",
-        "EM13CO26"
-      ],
+      "bncc": ["EM13CO22", "EM13CO26"],
       "evidencias": [
         "Ordenar as ações de Créditos em dia e justificar a dependência.",
         "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",

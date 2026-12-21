@@ -32,6 +32,6 @@ Em Educação Financeira, use a importação do manifesto na aula de encerrament
 
 Em staging, o operador de Matemática encaminha o lote de encerramento pela ação `final-lessons`. Ela confere o curso, o último módulo, a posição da aula e o formato do simulado mesmo em um curso já publicado. O cadastro comum continua restrito a cursos em rascunho. Se já houver um rascunho divergente ou uma aula publicada, confira no Admin antes de prosseguir. O cadastro não publica a aula.
 
-Nas formações de responsáveis que já emitem certificado, o simulado vem depois da emissão. O resultado de 70% é necessário para concluir a prova. Ele não substitui os critérios de emissão das aulas anteriores.
+Nas formações de Matemática e Educação financeira para responsáveis, o certificado fica em uma seção própria após o simulado. Para liberar essa seção, é preciso concluir as aulas anteriores e acertar pelo menos sete das dez questões. A aula anterior mantém as duas práticas obrigatórias. Na atualização, confira a retirada da chave antiga na prévia e preserve as emissões anteriores. A organização das demais formações permanece a mesma.
 
-Nas formações de Matemática e Educação financeira para responsáveis, o certificado vem em uma seção própria depois do simulado. A aula anterior mantém as duas práticas obrigatórias. Na atualização, confira a retirada da chave antiga na prévia e preserve as emissões anteriores.
+Em staging, os dois cursos usam dados provisórios de homologação, com uma hora de carga horária e sem ministrante. Confirme os dados institucionais antes de qualquer publicação em produção.

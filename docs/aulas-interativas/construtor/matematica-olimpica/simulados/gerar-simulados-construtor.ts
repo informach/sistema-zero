@@ -1,6 +1,6 @@
 /**
  * Gera as quatro provas do Construtor na versão 2 (o simulado do canvas do Construtor):
- * `importacao/*.v2.json`, `*.v2.privado.json` (o gabarito editorial) e as falas do Zappy em
+ * `importacao/*.vN.json`, `*.vN.privado.json` (o gabarito editorial) e as falas do Zappy em
  * `../vozes/simulados-construtor.elevenlabs.txt`. As questões ficam em `provas/*.ts`: de escolha
  * (cinco alternativas e o branco) ou de número (o teclado da tela; a pulada vai em branco).
  *
@@ -43,6 +43,7 @@ const PROVAS: readonly ProvaDoConstrutor[] = [
   CANGURU_P,
   ADAPTADO_CANGURU_E,
 ].filter((prova) => prova.questoes.length > 0)
+const versao = (prova: ProvaDoConstrutor) => (prova.arquivo === 'mirim-2-fase-2' ? 3 : 2)
 const ehNumero = (q: QuestaoDaProva): q is QuestaoDeNumero => q.tipo === 'numero'
 const LETRAS = ['a', 'b', 'c', 'd', 'e'] as const
 const BRANCO = 'Deixar esta questão em branco'
@@ -186,7 +187,7 @@ function passo(prova: ProvaDoConstrutor, q: QuestaoDaProva, i: number) {
       problemFamilyKey: `simulado-construtor:${prova.arquivo}${q.pontos ? `:${q.pontos}pts` : ''}`,
       purpose: 'assessment',
       domain: 'common',
-      sourceItemId: `exam.mo.${prova.arquivo}.v2.${i + 1}`,
+      sourceItemId: `exam.mo.${prova.arquivo}.v${versao(prova)}.${i + 1}`,
     },
     criterionKeys: [key],
     assets: [],
@@ -220,12 +221,12 @@ function manifesto(prova: ProvaDoConstrutor) {
     : `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura${numericas ? ' e resposta em número' : ''}, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.`
   return {
     ...molde,
-    contentVersion: 2,
+    contentVersion: versao(prova),
     library: { ...molde.library, description: descricao },
     activities: [
       {
         ...atividade,
-        contentVersion: 2,
+        contentVersion: versao(prova),
         content: {
           ...atividade.content,
           record: registroDoSimulado(atividade.content.record, 'construtor'),
@@ -259,7 +260,7 @@ function privado(prova: ProvaDoConstrutor) {
     id: prova.arquivo,
     titulo: prova.titulo,
     band: 'construtor',
-    versao: 2,
+    versao: versao(prova),
     questoes: prova.questoes.length,
     pausas: prova.pausas,
     items: prova.questoes.map((q, i) => ({
@@ -338,7 +339,7 @@ function conferirImportacao(prova: ProvaDoConstrutor, valor: unknown): string[] 
 
 const saidas: [string, string][] = []
 for (const prova of PROVAS) {
-  const alvo = aqui(`importacao/${prova.arquivo}.v2.json`)
+  const alvo = aqui(`importacao/${prova.arquivo}.v${versao(prova)}.json`)
   const valor = manifesto(prova)
   const problemas = conferirImportacao(prova, valor)
   if (problemas.length) {
@@ -346,12 +347,12 @@ for (const prova of PROVAS) {
     process.exit(1)
   }
   saidas.push([alvo, formatar(alvo, valor)])
-  const priv = aqui(`${prova.arquivo}.v2.privado.json`)
+  const priv = aqui(`${prova.arquivo}.v${versao(prova)}.privado.json`)
   saidas.push([priv, formatar(priv, privado(prova))])
 }
 saidas.push([aqui('../vozes/simulados-construtor.elevenlabs.txt'), falas()])
 
-/** As provas v2 na composição vigente: o cadastro (`producao/preparar-cadastro.py`) lê só estes
+/** As provas na composição vigente: o cadastro (`producao/preparar-cadastro.py`) lê só estes
  * arquivos; os de hoje ficam como histórico. */
 const composicao = aqui('composicao.json')
 saidas.push([
@@ -366,9 +367,12 @@ saidas.push([
       return {
         id: molde.library.slug,
         faixa: 'construtor',
-        versaoDoConteudo: 2,
-        arquivos: [`${prova.arquivo}.v2.json`],
-        substitui: [`${prova.arquivo}.json`],
+        versaoDoConteudo: versao(prova),
+        arquivos: [`${prova.arquivo}.v${versao(prova)}.json`],
+        substitui: [
+          `${prova.arquivo}.json`,
+          ...(versao(prova) === 3 ? [`${prova.arquivo}.v2.json`] : []),
+        ],
         atividades: molde.activities.map(({ sourceNamespace, key }) => ({
           namespace: sourceNamespace,
           key,

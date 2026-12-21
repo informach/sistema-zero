@@ -144,6 +144,7 @@ async function perform(p, call) {
         status: 'draft',
         audience: c.audience,
         learner: c.learner,
+        ...(c.slug === 'ensinar-matematica-olimpica' ? { distribution: 'escola' } : {}),
         modality: 'recorded',
         sequentialLock: true,
         videoBeforeActivity: false,
@@ -188,7 +189,12 @@ async function perform(p, call) {
     const final = p.action === 'final-lessons'
     if (final) {
       const d = p.documents?.[0]
-      const [intro, quiz] = d?.blocks ?? []
+      const [intro, quiz, certificate] = d?.blocks ?? []
+      const certified = [
+        'apoiar-a-preparacao-matematica',
+        'educacao-financeira-realizador-responsaveis',
+      ].includes(tree.slug)
+      const closing = d?.sections?.[1]
       const section = d?.sections?.[0]
       if (
         ![
@@ -202,14 +208,24 @@ async function perform(p, call) {
         d?.courseSlug !== tree.slug ||
         d.lessonSlug !== tree.slug + '-simulado-final' ||
         d.retireBlockKeys?.length ||
-        d.blocks?.length !== 2 ||
+        d.blocks?.length !== (certified ? 3 : 2) ||
         intro?.key !== 'orientacao' ||
         intro.content?.kind !== 'rich_text' ||
         quiz?.key !== 'simulado-final' ||
         quiz.content?.kind !== 'quiz' ||
         quiz.content.passingScore !== 70 ||
         quiz.content.questions?.length !== 10 ||
-        d.sections?.length !== 1 ||
+        d.sections?.length !== (certified ? 2 : 1) ||
+        (certified &&
+          (certificate?.key !== 'certificado' ||
+            certificate.content?.kind !== 'certificate' ||
+            closing?.key !== 'certificacao' ||
+            closing.intent !== 'closing' ||
+            closing.pendingMedia?.length ||
+            closing.workspaceKey != null ||
+            closing.externalTool != null ||
+            closing.blockKeys?.join(',') !== certificate.key ||
+            closing.completion?.blockIds?.join(',') !== certificate.key)) ||
         section?.pendingMedia?.length ||
         section?.blockKeys?.join(',') !== 'orientacao,simulado-final' ||
         section?.completion?.blockIds?.join(',') !== quiz.key

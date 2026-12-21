@@ -205,8 +205,8 @@
     "simulados": 25,
     "questoes": 476,
     "etapas": {
-      "choice": 436,
-      "numeric": 65,
+      "choice": 451,
+      "numeric": 50,
       "justification": 25
     },
     "arquivos": [
@@ -263,16 +263,16 @@
         "sha256": "6a3e6da9aa3a3c2a0563ee4eb82f04547f9ee2d8059874f21d891c24f5520b19"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v2.json",
-        "sha256": "eb5812621366a474383b030498dea5eb0b6f36cc2fd69a9db2c2f5d773b7335e"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v3.json",
+        "sha256": "a97db52e3c2effa617d245fead9702ace344afb3f49185c21b4e95478e7c0507"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-1.v2.privado.json",
         "sha256": "947d14074b046b7e270296d3b98b12e2dc9c0a76b2bc4a7e812ee52a71b6475b"
       },
       {
-        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-2.v2.privado.json",
-        "sha256": "5d1d0e05d010359e3bf77749b32963d1839a819817798d20b63259aa0ec40c91"
+        "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-2.v3.privado.json",
+        "sha256": "368b79ad36458ecb89eb2163d03b09f15f6b4364b37b7179c5a7482ffd007971"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/adaptado-canguru-p.v2.privado.json",

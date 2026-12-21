@@ -6,21 +6,14 @@
     {
       "slug": "custo",
       "title": "Tempo de busca",
-      "bncc": [
-        "EM13CO03",
-        "EM13CO06"
-      ],
+      "bncc": ["EM13CO03", "EM13CO06"],
       "context": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
       "order": [
         "Comparar o custo total",
         "Fixar os registros e as consultas",
         "Medir montagem e buscas"
       ],
-      "sequence": [
-        1,
-        2,
-        0
-      ],
+      "sequence": [1, 2, 0],
       "hint": "Inclua o custo pago uma única vez antes da primeira busca.",
       "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
       "param": "Consultas",
@@ -31,31 +24,21 @@
       "out": "Operações economizadas",
       "formula": "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia.",
       "transfer": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
-      "choices": [
-        "Direta com 6 operações",
-        "Índice com 20 operações",
-        "Índice com 2 operações"
-      ],
+      "choices": ["Direta com 6 operações", "Índice com 20 operações", "Índice com 2 operações"],
       "correct": 0,
       "why": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
     },
     {
       "slug": "rede",
       "title": "Fila de sincronização",
-      "bncc": [
-        "EM13CO07"
-      ],
+      "bncc": ["EM13CO07"],
       "context": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
       "order": [
         "Enviar o pedido pelo canal seguro",
         "Marcar como entregue só após confirmação",
         "Gerar um identificador local"
       ],
-      "sequence": [
-        2,
-        0,
-        1
-      ],
+      "sequence": [2, 0, 1],
       "hint": "Sem identificador, uma nova tentativa pode criar uma cópia.",
       "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
       "param": "Minutos",
@@ -77,21 +60,14 @@
     {
       "slug": "previsao",
       "title": "Previsão sob revisão",
-      "bncc": [
-        "EM13CO10",
-        "EM13CO11"
-      ],
+      "bncc": ["EM13CO10", "EM13CO11"],
       "context": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
       "order": [
         "Conferir a previsão com o valor observado",
         "Calcular a média do conjunto escolhido",
         "Separar semanas comparáveis"
       ],
-      "sequence": [
-        2,
-        1,
-        0
-      ],
+      "sequence": [2, 1, 0],
       "hint": "A previsão precisa ser feita antes de conhecer o resultado usado para avaliá-la.",
       "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
       "param": "Procura na terceira semana",
@@ -113,21 +89,14 @@
     {
       "slug": "automatizar",
       "title": "Trabalho em equipe",
-      "bncc": [
-        "EM13CO09",
-        "EM13CO17"
-      ],
+      "bncc": ["EM13CO09", "EM13CO17"],
       "context": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
       "order": [
         "Importar em uma cópia com histórico",
         "Definir quem pode editar cada coluna",
         "Revisar divergências antes de liberar"
       ],
-      "sequence": [
-        1,
-        0,
-        2
-      ],
+      "sequence": [1, 0, 2],
       "hint": "As permissões vêm antes de qualquer entrada de dados.",
       "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
       "param": "Turnos",
@@ -149,21 +118,14 @@
     {
       "slug": "planejar",
       "title": "Uma entrega possível",
-      "bncc": [
-        "EM13CO18",
-        "EM13CO19"
-      ],
+      "bncc": ["EM13CO18", "EM13CO19"],
       "context": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
       "order": [
         "Registrar requisitos das duas equipes",
         "Negociar uma entrega que preserve os requisitos",
         "Estimar custos e dependências"
       ],
-      "sequence": [
-        0,
-        2,
-        1
-      ],
+      "sequence": [0, 2, 1],
       "hint": "Definir um corte antes de conhecer o requisito pode eliminar uma função essencial.",
       "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
       "param": "Visitas",
@@ -185,21 +147,14 @@
     {
       "slug": "publicar",
       "title": "Créditos em dia",
-      "bncc": [
-        "EM13CO22",
-        "EM13CO26"
-      ],
+      "bncc": ["EM13CO22", "EM13CO26"],
       "context": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
       "order": [
         "Revisar permissões e publicar a versão aprovada",
         "Verificar a licença de cada obra",
         "Montar a peça com créditos e transcrição"
       ],
-      "sequence": [
-        1,
-        2,
-        0
-      ],
+      "sequence": [1, 2, 0],
       "hint": "Dar crédito não substitui uma licença de uso.",
       "prompt": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
       "param": "Arquivos trocados",

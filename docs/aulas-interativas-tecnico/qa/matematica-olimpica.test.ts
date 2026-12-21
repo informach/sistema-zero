@@ -108,7 +108,7 @@ test('matemática: a conferência independente corresponde aos bancos atuais', (
   const active = report.conferenciaDosPercursos
   expect(active.simulados).toBe(25)
   expect(active.questoes).toBe(476)
-  expect(active.etapas).toEqual({ choice: 436, numeric: 65, justification: 25 })
+  expect(active.etapas).toEqual({ choice: 451, numeric: 50, justification: 25 })
   const staging = read(resolve(common, 'producao/catalogo-staging.json'))
   const selected = new Set(
     staging.tracks.flatMap((track: any) => track.items.map((item: any) => item.slug)),

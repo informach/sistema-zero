@@ -15,9 +15,9 @@
   {
     "id": "avaliacao-mirim-2-fase-2",
     "faixa": "construtor",
-    "versaoDoConteudo": 2,
-    "arquivos": ["mirim-2-fase-2.v2.json"],
-    "substitui": ["mirim-2-fase-2.json"],
+    "versaoDoConteudo": 3,
+    "arquivos": ["mirim-2-fase-2.v3.json"],
+    "substitui": ["mirim-2-fase-2.json", "mirim-2-fase-2.v2.json"],
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
