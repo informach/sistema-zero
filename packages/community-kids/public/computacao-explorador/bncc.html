@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,23 +475,23 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
@@ -501,8 +501,8 @@
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio,#observacoesMostra > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -528,6 +528,14 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> O estudante testa a chegada, justifica sua preferência e considera o outro ponto de vista antes de propor uma mudança. Use somente o caso fictício.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesMostra"><summary>Mostra em Movimento · O que observar nas 10 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Rotas e programas</b> Feche G–H e G–P em Simular e explique a árvore resultante. Troque as capacidades das salas sem editar a função.</p>
+    <p><b>Projetos individuais</b> O estudante controla as equipes e integra dados simulados. Em EF08CO04 e EF09CO02 a prática individual não comprova colaboração. Uma revisão conjunta real, opcional e mediada, pode ser observada separadamente. Não é preciso enviar nada para concluir as rodadas.</p>
+    <p><b>Dados públicos</b> A <a href="https://sidra.ibge.gov.br/tabela/9587" target="_blank" rel="noopener noreferrer">tabela 9587 do IBGE</a> descreve o entorno dos domicílios nos setores pesquisados. O recorte de São Paulo serve de exemplo. Para uma aplicação local, consulte a mesma tabela para o município e a unidade da federação do estudante, sem registrar endereços.</p></div>
+    <div id="observaveisMostra"></div><output aria-live="polite" id="avancoMostra">0 de 13 habilidades observadas</output>
+    <button type="button" id="salvarMostra">Baixar registro em texto</button> <button type="button" id="focoMostra">Ver as 13 habilidades deste nível</button></details>
     <details id="observacoesEstudio"><summary>Estúdio em Rede · O que observar nas 10 atividades</summary>
     <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -665,7 +673,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 94 atividades.
+        manifestos de 104 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -2044,8 +2052,8 @@
         'Arquiteto',
         'Avançado',
         'Painel da qualidade do ar',
-        'Escolha estruturas para dados ambientais, crie um módulo e integre-o ao painel simulado.',
-        'Justifica a escolha, testa lacunas e explica o dado científico sem exagerar a conclusão.',
+        'Organize as leituras do pátio, teste uma falha e integre a média e a cobertura ao painel simulado.',
+        'Explica por que o registro guarda hora, lugar e valor. Testa zero e leitura ausente e limita a conclusão aos dados observados.',
         '',
         'Avançado',
         'Construir um painel compartilhado de consumo de energia.',
@@ -2188,8 +2196,8 @@
         'Arquiteto',
         'Avançado',
         'Mapa de acessibilidade',
-        'Modele rotas de mobilidade, programe um trecho e integre versões simuladas.',
-        'Demonstra uma decisão própria e uma revisão coletiva apoiada por dados de geografia.',
+        'Cruze mapa e vistoria pelo código da rota, programe um filtro e revise a solução com a nova medição simulada.',
+        'Mostra por que 120 cm passam no filtro e 95 cm não passam. Explica a revisão com os dados do trajeto.',
         '',
         'Avançado',
         'Projetar rotas acessíveis para uma unidade de serviço.',
@@ -2252,8 +2260,8 @@
         'Arquiteto',
         'Avançado',
         'O problema do bairro',
-        'Consulte dados públicos agregados do município e do estado e desenhe uma intervenção.',
-        'Vincula o diagnóstico a uma fonte e indica quem seria afetado pela proposta.',
+        'Compare capital e estado no IBGE. Separe o dado público da vistoria fictícia e escreva uma proposta para a Escola Sul.',
+        'Justifica a intervenção, identifica beneficiários e compara o indicador antes e depois de uma obra simulada.',
         '',
         'Intermediário',
         'Planejar uma melhoria de serviço com dados públicos.',
@@ -2268,8 +2276,8 @@
         'Arquiteto',
         'Avançado',
         'Tecnologia e trabalho',
-        'Compare a implantação de uma tecnologia em dois cenários e debata efeitos coletivos.',
-        'Pondera efeitos políticos, ambientais, culturais e de trabalho e propõe alternativa.',
+        'Avalie quem pode contestar uma recusa, considere a cultura local e escolha um plano de manutenção e formação dentro de R$ 600.',
+        'Relaciona revisão humana, representação das línguas, emprego local e descarte de aparelhos.',
         '',
         'Avançado',
         'Propor condições de adoção de uma automação.',
@@ -2284,8 +2292,8 @@
         'Arquiteto',
         'Avançado',
         'Quem consegue acessar?',
-        'Compare custo, acesso e controle dos recursos em regiões distintas.',
-        'Relaciona infraestrutura e poder de decisão e propõe opção inclusiva.',
+        'Compare as condições do Vale e da Serra. Reduza o preço do pacote e investigue que barreira ainda existe.',
+        'Mostra por que baixar o preço não resolve a instabilidade do sinal. Propõe uma forma de acesso sem conexão permanente.',
         '',
         'Intermediário',
         'Prever alternativas para usuários com baixa conectividade.',
@@ -4008,7 +4016,20 @@
           ],
         ],
       ],
-      EF08CO01: [],
+      EF08CO01: [
+        [
+          'Avançado',
+          'Pasta dentro de pasta',
+          ['Onde parar?', 'Descer e voltar', 'A trilha completa'],
+          'Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.',
+          'Manifesto',
+          [
+            'Define os casos de parada.',
+            'Programa uma chamada recursiva que reduz o problema.',
+            'Rastreia chamadas aninhadas e o retorno de uma pasta vazia.',
+          ],
+        ],
+      ],
       EF08CO02: [
         [
           'Básico',
@@ -4037,8 +4058,46 @@
           ],
         ],
       ],
-      EF08CO04: [],
-      EF08CO05: [],
+      EF08CO04: [
+        [
+          'Avançado',
+          'Qualidade do ar',
+          ['Um registro por hora', 'Sem leitura não é zero', 'Conecte ao painel'],
+          'Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero.',
+          'Manifesto',
+          [
+            'Escolhe uma estrutura que conserva tempo, local e valor.',
+            'Calcula a média sem converter ausência em zero.',
+            'Integra o módulo de cálculo e comunica o alcance dos dados.',
+          ],
+        ],
+      ],
+      EF08CO05: [
+        [
+          'Avançado',
+          'A rede da mostra',
+          ['Uma árvore de caminhos', 'Duas rotas, uma ponte', 'O corredor fechou'],
+          'Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.',
+          'Manifesto',
+          [
+            'Programa a busca em largura e acompanha a árvore.',
+            'Coordena rotas paralelas sem disputar uma ligação.',
+            'Combina desvio e espera. No simulador, testa uma rede desconectada.',
+          ],
+        ],
+        [
+          'Avançado',
+          'Duas bilheterias',
+          ['Trabalho em paralelo', 'A última vaga', 'Uma cópia atrasada'],
+          'Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.',
+          'Manifesto',
+          [
+            'Distingue tarefas independentes e acesso concorrente.',
+            'Protege a atualização até a reserva terminar.',
+            'Detecta dado desatualizado e define uma reconciliação.',
+          ],
+        ],
+      ],
       EF08CO06: [
         [
           'Intermediário',
@@ -4109,9 +4168,48 @@
           ],
         ],
       ],
-      EF08CO11: [],
-      EF09CO01: [],
-      EF09CO02: [],
+      EF08CO11: [
+        [
+          'Avançado',
+          'O gráfico convence?',
+          ['O dobro de visitas?', 'De onde veio o dado?', 'Refaça a publicação'],
+          'Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas.',
+          'Manifesto',
+          [
+            'Diferencia crescimento real e recorte visual.',
+            'Compara precisão, finalidade, viés e relevância de duas fontes.',
+            'Corrige a visualização e escolhe linguagem adequada ao público.',
+          ],
+        ],
+      ],
+      EF09CO01: [
+        [
+          'Avançado',
+          'A rede da mostra',
+          ['Uma árvore de caminhos', 'Duas rotas, uma ponte', 'O corredor fechou'],
+          'Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.',
+          'Manifesto',
+          [
+            'Programa a busca em largura e acompanha a árvore.',
+            'Coordena rotas paralelas sem disputar uma ligação.',
+            'Combina desvio e espera. No simulador, testa uma rede desconectada.',
+          ],
+        ],
+      ],
+      EF09CO02: [
+        [
+          'Avançado',
+          'Mapa de acessibilidade',
+          ['Cruze duas camadas', 'Programe a passagem', 'Chegou uma vistoria'],
+          'Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada.',
+          'Manifesto',
+          [
+            'Relaciona dados de duas camadas pelo identificador.',
+            'Automatiza a seleção de trajetos com duas condições.',
+            'Revisa o trajeto diante de uma contribuição simulada e explica a mudança.',
+          ],
+        ],
+      ],
       EF09CO03: [
         [
           'Intermediário',
@@ -4154,9 +4252,48 @@
           ],
         ],
       ],
-      EF09CO06: [],
-      EF09CO07: [],
-      EF09CO08: [],
+      EF09CO06: [
+        [
+          'Avançado',
+          'O problema do bairro',
+          ['Cidade e estado', 'Uma rua pode ser diferente', 'Prioridade de ação'],
+          'Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável.',
+          'Manifesto',
+          [
+            'Compara município e estado com fonte e unidade identificadas.',
+            'Reconhece o limite geográfico da fonte pública.',
+            'Seleciona prioridade e indicador. Na proposta opcional, explica como intervir e quem se beneficia.',
+          ],
+        ],
+      ],
+      EF09CO07: [
+        [
+          'Avançado',
+          'Tecnologia e trabalho',
+          ['Quem consegue acessar?', 'Quem define as regras?', 'Uma objeção ao plano'],
+          'Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.',
+          'Manifesto',
+          [
+            'Relaciona acesso desigual à infraestrutura e ao custo.',
+            'Avalia efeitos políticos, culturais e profissionais da automação.',
+            'Propõe uma alternativa ambiental e social diante de uma objeção.',
+          ],
+        ],
+      ],
+      EF09CO08: [
+        [
+          'Avançado',
+          'Tecnologia e trabalho',
+          ['Quem consegue acessar?', 'Quem define as regras?', 'Uma objeção ao plano'],
+          'Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.',
+          'Manifesto',
+          [
+            'Relaciona acesso desigual à infraestrutura e ao custo.',
+            'Avalia efeitos políticos, culturais e profissionais da automação.',
+            'Propõe uma alternativa ambiental e social diante de uma objeção.',
+          ],
+        ],
+      ],
       EF09CO09: [
         [
           'Intermediário',
@@ -4227,7 +4364,20 @@
           ],
         ],
       ],
-      EF69CO04: [],
+      EF69CO04: [
+        [
+          'Avançado',
+          'Módulos da mostra',
+          ['Da fila ao aviso', 'Uma função para duas salas', 'Mudou a lotação'],
+          'Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.',
+          'Manifesto',
+          [
+            'Encadeia três módulos pelo resultado de cada um.',
+            'Programa um limite variável e atualiza o estado.',
+            'Testa o algoritmo com dados variados e lista vazia.',
+          ],
+        ],
+      ],
       EF69CO05: [
         [
           'Básico',
@@ -4242,7 +4392,20 @@
           ],
         ],
       ],
-      EF69CO06: [],
+      EF69CO06: [
+        [
+          'Avançado',
+          'Módulos da mostra',
+          ['Da fila ao aviso', 'Uma função para duas salas', 'Mudou a lotação'],
+          'Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.',
+          'Manifesto',
+          [
+            'Encadeia três módulos pelo resultado de cada um.',
+            'Programa um limite variável e atualiza o estado.',
+            'Testa o algoritmo com dados variados e lista vazia.',
+          ],
+        ],
+      ],
       EF69CO07: [
         [
           'Intermediário',
@@ -4271,7 +4434,20 @@
           ],
         ],
       ],
-      EF69CO09: [],
+      EF69CO09: [
+        [
+          'Avançado',
+          'Duas bilheterias',
+          ['Trabalho em paralelo', 'A última vaga', 'Uma cópia atrasada'],
+          'Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.',
+          'Manifesto',
+          [
+            'Distingue tarefas independentes e acesso concorrente.',
+            'Protege a atualização até a reserva terminar.',
+            'Detecta dado desatualizado e define uma reconciliação.',
+          ],
+        ],
+      ],
       EF69CO10: [
         [
           'Intermediário',
@@ -4300,7 +4476,20 @@
           ],
         ],
       ],
-      EF69CO12: [],
+      EF69CO12: [
+        [
+          'Avançado',
+          'Destino da estrutura',
+          ['Antes da primeira tela', 'Quanto custa mais um ano?', 'Depois da mostra'],
+          'Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.',
+          'Manifesto',
+          [
+            'Rastreia produção, transporte e consumo de recursos.',
+            'Relaciona gasto, duração, suporte e reuso.',
+            'Distingue reuso seguro e destinação especializada.',
+          ],
+        ],
+      ],
       EM13CO01: [],
       EM13CO02: [],
       EM13CO03: [],
@@ -4531,7 +4720,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Intermediário'
     by('observacoesEstudio').open = true
   }
-  band.selectedIndex = festival || estudio ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const mostra = document.documentElement.dataset.faixa === 'mostra'
+  if (mostra) {
+    level.value = 'Avançado'
+    by('observacoesMostra').open = true
+  }
+  band.selectedIndex = festival || estudio || mostra ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -5032,7 +5226,84 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarEstudio').hidden = !estudio
+  const mostraObservations = {
+    EF08CO01: 'Mostra o caso de parada e testa pasta vazia e subpastas em mais de um nível.',
+    EF08CO04:
+      'Explica por que o registro guarda hora, lugar e valor. Testa zero e leitura ausente e limita a conclusão aos dados observados.',
+    EF08CO05: 'Distingue execução simultânea, disputa pela passagem e cópias desatualizadas.',
+    EF08CO11: 'Aponta uma omissão concreta e mostra como ela muda a interpretação.',
+    EF09CO01: 'Testa conexão removida, alternativa e destino inacessível.',
+    EF09CO02:
+      'Mostra por que 120 cm passam no filtro e 95 cm não passam. Explica a revisão com os dados do trajeto.',
+    EF09CO06:
+      'Justifica a intervenção, identifica beneficiários e compara o indicador antes e depois de uma obra simulada.',
+    EF09CO07:
+      'Relaciona revisão humana, representação das línguas, emprego local e descarte de aparelhos.',
+    EF09CO08:
+      'Mostra por que baixar o preço não resolve a instabilidade do sinal. Propõe uma forma de acesso sem conexão permanente.',
+    EF69CO04: 'Demonstra as partes isoladas e o resultado conjunto para novos dados.',
+    EF69CO06: 'Muda capacidade e lista sem reescrever o algoritmo.',
+    EF69CO09: 'Demonstra a diferença entre trabalhar ao mesmo tempo e disputar a última vaga.',
+    EF69CO12: 'Compara impacto e vida útil e defende uma decisão de compra ou reparo.',
+  }
+  const mostraPrompts = Object.fromEntries(rows.map((r) => [r[0], r[9]]))
+  by('observaveisMostra').innerHTML = Object.entries(mostraObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Avançado' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        mostraPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisMostra').onchange = () =>
+    (by('avancoMostra').textContent =
+      document.querySelectorAll('#observaveisMostra input:checked').length +
+      ' de 13 habilidades observadas')
+  by('salvarMostra').onclick = () => {
+    const notes = [
+      'Computação · Arquiteto · Avançado',
+      'Mostra em Movimento',
+      by('avancoMostra').textContent,
+      '',
+    ]
+    for (const item of by('observaveisMostra').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesMostra').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoMostra').onclick = () => {
+    clearFilters()
+    level.value = 'Avançado'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarMostra').hidden = !mostra
   function render() {
+    by('observacoesMostra').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Avançado')
+
     by('observacoesEstudio').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Intermediário')
 
     by('observacoesFestival').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Básico')
@@ -5088,7 +5359,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. A pesquisa real é uma extensão opcional com acompanhamento.',
       'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. A prática individual de EF07CO03 e EF07CO05 não comprova colaboração. Em uma extensão opcional, observe a contribuição de cada participante.',
-      'O Arquiteto tem 20 das 33 habilidades nos manifestos. São seis no Básico e 14 no Intermediário. As outras 13 estão previstas no Avançado. A negociação e a circulação reais podem ser observadas em extensões opcionais.',
+      'As 33 habilidades do Arquiteto estão nos manifestos. São seis no Básico, 14 no Intermediário e 13 no Avançado. Nos projetos EF08CO04 e EF09CO02, observe uma colaboração real separadamente, em extensão opcional.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
     ][band.selectedIndex]

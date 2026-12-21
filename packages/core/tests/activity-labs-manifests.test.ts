@@ -131,7 +131,9 @@ test('as extensões individuais acompanham o modo sem editar as sugestões da fo
     if (!Object.hasOwn(individualGuidance, key)) continue
     const entry = createActivityLabManifestEntry(family, mode)
     const extension = entry.content.homeGuidance?.[1] ?? ''
-    expect(extension).toBe(individualGuidance[key])
+    const expected = individualGuidance[key]
+    if (!expected) throw new Error(`Orientação individual ausente em ${key}`)
+    expect(extension).toBe(expected)
     expect(extension).not.toMatch(
       /em dupla|troquem os papéis|quem chega primeiro|uma pessoa pensa/i,
     )

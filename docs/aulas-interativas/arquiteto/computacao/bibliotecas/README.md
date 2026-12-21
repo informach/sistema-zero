@@ -48,15 +48,46 @@ Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no di
 2. Abrir pelo catálogo e pela trilha. Interromper uma rodada e verificar a retomada no navegador. Depois de criar o cartaz, acessar a conta em outro navegador. Conferir estrelas, ilustração, chamada e cores. O diário, as respostas livres e os rascunhos ficam no dispositivo.
 3. Baixar o contrato, o pacote GZIP, o original recuperado e o cartaz com créditos. Em **Para o adulto**, conferir as 14 habilidades e baixar o registro de observação antes de fechar o painel.
 
+## Avançado
+
+**Mostra em Movimento** tem dez atividades para 13 e 14 anos. O estudante escolhe uma atividade no mapa, resolve as três rodadas em sequência e pode explicar sua solução. Nos dez simuladores, pode registrar uma previsão, mudar uma condição e comparar o resultado com o teste anterior. Esses testes são livres e não dão estrelas.
+
+| Atividade | BNCC | Evidência a observar |
+| --- | --- | --- |
+| A rede da mostra | EF09CO01 · EF08CO05 | Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno. |
+| Pasta dentro de pasta | EF08CO01 | Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas. |
+| Módulos da mostra | EF69CO04 · EF69CO06 | Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes. |
+| Duas bilheterias | EF69CO09 · EF08CO05 | Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização. |
+| Qualidade do ar | EF08CO04 | Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero. |
+| Mapa de acessibilidade | EF09CO02 | Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada. |
+| O gráfico convence? | EF08CO11 | Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas. |
+| O problema do bairro | EF09CO06 | Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável. |
+| Tecnologia e trabalho | EF09CO07 · EF09CO08 | Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento. |
+| Destino da estrutura | EF69CO12 | Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável. |
+
+O estudante controla as duas equipes e as duas bilheterias simuladas. A conclusão é individual. Para EF08CO04 e EF09CO02, o diário permite observar a contribuição individual. Uma revisão conjunta opcional, com mediação, permite avaliar a colaboração real separadamente.
+
+A [tabela 9587 do IBGE](https://sidra.ibge.gov.br/tabela/9587) fornece as proporções de moradores com rampa no entorno dos domicílios nos setores pesquisados em São Paulo. A vistoria nas escolas é fictícia. Oriente o estudante a separar as fontes e justificar sua proposta sem informar dados pessoais.
+
+### Cadastro e verificação do Avançado
+
+1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-arquiteto-avancado`. Conferir as dez atividades no [mapa de evidências](mapa-avancado.json) e a variante **Explorar a Mostra em Movimento**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
+2. Abrir a biblioteca pela trilha. Testar duas soluções para a passagem compartilhada e conferir o conflito ao escolher o mesmo trajeto no mesmo turno. Fechar a ponte, testar uma espera e isolar uma sala no simulador.
+3. Interromper uma tentativa e conferir o rascunho no navegador. Verificar a retomada das estrelas em outro navegador com a mesma conta. O diário, os testes livres e os textos da proposta ficam no dispositivo.
+4. Baixar a proposta de intervenção e o diário. Em **Para o adulto**, conferir as 13 habilidades do Avançado e baixar o registro de observação antes de fechar o painel.
+
 ## Manutenção
 
-O [roteiro do Básico](../../../../../packages/community-kids/public/computacao-arquiteto/basico/roteiro.json) alimenta o mapa e o gerador. Ao mudar uma rodada, conferir a resposta em `jogos.js`, a solução em `basico.ts` ou `intermediario.ts` e a evidência no [painel da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html). As fontes e os ícones seguem as [licenças compartilhadas](../../../../../packages/community-kids/public/computacao-faisca/LICENCAS.txt).
+O [roteiro do Básico](../../../../../packages/community-kids/public/computacao-arquiteto/basico/roteiro.json) alimenta o mapa e o gerador. Ao mudar uma rodada, conferir a resposta em `jogos.js`, a solução em `basico.ts`, `intermediario.ts` ou `avancado.ts` e a evidência no [painel da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html). As fontes e os ícones seguem as [licenças compartilhadas](../../../../../packages/community-kids/public/computacao-faisca/LICENCAS.txt).
 
 O [roteiro do Intermediário](../../../../../packages/community-kids/public/computacao-arquiteto/intermediario/roteiro.json) inclui as orientações específicas para cada erro. O vídeo da campanha é fictício. Os materiais são gerados com ilustrações e textos da atividade.
+
+O [roteiro do Avançado](../../../../../packages/community-kids/public/computacao-arquiteto/avancado/roteiro.json) reúne enunciados, dicas e opções. O gerador e o mapa compartilham essas opções. Na rede, o critério de sucesso é chegar sem conflito pelos corredores disponíveis.
 
 ```sh
 bun docs/aulas-interativas/arquiteto/computacao/bibliotecas/basico.ts
 bun docs/aulas-interativas/arquiteto/computacao/bibliotecas/intermediario.ts
+bun docs/aulas-interativas/arquiteto/computacao/bibliotecas/avancado.ts
 bunx biome format --write docs/aulas-interativas/arquiteto/computacao/bibliotecas/*.json
 (cd packages/community-kids && bun test tests/computacao-*.test.ts)
 ```

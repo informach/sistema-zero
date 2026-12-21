@@ -1,0 +1,2657 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-arquiteto-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-arquiteto-avancado",
+    "title": "Computação • Arquiteto • Avançado",
+    "description": "Mostra em Movimento para 13 e 14 anos. Coordene rotas e bilheterias, programe funções, analise dados públicos e proponha melhorias de acesso.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-rede",
+      "contentVersion": 1,
+      "content": {
+        "title": "A rede da mostra",
+        "description": "Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Programa a busca em largura e acompanha a árvore.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Coordena rotas paralelas sem disputar uma ligação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Combina desvio e espera. No simulador, testa uma rede desconectada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Cada círculo é uma sala e cada linha é um corredor. Monte uma busca que visite primeiro as salas mais próximas de A.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A criança controla as duas equipes simuladas. Nas rotas, cada ligação aceita uma passagem por turno. As salas aceitam mais de uma equipe.",
+          "Como a árvore de busca muda quando o corredor fecha? Descreva duas maneiras de evitar uma disputa."
+        ],
+        "professionalGuidance": [
+          "Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.",
+          "A criança controla as duas equipes simuladas. Nas rotas, cada ligação aceita uma passagem por turno. As salas aceitam mais de uma equipe.",
+          "Como a árvore de busca muda quando o corredor fecha? Descreva duas maneiras de evitar uma disputa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma árvore de caminhos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma árvore de caminhos Cada círculo é uma sala e cada linha é um corredor. Monte uma busca que visite primeiro as salas mais próximas de A.",
+                    "hints": [
+                      "Na busca em largura, a primeira sala que entra na fila é a primeira a sair. Acrescente os vizinhos novos ao fim da fila."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Incluir vizinhos inéditos"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Marcar A e criar fila"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Retirar a primeira sala"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "A fila explorou uma distância por vez. Os primeiros caminhos até cada sala formam uma árvore."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Duas rotas, uma ponte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas rotas, uma ponte Leve A até X e B até Y. Escolha as duas rotas. Cada corredor aceita só uma equipe por turno.",
+                    "hints": [
+                      "As salas podem ser compartilhadas. Mude a hora de partir ou o caminho entre G e H."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "conflito",
+                          "label": "Duas equipes usam a mesma passagem no mesmo turno"
+                        },
+                        {
+                          "id": "chegada",
+                          "label": "As duas chegam por passagens livres em turnos compatíveis"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "chegada",
+                      "feedbackByChoiceId": {
+                        "conflito": "As salas podem ser compartilhadas. Mude a hora de partir ou o caminho entre G e H."
+                      },
+                      "explanation": "As duas equipes chegaram sem disputar o mesmo corredor. Trechos independentes podem acontecer em paralelo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O corredor fechou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O corredor fechou O corredor de G até H fechou. Passe com as duas equipes pelo pátio P em turnos diferentes.",
+                    "hints": ["As duas precisam do desvio. Compare os horários de partida."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "conflito",
+                          "label": "Duas equipes usam a mesma passagem no mesmo turno"
+                        },
+                        {
+                          "id": "chegada",
+                          "label": "As duas chegam por passagens livres em turnos compatíveis"
+                        },
+                        {
+                          "id": "fechado",
+                          "label": "Uma equipe tenta usar o corredor fechado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "chegada",
+                      "feedbackByChoiceId": {
+                        "conflito": "As duas precisam do desvio. Compare os horários de partida.",
+                        "fechado": "As duas precisam do desvio. Compare os horários de partida."
+                      },
+                      "explanation": "Uma equipe esperou. Assim as duas usaram o pátio sem ocupar a mesma passagem no mesmo turno."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança controla as duas equipes simuladas. Nas rotas, cada ligação aceita uma passagem por turno. As salas aceitam mais de uma equipe.",
+              "objective": "Programar a busca em largura e coordenar duas rotas sem disputar um corredor no mesmo turno.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-pastas",
+      "contentVersion": 1,
+      "content": {
+        "title": "Pasta dentro de pasta",
+        "description": "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Define os casos de parada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Programa uma chamada recursiva que reduz o problema.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Rastreia chamadas aninhadas e o retorno de uma pasta vazia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Uma função recebe um item e devolve um número. Para contar só arquivos, que número ela devolve em cada caso?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+          "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?"
+        ],
+        "professionalGuidance": [
+          "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
+          "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+          "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Onde parar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Onde parar? Uma função recebe um item e devolve um número. Para contar só arquivos, que número ela devolve em cada caso?",
+                    "hints": ["Conte só arquivos. Uma pasta vazia não tem nenhum."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "valores-1-0",
+                          "label": "Arquivo · 1 / Pasta vazia · 0"
+                        },
+                        {
+                          "id": "rever-0",
+                          "label": "Rever o valor de Arquivo"
+                        },
+                        {
+                          "id": "rever-1",
+                          "label": "Rever o valor de Pasta vazia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "valores-1-0",
+                      "feedbackByChoiceId": {
+                        "rever-0": "Conte só arquivos. Uma pasta vazia não tem nenhum.",
+                        "rever-1": "Conte só arquivos. Uma pasta vazia não tem nenhum."
+                      },
+                      "explanation": "O arquivo devolve um. Sem itens, a soma começa e termina em zero."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Descer e voltar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Descer e voltar Uma pasta pode conter outra pasta. Faça a função chamar a si mesma para contar cada item e juntar as respostas. Para cada item da pasta / Com o resultado",
+                    "hints": [
+                      "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Contar o item / Trocar o total"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Contar o item / Somar ao total"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Recontar a pasta / Trocar o total"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Recontar a pasta / Somar ao total"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos.",
+                        "plano-1-0": "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos.",
+                        "plano-1-1": "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos."
+                      },
+                      "explanation": "Isso é recursão. Cada chamada resolve uma parte menor até chegar a um arquivo ou a uma pasta vazia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A trilha completa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A trilha completa Preveja o total devolvido por Voz, depois por Som e por fim por Palco. Conte só os arquivos.",
+                    "hints": [
+                      "Comece pela pasta Voz e volte até a raiz. Não conte pastas como arquivos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "valores-0-1-2",
+                          "label": "Voz · 1 / Som · 2 / Palco · 3"
+                        },
+                        {
+                          "id": "rever-0",
+                          "label": "Rever o valor de Voz"
+                        },
+                        {
+                          "id": "rever-1",
+                          "label": "Rever o valor de Som"
+                        },
+                        {
+                          "id": "rever-2",
+                          "label": "Rever o valor de Palco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "valores-0-1-2",
+                      "feedbackByChoiceId": {
+                        "rever-0": "Comece pela pasta Voz e volte até a raiz. Não conte pastas como arquivos.",
+                        "rever-1": "Comece pela pasta Voz e volte até a raiz. Não conte pastas como arquivos.",
+                        "rever-2": "Comece pela pasta Voz e volte até a raiz. Não conte pastas como arquivos."
+                      },
+                      "explanation": "Cada chamada retorna ao ponto que a iniciou. A pasta vazia não alterou o total."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+              "objective": "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-modulos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Módulos da mostra",
+        "description": "Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Encadeia três módulos pelo resultado de cada um.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Programa um limite variável e atualiza o estado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa o algoritmo com dados variados e lista vazia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Organize os módulos que recebem um pedido, verificam as vagas e avisam o resultado.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Observe como o estudante separa leitura, decisão e aviso, e como aplica uma função a salas de capacidades diferentes.",
+          "Se a sala ganhar duas vagas, o que deve mudar nos dados? Qual parte do programa pode ficar igual?"
+        ],
+        "professionalGuidance": [
+          "Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.",
+          "Observe como o estudante separa leitura, decisão e aviso, e como aplica uma função a salas de capacidades diferentes.",
+          "Se a sala ganhar duas vagas, o que deve mudar nos dados? Qual parte do programa pode ficar igual?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Da fila ao aviso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da fila ao aviso Organize os módulos que recebem um pedido, verificam as vagas e avisam o resultado.",
+                    "hints": [
+                      "Cada módulo usa o resultado do anterior. O aviso precisa de uma decisão."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Validar pedido"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Enviar aviso"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Ler pedido"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-0", "bloco-1"],
+                      "explanation": "O pedido foi lido e validado antes de sair o aviso."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma função para duas salas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma função para duas salas Crie uma regra para aceitar todos os pedidos que couberem em cada sala. Mantenha a contagem de ocupadas correta. Aceitar se ocupadas… / Quando atualizar o contador?",
+                    "hints": [
+                      "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "≤ limite / Ao aceitar"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "≤ limite / A cada tentativa"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "< limite / Ao aceitar"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "< limite / A cada tentativa"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "< 2 / Ao aceitar"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "< 2 / A cada tentativa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar.",
+                        "plano-0-1": "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar.",
+                        "plano-1-1": "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar.",
+                        "plano-2-0": "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar.",
+                        "plano-2-1": "Compare vagas ocupadas com a capacidade recebida. Atualize a contagem só quando aceitar."
+                      },
+                      "explanation": "A mesma função usou os dois limites e interrompeu as entradas na hora certa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mudou a lotação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mudou a lotação Execute mentalmente a mesma função com três listas. Indique o total de pedidos aceitos em cada caso.",
+                    "hints": [
+                      "Subtraia as vagas ocupadas da capacidade. Compare a sobra com o número de pedidos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "valores-1-2-0",
+                          "label": "Sala Sol · 1 / Sala Mar · 2 / Sala Lua · 0"
+                        },
+                        {
+                          "id": "rever-0",
+                          "label": "Rever o valor de Sala Sol"
+                        },
+                        {
+                          "id": "rever-1",
+                          "label": "Rever o valor de Sala Mar"
+                        },
+                        {
+                          "id": "rever-2",
+                          "label": "Rever o valor de Sala Lua"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "valores-1-2-0",
+                      "feedbackByChoiceId": {
+                        "rever-0": "Subtraia as vagas ocupadas da capacidade. Compare a sobra com o número de pedidos.",
+                        "rever-1": "Subtraia as vagas ocupadas da capacidade. Compare a sobra com o número de pedidos.",
+                        "rever-2": "Subtraia as vagas ocupadas da capacidade. Compare a sobra com o número de pedidos."
+                      },
+                      "explanation": "A função tratou listas diferentes sem mudar o código, inclusive uma lista vazia."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Observe como o estudante separa leitura, decisão e aviso, e como aplica uma função a salas de capacidades diferentes.",
+              "objective": "Decompor a inscrição e aplicar a mesma função a salas e filas de tamanhos diferentes.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-bilheterias",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas bilheterias",
+        "description": "Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue tarefas independentes e acesso concorrente.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Protege a atualização até a reserva terminar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Detecta dado desatualizado e define uma reconciliação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Organize as duas bilheterias para evitar esperas desnecessárias e garantir que a última vaga só seja vendida uma vez.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os dois terminais são simulados. Diferencie paralelismo, concorrência pelo mesmo recurso e atraso de sincronização.",
+          "Por que consultar duas telas com uma vaga livre não garante duas entradas?"
+        ],
+        "professionalGuidance": [
+          "Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.",
+          "Os dois terminais são simulados. Diferencie paralelismo, concorrência pelo mesmo recurso e atraso de sincronização.",
+          "Por que consultar duas telas com uma vaga livre não garante duas entradas?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Trabalho em paralelo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Trabalho em paralelo Organize as duas bilheterias para evitar esperas desnecessárias e garantir que a última vaga só seja vendida uma vez. Ler códigos diferentes / Confirmar a última vaga",
+                    "hints": [
+                      "Cada terminal lê o próprio código. A última vaga pertence à mesma sala."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Em paralelo / Em paralelo"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Em paralelo / Um por vez"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Um por vez / Em paralelo"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Um por vez / Um por vez"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Cada terminal lê o próprio código. A última vaga pertence à mesma sala.",
+                        "plano-1-0": "Cada terminal lê o próprio código. A última vaga pertence à mesma sala.",
+                        "plano-1-1": "Cada terminal lê o próprio código. A última vaga pertence à mesma sala."
+                      },
+                      "explanation": "As leituras são independentes. A confirmação da vaga precisa de uma ordem única."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A última vaga",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A última vaga Dois pedidos chegam quase juntos. Monte uma operação indivisível para reservar a vaga sem vender duas vezes.",
+                    "hints": [
+                      "Bloqueie o acesso, confira e atualize o saldo na mesma operação. Depois libere."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Liberar o acesso"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Conferir e reservar"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Bloquear a vaga"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-1", "bloco-0"],
+                      "explanation": "O segundo pedido consultou o saldo atualizado. Só uma reserva foi confirmada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma cópia atrasada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma cópia atrasada O terminal Sul ficou sem conexão. Evite uma promessa falsa e atualize a cópia ao reconectar. Enquanto o Sul está sem rede / Na reconexão",
+                    "hints": [
+                      "A cópia mais recente está no servidor. Um pedido pendente ainda não ganhou a vaga."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Confirmar a vaga / Consultar servidor"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Confirmar a vaga / Usar cópia local"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Deixar pendente / Consultar servidor"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Deixar pendente / Usar cópia local"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A cópia mais recente está no servidor. Um pedido pendente ainda não ganhou a vaga.",
+                        "plano-0-1": "A cópia mais recente está no servidor. Um pedido pendente ainda não ganhou a vaga.",
+                        "plano-1-1": "A cópia mais recente está no servidor. Um pedido pendente ainda não ganhou a vaga."
+                      },
+                      "explanation": "A confirmação ficou pendente. Ao reconectar, o Sul recebeu a versão mais recente com zero vagas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Os dois terminais são simulados. Diferencie paralelismo, concorrência pelo mesmo recurso e atraso de sincronização.",
+              "objective": "Distinguir operações independentes, concorrência pela última vaga e atraso de sincronização.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-ar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Qualidade do ar",
+        "description": "Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Escolhe uma estrutura que conserva tempo, local e valor.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Calcula a média sem converter ausência em zero.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Integra o módulo de cálculo e comunica o alcance dos dados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a estrutura do painel para preservar hora, local e leitura de cada sensor.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Medições fictícias de partículas finas. Observe estrutura, lacunas, unidades e limites da conclusão. Uma colaboração real opcional pode ser observada separadamente.",
+          "Como você faria o painel avisar que uma medida faltou, sem apagar os valores disponíveis?"
+        ],
+        "professionalGuidance": [
+          "Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero.",
+          "Medições fictícias de partículas finas. Observe estrutura, lacunas, unidades e limites da conclusão. Uma colaboração real opcional pode ser observada separadamente.",
+          "Como você faria o painel avisar que uma medida faltou, sem apagar os valores disponíveis?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um registro por hora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um registro por hora Monte a estrutura do painel para preservar hora, local e leitura de cada sensor. Estrutura / Campos por registro",
+                    "hints": [
+                      "A mesma hora aparece em lugares diferentes. Cada valor precisa manter seu contexto."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Total único / Hora, local e valor"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Total único / Só hora e valor"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Lista de registros / Hora, local e valor"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Lista de registros / Só hora e valor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A mesma hora aparece em lugares diferentes. Cada valor precisa manter seu contexto.",
+                        "plano-0-1": "A mesma hora aparece em lugares diferentes. Cada valor precisa manter seu contexto.",
+                        "plano-1-1": "A mesma hora aparece em lugares diferentes. Cada valor precisa manter seu contexto."
+                      },
+                      "explanation": "A lista de registros mantém cada valor ligado à hora e ao local."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Sem leitura não é zero",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem leitura não é zero Calcule a média das leituras do pátio. Um sensor falhou. Decida como tratar essa lacuna na soma e no divisor. Tratamento da falha / Dividir por",
+                    "hints": [
+                      "A falha não mediu ar limpo. O divisor conta só as leituras que entraram na soma."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Pular o horário / 3 horários"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Pular o horário / 2 leituras"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Repetir o valor anterior / 3 horários"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Repetir o valor anterior / 2 leituras"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A falha não mediu ar limpo. O divisor conta só as leituras que entraram na soma.",
+                        "plano-1-0": "A falha não mediu ar limpo. O divisor conta só as leituras que entraram na soma.",
+                        "plano-1-1": "A falha não mediu ar limpo. O divisor conta só as leituras que entraram na soma."
+                      },
+                      "explanation": "Doze mais dezoito, dividido por dois, dá quinze. Uma hora continua sem leitura."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Conecte ao painel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conecte ao painel Um módulo simulado recebe a média e a cobertura. Escolha o pacote e a conclusão que os dados sustentam. Enviar ao painel / Alcance da média",
+                    "hints": [
+                      "Duas medições no pátio representam um lugar e um período limitados."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "15 · 3 de 3 / Cidade inteira"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "15 · 3 de 3 / Pátio · período lido"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "15 · 2 de 3 / Cidade inteira"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "15 · 2 de 3 / Pátio · período lido"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Duas medições no pátio representam um lugar e um período limitados.",
+                        "plano-0-1": "Duas medições no pátio representam um lugar e um período limitados.",
+                        "plano-1-0": "Duas medições no pátio representam um lugar e um período limitados."
+                      },
+                      "explanation": "O painel indica a média, o local e a lacuna. Os dados não descrevem a cidade inteira."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Medições fictícias de partículas finas. Observe estrutura, lacunas, unidades e limites da conclusão. Uma colaboração real opcional pode ser observada separadamente.",
+              "objective": "Relacionar registros ambientais e calcular a média e a cobertura sem confundir uma leitura ausente com zero.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-acesso",
+      "contentVersion": 1,
+      "content": {
+        "title": "Mapa de acessibilidade",
+        "description": "Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona dados de duas camadas pelo identificador.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Automatiza a seleção de trajetos com duas condições.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Revisa o trajeto diante de uma contribuição simulada e explica a mudança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Combine o mapa e a vistoria. Qual é o menor trajeto até a mostra sem subir degraus?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mapa e vistorias fictícios. Os critérios são deste desafio e não substituem uma avaliação técnica de acessibilidade. Observe a justificativa da revisão.",
+          "Que alteração na vistoria fez você mudar de trajeto? Que outra informação seria útil antes de abrir o caminho?"
+        ],
+        "professionalGuidance": [
+          "Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada.",
+          "Mapa e vistorias fictícios. Os critérios são deste desafio e não substituem uma avaliação técnica de acessibilidade. Observe a justificativa da revisão.",
+          "Que alteração na vistoria fez você mudar de trajeto? Que outra informação seria útil antes de abrir o caminho?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cruze duas camadas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cruze duas camadas Combine o mapa e a vistoria. Qual é o menor trajeto até a mostra sem subir degraus? Unir por / Menor rota sem degraus",
+                    "hints": [
+                      "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Código da rota / A"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Código da rota / B"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "Código da rota / C"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Ordem das linhas / A"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ordem das linhas / B"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Ordem das linhas / C"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar.",
+                        "plano-0-2": "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar.",
+                        "plano-1-0": "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar.",
+                        "plano-1-1": "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar.",
+                        "plano-1-2": "Use o identificador da rota para ligar distância e vistoria. Elimine as escadas antes de comparar."
+                      },
+                      "explanation": "A rota B tem rampa e é a menor entre as duas sem degraus."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Programe a passagem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Programe a passagem Monte um filtro para aceitar só rotas sem degraus e com pelo menos cento e vinte centímetros de largura. Sem degraus… / Largura em centímetros",
+                    "hints": [
+                      "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "OU / ≥ 120"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "OU / > 120"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "OU / < 120"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "E / ≥ 120"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "E / > 120"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "E / < 120"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve.",
+                        "plano-0-1": "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve.",
+                        "plano-0-2": "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve.",
+                        "plano-1-1": "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve.",
+                        "plano-1-2": "As duas exigências precisam valer juntas. Uma largura de cento e vinte já serve."
+                      },
+                      "explanation": "O filtro manteve B e C. A largura de cento e vinte está no limite permitido."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Chegou uma vistoria",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegou uma vistoria Uma obra mudou a largura da rota B. Use a nova vistoria para escolher e justificar um caminho que ainda passe no filtro. Rota com a nova vistoria / Por quê?",
+                    "hints": [
+                      "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "A / B ficou estreita"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "A / A perdeu a escada"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "B / B ficou estreita"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "B / A perdeu a escada"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "C / B ficou estreita"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "C / A perdeu a escada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual.",
+                        "plano-0-1": "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual.",
+                        "plano-1-0": "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual.",
+                        "plano-1-1": "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual.",
+                        "plano-2-1": "O trecho mais curto pode ter deixado de ser viável. Confira a largura atual."
+                      },
+                      "explanation": "C ficou como única alternativa. A decisão mudou com a nova medição de B."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Mapa e vistorias fictícios. Os critérios são deste desafio e não substituem uma avaliação técnica de acessibilidade. Observe a justificativa da revisão.",
+              "objective": "Cruzar mapa e vistoria, filtrar trajetos sem degraus e rever a rota após uma obra simulada.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-grafico",
+      "contentVersion": 1,
+      "content": {
+        "title": "O gráfico convence?",
+        "description": "Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Diferencia crescimento real e recorte visual.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compara precisão, finalidade, viés e relevância de duas fontes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Corrige a visualização e escolhe linguagem adequada ao público.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A chamada diz que o público dobrou. Confira os números e descubra o que mudou no desenho das barras.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Fontes fictícias da mostra. Observe se o estudante distingue números corretos de uma representação ou conclusão enganosa.",
+          "Como duas barras com os valores certos podem sugerir um crescimento muito maior?"
+        ],
+        "professionalGuidance": [
+          "Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas.",
+          "Fontes fictícias da mostra. Observe se o estudante distingue números corretos de uma representação ou conclusão enganosa.",
+          "Como duas barras com os valores certos podem sugerir um crescimento muito maior?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O dobro de visitas?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O dobro de visitas? A chamada diz que o público dobrou. Confira os números e descubra o que mudou no desenho das barras. Aumento real / Efeito visual causado por…",
+                    "hints": ["Veja onde começa o eixo. Duplicar cem visitas daria duzentas."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "100% / Eixo cortado"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "100% / Datas trocadas"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "10% / Eixo cortado"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "10% / Datas trocadas"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "20% / Eixo cortado"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "20% / Datas trocadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Veja onde começa o eixo. Duplicar cem visitas daria duzentas.",
+                        "plano-0-1": "Veja onde começa o eixo. Duplicar cem visitas daria duzentas.",
+                        "plano-1-1": "Veja onde começa o eixo. Duplicar cem visitas daria duzentas.",
+                        "plano-2-0": "Veja onde começa o eixo. Duplicar cem visitas daria duzentas.",
+                        "plano-2-1": "Veja onde começa o eixo. Duplicar cem visitas daria duzentas."
+                      },
+                      "explanation": "O aumento foi de dez por cento. O eixo começa em noventa e faz a segunda barra parecer duas vezes maior."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "De onde veio o dado?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De onde veio o dado? A escola quer saber quantas pessoas entraram no sábado. Escolha a fonte mais adequada e identifique a limitação do anúncio. Fonte para contar entradas / O anúncio conta…",
+                    "hints": [
+                      "Inscrição não garante presença. Confira data, público e interesse de quem assina."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Anúncio / Presenças"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Anúncio / Inscrições"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Registro da porta / Presenças"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Registro da porta / Inscrições"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Inscrição não garante presença. Confira data, público e interesse de quem assina.",
+                        "plano-0-1": "Inscrição não garante presença. Confira data, público e interesse de quem assina.",
+                        "plano-1-0": "Inscrição não garante presença. Confira data, público e interesse de quem assina."
+                      },
+                      "explanation": "O controle de entrada mede presença. O anúncio mede inscrições e tenta vender a próxima edição."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Refaça a publicação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Refaça a publicação Configure um gráfico de barras para as famílias com escala proporcional e um título que os registros confirmam. Início do eixo / Título para publicação",
+                    "hints": ["Mostre as entradas de sexta e sábado e comece as barras no zero."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Zero / O dobro de fãs"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Zero / Entradas por dia"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "90 / O dobro de fãs"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "90 / Entradas por dia"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "100 / O dobro de fãs"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "100 / Entradas por dia"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
+                        "plano-1-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
+                        "plano-1-1": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
+                        "plano-2-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
+                        "plano-2-1": "Mostre as entradas de sexta e sábado e comece as barras no zero."
+                      },
+                      "explanation": "A escala preserva a proporção e o título diz quem foi contado e quando."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Fontes fictícias da mostra. Observe se o estudante distingue números corretos de uma representação ou conclusão enganosa.",
+              "objective": "Comparar fontes, identificar viés e corrigir a escala e o título de um gráfico de entradas.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-bairro",
+      "contentVersion": 1,
+      "content": {
+        "title": "O problema do bairro",
+        "description": "Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara município e estado com fonte e unidade identificadas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Reconhece o limite geográfico da fonte pública.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Seleciona prioridade e indicador. Na proposta opcional, explica como intervir e quem se beneficia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Compare a parcela de moradores com rampa no entorno. Onde a proporção é maior e qual a diferença em pontos percentuais?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Fonte pública do IBGE, Censo 2022, tabela 9587. Recorte de São Paulo. O levantamento da escola é fictício e fica separado dos dados públicos.",
+          "Que ação você propõe para a Escola Sul? Explique quem se beneficia e como verificar o resultado."
+        ],
+        "professionalGuidance": [
+          "Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável.",
+          "Fonte pública do IBGE, Censo 2022, tabela 9587. Recorte de São Paulo. O levantamento da escola é fictício e fica separado dos dados públicos.",
+          "Que ação você propõe para a Escola Sul? Explique quem se beneficia e como verificar o resultado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cidade e estado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cidade e estado Compare a parcela de moradores com rampa no entorno. Onde a proporção é maior e qual a diferença em pontos percentuais? Maior parcela com rampa / Diferença em pontos percentuais",
+                    "hints": [
+                      "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Capital / 0,83"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Capital / 2,00"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "Capital / 1,83"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Estado / 0,83"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Estado / 2,00"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Estado / 1,83"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-2",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir.",
+                        "plano-0-1": "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir.",
+                        "plano-1-0": "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir.",
+                        "plano-1-1": "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir.",
+                        "plano-1-2": "Leia a coluna com rampa. Subtraia as duas porcentagens, sem dividir."
+                      },
+                      "explanation": "A capital tem a maior proporção. A diferença é de 1,83 ponto percentual."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma rua pode ser diferente",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma rua pode ser diferente É possível descobrir se a travessia da escola tem rampa usando só essas porcentagens? Defina o próximo passo. A tabela identifica a esquina? / Como verificar?",
+                    "hints": [
+                      "Um dado agregado não identifica uma esquina. Falta uma observação do local."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Sim / Vistoria local"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Sim / Usar média estadual"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Não / Vistoria local"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Não / Usar média estadual"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Um dado agregado não identifica uma esquina. Falta uma observação do local.",
+                        "plano-0-1": "Um dado agregado não identifica uma esquina. Falta uma observação do local.",
+                        "plano-1-1": "Um dado agregado não identifica uma esquina. Falta uma observação do local."
+                      },
+                      "explanation": "A tabela descreve conjuntos de moradores. Uma vistoria da travessia responde à pergunta local."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Prioridade de ação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Prioridade de ação Priorize a escola com mais travessias sem rampa. Escolha um indicador para acompanhar a obra e prepare sua proposta. Onde solicitar rampas primeiro? / Indicador após a obra",
+                    "hints": [
+                      "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Norte / Travessias sem rampa"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Norte / Curtidas do projeto"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Sul / Travessias sem rampa"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Sul / Curtidas do projeto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
+                        "plano-0-1": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
+                        "plano-1-1": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno."
+                      },
+                      "explanation": "A escola Sul tem três travessias sem rampa. Uma nova vistoria mostra se a intervenção melhorou o acesso."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Fonte pública do IBGE, Censo 2022, tabela 9587. Recorte de São Paulo. O levantamento da escola é fictício e fica separado dos dados públicos.",
+              "objective": "Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-trabalho",
+      "contentVersion": 1,
+      "content": {
+        "title": "Tecnologia e trabalho",
+        "description": "Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona acesso desigual à infraestrutura e ao custo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Avalia efeitos políticos, culturais e profissionais da automação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Propõe uma alternativa ambiental e social diante de uma objeção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A mostra quer transmitir oficinas em duas regiões. Identifique quem ficaria de fora e adapte o serviço.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os cenários são fictícios. Observe se a decisão leva em conta custo, infraestrutura, controle, cultura local e trabalho.",
+          "Quem pode contestar uma decisão automatizada? Explique como atender quem tem conexão instável."
+        ],
+        "professionalGuidance": [
+          "Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.",
+          "Os cenários são fictícios. Observe se a decisão leva em conta custo, infraestrutura, controle, cultura local e trabalho.",
+          "Quem pode contestar uma decisão automatizada? Explique como atender quem tem conexão instável."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem consegue acessar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem consegue acessar? A mostra quer transmitir oficinas em duas regiões. Identifique quem ficaria de fora e adapte o serviço. Região mais afetada / Alternativa",
+                    "hints": [
+                      "Compare o custo do pacote com o orçamento de cada região. Confira a estabilidade do sinal."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Vale / Só ao vivo"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Vale / Cópia local leve"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Serra / Só ao vivo"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Serra / Cópia local leve"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Compare o custo do pacote com o orçamento de cada região. Confira a estabilidade do sinal.",
+                        "plano-1-0": "Compare o custo do pacote com o orçamento de cada região. Confira a estabilidade do sinal.",
+                        "plano-1-1": "Compare o custo do pacote com o orçamento de cada região. Confira a estabilidade do sinal."
+                      },
+                      "explanation": "O Vale tem sinal instável e o pacote excede o orçamento. A cópia local reduz essa barreira."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quem define as regras?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem define as regras? Um fornecedor global quer automatizar a seleção de oficinas. Garanta voz local e revisão de decisões que afetam o trabalho. Decisões sobre trabalho / Línguas e tradições",
+                    "hints": [
+                      "Quem pode explicar uma recusa e receber um recurso? Uma tradução automática atende a toda tradição local?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Exibir só a nota / Curadoria regional"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Exibir só a nota / Traduzir só os hits"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Revisão humana / Curadoria regional"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Revisão humana / Traduzir só os hits"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Quem pode explicar uma recusa e receber um recurso? Uma tradução automática atende a toda tradição local?",
+                        "plano-0-1": "Quem pode explicar uma recusa e receber um recurso? Uma tradução automática atende a toda tradição local?",
+                        "plano-1-1": "Quem pode explicar uma recusa e receber um recurso? Uma tradução automática atende a toda tradição local?"
+                      },
+                      "explanation": "Uma revisão humana permite contestar recusas. A curadoria regional dá espaço às línguas e tradições locais."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma objeção ao plano",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma objeção ao plano Com seiscentos reais, reduza o descarte e mantenha a equipe local preparada para atender o público. Para os aparelhos em uso / Para a equipe de apoio",
+                    "hints": [
+                      "Compare reparar com substituir. Quem mantém os equipamentos e orienta o público?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Troca · R$ 520 / Manual · R$ 120"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Troca · R$ 520 / Curso · R$ 240"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Reparo · R$ 320 / Manual · R$ 120"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Reparo · R$ 320 / Curso · R$ 240"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Compare reparar com substituir. Quem mantém os equipamentos e orienta o público?",
+                        "plano-0-1": "Compare reparar com substituir. Quem mantém os equipamentos e orienta o público?",
+                        "plano-1-0": "Compare reparar com substituir. Quem mantém os equipamentos e orienta o público?"
+                      },
+                      "explanation": "Reparar o que ainda serve e capacitar a equipe local combina menor descarte com trabalho de apoio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Os cenários são fictícios. Observe se a decisão leva em conta custo, infraestrutura, controle, cultura local e trabalho.",
+              "objective": "Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-estrutura",
+      "contentVersion": 1,
+      "content": {
+        "title": "Destino da estrutura",
+        "description": "Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Rastreia produção, transporte e consumo de recursos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Relaciona gasto, duração, suporte e reuso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue reuso seguro e destinação especializada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Ordene as etapas que tornam possível o uso de um tablet na mostra.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os custos e prazos são simulações. Qualquer manuseio de bateria ou conserto é tarefa de profissionais. Observe se o estudante justifica compra, reparo e descarte.",
+          "Quando o conserto deixa de ser uma boa escolha? Inclua segurança, suporte e destino das peças."
+        ],
+        "professionalGuidance": [
+          "Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.",
+          "Os custos e prazos são simulações. Qualquer manuseio de bateria ou conserto é tarefa de profissionais. Observe se o estudante justifica compra, reparo e descarte.",
+          "Quando o conserto deixa de ser uma boa escolha? Inclua segurança, suporte e destino das peças."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Antes da primeira tela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes da primeira tela Ordene as etapas que tornam possível o uso de um tablet na mostra.",
+                    "hints": [
+                      "Os materiais precisam existir antes da fabricação das peças. Só então o aparelho é montado e transportado."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Fabricar componentes"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Extrair materiais"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Montar e transportar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-0", "bloco-2"],
+                      "explanation": "A produção consome recursos antes do primeiro uso. Prolongar a vida útil pode evitar uma nova compra."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quanto custa mais um ano?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quanto custa mais um ano? Os dois planos têm suporte durante toda a vida prevista. Compare o custo por ano e escolha o menor. Reparo · custo por ano / Menor custo por ano",
+                    "hints": ["Divida o custo pelos anos de uso de cada opção."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "R$ 90 / Reparar"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "R$ 90 / Comprar novo"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "R$ 60 / Reparar"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "R$ 60 / Comprar novo"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "R$ 180 / Reparar"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "R$ 180 / Comprar novo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Divida o custo pelos anos de uso de cada opção.",
+                        "plano-0-1": "Divida o custo pelos anos de uso de cada opção.",
+                        "plano-1-1": "Divida o custo pelos anos de uso de cada opção.",
+                        "plano-2-0": "Divida o custo pelos anos de uso de cada opção.",
+                        "plano-2-1": "Divida o custo pelos anos de uso de cada opção."
+                      },
+                      "explanation": "O reparo custa sessenta reais por ano. A compra custa noventa. O reparo ainda evita substituir o aparelho inteiro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Depois da mostra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois da mostra Escolha o que fazer com os dois aparelhos. Preserve os dados pessoais e evite riscos durante o descarte. Tablet seguro e atualizado / Bateria estufada",
+                    "hints": [
+                      "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Apagar dados e reusar / Lixo comum"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Apagar dados e reusar / Acionar assistência"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Descartar / Lixo comum"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Descartar / Acionar assistência"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança.",
+                        "plano-1-0": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança.",
+                        "plano-1-1": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança."
+                      },
+                      "explanation": "O tablet seguro pode voltar ao uso após a limpeza de dados. Um adulto deve acionar assistência especializada para a bateria."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Os custos e prazos são simulações. Qualquer manuseio de bateria ou conserto é tarefa de profissionais. Observe se o estudante justifica compra, reparo e descarte.",
+              "objective": "Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}
