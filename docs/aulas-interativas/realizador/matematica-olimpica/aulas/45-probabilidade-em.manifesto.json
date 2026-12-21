@@ -29,68 +29,234 @@
       "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 45-probabilidade-em.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois lançamentos independentes de moeda justa. Qual chance de sair pelo menos uma cara?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>1/2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>1/4</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3/4</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Conte o caso que fica de fora: duas coroas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois lançamentos independentes de moeda justa. Qual chance de sair pelo menos uma cara?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "1/2"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o contrário é nenhuma cara, com chance 1/4. Logo, 1 − 1/4 = 3/4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.",
+                "hints": ["Toque numa face da 1ª moeda: ela testa as duas faces da 2ª."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 1,
+                  "objeto": "moedas",
+                  "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Com 2 moedas, sair 0, 1 ou 2 caras: os três têm a mesma chance?",
+                    "opcoes": ["Mesma chance", "Não têm"]
+                  },
+                  "situacao": {
+                    "contexto": "Você mandou 2 currículos. Cada empresa responde com chance 1/2, uma sem influenciar a outra. Qual a chance de ao menos 1 resposta?",
+                    "metodos": [
+                      "Pelo contrário: nenhuma resposta é 1/4",
+                      "Somar: 1/2 + 1/2 = 1, certeza",
+                      "Mandar mais currículos por garantia"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 3/4?",
+                    "razoes": [
+                      "Ou responde ou não: são só 2 casos, 1/2 cada.",
+                      "Respostas independentes: os 4 casos (sim-sim, sim-não…) têm a mesma chance.",
+                      "Com 2 tentativas, a chance sempre dobra."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 são as moedas. Cada uma tem 2 faces: conte as casas, 2 linhas de 2."
+                        }
+                      ],
+                      "outro": "Conte as casas da tabela: 2 linhas de 2."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 conta também coroa-coroa, que não tem cara. Tire esse caso."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Cara-coroa e coroa-cara são casos diferentes, e os dois têm cara."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Ao menos uma cara vale também para as casas com uma cara só."
+                        }
+                      ],
+                      "outro": "Confira: 4 menos o caso sem cara."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 2,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "sem-cara"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 2,
+                      "marca": "contas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 1,
+                      "marca": "contas"
+                    }
+                  ],
+                  "explanation": "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: nenhuma resposta é 1 caso em 4. Ao menos 1: 1 − 1/4 = 3/4.",
+                      "Somar conta 2 vezes o caso em que as duas respondem. E as duas podem não responder.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a chance com estes 2."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "São 4 casos, não 2: sim-sim, sim-não, não-sim e não-não.",
+                      "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                      "Dobrar daria 1/2 × 2 = 1, certeza. Mas não-não ainda pode acontecer."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "1/4"
-            },
-            {
-              "id": "c",
-              "label": "3/4"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: os resultados de dois lançamentos são pares, e as somas não têm a mesma chance.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
+                "hints": ["Preencha a tabela e procure as casas com soma 7."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 2,
+                  "objeto": "dados",
+                  "soma": 7,
+                  "plano": ["Todos os pares", "Marcar soma 7", "A chance"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Agora 2 dados. Soma 7 e soma 12: qual sai mais?",
+                    "opcoes": ["A 7", "Mesma chance", "A 12"]
+                  },
+                  "situacao": {
+                    "contexto": "De 30 clientes, 12 pagaram no cartão e 4 desses pediram nota. Sorteando 1 que pagou no cartão, qual a chance de ter pedido nota?",
+                    "metodos": [
+                      "Pensar que pouca gente pede nota",
+                      "4 em 30: quem pediu nota entre todos",
+                      "Contar só quem pagou no cartão: 4 em 12"
+                    ],
+                    "pergunta": "O que garante o 1/3?",
+                    "razoes": [
+                      "O sorteio é entre os 12 do cartão, cada um com a mesma chance; 4 pediram.",
+                      "Nota fiscal sai em 1 de cada 3 compras.",
+                      "Quanto mais clientes, menor a chance."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas, de 2 a 12, mas não valem igual: a 7 tem 6 casas; a 2, só 1."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 são todos os pares. A soma 7 tem 6 deles: 6 em 36 é 1 em quantas?"
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma pedida. A chance vem das casas: 6 em 36."
+                        }
+                      ],
+                      "outro": "Separe as 36 casas em grupos de 6, um para cada soma 7 marcada."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "soma"
+                    }
+                  ],
+                  "explanation": "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a chance sai da contagem dos casos.",
+                      "4/30 olha todos os clientes. A pergunta já diz que pagou no cartão: o universo é 12.",
+                      "É a mesma matemática da aula: a condição restringe o universo. 4 em 12 = 1/3."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                      "Isso não está nos dados: entre todos, 4 de 30 pediram, bem menos que 1/3.",
+                      "O total não entra: com 300 clientes e os mesmos 12 no cartão, ainda é 4/12."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Duas coroas têm chance 1/4. O complementar vale 3/4."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Entre 10 pessoas, 6 usam ônibus e 2 dessas também usam bicicleta. Entre quem usa ônibus, qual fração também pedala?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>1/3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>1/5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3/5</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Reduza o espaço de referência às pessoas que usam ônibus.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Entre 10 pessoas, 6 usam ônibus e 2 dessas também usam bicicleta. Entre quem usa ônibus, qual fração também pedala?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "1/3"
-            },
-            {
-              "id": "b",
-              "label": "1/5"
-            },
-            {
-              "id": "c",
-              "label": "3/5"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A referência tem 6 pessoas. Duas em seis dão 1/3."
+          ]
         }
       }
     },
@@ -187,15 +353,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +379,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

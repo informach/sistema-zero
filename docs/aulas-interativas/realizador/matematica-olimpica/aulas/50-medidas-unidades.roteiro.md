@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?
 
-Uma caixa suporta 6 kg e contém 5.650 g. Quantos gramas pode receber?
+### Agora outro caso
 
-**Apoio.** Use gramas nos dois lados da comparação.
-
-**Resposta e devolutiva.** 350 g. 6 kg são 6.000 g. A diferença é 350 g.
-
-### Aplique em outro caso
-
-Você tem 1,5 L de água e copos de 300 mL. Quantos copos completos pode encher?
-
-**Apoio.** Converta o volume disponível antes de dividir.
-
-**Resposta e devolutiva.** 5. 1,5 L são 1.500 mL. Dividir por 300 dá 5 copos.
+Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?

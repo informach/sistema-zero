@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Ponha os 2 separadores na fila: toque num separador e depois numa posição.
 
-Um código de duas letras usa A, B ou C e permite repetição. Quantos códigos existem?
+### Agora outro caso
 
-**Apoio.** Conte as opções em cada posição do código.
-
-**Resposta e devolutiva.** 9. As duas posições têm três opções cada. O total é 3 × 3.
-
-### Aplique em outro caso
-
-E se as duas letras precisarem ser diferentes?
-
-**Apoio.** A segunda posição perde exatamente a letra já usada na primeira.
-
-**Resposta e devolutiva.** 6. São três escolhas para a primeira e duas para a segunda: 6.
+Agora 4 objetos e 6 posições. Monte uma fila com os 2 separadores.

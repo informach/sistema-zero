@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Três medidas no gráfico. Primeiro leia a escala: quanto mede a barra A? Use o teclado.
 
-Os tempos de cinco atendimentos foram 11, 4, 6, 9 e 5 min. Qual é a mediana?
+### Agora outro caso
 
-**Apoio.** Posicione os tempos em uma fila crescente e procure a posição central.
-
-**Resposta e devolutiva.** 6 min. A ordem é 4, 5, 6, 9, 11. A terceira posição contém 6.
-
-### Aplique em outro caso
-
-As vendas de manhã foram 8 e 12 em duas lojas. À tarde foram 9 e 6. Qual equipe vendeu mais, manhã ou tarde?
-
-**Apoio.** Some por período da tabela, juntando as duas lojas.
-
-**Resposta e devolutiva.** Manhã. A manhã teve 20 vendas e a tarde teve 15.
+Agora sem rótulos. Toque nas barras da mais baixa para a mais alta.

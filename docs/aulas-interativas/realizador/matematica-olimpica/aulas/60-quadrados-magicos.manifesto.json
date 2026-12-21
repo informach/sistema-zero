@@ -13,68 +13,195 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 60-quadrados-magicos.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um quadrado mágico 3 por 3 usa os números de 1 a 9 só uma vez. Qual soma aparece em cada linha?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>18</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>45</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>15</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Some todos os valores e reparta entre as três linhas iguais.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um quadrado mágico 3 por 3 usa os números de 1 a 9 só uma vez. Qual soma aparece em cada linha?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "18"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a soma de todos é 45; as três linhas têm a mesma soma: 45 ÷ 3 = 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 1 a 9.",
+                "hints": ["Siga o plano: some todos, reparta em 3 e complete a grade."],
+                "config": {
+                  "mechanic": "aula_inv_magico",
+                  "momento": 1,
+                  "primeiro": 1,
+                  "grade": [2, null, 6, null, 5, null, 4, null, 8],
+                  "pecas": [1, 3, 7, 9],
+                  "lacunas": [2, 2],
+                  "plano": ["Somar todos", "Repartir em 3", "Completar"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "A soma de cada linha passa de 10?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "9 volumes de 1 a 9 kg, um de cada peso, vão em 3 viagens com o mesmo peso. Quantos kg leva cada viagem?",
+                    "metodos": [
+                      "Somar 1 a 9 = 45 e dividir por 3",
+                      "Dividir 9 por 3: 3 kg em cada",
+                      "Encher cada viagem até onde couber"
+                    ],
+                    "pergunta": "Por que 45 ÷ 3 dá o peso certo?",
+                    "razoes": [
+                      "Porque cada viagem leva 3 volumes de 5 kg.",
+                      "Porque o volume mais pesado tem 9 kg.",
+                      "As 3 viagens levam juntas os 45 kg, em partes iguais: 3 × 15 = 45."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_magico",
+                  "grade": [2, 7, 6, 9, 5, 1, 4, 3, 8],
+                  "registro": [
+                    {
+                      "certo": 45,
+                      "erros": [
+                        {
+                          "valor": 36,
+                          "fala": "Faltou o 9."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é o último número. Some todos, de 1 a 9."
+                        }
+                      ],
+                      "outro": "Some de novo: 1 + 9, 2 + 8… dá para juntar de 10 em 10."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é o maior número, não a soma da linha."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "45 é a soma de todos. Reparta em 3 linhas."
+                        },
+                        {
+                          "valor": 42,
+                          "fala": "Repartir em 3 é dividir em 3 partes iguais."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Repartir em 3 é dividir em 3 partes iguais."
+                        }
+                      ],
+                      "outro": "Reparta 45 em 3 partes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Todas as linhas, colunas e diagonais somam 15.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 45 ÷ 3 = 15 kg em cada viagem.",
+                      "9 ÷ 3 reparte a quantidade de volumes, não o peso. O peso todo é 1 + 2 + … + 9.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o peso igual de cada viagem."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Não há volumes de 5 kg repetidos: são 1, 2, …, 9 kg, um de cada.",
+                      "O 9 não decide: com volumes de 2 a 10 kg, cada viagem leva 18, não 10.",
+                      "Isso! Todas as linhas, colunas e diagonais somam 15."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "45"
-            },
-            {
-              "id": "c",
-              "label": "15"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: some todos os números e reparta pelas 3 linhas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os números vão de 2 a 10. Quanto soma cada linha? Use o teclado.",
+                "hints": [
+                  "Some de 2 até 10 e reparta em 3. Depois comece por uma linha com uma casa só vazia."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_magico",
+                  "momento": 2,
+                  "primeiro": 2,
+                  "grade": [3, null, 7, null, 6, null, null, null, 9],
+                  "pecas": [2, 4, 5, 8, 10],
+                  "lacunas": [2],
+                  "plano": ["Achar a soma", "Completar"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Com 2 a 10, cada número cresceu 1. A soma de cada linha cresce quanto?",
+                    "opcoes": ["1", "3", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "9 tarefas de 2 a 10 minutos, uma de cada duração, vão ser divididas igualmente entre 3 turnos. Quantos minutos cada turno pega?",
+                    "metodos": [
+                      "Usar 15, como no caso de 1 a 9",
+                      "Dar as tarefas longas a quem é rápido",
+                      "Somar 2 a 10 = 54 e dividir por 3"
+                    ],
+                    "pergunta": "O que garante os 18 minutos?",
+                    "razoes": [
+                      "Os 3 turnos dividem o total, 54 min, em partes iguais: 3 × 18 = 54.",
+                      "Cada tarefa cresceu 1 minuto, então o turno também.",
+                      "Porque 10 + 8 = 18."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_magico",
+                  "grade": [3, 8, 7, 10, 6, 2, 5, 4, 9],
+                  "registro": [
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 15,
+                          "fala": "Os números agora vão de 2 a 10: a soma de todos é 54."
+                        },
+                        {
+                          "valor": 54,
+                          "fala": "54 é a soma de todos. Reparta em 3 linhas."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é o maior número, não a soma da linha."
+                        }
+                      ],
+                      "outro": "Some de 2 até 10 e reparta em 3 partes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Com 2 a 10, cada linha, coluna e diagonal soma 18.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "15 vinha do total 45. De 2 a 10 o total muda: some de novo.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o tempo igual de cada turno.",
+                      "É a mesma matemática da aula: 54 ÷ 3 = 18 minutos por turno."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Com 2 a 10, cada linha, coluna e diagonal soma 18.",
+                      "Cada turno tem 3 tarefas: cresce 3, de 15 para 18. Crescer 1 daria 16.",
+                      "Bate por acaso: o 8 não vem dos dados. Os 18 vêm de 54 ÷ 3."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A soma total é 45. Cada linha tem 45 ÷ 3 = 15."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se somar 2 a cada número desse quadrado, qual será a nova soma de uma linha?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>21</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>17</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>19</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Conte quantos números da linha recebem o acréscimo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se somar 2 a cada número desse quadrado, qual será a nova soma de uma linha?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "21"
-            },
-            {
-              "id": "b",
-              "label": "17"
-            },
-            {
-              "id": "c",
-              "label": "19"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Cada linha tem três números. Ela ganha 3 × 2 = 6 e passa de 15 a 21."
+          ]
         }
       }
     }
@@ -111,17 +238,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

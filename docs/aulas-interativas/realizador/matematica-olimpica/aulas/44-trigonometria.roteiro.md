@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Catetos 15 e 20. Qual é o seno de θ, o ângulo oposto ao 15? Primeiro, a hipotenusa.
 
-Um triângulo tem dois lados de 10 e 6, com ângulo de 30 graus entre eles. Qual sua área?
+### Agora outro caso
 
-**Apoio.** Use metade do produto dos lados e o seno do ângulo entre eles.
-
-**Resposta e devolutiva.** 15. 10 × 6 × sen(30°)/2 = 15.
-
-### Aplique em outro caso
-
-Em um triângulo retângulo, o cateto oposto ao ângulo mede 3 e a hipotenusa mede 5. Qual é o seno?
-
-**Apoio.** Identifique a razão entre oposto e hipotenusa.
-
-**Resposta e devolutiva.** 3/5. Seno é cateto oposto dividido pela hipotenusa.
+Lados 8 e 8 com 30° entre eles. Qual é a área? Comece pela altura.

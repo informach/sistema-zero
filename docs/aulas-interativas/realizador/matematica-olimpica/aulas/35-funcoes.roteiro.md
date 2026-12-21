@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Em x = 0, f dá 2 e g dá 7. Avance x, um passo por vez.
 
-Em f(x) = 2x + 3, qual valor aparece na tabela quando x = 4?
+### Agora outro caso
 
-**Apoio.** Substitua a entrada na expressão e acompanhe as duas operações.
-
-**Resposta e devolutiva.** 11. Dobre 4 para obter 8 e some 3, resultando em 11.
-
-### Aplique em outro caso
-
-Em g(x) = 3x + 2, o que acontece com a saída quando x aumenta 2?
-
-**Apoio.** Compare duas saídas tirando a parcela fixa comum.
-
-**Resposta e devolutiva.** Aumenta 6. A variação é 3 × 2. A parcela fixa cancela na diferença.
+Agora f(x) = 2x + 4 e g(x) = x + 8. Avance x e ache o empate.

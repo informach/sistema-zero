@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.
 
-Uma atividade começa às 9h45 e dura 90 min. A que horas acaba?
+### Agora outro caso
 
-**Apoio.** Use a próxima hora cheia como referência no relógio.
-
-**Resposta e devolutiva.** 11h15. Dos 90 minutos, 15 chegam às 10h. Os 75 restantes chegam às 11h15.
-
-### Aplique em outro caso
-
-Uma revisão ocorre a cada 7 dias. A primeira foi numa terça. Em qual dia cai a terceira?
-
-**Apoio.** Cada intervalo corresponde a uma semana completa.
-
-**Resposta e devolutiva.** Terça. Duas semanas após terça caem novamente na terça.
+O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Monte o quadrado por camadas. Cada camada é um ímpar: toque nela e no quadrado.
 
-Se a soma até k dos ímpares é k², que termo é preciso somar para chegar ao próximo caso?
+### Agora outro caso
 
-**Apoio.** Compare o comprimento do lado de um quadrado k por k com o próximo.
-
-**Resposta e devolutiva.** 2k + 1. A diferença entre (k + 1)² e k² é 2k + 1, justamente o próximo ímpar.
-
-### Aplique em outro caso
-
-Uma prova mostrou que a afirmação passa de n para n + 1, mas pulou o primeiro valor. O que falta?
-
-**Apoio.** Imagine uma corrente em que cada elo depende do anterior.
-
-**Resposta e devolutiva.** Verificar um caso base. A implicação propaga uma afirmação verdadeira inicial. O caso base inicia a prova.
+O quadrado antigo tem lado k = 4. Qual camada leva ao lado k + 1?

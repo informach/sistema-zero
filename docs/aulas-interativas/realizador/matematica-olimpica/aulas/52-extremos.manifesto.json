@@ -13,68 +13,219 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 52-extremos.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Use 12 quadrados sem sobreposição para formar um retângulo com lados inteiros. Qual perímetro é mínimo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>14</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>16</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>26</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Liste os pares de fatores de 12 e compare as somas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Use 12 quadrados sem sobreposição para formar um retângulo com lados inteiros. Qual perímetro é mínimo?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "14"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: com 12 quadradinhos, 1 × 12, 2 × 6 e 3 × 4. Contornos 26, 16 e 14.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.",
+                "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 1,
+                  "quadradinhos": 12,
+                  "linhasMax": 6,
+                  "prontos": [[1, 12]],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "O retângulo mais comprido, 1 × 12, tem o menor contorno?",
+                    "opcoes": ["Tem", "Não tem"]
+                  },
+                  "situacao": {
+                    "contexto": "Um celular de R$ 1.200 pode ser pago à vista com 10% de desconto, em 3 × R$ 400 ou em 12 × R$ 105. Qual sai mais barato?",
+                    "metodos": [
+                      "Calcular o total de cada opção e comparar",
+                      "Escolher a parcela que cabe no mês",
+                      "Escolher a menor parcela: 12 × R$ 105"
+                    ],
+                    "pergunta": "O que garante que não há opção melhor?",
+                    "razoes": [
+                      "Desconto à vista é sempre a melhor escolha.",
+                      "A menor parcela pesa menos no bolso.",
+                      "As 3 opções foram calculadas e comparadas; o menor total é R$ 1.080."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 2 + 6 + 2 + 6."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 6 + 2 + 6."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 2 + 6 + 2 + 6."
+                    },
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 são os quadradinhos de dentro. Some os 4 lados: 3 + 4 + 3 + 4."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 4 + 3 + 4."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 3 + 4 + 3 + 4."
+                    }
+                  ],
+                  "explanation": "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: R$ 1.080, R$ 1.200 e R$ 1.260. À vista é o menor.",
+                      "Faz sentido na vida, mas não responde: a pergunta é qual sai mais barato no total.",
+                      "105 é a menor parcela, mas 12 × 105 = R$ 1.260, o total mais caro."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Nem sempre: 1% à vista dá R$ 1.188, mais caro que 10 × R$ 115 = R$ 1.150.",
+                      "Pesa menos por mês, mas 12 × 105 = R$ 1.260 no total, a opção mais cara.",
+                      "Isso! 3 × 4 tem o menor contorno: 14. Conferimos todas as escolhas."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "16"
-            },
-            {
-              "id": "c",
-              "label": "26"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: liste todos os pares de lados. Como todos foram vistos, 14 é o menor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
+                "config": {
+                  "mechanic": "aula_con_retangulos",
+                  "momento": 2,
+                  "quadradinhos": 24,
+                  "linhasMax": 8,
+                  "prontos": [],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "Com 24, o menor contorno vai ser o mais parecido com um quadrado?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma obra precisa de 7 sacos de cimento. O saco custa R$ 40, e o pacote com 3 sacos, R$ 105. Qual é o menor gasto?",
+                    "metodos": [
+                      "Levar 3 pacotes: o pacote é mais barato",
+                      "Testar 0, 1, 2 e 3 pacotes e somar",
+                      "Comprar o que o pedreiro costuma pedir"
+                    ],
+                    "pergunta": "Por que R$ 250 é o menor?",
+                    "razoes": [
+                      "Todas as escolhas, de 0 a 3 pacotes, foram testadas.",
+                      "Porque usar mais pacotes sempre economiza.",
+                      "Porque R$ 250 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_retangulos",
+                  "registro": [
+                    {
+                      "certo": 50,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 1 + 24 + 1 + 24."
+                        },
+                        {
+                          "valor": 25,
+                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 24 + 1 + 24."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 1 + 24 + 1 + 24."
+                    },
+                    {
+                      "certo": 28,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 2 + 12 + 2 + 12."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 12 + 2 + 12."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 2 + 12 + 2 + 12."
+                    },
+                    {
+                      "certo": 22,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 3 + 8 + 3 + 8."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 8 + 3 + 8."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 3 + 8 + 3 + 8."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 4 + 6 + 4 + 6."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 6 + 4 + 6."
+                        }
+                      ],
+                      "outro": "Some os 4 lados: 4 + 6 + 4 + 6."
+                    }
+                  ],
+                  "explanation": "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "3 pacotes dão 9 sacos por R$ 315 e sobram 2. Com 2 pacotes e 1 saco, sai R$ 250.",
+                      "É a mesma matemática da aula: R$ 280, 265, 250 e 315. 2 pacotes e 1 saco: R$ 250.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o menor gasto para 7 sacos."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
+                      "3 pacotes custam R$ 315, mais que 2 pacotes e 1 saco: sobra cimento pago.",
+                      "Ser redondo não prova nada: 280 também é, e é o gasto com 7 sacos avulsos."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Entre 1×12, 2×6 e 3×4, o menor contorno é 2(3 + 4) = 14."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Repita com 18 quadrados. Que lados minimizam o perímetro?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>2 e 9</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>3 e 6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>1 e 18</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare os pares que multiplicam 18 sem repetir os invertidos.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Repita com 18 quadrados. Que lados minimizam o perímetro?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "2 e 9"
-            },
-            {
-              "id": "b",
-              "label": "3 e 6"
-            },
-            {
-              "id": "c",
-              "label": "1 e 18"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "As somas dos pares são 19, 11 e 9. Assim, 3 e 6 minimizam o contorno."
+          ]
         }
       }
     }
@@ -111,17 +262,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

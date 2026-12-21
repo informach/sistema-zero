@@ -13,68 +13,223 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 68-radicais.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Entre quais inteiros consecutivos fica a raiz de 37?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>5 e 6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>6 e 7</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>7 e 8</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Procure quadrados perfeitos consecutivos que cercam 37.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Entre quais inteiros consecutivos fica a raiz de 37?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "5 e 6"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 36 < 37 < 49, então a raiz de 37 fica entre 6 e 7.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.",
+                "hints": ["Cresça o quadrado até passar de 37. O de antes ainda cabia."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 1,
+                  "numero": 37,
+                  "plano": ["Passar de 37", "O que cabe", "Os vizinhos"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "√37 é um número inteiro?",
+                    "opcoes": ["Sim, é inteiro", "Não: fica entre dois"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma sala quadrada tem 50 m² de piso, e você quer saber o lado para comprar rodapé. O lado fica entre quais metros inteiros?",
+                    "metodos": [
+                      "Dividir 50 por 2: o lado tem 25 m",
+                      "Achar os quadrados vizinhos de 50",
+                      "Medir com passos e arredondar"
+                    ],
+                    "pergunta": "O que garante que fica entre 7 e 8?",
+                    "razoes": [
+                      "Porque 50 está perto de 49.",
+                      "Porque 50 termina em 0.",
+                      "7 × 7 = 49 cabe em 50, e 8 × 8 = 64 já passa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 × 7 = 49 é o quadrado que passou. Sem a borda amarela, conte a fila de cima."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "36 ÷ 2 = 18 é a metade, não a raiz. 18 × 18 = 324."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é a área, todos os quadradinhos. A raiz é o lado: uma fila só."
+                        }
+                      ],
+                      "outro": "A raiz de 36 é o lado do quadrado de 36. Conte a fila de cima."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 15,
+                      "fala": "Com lado {n} seriam {n} × {n} = {q}, não 36. Conte a fila de cima.",
+                      "marca": "fila"
+                    }
+                  ],
+                  "abaixo": "6 × 6 = 36 ainda é menos que 37: a raiz passa de 6.",
+                  "acima": "7 × 7 = 49 já passa de 37: a raiz fica antes de 7.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "25 × 25 = 625 m², muito mais que 50. A metade não é a raiz.",
+                      "É a mesma matemática da aula: 49 < 50 < 64, então o lado fica entre 7 e 8 m.",
+                      "Faz sentido na vida, mas não responde: passos variam, e a pergunta é entre quais metros."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "\"Perto\" não decide: 63 fica longe de 49, e o lado ainda fica entre 7 e 8.",
+                      "40 também termina em 0, e o lado fica entre 6 e 7: 36 < 40 < 49.",
+                      "Isso! 36 < 37 < 49: √37 fica entre 6 e 7. O menor é 6."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "6 e 7"
-            },
-            {
-              "id": "c",
-              "label": "7 e 8"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 16 < 20 < 25, então a raiz de 20 está entre 4 e 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.",
+                "hints": ["Cresça até passar de 90. Compare com os quadrados vizinhos."],
+                "config": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "momento": 2,
+                  "numero": 90,
+                  "plano": ["Passar de 90", "O menor inteiro"],
+                  "tema": "#455066",
+                  "previsao": {
+                    "pergunta": "De 37 para 90 quadradinhos. A raiz chega a dobrar?",
+                    "opcoes": ["Chega a dobrar", "Não chega"]
+                  },
+                  "situacao": {
+                    "contexto": "Num evento, 90 cadeiras vão formar um bloco quadrado, com filas e colunas iguais. Qual o maior bloco completo? Quantas filas?",
+                    "metodos": [
+                      "Ir arrumando e ver onde para",
+                      "Fazer 10 filas de 9, que dá 90",
+                      "Achar os quadrados vizinhos de 90"
+                    ],
+                    "pergunta": "Por que dá para confiar nas 9 filas?",
+                    "razoes": [
+                      "Porque 9 é o primeiro algarismo de 90.",
+                      "9 × 9 = 81 cabe em 90, e 10 × 10 = 100 já passa.",
+                      "Porque um bloco sempre deixa cadeiras sobrando."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_entre_quadrados",
+                  "menor": 9,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 × 10 = 100 já passa de 90: a raiz fica antes de 10. Esse é o maior."
+                        },
+                        {
+                          "valor": 45,
+                          "fala": "90 ÷ 2 = 45 é a metade, não a raiz. 45 × 45 = 2.025."
+                        },
+                        {
+                          "valor": 81,
+                          "fala": "81 é a área do 9 por 9, não o lado. Conte a fila de cima sem a borda."
+                        },
+                        {
+                          "valor": 90,
+                          "fala": "90 é a quantidade de quadradinhos. A raiz é um lado."
+                        }
+                      ],
+                      "outro": "Sem a borda amarela o quadrado cabe em 90. Conte o lado dele."
+                    }
+                  ],
+                  "faixas": [
+                    {
+                      "de": 1,
+                      "ate": 8,
+                      "fala": "{n} × {n} = {q} cabe, mas 9 × 9 = 81 também cabe. Há um inteiro maior.",
+                      "marca": "fila"
+                    },
+                    {
+                      "de": 11,
+                      "ate": 15,
+                      "fala": "{n} × {n} = {q} passa bem de 90. Olhe o quadrado que passou primeiro."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "fila"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é quantas filas, antes de arrumar.",
+                      "10 filas de 9 é um retângulo, não um quadrado: filas e colunas precisam ser iguais.",
+                      "É a mesma matemática da aula: 81 < 90 < 100. O bloco tem 9 filas de 9, e sobram 9."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Coincidência: com 50 cadeiras o 1º algarismo é 5, e o bloco tem 7 filas (49).",
+                      "81 < 90 < 100: √90 fica entre 9 e 10. O menor é 9.",
+                      "Nem sempre: com 100 cadeiras, o bloco 10 × 10 usa todas."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "36 e 49 cercam 37. Suas raízes são 6 e 7."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual expressão é igual a √50?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>10√5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>25√2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>5√2</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe um fator quadrado perfeito dentro do radical.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual expressão é igual a √50?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "10√5"
-            },
-            {
-              "id": "b",
-              "label": "25√2"
-            },
-            {
-              "id": "c",
-              "label": "5√2"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "50 = 25 × 2, então √50 = √25 × √2 = 5√2."
+          ]
         }
       }
     }
@@ -111,17 +266,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

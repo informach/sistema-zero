@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A roda gira um quarto de volta a cada passo. Dê 12 passos com o botão +1 quarto.
 
-Um painel recebe seis giros de 90 graus para o mesmo lado. Qual rotação equivalente menor que uma volta?
+### Agora outro caso
 
-**Apoio.** Separe um grupo de quatro giros que completa uma volta.
-
-**Resposta e devolutiva.** 180 graus. Quatro giros voltam à posição inicial. Sobram dois giros de 90 graus.
-
-### Aplique em outro caso
-
-Uma figura é refletida duas vezes no mesmo espelho. Qual posição ela tem ao final?
-
-**Apoio.** Acompanhe um ponto da figura em relação à linha do espelho.
-
-**Resposta e devolutiva.** A posição inicial. A segunda reflexão desfaz a primeira.
+Agora são 14 passos. Gire a roda; o +1 volta já está liberado.

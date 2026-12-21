@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.
 
-Dois lançamentos independentes de moeda justa. Qual chance de sair pelo menos uma cara?
+### Agora outro caso
 
-**Apoio.** Conte o caso que fica de fora: duas coroas.
-
-**Resposta e devolutiva.** 3/4. Duas coroas têm chance 1/4. O complementar vale 3/4.
-
-### Aplique em outro caso
-
-Entre 10 pessoas, 6 usam ônibus e 2 dessas também usam bicicleta. Entre quem usa ônibus, qual fração também pedala?
-
-**Apoio.** Reduza o espaço de referência às pessoas que usam ônibus.
-
-**Resposta e devolutiva.** 1/3. A referência tem 6 pessoas. Duas em seis dão 1/3.
+Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.

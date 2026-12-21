@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).
 
-Qual justificativa prova que somar dois ímpares sempre dá um par?
+### Agora outro caso
 
-**Apoio.** Compare um exemplo isolado com uma representação que vale para qualquer ímpar.
-
-**Resposta e devolutiva.** Escrever como 2a + 1 e 2b + 1 e fatorar 2. A soma é 2(a + b + 1), múltiplo de 2 para quaisquer inteiros a e b.
-
-### Aplique em outro caso
-
-Qual informação é necessária para conferir uma solução que usa “divida ambos os lados por x”?
-
-**Apoio.** Identifique a hipótese que torna a operação permitida.
-
-**Resposta e devolutiva.** Que x é diferente de zero. Divisão por zero não é definida. Sinal e integralidade não são exigidos.
+Agora um monte de 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes; alvo 12.

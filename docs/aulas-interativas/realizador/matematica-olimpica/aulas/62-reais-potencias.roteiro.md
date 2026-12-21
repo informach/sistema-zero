@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.
 
-Qual é a raiz quadrada principal de 144?
+### Agora outro caso
 
-**Apoio.** Compare números quadrados e lembre qual sinal tem a raiz principal.
-
-**Resposta e devolutiva.** 12. 12² = 144 e a raiz principal é não negativa.
-
-### Aplique em outro caso
-
-Qual expressão é equivalente a 2³ × 2⁴?
-
-**Apoio.** Escreva os fatores iguais que aparecem em cada produto.
-
-**Resposta e devolutiva.** 2⁷. São três fatores 2 e depois mais quatro. Juntos são sete fatores.
+Agora 196 quadradinhos. Monte o quadrado e leia o lado.

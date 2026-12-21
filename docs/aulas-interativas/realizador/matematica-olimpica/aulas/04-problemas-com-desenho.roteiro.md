@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Monte o desenho de "2 peças iguais e mais 2 somam 12": leve os blocos para baixo do total.
 
-Três embalagens iguais e 2 kg de material somam 14 kg. Quanto pesa cada embalagem?
+### Agora outro caso
 
-**Apoio.** Represente as embalagens por três caixas iguais e os 2 kg à parte.
-
-**Resposta e devolutiva.** 4 kg. Retire 2 kg do total e partilhe os 12 kg restantes entre três embalagens.
-
-### Aplique em outro caso
-
-Duas peças iguais e uma de 5 kg pesam 23 kg. Qual modelo serve para achar o peso de uma peça igual?
-
-**Apoio.** Desenhe duas caixas iguais e uma quantidade já conhecida.
-
-**Resposta e devolutiva.** 2x + 5 = 23. O peso conhecido entra uma vez e o peso desconhecido entra duas.
+Agora 2 peças iguais e mais 4 somam 12. Monte o desenho, tire as unidades e diga quanto vale cada peça.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados.
 
-Uma igualdade diz 2x + 3 = 11. Qual operação deixa apenas 2x no lado esquerdo?
+### Agora outro caso
 
-**Apoio.** Imagine os pratos de uma balança recebendo a mesma mudança.
-
-**Resposta e devolutiva.** Subtrair 3 nos dois lados. A igualdade se conserva quando se subtrai a mesma quantidade dos dois membros.
-
-### Aplique em outro caso
-
-Se 3x = 18, qual valor preserva a igualdade quando você volta ao original?
-
-**Apoio.** Separe o total em três partes iguais e substitua x para conferir.
-
-**Resposta e devolutiva.** 6. Cada parte vale 6 e 3 × 6 reconstrói 18.
+Agora 2 caixas e 4 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.

@@ -5,12 +5,14 @@ import {
   K_FRONTEIRA_PEDIDO,
   K_LACUNA_OUTRO,
   K_REVISAO_PEDIDO,
+  K_SITUACAO_PEDIDO,
   kAvalia,
   kConfereRegistro,
   kDigitou,
   kEscolheuFronteira,
   kEscolheuPorque,
   kEscolheuRevisao,
+  kEscolheuSituacao,
   kfronteira,
   kfronteiraSolucao,
   kitIssue,
@@ -18,6 +20,8 @@ import {
   kitPlayIssue,
   klacunaSolucao,
   kprevisao,
+  ksituacao,
+  ksituacaoSolucao,
 } from '../src/activity-games/explorador/kit-aulas'
 
 const previsao = { pergunta: 'O maior número muda?', opcoes: ['Muda', 'Não muda'] } as const
@@ -304,6 +308,99 @@ describe('kit: a fronteira do Visionário', () => {
     expect(kAvalia(config, solution, { ...play, fronteiraCaso: 2 }, jogoNao)).toBe(jogoNao)
     expect(kEscolheuFronteira(play, { ...play, fronteiraCaso: 1 })).toBe(true)
     expect(kEscolheuPorque(play, { ...play, fronteiraCondicao: 0 })).toBe(true)
+    expect(kEscolheuPorque(play, play)).toBe(false)
+  })
+})
+
+describe('kit: a situação nova do Realizador', () => {
+  const situacao = ksituacao.parse({
+    contexto: 'Um aplicativo pede um código de 3 dígitos usando 2, 7 e 0. Qual é o maior?',
+    metodos: [
+      'Somar os dígitos: 2 + 7 + 0',
+      'Pôr o maior dígito na casa que vale mais',
+      'Usar um código fácil de lembrar',
+    ],
+    pergunta: 'Por que esse caminho dá o maior código?',
+    razoes: [
+      'Cada casa vale 10 vezes a da direita.',
+      'Porque códigos sempre começam pelo maior dígito.',
+      'Porque o zero não conta em nenhuma casa.',
+    ],
+  })
+  const situacaoSolucao = ksituacaoSolucao.parse({
+    metodo: 1,
+    falasMetodos: [
+      'A soma dá 9 para qualquer ordem: não escolhe o código.',
+      'Isso: é a mesma ideia da aula, o valor da casa.',
+      'Faz sentido na vida, mas não é a matemática da aula.',
+    ],
+    certa: 0,
+    falas: [
+      'Isso! 720 é o maior: o 7 vale 700 na centena.',
+      'Nem todo código começa assim: é a casa que decide.',
+      'O zero conta: ele segura a casa vazia.',
+    ],
+  })
+  const config = { previsao, situacao }
+  const solution = { previsao: 0, situacao: situacaoSolucao }
+
+  test('jogada inicial e erros editoriais', () => {
+    expect(kitJogadaInicial(config)).toEqual({
+      previsao: null,
+      situacaoMetodo: null,
+      situacaoRazao: null,
+    })
+    expect(kitIssue(config, solution)).toBeNull()
+    expect(kitIssue(config, { previsao: 0 })).not.toBeNull()
+    expect(kitIssue({ ...config, porque }, { ...solution, porque: porqueSolucao })).not.toBeNull()
+    expect(kitIssue({ previsao }, { previsao: 0 })).not.toBeNull()
+    expect(kitPlayIssue({}, { situacaoMetodo: 0 })).not.toBeNull()
+    expect(kitPlayIssue(config, { previsao: 0, situacaoMetodo: 1, situacaoRazao: 0 })).toBeNull()
+    expect(() => ksituacao.parse({ ...situacao, metodos: ['a', 'a', 'b'] })).toThrow()
+  })
+
+  test('pede o caminho, fala dos que não servem, pede a razão e passa com a certa', () => {
+    const base = { previsao: 1, situacaoMetodo: null, situacaoRazao: null }
+    const pede = kAvalia(config, solution, base, jogoOk)
+    expect(pede.result).toBe('not_yet')
+    expect(pede.feedback).toBe(K_SITUACAO_PEDIDO)
+    expect(pede.marks).toEqual(['situacao', 'previsao-diferente'])
+    const vida = kAvalia(config, solution, { ...base, situacaoMetodo: 2 }, jogoOk)
+    expect(vida.feedback).toBe('Faz sentido na vida, mas não é a matemática da aula.')
+    expect(vida.marks).toEqual(['situacao', 'situacao-metodo-2', 'previsao-diferente'])
+    const achou = kAvalia(config, solution, { ...base, situacaoMetodo: 1 }, jogoOk)
+    expect(achou.feedback).toBe('Isso: é a mesma ideia da aula, o valor da casa.')
+    expect(achou.marks).toEqual(['situacao', 'situacao-razao', 'previsao-diferente'])
+    const errada = kAvalia(
+      config,
+      solution,
+      { ...base, situacaoMetodo: 1, situacaoRazao: 2 },
+      jogoOk,
+    )
+    expect(errada.feedback).toBe('O zero conta: ele segura a casa vazia.')
+    expect(errada.marks).toEqual([
+      'situacao',
+      'situacao-razao',
+      'situacao-razao-2',
+      'previsao-diferente',
+    ])
+    const ok = kAvalia(config, solution, { ...base, situacaoMetodo: 1, situacaoRazao: 0 }, jogoOk)
+    expect(ok.result).toBe('passed')
+    expect(ok.feedback).toBe('Isso! 720 é o maior: o 7 vale 700 na centena.')
+  })
+
+  test('o pedido da config, a previsão antes, o brinquedo errado antes e a decisão na hora', () => {
+    const comPedido = { ...config, situacao: { ...situacao, pedido: 'E no dia a dia?' } }
+    const play = { previsao: 0, situacaoMetodo: null, situacaoRazao: null }
+    expect(kAvalia(comPedido, solution, play, jogoOk).feedback).toBe('E no dia a dia?')
+    expect(kAvalia(comPedido, solution, play, jogoOk).marks).toEqual(['situacao', 'previsao-certa'])
+    expect(kAvalia(config, solution, { ...play, previsao: null }, jogoOk).marks).toEqual([
+      'previsao',
+    ])
+    const jogoNao = { ...jogoOk, result: 'not_yet' as const, feedback: 'Ainda não.' }
+    expect(kAvalia(config, solution, { ...play, situacaoMetodo: 1 }, jogoNao)).toBe(jogoNao)
+    expect(kEscolheuSituacao(play, { ...play, situacaoMetodo: 1 })).toBe(true)
+    expect(kEscolheuPorque(play, { ...play, situacaoRazao: 0 })).toBe(true)
     expect(kEscolheuPorque(play, play)).toBe(false)
   })
 })

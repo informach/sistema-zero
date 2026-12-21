@@ -29,68 +29,191 @@
       "plannedVideo": "Título: Inequações e decisões\n\nFala integral e direção visual no roteiro 33-equacoes-em.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A equação (x − 3)/(x − 3) = 1 aceita x = 3?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Sim, porque o resultado simplifica para 1</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Sim, porque 3 é inteiro</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Não, pois o denominador zera</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Cheque o domínio antes de cancelar fatores iguais.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "A equação (x − 3)/(x − 3) = 1 aceita x = 3?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Sim, porque o resultado simplifica para 1"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: somam 7, diferença 3. Somando, 2 × maior = 10: o maior é 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estes pares somam 7. Toque num par para testar a diferença.",
+                "hints": ["Toque nos pares da tabela e olhe a diferença de cada um."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 1,
+                  "soma": 7,
+                  "diferenca": 3,
+                  "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Quantos pares somam 7 e têm diferença 3?",
+                    "opcoes": ["Nenhum", "Um só", "Vários"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas parcelas de um empréstimo somam R$ 900, e a primeira é R$ 300 maior que a segunda. Qual é o valor da primeira?",
+                    "metodos": [
+                      "Dividir 900 por 2: R$ 450",
+                      "Somar 900 + 300 e dividir por 2",
+                      "Pagar o que der em cada mês"
+                    ],
+                    "pergunta": "O que garante que R$ 600 está certo?",
+                    "razoes": [
+                      "Voltando ao início: 600 + 300 = 900 e 600 − 300 = 300. As duas condições batem.",
+                      "Porque 600 é mais que a metade de 900.",
+                      "Porque a primeira parcela é sempre a maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 5,
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é a diferença. Aqui é a soma: o maior mais o menor."
+                        }
+                      ],
+                      "outro": "Some os dois números da linha marcada: 5 e 2."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma. A diferença é o maior menos o menor."
+                        }
+                      ],
+                      "outro": "Tire o menor do maior, na linha marcada."
+                    },
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "7 − 3 = 4 tira a diferença: dá menor + menor. Aqui é maior + maior."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é um maior só. Aqui são dois: maior + maior."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é só a soma. Junte as duas condições: 7 + 3."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "Junte as condições somando, não multiplicando."
+                        }
+                      ],
+                      "outro": "Some as duas condições: a soma e a diferença."
+                    }
+                  ],
+                  "explanation": "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "450 e 450 têm diferença 0, não 300. Falta usar a segunda condição.",
+                      "É a mesma matemática da aula: 900 + 300 = 1.200, e 1.200 ÷ 2 = 600. A primeira é R$ 600.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o valor da primeira parcela."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Maior + maior = 10, então o maior é 5. Só o par 5 e 2 serve.",
+                      "R$ 500 também passa da metade, mas 500 e 400 têm diferença 100, não 300.",
+                      "Isso não dá o valor: 700 também seria a maior, e 700 + 200 = 900 tem diferença 500."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Sim, porque 3 é inteiro"
-            },
-            {
-              "id": "c",
-              "label": "Não, pois o denominador zera"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: depois de achar, substitua a resposta nas duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora os pares somam 8 e a diferença é 0. Teste os pares.",
+                "hints": ["Procure o par com diferença 0: o ponto cai no eixo."],
+                "config": {
+                  "mechanic": "aula_arq_candidatos",
+                  "momento": 2,
+                  "soma": 8,
+                  "diferenca": 0,
+                  "plano": ["Testar os pares", "O maior"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "Somam 8 e a diferença é 0. O maior vai ser a metade de 8?",
+                    "opcoes": ["Vai ser", "Não vai ser"]
+                  },
+                  "situacao": {
+                    "contexto": "O piso de uma cozinha quadrada tem 36 m² de área. Pela conta x² = 36, quanto mede o lado da cozinha?",
+                    "metodos": [
+                      "Dividir 36 por 2: o lado mede 18 m",
+                      "Pedir a medida a quem instalou o piso",
+                      "Achar x = 6 ou x = −6 e ficar só com o 6"
+                    ],
+                    "pergunta": "Por que o −6 fica de fora?",
+                    "razoes": [
+                      "Porque números negativos não resolvem equações.",
+                      "Porque o 6 apareceu primeiro na conta.",
+                      "Lado é medida, x > 0: só o 6 volta ao início e cumpre a condição."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_candidatos",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma dos dois. O maior é um número só."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "0 é a diferença. O maior é um dos números do par."
+                        }
+                      ],
+                      "outro": "Leia o maior na linha com diferença 0."
+                    }
+                  ],
+                  "explanation": "O maior é 4: só 4 e 4 somam 8 com diferença 0.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "18 × 18 = 324, não 36. Lado ao quadrado é lado vezes lado, não lado vezes 2.",
+                      "Faz sentido na vida, mas não responde: a conta x² = 36 já dá o lado.",
+                      "É a mesma matemática da aula: as duas resolvem x² = 36, mas um lado é positivo: 6 m."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "(−6) × (−6) = 36: o −6 resolve x² = 36. Quem o tira é a condição do problema.",
+                      "A ordem não decide: as duas raízes valem na equação. Decide a condição de medida.",
+                      "O maior é 4: só 4 e 4 somam 8 com diferença 0."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "O quociente original não existe em x = 3."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se x² = 9 e x deve ser negativo, qual é a solução?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>−3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3 e −3</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Liste candidatos da equação e filtre pela condição original.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se x² = 9 e x deve ser negativo, qual é a solução?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "−3"
-            },
-            {
-              "id": "b",
-              "label": "3"
-            },
-            {
-              "id": "c",
-              "label": "3 e −3"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Os dois candidatos satisfazem o quadrado, mas só −3 é negativo."
+          ]
         }
       }
     },
@@ -187,15 +310,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +336,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

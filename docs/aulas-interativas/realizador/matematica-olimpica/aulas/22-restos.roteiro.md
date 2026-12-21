@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+16 peças. Faça grupos de 3: toque em "+1 grupo de 3".
 
-Um número deixa resto 3 ao dividir por 7. Qual resto ao somar 5?
+### Agora outro caso
 
-**Apoio.** Considere o que sobra depois dos múltiplos completos.
-
-**Resposta e devolutiva.** 1. As sobras totalizam 8, que é 7 mais 1.
-
-### Aplique em outro caso
-
-Um número deixa resto 4 por 6. Qual resto seu dobro deixa por 6?
-
-**Apoio.** Dobre primeiro o quociente completo e a sobra.
-
-**Resposta e devolutiva.** 2. O dobro da sobra é 8. Dividindo 8 por 6, sobra 2.
+Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.
