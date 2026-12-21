@@ -38,9 +38,9 @@ test('lerSimulado aceita escolha e número (com a unidade) e o tipo de cada ques
   ])
 })
 
-test('as provas v2 do Construtor que já existem abrem no player (escolha ou número, aulas do Construtor)', () => {
+test('as provas vigentes do Construtor abrem no player com cinco alternativas por questão', () => {
   for (const prova of PROVAS_DO_CONSTRUTOR) {
-    if (!manifestoDoSimulado(prova)) continue
+    expect(manifestoDoSimulado(prova), prova).not.toBeNull()
     const view = tentativaDoSimulado(simuladoPublicado(prova)).view()
     expect(view.content.ageBand).toBe('construtor')
     expect(view.content.interactionPolicy?.mode).toBe('assessment')
@@ -48,7 +48,8 @@ test('as provas v2 do Construtor que já existem abrem no player (escolha ou nú
     expect(simulado, prova).not.toBeNull()
     expect(simulado?.trechos).toHaveLength(3)
     for (const questao of simulado?.questoes ?? []) {
-      if (questao.tipo === 'escolha') expect(questao.alternativas).toHaveLength(5)
+      expect(questao.tipo, prova).toBe('escolha')
+      expect(questao.alternativas).toHaveLength(5)
       expect(questao.figura, `${prova} · ${questao.numero}`).not.toBeNull()
     }
   }

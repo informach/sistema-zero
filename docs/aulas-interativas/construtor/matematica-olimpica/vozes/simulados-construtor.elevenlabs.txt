@@ -60,33 +60,63 @@
 
 [warm, playful voice] Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?
 
+[warm, clear voice, reading options slowly] A, 8. B, 41. C, 77. D, 185. E, 72.
+
 [warm, playful voice] Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?
+
+[warm, clear voice, reading options slowly] A, 7. B, 11. C, 6. D, 12. E, 8.
 
 [warm, playful voice] O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?
 
+[warm, clear voice, reading options slowly] A, 6891. B, 1689. C, 1986. D, 9861. E, 9681.
+
 [warm, playful voice] O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?
+
+[warm, clear voice, reading options slowly] A, 27. B, 18. C, 90. D, 36. E, 9.
 
 [warm, playful voice] Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?
 
+[warm, clear voice, reading options slowly] A, 16. B, 10. C, 4. D, 7. E, 8.
+
 [warm, playful voice] O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?
+
+[warm, clear voice, reading options slowly] A, 40. B, 24. C, 144. D, 16. E, 23.
 
 [warm, playful voice] A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?
 
+[warm, clear voice, reading options slowly] A, 3745. B, 3255. C, 2256. D, 2255. E, 2355.
+
 [warm, playful voice] No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?
+
+[warm, clear voice, reading options slowly] A, 818. B, 938. C, 920. D, 966. E, 1058.
 
 [warm, playful voice] Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?
 
+[warm, clear voice, reading options slowly] A, 20. B, 50. C, 2. D, 200. E, 4.
+
 [warm, playful voice] Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?
+
+[warm, clear voice, reading options slowly] A, 6. B, 18. C, 9. D, 3. E, 15.
 
 [warm, playful voice] A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?
 
+[warm, clear voice, reading options slowly] A, 3. B, 10. C, 6. D, 4. E, 9.
+
 [warm, playful voice] Uma camiseta custava 80 reais. O preço subiu 25%. Depois, na promoção, baixou 25% do preço novo. Quanto ela custa agora?
+
+[warm, clear voice, reading options slowly] A, 80. B, 100. C, 75. D, 60. E, 55.
 
 [warm, playful voice] Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?
 
+[warm, clear voice, reading options slowly] A, 20. B, 11. C, 9. D, 19. E, 10.
+
 [warm, playful voice] Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?
 
+[warm, clear voice, reading options slowly] A, 9. B, 3. C, 14. D, 11. E, 10.
+
 [warm, playful voice] Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?
+
+[warm, clear voice, reading options slowly] A, 68. B, 24. C, 76. D, 48. E, 44.
 
 [warm, playful voice] No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?
 
