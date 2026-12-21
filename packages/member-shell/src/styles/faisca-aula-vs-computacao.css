@@ -149,7 +149,9 @@
   text-align: left;
   margin-bottom: 0.8em;
 }
-.ea.pv .pv-final button {
+/* O acerto bloqueia as respostas, mas o painel da horta continua editável. */
+.ea.pv .pv-final button,
+.ea.pv .pv-final input {
   pointer-events: auto;
 }
 @container (max-width: 480px) {
