@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-3",
+  "title": "O saldo de vagas",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma regra para dois turnos\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma vaga a mais por engano\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Imagine uma cadeira para cada lugar. Risque uma cadeira por reserva ativa e conte as que ficaram livres.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule as vagas livres e indique o turno que ainda pode receber uma pessoa.",
+                "hints": [
+                  "Lugar ocupado diminui o saldo.",
+                  "Use a mesma conta de manhã e à tarde."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "saldo",
+                  "historia": "A quantidade de vagas livres muda ao longo do dia. O número de lugares de cada sala é diferente, mas a conta é a mesma. Da capacidade de cada turno, retire as reservas que continuam ativas. Reaproveite a regra mudando apenas os valores de entrada.",
+                  "titulo": "Uma regra para dois turnos",
+                  "quadro": "Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas.",
+                  "grupos": [
+                    {
+                      "nome": "Conta",
+                      "opcoes": ["Capacidade + reservas", "Capacidade − reservas"]
+                    },
+                    {
+                      "nome": "Aceitar em",
+                      "opcoes": ["Tarde", "Manhã"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se uma reserva da tarde for cancelada, qual será o novo saldo desse turno?",
+                    "opcoes": ["0", "1", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "saldo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Somar as reservas faria a sala parecer maior.",
+                  "tente": "Um saldo de zero já significa lotação.",
+                  "explanation": "Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Se a última vaga acabou de ser ocupada, qual valor o próximo pedido deve encontrar?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Aceite o primeiro pedido e envie o segundo à espera.",
+                "hints": [
+                  "Qual comparação impede aceitar com zero vagas?",
+                  "O segundo pedido precisa enxergar o saldo atualizado."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "limite",
+                  "historia": "O sistema aceitava novas reservas mesmo quando o saldo era zero. Reproduza a falha com dois pedidos e só uma vaga. Corrija a condição e decida quando atualizar o saldo. Observe o que acontece com a segunda pessoa.",
+                  "titulo": "Uma vaga a mais por engano",
+                  "quadro": "Começo • 1 vaga. Pedidos A e B em sequência. A cada aceite, retire uma vaga. Um pedido em espera não diminui o saldo.",
+                  "grupos": [
+                    {
+                      "nome": "Aceitar quando",
+                      "opcoes": ["Saldo ≥ 0", "Saldo > 0"]
+                    },
+                    {
+                      "nome": "Atualizar",
+                      "opcoes": ["A cada aceite", "Só no fim do lote"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "limite",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com zero vagas o primeiro sinal ainda permite entrada.",
+                  "tente": "Adiar a atualização faz as duas pessoas enxergarem a mesma vaga.",
+                  "explanation": "A recebeu a vaga e o saldo passou a zero. B foi para a espera."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma regra para dois turnos",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma vaga a mais por engano",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

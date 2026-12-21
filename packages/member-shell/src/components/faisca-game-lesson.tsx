@@ -34,6 +34,7 @@ function estadoDo(
       if (
         config.mechanic === 'aula_computacao' ||
         config.mechanic === 'aula_exp_computacao' ||
+        config.mechanic === 'aula_rl_computacao' ||
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
@@ -106,6 +107,7 @@ export function FaiscaGameMomentos({
     const c = m.interaction.config
     return c.mechanic === 'aula_computacao' ||
       c.mechanic === 'aula_exp_computacao' ||
+      c.mechanic === 'aula_rl_computacao' ||
       c.mechanic === 'aula_vs_computacao' ||
       c.mechanic === 'aula_aq_computacao' ||
       c.mechanic === 'aula_iv_computacao' ||
@@ -168,7 +170,11 @@ export function FaiscaGameMomentos({
           key={momento.key}
           onToggle={(e) => abrirHistoria(e.currentTarget.open)}
         >
-          <summary>Ouvir ou ler a história</summary>
+          <summary>
+            {momento.interaction.config.mechanic === 'aula_rl_computacao'
+              ? 'Ouvir ou ler a orientação'
+              : 'Ouvir ou ler a história'}
+          </summary>
           {historiaAberta &&
             narrativas.map((item, i) => (
               <div key={item.key}>
@@ -225,7 +231,11 @@ export function FaiscaGameMomentos({
           className="flex items-center justify-between gap-3 rounded-3xl bg-primary/10 p-4 text-lg leading-relaxed"
         >
           <span>
-            <strong className="mr-2">No vídeo:</strong>
+            <strong className="mr-2">
+              {momento.interaction.config.mechanic === 'aula_rl_computacao'
+                ? 'Para lembrar'
+                : 'No vídeo:'}
+            </strong>
             {momento.rever.replace(/^\s*No vídeo:\s*/i, '')}
           </span>
           <ZappyOuvirButton textos={[momento.rever]} compacto />
@@ -251,6 +261,7 @@ export function FaiscaGameMomentos({
           if (
             momento.interaction.config.mechanic === 'aula_computacao' ||
             momento.interaction.config.mechanic === 'aula_exp_computacao' ||
+            momento.interaction.config.mechanic === 'aula_rl_computacao' ||
             momento.interaction.config.mechanic === 'aula_vs_computacao' ||
             momento.interaction.config.mechanic === 'aula_aq_computacao' ||
             momento.interaction.config.mechanic === 'aula_iv_computacao' ||

@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-13",
+  "title": "Convivência e disponibilidade",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quando a conversa sai do acordo\n\nPraticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a13-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma pausa sem perder o fio\n\nPraticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a13-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "É possível acolher em particular e pedir ajuda à moderação. Pense em quem precisa receber o relato e quais dados deve levar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Apoie a pessoa e encaminhe o caso sem ampliar a exposição.",
+                "hints": [
+                  "Pense em quem precisa ver a mensagem.",
+                  "Use o canal reservado e limite o registro."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "historia": "Durante uma reunião virtual, alguém publica uma mensagem discriminatória. Repassar a mensagem para outras pessoas pode ampliar a exposição. Uma resposta possível é oferecer apoio em particular e acionar a moderação pelo canal indicado, com o mínimo de informação necessária.",
+                  "titulo": "Quando a conversa sai do acordo",
+                  "quadro": "A reunião tem moderação e canal reservado. Nada será publicado. A pessoa atingida não precisa se explicar diante do grupo.",
+                  "grupos": [
+                    {
+                      "nome": "Apoio",
+                      "opcoes": ["Conversa reservada", "Cobrar explicação pública"]
+                    },
+                    {
+                      "nome": "Relato",
+                      "opcoes": ["Repassar a todos", "Usar a moderação"]
+                    },
+                    {
+                      "nome": "Dados",
+                      "opcoes": ["Apenas o necessário", "Lista de participantes"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "O apoio não exige exposição pública.",
+                  "tente": "Encaminhe à moderação sem repassar a lista do grupo.",
+                  "explanation": "O caso foi encaminhado na simulação sem expor novamente a pessoa atingida."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Separe o que exige resposta imediata do que pode aguardar. Como o próximo turno encontrará as pendências?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preserve o descanso da equipe e a continuidade do atendimento.",
+                "hints": [
+                  "Separe lembretes comuns de urgências.",
+                  "Depois da pausa, quem assume precisa saber o que falta."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "historia": "O grupo encerra o atendimento às dezoito horas. Uma pessoa está de plantão para urgências. Os lembretes comuns podem aguardar o início do próximo turno. Uma anotação curta do que falta fazer ajuda quem retoma a tarefa depois da pausa.",
+                  "titulo": "Uma pausa sem perder o fio",
+                  "quadro": "Às 20 h chegam dois avisos comuns e uma urgência. O próximo turno inicia às 8 h. Há uma pessoa de plantão.",
+                  "grupos": [
+                    {
+                      "nome": "Comuns",
+                      "opcoes": ["Enviar na hora", "Resumo às 8 h"]
+                    },
+                    {
+                      "nome": "Urgência",
+                      "opcoes": ["Só plantão", "Equipe toda"]
+                    },
+                    {
+                      "nome": "Retomada",
+                      "opcoes": ["Registrar pendência", "Depender da memória"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Os avisos comuns podem aguardar o novo turno.",
+                  "tente": "Envie a urgência só ao plantão e deixe o próximo passo registrado.",
+                  "explanation": "O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quando a conversa sai do acordo",
+      "objective": "Praticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma pausa sem perder o fio",
+      "objective": "Praticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Praticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

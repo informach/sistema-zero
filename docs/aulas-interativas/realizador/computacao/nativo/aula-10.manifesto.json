@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-10",
+  "title": "Automação com teste",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um programa que escreve outro\n\nGerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O teste terminou cedo\n\nGerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um programa pode produzir instruções para outro executar. Acompanhe o contador antes e depois de cada emissão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Gere e execute a sequência de senhas 41, 42 e 43.",
+                "hints": [
+                  "O número de cópias por si só não emite uma senha.",
+                  "Cada emissão avança o contador uma vez."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "gerar",
+                  "historia": "Uma etiqueta com o número três guarda um dado. Um gerador pode usar esse mesmo número para produzir três instruções de emissão. Ao executar as instruções, a fila recebe senhas diferentes. Esse uso de um programa para construir outro é uma forma de metaprogramação.",
+                  "titulo": "Um programa que escreve outro",
+                  "quadro": "O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. Uma etiqueta não executa comandos.",
+                  "grupos": [
+                    {
+                      "nome": "Saída",
+                      "opcoes": ["Etiqueta", "Programa"]
+                    },
+                    {
+                      "nome": "Comandos",
+                      "opcoes": ["2", "3", "4"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Qual será a próxima senha depois das três emissões?",
+                    "opcoes": ["43", "44", "45"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "gerar",
+                  "planos": [[1, 1]],
+                  "ajuste": "Escolha uma saída que contenha comandos executáveis.",
+                  "tente": "Conte as três senhas solicitadas.",
+                  "explanation": "O gerador produziu três comandos. A execução emitiu 41, 42 e 43 sem repetir."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O teste parou por causa de um limite. Observe o que acontece ao permitir mais um passo antes de tirar conclusões.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conclua o lote e interprete o limite da primeira tentativa.",
+                "hints": [
+                  "Quantos pedidos faltavam quando o teste parou?",
+                  "Uma execução específica não explica todos os programas."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "parada",
+                  "historia": "O verificador interrompe o programa depois de três passos. A rotina precisa de quatro. Se liberarmos mais um passo, o que acontece? Neste exemplo podemos conferir. Não existe um método geral capaz de decidir sempre se qualquer programa vai terminar para qualquer entrada.",
+                  "titulo": "O teste terminou cedo",
+                  "quadro": "A tarefa executa um pedido por passo. Restam quatro pedidos. A primeira tentativa parou ao atingir o limite de três passos.",
+                  "grupos": [
+                    {
+                      "nome": "Novo limite",
+                      "opcoes": ["3 passos", "4 passos"]
+                    },
+                    {
+                      "nome": "Primeiro teste",
+                      "opcoes": ["Tempo insuficiente", "Repetição infinita comprovada"]
+                    },
+                    {
+                      "nome": "Alcance",
+                      "opcoes": ["Vale para qualquer programa", "Vale para este lote"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "parada",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O teste precisa permitir o quarto passo.",
+                  "tente": "O corte foi do verificador. Limite sua conclusão ao lote observado.",
+                  "explanation": "Com quatro passos, o lote terminou. Interromper cedo não prova repetição infinita."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um programa que escreve outro",
+      "objective": "Gerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O teste terminou cedo",
+      "objective": "Gerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Gerar uma rotina de emissão de senhas, inspecionar a execução e distinguir limites de um teste.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
