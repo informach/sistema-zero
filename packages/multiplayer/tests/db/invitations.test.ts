@@ -619,7 +619,7 @@ dbTest(
   '5.5c: o aviso alcança as salas da conta e os lugares das pessoas, e só as abertas',
   async () => {
     const ctx = await setup()
-    const { rig, invitations, host, room, rooms, store } = ctx
+    const { rig, invitations, host, room, rooms, store, publications } = ctx
     const { invitation } = await invitations.issue(host, room.roomId)
     // A criança entrou pelo aparelho de outra responsável (a sessão é da conta dela).
     const coGuardian = randomUUID()
@@ -630,9 +630,20 @@ dbTest(
     const asked = await invitations.request(child, invitation.code)
     await invitations.decide(host, room.roomId, asked.request.id, 'approve')
     await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+    // Outra sala aberta, de outra pessoa, sem nada a ver com o aviso: tem de ficar de fora.
+    const stranger = teamActor()
+    const own = publications.register(
+      publicationBinding({ accountId: stranger.accountId, profileId: stranger.subjectId }),
+    )
+    const other = await rooms.create(stranger, {
+      origin: { kind: 'publication', publicationId: own.publicationId },
+      idempotencyKey: key(),
+    })
+    await store.open(other.roomId)
     const reached: string[] = []
     const service = new RevocationService({
       db: rig.db.orm,
+      clock: rig.clock.now,
       owner: async () => 'self' as const,
       recheck: async (roomId) => {
         reached.push(roomId)
@@ -641,21 +652,51 @@ dbTest(
     const notify = async (accountId: string | null, profileIds: string[]) => {
       reached.length = 0
       const receipt = await service.notify({ accountId, profileIds, reason: 'account_status' })
-      return { receipt, reached: [...reached] }
+      return { receipt, reached: [...reached].sort() }
     }
-    // A conta autora da sala.
+    // A conta autora da sala, e o perfil autor.
     expect(await notify(host.accountId, [])).toEqual({
       receipt: { rooms: 1 },
       reached: [room.roomId],
     })
+    expect((await notify(null, [host.subjectId])).reached).toEqual([room.roomId])
     // O perfil de quem tem lugar, e a conta dona da sessão com que ele entrou.
     expect((await notify(null, [child.subjectId])).reached).toEqual([room.roomId])
     expect((await notify(coGuardian, [])).reached).toEqual([room.roomId])
-    // Quem não tem nada nesta sala não a alcança.
+    // Quem não tem nada nas salas não alcança nenhuma; o outro autor só a dele.
     expect(await notify(randomUUID(), [randomUUID()])).toEqual({
       receipt: { rooms: 0 },
       reached: [],
     })
+    expect((await notify(stranger.accountId, [])).reached).toEqual([other.roomId])
+    // A sala sem dono vivo (voltando em outro nó): não é alcançada ao vivo, mas o prazo
+    // guardado vira "agora", e a retomada reconfere ao abrir.
+    const recheckOf = async (roomId: string) => {
+      const [row] = await rig.db.sql<{ at: string | null }[]>`
+        select rights_recheck_at::text as at from multiplayer.rooms where id=${roomId}`
+      return row?.at ?? null
+    }
+    await rig.db.sql`
+      update multiplayer.rooms set rights_recheck_at=${new Date(rig.clock.now().getTime() + 3_600_000).toISOString()}
+      where id=${room.roomId}`
+    const ownerless = new RevocationService({
+      db: rig.db.orm,
+      clock: rig.clock.now,
+      owner: async () => null,
+      recheck: async () => {
+        throw new Error('sem dono não chama')
+      },
+    })
+    expect(
+      await ownerless.notify({
+        accountId: host.accountId,
+        profileIds: [],
+        reason: 'account_status',
+      }),
+    ).toEqual({ rooms: 0 })
+    expect(Date.parse(String(await recheckOf(room.roomId)))).toBe(rig.clock.now().getTime())
+    // A sala sem reconferência (a outra, da equipe) não ganha prazo.
+    expect(await recheckOf(other.roomId)).toBeNull()
     // Quem saiu da sala não a alcança mais pelo lugar.
     expect(await store.left(room.roomId, child.subjectId)).toBe(true)
     expect((await notify(coGuardian, [child.subjectId])).reached).toEqual([])

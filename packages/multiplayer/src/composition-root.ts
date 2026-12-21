@@ -274,18 +274,21 @@ export function createApplication(
   // Aviso imediato (5.5c): o Members e o Auth avisam; a sala dona reconfere na hora.
   const revocations = new RevocationService({
     db,
+    clock: overrides.clock ?? (() => new Date()),
     owner: async (roomId) => {
       const decision = await routing.owner(roomId)
       return decision.ok ? decision.owner : null
     },
     recheck: async (roomId, owner, notice) => {
       if (owner === 'self') return gateway?.recheck(roomId, notice)
-      await peerRequest(owner, {
+      const response = await peerRequest(owner, {
         method: 'POST',
         path: `/internal/v1/rooms/${roomId.toLowerCase()}/recheck`,
         token: env.INTERNAL_API_TOKEN,
         body: notice,
       })
+      // Nó antigo sem a operação, ou token divergente: não conta como avisada (fica no registro).
+      if (!response.ok) throw new Error(`O nó dono respondeu ${response.status}.`)
     },
     log,
   })
