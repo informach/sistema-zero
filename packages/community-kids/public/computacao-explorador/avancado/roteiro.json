@@ -78,13 +78,13 @@
       ]
     },
     {
-      "title": "Busca acompanhada",
+      "title": "Busca no acervo",
       "bncc": "EF03CO07",
-      "adult": "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
+      "adult": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
       "rounds": [
         [
           "O que o tucano come?",
-          "Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+          "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
           "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
           "Você encontrou a informação na página do tucano!"
         ],
@@ -157,7 +157,7 @@
     ["Parada perfeita!", "Se o sino estiver um passo mais perto, o que muda?"],
     ["Você conseguiu!", "Como saber se o erro está no caminho ou no som?"],
     ["Uma história, três arquivos!", "Como guardar o jeito de falar do tucano?"],
-    ["Você pesquisou!", "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"],
+    ["Você pesquisou!", "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"],
     ["Foto protegida!", "O que pode acontecer se alguém repassar uma foto sem perguntar?"],
     ["O parque se iluminou!", "Que outra coisa poderia marcar o fim do caminho?"]
   ],
@@ -326,7 +326,7 @@
     [
       "Combina palavras-chave, abre uma página e localiza o dado.",
       "Usa a navegação por assunto para obter a mesma informação.",
-      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores."
+      "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
     ],
     [
       "Compara quem pode ver o álbum e limita o público.",

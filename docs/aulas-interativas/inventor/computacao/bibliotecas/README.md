@@ -53,7 +53,7 @@ Seis atividades para 11 e 12 anos. O aluno escolhe uma atividade no mapa e faz a
 | O sensor da horta | EF07CO03 | Estrutura os dados, programa a rega e inclui a condição de chuva. No laboratório, testa a diferença entre E e OU com umidade abaixo, no limite e acima de 40%. |
 | A mensagem chegou? | EF07CO06 | Reordena os pacotes, solicita a parte ausente e confirma o recebimento sem repetir a rega. |
 | O caminho do aparelho | EF06CO10 | Reconstrói a produção do sensor e compara as consequências do reparo, da troca e da perda de suporte. |
-| Destino das peças | EF07CO10 | Compara destinos por horário e material. Com um adulto, confirma um ponto real e registra fonte e data sem fornecer endereço pessoal. |
+| Destino das peças | EF07CO10 | Compara destinos por horário e material. A consulta real é opcional, com um adulto e sem fornecer endereço pessoal. |
 | Boletim da horta | EF07CO11 | Compõe uma edição com imagem, descrição, texto, áudio e fonte. Revê o público, publica no mural local e baixa a página para apresentação. |
 
 O mural não envia o boletim à turma. Em uma extensão opcional com autorização, compartilhem a página em um canal fechado e registrem uma devolutiva sem identificar pessoas. O painel do adulto permite registrar observações e exportá-las antes de sair. As estrelas sozinhas não comprovam colaboração, pesquisa de campo ou circulação.

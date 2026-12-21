@@ -41,13 +41,13 @@
     {
       "numero": 4,
       "atividade": "computacao-explorador-avancado-busca",
-      "titulo": "Busca acompanhada",
+      "titulo": "Busca no acervo",
       "bncc": ["EF03CO07"],
       "rodadas": ["O que o tucano come?", "Outra ferramenta", "Confirme em duas fontes"],
       "evidencias": [
         "Combina palavras-chave, abre uma página e localiza o dado.",
         "Usa a navegação por assunto para obter a mesma informação.",
-        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores."
+        "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada."
       ]
     },
     {

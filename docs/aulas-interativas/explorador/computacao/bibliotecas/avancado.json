@@ -759,12 +759,12 @@
       "key": "computacao-explorador-avancado-busca",
       "contentVersion": 1,
       "content": {
-        "title": "Busca acompanhada",
-        "description": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+        "title": "Busca no acervo",
+        "description": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+            "observableResult": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -787,7 +787,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. Completar com pesquisa real em dois navegadores.",
+            "statement": "Combina duas pistas locais para identificar a árvore e a parte em que a ave faz o ninho. A pesquisa real em dois navegadores é uma extensão opcional acompanhada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -803,18 +803,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+        "startingInstructions": "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-          "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "professionalGuidance": [
-          "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
-          "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-          "Com um adulto, repita a busca em outro navegador. Onde achou a resposta?"
+          "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
+          "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+          "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"
         ],
         "variants": [
           {
@@ -844,7 +844,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que o tucano come? Com um adulto, procure tucano e comida. Abra o resultado e marque o alimento.",
+                    "prompt": "O que o tucano come? Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
                     "hints": [
                       "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
                     ],
@@ -986,8 +986,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Com um adulto, façam uma busca por palavras e outra por assunto. A prática em navegadores diferentes está em Para o adulto. O jogo usa um acervo local.",
-              "objective": "Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.",
+              "rationale": "A criança pesquisa por palavras e por assunto no acervo do jogo. Uma prática extra em navegadores reais exige acompanhamento de um adulto.",
+              "objective": "Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

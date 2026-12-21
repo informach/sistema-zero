@@ -31,7 +31,7 @@ const temas = [
   [
     'busca',
     'pc-codigos-maquinas',
-    'Pesquisar em duas ferramentas locais e comparar pistas. Completar com um adulto em dois navegadores reais.',
+    'Pesquisar em duas ferramentas locais e comparar pistas. O uso de navegadores reais pode ser observado à parte com um adulto.',
   ],
   [
     'album',

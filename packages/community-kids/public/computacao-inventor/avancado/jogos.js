@@ -897,13 +897,13 @@ function show(mode) {
     html = inspectBody()
   }
   if (mode === 'sources') {
-    name = 'Pesquisa com um adulto'
+    name = 'Pesquisa extra com adulto'
     html =
       '<h2>' +
       name +
-      '</h2><p>Os pontos do jogo são fictícios. Com um adulto, abra um localizador em nova aba e confirme o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
+      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Com um adulto, abra um localizador em nova aba e confirme o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
       refs +
-      '<p>Registrem no diário o ponto público, a fonte e a data. Não escrevam o endereço de casa. Peçam ajuda para manusear os itens.</p><label>Minha pesquisa com um adulto<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
+      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa. Peça ajuda para manusear os itens.</p><label>Minha pesquisa com um adulto<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
       esc(data.fieldwork || '') +
       '</textarea></label><small>O registro fica no diário da atividade 5.</small>' +
       tool('close', 'Voltar', 'arrow-left')
@@ -919,7 +919,7 @@ function show(mode) {
       esc(s.custom || headlines[s.picks[0]][s.picks[2]] || '') +
       '"></label><label>Minha observação · opcional<textarea maxlength="180" rows="3" id="caption" placeholder="O que você descobriu ao testar?">' +
       esc(s.caption || '') +
-      '</textarea></label><small>Confira sua observação com a turma. O áudio lê o texto do simulador.</small>' +
+      '</textarea></label><small>Confira sua observação no simulador. O áudio lê o texto do simulador.</small>' +
       tool('apply', 'Aplicar à capa', 'check', 'main')
   }
   if (mode === 'review') {
@@ -984,7 +984,7 @@ function show(mode) {
           : id === 5
             ? tool('wall', 'Abrir mural local', 'newspaper', 'extra')
             : id === 4
-              ? tool('sources', 'Pesquisa com um adulto', 'book-open', 'extra')
+              ? tool('sources', 'Pesquisa extra com adulto', 'book-open', 'extra')
               : '') +
       '<div class="actions">' +
       tool('home', 'Mapa', 'layout-grid') +
@@ -1130,7 +1130,7 @@ function pageOf(i) {
   const items = data.log.filter((v) => v.id === i).reverse()
   modal.querySelector('#pages').innerHTML =
     (i === 4 && data.fieldwork
-      ? '<details><summary>Pesquisa com um adulto</summary><p>' +
+      ? '<details><summary>Pesquisa extra com adulto</summary><p>' +
         esc(data.fieldwork) +
         '</p></details>'
       : '') +
@@ -1200,7 +1200,7 @@ function saveJournal() {
     lines.push('', v.title, data.notes[i] || '')
     if (data.answers[i]) lines.push(v.ask, data.answers[i])
     if (i === 1 && data.tests.length) lines.push('Laboratório da rega', ...data.tests)
-    if (i === 4 && data.fieldwork) lines.push('Pesquisa com um adulto', data.fieldwork)
+    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra com adulto', data.fieldwork)
     if (i === 0 && data.experiments.length) lines.push('Laboratório da chuva', ...data.experiments)
     for (const t of data.log.filter((t) => t.id === i))
       lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
@@ -2114,7 +2114,7 @@ function disposal() {
     sub('Pesquisa', 'Duas fontes') +
       note('A · Mensagem sem autor nem data. “Pode deixar tudo na praça.”') +
       note('B · Localizador de uma entidade de coleta, com busca por ponto e tipo de material.') +
-      tool('sources', 'Fontes reais com um adulto', 'book-open', 'links'),
+      tool('sources', 'Extra com adulto', 'book-open', 'links'),
     group(0, 'Onde conferir?', ['Fonte A', 'Fonte B']) +
       group(
         1,

@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 // Verifica também o texto lido em voz alta, os critérios e os materiais de apoio.
 // Uma personagem fictícia ou uma combinação matemática de duplas continua válida.
 const dependencia =
-  /\b(?:em dupla|com (?:uma dupla|um colega|outra pessoa)|sua dupla|da dupla|pass(?:e|ar) a vez|passe o aparelho|troqu(?:em|e|ar) (?:os )?papéis|pessoa do (?:som|caminho)|conversei com alguém|(?:desafie|para) alguém da família|peça a alguém (?:que siga|para seguir|que pense))\b/i
+  /\b(?:em dupla|com (?:uma dupla|um colega|outra pessoa)|sua dupla|da dupla|pass(?:e|ar) a vez|passe o aparelho|com um adulto, procure tucano|apresentar à turma|confira sua observação com a turma|troqu(?:em|e|ar) (?:os )?papéis|pessoa do (?:som|caminho)|conversei com alguém|(?:desafie|para) alguém da família|peça a alguém (?:que siga|para seguir|que pense))\b/i
 const publicDir = resolve(import.meta.dirname, '../public')
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 function confira(path: string) {

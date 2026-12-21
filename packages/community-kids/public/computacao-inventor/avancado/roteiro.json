@@ -124,7 +124,7 @@
       "bncc": "EF07CO10",
       "stops": ["Separar", "Investigar", "Verificar"],
       "icons": ["recycle", "search", "map-pin"],
-      "adult": "Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+      "adult": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
       "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?",
       "rounds": [
         [
@@ -172,7 +172,7 @@
           "O mural da turma",
           "Revise a edição, escolha o público permitido e publique no mural de teste deste aparelho. Nada será enviado pela internet.",
           "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
-          "Edição no mural local. Baixe a página para apresentar à turma com autorização. Peça uma resposta sobre o que aprenderam."
+          "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
         ]
       ]
     }
