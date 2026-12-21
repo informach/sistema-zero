@@ -17,6 +17,7 @@
 
 import { svgDataUrl } from '@sistemazero/core/cena-art'
 import type { PensaFaiscaSummary } from '@sistemazero/core/pensa'
+import { FaiscaProjectCard } from '@sistemazero/ui/faisca-project-card'
 import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
@@ -269,16 +270,6 @@ const ICONES = {
   livro: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h6',
 }
 
-function IconeMais() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <circle cx="5" cy="12" r="2.2" />
-      <circle cx="12" cy="12" r="2.2" />
-      <circle cx="19" cy="12" r="2.2" />
-    </svg>
-  )
-}
-
 function ItemDoMenu({
   rotulo,
   variante,
@@ -294,7 +285,7 @@ function ItemDoMenu({
   return (
     <button
       type="button"
-      className={`pz-fxg-menu__item${variante ? ` pz-fxg-menu__item--${variante}` : ''}`}
+      className={`fx-projeto-menu__item${variante ? ` fx-projeto-menu__item--${variante}` : ''}`}
       onPointerDown={segurar.onPointerDown}
       onPointerUp={segurar.onPointerUp}
       onPointerLeave={segurar.onPointerLeave}
@@ -304,7 +295,7 @@ function ItemDoMenu({
         aoEscolher()
       }}
     >
-      <span className="pz-fxg-menu__icone">
+      <span className="fx-projeto-menu__icone">
         <Icone d={icone} />
       </span>
       {rotulo}
@@ -335,81 +326,56 @@ function Ladrilho({
   aoCopiar: () => void
   aoTirar: () => void
 }) {
-  const menuRef = useRef<HTMLDivElement | null>(null)
-  const gatilhoRef = useRef<HTMLButtonElement | null>(null)
-  const segurar = useSegurarParaOuvir(item.title)
+  const { consumir, ...openEvents } = useSegurarParaOuvir(item.title)
   const { filled } = faiscaGalleryStatus(item)
-  useEffect(() => {
-    if (!menuAberto) return
-    const aoTocar = (event: PointerEvent) => {
-      const alvo = event.target as Node | null
-      if (alvo && (menuRef.current?.contains(alvo) || gatilhoRef.current?.contains(alvo))) return
-      aoFecharMenu()
-    }
-    const aoTeclar = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      event.preventDefault()
-      aoFecharMenu()
-      gatilhoRef.current?.focus()
-    }
-    document.addEventListener('pointerdown', aoTocar)
-    document.addEventListener('keydown', aoTeclar)
-    menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', aoTocar)
-      document.removeEventListener('keydown', aoTeclar)
-    }
-  }, [menuAberto, aoFecharMenu])
   const rotulo = [
     item.title,
     ...(filled === null ? [] : [T.partes(filled)]),
     ...(item.inStudio ? [T.noEstudio] : []),
   ].join(', ')
   return (
-    <li className="pz-fxg-desenho" data-pz-faisca-ideia={item.id}>
-      <button
-        type="button"
-        className="fx-bloco pz-fxg-desenho__foto"
-        aria-label={rotulo}
-        aria-busy={abrindo || undefined}
-        disabled={abrindo}
-        onPointerDown={segurar.onPointerDown}
-        onPointerUp={segurar.onPointerUp}
-        onPointerLeave={segurar.onPointerLeave}
-        onPointerCancel={segurar.onPointerCancel}
-        onClick={() => {
-          if (segurar.consumir()) return
-          aoAbrir()
-        }}
-      >
-        <Capa item={item} />
-        <Pontos item={item} />
-        {item.inStudio ? <span className="pz-fxg-estudio">{T.noEstudio}</span> : null}
-        {abrindo ? <span className="pz-fxg-desenho__abrindo">{T.abrindo}</span> : null}
-      </button>
-      <div className="pz-fxg-desenho__linha">
-        <span className="pz-fxg-desenho__nome">{item.title}</span>
-        <FxSay size={56}>{listen([item.title], `Ouvir ${item.title}`, true)}</FxSay>
-        {readOnly ? null : (
-          <button
-            ref={gatilhoRef}
-            type="button"
-            className="pz-fxg-mais"
-            aria-label={T.mais(item.title)}
-            aria-expanded={menuAberto}
-            onClick={aoAlternarMenu}
-          >
-            <IconeMais />
-          </button>
-        )}
-      </div>
-      {menuAberto ? (
-        <div ref={menuRef} className="pz-fxg-menu">
-          <ItemDoMenu rotulo={T.copiar} icone={ICONES.copia} aoEscolher={aoCopiar} />
-          <ItemDoMenu rotulo={T.tirar} variante="tirar" icone={ICONES.tirar} aoEscolher={aoTirar} />
-        </div>
-      ) : null}
-    </li>
+    <FaiscaProjectCard
+      name={item.title}
+      openLabel={rotulo}
+      openEvents={openEvents}
+      onOpen={() => {
+        if (!consumir()) aoAbrir()
+      }}
+      openingLabel={abrindo ? T.abrindo : undefined}
+      color="var(--pz-fxg-cor)"
+      stepColor="var(--pz-fxg-degrau)"
+      attributes={{ 'data-pz-faisca-ideia': item.id }}
+      thumbnail={
+        <>
+          {' '}
+          <Capa item={item} />
+          <Pontos item={item} />
+          {item.inStudio ? <span className="pz-fxg-estudio">{T.noEstudio}</span> : null}
+        </>
+      }
+      listen={<FxSay size={56}>{listen([item.title], `Ouvir ${item.title}`, true)}</FxSay>}
+      menu={
+        readOnly
+          ? undefined
+          : {
+              label: T.mais(item.title),
+              open: menuAberto,
+              onToggle: aoAlternarMenu,
+              onClose: aoFecharMenu,
+              children: (
+                <>
+                  <ItemDoMenu rotulo={T.copiar} icone={ICONES.copia} aoEscolher={aoCopiar} />
+                  <ItemDoMenu
+                    rotulo={T.tirar}
+                    variante="tirar"
+                    icone={ICONES.tirar}
+                    aoEscolher={aoTirar}
+                  />
+                </>
+              ),
+            }
+      }
+    />
   )
 }
 
