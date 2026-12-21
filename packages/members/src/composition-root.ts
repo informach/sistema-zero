@@ -2178,7 +2178,7 @@ export async function createApplication(env: Env): Promise<Application> {
         usage: usageTime,
         clock: () => new Date(),
         resolveEdgeActor: resolveStudioFreeActor,
-        sessions: multiplayerSessionProof(env, clock),
+        ...multiplayerSessionProof(env, clock),
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
     },

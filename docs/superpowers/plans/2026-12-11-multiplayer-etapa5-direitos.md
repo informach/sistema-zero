@@ -225,10 +225,11 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   - chave dos pais;
   - fim do direito em T, inclusive com a sala aberta.
 - **Sala encerrada não volta.**
-- **5.5b (21/12, Core aprovado por ela):** prova de sessão na reconferência. O contrato
-  `hosting-decision` ganhou `session` (`regular` ou `study`); a sala guarda a sessão do autor e a
-  de cada lugar; o Members prova no Auth (`own-regular-session` e `learner-storage`). Antes, a
-  reconferência não conferia conta suspensa, sessão encerrada nem guarda retirada.
+- **5.5b (21/12, Core aprovado por ela, inclusive a rota nova do Auth):** antes, a reconferência não
+  conferia conta suspensa, sessão encerrada nem guarda retirada. Agora a SALA confere a condição do
+  autor sem sessão (`core/multiplayer/subject-standing`, rota nova no Auth), para sair da conta não
+  fechar a sala dos outros; cada LUGAR confere a sessão de quem o ocupa (campo `session` no
+  `hosting-decision`, com a conta dona dela). O adulto participante passa a reconferir a cada 1 h.
 - **5.5c (aprovada):** aviso imediato `profile-revocation` de quem grava a mudança (Members: chaves
   dos pais, fim do direito; Auth: suspensão, arquivamento, guarda) ao Multiplayer, que reconfere a
   pessoa em todas as salas; token próprio no Railway.

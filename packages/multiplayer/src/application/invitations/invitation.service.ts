@@ -404,7 +404,11 @@ export class InvitationService {
     // Pedido aprovado sem a identidade gravada: não dá para perguntar por ele; sai (nunca fica).
     if (!row.accountId || !row.audience) return { state: 'removed' }
     const [seat] = await this.deps.db
-      .select({ kind: roomParticipants.sessionKind, id: roomParticipants.sessionId })
+      .select({
+        kind: roomParticipants.sessionKind,
+        id: roomParticipants.sessionId,
+        account: roomParticipants.sessionAccountId,
+      })
       .from(roomParticipants)
       .where(
         and(
@@ -416,7 +420,10 @@ export class InvitationService {
     return {
       state: 'participant',
       participant: { accountId: row.accountId, profileId: person, audience: row.audience },
-      session: seat?.kind && seat.id ? { kind: seat.kind, sessionId: seat.id } : null,
+      session:
+        seat?.kind && seat.id && seat.account
+          ? { kind: seat.kind, sessionId: seat.id, accountId: seat.account }
+          : null,
     }
   }
 

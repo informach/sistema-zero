@@ -44,7 +44,7 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     const value = headers.get(name)
     if (value) edge[name] = value
   }
-  const session = sessionFromGateway(headers)
+  const session = sessionFromGateway(headers, (account ?? id).toLowerCase())
   return {
     subjectId: id.toLowerCase(),
     accountId: (account ?? id).toLowerCase(),
@@ -60,15 +60,15 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
  * só com o contexto Kids) ou a regular do adulto (`x-auth-regular-session-id`, que a borda só põe
  * na sessão da própria conta). Valor fora do formato não vira sessão.
  */
-function sessionFromGateway(headers: Headers): HostingSession | null {
+function sessionFromGateway(headers: Headers, accountId: string): HostingSession | null {
   const kids = headers.get('x-auth-kids-context')
   const study = headers.get('x-auth-kids-session-id')
   if (kids)
     return kids === 'student' && study && UUID.test(study)
-      ? { kind: 'study', sessionId: study.toLowerCase() }
+      ? { kind: 'study', sessionId: study.toLowerCase(), accountId }
       : null
   const regular = headers.get('x-auth-regular-session-id')
   return regular && UUID.test(regular)
-    ? { kind: 'regular', sessionId: regular.toLowerCase() }
+    ? { kind: 'regular', sessionId: regular.toLowerCase(), accountId }
     : null
 }

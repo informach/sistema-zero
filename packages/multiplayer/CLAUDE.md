@@ -32,13 +32,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   atual, valor exato lido na hora da gravação) e fecha 60 s depois. Enquanto isso, `reserveSeat`
   recusa gente nova com `INVITE_INVALID` (quem só reservou e nunca conectou conta como novo); quem
   joga, quem caiu e quem hospedava voltam. A drenagem espera a fila e grava o estado pendente.
-- **Prova de sessão na reconferência (5.5b, migration 0014).** A borda já injeta a sessão própria
-  (`x-auth-regular-session-id` do adulto, `x-auth-kids-session-id` do estudante); o ator a traz em
-  `session`. A sala grava a do autor ao abrir (`rooms.author_session_*`, trocada pela mais recente
-  quando o autor reserva lugar por outra) e a de cada lugar a cada reserva
-  (`room_participants.session_*`). A reconferência manda a sessão ao Members, que a prova no Auth
-  (conta ativa, sessão não revogada e, na criança, perfil, guarda e aparelho do estudo): suspensão,
-  exclusão, sair da conta ou guarda retirada derrubam. Sem sessão própria, a reconferência nega. A troca de anfitrião
+- **Reconferência com prova (5.5b, migration 0014).** A SALA não depende de sessão: o Members
+  confere no Auth a condição do autor (`/auth/internal/multiplayer/subject-standing`: conta ativa e
+  sem exclusão; na criança, perfil ativo e guarda). Sair da conta ou outra criança entrar no mesmo
+  tablet não fecham a sala dos outros. Cada LUGAR vale pela sessão de quem o ocupa: a borda injeta a
+  sessão própria (`x-auth-regular-session-id` do adulto, `x-auth-kids-session-id` do estudante), o
+  ator a traz em `session` com a conta dona dela, e cada reserva grava em
+  `room_participants.session_*`; o Members a prova no Auth (`own-regular-session` ou
+  `learner-storage`). Lugar sem sessão nega; negação isolada é perguntada de novo após 500 ms. A troca de anfitrião
   apaga o estado na mesma transação, a volta de quem hospedava também, e a sala retomada continua o
   prazo pelo começo gravado. Erro na gravação: a limpeza tenta de novo a cada segundo.
 - **Quem pode jogar** é só a porta `HostingPolicy`. Na construção, `ConstructionTeamPolicy` (só a

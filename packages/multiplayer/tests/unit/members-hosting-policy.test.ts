@@ -20,7 +20,11 @@ const PROFILE = '33333333-3333-4333-a333-333333333333'
 const OTHER = '44444444-4444-4444-a444-444444444444'
 const TOKEN = 'k'.repeat(40)
 /** A sessão de estudo que a sala guardou (5.5). */
-const STUDY = { kind: 'study', sessionId: '66666666-6666-4666-a666-666666666666' } as const
+const STUDY = {
+  kind: 'study',
+  sessionId: '66666666-6666-4666-a666-666666666666',
+  accountId: '22222222-2222-4222-a222-222222222222',
+} as const
 const NOW = new Date('2027-01-10T00:00:00.000Z')
 const saved: RoomOrigin = {
   kind: 'saved-project',
@@ -158,31 +162,15 @@ describe('abertura pela regra do editor', () => {
     }
   })
 
-  test('a reconferência pergunta pelo autor, sem borda, com a sessão que a sala guardou (5.5)', async () => {
+  test('a reconferência da sala pergunta pelo autor, sem borda e sem sessão (5.5: a condição dele)', async () => {
     const { policy, seen } = policyWith(() =>
       json({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 }),
     )
     expect(
-      await policy.authorizeContinuation({
-        origin: saved,
-        language: 'javascript',
-        session: STUDY,
-        now: NOW,
-      }),
+      await policy.authorizeContinuation({ origin: saved, language: 'javascript', now: NOW }),
     ).toMatchObject({ allowed: true, accessEnd: null })
-    expect(seen[0]?.body).toMatchObject({
-      edge: null,
-      author: { profileId: PROFILE },
-      session: STUDY,
-    })
-    // Sala sem sessão guardada: a pergunta vai com `null`, e o Members nega.
-    await policy.authorizeContinuation({
-      origin: saved,
-      language: 'javascript',
-      session: null,
-      now: NOW,
-    })
-    expect(seen[1]?.body).toMatchObject({ session: null })
+    expect(seen[0]?.body).toMatchObject({ edge: null, author: { profileId: PROFILE } })
+    expect(seen[0]?.body).not.toHaveProperty('session')
   })
 })
 

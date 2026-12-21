@@ -9,6 +9,7 @@ import type { FreeStudioActor } from '../../src/application/studio/free-studio-a
 import {
   CHILD_PROOF_TTL_MS,
   CHILD_RECHECK_INTERVAL_MS,
+  CONFIRM_DENIAL_MS,
   HOSTING_RECHECK_INTERVAL_MS,
   MultiplayerHostingService,
 } from '../../src/application/studio/multiplayer-hosting.service'
@@ -23,8 +24,8 @@ const PROFILE = '33333333-3333-4333-a333-333333333333'
 const OTHER = '44444444-4444-4444-a444-444444444444'
 const TOKEN = 't'.repeat(40)
 const SESSION = '55555555-5555-4555-a555-555555555555'
-const studySession = { kind: 'study', sessionId: SESSION } as const
-const regularSession = { kind: 'regular', sessionId: SESSION } as const
+const studySession = { kind: 'study', sessionId: SESSION, accountId: ACCOUNT } as const
+const regularSession = { kind: 'regular', sessionId: SESSION, accountId: ACCOUNT } as const
 const kidsAuthor = { accountId: ACCOUNT, profileId: PROFILE, audience: 'kids' } as const
 const studentEdge = {
   'x-auth-user-id': PROFILE,
@@ -46,10 +47,14 @@ const family = {
 
 /** O que o Auth responde sobre a sessão guardada pela sala (5.5). */
 const auth = {
+  /** As respostas do Auth, em ordem; sem mais nenhuma, repete `holds`. */
+  answers: [] as boolean[],
   holds: true,
   down: false,
-  asked: [] as { kind: 'regular' | 'study'; input: Record<string, string> }[],
+  asked: [] as { kind: 'regular' | 'study' | 'standing'; input: Record<string, string> }[],
+  slept: [] as number[],
 }
+const answer = () => auth.answers.shift() ?? auth.holds
 
 function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: null }): {
   service: MultiplayerHostingService
@@ -63,9 +68,11 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
   family.blocked = false
   family.remainingSeconds = null
   family.reads = 0
+  auth.answers = []
   auth.holds = true
   auth.down = false
   auth.asked = []
+  auth.slept = []
   const calls: { actor: FreeStudioActor; language: string }[] = []
   const service = new MultiplayerHostingService({
     parentControls: {
@@ -95,13 +102,21 @@ function setup(outcome: { coverageEnd: Date | null } | Error = { coverageEnd: nu
       async regular(input) {
         auth.asked.push({ kind: 'regular', input })
         if (auth.down) throw new Error('Auth fora do ar')
-        return auth.holds
+        return answer()
       },
       async study(input) {
         auth.asked.push({ kind: 'study', input })
         if (auth.down) throw new Error('Auth fora do ar')
-        return auth.holds
+        return answer()
       },
+    },
+    async standing(input) {
+      auth.asked.push({ kind: 'standing', input })
+      if (auth.down) throw new Error('Auth fora do ar')
+      return answer()
+    },
+    async sleep(ms) {
+      auth.slept.push(ms)
     },
   })
   return { service, calls }
@@ -194,10 +209,10 @@ describe('quem pode hospedar, pela regra do editor', () => {
     ])
   })
 
-  test('a reconferência pergunta pelo autor, prova a sessão guardada e nunca vale como prévia da equipe', async () => {
+  test('a reconferência da sala pergunta pela condição do autor, sem sessão, e nunca vale como prévia', async () => {
     const { service, calls } = setup({ coverageEnd: null })
     // Licença sem fim: na criança o direito ainda acaba na prova (o Members fora fecha a sala).
-    expect(await service.decide(ask({ edge: null, session: studySession }))).toEqual({
+    expect(await service.decide(ask({ edge: null }))).toEqual({
       allowed: true,
       accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
       recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
@@ -211,36 +226,30 @@ describe('quem pode hospedar, pela regra do editor', () => {
       privileged: false,
       readOnly: false,
     })
-    // A sessão de estudo da criança, pela conta e pelo perfil dela.
-    expect(auth.asked).toEqual([
-      { kind: 'study', input: { accountId: ACCOUNT, profileId: PROFILE, sessionId: SESSION } },
-    ])
+    // A conta e o perfil da criança autora, sem sessão (sair da conta não fecha a sala dos outros).
+    expect(auth.asked).toEqual([{ kind: 'standing', input: kidsAuthor }])
   })
 
-  test('5.5: na reconferência, sessão ausente, de outro tipo ou que deixou de valer derruba', async () => {
+  test('5.5: conta suspensa ou excluída, perfil arquivado ou guarda retirada fecham a sala', async () => {
     const { service, calls } = setup({ coverageEnd: null })
-    const adult = { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' } as const
-    // Sem a sessão guardada (Multiplayer anterior, sala antiga): nega, sem perguntar ao Auth.
-    expect(await service.decide(ask({ edge: null }))).toEqual({ allowed: false, reason: 'session' })
-    expect(await service.decide(ask({ edge: null, session: null }))).toEqual({
-      allowed: false,
-      reason: 'session',
-    })
-    // A criança fala pela sessão de estudo; o adulto, pela própria sessão regular.
-    expect(await service.decide(ask({ edge: null, session: regularSession }))).toEqual({
-      allowed: false,
-      reason: 'session',
-    })
-    expect(await service.decide(ask({ author: adult, edge: null, session: studySession }))).toEqual(
-      { allowed: false, reason: 'session' },
-    )
-    expect(auth.asked).toEqual([])
-    // Saiu da conta, conta suspensa ou excluída, guarda retirada: o Auth não reconhece mais.
     auth.holds = false
+    // A sessão que vier junto não muda nada: a sala não depende dela.
     expect(await service.decide(ask({ edge: null, session: studySession }))).toEqual({
       allowed: false,
       reason: 'session',
     })
+    // Uma negação só é perguntada de novo antes de valer.
+    expect(auth.asked.map((item) => item.kind)).toEqual(['standing', 'standing'])
+    expect(auth.slept).toEqual([CONFIRM_DENIAL_MS])
+    expect(calls).toEqual([])
+    expect(family.reads).toBe(0)
+  })
+
+  test('5.5: uma negação isolada (a renovação da sessão) não fecha nada', async () => {
+    const { service } = setup({ coverageEnd: null })
+    auth.answers = [false, true]
+    expect(await service.decide(ask({ edge: null }))).toMatchObject({ allowed: true })
+    auth.answers = [false, true]
     expect(
       await service.decide({
         purpose: 'participate',
@@ -248,21 +257,56 @@ describe('quem pode hospedar, pela regra do editor', () => {
         edge: null,
         session: studySession,
       }),
-    ).toEqual({ allowed: false, reason: 'session' })
-    expect(
-      await service.decide(ask({ author: adult, edge: null, session: regularSession })),
-    ).toEqual({ allowed: false, reason: 'session' })
+    ).toMatchObject({ allowed: true })
+    expect(auth.slept).toEqual([CONFIRM_DENIAL_MS, CONFIRM_DENIAL_MS])
+  })
+
+  test('5.5: o lugar vale pela sessão de quem o ocupa, pela conta dona dela', async () => {
+    const { service } = setup({ coverageEnd: null })
+    const participate = (participant: typeof kidsAuthor | typeof adult, session: unknown) =>
+      service.decide({ purpose: 'participate', participant, edge: null, session })
+    const adult = { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' } as const
+    // Criança com dois responsáveis: entrou pelo aparelho do outro; a prova vai pela conta dele.
+    const coGuardian = { ...studySession, accountId: OTHER }
+    expect(await participate(kidsAuthor, coGuardian)).toMatchObject({ allowed: true })
+    expect(auth.asked).toEqual([
+      { kind: 'study', input: { accountId: OTHER, profileId: PROFILE, sessionId: SESSION } },
+    ])
+    expect(await participate(adult, regularSession)).toMatchObject({
+      allowed: true,
+      // O adulto participante agora também reconfere: a conta e a sessão podem cair.
+      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+    })
     expect(auth.asked.at(-1)).toEqual({
       kind: 'regular',
       input: { accountId: ACCOUNT, sessionId: SESSION },
     })
-    // Nada disso chegou à regra do editor nem às chaves dos pais.
-    expect(calls).toEqual([])
-    expect(family.reads).toBe(0)
+    auth.asked = []
+    // Lugar sem sessão, sessão de outro tipo ou, no adulto, de outra conta: nega sem perguntar.
+    for (const [who, session] of [
+      [kidsAuthor, null],
+      [kidsAuthor, regularSession],
+      [adult, studySession],
+      [adult, { ...regularSession, accountId: OTHER }],
+    ] as const)
+      expect(await participate(who, session)).toEqual({ allowed: false, reason: 'session' })
+    expect(auth.asked).toEqual([])
+    // Saiu da conta, conta suspensa ou guarda retirada: o Auth não reconhece mais a sessão.
+    auth.holds = false
+    expect(await participate(kidsAuthor, studySession)).toEqual({
+      allowed: false,
+      reason: 'session',
+    })
+    // Multiplayer anterior à 5.5, durante a mesma onda: sem o campo, segue como antes.
+    auth.asked = []
+    expect(
+      await service.decide({ purpose: 'participate', participant: kidsAuthor, edge: null }),
+    ).toMatchObject({ allowed: true })
+    expect(auth.asked).toEqual([])
     // Auth fora do ar não vira liberado nem negado: sobe, e a sala segue só até o prazo que tem.
-    auth.holds = true
     auth.down = true
-    await expect(service.decide(ask({ edge: null, session: studySession }))).rejects.toThrow()
+    await expect(participate(kidsAuthor, studySession)).rejects.toThrow()
+    await expect(service.decide(ask({ edge: null }))).rejects.toThrow()
   })
 
   test('na abertura, a sessão viva é a da borda: o campo da reconferência é ignorado', async () => {
@@ -351,7 +395,7 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
     })
   })
 
-  test('o adulto participa sem chave dos pais e sem reconferência', async () => {
+  test('o adulto participa sem chave dos pais e reconfere no teto de 1 h (5.5)', async () => {
     const { service } = setup()
     const adultEdge = {
       'x-auth-user-id': ACCOUNT,
@@ -364,7 +408,13 @@ describe('chaves dos pais e limite do dia (5.2)', () => {
         participant: { accountId: ACCOUNT, profileId: ACCOUNT, audience: 'adult' },
         edge: adultEdge,
       }),
-    ).toEqual({ allowed: true, accessEnd: null, recheckAt: null, policyVersion: 2, rightsEpoch: 0 })
+    ).toEqual({
+      allowed: true,
+      accessEnd: null,
+      recheckAt: new Date(NOW.getTime() + HOSTING_RECHECK_INTERVAL_MS).toISOString(),
+      policyVersion: 2,
+      rightsEpoch: 0,
+    })
     expect(family.reads).toBe(0)
   })
 

@@ -42,8 +42,6 @@ export interface HostingPolicy {
   authorizeContinuation(input: {
     readonly origin: RoomOrigin
     readonly language: 'javascript' | 'python'
-    /** A sessão do autor guardada pela sala (5.5); a regra a prova e nega se não valer. */
-    readonly session: HostingSession | null
     readonly now: Date
   }): Promise<HostingDecision>
   authorizeSeat(input: {

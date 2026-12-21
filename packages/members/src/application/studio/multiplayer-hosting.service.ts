@@ -2,6 +2,7 @@ import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
   type HostingAuthor,
+  type HostingDecisionRequest,
   HostingDecisionRequestSchema,
   type HostingDecisionResponse,
   type HostingEdgeIdentity,
@@ -26,6 +27,11 @@ export const CHILD_RECHECK_INTERVAL_MS = 5 * 60_000
  * ar, a sala dela acaba sozinha e a chave dos pais e o limite do dia nunca ficam sem prazo.
  */
 export const CHILD_PROOF_TTL_MS = 3 * CHILD_RECHECK_INTERVAL_MS
+/**
+ * Uma negação isolada do Auth na reconferência é perguntada de novo depois disto: a renovação da
+ * sessão tem um instante em que o refresh antigo já foi usado e o novo ainda não existe.
+ */
+export const CONFIRM_DENIAL_MS = 500
 
 const deny = (reason: Denial): HostingDecisionResponse => ({ allowed: false, reason })
 
@@ -57,7 +63,7 @@ export class MultiplayerHostingService {
        */
       resolveEdgeActor: (edge: Edge, audience: 'kids' | 'adult') => FreeStudioActor
       /**
-       * Prova, no Auth, da sessão que a sala guardou (5.5): `true` ainda vale; `false` deixou de
+       * Prova, no Auth, da sessão que o lugar guardou (5.5): `true` ainda vale; `false` deixou de
        * valer (saiu da conta, conta suspensa ou excluída, guarda ou aparelho retirados). Erro: o
        * Auth não respondeu, e a sala segue até o prazo que já tem.
        */
@@ -65,6 +71,12 @@ export class MultiplayerHostingService {
         regular(input: { accountId: string; sessionId: string }): Promise<boolean>
         study(input: { accountId: string; profileId: string; sessionId: string }): Promise<boolean>
       }
+      /**
+       * A condição do autor da sala no Auth, sem sessão (5.5): conta ativa e sem exclusão; na
+       * criança, perfil ativo e guarda vigente. Erro: o Auth não respondeu.
+       */
+      standing(input: HostingAuthor): Promise<boolean>
+      sleep?: (ms: number) => Promise<void>
     },
   ) {}
 
@@ -73,9 +85,8 @@ export class MultiplayerHostingService {
     const subject = request.purpose === 'host' ? request.author : request.participant
     const actor = this.actorOf(subject, request.edge)
     if ('allowed' in actor) return actor
-    // Reconferência: a sessão com que a pessoa abriu a sala ou entrou tem de continuar valendo.
-    if (request.edge === null && !(await this.sessionHolds(subject, request.session ?? null)))
-      return deny('session')
+    // Reconferência (5.5): a sala pela condição do autor; o lugar pela sessão de quem o ocupa.
+    if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
     let accessEnd: Date | null = null
     if (request.purpose === 'host') {
       try {
@@ -119,8 +130,8 @@ export class MultiplayerHostingService {
         : request.purpose === 'host'
           ? // Revogação e reembolso tiram a fonte antes do fim: a sala reconfere no teto.
             now + HOSTING_RECHECK_INTERVAL_MS
-          : // O adulto participante não tem chave nem fonte a perder até a 5.5.
-            null
+          : // O adulto participante não tem chave nem fonte, mas a conta e a sessão podem cair.
+            now + HOSTING_RECHECK_INTERVAL_MS
     return {
       allowed: true,
       accessEnd: accessEnd?.toISOString() ?? null,
@@ -130,28 +141,44 @@ export class MultiplayerHostingService {
     }
   }
 
-  /** A sessão guardada pela sala é desta pessoa, do tipo do público dela, e o Auth a reconhece. */
-  private async sessionHolds(
-    subject: HostingAuthor,
-    session: HostingSession | null,
-  ): Promise<boolean> {
-    if (!session) return false
-    if (subject.audience === 'adult')
-      return (
-        session.kind === 'regular' &&
-        (await this.deps.sessions.regular({
-          accountId: subject.accountId,
-          sessionId: session.sessionId,
-        }))
-      )
-    return (
-      session.kind === 'study' &&
-      (await this.deps.sessions.study({
-        accountId: subject.accountId,
-        profileId: subject.profileId,
-        sessionId: session.sessionId,
-      }))
+  /**
+   * A reconferência ainda vale? Sala (`host`): a conta e o perfil do autor seguem em condição, sem
+   * sessão (sair da conta não fecha a sala dos outros). Lugar (`participate`): a sessão guardada
+   * ainda vale; lugar sem sessão nega; sem o campo, é um Multiplayer anterior à 5.5 durante a
+   * onda de publicação, que segue como antes. Uma negação isolada é perguntada de novo.
+   */
+  private async stillHolds(request: HostingDecisionRequest): Promise<boolean> {
+    let ask: () => Promise<boolean>
+    if (request.purpose === 'host') ask = () => this.deps.standing(request.author)
+    else {
+      if (request.session === undefined) return true
+      const session = request.session
+      if (!session || !this.sessionFits(request.participant, session)) return false
+      ask = () => this.sessionHolds(request.participant, session)
+    }
+    if (await ask()) return true
+    await (this.deps.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms))))(
+      CONFIRM_DENIAL_MS,
     )
+    return ask()
+  }
+
+  /** A sessão é do tipo do público da pessoa; no adulto, da própria conta. */
+  private sessionFits(subject: HostingAuthor, session: HostingSession): boolean {
+    return subject.audience === 'adult'
+      ? session.kind === 'regular' && session.accountId === subject.accountId
+      : session.kind === 'study'
+  }
+
+  /** O Auth reconhece a sessão; na criança, pela conta dona dela (a do aparelho usado). */
+  private sessionHolds(subject: HostingAuthor, session: HostingSession): Promise<boolean> {
+    return subject.audience === 'adult'
+      ? this.deps.sessions.regular({ accountId: session.accountId, sessionId: session.sessionId })
+      : this.deps.sessions.study({
+          accountId: session.accountId,
+          profileId: subject.profileId,
+          sessionId: session.sessionId,
+        })
   }
 
   /** O ator do editor; só a própria pessoa, na própria sessão, pede por si. */

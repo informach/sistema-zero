@@ -561,69 +561,55 @@ dbTest(
 )
 
 dbTest(
-  '5.5: a sala guarda a sessão de cada lugar e a mais recente do autor, para a reconferência',
+  '5.5: a sala guarda a sessão de cada lugar e a conta dona dela, para a reconferência do lugar',
   async () => {
     const ctx = await setup()
     const { rig, invitations, host, room, rooms } = ctx
     const { invitation } = await invitations.issue(host, room.roomId)
-    const first = { kind: 'study', sessionId: randomUUID() } as const
-    const second = { kind: 'study', sessionId: randomUUID() } as const
-    const child: MultiplayerActor = { ...childOf(host, 'Com sessão'), session: first }
+    const base = childOf(host, 'Com sessão')
+    const first = { kind: 'study', sessionId: randomUUID(), accountId: base.accountId } as const
+    // A outra responsável: a criança entra de novo pelo aparelho dela.
+    const coGuardian = randomUUID()
+    const second = { kind: 'study', sessionId: randomUUID(), accountId: coGuardian } as const
+    const child: MultiplayerActor = { ...base, session: first }
     const asked = await invitations.request(child, invitation.code)
     await invitations.decide(host, room.roomId, asked.request.id, 'approve')
     const seat = (person: MultiplayerActor) =>
       rooms.reserveSeat(person, { roomId: room.roomId, generation: room.generation })
-    const seatSession = async (profileId: string) => {
-      const [row] = await rig.db.sql<{ kind: string | null; id: string | null }[]>`
-        select session_kind as kind, session_id::text as id from multiplayer.room_participants
-         where room_id=${room.roomId} and profile_id=${profileId}`
+    const seatSession = async () => {
+      const [row] = await rig.db.sql<
+        { kind: string | null; id: string | null; account: string | null }[]
+      >`select session_kind as kind, session_id::text as id, session_account_id::text as account
+          from multiplayer.room_participants
+         where room_id=${room.roomId} and profile_id=${child.subjectId}`
       return row
     }
     await seat(child)
-    expect(await seatSession(child.subjectId)).toEqual({ kind: 'study', id: first.sessionId })
-    // A reconferência do lugar recebe a sessão gravada.
+    expect(await seatSession()).toEqual({
+      kind: 'study',
+      id: first.sessionId,
+      account: first.accountId,
+    })
+    // A reconferência do lugar recebe a sessão gravada e a conta dona dela.
     expect(await invitations.seatStanding(room.roomId, child.subjectId)).toMatchObject({
       state: 'participant',
       session: first,
     })
-    // Voltou por outra sessão (outro aparelho, entrou de novo): vale a mais recente.
+    // Voltou por outra sessão (o aparelho da outra responsável): vale a mais recente, com a conta.
     await seat({ ...child, session: second })
-    expect(await seatSession(child.subjectId)).toEqual({ kind: 'study', id: second.sessionId })
+    expect(await seatSession()).toEqual({
+      kind: 'study',
+      id: second.sessionId,
+      account: coGuardian,
+    })
+    expect(await invitations.seatStanding(room.roomId, child.subjectId)).toMatchObject({
+      session: second,
+    })
     // Sem sessão própria: a gravação apaga (a reconferência nega, em vez de provar a antiga).
     await seat({ ...child, session: undefined })
-    expect(await seatSession(child.subjectId)).toEqual({ kind: null, id: null })
+    expect(await seatSession()).toEqual({ kind: null, id: null, account: null })
     expect(await invitations.seatStanding(room.roomId, child.subjectId)).toMatchObject({
       session: null,
     })
-    // O autor (aqui da equipe, sem sessão na abertura) volta à sala com uma sessão própria: a sala
-    // passa a viver dela; quem não é o autor não mexe na sessão da sala.
-    const authorSession = async () => {
-      const [row] = await rig.db.sql<{ kind: string | null; id: string | null }[]>`
-        select author_session_kind as kind, author_session_id::text as id
-          from multiplayer.rooms where id=${room.roomId}`
-      return row
-    }
-    expect(await authorSession()).toEqual({ kind: null, id: null })
-    await seat({ ...child, session: first })
-    expect(await authorSession()).toEqual({ kind: null, id: null })
-    const regular = { kind: 'regular', sessionId: randomUUID() } as const
-    await seat({ ...host, session: regular })
-    expect(await authorSession()).toEqual({ kind: 'regular', id: regular.sessionId })
-    // Na criação, a sala guarda a sessão com que o autor a abriu.
-    const opener = {
-      ...teamActor(),
-      session: { kind: 'regular', sessionId: randomUUID() },
-    } as const
-    const own = ctx.publications.register(
-      publicationBinding({ accountId: opener.accountId, profileId: opener.subjectId }),
-    )
-    const created = await rooms.create(opener, {
-      origin: { kind: 'publication', publicationId: own.publicationId },
-      idempotencyKey: key(),
-    })
-    const [opened] = await rig.db.sql<{ kind: string | null; id: string | null }[]>`
-      select author_session_kind as kind, author_session_id::text as id
-        from multiplayer.rooms where id=${created.roomId}`
-    expect(opened).toEqual({ kind: 'regular', id: opener.session.sessionId })
   },
 )

@@ -73,7 +73,6 @@ export class RoomRightsService {
       decision = await this.deps.policy.authorizeContinuation({
         origin: opened.origin,
         language: opened.manifest.engine.language,
-        session: opened.authorSession,
         now,
       })
     } catch {

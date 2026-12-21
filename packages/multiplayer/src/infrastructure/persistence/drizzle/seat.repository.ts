@@ -88,6 +88,7 @@ export class SeatRepository {
         reservationUntil: input.reservationUntil,
         sessionKind: input.session?.kind ?? null,
         sessionId: input.session?.sessionId ?? null,
+        sessionAccountId: input.session?.accountId ?? null,
       })
       .where(
         and(
@@ -138,6 +139,7 @@ export class SeatRepository {
       reservationUntil: input.reservationUntil,
       sessionKind: input.session?.kind ?? null,
       sessionId: input.session?.sessionId ?? null,
+      sessionAccountId: input.session?.accountId ?? null,
     }
     const [row] = await c.db
       .insert(roomParticipants)

@@ -62,7 +62,6 @@ export class MembersHostingPolicy implements HostingPolicy {
   async authorizeContinuation(input: {
     origin: RoomOrigin
     language: 'javascript' | 'python'
-    session: HostingSession | null
     now: Date
   }): Promise<HostingDecision> {
     if (input.origin.kind !== 'saved-project') return refused
@@ -72,7 +71,6 @@ export class MembersHostingPolicy implements HostingPolicy {
         author: authorOf(input.origin),
         language: input.language,
         edge: null,
-        session: input.session,
       },
       'host',
     )

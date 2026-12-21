@@ -1,0 +1,4 @@
+ALTER TABLE "multiplayer"."room_participants" ADD COLUMN "session_kind" text;--> statement-breakpoint
+ALTER TABLE "multiplayer"."room_participants" ADD COLUMN "session_id" uuid;--> statement-breakpoint
+ALTER TABLE "multiplayer"."room_participants" ADD COLUMN "session_account_id" uuid;--> statement-breakpoint
+ALTER TABLE "multiplayer"."room_participants" ADD CONSTRAINT "room_participant_session_shape" CHECK ((("multiplayer"."room_participants"."session_kind" is null) = ("multiplayer"."room_participants"."session_id" is null) and ("multiplayer"."room_participants"."session_kind" is null) = ("multiplayer"."room_participants"."session_account_id" is null) and ("multiplayer"."room_participants"."session_kind" is null or "multiplayer"."room_participants"."session_kind" in ('regular','study'))) is true);

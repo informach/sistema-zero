@@ -41,23 +41,29 @@ export const HostingAuthorSchema = z.strictObject({
 export type HostingAuthor = z.infer<typeof HostingAuthorSchema>
 
 /**
- * A sessão com que a pessoa abriu a sala ou ocupou o lugar (Etapa 5.5), guardada pelo Multiplayer.
- * Na reconferência (`edge: null`), o Members prova no Auth que ela ainda vale: conta ativa, sessão
- * não revogada e, na criança, o perfil ativo, a guarda e o aparelho do estudo. Suspender a conta,
- * excluí-la ou retirar a guarda derruba a sessão, e a sala tira a pessoa.
+ * A sessão com que a pessoa ocupou o lugar na sala (Etapa 5.5), guardada pelo Multiplayer. Na
+ * reconferência do LUGAR (`participate`, `edge: null`), o Members prova no Auth que ela ainda vale:
+ * conta ativa, sessão não revogada e, na criança, o perfil ativo, a guarda e o aparelho do estudo.
+ * Suspender a conta, excluí-la, retirar a guarda ou sair da conta tira só essa pessoa.
  * - `regular`: a sessão própria do adulto (`x-auth-regular-session-id`);
- * - `study`: a sessão de estudo da criança (`x-auth-kids-session-id`).
+ * - `study`: a sessão de estudo da criança (`x-auth-kids-session-id`);
+ * - `accountId`: a conta dona da sessão (na criança com dois responsáveis, a do aparelho usado).
+ *
+ * A reconferência da SALA (`host`) não usa sessão: o Members confere a conta e o perfil do autor
+ * (`./subject-standing`), para sair da conta não fechar a sala dos outros.
  */
 export const HostingSessionSchema = z.strictObject({
   kind: z.enum(['regular', 'study']),
   sessionId: IdentityUuidSchema,
+  accountId: IdentityUuidSchema,
 })
 export type HostingSession = z.infer<typeof HostingSessionSchema>
 
 /**
- * Obrigatória na reconferência (sem ela, o Members nega com `session`); na abertura e na entrada a
- * borda acabou de provar a sessão e o campo é ignorado. Opcional no formato para o Members aceitar
- * o pedido de um Multiplayer anterior durante a mesma onda de publicação.
+ * Na reconferência do lugar: `null` (lugar sem sessão própria) nega com `session`; ausente é o
+ * pedido de um Multiplayer anterior à 5.5 durante a mesma onda de publicação, que segue como
+ * antes, sem a prova. Na abertura e na entrada a borda acabou de provar a sessão e o campo é
+ * ignorado.
  */
 const RecheckSessionField = HostingSessionSchema.nullable().optional()
 
@@ -96,9 +102,9 @@ export const HOSTING_DENIAL_REASONS = [
    */
   'editor_rights',
   /**
-   * Sessão que não pode abrir sala (suporte, computador, perfil de outra pessoa) ou, na
-   * reconferência, sessão que deixou de valer (saiu da conta, conta suspensa ou excluída, guarda
-   * retirada) ou que não veio.
+   * Sessão que não pode abrir sala (suporte, computador, perfil de outra pessoa); na reconferência
+   * do lugar, sessão que deixou de valer (saiu da conta, conta suspensa ou excluída, guarda
+   * retirada) ou que não veio; na da sala, autor com a conta ou o perfil fora de condição.
    */
   'session',
   /** A chave dos pais (participar ou hospedar) está desligada para esta criança. */

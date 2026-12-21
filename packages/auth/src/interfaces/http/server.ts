@@ -57,6 +57,7 @@ import type { ReadStaffAccessRightsAuthorityService } from '../../application/in
 import type { ReadStaffConversationAuthorityService } from '../../application/internal/read-staff-conversation-authority.service'
 import type { ReadStaffLearningPreviewService } from '../../application/internal/read-staff-learning-preview.service'
 import type { ReadStaffRecipientDirectoryService } from '../../application/internal/read-staff-recipient-directory.service'
+import type { ReadSubjectStandingService } from '../../application/internal/read-subject-standing.service'
 import type { ReadTeamOperationAuthorityService } from '../../application/internal/read-team-operation-authority.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -156,6 +157,7 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { subjectStandingRoutes } from './routes/subject-standing.routes'
 import { supportChildViewRoutes } from './routes/support-child-view.routes'
 import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
@@ -180,6 +182,8 @@ export interface HttpDeps {
   learnerCertificateIdentity?: ReadLearnerCertificateIdentityService
   ownParentSession?: ReadOwnParentSessionService
   ownRegularSession?: ReadOwnRegularSessionService
+  /** Multiplayer (5.5): a condição do autor de uma sala aberta, sem sessão. */
+  subjectStanding?: ReadSubjectStandingService
   staffLearningPreview?: ReadStaffLearningPreviewService
   staffConversationAuthority?: ReadStaffConversationAuthorityService
   staffAccessRightsAuthority?: ReadStaffAccessRightsAuthorityService
@@ -705,6 +709,13 @@ export function createServer(deps: HttpDeps) {
     app.use(
       ownRegularSessionRoutes({
         service: deps.ownRegularSession,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  if (deps.subjectStanding)
+    app.use(
+      subjectStandingRoutes({
+        service: deps.subjectStanding,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

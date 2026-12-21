@@ -70,13 +70,6 @@ export const rooms = multiplayer.table(
      * `null`: a sala tem anfitrião. Só o processo dono grava; a troca de anfitrião apaga.
      */
     hostlessSince: instant('hostless_since'),
-    /**
-     * A sessão do autor (5.5): a com que abriu a sala, trocada pela mais recente quando ele volta à
-     * sala por outra. A reconferência a prova no Auth; suspensão, exclusão ou sair da conta derruba
-     * a sessão, e a sala fecha. `null`: sala de antes da 5.5 ou prévia da equipe (não reconfere).
-     */
-    authorSessionKind: text('author_session_kind', { enum: ['regular', 'study'] }),
-    authorSessionId: uuid('author_session_id'),
     rightsEpoch: bigint('rights_epoch', { mode: 'number' }).notNull(),
     policyVersion: bigint('policy_version', { mode: 'number' }).notNull(),
     rulesHash: text('rules_hash').notNull(),
@@ -121,10 +114,6 @@ export const rooms = multiplayer.table(
       sql`(${t.spaceKind} is null and ${t.spaceId} is null) or (${t.spaceKind} = 'public' and ${t.spaceId} is null) or (${t.spaceKind} in ('family','institution') and ${t.spaceId} is not null)`,
     ),
     strictCheck('rooms_revision_length', sql`length(${t.revision}) between 1 and 160`),
-    strictCheck(
-      'rooms_author_session_shape',
-      sql`(${t.authorSessionKind} is null) = (${t.authorSessionId} is null) and (${t.authorSessionKind} is null or ${t.authorSessionKind} in ('regular','study'))`,
-    ),
     strictCheck(
       'rooms_hashes_shape',
       sql`${t.rulesHash} ~ '^[a-f0-9]{64}$' and ${t.kernelHash} ~ '^[a-f0-9]{64}$' and (${t.ownershipReceiptHash} is null or ${t.ownershipReceiptHash} ~ '^[a-f0-9]{64}$')`,
@@ -242,17 +231,20 @@ export const roomParticipants = multiplayer.table(
     reservationId: uuid('reservation_id'),
     reservationUntil: instant('reservation_until'),
     /**
-     * A sessão com que a pessoa reservou o lugar pela última vez (5.5). A reconferência do lugar a
-     * prova no Auth; sessão que deixou de valer tira a pessoa. `null`: lugar de antes da 5.5.
+     * A sessão com que a pessoa reservou o lugar pela última vez (5.5) e a conta dona dela (na
+     * criança com dois responsáveis, a do aparelho usado). A reconferência do lugar a prova no
+     * Auth; sessão que deixou de valer tira a pessoa. `null`: lugar de antes da 5.5 ou sem sessão
+     * própria, que a reconferência nega.
      */
     sessionKind: text('session_kind', { enum: ['regular', 'study'] }),
     sessionId: uuid('session_id'),
+    sessionAccountId: uuid('session_account_id'),
   },
   (t) => [
     primaryKey({ columns: [t.roomId, t.profileId] }),
     strictCheck(
       'room_participant_session_shape',
-      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study'))`,
+      sql`(${t.sessionKind} is null) = (${t.sessionId} is null) and (${t.sessionKind} is null) = (${t.sessionAccountId} is null) and (${t.sessionKind} is null or ${t.sessionKind} in ('regular','study'))`,
     ),
     strictCheck('room_participant_slot_range', sql`${t.slot} between 1 and 4`),
     strictCheck('room_participant_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),

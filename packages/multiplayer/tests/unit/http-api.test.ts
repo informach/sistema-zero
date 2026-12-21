@@ -55,11 +55,23 @@ describe('identidade da borda', () => {
     ).toEqual({
       kind: 'regular',
       sessionId: sid,
+      accountId: USER,
     })
     expect(
       actorFromGateway(gateway({ 'x-auth-kids-context': 'student', 'x-auth-kids-session-id': sid }))
         .session,
-    ).toEqual({ kind: 'study', sessionId: sid })
+    ).toEqual({ kind: 'study', sessionId: sid, accountId: USER })
+    // A criança na sessão de perfil: a conta dona da sessão é a do responsável.
+    const guardian = '9b8c7d6e-5f4a-4b3c-9d2e-1f0a9b8c7d6e'
+    expect(
+      actorFromGateway(
+        gateway({
+          'x-auth-kids-context': 'student',
+          'x-auth-kids-session-id': sid,
+          'x-auth-account-id': guardian,
+        }),
+      ).session,
+    ).toEqual({ kind: 'study', sessionId: sid, accountId: guardian })
     // Contexto Kids que não é o do estudante (suporte, escola) não tem sessão própria, nem a regular.
     expect(
       actorFromGateway(

@@ -247,6 +247,7 @@ import { DrizzleStaffConversationAuthorityRepository } from '../../src/infrastru
 import { DrizzleStaffLearningPreviewRepository } from '../../src/infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from '../../src/infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleSubjectStandingRepository } from '../../src/infrastructure/persistence/drizzle/subject-standing.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from '../../src/infrastructure/security/bun-password-hasher'
 import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
@@ -2586,6 +2587,36 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
     // Quem não é responsável de ninguém passa.
     await check.assertNotSoleGuardian(await newUser())
+  }, 30_000)
+
+  test('Multiplayer 5.5: a condição do autor da sala vem da conta, do perfil e da guarda, sem sessão', async () => {
+    const standing = new DrizzleSubjectStandingRepository(current().db, () => now)
+    const state = async (accountId: string, profileId: string, audience: 'kids' | 'adult') =>
+      (await standing.read({ accountId, profileId, audience })).state
+    const home = await household()
+    // A criança com a guarda da responsável, e a responsável adulta pela própria conta.
+    expect(await state(home.principalId, home.profileId, 'kids')).toBe('active')
+    expect(await state(home.principalId, home.principalId, 'adult')).toBe('active')
+    // O adulto é a própria conta; outro perfil na conta dele não vale como adulto.
+    expect(await state(home.principalId, home.profileId, 'adult')).toBe('inactive')
+    // Uma conta sem guarda sobre a criança (outra família): não hospeda por ela.
+    const other = await household()
+    expect(await state(other.principalId, home.profileId, 'kids')).toBe('inactive')
+    // Perfil arquivado: a sala da criança não continua.
+    await current()
+      .db.update(profiles)
+      .set({ status: 'archived' })
+      .where(eq(profiles.id, other.profileId))
+    expect(await state(other.principalId, other.profileId, 'kids')).toBe('inactive')
+    // Conta suspensa: nem a criança nem o adulto.
+    await current()
+      .db.update(users)
+      .set({ status: 'suspended' })
+      .where(eq(users.id, home.principalId))
+    expect(await state(home.principalId, home.profileId, 'kids')).toBe('inactive')
+    expect(await state(home.principalId, home.principalId, 'adult')).toBe('inactive')
+    // A conta que não existe.
+    expect(await state(randomUUID(), randomUUID(), 'adult')).toBe('inactive')
   }, 30_000)
 
   test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {

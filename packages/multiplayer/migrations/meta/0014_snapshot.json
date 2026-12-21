@@ -1,5 +1,5 @@
 {
-  "id": "7d7c0498-79f0-4404-b9ff-8a12c1709a2e",
+  "id": "ed695ebd-9f90-44e2-b44d-5047c61576a9",
   "prevId": "c35038bf-6b33-469f-a4b2-8b062ec6d3bf",
   "version": "7",
   "dialect": "postgresql",
@@ -1980,6 +1980,12 @@
           "type": "uuid",
           "primaryKey": false,
           "notNull": false
+        },
+        "session_account_id": {
+          "name": "session_account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -2091,7 +2097,7 @@
       "checkConstraints": {
         "room_participant_session_shape": {
           "name": "room_participant_session_shape",
-          "value": "((\"multiplayer\".\"room_participants\".\"session_kind\" is null) = (\"multiplayer\".\"room_participants\".\"session_id\" is null) and (\"multiplayer\".\"room_participants\".\"session_kind\" is null or \"multiplayer\".\"room_participants\".\"session_kind\" in ('regular','study'))) is true"
+          "value": "((\"multiplayer\".\"room_participants\".\"session_kind\" is null) = (\"multiplayer\".\"room_participants\".\"session_id\" is null) and (\"multiplayer\".\"room_participants\".\"session_kind\" is null) = (\"multiplayer\".\"room_participants\".\"session_account_id\" is null) and (\"multiplayer\".\"room_participants\".\"session_kind\" is null or \"multiplayer\".\"room_participants\".\"session_kind\" in ('regular','study'))) is true"
         },
         "room_participant_slot_range": {
           "name": "room_participant_slot_range",
@@ -2328,18 +2334,6 @@
         "hostless_since": {
           "name": "hostless_since",
           "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "author_session_kind": {
-          "name": "author_session_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "author_session_id": {
-          "name": "author_session_id",
-          "type": "uuid",
           "primaryKey": false,
           "notNull": false
         },
@@ -2590,10 +2584,6 @@
         "rooms_revision_length": {
           "name": "rooms_revision_length",
           "value": "(length(\"multiplayer\".\"rooms\".\"revision\") between 1 and 160) is true"
-        },
-        "rooms_author_session_shape": {
-          "name": "rooms_author_session_shape",
-          "value": "((\"multiplayer\".\"rooms\".\"author_session_kind\" is null) = (\"multiplayer\".\"rooms\".\"author_session_id\" is null) and (\"multiplayer\".\"rooms\".\"author_session_kind\" is null or \"multiplayer\".\"rooms\".\"author_session_kind\" in ('regular','study'))) is true"
         },
         "rooms_hashes_shape": {
           "name": "rooms_hashes_shape",

@@ -1,6 +1,0 @@
-ALTER TABLE "multiplayer"."room_participants" ADD COLUMN "session_kind" text;--> statement-breakpoint
-ALTER TABLE "multiplayer"."room_participants" ADD COLUMN "session_id" uuid;--> statement-breakpoint
-ALTER TABLE "multiplayer"."rooms" ADD COLUMN "author_session_kind" text;--> statement-breakpoint
-ALTER TABLE "multiplayer"."rooms" ADD COLUMN "author_session_id" uuid;--> statement-breakpoint
-ALTER TABLE "multiplayer"."room_participants" ADD CONSTRAINT "room_participant_session_shape" CHECK ((("multiplayer"."room_participants"."session_kind" is null) = ("multiplayer"."room_participants"."session_id" is null) and ("multiplayer"."room_participants"."session_kind" is null or "multiplayer"."room_participants"."session_kind" in ('regular','study'))) is true);--> statement-breakpoint
-ALTER TABLE "multiplayer"."rooms" ADD CONSTRAINT "rooms_author_session_shape" CHECK ((("multiplayer"."rooms"."author_session_kind" is null) = ("multiplayer"."rooms"."author_session_id" is null) and ("multiplayer"."rooms"."author_session_kind" is null or "multiplayer"."rooms"."author_session_kind" in ('regular','study'))) is true);

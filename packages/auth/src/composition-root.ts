@@ -66,6 +66,7 @@ import { ReadStaffAccessRightsAuthorityService } from './application/internal/re
 import { ReadStaffConversationAuthorityService } from './application/internal/read-staff-conversation-authority.service'
 import { ReadStaffLearningPreviewService } from './application/internal/read-staff-learning-preview.service'
 import { ReadStaffRecipientDirectoryService } from './application/internal/read-staff-recipient-directory.service'
+import { ReadSubjectStandingService } from './application/internal/read-subject-standing.service'
 import { ReadTeamOperationAuthorityService } from './application/internal/read-team-operation-authority.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -194,6 +195,7 @@ import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/pe
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleSubjectStandingRepository } from './infrastructure/persistence/drizzle/subject-standing.repository'
 import { DrizzleSupportChildViewRepository } from './infrastructure/persistence/drizzle/support-child-view.repository'
 import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
@@ -869,6 +871,9 @@ export async function createApplication(env: Env): Promise<Application> {
     ),
     ownRegularSession: new ReadOwnRegularSessionService(
       new DrizzleOwnRegularSessionRepository(db, () => new Date()),
+    ),
+    subjectStanding: new ReadSubjectStandingService(
+      new DrizzleSubjectStandingRepository(db, () => new Date()),
     ),
     staffLearningPreview: new ReadStaffLearningPreviewService(
       new DrizzleStaffLearningPreviewRepository(db, () => new Date()),
