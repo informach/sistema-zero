@@ -617,14 +617,18 @@ describe('HTTP da denúncia (5.3c)', () => {
       },
     )
     const ROOM = '2b7748bc-d3e3-4aff-bd94-3f514b53c44f'
-    const response = await handle(
-      new Request(`http://mp/v1/rooms/${ROOM}/reports`, {
-        method: 'POST',
-        headers: gateway(),
-        body: JSON.stringify({ reason: 'other', reporterProfileId: 'outra' }),
-      }),
-    )
-    expect(response.status).toBe(201)
+    const report = (body: unknown) =>
+      handle(
+        new Request(`http://mp/v1/rooms/${ROOM}/reports`, {
+          method: 'POST',
+          headers: gateway(),
+          body: JSON.stringify(body),
+        }),
+      )
+    expect((await report({ reason: 'other', reporterProfileId: 'outra' })).status).toBe(422)
+    expect((await report({ reason: 'texto livre' })).status).toBe(422)
+    expect(calls).toEqual([])
+    expect((await report({ reason: 'other' })).status).toBe(201)
     expect(calls).toEqual([[USER, ROOM, 'other']])
   })
 })

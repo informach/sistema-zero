@@ -3,6 +3,7 @@ import {
   STUDIO_SEALED_STORAGE_READER,
   StudioSealedReceiptSchema,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -104,10 +105,6 @@ type RequestContext = { params: Promise<{ requestId: string }> }
 type KickContext = { params: Promise<{ roomId: string; profileId: string }> }
 /** Convites (5.3a): o código só segue para a borda, nunca é guardado aqui. */
 const CodeInput = z.strictObject({ code: z.string().regex(/^[A-Za-z0-9_-]{43}$/) })
-/** Denúncia (5.3c): só o motivo pronto, nenhum texto livre. */
-const ReportInput = z.strictObject({
-  reason: z.enum(['unsafe-content', 'unexpected-player', 'other']),
-})
 /** Os verbos da tela em português viram os da borda; outro valor não decide nada. */
 const VERDICT = { aprovar: 'approve', recusar: 'deny' } as const
 
@@ -606,7 +603,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         const session = await deliverySession()
         if (session instanceof Response) return session
         const roomId = await roomOf(context)
-        const parsed = ReportInput.safeParse(await readJson(request))
+        const parsed = RoomReportSchema.safeParse(await readJson(request))
         if (!roomId || !parsed.success) return invalid()
         return passthrough(
           await deps.gateway.gatewayFetch(room(roomId, 'reports'), {

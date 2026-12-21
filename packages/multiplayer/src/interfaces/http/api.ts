@@ -1,3 +1,4 @@
+import { RoomReportSchema } from '@sistemazero/core/multiplayer/invitation'
 import type { InvitationService } from '../../application/invitations/invitation.service'
 import type {
   OwnerDecision,
@@ -270,8 +271,9 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (reported) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
         const body = await readBody(request, MAX_BODY_BYTES, deps.bodyDeadlineMs)
-        if (!body) throw new RoomRefusal('RULES_INVALID')
-        return json(201, await service.report(actor, reported[1] as string, body.reason))
+        const report = RoomReportSchema.safeParse(body)
+        if (!report.success) throw new RoomRefusal('RULES_INVALID')
+        return json(201, await service.report(actor, reported[1] as string, report.data.reason))
       }
       const kick = KICK_ROUTE.exec(url.pathname)
       if (kick) {

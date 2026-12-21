@@ -11,8 +11,9 @@ import {
   MAX_PENDING_ADMISSIONS_PER_ROOM,
   newInvitationCode,
   type PendingAdmissions,
+  RoomReportSchema,
 } from '@sistemazero/core/multiplayer/invitation'
-import { and, count, desc, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -33,8 +34,6 @@ import {
 } from '../../infrastructure/persistence/drizzle/transaction'
 
 const TEAM = new Set<string>(TEAM_ROLES)
-/** Os motivos prontos da denúncia (os mesmos do banco); nenhum texto livre. */
-export const REPORT_REASONS = ['unsafe-content', 'unexpected-player', 'other'] as const
 const MAX_OPEN_REPORTS_PER_ROOM = 3
 const MAX_REPORTS_PER_DAY = 10
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex')
@@ -331,7 +330,7 @@ export class InvitationService {
       const now = this.deps.clock()
       this.assertHost(actor, room)
       if (!this.open(room, now)) return refuse('STALE_GENERATION')
-      // Ninguém expulsa quem hospeda nem o autor (quem herdou a vez não tira o dono da sala).
+      // O novo anfitrião não pode expulsar o autor da sala.
       if (profileId === room.hostProfileId || profileId === room.authorProfileId)
         return refuse('RULES_INVALID')
       await context.db
@@ -418,10 +417,9 @@ export class InvitationService {
     rawReason: unknown,
   ): Promise<{ reported: true }> {
     const roomId = this.roomIdOf(rawRoomId)
-    const reason = REPORT_REASONS.find((value) => value === rawReason)
+    const reason = RoomReportSchema.shape.reason.safeParse(rawReason).data
     if (!reason) return refuse('RULES_INVALID')
     const profileId = actor.subjectId.toLowerCase()
-    const now = this.deps.clock()
     const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
     if (!room) return refuse('INVITE_INVALID')
     if (room.hostProfileId !== profileId) {
@@ -433,30 +431,27 @@ export class InvitationService {
       // Quem nunca esteve na sala recebe o mesmo que uma sala inexistente.
       if (!seat) return refuse('INVITE_INVALID')
     }
-    const since = new Date(now.getTime() - 24 * 60 * 60_000)
-    // Contar e gravar sob a trava de quem denuncia: dois pedidos juntos não passam do limite.
-    const accepted = await this.deps.db.transaction(async (transaction) => {
-      await transaction.execute(
+    return this.deps.db.transaction(async (tx) => {
+      // O limite diário vale entre salas. Serializa a contagem e o registro por denunciante.
+      await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`mp.report:${profileId}`},0))`,
       )
-      const [today] = await transaction
-        .select({ total: count() })
+      const now = this.deps.clock()
+      const since = new Date(now.getTime() - 24 * 60 * 60_000)
+      const [counts] = await tx
+        .select({
+          daily: sql<number>`count(*) filter (where ${reports.createdAt} > ${since.toISOString()}::timestamptz)::int`,
+          open: sql<number>`count(*) filter (where ${reports.roomId} = ${room.id} and ${reports.status} = 'open')::int`,
+        })
         .from(reports)
-        .where(and(eq(reports.reporterProfileId, profileId), gt(reports.createdAt, since)))
-      if ((today?.total ?? 0) >= MAX_REPORTS_PER_DAY) return false
-      // As abertas desta sala contam até a equipe fechar, sem janela de tempo.
-      const [open] = await transaction
-        .select({ total: count() })
-        .from(reports)
-        .where(
-          and(
-            eq(reports.reporterProfileId, profileId),
-            eq(reports.roomId, room.id),
-            eq(reports.status, 'open'),
-          ),
-        )
-      if ((open?.total ?? 0) >= MAX_OPEN_REPORTS_PER_ROOM) return false
-      await transaction.insert(reports).values({
+        .where(eq(reports.reporterProfileId, profileId))
+      if (
+        !counts ||
+        counts.daily >= MAX_REPORTS_PER_DAY ||
+        counts.open >= MAX_OPEN_REPORTS_PER_ROOM
+      )
+        return refuse('RATE_LIMITED')
+      await tx.insert(reports).values({
         id: randomUUID(),
         roomId: room.id,
         reporterProfileId: profileId,
@@ -465,10 +460,8 @@ export class InvitationService {
         correlationId: randomUUID(),
         createdAt: now,
       })
-      return true
+      return { reported: true as const }
     })
-    if (!accepted) return refuse('RATE_LIMITED')
-    return { reported: true as const }
   }
 
   /** Esta pessoa foi expulsa desta sala? (o lugar recusa sem perguntar mais nada). */

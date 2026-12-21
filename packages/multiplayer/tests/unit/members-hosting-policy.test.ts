@@ -312,6 +312,21 @@ describe('participar (5.3a)', () => {
     })
   })
 
+  test('a transferência de anfitrião não libera a reconexão sem a permissão dos pais', async () => {
+    const { policy, seen } = policyWith(() =>
+      json({ allowed: false, reason: 'PARENT_PERMISSION_REQUIRED' }),
+    )
+    expect(
+      await policy.authorizeSeat({
+        actor: child,
+        room: { ...room, hostProfileId: PROFILE },
+        admitted: true,
+        now: NOW,
+      }),
+    ).toMatchObject({ allowed: false })
+    expect(seen[0]?.body).toMatchObject({ purpose: 'participate' })
+  })
+
   test('sem pedido aprovado, a criança de fora não entra (nem pergunta ao Members)', async () => {
     const { policy, seen } = policyWith(() => json({ allowed: true }))
     expect(await policy.authorizeSeat({ actor: child, room, admitted: false, now: NOW })).toEqual({

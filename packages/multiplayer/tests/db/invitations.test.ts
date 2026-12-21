@@ -335,8 +335,18 @@ dbTest('denunciar: só quem esteve na sala, motivo pronto e limite por pessoa', 
   const asked = await invitations.request(child, invitation.code)
   await invitations.decide(host, room.roomId, asked.request.id, 'approve')
   await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
-  for (const reason of ['unsafe-content', 'unexpected-player', 'other'])
-    expect(await invitations.report(child, room.roomId, reason)).toEqual({ reported: true })
+  const simultaneous = await Promise.allSettled(
+    ['unsafe-content', 'unexpected-player', 'other', 'other'].map((reason) =>
+      invitations.report(child, room.roomId, reason),
+    ),
+  )
+  expect(simultaneous.filter((result) => result.status === 'fulfilled')).toHaveLength(3)
+  expect(simultaneous.find((result) => result.status === 'rejected')?.reason.code).toBe(
+    'RATE_LIMITED',
+  )
+  // A janela diária se encerrou, mas as três denúncias continuam abertas.
+  await rig.db
+    .sql`update multiplayer.reports set created_at=created_at-interval '25 hours' where room_id=${room.roomId}`
   expect(await refusalCode(invitations.report(child, room.roomId, 'other'))).toBe('RATE_LIMITED')
   expect(await invitations.report(host, room.roomId, 'unsafe-content')).toEqual({ reported: true })
   const rows = await rig.db.sql<{ reporter_profile_id: string; status: string }[]>`
