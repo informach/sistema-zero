@@ -2246,7 +2246,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     transition: padding-right 0.3s ease-in-out;
   }
   .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) {
-    padding-right: calc(2rem + var(--lesson-outline-width));
+    padding-right: calc(var(--kids-lesson-gutter, 2rem) + var(--lesson-outline-width));
   }
   .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive {
     right: var(--lesson-outline-width);

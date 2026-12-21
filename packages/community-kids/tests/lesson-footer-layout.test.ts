@@ -8,6 +8,9 @@ const source = (relativePath: string) =>
     ? readStylesheet(resolve(import.meta.dir, '..', relativePath))
     : readFileSync(resolve(import.meta.dir, '..', relativePath), 'utf8')
 
+const outlinePadding =
+  'padding-right: calc(var(--kids-lesson-gutter, 2rem) + var(--lesson-outline-width))'
+
 describe('rodapé da aula entre os menus abertos', () => {
   test('Kids usa a mesma largura do menu e recua somente no desktop', () => {
     const css = source('src/app/globals.css')
@@ -47,7 +50,7 @@ describe('rodapé da aula entre os menus abertos', () => {
     expect(kidsPlayer).toContain('transition-opacity duration-300 motion-reduce:transition-none')
     expect(kidsPlayer).not.toContain("outlineCollapsed && 'hidden'")
     expect(kidsCss).toContain('transition: padding-right 0.3s ease-in-out')
-    expect(kidsCss).toContain('padding-right: calc(2rem + var(--lesson-outline-width))')
+    expect(kidsCss).toContain(outlinePadding)
     expect(kidsCss).toContain(
       '.kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive',
     )
@@ -78,7 +81,7 @@ describe('rodapé da aula entre os menus abertos', () => {
     expect(adultCss).toContain('--lesson-outline-width: min(20rem, 90vw)')
     expect(adultCss).toContain(':where(body:has(.sz-lesson-ui)) .kids-aula')
     expect(adultCss).toContain('max-width: none')
-    expect(adultCss).toContain('padding-right: calc(2rem + var(--lesson-outline-width))')
+    expect(adultCss).toContain(outlinePadding)
     expect(adultCss).toContain(
       '.kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .sz-lesson-nav-immersive',
     )
