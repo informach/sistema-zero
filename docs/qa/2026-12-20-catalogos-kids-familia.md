@@ -93,3 +93,22 @@ Na [versão de teste](https://github.com/informach/sistema-zero/actions/runs/506
 Para testar a recuperação automática, simule uma confirmação perdida no primeiro envio de uma resposta e verifique que a segunda chamada usa corpo e identificador idênticos. Após um segundo 503, mostre a falha. Confira também o abandono durante a espera e a recusa por acesso ou conflito. A telemetria é aditiva e fica fora desse reenvio.
 
 Em ambas as larguras, 82 leituras do Família e 50 do Kids passaram no teste de navegação. A primeira abertura após o deploy chegou a 4,83 s no Quarto do Kids e 3,49 s no Estúdio do Família. Em oito novas abas por combinação, os máximos foram 1,90 s e 1,51 s no Quarto e no Estúdio do Kids, e 1,09 s e 0,92 s nas mesmas telas do Família. As abas compartilharam o cache do navegador. Para medir a primeira visita, repita em um novo contexto sem cache.
+
+### Arquiteto e nova versão do Kids e Família
+
+A [publicação das práticas de Educação financeira do Arquiteto](https://github.com/informach/sistema-zero/actions/runs/50642246433) confirmou as 14 aulas com dois momentos de prática e dois clipes de teste em cada uma. Os rascunhos originais foram preservados. A validação local cobriu os 28 momentos nas quatro larguras de tela. Os clipes provisórios só permitem homologar o funcionamento do player e da aula.
+
+Após o [deploy do PR 595](https://github.com/informach/sistema-zero/actions/runs/50642254786), a trilha de Computação da Faísca continuou com quatro de quatro etapas concluídas. Os cinco arquivos da Estação do Explorador conferiram com o repositório. As [132 verificações de navegação](2026-12-20-navegacao-kids-familia.md) foram repetidas nos dois aplicativos. As 12 aberturas autenticadas abaixo retornaram HTTP 200, sem desvio de rota ou rolagem horizontal.
+
+| Aplicativo | Largura | Quarto | Estúdio | Pinta |
+| --- | ---: | ---: | ---: | ---: |
+| Kids | 360 px | 2,06 s | 2,27 s | 1,92 s |
+| Kids | 1.366 px | 1,89 s | 2,24 s | 1,90 s |
+| Família | 360 px | 3,93 s | 4,70 s | 3,17 s |
+| Família | 1.366 px | 2,33 s | 3,80 s | 3,17 s |
+
+Cada célula registra uma abertura em contexto novo do Chromium, até o evento de carga da página. A medida inclui a rede e o computador de teste, que também executava o teste de estresse local. No maior tempo, o primeiro byte chegou em 1,54 s e o primeiro conteúdo em 2,32 s. Repita em máquina ociosa antes de atribuir o pico a um serviço. Para avaliar a edição no Pinta, rode também o cenário de 32 camadas em `pinta-local-chunks.flow.ts` com CPU quatro vezes mais lenta. Confira a imagem antes e depois de apagar, desfazer, refazer e percorrer a grade.
+
+Sem o teste de estresse, em mais duas aberturas a frio por tela e largura no Kids, o maior tempo no Quarto foi de 6,10 s e no Estúdio de 5,26 s, ambos em 1.366 px. O primeiro conteúdo apareceu em 1,48 s e 1,24 s nessas aberturas. Os picos persistem mesmo com a máquina livre. A abertura da página e a geração da miniatura de um mapa durante a edição são medições diferentes.
+
+No teste local da oficina com 32 camadas, o cenário original falhou duas vezes em seis execuções. Com a composição em lotes e a verificação do histórico e do cursor antes de conferir os pixels, passou seis vezes seguidas em Chromium, de 25,4 s a 31,0 s por execução. O tempo inclui criar o mapa, persistir, abrir, editar e comparar as capturas.
