@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,34 +475,34 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
     .practical p {margin-top:.5rem}
     #salvarCena {margin-bottom:.5rem}
-  #salvarRali {margin-bottom:.5rem}
+  #salvarRali,#salvarOrbita {margin-bottom:.5rem}
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali {border-color:#c5b1fa}
-    #observacoesRali > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -527,6 +527,17 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> Cada pessoa testa a chegada, apresenta sua preferência e repete a razão da outra antes de propor uma mudança. Usem uma situação fictícia e evitem expor relatos pessoais.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesOrbita"><summary>Missão Órbita · O que observar nas 6 atividades</summary>
+    <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Depuração em dupla</b> Usem “Passo a passo” para apontar a primeira diferença entre o placar e a previsão. Depois, uma pessoa monta três contatos no laboratório de moedas. A outra prevê os pontos e explica por que repetir uma letra muda ou mantém o placar. Invertam os papéis e troquem a regra.</p>
+    <p><b>Uma ficha com carga zero</b> Abra “Criar e buscar fichas” em “Para o adulto”. Procurem D4 antes de criá-la. Criem D4 com carga zero e repitam a busca. Mudem a ordem e peçam à criança que preveja a posição e o valor. Comparem as três buscas no diário.</p>
+    <p><b>Rede de papel</b> Copiem a rede com cartões e barbante. Retirem uma ligação, testem um caminho e desenhem outra ligação que impeça a divisão da turma.</p>
+    <p><b>Arquivo restaurado</b> Abra o pacote gerado pela atividade em uma pasta de teste. Confira os nomes, o destino registrado e a autoria em metadados.json. A nuvem da atividade é simulada.</p>
+    <p><b>Duas proteções</b> Na conta simulada, encerrem a sessão desconhecida e testem a verificação em duas etapas. Peça à criança que explique qual ação termina um acesso e qual exige uma confirmação na próxima entrada. Não usem senhas ou códigos reais.</p>
+    <p><b>Debate mediado</b> Usem só o caso fictício. Uma pessoa explica como acolher Lia e a outra como pedir ajuda para interromper a circulação. Troquem de posição e combinem uma ação reservada. Não peçam relatos pessoais, imagens, senhas ou códigos. Se surgir uma situação real, procurem um adulto de confiança.</p></div>
+    <div id="observaveisOrbita"></div><output aria-live="polite" id="avancoOrbita">0 de 7 habilidades observadas</output>
+    <button type="button" id="salvarOrbita">Baixar registro em texto</button> <button type="button" id="focoOrbita">Ver as 7 habilidades deste nível</button></details>
     <details id="observacoesCena"><summary>Feira em Cena · O que observar nas 10 atividades</summary>
     <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. As marcações duram até a página ser recarregada e não alteram o progresso do jogo.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -625,7 +636,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 66 atividades.
+        manifestos de 72 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3702,7 +3713,20 @@
           ],
         ],
       ],
-      EF06CO03: [],
+      EF06CO03: [
+        [
+          'Intermediário',
+          'Uma moeda só',
+          ['O ponto que sobrou', 'Conserte a coleta', 'Duas moedas iguais'],
+          'No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.',
+          'Manifesto',
+          [
+            'Localiza o primeiro instante em que o resultado se afasta do esperado.',
+            'Descreve e implementa uma regra de coleta usando condição, soma e mudança de estado.',
+            'Confere a correção com uma segunda moeda e o retorno ao primeiro local.',
+          ],
+        ],
+      ],
       EF06CO04: [],
       EF06CO05: [
         [
@@ -3733,7 +3757,20 @@
           ],
         ],
       ],
-      EF06CO08: [],
+      EF06CO08: [
+        [
+          'Intermediário',
+          'Pasta de produção',
+          ['Duas versões da rota', 'Uma cópia menor', 'Restaure a missão'],
+          'Use versões fictícias para distinguir o nome de um arquivo de seus metadados. O pacote do exercício contém uma cópia dos documentos e das fichas de autoria.',
+          'Manifesto',
+          [
+            'Manipula arquivos e consulta nome, conteúdo e metadados para organizar a versão correta.',
+            'Compara tamanhos e guarda uma cópia compactada em outro local simulado.',
+            'Extrai o pacote e confere a versão restaurada pela autoria e pelo conteúdo.',
+          ],
+        ],
+      ],
       EF06CO09: [
         [
           'Básico',
@@ -3749,13 +3786,65 @@
         ],
       ],
       EF06CO10: [],
-      EF07CO01: [],
-      EF07CO02: [],
+      EF07CO01: [
+        [
+          'Intermediário',
+          'Fichas de missão',
+          ['Qual bateria mudou?', 'Uma busca automática', 'E se não existir?'],
+          'Cada ficha é um registro com código, nome e carga. A sequência de fichas é um vetor. No laboratório, crie uma ficha, troque a ordem do vetor e repita a busca pelo código.',
+          'Manifesto',
+          [
+            'Distingue posição, código e campos ao atualizar um registro do vetor.',
+            'Constrói um programa que percorre um vetor de registros, compara códigos e devolve um campo.',
+            'Testa uma busca sem resultado e verifica se um registro existente continua acessível.',
+          ],
+        ],
+      ],
+      EF07CO02: [
+        [
+          'Intermediário',
+          'Uma moeda só',
+          ['O ponto que sobrou', 'Conserte a coleta', 'Duas moedas iguais'],
+          'No mesmo contato, a regra antiga soma um ponto a cada instante. Peça uma hipótese antes da execução. Compare a solução de esconder a moeda com a de guardar seu código.',
+          'Manifesto',
+          [
+            'Localiza o primeiro instante em que o resultado se afasta do esperado.',
+            'Descreve e implementa uma regra de coleta usando condição, soma e mudança de estado.',
+            'Confere a correção com uma segunda moeda e o retorno ao primeiro local.',
+          ],
+        ],
+      ],
       EF07CO03: [],
-      EF07CO04: [],
+      EF07CO04: [
+        [
+          'Intermediário',
+          'Conexões da turma',
+          ['Quantos vizinhos?', 'Uma mensagem para Eva', 'Uma ponte na rede'],
+          'Cada pessoa é um vértice e cada ligação é uma aresta de mão dupla. Peça que a criança explique por que certas ligações podem ser retiradas sem dividir a rede.',
+          'Manifesto',
+          [
+            'Cria uma aresta e calcula o grau de um vértice.',
+            'Constrói um caminho válido e compara seu comprimento com uma alternativa.',
+            'Prevê a mudança no número de componentes e verifica a hipótese ao remover uma aresta.',
+          ],
+        ],
+      ],
       EF07CO05: [],
       EF07CO06: [],
-      EF07CO07: [],
+      EF07CO07: [
+        [
+          'Intermediário',
+          'Conta protegida',
+          ['Um prêmio urgente', 'Revise os acessos', 'Uma entrada inesperada'],
+          'Os avisos e dispositivos são fictícios. Nunca peça uma senha, um código ou um relato pessoal. Pratique como chegar à ajuda pelo menu oficial de um serviço.',
+          'Manifesto',
+          [
+            'Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.',
+            'Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.',
+            'Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada.',
+          ],
+        ],
+      ],
       EF07CO08: [
         [
           'Básico',
@@ -3770,7 +3859,20 @@
           ],
         ],
       ],
-      EF07CO09: [],
+      EF07CO09: [
+        [
+          'Intermediário',
+          'A conversa saiu do rumo',
+          ['O padrão no grupo', 'Apoie sem espalhar', 'Uma decisão em grupo'],
+          'Leia o caso fictício com a turma. Discuta o efeito de uma denúncia reservada e de uma resposta pública. Não peça experiências pessoais. Se houver uma situação real, procure um adulto de confiança.',
+          'Manifesto',
+          [
+            'Distingue crítica a uma ideia de um padrão de humilhação recorrente.',
+            'Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.',
+            'Compara propostas, justifica uma decisão e combina apoio com denúncia mediada.',
+          ],
+        ],
+      ],
       EF07CO10: [],
       EF07CO11: [],
       EF08CO01: [],
@@ -3834,6 +3936,13 @@
       EM13CO26: [],
     },
     review = {
+      EF07CO09: "Reconhece humilhação recorrente e debate, com mediação, como apoiar a pessoa sem ampliar a exposição.",
+      EF07CO07: "Reconhece um pedido suspeito e testa como proteger a conta e buscar ajuda no painel fictício.",
+      EF06CO08: "Organiza as versões por data, compacta e recupera os arquivos com os metadados.",
+      EF07CO04: "Conta vizinhos, traça um caminho e antecipa o efeito de retirar uma aresta. Identifica quando existe um desvio.",
+      EF07CO01: "Edita um registro e programa a consulta por código. Distingue ausência de carga zero e pode criar e reordenar fichas no laboratório.",
+      EF06CO03: "Anuncia a regra e constrói os três blocos que a executam. A previsão coincide com a saída nos dois percursos.",
+      EF07CO02: "Localiza o primeiro erro, compara hipóteses e inspeciona o placar antes e depois de testar uma correção.",
       EF07CO08: "Retoma o motivo de quem discorda, defende uma ideia sem ataque e testa a solução com as duas pessoas.",
       EF06CO09: "Transforma uma crítica vaga em relato verificável e combina uma ação com um colega.",
       EF06CO07: "Explica como os números permitem montar a foto após a passagem por roteadores e identifica o pacote ausente.",
@@ -3981,7 +4090,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Básico'
     by('observacoesRali').open = true
   }
-  band.selectedIndex = rali ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const orbita = document.documentElement.dataset.faixa === 'orbita'
+  if (orbita) {
+    level.value = 'Intermediário'
+    by('observacoesOrbita').open = true
+  }
+  band.selectedIndex = rali || orbita ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -4177,7 +4291,89 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarRali').hidden = !rali
+  const orbitaObservations = {
+    EF07CO02:
+      'Localiza o primeiro erro, compara hipóteses e inspeciona o placar antes e depois de testar uma correção.',
+    EF06CO03:
+      'Anuncia a regra e constrói os três blocos que a executam. A previsão coincide com a saída nos dois percursos.',
+    EF07CO01:
+      'Edita um registro e programa a consulta por código. Distingue ausência de carga zero e pode criar e reordenar fichas no laboratório.',
+    EF07CO04:
+      'Conta vizinhos, traça um caminho e antecipa o efeito de retirar uma aresta. Identifica quando existe um desvio.',
+    EF06CO08: 'Organiza as versões por data, compacta e recupera os arquivos com os metadados.',
+    EF07CO07:
+      'Reconhece um pedido suspeito e testa como proteger a conta e buscar ajuda no painel fictício.',
+    EF07CO09:
+      'Reconhece humilhação recorrente e debate, com mediação, como apoiar a pessoa sem ampliar a exposição.',
+  }
+  const orbitaPrompts = {
+    EF07CO02: 'Qual linha mostra o primeiro erro? O que aconteceu com a moeda B depois do conserto?',
+    EF06CO03: 'Explique o que seu programa deve fazer. Qual bloco muda o estado da moeda?',
+    EF07CO01:
+      'Qual é a diferença entre não encontrar uma ficha e encontrar uma ficha com carga zero?',
+    EF07CO04: 'Qual ligação pode ser removida sem separar os grupos? Mostre o caminho alternativo.',
+    EF06CO08: 'Como você verificou a data, o conteúdo e a autoria da versão recuperada?',
+    EF07CO07: 'O que impede a próxima entrada? E o que encerra o acesso que já estava aberto?',
+    EF07CO09:
+      'Em dupla, comparem as duas propostas. Quem precisa receber o relato e como evitar que a imagem circule?',
+  }
+  by('observaveisOrbita').innerHTML = Object.entries(orbitaObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Intermediário' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        orbitaPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisOrbita').onchange = () =>
+    (by('avancoOrbita').textContent =
+      document.querySelectorAll('#observaveisOrbita input:checked').length +
+      ' de 7 habilidades observadas')
+  by('salvarOrbita').onclick = () => {
+    const notes = [
+      'Computação · Inventor · Intermediário',
+      'Missão Órbita',
+      by('avancoOrbita').textContent,
+      '',
+    ]
+    for (const item of by('observaveisOrbita').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesOrbita').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoOrbita').onclick = () => {
+    clearFilters()
+    level.value = 'Intermediário'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarOrbita').hidden = !orbita
   function render() {
+    by('observacoesOrbita').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Intermediário')
+
     by('observacoesRali').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Básico')
 
     const advanced = level.value ? level.value === 'Avançado' : document.documentElement.dataset.nivel === 'avancado'
@@ -4224,7 +4420,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
-      'O Rali Lunar trabalha as seis habilidades do Básico. As sete do Intermediário e as oito do Avançado estão no plano. Complete as conversas simuladas com prática em dupla.',
+      'O Rali Lunar trabalha as seis habilidades do Básico e a Missão Órbita, as sete do Intermediário. As oito do Avançado estão no plano. Complete as conversas simuladas com prática em dupla.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',

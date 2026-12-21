@@ -90,7 +90,16 @@ export const rali = [
   'Revisão entre colegas',
   'Duas opiniões',
 ] as const
+export const orbita = [
+  'Uma moeda só',
+  'Fichas de missão',
+  'Conexões da turma',
+  'Pasta de produção',
+  'Conta protegida',
+  'A conversa saiu do rumo',
+] as const
 const niveis = {
+  'inventor-intermediario': orbita,
   'inventor-basico': rali,
   'construtor-avancado': cena,
   'construtor-intermediario': oficina,
@@ -126,6 +135,7 @@ const variante: Record<Nivel, string> = {
   'construtor-basico': 'Explorar a feira',
   'construtor-intermediario': 'Explorar a oficina',
   'construtor-avancado': 'Explorar a mostra',
+  'inventor-intermediario': 'Explorar a Missão Órbita',
   'inventor-basico': 'Explorar o Rali Lunar',
 }
 export function ordemDosJogos(items: readonly Item[]) {
@@ -138,7 +148,7 @@ export function ordemDosJogos(items: readonly Item[]) {
     const item = items.find((i) => i.title === title)
     if (
       item?.ageBand !==
-        (nivel === 'inventor-basico'
+        (nivel.startsWith('inventor-')
           ? 'inventor'
           : construtor
             ? 'construtor'
