@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5dec01ce53df660620441d43c0e1aeea78957c15'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'fe3fff9c1929caab020d08e22f66b97da138b2e5'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: bb82029d2ddb9cfb529c92ef4ae21cfe62d588c5
+          ref: 9f46a8c5b323ef6a1e8578b7648be2c78e9e64b5
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: todos
+      - name: individuais
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -49,14 +49,13 @@ jobs:
            }finally{ssh.dispose()}
           }
           import {readFileSync} from 'node:fs'
-          import {gzipSync,gunzipSync} from 'node:zlib'
+          import {gzipSync} from 'node:zlib'
           const read=f=>JSON.parse(readFileSync(f,'utf8'))
           const dir='docs/aulas-interativas/'
           const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
           const math=dir+'matematica-olimpica/producao/'
           const mail=execFileSync('git',['show','-s','--format=%ae','1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42'],{encoding:'utf8'}).trim().toLowerCase()
           if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
-          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
           async function verified(email){
            const e=process.env
            if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
@@ -70,185 +69,87 @@ jobs:
           function request(source,fn,payload){
            const body=JSON.stringify({payload,mail})
            const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
-           if(Buffer.byteLength(cmd)>82000){
-             const b64=gzipSync(body).toString('base64')
-             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
-           }
+           if(Buffer.byteLength(cmd)>82000){const b64=gzipSync(body).toString('base64');return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)}
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          async function inspect() {
-           const e=process.env
-           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
-           const sql=new Bun.SQL(e.DATABASE_URL)
+          const publication=readFileSync(math+'publicacao-remota.mjs','utf8')
+          const source=original.replace('return perform(p, call)','return editorial(p,call)')+'\n'+publication+'\n'+editorial.toString()
+          async function editorial(p,call){
+           let phase='inicio'
            try{
-            return await sql.begin('read only',async tx=>{
-              const [result]=await tx`with curso as (select id,slug from members.courses where slug='matematica-olimpica-realizador'),aulas as (select l.id,l.is_published from members.lessons l join curso c on l.course_id=c.id)
-              select (select count(*)::int from aulas where is_published) as aulas,
-              (select count(*)::int from members.entitlements e join curso c on e.course_ref in (c.id::text,c.slug)) as direct_enrollments,
-              (select count(*)::int from members.creator_journey_course_grants g join curso c on c.id=g.course_id) as journey_grants,
-              (select count(*)::int from members.access_grants g join curso c on g.resource::text like '%'||c.id::text||'%' or g.resource::text like '%'||c.slug||'%') as direct_grants,
-              (select count(*)::int from members.lesson_navigation x join aulas a on a.id=x.lesson_id) as lesson_navigation,
-          (select count(*)::int from members.learning_lesson_subjects x join aulas a on a.id=x.lesson_id) as learning_lesson_subjects,
-          (select count(*)::int from members.lesson_progress x join aulas a on a.id=x.lesson_id) as lesson_progress,
-          (select count(*)::int from members.lesson_completions x join aulas a on a.id=x.lesson_id) as lesson_completions,
-          (select count(*)::int from members.lesson_section_progress x join aulas a on a.id=x.lesson_id) as lesson_section_progress,
-          (select count(*)::int from members.lesson_block_progress x join aulas a on a.id=x.lesson_id) as lesson_block_progress,
-          (select count(*)::int from members.learning_attempts x join aulas a on a.id=x.lesson_id) as learning_attempts,
-          (select count(*)::int from members.quiz_attempts x join aulas a on a.id=x.lesson_id) as quiz_attempts,
-          (select count(*)::int from members.lesson_material_downloads x join aulas a on a.id=x.lesson_id) as lesson_material_downloads,
-          (select count(*)::int from members.lesson_learner_notes x join aulas a on a.id=x.lesson_id) as lesson_learner_notes`
-              return result
-            })
+           const manifest=p.manifest,slug=manifest.library.slug
+           const expected=manifest.activities.length
+           const ownedLibrarySlugs=[slug]
+           if(!['informach.computacao','informach.missao-saber.laboratorios','informach.educacao-financeira','sistemazero.matematica.olimpica'].includes(manifest.sourceNamespace))throw Error('origem')
+           const preview=await perform({...p,action:'library',previewOnly:true,ownedLibrarySlugs},call)
+           const counts=Object.fromEntries(['update','unchanged','create'].map(k=>[k,preview.items.filter(x=>x.status===k).length]))
+           const info={slug,library:preview.library.status,...counts}
+           if(!p.apply)return {...info,state:'conferida'}
+           if(preview.items.length!==expected||!preview.library.libraryId||preview.library.status!=='unchanged'||counts.update+counts.unchanged!==expected)throw Error('divergencia')
+           const old=await call('/activity-libraries/'+preview.library.libraryId)
+           if(old.slug!==slug||old.state!=='published'||old.publishedActivityCount<expected)throw Error('biblioteca divergente')
+           const previous=new Map()
+           const sql=new Bun.SQL(process.env.DATABASE_URL)
+           let refs
+           try{
+           refs=await sql.begin('read only',tx=>tx`select a.id::text as activity, r.id::text as revision, d.version, d.content_sha256=r.content_sha256 as synced, d.content_sha256=m.last_imported_sha256 as original from members.activities a join members.activity_drafts d on d.activity_id=a.id join members.activity_revisions r on r.id=a.current_revision_id join members.activity_manifest_activities m on m.activity_id=a.id where a.library_id=${old.id}::uuid`)
            }finally{await sql.close()}
-          }
-          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
-          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
-          console.log('CATALOGO matriculas '+JSON.stringify(data))
-          if(data.aulas!==68||Object.entries(data).some(([k,v])=>k!=='aulas'&&v!==0))throw Error('Interrompido por mudança de acesso ou progresso')
-          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
-          async function lessons(p,call){
-           const {slug,docs,videos}=p.payload
-           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
-           const same=(a,b)=>clean(a)===clean(b)
-           const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
-           const summary={slug,total:docs.length,published:0,kept:0,restored:0,parts:0,interactive:0,quiz:0,optional:0,failures:[]}
-           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
-           const selected=list.items.filter(c=>c.slug===slug)
-           if(selected.length!==1)throw Error('curso')
-           const course=await call('/courses/'+selected[0].id)
-           if(slug!=='matematica-olimpica-realizador'||course.status!=='published')throw Error('escopo')
-           const lessons=course.modules.flatMap(m=>m.lessons)
-           for(const [index,doc] of docs.entries()){
-           let phase='aula',edited=false,rollback=false
-           try{
-           const l=lessons.find(x=>x.slug===doc.lessonSlug)
-           if(!l||doc.courseSlug!==slug)throw Error('aula ausente')
-           const path='/lessons/'+l.id+'/draft'
-           let draft=await call(path)
-           let initial=structuredClone(draft.document)
-           if(draft.canUndoRestore||initial.slug!==doc.lessonSlug||initial.title!==doc.title)throw Error('edicao divergente')
-           if(!l.isPublished)throw Error('aula')
-           const liveBefore=(await call(path+'/published')).document
-           const blocks=(d,k)=>d.blocks.filter(b=>b.content.kind===k)
-           const active=blocks(liveBefore,'video')
-           const media=active.map(({content:{src}})=>({src,id:new URL(src).pathname.split('/').at(-1)}))
-           if(media.some(({src,id})=>!/^\d+$/.test(id)||new URL(src).origin!=='https://player.vimeo.com')||new Set(media.map(m=>m.id)).size!==1)throw Error('midia')
-           let pending=initial.plannedVideos
-           const plans=doc.blocks.filter(b=>b.plannedVideo).map(b=>b.plannedVideo)
-           if(!plans.length||media.length!==plans.length||!same(plans,pending.map(x=>x.instructions))||pending.some(x=>x.videoId!==null)||initial.blocks.filter(b=>b.content.kind==='video').length!==plans.length)throw Error('plano')
-           let originals=pending.map(v=>initial.blocks.find(b=>b.id===v.blockId))
-           if(originals.some(b=>!b||b.content.kind!=='video'||b.content.src||b.content.provider!=='vimeo'))throw Error('vinculo existente')
-           if(media.some(m=>new URL(m.src).hostname!=='player.vimeo.com'||new URL(m.src).pathname!=='/video/'+m.id))throw Error('video')
-           const preview=document=>call('/lessons/'+l.id+'/import-preview','POST',{document,mode:'preserve'})
-
-           const targets=doc.blocks.filter(b=>b.content?.kind==='interactive')
-           if(active.length!==plans.length||active.some((b,i)=>b.content.durationSeconds!==2||new URL(b.content.src).pathname!=='/video/'+media[i].id||b.id!==originals[i].id))throw Error('midia diferente')
-           if(targets.length!==1||targets.some(b=>b.key!=='faca-voce'||!b.content.required||b.content.activity.type!=='faisca-game'||b.content.activity.momentos.length!==2))throw Error('pratica')
-           const diff=await preview(doc)
-           const checkInteractive=d=>targets.every((x,i)=>same(blocks(d,'interactive')[i]?.content,x.content))&&blocks(d,'interactive').length===1
-           if(diff.fingerprint!==draft.revision||diff.removedExamples.length)throw Error('conflito')
-           if(checkInteractive(liveBefore)&&checkInteractive(initial)&&!diff.removedSections.length&&diff.blocks.every(b=>b.action==='preserve')){
-           summary.kept++;summary.parts+=plans.length;continue
+           for(const entry of preview.items){
+           const live=(await call('/library-activities/'+entry.activityId+'/revisions')).find(r=>r.current)
+           const draft=refs.find(x=>x.activity===entry.activityId)
+           if(!live||live.withdrawal||!draft||draft.revision!==live.id||!draft.original||draft.version!==entry.draftVersion||entry.status==='update'&&!draft.synced)throw Error('versao anterior divergente')
+           previous.set(entry.key,live)
            }
-           if(!checkInteractive(initial)){
-           phase='previa de pratica'
-           const retired=diff.blocks.filter(x=>x.action==='retire')
-           const created=diff.blocks.filter(x=>x.action==='create')
-           const before=blocks(initial,'interactive'),quiz=blocks(initial,'quiz')
-           const oldKeys=['faca-voce-explorar','faca-voce-aplicar']
-           if(created.length!==1||diff.blocks.some(x=>!['preserve','create','retire'].includes(x.action))||!sameAttachments(initial.attachments,liveBefore.attachments))throw Error('acoes')
-           if(quiz.length){
-           if(quiz.length!==1||before.length||blocks(liveBefore,'quiz').length!==1||!doc.retireBlockKeys.includes('verificacao')||retired.length!==1||retired[0].id!==quiz[0].id||retired[0].label!=='verificacao'||diff.removedSections.length!==1)throw Error('verificacao inesperada')
-           const sec=initial.sections.find(x=>x.id===diff.removedSections[0].id)
-           if(sec?.title!=='Uma resposta para conferir'||!same(sec.blockIds,[quiz[0].id])||sec.completion?.blockIds?.length)throw Error('verificacao divergente')
-           }else if(retired.length!==2||before.length!==2||blocks(liveBefore,'interactive').length!==2||diff.removedSections.length||!oldKeys.every(key=>retired.some(x=>x.label===key&&before.some(y=>y.id===x.id&&y.content.required&&y.content.activity.type==='html'))))throw Error('pratica anterior')
-           const added=diff.sections.find(s=>s.title==='Faça você')
-           if(!added||!same(added.blockIds,[created[0].id])||!same(added.completion?.blockIds,added.blockIds))throw Error('pratica nao obrigatoria')
-           if(!initial.blocks.filter(b=>b.content.kind!=='video').every(b=>liveBefore.blocks.some(x=>x.id===b.id&&same(x.content,b.content))))throw Error('bloco divergente')
            phase='importacao'
-           const saved=await call('/lessons/'+l.id+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
-           draft=await call(path)
-           if(saved.revision!==draft.revision||!same(diff.sections,draft.document.sections)||!same(initial.attachments,draft.document.attachments)||!same(initial.plannedVideos,draft.document.plannedVideos)||!initial.blocks.filter(x=>!['interactive','quiz'].includes(x.content.kind)).every(x=>draft.document.blocks.some(b=>same(b,x))))throw Error('integridade')
-           initial=draft.document
-           }
-           if(!checkInteractive(initial)||blocks(initial,'quiz').length||!sameAttachments(initial.attachments,liveBefore.attachments))throw Error('pratica divergente')
-           const changedIds=false
-           const sections=structuredClone(initial.sections)
-           for(const s of [...sections]){
-           if(s.completion?.blockIds.length)continue
-           const block=initial.blocks.find(b=>s.blockIds.includes(b.id))
-           if(s.blockIds.length!==1||!((s.title==='Consultar e relembrar'&&block?.content.kind==='materials')||(s.title==='Uma resposta para conferir'&&block?.content.kind==='quiz'&&slug==='matematica-olimpica-realizador')))throw Error('criterio')
-           const dest=sections.filter(x=>x.completion?.blockIds.some(id=>pending.some(y=>y.blockId===id)))
-           const target=block.content.kind==='quiz'?dest.at(-1):dest[0]
-           if(!target)throw Error('destino')
-           target.blockIds.push(block.id)
-           sections.splice(sections.indexOf(s),1)
-           summary.optional++
-           }
-           const readyVideoIds=[...new Set(media.map(m=>m.id))]
-           const checkLive=doc=>doc.blocks.length===initial.blocks.length&&initial.blocks.every(b=>doc.blocks.some(x=>b.id===x.id&&b.content.kind===x.content.kind))&&pending.every((v,i)=>doc.blocks.some(b=>b.id===v.blockId&&b.content.kind==='video'&&new URL(b.content.src).pathname==='/video/'+media[i].id))&&initial.attachments.length===doc.attachments.length&&same(sections.map(s=>s.completion),doc.sections.map(s=>s.completion))
-           phase='previa'
-           const patch=async change=>{
-           draft=await call(path,'PATCH',{expectedRevision:draft.revision,operationId:crypto.randomUUID(),change})
-           edited=true
-           if(!draft.revision)throw Error('versao')
-           }
-           const command=()=>({expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds})
-           try{
-           for(const [i,b] of originals.entries())await patch({type:'block',block:{...b,content:{...b.content,src:media[i].src,durationSeconds:2}}})
-           await patch({type:'planned-videos',plannedVideos:pending.map((v,i)=>({...v,videoId:media[i].id}))})
-           if(!same(initial.sections,sections))await patch({type:'structure',sections})
-           phase='validacao'
-           const current=await call(path)
-           if(current.revision!==draft.revision||!checkLive(current.document)||!same(initial.attachments,current.document.attachments)||!initial.blocks.filter(b=>b.content.kind!=='video').every(b=>current.document.blocks.some(x=>same(x,b))))throw Error('previa divergente')
-           const issues=await call(path+'/validate','POST',command())
-           if(issues.length)throw Error(issues.map(x=>x.message).slice(0,2).join(' / '))
+           const result=await call('/activity-manifests/apply','POST',{manifest,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:preview.fingerprint,resolutions:[]})
+           const ownedLibraryIds=[result.libraryId]
+           if(result.libraryId!==old.id||result.items.length!==expected||result.items.some(x=>!['updated','unchanged'].includes(x.status)))throw Error('importacao')
+           let published=0
+           for(const item of result.items){
+           phase='previsualizacao'
+           const entry=manifest.activities.find(a=>a.key===item.key)
+           if(!entry)throw Error('chave')
+           const [v]=await perform({...p,action:'previews',ownedLibraryIds,items:[item]},call)
+           if(!v.preview.ready)throw Error('incompleta')
+           const params={...item,...v,reviewRequestId:crypto.randomUUID(),publishRequestId:crypto.randomUUID()}
            phase='publicacao'
-           draft=await call(path+'/publish','POST',command())
-           if(!draft.revision)throw Error('publicacao sem versao')
-           phase='releitura'
-           const live=(await call(path+'/published')).document
-           if(!checkLive(live)||!checkInteractive(live)||!sameAttachments(live.attachments,liveBefore.attachments))throw Error('publicado divergente')
-           summary.published++
-           summary.parts+=pending.length
-           if(live.blocks.some(b=>b.content.kind==='interactive'))summary.interactive++
-           if(live.blocks.some(b=>b.content.kind==='quiz'))summary.quiz++
-           }finally{
-           if(edited&&!changedIds){
-           rollback=true
-           for(const b of originals)await patch({type:'block',block:b})
-           await patch({type:'planned-videos',plannedVideos:pending})
-           if(!same(initial.sections,sections))await patch({type:'structure',sections:initial.sections})
-           const restored=await call(path)
-           if(!same(restored.document,initial))throw Error('restauracao divergente')
-           summary.restored++
-           rollback=false
+           {
+           const draft=await call('/activity-drafts/'+item.draftId)
+           const {preview,content}=await call('/activity-previews/'+v.preview.id)
+           if(draft.libraryId!==result.libraryId||draft.activityId!==item.activityId||draft.version!==v.version||!preview.ready||preview.draftVersion!==draft.version||content.title!==entry.content.title||content.record.ageBand!==entry.content.record.ageBand||content.record.learningArea!==entry.content.record.learningArea)throw Error('rascunho')
+           const current=(await call('/library-activities/'+item.activityId+'/revisions')).find(r=>r.current)
+           if(!current||current.id!==previous.get(item.key)?.id)throw Error('mudanca concorrente')
+           if(current.contentSha256===preview.contentSha256)continue
+           phase='revisao'
+           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:params.reviewRequestId,previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Homologação em staging do percurso individual. Revisão de texto, contrato e prontidão por testes automatizados. Sem teste com estudantes ou revisão independente.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'Critério preservado no percurso individual. Prévia técnica pronta.'})))})
+           phase='publicacao'
+           const revision=await call('/activity-drafts/'+draft.id+'/publish','POST',{requestId:params.publishRequestId,draftId:draft.id,expectedVersion:draft.version,expectedCurrentRevisionId:current.id,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
+           if(revision.approvedBy!==p.actorId||revision.publishedBy!==p.actorId)throw Error('ator')
+           const confirmed=(await call('/library-activities/'+item.activityId+'/revisions')).find(r=>r.current)
+           if(confirmed?.id!==revision.id||confirmed.contentSha256!==preview.contentSha256)throw Error('releitura divergente')
+           published++
            }
            }
-           }catch(e){
-           summary.failures.push({index,phase,rollback,error:e.message.replace(/[a-f0-9-]{20,}/g,'*').slice(0,150)})
-           if(summary.failures.length>=2||rollback||phase==='releitura')break
-           }
-           }
-           return summary
+           const after=await call('/activity-libraries/'+old.id)
+           if(after.publishedActivityCount!==old.publishedActivityCount||after.state!=='published')throw Error('contagem divergente')
+           return {...info,state:'published',published}
+           }catch(e){return {phase,reason:String(e.message).replace(/[a-f0-9-]{25,}/g,'*').slice(0,192)}}
           }
-          const finance=read(dir+'educacao-financeira/_producao/catalogo-nativo.json'),maths=read(math+'catalogo-staging.json')
-          const courses=[...maths.courses,...finance.courses,...['pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda'].map(slug=>({slug,lessons:Array.from({length:8},(_,i)=>dir+'pais/'+slug+'/'+slug+'-aula-'+(i+1)+'.manifesto.json')}))]
-          function editions(c,start=0,max=100){
-           const refs=c.lessons??c.modules.flatMap(m=>m.lessons)
-           const docs=refs.slice(start,start+max).map((file,i)=>withMaterials(read(file),i+start===0&&maths.courses.some(x=>x.slug===c.slug)))
-           const videos=[]
-           const r=request(source,async(p,payload)=>run({...p,payload}),{slug:c.slug,docs,videos})
-           console.log('CATALOGO aulas '+JSON.stringify({...r,start}))
-           if(r.failures.some(x=>x.rollback||x.phase==='releitura'))throw Error('verificar publicação');if(r.published+r.kept!==r.total||r.failures.length)throw Error('Parada por divergencia')
+          const refs=[{"slug":"computacao-arquiteto-basico","path":"docs/aulas-interativas/arquiteto/computacao/bibliotecas/basico.json","changed":6,"bumped":0,"lib":false,"keys":["computacao-arquiteto-basico-fila","computacao-arquiteto-basico-cadastro","computacao-arquiteto-basico-vagas","computacao-arquiteto-basico-privacidade","computacao-arquiteto-basico-alerta","computacao-arquiteto-basico-debate"]},{"slug":"computacao-arquiteto-intermediario","path":"docs/aulas-interativas/arquiteto/computacao/bibliotecas/intermediario.json","changed":10,"bumped":0,"lib":false,"keys":["computacao-arquiteto-intermediario-porta","computacao-arquiteto-intermediario-recepcao","computacao-arquiteto-intermediario-fila","computacao-arquiteto-intermediario-servidor","computacao-arquiteto-intermediario-pacotes","computacao-arquiteto-intermediario-arquivo","computacao-arquiteto-intermediario-protecao","computacao-arquiteto-intermediario-sala","computacao-arquiteto-intermediario-manchete","computacao-arquiteto-intermediario-campanha"]},{"slug":"matematica-arquiteto-avancado","path":"docs/aulas-interativas/arquiteto/matematica-olimpica/bibliotecas/importacao/matematica-arquiteto-avancado-01.json","changed":5,"bumped":0,"lib":false,"keys":["equacoes-5","investigacao.coordenadas","investigacao.equacoes","laboratorio.l08.modelar","laboratorio.l08.modelar-e-interpretar"]},{"slug":"matematica-arquiteto-basico","path":"docs/aulas-interativas/arquiteto/matematica-olimpica/bibliotecas/importacao/matematica-arquiteto-basico-01.json","changed":1,"bumped":0,"lib":false,"keys":["equacoes-1"]},{"slug":"matematica-arquiteto-intermediario","path":"docs/aulas-interativas/arquiteto/matematica-olimpica/bibliotecas/importacao/matematica-arquiteto-intermediario-01.json","changed":5,"bumped":0,"lib":false,"keys":["equacoes-2","equacoes-3","equacoes-4","equacoes-recuperacao-1","equacoes-recuperacao-2"]},{"slug":"matematica-arquiteto-intermediario","path":"docs/aulas-interativas/arquiteto/matematica-olimpica/bibliotecas/importacao/matematica-arquiteto-intermediario-02.json","changed":3,"bumped":0,"lib":false,"keys":["laboratorio.l08.dois-lados-e-parenteses","laboratorio.l08.sistemas-substituir-eliminar","laboratorio.l08.traduzir-e-resolver"]},{"slug":"computacao-construtor-avancado","path":"docs/aulas-interativas/construtor/computacao/bibliotecas/avancado.json","changed":6,"bumped":0,"lib":false,"keys":["computacao-construtor-avancado-piso","computacao-construtor-avancado-atendimento","computacao-construtor-avancado-montagem","computacao-construtor-avancado-mapa","computacao-construtor-avancado-trabalho","computacao-construtor-avancado-guia"]},{"slug":"computacao-construtor-basico","path":"docs/aulas-interativas/construtor/computacao/bibliotecas/basico.json","changed":1,"bumped":0,"lib":false,"keys":["computacao-construtor-basico-guia"]},{"slug":"computacao-construtor-intermediario","path":"docs/aulas-interativas/construtor/computacao/bibliotecas/intermediario.json","changed":3,"bumped":0,"lib":false,"keys":["computacao-construtor-intermediario-esteira","computacao-construtor-intermediario-sinais","computacao-construtor-intermediario-creditos"]},{"slug":"matematica-construtor-avancado","path":"docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/importacao/matematica-construtor-avancado-01.json","changed":4,"bumped":0,"lib":false,"keys":["investigacao.orientacao-espacial","investigacao.padroes-iniciais","orientacao-espacial-5","padroes-iniciais-4"]},{"slug":"matematica-construtor-basico","path":"docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/importacao/matematica-construtor-basico-01.json","changed":1,"bumped":0,"lib":false,"keys":["laboratorio.l07.posicoes"]},{"slug":"matematica-construtor-intermediario","path":"docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/importacao/matematica-construtor-intermediario-01.json","changed":8,"bumped":0,"lib":false,"keys":["orientacao-espacial-1","orientacao-espacial-2","orientacao-espacial-3","orientacao-espacial-recuperacao-1","orientacao-espacial-recuperacao-2","padroes-iniciais-3","padroes-iniciais-recuperacao-1","padroes-iniciais-recuperacao-2"]},{"slug":"matematica-construtor-intermediario","path":"docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas/importacao/matematica-construtor-intermediario-02.json","changed":7,"bumped":0,"lib":false,"keys":["laboratorio.l07.instrucoes-malha","laboratorio.l08.numero-escondido","laboratorio.l09.crescer-diminuir","laboratorio.l09.prever-e-explicar","laboratorio.l09.quadros-e-figuras","laboratorio.l09.repetir-e-crescer","laboratorio.l19.vistas"]},{"slug":"computacao-explorador-avancado","path":"docs/aulas-interativas/explorador/computacao/bibliotecas/avancado.json","changed":2,"bumped":0,"lib":false,"keys":["computacao-explorador-avancado-dupla","computacao-explorador-avancado-busca"]},{"slug":"computacao-explorador-basico","path":"docs/aulas-interativas/explorador/computacao/bibliotecas/basico.json","changed":1,"bumped":0,"lib":false,"keys":["computacao-explorador-basico-mapa"]},{"slug":"matematica-explorador-avancado","path":"docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-01.json","changed":2,"bumped":0,"lib":false,"keys":["investigacao.problemas-com-desenho","investigacao.sequencias-iniciais"]},{"slug":"matematica-explorador-avancado","path":"docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-03.json","changed":2,"bumped":0,"lib":false,"keys":["mo.explorador.jogo.advanced.07","mo.explorador.jogo.advanced.14"]},{"slug":"matematica-explorador-basico","path":"docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-basico-04.json","changed":3,"bumped":0,"lib":false,"keys":["mo.explorador.jogo.basic.06","mo.explorador.jogo.basic.08","mo.explorador.jogo.basic.18"]},{"slug":"matematica-explorador-intermediario","path":"docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-01.json","changed":1,"bumped":0,"lib":false,"keys":["investigacao.contar-e-comparar"]},{"slug":"matematica-explorador-intermediario","path":"docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-04.json","changed":3,"bumped":0,"lib":false,"keys":["mo.explorador.jogo.intermediate.06","mo.explorador.jogo.intermediate.08","mo.explorador.jogo.intermediate.14"]},{"slug":"computacao-faisca-avancado","path":"docs/aulas-interativas/faisca/computacao/bibliotecas/avancado.json","changed":2,"bumped":0,"lib":false,"keys":["computacao-faisca-avancado-sino","computacao-faisca-avancado-sinal"]},{"slug":"educacao-financeira-faisca-avancado","path":"docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json","changed":1,"bumped":0,"lib":false,"keys":["olitef-faisca-avancado-autoral-poupar"]},{"slug":"computacao-inventor-avancado","path":"docs/aulas-interativas/inventor/computacao/bibliotecas/avancado.json","changed":5,"bumped":0,"lib":false,"keys":["computacao-inventor-avancado-chuva","computacao-inventor-avancado-sensor","computacao-inventor-avancado-mensagem","computacao-inventor-avancado-destino","computacao-inventor-avancado-boletim"]},{"slug":"computacao-inventor-basico","path":"docs/aulas-interativas/inventor/computacao/bibliotecas/basico.json","changed":3,"bumped":0,"lib":false,"keys":["computacao-inventor-basico-placar","computacao-inventor-basico-revisao","computacao-inventor-basico-opinioes"]},{"slug":"computacao-inventor-intermediario","path":"docs/aulas-interativas/inventor/computacao/bibliotecas/intermediario.json","changed":1,"bumped":0,"lib":false,"keys":["computacao-inventor-intermediario-conversa"]},{"slug":"missao-saber-laboratorios-arquiteto","path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-01.json","changed":5,"bumped":0,"lib":false,"keys":["laboratorio.l08.traduzir-e-resolver","laboratorio.l08.dois-lados-e-parenteses","laboratorio.l08.modelar-e-interpretar","laboratorio.l08.sistemas-substituir-eliminar","laboratorio.l08.modelar"]},{"slug":"missao-saber-laboratorios-construtor","path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-construtor-01.json","changed":10,"bumped":0,"lib":false,"keys":["laboratorio.l07.posicoes","laboratorio.l07.instrucoes-malha","laboratorio.l08.numero-escondido","laboratorio.l09.repetir-e-crescer","laboratorio.l09.posicao-distante","laboratorio.l09.ciclos","laboratorio.l09.quadros-e-figuras","laboratorio.l09.prever-e-explicar","laboratorio.l09.crescer-diminuir","laboratorio.l19.vistas"]},{"slug":"missao-saber-laboratorios-visionario","path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-01.json","changed":11,"bumped":0,"lib":false,"keys":["laboratorio.l08.termos-grau-coeficientes","laboratorio.l08.fatoracao-raizes","laboratorio.l08.divisao-e-resto","laboratorio.l08.girard","laboratorio.l08.identidades","laboratorio.l08.polinomios-gerais","laboratorio.l08.raizes-e-relacoes","laboratorio.l08.potencias-e-restos-polinomiais","laboratorio.l08.identidades-simetricas","laboratorio.l08.substituicoes-quadraticas","laboratorio.l11.raizes-graficas"]},{"slug":"missao-saber-laboratorios-visionario","path":"docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-02.json","changed":1,"bumped":0,"lib":false,"keys":["laboratorio.l15.justificar"]},{"slug":"matematica-visionario-avancado","path":"docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/importacao/matematica-visionario-avancado-01.json","changed":5,"bumped":0,"lib":false,"keys":["investigacao.polinomios","laboratorio.l08.identidades-simetricas","laboratorio.l08.polinomios-gerais","laboratorio.l08.raizes-e-relacoes","laboratorio.l08.substituicoes-quadraticas"]},{"slug":"matematica-visionario-avancado","path":"docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/importacao/matematica-visionario-avancado-02.json","changed":1,"bumped":0,"lib":false,"keys":["laboratorio.l15.justificar"]},{"slug":"matematica-visionario-basico","path":"docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/importacao/matematica-visionario-basico-01.json","changed":2,"bumped":0,"lib":false,"keys":["laboratorio.l08.fatoracao-raizes","laboratorio.l08.termos-grau-coeficientes"]},{"slug":"matematica-visionario-intermediario","path":"docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/importacao/matematica-visionario-intermediario-02.json","changed":8,"bumped":0,"lib":false,"keys":["polinomios-4","polinomios-5","polinomios-recuperacao-1","polinomios-recuperacao-2","laboratorio.l08.divisao-e-resto","laboratorio.l08.girard","laboratorio.l08.identidades","laboratorio.l08.potencias-e-restos-polinomiais"]},{"slug":"matematica-visionario-intermediario","path":"docs/aulas-interativas/visionario/matematica-olimpica/bibliotecas/importacao/matematica-visionario-intermediario-03.json","changed":1,"bumped":0,"lib":false,"keys":["laboratorio.l11.raizes-graficas"]}]
+          for(const ref of refs.filter(x=>!x.slug.startsWith("missao-saber-"))){
+           const manifest=read(ref.path)
+           if(ref.slug.startsWith("matematica-explorador-")){
+           const metadata=refs.filter(x=>x.slug===ref.slug).map(x=>read(x.path)).sort((a,b)=>b.contentVersion-a.contentVersion)[0]
+           if(metadata.key!==manifest.key||metadata.sourceNamespace!==manifest.sourceNamespace||metadata.library.slug!==manifest.library.slug)throw Error("fonte divergente")
+           manifest.contentVersion=metadata.contentVersion
+           manifest.library=metadata.library
+           }
+           if(ref.slug!==manifest.library.slug)throw Error('arquivo')
+           manifest.activities=manifest.activities.filter(a=>ref.keys.includes(a.key))
+           if(manifest.activities.length!==ref.changed)throw Error('quantidade')
+           const result=request(source,async(p,manifest)=>run({...p,manifest,apply:true}),manifest)
+           console.log('CATALOGO lote '+JSON.stringify({key:ref.slug,result}))
+           if(!result.state)process.exitCode=1
           }
-          function withMaterials(document,first){
-           if(!first)return document
-           const key='apoios-opcionais-matematica'
-           return {...document,blocks:[...document.blocks,{key,content:{kind:'materials',title:'Apoios opcionais do curso',items:[]}}],sections:[...document.sections,{key,title:'Consultar e relembrar',objective:'Consultar o apoio quando precisar; a prática principal é interativa.',intent:'explanation',blockKeys:[key],workspaceKey:null,externalTool:null,pendingMedia:[],completion:{version:1,blockIds:[]}}]}
-          }
-
-
-          for(let j=0;j<68;j+=5)editions(courses[6],j,5)
           NODE
