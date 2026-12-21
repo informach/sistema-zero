@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.
 
-Um plano cobra R$ 10 fixos e R$ 3 por entrega. A fatura foi R$ 31. Quantas entregas houve?
+### Agora outro caso
 
-**Apoio.** Separe a tarifa fixa e represente o número de entregas por x.
-
-**Resposta e devolutiva.** 7. Resolva 10 + 3x = 31: 3x = 21 e x = 7.
-
-### Aplique em outro caso
-
-Dois números somam 20 e diferem em 4. Qual é o maior?
-
-**Apoio.** Comece com duas metades iguais e redistribua sem mudar a soma.
-
-**Resposta e devolutiva.** 12. As metades são 10. Transferir 2 de uma à outra cria a diferença 4.
+Agora somam 8 e a diferença é 0. Comece tirando a diferença.

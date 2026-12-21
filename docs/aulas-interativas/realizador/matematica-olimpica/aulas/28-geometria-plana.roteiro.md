@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.
 
-Qual é a soma dos ângulos de um pentágono convexo?
+### Agora outro caso
 
-**Apoio.** Trace diagonais de um vértice para dividir o interior em triângulos.
-
-**Resposta e devolutiva.** 540 graus. Um pentágono se divide em três triângulos: 3 × 180.
-
-### Aplique em outro caso
-
-Num hexágono regular, qual é a medida de cada ângulo interno?
-
-**Apoio.** Primeiro conte os triângulos e depois distribua o total entre os vértices.
-
-**Resposta e devolutiva.** 120 graus. A soma é 720 graus e os seis ângulos são iguais.
+Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.
 
-A soma de dois inteiros ímpares é par ou ímpar?
+### Agora outro caso
 
-**Apoio.** Veja cada ímpar como grupos de dois e uma unidade extra.
-
-**Resposta e devolutiva.** Par. As duas unidades extras formam mais um par.
-
-### Aplique em outro caso
-
-Quantos ímpares há numa sequência de cinco inteiros consecutivos que começa em número par?
-
-**Apoio.** Alterne os estados par e ímpar e conte apenas os ímpares.
-
-**Resposta e devolutiva.** 2. A ordem é par, ímpar, par, ímpar, par.
+Toque numa casa para pôr um dominó. "Girar" deixa o dominó deitado ou em pé.

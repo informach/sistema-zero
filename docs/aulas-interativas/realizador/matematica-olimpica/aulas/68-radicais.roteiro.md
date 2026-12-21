@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+√37: cresça o quadrado até passar de 37 quadradinhos. Toque em + borda, ou arraste o canto.
 
-Entre quais inteiros consecutivos fica a raiz de 37?
+### Agora outro caso
 
-**Apoio.** Procure quadrados perfeitos consecutivos que cercam 37.
-
-**Resposta e devolutiva.** 6 e 7. 36 e 49 cercam 37. Suas raízes são 6 e 7.
-
-### Aplique em outro caso
-
-Qual expressão é igual a √50?
-
-**Apoio.** Separe um fator quadrado perfeito dentro do radical.
-
-**Resposta e devolutiva.** 5√2. 50 = 25 × 2, então √50 = √25 × √2 = 5√2.
+Agora 90 quadradinhos. Cresça até passar e ache o menor inteiro.

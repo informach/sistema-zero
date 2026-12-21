@@ -13,68 +13,168 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 62-reais-potencias.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual é a raiz quadrada principal de 144?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>−12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>72</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare números quadrados e lembre qual sinal tem a raiz principal.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual é a raiz quadrada principal de 144?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "−12"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 12 ao quadrado é 144; a raiz principal é não negativa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.",
+                "hints": ["A raiz de 144 é o lado do quadrado com 144 quadradinhos."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 1,
+                  "area": 144,
+                  "plano": ["Montar 144", "Ler o lado", "Raiz principal"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "Um quadrado com 144 quadradinhos. O lado vai ficar entre 10 e 15?",
+                    "opcoes": ["Entre 10 e 15", "Acima de 15"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma horta quadrada tem 81 m². Quantos metros de cerca vão em cada lado dela?",
+                    "metodos": [
+                      "Dividir a área por 2: 81 ÷ 2",
+                      "Achar o número que vezes ele mesmo dá 81",
+                      "Medir o terreno com a trena"
+                    ],
+                    "pergunta": "O que garante os 9 m?",
+                    "razoes": [
+                      "9 × 9 = 81, e um lado não é negativo: a raiz principal é 9.",
+                      "81 termina em 1, e toda raiz assim termina em 9.",
+                      "−9 × −9 também dá 81, então tanto faz."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 12,
+                  "registro": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 72,
+                          "fala": "144 ÷ 2 = 72 é a metade, não o lado. 72 × 72 = 5.184."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 144. Conte a fila de cima.",
+                  "negativa": "−12 × −12 também dá 144, mas a raiz principal não é negativa. E um lado não mede −12.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "81 ÷ 2 = 40,5 é a metade, não o lado: 40,5 × 40,5 passa de 1.600.",
+                      "É a mesma matemática da aula: 9 × 9 = 81. Cada lado tem 9 m.",
+                      "Faz sentido na vida, mas não responde: com a área dada, a conta acha o lado."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 12 × 12 = 144, e 12 não é negativo: √144 = 12.",
+                      "Regra inventada: 121 também termina em 1, e a raiz dele é 11.",
+                      "Dá 81, mas um lado não mede −9 m: a raiz principal é a não negativa."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "12"
-            },
-            {
-              "id": "c",
-              "label": "72"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a raiz é o lado do quadrado. Confira lado × lado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 196 quadradinhos. Monte o quadrado e leia o lado.",
+                "hints": ["Cresça o quadrado até 196 e conte o lado."],
+                "config": {
+                  "mechanic": "aula_arq_raiz",
+                  "momento": 2,
+                  "area": 196,
+                  "plano": ["Montar 196", "Ler o lado"],
+                  "tema": "#7a4b14",
+                  "previsao": {
+                    "pergunta": "De 144 para 196 quadradinhos. O lado ganha quantas fileiras?",
+                    "opcoes": ["1", "2", "52"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma tela mede 48 cm por 36 cm. A diagonal é √(48² + 36²) = √3600. Quantos centímetros tem a diagonal?",
+                    "metodos": [
+                      "Achar o número que vezes ele mesmo dá 3600",
+                      "Tirar a raiz de cada parte: 48 + 36 = 84",
+                      "Confiar no tamanho escrito na caixa"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 60 cm?",
+                    "razoes": [
+                      "A raiz de uma soma é a soma das raízes.",
+                      "3600 fica entre 50 × 50 e 70 × 70, e 60 é o meio.",
+                      "60 × 60 = 3600 exato, e uma medida não é negativa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_raiz",
+                  "lado": 14,
+                  "registro": [
+                    {
+                      "certo": 14,
+                      "erros": [
+                        {
+                          "valor": 98,
+                          "fala": "196 ÷ 2 = 98 é a metade, não o lado. 98 × 98 = 9.604."
+                        }
+                      ],
+                      "outro": "O lado é quantos quadradinhos tem uma fila. Conte a de cima."
+                    }
+                  ],
+                  "ladoErrado": "Com lado {n} seriam {n} × {n} = {q}, não 196. Conte a fila de cima.",
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "fila"
+                    }
+                  ],
+                  "explanation": "√196 = 14: 14 × 14 = 196, exato.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 60 × 60 = 3600. A diagonal tem 60 cm.",
+                      "A raiz não se distribui na soma: 84 × 84 = 7056, e não 3600.",
+                      "Faz sentido na vida, mas não responde: a conta dá a medida exata."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Regra inventada: √(9 + 16) = √25 = 5, e não 3 + 4 = 7.",
+                      "Estar no meio não prova: 65 também está entre eles, e 65 × 65 = 4225.",
+                      "√196 = 14: 14 × 14 = 196, exato."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "12² = 144 e a raiz principal é não negativa."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual expressão é equivalente a 2³ × 2⁴?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>2¹²</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>4⁷</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>2⁷</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Escreva os fatores iguais que aparecem em cada produto.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual expressão é equivalente a 2³ × 2⁴?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "2¹²"
-            },
-            {
-              "id": "b",
-              "label": "4⁷"
-            },
-            {
-              "id": "c",
-              "label": "2⁷"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "São três fatores 2 e depois mais quatro. Juntos são sete fatores."
+          ]
         }
       }
     }
@@ -111,17 +211,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

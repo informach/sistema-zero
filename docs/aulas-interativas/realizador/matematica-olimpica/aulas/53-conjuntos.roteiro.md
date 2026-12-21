@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.
 
-13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?
+### Agora outro caso
 
-**Apoio.** Marque em ambas as listas as mesmas três pessoas.
-
-**Resposta e devolutiva.** 21. 13 + 11 contou três pessoas duas vezes. Subtraia 3.
-
-### Aplique em outro caso
-
-Doze pessoas fazem uma atividade. Sete fazem A e oito fazem B. Todas fazem ao menos uma. Quantas fazem ambas?
-
-**Apoio.** Use o total real para achar quanto foi contado em dobro.
-
-**Resposta e devolutiva.** 3. 7 + 8 = 15 contagens para 12 pessoas. A diferença é 3.
+Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?

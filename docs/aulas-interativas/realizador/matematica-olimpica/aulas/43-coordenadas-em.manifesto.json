@@ -29,68 +29,224 @@
       "plannedVideo": "Título: Coordenadas para resolver\n\nFala integral e direção visual no roteiro 43-coordenadas-em.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual a inclinação da reta que passa por (1,2) e (4,8)?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>1/2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Compare quanto y mudou por unidade de variação de x.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual a inclinação da reta que passa por (1,2) e (4,8)?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "2"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
+                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 4,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "A em (0, 0) e B em (12, 16). A reta AB fica mais perto de 20 ou de 28?",
+                    "opcoes": ["De 20", "De 28"]
+                  },
+                  "situacao": {
+                    "contexto": "No mapa do bairro, em quadras, a farmácia está em (3, 1) e o mercado em (9, 9). Qual é a distância em linha reta entre eles?",
+                    "metodos": [
+                      "Usar só o mercado: √(9 × 9 + 9 × 9)",
+                      "Pôr a farmácia na origem: lados 6 e 8",
+                      "Andar e contar as quadras"
+                    ],
+                    "pergunta": "Por que dá para confiar nas 10 quadras?",
+                    "razoes": [
+                      "Mudar a origem não muda distâncias: só as diferenças 6 e 8 contam.",
+                      "A distância é a soma das diferenças: 6 + 8.",
+                      "O mercado tem coordenadas maiores, então está longe."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 400,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
+                        },
+                        {
+                          "valor": 144,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 256,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados: 144 e 256."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "Pela malha são 28. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "400 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 28,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 28,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Isso mede de (0, 0) até o mercado. A farmácia não está na origem: use as diferenças 6 e 8.",
+                      "É a mesma matemática da aula: com a farmácia em (0, 0), o mercado vira (6, 8). Dá 10 quadras.",
+                      "Faz sentido na vida, mas não responde: pelas ruas, o caminho não é a linha reta."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
+                      "6 + 8 = 14 é o caminho em L. A reta é menor: 10 × 10 = 100 = 36 + 64.",
+                      "Maior não diz quanto: de (8, 9) até (9, 9), coordenadas grandes, a distância é 1."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "1/2"
-            },
-            {
-              "id": "c",
-              "label": "6"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: da origem até (2, 3, 6), √(4 + 9 + 36) = √49 = 7.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
+                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 8,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#1f6f5c",
+                  "previsao": {
+                    "pergunta": "Agora B = (24, 32): o dobro de cada coordenada. É preciso refazer tudo do zero?",
+                    "opcoes": ["É preciso", "Não: AB dobra"]
+                  },
+                  "situacao": {
+                    "contexto": "Num galpão, a câmera fica no canto (0, 0). Uma prateleira está em (24, 32) e outra em (32, 24), em metros. Qual fica mais longe?",
+                    "metodos": [
+                      "Calcular as duas distâncias por Pitágoras",
+                      "A de (32, 24): está mais à direita",
+                      "Ver qual parece longe na imagem"
+                    ],
+                    "pergunta": "O que garante que ficam à mesma distância?",
+                    "razoes": [
+                      "As duas estão no mesmo lado do galpão.",
+                      "Nas duas, os catetos são 24 e 32, só em outra ordem: a soma dá 1600.",
+                      "Todo ponto com x + y = 56 fica a 40 m."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "Pela malha são 56. AB é a reta."
+                        },
+                        {
+                          "valor": 1600,
+                          "fala": "1600 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 56,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 576 + 1024 = 1600 nas duas. Ficam a 40 m, empatadas.",
+                      "A direita não decide: 32 × 32 + 24 × 24 = 1600, igual a 24 × 24 + 32 × 32.",
+                      "Faz sentido na vida, mas não responde: a imagem engana, a conta dá a distância."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Mesmo lado não basta: (10, 10) também está ali e fica a só uns 14 m.",
+                      "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                      "Não: (56, 0) tem x + y = 56 e fica a 56 m da câmera."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A razão é (8 − 2)/(4 − 1) = 2."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual ponto pertence à reta y = 2x + 1?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>(3, 6)</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>(3, 7)</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>(2, 6)</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Teste o par substituindo a coordenada x na regra.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual ponto pertence à reta y = 2x + 1?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "(3, 6)"
-            },
-            {
-              "id": "b",
-              "label": "(3, 7)"
-            },
-            {
-              "id": "c",
-              "label": "(2, 6)"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Para x = 3, a saída é 2 × 3 + 1 = 7."
+          ]
         }
       }
     },
@@ -187,15 +343,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +369,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

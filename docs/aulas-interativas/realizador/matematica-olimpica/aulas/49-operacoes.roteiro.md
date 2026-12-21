@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.
 
-Há 31 itens e cada caixa guarda até 5. Quantas caixas são necessárias?
+### Agora outro caso
 
-**Apoio.** Confira se as caixas completas deixam itens de fora.
-
-**Resposta e devolutiva.** 7. Seis caixas guardam 30. O item restante exige a sétima.
-
-### Aplique em outro caso
-
-Uma equipe tem 47 peças para dividir igualmente entre 6 postos. Quantas ficam sem distribuir?
-
-**Apoio.** Use o produto de 6 mais próximo sem ultrapassar o total.
-
-**Resposta e devolutiva.** 5. 6 × 7 = 42. Das 47 peças, sobram 5.
+Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.

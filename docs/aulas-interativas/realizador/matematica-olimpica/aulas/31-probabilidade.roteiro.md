@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.
 
-Uma sacola tem 3 fichas azuis e 2 brancas. Retiram-se duas sem reposição. Qual chance de duas azuis?
+### Agora outro caso
 
-**Apoio.** Escreva o total e o número de azuis antes de cada retirada.
-
-**Resposta e devolutiva.** 3/10. Multiplique 3/5 por 2/4. A segunda retirada usa a sacola reduzida.
-
-### Aplique em outro caso
-
-Agora a primeira ficha volta à sacola antes da segunda retirada. Qual chance de duas azuis?
-
-**Apoio.** Compare o conteúdo da segunda retirada com o conteúdo inicial.
-
-**Resposta e devolutiva.** 9/25. Com reposição, as duas chances são 3/5. O produto é 9/25.
+Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna.

@@ -29,68 +29,203 @@
       "plannedVideo": "Título: Montar e ver\n\nFala integral e direção visual no roteiro 03-formas-e-posicoes.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma placa quadrada foi girada 45 graus. O que ocorre com seus quatro ângulos internos?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Passam a 45 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dois ficam agudos</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Continuam retos</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Imagine a placa inteira rodando sem se deformar.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma placa quadrada foi girada 45 graus. O que ocorre com seus quatro ângulos internos?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Passam a 45 graus"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: três colunas de 2, 3 e 4, apoiadas na mesa. Somando as alturas: 9.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Três colunas de cubinhos, apoiadas na mesa. Quantos cubinhos há? Escolha uma vista.",
+                "hints": ["Toque em \"de frente\" e depois em cada coluna para contar."],
+                "config": {
+                  "mechanic": "aula_rea_vistas",
+                  "momento": 1,
+                  "alturas": [2, 3, 4],
+                  "parcelas": true,
+                  "plano": ["Ver de frente", "Contar as colunas", "Somar"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Olhando de cima, quantos quadrados você vai ver?",
+                    "opcoes": ["3", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "No depósito há 3 pilhas de caixas iguais, com 5, 7 e 6 caixas. Vistas de cima, aparecem só 3 tampas. Quantas caixas há?",
+                    "metodos": [
+                      "Contar as tampas que aparecem: 3",
+                      "Somar a altura de cada pilha",
+                      "Estimar pelo tamanho do depósito"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Porque de cima dá para ver tudo.",
+                      "Porque as pilhas estão em ordem de altura.",
+                      "Cada caixa está em uma pilha só: somar as pilhas conta todas, sem repetir."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_vistas",
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é o que se vê de cima: só os topos. Embaixo de cada topo há uma coluna."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é só a coluna mais alta. As outras também têm cubinhos."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Nem toda coluna tem 4: os tracejados não existem. Conte cada coluna como ela é."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "Multiplicar as alturas não conta cubinhos: cada cubinho está numa coluna só."
+                        }
+                      ],
+                      "outro": "Confira o registro: a soma das três alturas."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 3,
+                      "marca": "cima"
+                    },
+                    {
+                      "valor": 4,
+                      "marca": "alta"
+                    },
+                    {
+                      "valor": 12,
+                      "marca": "cheias"
+                    }
+                  ],
+                  "explanation": "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "3 são só os topos. Embaixo de cada tampa há uma pilha inteira.",
+                      "É a mesma matemática da aula: 5 + 7 + 6 = 18 caixas, cada pilha com sua altura.",
+                      "Faz sentido na vida, mas não responde: a pergunta pede o número exato de caixas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "De cima só aparecem 3 tampas: as caixas de baixo ficam escondidas.",
+                      "A ordem não muda nada: em qualquer ordem, 5 + 7 + 6 = 18.",
+                      "Isso! 2 + 3 + 4 = 9 cubinhos: cada coluna conta com a sua altura."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Dois ficam agudos"
-            },
-            {
-              "id": "c",
-              "label": "Continuam retos"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora colunas de 4, 5 e 6. Quantos cubinhos há ao todo? Use as vistas e o teclado.",
+                "hints": [
+                  "Uma vista sozinha pode esconder cubinhos. Qual vista mostra as alturas?"
+                ],
+                "config": {
+                  "mechanic": "aula_rea_vistas",
+                  "momento": 2,
+                  "alturas": [4, 5, 6],
+                  "parcelas": false,
+                  "plano": ["Ver de frente", "Somar as colunas"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Cada coluna ganhou 2 cubinhos. O total aumenta quanto?",
+                    "opcoes": ["2", "6", "9"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma estante tem 4 prateleiras. De frente, aparecem 6 livros em cada uma, mas atrás de cada livro há outro. Quantos livros há?",
+                    "metodos": [
+                      "Contar a fileira da frente e somar a de trás",
+                      "Contar só o que aparece: 24",
+                      "Tirar uma foto da estante e contar"
+                    ],
+                    "pergunta": "O que garante os 48 livros?",
+                    "razoes": [
+                      "Porque estante cheia tem uns 50 livros.",
+                      "Cada livro da frente tem um escondido atrás: são 2 fileiras de 24.",
+                      "Porque 24 é par, e dá para dobrar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_vistas",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 é o que se vê de cima: só os topos. Embaixo de cada topo há uma coluna."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é só a coluna mais alta. As outras também têm cubinhos."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "Nem toda coluna tem 6: os tracejados não existem. Conte cada coluna como ela é."
+                        }
+                      ],
+                      "outro": "Olhe de frente e some a altura de cada coluna."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "valor": 3,
+                      "marca": "cima"
+                    },
+                    {
+                      "valor": 6,
+                      "marca": "alta"
+                    },
+                    {
+                      "valor": 18,
+                      "marca": "cheias"
+                    }
+                  ],
+                  "explanation": "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 4 × 6 = 24 na frente, mais 24 atrás. São 48 livros.",
+                      "24 é só a fileira da frente. Atrás de cada livro há outro, escondido.",
+                      "Faz sentido na vida, mas não responde: a foto de frente mostra só a primeira fileira."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Estimativa não prova: com 5 livros por prateleira, seriam 40.",
+                      "4 + 5 + 6 = 15 cubinhos, contando os que a vista esconde.",
+                      "Ser par não tem a ver: o que dobra a conta é a fileira escondida atrás."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "O giro altera a posição da placa, mas preserva medidas de ângulos."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Três colunas completas de uma pilha têm alturas 2, 5 e 3 cubos. Quantos cubos há?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>15</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Veja a pilha como três grupos, cada qual contado uma vez.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Três colunas completas de uma pilha têm alturas 2, 5 e 3 cubos. Quantos cubos há?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "10"
-            },
-            {
-              "id": "b",
-              "label": "8"
-            },
-            {
-              "id": "c",
-              "label": "15"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "As quantidades das colunas se somam: 2 + 5 + 3 = 10."
+          ]
         }
       }
     },
@@ -187,15 +322,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar reconhecer formas em qualquer posição, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +348,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

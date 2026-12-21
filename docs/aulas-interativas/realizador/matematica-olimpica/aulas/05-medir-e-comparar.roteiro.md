@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Fio A: 2 m. Fio B: 235 cm. Qual é a diferença, em cm? Siga o plano: comece trocando os metros.
 
-Uma bancada mede 2 m e uma chapa mede 185 cm. Qual é a diferença?
+### Agora outro caso
 
-**Apoio.** Use uma régua mental marcada em centímetros para comparar os comprimentos.
-
-**Resposta e devolutiva.** 15 cm. 2 m são 200 cm. A diferença é 200 − 185 = 15 cm.
-
-### Aplique em outro caso
-
-Uma fita de 1,2 m será cortada em 3 partes iguais. Quanto mede cada parte em centímetros?
-
-**Apoio.** Converta o comprimento inteiro antes de repartir.
-
-**Resposta e devolutiva.** 40 cm. 120 cm divididos em três partes dão 40 cm cada.
+Agora 4 m e 435 cm. Troque os metros, alinhe os começos e diga a diferença em cm.

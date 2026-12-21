@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Juntos são 11; o maior tem o pedaço 1 a mais. Tire o pedaço: arraste, toque nele ou no botão.
 
-Uma conta registra −3, depois +8 e depois −4. Qual é o saldo final dessas operações?
+### Agora outro caso
 
-**Apoio.** Veja o saldo como deslocamentos numa reta de números.
-
-**Resposta e devolutiva.** 1. −3 + 8 = 5, e 5 − 4 = 1.
-
-### Aplique em outro caso
-
-De 1 litro, usa-se 1/2 e depois mais 1/4 de litro. Quanto sobra?
-
-**Apoio.** Escreva as parcelas na mesma unidade, em quartos de litro.
-
-**Resposta e devolutiva.** 1/4 L. Saem 2/4 e 1/4 de um total de 4/4. Resta 1/4.
+Agora somam 14 e a diferença é 4. Tire o pedaço e descubra o maior.

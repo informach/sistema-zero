@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A está em (0, 0). Leve o ponto até B = (18, 24). Cada quadrado vale 6.
 
-Qual é o ponto médio entre (2, 4) e (8, 10)?
+### Agora outro caso
 
-**Apoio.** Separe as coordenadas horizontais das verticais.
-
-**Resposta e devolutiva.** (5, 7). As médias das coordenadas são 5 e 7.
-
-### Aplique em outro caso
-
-De (1, 2), ande 4 unidades para a direita e 3 para baixo. Onde chega?
-
-**Apoio.** A direção horizontal muda x. A vertical muda y.
-
-**Resposta e devolutiva.** (5, −1). Some 4 a x e subtraia 3 de y.
+Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.

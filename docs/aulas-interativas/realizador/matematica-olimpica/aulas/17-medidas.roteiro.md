@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Um retângulo de 6 cm por 4 cm. Quanto mede o contorno? Complete o registro.
 
-Qual o perímetro de um retângulo 6 por 4?
+### Agora outro caso
 
-**Apoio.** Some os quatro lados do contorno, agrupando lados iguais.
-
-**Resposta e devolutiva.** 20. O contorno tem dois lados de 6 e dois de 4, total 20.
-
-### Aplique em outro caso
-
-Um retângulo 8 por 3 e outro 6 por 4 têm a mesma área. Qual tem menor perímetro?
-
-**Apoio.** Compare os contornos pelas somas dos lados vizinhos dobradas.
-
-**Resposta e devolutiva.** O de 6 por 4. Os perímetros são 22 e 20. Áreas iguais podem ter perímetros diferentes.
+Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.

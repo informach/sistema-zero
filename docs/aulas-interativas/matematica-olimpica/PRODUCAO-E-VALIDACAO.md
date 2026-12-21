@@ -57,6 +57,8 @@ O `faca-voce-arquiteto.ts` faz o mesmo nas 38 aulas do Arquiteto (catálogo `AUL
 
 O `faca-voce-visionario.ts` faz o mesmo nas 42 aulas do Visionário (catálogo `AULAS_VISIONARIO`): a seção entra antes do vídeo 7 nas aulas 1 a 23 e depois do vídeo 2 nas aulas 24 a 42, no lugar da pergunta de múltipla escolha ("541.0"); as aulas 3, 10, 21, 22 e 23, que não tinham pergunta, ganham a seção também. Cada momento pede uma previsão antes de fazer e termina testando a fronteira: o Zappy afirma algo que parece valer sempre, a pessoa toca o caso que testa a afirmação de verdade e escolhe entre três cartões a condição que a deixa verdadeira. Com `--check`, só confere.
 
+O `faca-voce-realizador.ts` gera o jogo e o roteiro das 68 aulas do Realizador a partir do catálogo `AULAS_REALIZADOR`. O jogo substitui os dois painéis HTML da edição anterior. A seção entra antes do vídeo 7 nas aulas 1 a 47 e depois do vídeo 2 nas aulas 48 a 68. Cada momento começa com uma previsão sem nota e termina com uma situação do cotidiano em que o participante escolhe uma estratégia e justifica sua decisão. O gerador preserva as chaves dos vídeos e registra a retirada dos dois painéis e das perguntas antigas, quando existiam. Para conferir sem editar, execute `bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-realizador.ts --check`.
+
 As capas ilustradas já estão no pacote; a reprodução não gera novas imagens nem substitui personagens automaticamente. O estágio `diagramar.py` organiza o conteúdo, e o estágio `gerar-caderno.ts` aplica as peças visuais oficiais. A renderização mede e pagina no navegador antes de salvar o PDF. O Word usa essa paginação e é conferido novamente no Word.
 
 Para as prévias locais:

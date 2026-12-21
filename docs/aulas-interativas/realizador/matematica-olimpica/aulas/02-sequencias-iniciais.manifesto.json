@@ -29,68 +29,185 @@
       "plannedVideo": "Título: Achar o que falta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um painel repete azul, branco, verde. Qual é a cor na posição 14?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Verde</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Branco</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Azul</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Agrupe a fila em trios e olhe a posição das sobras.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um painel repete azul, branco, verde. Qual é a cor na posição 14?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Verde"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 23,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "opcoes": ["Começo", "Meio", "Fim"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de trabalho repete manhã, tarde, noite, um turno por dia. O dia 1 é manhã. Qual turno cai no dia 23?",
+                    "metodos": [
+                      "Dividir 23 por 3 e olhar a sobra",
+                      "Perguntar a quem já fez essa escala",
+                      "Olhar o último algarismo: 3 é noite"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "A escala recomeça a cada 3 dias: os blocos inteiros não mudam o turno.",
+                      "Porque 23 é um número ímpar.",
+                      "Porque dividir sempre resolve escala."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                        }
+                      ],
+                      "outro": "De 21 até 23 faltam quantas?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra 2: é o 2º do bloco.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 23 = 7 blocos de 3 + 2. Sobra 2: tarde.",
+                      "Faz sentido na vida, mas não responde: a escala tem regra, e a conta confere o dia.",
+                      "O algarismo final engana: o dia 13 também termina em 3 e cai de manhã."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Ser ímpar não decide: o dia 21 também é ímpar e cai à noite.",
+                      "Dividir por 7 daria outra sobra. Só serve dividir pelo tamanho do bloco: 3."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Branco"
-            },
-            {
-              "id": "c",
-              "label": "Azul"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "situacao": {
+                    "contexto": "Na academia, a ficha repete perna, braço, costas, um treino por dia. O dia 1 é perna. Qual treino cai no dia 30?",
+                    "metodos": [
+                      "Fazer o treino que der vontade no dia",
+                      "Sobra 0: volta ao começo, perna",
+                      "Dividir 30 por 3 e olhar a sobra"
+                    ],
+                    "pergunta": "O que garante que o dia 30 é costas?",
+                    "razoes": [
+                      "Porque 30 é múltiplo de 10.",
+                      "Sem sobra, o dia 30 fecha um bloco: é o último dele, costas.",
+                      "Porque o mês tem 30 dias."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a ficha tem ordem, e a conta diz o treino.",
+                      "Sobra 0 não é o 1º: o dia 30 fecha o 10º bloco. Perna volta no dia 31.",
+                      "É a mesma matemática da aula: 30 = 10 blocos de 3, sem sobra. Fecha o bloco: costas."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não decide: o dia 20 também é múltiplo de 10 e cai em braço.",
+                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                      "O tamanho do mês não entra: num mês de 31 dias, o dia 30 também é costas."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Quatro trios ocupam 12 lugares. A posição 14 é a segunda do próximo trio."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A sequência começa 5, 8, 11 e cresce sempre 3. Qual é o sexto termo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>18</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>23</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>20</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Conte os avanços a partir do primeiro termo.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "A sequência começa 5, 8, 11 e cresce sempre 3. Qual é o sexto termo?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "18"
-            },
-            {
-              "id": "b",
-              "label": "23"
-            },
-            {
-              "id": "c",
-              "label": "20"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Do primeiro ao sexto há cinco avanços: 5 + 5 × 3 = 20."
+          ]
         }
       }
     },
@@ -187,15 +304,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -212,5 +329,6 @@
         "blockIds": ["video-2-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
 }

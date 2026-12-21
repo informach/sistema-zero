@@ -38,6 +38,7 @@ export const acertouN1 = (
     porque?: number | null
     revisaoLinha?: number | null
     fronteiraCaso?: number | null
+    situacaoMetodo?: number | null
   }>,
   passou: boolean,
 ) =>
@@ -47,7 +48,9 @@ export const acertouN1 = (
   marks.has('revisao') ||
   play.revisaoLinha != null ||
   marks.has('fronteira') ||
-  play.fronteiraCaso != null
+  play.fronteiraCaso != null ||
+  marks.has('situacao') ||
+  play.situacaoMetodo != null
 
 /** O número da lacuna `i` está na jogada e o servidor não o marcou errado. */
 export const confirmadaN1 = (

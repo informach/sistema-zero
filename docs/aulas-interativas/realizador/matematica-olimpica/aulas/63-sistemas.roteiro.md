@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª.
 
-Dois ingressos inteiros e um reduzido custam R$ 28. Um inteiro e um reduzido custam R$ 17. Quanto custa o inteiro?
+### Agora outro caso
 
-**Apoio.** Coloque as compras lado a lado e procure o item que foi acrescentado.
-
-**Resposta e devolutiva.** R$ 11. A diferença de R$ 11 corresponde a um ingresso inteiro.
-
-### Aplique em outro caso
-
-Duas caixas pequenas e uma grande custam R$ 35. Uma pequena e uma grande custam R$ 27. Quanto custa a grande?
-
-**Apoio.** Use a diferença para achar a pequena e volte a uma compra original.
-
-**Resposta e devolutiva.** R$ 19. A pequena vale R$ 8. Assim, a grande vale R$ 27 − R$ 8 = R$ 19.
+Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços.

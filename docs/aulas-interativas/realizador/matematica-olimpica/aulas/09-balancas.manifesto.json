@@ -29,68 +29,171 @@
       "plannedVideo": "Título: Balanças com números\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma igualdade diz 2x + 3 = 11. Qual operação deixa apenas 2x no lado esquerdo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Subtrair 3 só à esquerda</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Dividir só o 11 por 2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Subtrair 3 nos dois lados</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Imagine os pratos de uma balança recebendo a mesma mudança.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma igualdade diz 2x + 3 = 11. Qual operação deixa apenas 2x no lado esquerdo?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Subtrair 3 só à esquerda"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: retire 2: sobram 10; divida por duas peças: 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas caixas iguais e 2 kg equilibram 12 kg. Siga o plano: tire o mesmo dos dois lados.",
+                "hints": ["Tire um peso de um lado e um do outro, até sobrar só as caixas."],
+                "config": {
+                  "mechanic": "aula_rea_balanca",
+                  "momento": 1,
+                  "caixas": 2,
+                  "junto": 2,
+                  "direita": 12,
+                  "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Se você tirar 2 kg só do prato da esquerda, a balança continua igual?",
+                    "opcoes": ["Continua igual", "Inclina"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas diárias iguais de estacionamento mais R$ 6 de taxa deram R$ 30. Quanto custou cada diária?",
+                    "metodos": [
+                      "Dividir tudo por 2: 30 ÷ 2",
+                      "Tirar a taxa e repartir: (30 − 6) ÷ 2",
+                      "Usar o preço da última vez"
+                    ],
+                    "pergunta": "Por que dá para confiar nos R$ 12?",
+                    "razoes": [
+                      "R$ 12 é um preço comum de estacionamento.",
+                      "Tirar R$ 6 de um lado só não muda a conta.",
+                      "Conferindo: 12 + 12 + 6 = 30, o mesmo total da nota."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_balanca",
+                  "valor": 5,
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "Tiramos 2 kg: o total diminui, não aumenta."
+                        }
+                      ],
+                      "outro": "Conte os pesos que ficaram no prato da direita."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 kg é o peso das duas caixas juntas."
+                        }
+                      ],
+                      "outro": "Reparta os 10 kg em 2 montes iguais."
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 2 kg dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa pesa 5 kg.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "30 ÷ 2 = 15 reparte a taxa junto. Primeiro tire os R$ 6 do total, depois reparta.",
+                      "É a mesma matemática da aula: tirar 6 dos dois lados deixa 24; 24 ÷ 2 = R$ 12.",
+                      "Faz sentido na vida, mas não responde: o preço muda, e a conta diz quanto foi desta vez."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser comum não prova nada: o que prova é recolocar o valor na conta da nota.",
+                      "Muda: 2 diárias + 6 = 30; tirando 6 só de um lado, fica 2 diárias contra 30.",
+                      "Isso! Tirando 2 kg dos dois lados, sobram 10. 10 ÷ 2 = 5: cada caixa pesa 5 kg."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Dividir só o 11 por 2"
-            },
-            {
-              "id": "c",
-              "label": "Subtrair 3 nos dois lados"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: mostre o que os dois lados representam e preserve a igualdade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 2 caixas e 4 kg contra 12 kg. Tire dos dois lados e digite quanto pesa cada caixa.",
+                "hints": ["Tire os 4 pesos dos dois lados. Depois reparta o que ficou em 2."],
+                "config": {
+                  "mechanic": "aula_rea_balanca",
+                  "momento": 2,
+                  "caixas": 2,
+                  "junto": 4,
+                  "direita": 12,
+                  "plano": ["Tirar dos dois lados", "Repartir", "Conferir"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Agora são 4 kg junto às caixas, e não 2. Cada caixa vai pesar…",
+                    "opcoes": ["Mais que 5 kg", "Menos que 5 kg", "Os mesmos 5 kg"]
+                  },
+                  "situacao": {
+                    "contexto": "Na feira, 3 sacos iguais de feijão e um peso de 2 kg equilibram 11 kg na balança. Quanto pesa cada saco?",
+                    "metodos": [
+                      "Levantar um saco e estimar",
+                      "Repartir 11 por 3, sem tirar os 2 kg",
+                      "Tirar 2 kg dos dois pratos e repartir em 3"
+                    ],
+                    "pergunta": "O que garante que cada saco pesa 3 kg?",
+                    "razoes": [
+                      "Tirar 2 kg dos dois pratos mantém o equilíbrio: 3 sacos valem 9 kg.",
+                      "Cada saco pesa o mesmo que o peso de 2 kg.",
+                      "Os sacos ocupam mais espaço, então pesam mais."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_balanca",
+                  "valor": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 kg é o peso das duas caixas juntas."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 só tira 2 kg da conta. São 4 kg junto às caixas: tire os 4 dos dois lados."
+                        }
+                      ],
+                      "outro": "Confira: tire o mesmo dos dois lados e reparta."
+                    }
+                  ],
+                  "explanation": "Isso! Tirando 4 kg dos dois lados, 2 caixas pesam 8. Cada caixa pesa 4 kg.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na feira, mas não responde: estimar na mão não dá o peso exato.",
+                      "11 ÷ 3 nem dá exato: o peso de 2 kg está junto. Tire os 2 kg dos dois lados primeiro.",
+                      "É a mesma matemática da aula: 11 − 2 = 9; 9 ÷ 3 = 3 kg cada saco."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Tirando 4 kg dos dois lados, 2 caixas pesam 8. Cada caixa pesa 4 kg.",
+                      "Se cada saco tivesse 2 kg, 3 sacos + 2 kg dariam 8 kg, não 11. Os pesos são diferentes.",
+                      "Mais volume não quer dizer mais massa: quem decide é a balança em equilíbrio e a conta."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A igualdade se conserva quando se subtrai a mesma quantidade dos dois membros."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se 3x = 18, qual valor preserva a igualdade quando você volta ao original?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>54</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe o total em três partes iguais e substitua x para conferir.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se 3x = 18, qual valor preserva a igualdade quando você volta ao original?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "6"
-            },
-            {
-              "id": "b",
-              "label": "15"
-            },
-            {
-              "id": "c",
-              "label": "54"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Cada parte vale 6 e 3 × 6 reconstrói 18."
+          ]
         }
       }
     },
@@ -187,15 +290,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +316,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

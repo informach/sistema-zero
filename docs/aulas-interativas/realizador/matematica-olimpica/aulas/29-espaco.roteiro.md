@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Monte o prisma de base 30 e altura 2, uma camada por vez.
 
-Um prisma reto tem base de área 15 e altura 4. Qual é o volume?
+### Agora outro caso
 
-**Apoio.** Imagine quatro camadas com a mesma área da base.
-
-**Resposta e devolutiva.** 60. Volume do prisma = 15 × 4 = 60.
-
-### Aplique em outro caso
-
-Uma pirâmide tem a mesma base e altura desse prisma de volume 60. Qual é seu volume?
-
-**Apoio.** Compare sólidos com as mesmas medidas de base e altura.
-
-**Resposta e devolutiva.** 20. A pirâmide ocupa um terço do volume do prisma correspondente.
+Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.
