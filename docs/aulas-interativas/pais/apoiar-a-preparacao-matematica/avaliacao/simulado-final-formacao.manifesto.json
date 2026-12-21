@@ -299,6 +299,16 @@
           }
         ]
       }
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Como acompanhar a preparação matemática",
+        "bodyText": "Conheceu estratégias para apoiar a resolução de problemas, analisar tentativas e planejar a próxima etapa de estudo em família."
+      }
     }
   ],
   "sections": [
@@ -314,6 +324,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["simulado-final"]
+      }
+    },
+    {
+      "key": "certificacao",
+      "title": "Certificado",
+      "objective": "Confira seus dados e emita o certificado da formação.",
+      "intent": "closing",
+      "blockKeys": ["certificado"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["certificado"]
       }
     }
   ]

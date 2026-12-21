@@ -12,4 +12,4 @@ Curso em vídeo com apostila ilustrada opcional. Os roteiros são arquivos da eq
 
 Apresentação dos vídeos: Helena ou Júlio, a definir; gravação pendente. Nas atividades nativas, Zappy usa o controle Ouvir da plataforma. Os protótipos locais usam a voz do navegador. Os lotes editoriais de ElevenLabs não indicam MP3 já produzidos e escutados. Consulte o [estado da revisão e da integração](../../educacao-financeira/revisao/REVISAO-COMPLETA.md).
 
-A aula 20 inclui a emissão do certificado. Confira a prévia e os dados institucionais antes da publicação.
+O certificado fica depois da aprovação no simulado final, em uma seção própria. Confira a prévia e os dados institucionais antes da publicação.

@@ -33,4 +33,4 @@ Escolher e justificar intervenções adequadas ao objetivo, perfil e evidência 
 
 Os catálogos, as bibliotecas e as trilhas estão publicados em staging para homologação. A gravação dos vídeos e da voz definitiva continua pendente. Não houve ensaio com alunos. As experiências executáveis e os desafios nativos estão no pacote; a matriz distingue cada formato.
 
-A última aula inclui a emissão do certificado. Confirme a carga horária oficial e o ministrante antes de publicar. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.
+O certificado fica depois da aprovação no simulado final, em uma seção própria. Confirme a carga horária oficial e o ministrante antes de publicar. A duração de fala pode ser estimada pelo texto, mas precisa de ensaio na voz selecionada.
