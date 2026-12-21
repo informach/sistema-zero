@@ -1,0 +1,42 @@
+<style>
+body{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}
+</style>
+<main><h3></h3><b></b><div></div><output aria-live="polite"></output></main>
+<script>
+(()=>{
+ const data=__DATA__,main=document.querySelector("main"),area=main.querySelector("output")
+ main.querySelector("h3").textContent=data.prompt
+ main.querySelector("b").textContent=data.scene
+ let history=[]
+ function draw(){
+  area.replaceChildren()
+  main.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(history[0]===i)))
+  history.forEach((id,i)=>{
+   const card=document.createElement("article")
+   const [choice,result,why]=data.items[id]
+   for(const [tag,copy] of [["small",i?"Antes · "+choice:"Agora · "+choice],["strong",result],["p",why]]){
+    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}
+   }
+   area.append(card)
+  })
+ }
+ data.items.forEach(([choice],i)=>{
+  const b=document.createElement("button")
+  b.textContent=choice;b.type="button"
+  b.onclick=()=>{
+   history=[i,...history.filter(n=>n!==i)].slice(0,2)
+   draw()
+   window.learning.save({history:history.map(String)})
+   if(history.length===2)window.learning.participated()
+  }
+  main.querySelector("div").append(b)
+ })
+ addEventListener("learning:restore",e=>{
+  const ids=e.detail?.history
+  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i==="string"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]
+  draw()
+ })
+ draw()
+ new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)
+})()
+</script>

@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 1,
+  "namespace": "informach.computacao",
+  "state": "portable-source-registration-separate",
+  "courses": [
+    {
+      "profile": "realizador-responsaveis",
+      "slug": "computacao-realizador-responsaveis",
+      "title": "Pensamento computacional em família",
+      "folder": "docs/aulas-interativas/pais/computacao/nativo",
+      "audience": "adult",
+      "learner": "parents",
+      "ageBand": null,
+      "lessons": [
+        "docs/aulas-interativas/pais/computacao/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-14.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-15.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-16.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-17.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-18.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-19.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-20.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/aula-21.manifesto.json",
+        "docs/aulas-interativas/pais/computacao/nativo/simulado-final-formacao.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-1",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a01-p01",
+          "title": "Uma cópia que você consegue abrir",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-1",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a01-p02",
+          "title": "Em família · Uma cópia para o caminho",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-2",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a02-p01",
+          "title": "Do pedido à confirmação",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-2",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a02-p02",
+          "title": "Em família · O combinado da vez",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-3",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a03-p01",
+          "title": "O saldo de vagas",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-3",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a03-p02",
+          "title": "Em família · Quando a caixa fica vazia",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-4",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a04-p01",
+          "title": "Uma lista confiável",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-4",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a04-p02",
+          "title": "Em família · Contar sem duplicar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-5",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a05-p01",
+          "title": "Escolher uma ferramenta",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-5",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a05-p02",
+          "title": "Em família · Escolher pelo que funciona",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-6",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a06-p01",
+          "title": "Onde a conexão faz falta",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-6",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a06-p02",
+          "title": "Em família · Onde o pedido parou?",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-7",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a07-p01",
+          "title": "Só os dados necessários",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-7",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a07-p02",
+          "title": "Em família · Um pedido de código",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-8",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a08-p01",
+          "title": "Previsões para a sala",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-8",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a08-p02",
+          "title": "Em família · O pico que ninguém viu",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-9",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a09-p01",
+          "title": "Conferir antes de divulgar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-9",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a09-p02",
+          "title": "Em família · Antes de repassar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-10",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a10-p01",
+          "title": "Automação com teste",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-10",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a10-p02",
+          "title": "Em família · Parar e investigar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-11",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a11-p01",
+          "title": "Um carrinho na oficina",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-11",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a11-p02",
+          "title": "Em família · Um caminho seguro",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-12",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a12-p01",
+          "title": "Organizar o trabalho em conjunto",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-12",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a12-p02",
+          "title": "Em família · Dividir a criação",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-13",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a13-p01",
+          "title": "Convivência e disponibilidade",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-13",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a13-p02",
+          "title": "Em família · Acolher no grupo",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-14",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a14-p01",
+          "title": "Um aviso que pode circular",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-14",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a14-p02",
+          "title": "Em família · De quem é o desenho?",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-15",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a15-p01",
+          "title": "Sua agenda de atendimento",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-15",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a15-p02",
+          "title": "Em família · Um plano para dois dias",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-16",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a16-p01",
+          "title": "O som que volta",
+          "topic": "Faísca · Educação Infantil e 1º ano"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-16",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a16-p02",
+          "title": "Em família · Brincar sem entregar a resposta",
+          "topic": "Faísca · Educação Infantil e 1º ano"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-17",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a17-p01",
+          "title": "Um mapa que serve à rota",
+          "topic": "Explorador · 2º e 3º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-17",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a17-p02",
+          "title": "Em família · Dar uma pista e sair de cena",
+          "topic": "Explorador · 2º e 3º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-18",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a18-p01",
+          "title": "Duas pistas para uma casa",
+          "topic": "Construtor · 4º e 5º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-18",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a18-p02",
+          "title": "Em família · Quando a tentativa trava",
+          "topic": "Construtor · 4º e 5º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-19",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a19-p01",
+          "title": "O zero que faz diferença",
+          "topic": "Inventor · 6º e 7º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-19",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a19-p02",
+          "title": "Em família · Combinados sobre dados",
+          "topic": "Inventor · 6º e 7º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-20",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a20-p01",
+          "title": "Até onde procurar?",
+          "topic": "Arquiteto · 8º e 9º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-20",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a20-p02",
+          "title": "Em família · Ajudar só quando combinado",
+          "topic": "Arquiteto · 8º e 9º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-21",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-responsaveis-a21-p01",
+          "title": "Uma regra em outro projeto",
+          "topic": "Visionário · Ensino Médio"
+        },
+        {
+          "lessonSlug": "computacao-realizador-responsaveis-aula-21",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-responsaveis-a21-p02",
+          "title": "Em família · Um projeto que pode continuar",
+          "topic": "Visionário · Ensino Médio"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    },
+    {
+      "profile": "realizador-educadores",
+      "slug": "computacao-realizador-educadores",
+      "title": "Ensinar pensamento computacional",
+      "folder": "docs/aulas-interativas/educadores/computacao/nativo",
+      "audience": "adult",
+      "learner": "child",
+      "ageBand": null,
+      "lessons": [
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-1.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-2.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-3.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-4.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-5.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-6.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-7.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-8.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-9.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-10.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-11.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-12.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-13.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-14.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-15.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-16.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-17.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-18.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-19.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-20.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/aula-21.manifesto.json",
+        "docs/aulas-interativas/educadores/computacao/nativo/simulado-final-formacao.manifesto.json"
+      ],
+      "videoParts": [
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-1",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a01-p01",
+          "title": "Uma cópia que você consegue abrir",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-1",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a01-p02",
+          "title": "Na sala de aula · Distinguir acesso e cópia",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-2",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a02-p01",
+          "title": "Do pedido à confirmação",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-2",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a02-p02",
+          "title": "Na sala de aula · Da regra ao algoritmo",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-3",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a03-p01",
+          "title": "O saldo de vagas",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-3",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a03-p02",
+          "title": "Na sala de aula · Testar os limites",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-4",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a04-p01",
+          "title": "Uma lista confiável",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-4",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a04-p02",
+          "title": "Na sala de aula · Registros que mudam de lugar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-5",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a05-p01",
+          "title": "Escolher uma ferramenta",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-5",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a05-p02",
+          "title": "Na sala de aula · Comparar métodos",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-6",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a06-p01",
+          "title": "Onde a conexão faz falta",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-6",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a06-p02",
+          "title": "Na sala de aula · Percorrer uma rede",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-7",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a07-p01",
+          "title": "Só os dados necessários",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-7",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a07-p02",
+          "title": "Na sala de aula · Dados sob medida",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-8",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a08-p01",
+          "title": "Previsões para a sala",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-8",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a08-p02",
+          "title": "Na sala de aula · Saldo ou pico?",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-9",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a09-p01",
+          "title": "Conferir antes de divulgar",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-9",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a09-p02",
+          "title": "Na sala de aula · Revisão humana e IA",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-10",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a10-p01",
+          "title": "Automação com teste",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-10",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a10-p02",
+          "title": "Na sala de aula · O alcance de um teste",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-11",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a11-p01",
+          "title": "Um carrinho na oficina",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-11",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a11-p02",
+          "title": "Na sala de aula · Robótica sem adivinhação",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-12",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a12-p01",
+          "title": "Organizar o trabalho em conjunto",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-12",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a12-p02",
+          "title": "Na sala de aula · Colaboração acessível",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-13",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a13-p01",
+          "title": "Convivência e disponibilidade",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-13",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a13-p02",
+          "title": "Na sala de aula · Convivência protegida",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-14",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a14-p01",
+          "title": "Um aviso que pode circular",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-14",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a14-p02",
+          "title": "Na sala de aula · Direitos e circulação",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-15",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a15-p01",
+          "title": "Sua agenda de atendimento",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-15",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a15-p02",
+          "title": "Na sala de aula · Defender um projeto",
+          "topic": "Oficina do Bairro"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-16",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a16-p01",
+          "title": "O som que volta",
+          "topic": "Faísca · Educação Infantil e 1º ano"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-16",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a16-p02",
+          "title": "Na sala de aula · Observar antes de intervir",
+          "topic": "Faísca · Educação Infantil e 1º ano"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-17",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a17-p01",
+          "title": "Um mapa que serve à rota",
+          "topic": "Explorador · 2º e 3º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-17",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a17-p02",
+          "title": "Na sala de aula · Planejar a partir da habilidade",
+          "topic": "Explorador · 2º e 3º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-18",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a18-p01",
+          "title": "Duas pistas para uma casa",
+          "topic": "Construtor · 4º e 5º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-18",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a18-p02",
+          "title": "Na sala de aula · Uma grade para todos",
+          "topic": "Construtor · 4º e 5º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-19",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a19-p01",
+          "title": "O zero que faz diferença",
+          "topic": "Inventor · 6º e 7º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-19",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a19-p02",
+          "title": "Na sala de aula · Investigar a qualidade dos dados",
+          "topic": "Inventor · 6º e 7º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-20",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a20-p01",
+          "title": "Até onde procurar?",
+          "topic": "Arquiteto · 8º e 9º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-20",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a20-p02",
+          "title": "Na sala de aula · Rastrear e depurar uma busca",
+          "topic": "Arquiteto · 8º e 9º anos"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-21",
+          "videoKey": "video-1",
+          "partKey": "computacao-realizador-educadores-a21-p01",
+          "title": "Uma regra em outro projeto",
+          "topic": "Visionário · Ensino Médio"
+        },
+        {
+          "lessonSlug": "computacao-realizador-educadores-aula-21",
+          "videoKey": "video-2",
+          "partKey": "computacao-realizador-educadores-a21-p02",
+          "title": "Na sala de aula · Avaliar um projeto reaproveitável",
+          "topic": "Visionário · Ensino Médio"
+        }
+      ],
+      "videoState": "planned-not-recorded"
+    }
+  ],
+  "libraries": [],
+  "tracks": []
+}

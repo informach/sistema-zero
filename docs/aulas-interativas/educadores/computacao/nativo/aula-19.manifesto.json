@@ -1,0 +1,149 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-19",
+  "title": "Investigar a qualidade dos dados",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O zero que faz diferença\n\nClassificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dados’\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a19-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Antes de testar, pense no que muda entre as duas escolhas da oficina."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Na sala de aula · Investigar a qualidade dos dados\n\nDistribua cartões fictícios. Uma equipe classifica, outra inventa um caso que poderia quebrar a regra e a primeira revisa.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a19-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Qual decisão você quer observar na turma?"
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "O zero que faz diferença",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Compare os registros depois da chegada.\",\"scene\":\"Código 007 · exemplares 2 · chegada de mais 1 exemplar\",\"items\":[[\"Código em texto\",\"Livro 007 · exemplares 3\",\"O código permanece completo enquanto a quantidade muda.\"],[\"Dois campos numéricos\",\"Livro 7 · exemplares 3\",\"A soma funciona, mas o código perde dois caracteres.\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Qual tipo atende a um campo “emprestado” com apenas sim ou não?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Quantidade decimal."
+            },
+            {
+              "id": "b",
+              "label": "Lógico."
+            },
+            {
+              "id": "c",
+              "label": "Identificador sequencial."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Um valor lógico representa uma de duas condições possíveis."
+        }
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Investigar a qualidade dos dados",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Na lista da feira, o código 003 virou 3. O grupo tratou todo campo com algarismos como quantidade.\",\"scene\":\"\",\"items\":[[\"Proibir números em qualquer campo.\",\"O cálculo dos totais fica comprometido.\",\"\"],[\"Comparar o que se perde ao converter cada campo.\",\"A turma preserva o código como texto e consegue somar apenas quantidades.\",\"\"],[\"Converter todos os campos em números.\",\"Outros identificadores também perdem sua forma.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Como avaliar a classificação sem recolher dados reais?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Ficha de cadastro real com um exemplo preenchido por participante."
+            },
+            {
+              "id": "b",
+              "label": "Tabela fictícia com tipos e operações."
+            },
+            {
+              "id": "c",
+              "label": "Cópia das colunas em ordem alfabética."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "A operação esperada justifica o tipo e torna desnecessário usar informações pessoais."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nDistribua cartões fictícios. Uma equipe classifica, outra inventa um caso que poderia quebrar a regra e a primeira revisa."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O zero que faz diferença",
+      "objective": "Classificar informações, agrupando-as em coleções (conjuntos) e associando cada coleção a um ‘tipo de dados’",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Investigar a qualidade dos dados",
+      "objective": "Distribua cartões fictícios. Uma equipe classifica, outra inventa um caso que poderia quebrar a regra e a primeira revisa.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distribua cartões fictícios. Uma equipe classifica, outra inventa um caso que poderia quebrar a regra e a primeira revisa.",
+      "intent": "application",
+      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce", "mediacao"]
+      }
+    }
+  ]
+}

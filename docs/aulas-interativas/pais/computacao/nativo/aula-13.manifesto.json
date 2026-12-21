@@ -1,0 +1,217 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-13",
+  "title": "Acolher no grupo",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Convivência e disponibilidade\n\nPraticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a13-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "A reunião tem moderação e canal reservado. Nada será publicado. A pessoa atingida não precisa se explicar diante do grupo."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Em família · Acolher no grupo\n\nCombinem quem procurar se algo assustar. Em risco imediato, procure proteção de um adulto e o serviço de emergência local.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-responsaveis-a13-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "O que a criança ainda pode descobrir por conta própria?"
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "É possível acolher em particular e pedir ajuda à moderação. Pense em quem precisa receber o relato e quais dados deve levar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Apoie a pessoa e encaminhe o caso sem ampliar a exposição.",
+                "hints": [
+                  "Pense em quem precisa ver a mensagem.",
+                  "Use o canal reservado e limite o registro."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "historia": "Durante uma reunião virtual, alguém publica uma mensagem discriminatória. Repassar a mensagem para outras pessoas pode ampliar a exposição. Uma resposta possível é oferecer apoio em particular e acionar a moderação pelo canal indicado, com o mínimo de informação necessária.",
+                  "titulo": "Quando a conversa sai do acordo",
+                  "quadro": "A reunião tem moderação e canal reservado. Nada será publicado. A pessoa atingida não precisa se explicar diante do grupo.",
+                  "grupos": [
+                    {
+                      "nome": "Apoio",
+                      "opcoes": ["Conversa reservada", "Cobrar explicação pública"]
+                    },
+                    {
+                      "nome": "Relato",
+                      "opcoes": ["Repassar a todos", "Usar a moderação"]
+                    },
+                    {
+                      "nome": "Dados",
+                      "opcoes": ["Apenas o necessário", "Lista de participantes"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "moderacao",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "O apoio não exige exposição pública.",
+                  "tente": "Encaminhe à moderação sem repassar a lista do grupo.",
+                  "explanation": "O caso foi encaminhado na simulação sem expor novamente a pessoa atingida."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Separe o que exige resposta imediata do que pode aguardar. Como o próximo turno encontrará as pendências?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preserve o descanso da equipe e a continuidade do atendimento.",
+                "hints": [
+                  "Separe lembretes comuns de urgências.",
+                  "Depois da pausa, quem assume precisa saber o que falta."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "historia": "O grupo encerra o atendimento às dezoito horas. Uma pessoa está de plantão para urgências. Os lembretes comuns podem aguardar o início do próximo turno. Uma anotação curta do que falta fazer ajuda quem retoma a tarefa depois da pausa.",
+                  "titulo": "Uma pausa sem perder o fio",
+                  "quadro": "Às 20 h chegam dois avisos comuns e uma urgência. O próximo turno inicia às 8 h. Há uma pessoa de plantão.",
+                  "grupos": [
+                    {
+                      "nome": "Comuns",
+                      "opcoes": ["Enviar na hora", "Resumo às 8 h"]
+                    },
+                    {
+                      "nome": "Urgência",
+                      "opcoes": ["Só plantão", "Equipe toda"]
+                    },
+                    {
+                      "nome": "Retomada",
+                      "opcoes": ["Registrar pendência", "Depender da memória"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pausa",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "Os avisos comuns podem aguardar o novo turno.",
+                  "tente": "Envie a urgência só ao plantão e deixe o próximo passo registrado.",
+                  "explanation": "O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Acolher no grupo",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma criança mostra uma mensagem humilhante e pede que você não a espalhe.\",\"scene\":\"\",\"items\":[[\"Vamos conversar em particular e buscar ajuda juntos.\",\"A criança participa da escolha de um adulto de confiança e do canal de proteção.\",\"\"],[\"Responda com outro insulto.\",\"O conflito cresce e a criança continua sem apoio.\",\"\"],[\"Reenvie ao grupo para pedir opiniões.\",\"A mensagem alcança novas pessoas e amplia a exposição.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Como manter o descanso sem perder um recado comum?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Ler no horário combinado amanhã."
+            },
+            {
+              "id": "b",
+              "label": "Vigiar a noite."
+            },
+            {
+              "id": "c",
+              "label": "Pedir que cada pessoa confirme a leitura ainda hoje."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Horário combinado permite retomar pendências sem manter vigilância constante."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCombinem quem procurar se algo assustar. Em risco imediato, procure proteção de um adulto e o serviço de emergência local."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Convivência e disponibilidade",
+      "objective": "Praticar acolhimento e comunicação responsável e definir horários que permitam pausas e retomadas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Acolher no grupo",
+      "objective": "Combinem quem procurar se algo assustar. Em risco imediato, procure proteção de um adulto e o serviço de emergência local.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Combinem quem procurar se algo assustar. Em risco imediato, procure proteção de um adulto e o serviço de emergência local.",
+      "intent": "application",
+      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce", "mediacao"]
+      }
+    }
+  ]
+}

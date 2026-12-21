@@ -1,0 +1,157 @@
+"""Monta os manifestos de formação e as duas edições locais a partir da oficina nativa."""
+from previa import render
+import json
+import random
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+AULAS = ROOT / 'docs/aulas-interativas'
+BASE = AULAS / 'realizador/computacao/nativo'
+FINAL = 'simulado-final-formacao.manifesto.json'
+
+
+def rows(name):
+    return [line.split('|') for line in (HERE / (name + '.txt')).read_text().splitlines()]
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+
+
+def experience(title, prompt, scene, items, check, seed):
+    assert len(check) == 5 and len(set(check[1:4])) == 3
+    rng = random.Random(seed)
+    rng.shuffle(items)
+    data = dict(prompt=prompt, scene=scene, items=items)
+    html = (HERE / 'experiencia.html').read_text().replace('__DATA__', dump(data))
+    options = check[1:4]
+    rng.shuffle(options)
+    answers = [dict(id=key, label=text) for key, text in zip('abc', options)]
+    checkpoint = dict(prompt=check[0], choices=answers,
+                      correctChoiceId='abc'[options.index(check[1])], explanation=check[4])
+    return dict(kind='interactive', title=title,
+                instructions='Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.',
+                hints=['Leia os dois resultados. Qual deles atende ao objetivo da situação?'],
+                required=True, activity=dict(type='html', html=html), checkpoint=checkpoint)
+
+
+def section(key, title, objective, blockkeys, required, intent='explanation'):
+    return dict(key=key, title=title, objective=objective, intent=intent, blockKeys=blockkeys,
+                workspaceKey=None, externalTool=None, pendingMedia=[],
+                completion=dict(version=1, blockIds=required))
+
+
+def build(folder, role, title, audience, teacher):
+    slug = 'computacao-realizador-' + role
+    out = AULAS / folder / 'computacao'
+    native = out / 'nativo'
+    learner = 'child' if teacher else 'parents'
+    files, videos, scripts, reading, edition, references = [], [], [], [], [], {}
+    modules = ['Regras e registros', 'Redes, dados e automação', 'Projetos e convivência',
+               'Prática docente' if teacher else 'Acompanhamento em família']
+    cases, labs, intros = rows(folder), rows('oficinas'), rows('mediacao')
+    assert len(cases) == 21 and len(labs) == 6 and len(intros) == 15
+    summary = ['# ' + title, audience + ' · duas partes por aula, prática e simulado final.']
+    for i, row in enumerate(cases, 1):
+        assert len(row) == 14
+        name, scenario, action = row[0], row[1], row[-1]
+        lesson = f'{slug}-aula-{i}'
+        if i in (1, 6, 11, 16):
+            summary.append('## ' + modules[(i-1)//5])
+        label = 'Na sala de aula' if teacher else 'Em família'
+        if i <= 15:
+            src = read(BASE / f'aula-{i}.manifesto.json')
+            first = src['blocks'][-1]['content']
+            parts = [m['interaction']['config'] for m in first['activity']['momentos']]
+            refs = read(BASE / 'referencias-bncc.json')[src['lessonSlug']]
+            topic = src['title']
+            concept = ' '.join(p['historia'] for p in parts)
+            guidance = intros[i-1][teacher]
+            goal = src['sections'][0]['objective']
+            band = 'Oficina do Bairro'
+        else:
+            lab = labs[i-16]
+            band, stage, code, topic, concept, scene, prompt = lab[:7]
+            source = (AULAS / band.lower().replace('í','i').replace('á','a') / 'computacao/roteiros/BNCC.md').read_text()
+            text = re.search('## '+code+r'[^\n]*\n\n([^\n]+)', source)[1]
+            refs = [dict(code=code, text=text)]
+            if i == 16:
+                refs.append(dict(code='EF01CO02',text=re.search(r'## EF01CO02[^\n]*\n\n([^\n]+)', source)[1]))
+                stage += ' e 1º ano'
+            band += ' · ' + stage
+            guidance = lab[18+teacher]
+            if i == 16:
+                guidance += ' No primeiro ano, proponha uma sequência do cotidiano. Uma pessoa dita como guardar os materiais e outra segue os passos na ordem indicada.'
+            first = experience(topic, prompt, scene.replace(' / ','\n'),
+                               [[lab[j], lab[j+2], lab[j+4]] for j in (7,8)], lab[13:18], i)
+            goal = text
+        references[lesson] = refs
+        codes = ', '.join(ref['code'] for ref in refs)
+        second = experience(name, scenario, '', [[row[j],row[j+1],''] for j in (2,4,6)],
+                            row[8:13], 100*teacher+i+50)
+        blocks, sections = [], []
+        for j, (heading, speech, aim) in enumerate([
+                (topic, concept, goal),
+                (label + ' · ' + name, guidance + ' ' + action, action)], 1):
+            key = f'video-{j}'
+            part = f'{slug}-a{i:02}-p{j:02}'
+            videos.append(dict(lessonSlug=lesson, videoKey=key, partKey=part, title=heading, topic=band))
+            scripts.append(f'[{part}]\n{speech}')
+            blocks.append(dict(key=key, plannedVideo=f'Título: {heading}\n\n{aim}\n\nVídeo ainda não gravado. Fala integral: {part}'))
+            link = f'ponte-{j}'
+            blocks.append(dict(key=link, content=dict(kind='dialogue', pose='speaking',
+                          text=(parts[0]['quadro'] if i<=15 else 'Antes de testar, pense no que muda entre as duas escolhas da oficina.') if j==1 else ('Qual decisão você quer observar na turma?' if teacher else 'O que a criança ainda pode descobrir por conta própria?'))))
+            sections.append(section(f'parte-{j}', heading, aim, [key,link],[key]))
+        keys = ['faca-voce','mediacao']
+        blocks += [dict(key=keys[0], content=first), dict(key=keys[1], content=second),
+                   dict(key='plano',content=dict(kind='rich_text',markdown='**Para experimentar sem tela**\n\n'+action))]
+        sections.append(section('faca-voce','Faça você',action,keys+['plano'],keys,'application'))
+        doc = dict(version=5, courseSlug=slug, lessonSlug=lesson, title=name, blocks=blocks, sections=sections)
+        files.append(f'aula-{i}.manifesto.json')
+        save(native / files[-1], doc)
+        heading = f'### {i}. {name}'
+        summary.extend([heading, f'{band} · {codes}\n\n{action}'])
+        reading.extend([heading, f'{band} · {codes}', '**'+topic+'**', concept, '**'+label+'**',
+                        guidance, '**Situação para discutir**', scenario, '**Sem tela**', action])
+        edition.append(dict(name=name,topic=topic,band=band,codes=codes,concept=concept,
+                            guidance=guidance,action=action,first=first,second=second))
+    files.append(FINAL)
+    save(native/'curso.json',dict(schemaVersion=1,courseSlug=slug,learner=learner,lessonFiles=files))
+    save(native/'referencias-bncc.json',references)
+    summary.append('### Simulado final\n\nDez casos de aplicação. Aprovação com sete acertos.')
+    (native/'modulos.md').write_text('\n\n'.join(summary)+'\n')
+    (out/'roteiros').mkdir(exist_ok=True)
+    (out/'roteiros'/'falas.txt').write_text('\n\n'.join(scripts)+'\n')
+    (out/'leitura.md').write_text('# '+title+'\n\n'+'\n\n'.join(reading)+'\n')
+    (out/'README.md').write_text(f"""# {title}
+
+Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json).
+
+Aulas 1 a 15 utilizam as 30 experiências da Oficina do Bairro. Cada aula leva o conceito a um caso de mediação próprio deste público. As aulas 16 a 21 propõem oficinas de progressão escolar. A prática sem tela é opcional. O simulado contém dez casos inéditos. A nota pertence à formação do adulto.
+
+A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes. A prévia funciona com texto e voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.
+""")
+    render(out, dict(title=title, audience=audience, teacher=teacher, slug=slug, modules=modules,
+                         lessons=edition, quiz=read(native/FINAL)['blocks'][1]['content']))
+    return dict(profile='realizador-'+role, slug=slug,title=title,folder=str(native.relative_to(ROOT)),
+                audience='adult', learner=learner,ageBand=None,lessons=[str((native/f).relative_to(ROOT)) for f in files],
+                videoParts=videos,videoState='planned-not-recorded')
+
+
+if __name__ == '__main__':
+    courses = [build('pais','responsaveis','Pensamento computacional em família','Pais e responsáveis',False),
+           build('educadores','educadores','Ensinar pensamento computacional','Professores e educadores',True)]
+    save(AULAS/'computacao/_producao/catalogo-nativo.json',
+     dict(schemaVersion=1,namespace='informach.computacao',state='portable-source-registration-separate',
+          courses=courses,libraries=[],tracks=[]))

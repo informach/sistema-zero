@@ -44,6 +44,20 @@ const formacoes = [
     objetivo:
       'Interpretar evidências e escolher intervenções que desenvolvam raciocínio financeiro.',
   },
+  {
+    fonte: 'computacao-responsaveis',
+    pasta: 'pais/computacao/nativo',
+    curso: 'computacao-realizador-responsaveis',
+    area: 'Computação',
+    objetivo: 'Escolher apoios que incentivem investigação, segurança e autonomia em família.',
+  },
+  {
+    fonte: 'computacao-educadores',
+    pasta: 'educadores/computacao/nativo',
+    curso: 'computacao-realizador-educadores',
+    area: 'Computação',
+    objetivo: 'Planejar intervenções e interpretar evidências de pensamento computacional.',
+  },
 ]
 
 for (const [indiceCurso, formacao] of formacoes.entries()) {
@@ -61,11 +75,15 @@ for (const [indiceCurso, formacao] of formacoes.entries()) {
       const campos = linha.split('|').map((campo) => campo.trim())
       assert(campos.length === 7 && campos.every(Boolean), `${formacao.fonte} / ${i + 1}`)
       const [tema, prompt, resposta, a, b, c, explanation] = campos
+      assert(tema && prompt && resposta && a && b && c && explanation)
       assert(!perguntas.has(prompt) && !temas.has(tema), `${formacao.fonte} / ${tema}`)
       perguntas.add(prompt)
       temas.add(tema)
       const alternativas = [a, b, c]
-      alternativas.splice((posicoes[i] + indiceCurso) % 4, 0, resposta)
+      const base = posicoes[i]
+      assert(base !== undefined)
+      const posicao = (base + indiceCurso) % 4
+      alternativas.splice(posicao, 0, resposta)
       assert.equal(new Set(alternativas).size, 4, prompt)
       const choices = alternativas.map((label, j) => ({ id: `opcao-${j + 1}`, label }))
       choices.push({ id: 'blank', label: 'Deixar em branco' })
@@ -73,7 +91,7 @@ for (const [indiceCurso, formacao] of formacoes.entries()) {
         id: `questao-${i + 1}`,
         prompt,
         choices,
-        correctChoiceIds: [choices[alternativas.indexOf(resposta)].id],
+        correctChoiceIds: [`opcao-${posicao + 1}`],
         explanation,
       }
     }),

@@ -1,0 +1,217 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-6",
+  "title": "Percorrer uma rede",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Onde a conexão faz falta\n\nReconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a06-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Na sala de aula · Percorrer uma rede\n\nDistribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a06-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Qual decisão você quer observar na turma?"
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do pedido até a agenda remota.",
+                "hints": [
+                  "A consulta sai do aparelho.",
+                  "O roteador liga a rede local ao provedor."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "historia": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção.",
+                  "titulo": "O caminho da consulta",
+                  "quadro": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "planos": [[2, 3, 0, 1]],
+                  "ajuste": "Quem faz o pedido é a pessoa usando o navegador.",
+                  "tente": "Confira o que liga a rede local à internet.",
+                  "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preserve o pedido durante a queda sem confirmar uma vaga incerta.",
+                "hints": [
+                  "Um segundo aparelho pode depender do mesmo serviço.",
+                  "Separe receber uma solicitação de garantir a vaga."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "historia": "Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado.",
+                  "titulo": "Um balcão pode continuar?",
+                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.",
+                  "grupos": [
+                    {
+                      "nome": "Durante a queda",
+                      "opcoes": ["Outro terminal no mesmo serviço", "Registrar pendência local"]
+                    },
+                    {
+                      "nome": "Confirmar",
+                      "opcoes": ["Depois de sincronizar", "Pelo saldo antigo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "planos": [[1, 0]],
+                  "ajuste": "O outro terminal também depende do serviço indisponível.",
+                  "tente": "A cópia antiga pode indicar uma vaga já ocupada.",
+                  "explanation": "O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Percorrer uma rede",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A turma confunde ícone de Wi-Fi com confirmação no servidor.\",\"scene\":\"\",\"items\":[[\"Encenar o caminho e interromper a volta da resposta.\",\"A solicitação chegou e o aparelho ficou sem confirmação. Surge a necessidade de consulta.\",\"\"],[\"Repetir envios sem identificar o pedido.\",\"O serviço pode criar duplicatas na retomada.\",\"\"],[\"Mostrar só a tela do aparelho conectado.\",\"A turma não consegue localizar a falha.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Qual registro permite continuar após a queda com segurança?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Comprovante provisório emitido com o saldo da última consulta."
+            },
+            {
+              "id": "b",
+              "label": "Pendência com código para conciliar."
+            },
+            {
+              "id": "c",
+              "label": "Um pedido novo por tentativa."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Conferir cada pendência evita prometer vagas antes da sincronização."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nDistribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Onde a conexão faz falta",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Percorrer uma rede",
+      "objective": "Distribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distribua papéis de aparelho, roteador, provedor e servidor. Registrem onde cada bilhete parou.",
+      "intent": "application",
+      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce", "mediacao"]
+      }
+    }
+  ]
+}

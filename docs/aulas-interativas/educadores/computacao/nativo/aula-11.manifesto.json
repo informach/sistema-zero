@@ -1,0 +1,213 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-11",
+  "title": "Robótica sem adivinhação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um carrinho na oficina\n\nProgramar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a11-p01"
+    },
+    {
+      "key": "ponte-1",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada."
+      }
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Na sala de aula · Robótica sem adivinhação\n\nMarquem casas no papel. O colega que controla a barreira muda sua posição entre os testes.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-educadores-a11-p02"
+    },
+    {
+      "key": "ponte-2",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Qual decisão você quer observar na turma?"
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Marque a posição do carrinho depois de cada comando. Em qual linha ele pode passar pela coluna do meio?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue à bancada em três movimentos sem atravessar o bloqueio.",
+                "hints": [
+                  "Procure uma casa livre ao lado da saída.",
+                  "Depois de subir, percorra a fileira até a bancada."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "trajeto",
+                  "historia": "Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva.",
+                  "titulo": "Entrega de ferramentas",
+                  "quadro": "Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada.",
+                  "grupos": [
+                    {
+                      "nome": "Movimento 1",
+                      "opcoes": ["Subir", "Direita"]
+                    },
+                    {
+                      "nome": "Movimento 2",
+                      "opcoes": ["Subir", "Direita"]
+                    },
+                    {
+                      "nome": "Movimento 3",
+                      "opcoes": ["Subir", "Direita"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "trajeto",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "A casa à direita da saída está bloqueada.",
+                  "tente": "A linha de cima tem um caminho livre até a bancada.",
+                  "explanation": "O carrinho contornou a caixa e chegou à bancada sem atravessar o bloqueio."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O sensor consulta a próxima casa antes do movimento. Escolha o que fazer quando o caminho está livre e quando aparece uma caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance nas duas casas livres e evite a colisão na terceira.",
+                "hints": [
+                  "Comece verificando a ação para uma casa livre.",
+                  "Há duas opções que impedem o avanço diante da caixa."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sensor",
+                  "historia": "No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão.",
+                  "titulo": "Uma caixa mudou de lugar",
+                  "quadro": "Pista reta • livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.",
+                  "grupos": [
+                    {
+                      "nome": "Casa livre",
+                      "opcoes": ["Parar", "Avançar"]
+                    },
+                    {
+                      "nome": "Obstáculo",
+                      "opcoes": ["Continuar", "Parar e esperar", "Parar e avisar"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sensor",
+                  "planos": [[1, 1], [1, 2]],
+                  "ajuste": "A pista começa livre. Use as duas casas disponíveis.",
+                  "tente": "Se a caixa aparecer, não avance. Decida se quer emitir o aviso.",
+                  "explanation": "O carrinho parou na posição dois. O alerta é opcional e o sensor protegeu o percurso."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Robótica sem adivinhação",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Leia os dois resultados. Qual deles atende ao objetivo da situação?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><output aria-live=\"polite\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O robô da equipe parou antes da barreira. Ele também ficou parado com a pista livre.\",\"scene\":\"\",\"items\":[[\"Considerar apenas a ausência de colisões.\",\"Um robô imóvel recebe crédito completo.\",\"\"],[\"Separar os testes de avanço e de parada.\",\"A turma identifica que falta tratar a condição de espaço livre.\",\"\"],[\"Testar sempre a mesma posição da barreira.\",\"Um roteiro decorado pode imitar um sensor.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>b.setAttribute(\"aria-pressed\",String(history[0]===i)))\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Como aceitar duas respostas seguras ao bloqueio?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Exigir que todos enviem um aviso ainda que a tarefa só peça evitar a colisão."
+            },
+            {
+              "id": "b",
+              "label": "Aceitar as duas formas de parar com segurança."
+            },
+            {
+              "id": "c",
+              "label": "Pontuar apenas o tempo do trajeto."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "Um critério funcional admite estratégias distintas e exige movimento quando permitido."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nMarquem casas no papel. O colega que controla a barreira muda sua posição entre os testes."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um carrinho na oficina",
+      "objective": "Programar trajetos e ajustar o comportamento de um robô simulado diante de uma barreira.",
+      "intent": "explanation",
+      "blockKeys": ["video-1", "ponte-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Robótica sem adivinhação",
+      "objective": "Marquem casas no papel. O colega que controla a barreira muda sua posição entre os testes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2", "ponte-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Marquem casas no papel. O colega que controla a barreira muda sua posição entre os testes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce", "mediacao"]
+      }
+    }
+  ]
+}
