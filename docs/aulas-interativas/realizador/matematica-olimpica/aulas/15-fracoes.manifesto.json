@@ -29,68 +29,226 @@
       "plannedVideo": "Título: Frações em várias etapas\n\nFala integral e direção visual no roteiro 15-fracoes.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Utilize metade de um lote de 36 peças e depois um terço do restante. Quantas sobram?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>6</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>18</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>12</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Marque duas referências: o lote inicial e a metade que restou.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Utilize metade de um lote de 36 peças e depois um terço do restante. Quantas sobram?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "6"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: após usar metade, restam 6. Um terço dessas é 2; sobram 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra tem 12 peças. Use a metade: corte a barra em 2 partes iguais.",
+                "hints": [
+                  "Corte a barra no meio e use uma metade. Depois o resto vira o novo inteiro."
+                ],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 1,
+                  "pecas": 12,
+                  "tesouras": true,
+                  "lacunas": [1, 1, 1],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Vão sobrar mais ou menos que 6 peças?",
+                    "opcoes": ["Mais que 6", "Menos que 6"]
+                  },
+                  "situacao": {
+                    "contexto": "De um salário de R$ 1.800, metade vai para o aluguel e 1/3 do que sobra vai para o mercado. Quanto fica livre?",
+                    "metodos": [
+                      "Tirar 1/2 e 1/3 de R$ 1.800",
+                      "Gastar e ver o que sobra no fim do mês",
+                      "Metade, depois 1/3 do que restou"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Depois do aluguel, o inteiro passa a ser o que sobrou: R$ 900.",
+                      "Porque 1/2 + 1/3 = 2/5 do salário.",
+                      "Porque toda fração é do valor do começo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 4,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "outro": "Conte as peças de uma metade."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 é o terço de 12. O inteiro agora é o resto: 6."
+                        }
+                      ],
+                      "outro": "Conte as peças da parte que você usou agora."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "Esse é o terço que você usou. Conte as que ficaram."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Falta tirar o terço que você usou."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "usada"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 6,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "1/3 de 1.800 é 600, mas o mercado é 1/3 do que sobrou: depois do aluguel, o inteiro é outro.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quanto fica livre antes de gastar.",
+                      "É a mesma matemática da aula: sobram 900; 1/3 de 900 é 300. Ficam R$ 600 livres."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Metade de 12 é 6. Um terço de 6 é 2. Sobram 4.",
+                      "Somar denominadores não vale: 1/2 + 1/3 = 5/6. E o terço nem é do salário todo.",
+                      "Não aqui: 1/3 de 1.800 daria R$ 600 de mercado, e sobrariam só R$ 300."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "18"
-            },
-            {
-              "id": "c",
-              "label": "12"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: marque qual é o todo antes e depois de cada ação.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 24 peças. Use a metade, depois um terço do que restou.",
+                "hints": ["Primeiro a metade. Depois um terço do que restou, não das 24."],
+                "config": {
+                  "mechanic": "aula_con_fracoes",
+                  "momento": 2,
+                  "pecas": 24,
+                  "tesouras": false,
+                  "lacunas": [2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora são 24 peças, o dobro. Sobra o dobro de antes?",
+                    "opcoes": ["Sim, o dobro", "Não"]
+                  },
+                  "situacao": {
+                    "contexto": "O tanque do carro tem 48 litros. A ida gasta metade, e a volta, 1/3 do que restou. Quantos litros sobram no tanque?",
+                    "metodos": [
+                      "Atualizar o inteiro a cada etapa",
+                      "Olhar o ponteiro do painel na volta",
+                      "Somar 1/2 + 1/3 = 2/5 do tanque"
+                    ],
+                    "pergunta": "Como conferir os 16 litros?",
+                    "razoes": [
+                      "A volta gasta menos que a ida.",
+                      "O tanque fica abaixo da metade.",
+                      "Reconstruindo: 16 que sobram + 8 da volta + 24 da ida = 48 litros."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_fracoes",
+                  "sobram": 8,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "O terço é do resto, 12 peças, não das 24."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Essa é a metade. Falta usar um terço do resto."
+                        }
+                      ],
+                      "outro": "Conte as peças que não estão cinza."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 4,
+                      "marca": "resto"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "terco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Sobram 8! O terço foi do resto, 12 peças, não das 24.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: sobram 24; 1/3 de 24 é 8. Restam 16 litros.",
+                      "Faz sentido na vida, mas não responde: o ponteiro mostra depois; a conta prevê antes de sair.",
+                      "Somar denominadores não vale, e o 1/3 é do que restou, não do tanque cheio."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Gastar menos não diz quanto: com 1/4 do resto na volta, sobrariam 18 litros.",
+                      "Abaixo da metade não dá o número: 10 ou 20 litros também ficam abaixo de 24.",
+                      "Sobram 8! O terço foi do resto, 12 peças, não das 24."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Sobram 18 após a metade. Retirar um terço dessas 18, isto é, 6, deixa 12."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Metade de 20 folhas e um terço de 30 foram usados. Qual foi a quantidade total usada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>20</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>25</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Calcule cada fração em relação ao seu próprio inteiro.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Metade de 20 folhas e um terço de 30 foram usados. Qual foi a quantidade total usada?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "20"
-            },
-            {
-              "id": "b",
-              "label": "15"
-            },
-            {
-              "id": "c",
-              "label": "25"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Metade de 20 é 10 e um terço de 30 também é 10."
+          ]
         }
       }
     },
@@ -187,15 +345,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +371,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Comece pelo plano: toque na placa e leia a regra.
 
-Se um arquivo foi enviado, aparece uma confirmação. Não apareceu confirmação. O que segue dessa regra?
+### Agora outro caso
 
-**Apoio.** Pergunte se um envio bem-sucedido poderia ficar sem confirmação pela regra.
-
-**Resposta e devolutiva.** O arquivo não foi enviado. Pela regra dada, o envio exigiria confirmação. Sem confirmação, não houve envio.
-
-### Aplique em outro caso
-
-Se o alarme tocar, a luz acende. A luz está acesa. Pode-se garantir que o alarme tocou?
-
-**Apoio.** Teste uma causa diferente que também poderia acender a luz.
-
-**Resposta e devolutiva.** Não, a luz pode ter outra causa. A regra dá uma condição suficiente para acender a luz, não uma condição necessária.
+Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.

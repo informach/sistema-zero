@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Toque num símbolo para testar cada moldura. Aqui todo par vale.
 
-Uma cantina oferece 2 bebidas quentes ou 3 frias. Se a pessoa escolhe uma bebida, quantas escolhas existem?
+### Agora outro caso
 
-**Apoio.** Separe as opções em casos exclusivos: quente ou fria.
-
-**Resposta e devolutiva.** 5. Os casos são disjuntos e as quantidades se somam.
-
-### Aplique em outro caso
-
-Escolha uma das duas refeições e uma das três bebidas. Quantos pedidos diferentes são possíveis?
-
-**Apoio.** Monte uma árvore que ramifica nas três bebidas para cada refeição.
-
-**Resposta e devolutiva.** 6. Cada refeição combina com três bebidas. Use 2 × 3.
+Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Quantas peças garantem 4 numa caixa? Monte o pior caso: 3 em cada.
 
-Quatro prateleiras recebem caixas. Quantas caixas garantem pelo menos três em uma prateleira?
+### Agora outro caso
 
-**Apoio.** Preencha cada prateleira até o maior limite que ainda evita três.
-
-**Resposta e devolutiva.** 9. O pior caso tem duas por prateleira, total 8. A nona garante três.
-
-### Aplique em outro caso
-
-Com cinco setores, quantos registros garantem pelo menos quatro no mesmo setor?
-
-**Apoio.** Monte a distribuição mais cheia que ainda deixa cada setor com até três.
-
-**Resposta e devolutiva.** 16. Cinco setores podem ter três cada, totalizando 15. O próximo ultrapassa esse limite.
+Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.

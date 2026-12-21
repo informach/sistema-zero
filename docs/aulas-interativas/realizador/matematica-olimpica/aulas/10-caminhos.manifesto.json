@@ -29,68 +29,176 @@
       "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Num trajeto curto de malha, você precisa de duas ruas à direita e uma para cima. Quantos caminhos há sem obstáculos?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use uma tira de três posições. Decida onde fica a subida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Num trajeto curto de malha, você precisa de duas ruas à direita e uma para cima. Quantos caminhos há sem obstáculos?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "3"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: ponha 1 no ponto inicial e, em cada encontro, some as contagens das entradas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima.",
+                "hints": ["Some o número de baixo com o da esquerda."],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 1,
+                  "direita": 3,
+                  "cima": 2,
+                  "caminho": true,
+                  "dados": [[1, 1], [2, 1], [1, 2]],
+                  "toque": [],
+                  "pontos": [[3, 1], [2, 2], [3, 2]],
+                  "registro": [2, 2, 2],
+                  "plano": ["Um caminho", "Somar as entradas", "Chegar à estrela"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Todo caminho até a estrela tem 5 passos. Quantos caminhos diferentes existem?",
+                    "opcoes": ["5, um por passo", "Mais que 5"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa pizzaria, você escolhe 2 coberturas diferentes entre 5. Quantas pizzas de 2 coberturas dá para montar?",
+                    "metodos": [
+                      "Escolher 2 lugares entre 5: C(5,2)",
+                      "Multiplicar 5 × 4",
+                      "Pedir a sugestão do garçom"
+                    ],
+                    "pergunta": "O que garante as 10 pizzas?",
+                    "razoes": [
+                      "Cada cobertura combina com 4, e 5 × 4 dá o total.",
+                      "A ordem não importa: é escolher 2 lugares em 5, como os passos.",
+                      "São 5 coberturas, então dá 5 pizzas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 4,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 6,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 10,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    }
+                  ],
+                  "explanation": "Isso! 10 caminhos chegam à estrela: 3 para a direita e 2 para cima.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: como os 2 passos para cima entre 5. C(5,2) = 10 pizzas.",
+                      "5 × 4 = 20 conta cada pizza duas vezes: tomate com milho é a mesma que milho com tomate.",
+                      "Faz sentido na pizzaria, mas não responde: a sugestão não diz quantas pizzas existem."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "5 × 4 conta cada pizza 2 vezes, uma em cada ordem: 20 ÷ 2 = 10.",
+                      "Isso! 10 caminhos chegam à estrela: 3 para a direita e 2 para cima.",
+                      "Isso confunde o tamanho com a contagem: cada pizza usa 2 coberturas, e as duplas são 10."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "2"
-            },
-            {
-              "id": "c",
-              "label": "6"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em cada encontro, some as contagens das entradas possíveis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.",
+                "hints": ["Some o número de baixo com o da esquerda."],
+                "config": {
+                  "mechanic": "aula_rea_caminhos",
+                  "momento": 2,
+                  "direita": 4,
+                  "cima": 2,
+                  "dados": [],
+                  "toque": [[1, 1], [2, 1], [3, 1], [4, 1]],
+                  "pontos": [[1, 2], [2, 2], [3, 2], [4, 2]],
+                  "registro": [2, 2, 2, 2],
+                  "plano": ["Somar as entradas", "Chegar à estrela"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Agora são 4 para a direita, e não 3. Os 10 caminhos passam a ser…",
+                    "opcoes": ["11, só um a mais", "Bem mais que 11"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa semana de 6 dias de trabalho, cada pessoa escolhe 2 dias de folga. De quantas formas dá para escolher?",
+                    "metodos": [
+                      "Folgar nos dias de menos movimento",
+                      "Escolher 2 dias entre 6: C(6,2)",
+                      "Multiplicar 6 dias × 2 folgas"
+                    ],
+                    "pergunta": "Por que confiar em 15 formas?",
+                    "razoes": [
+                      "A folga ocupa 2 dos 6 dias: 6 − 2 = 4 formas.",
+                      "Um dia a mais dá 1 forma a mais: de 5 para 6 dias, 10 vira 11.",
+                      "Listando: o 1º dia faz par com 5, o 2º com mais 4… 5+4+3+2+1 = 15."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_caminhos",
+                  "lacunas": [
+                    {
+                      "certo": 3,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 6,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 10,
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 é só para 2 e 2. Continue somando até a estrela."
+                        }
+                      ],
+                      "outro": "Some as duas entradas: a de baixo e a da esquerda."
+                    }
+                  ],
+                  "explanation": "Isso! 15 caminhos chegam à estrela.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Faz sentido no trabalho, mas não responde: a pergunta é quantas escolhas existem.",
+                      "É a mesma matemática da aula: 2 dias entre 6, como 2 passos para cima entre 6. São 15.",
+                      "6 × 2 = 12 não conta pares de dias: cada escolha é uma dupla de dias entre os 6."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "4 são os dias de trabalho, não as escolhas. Isso confunde tamanho com contagem.",
+                      "O dia novo faz par com cada um dos 5 dias antigos: 10 + 5 = 15, não 11.",
+                      "Isso! 15 caminhos chegam à estrela."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "A única subida pode ocorrer em qualquer uma das três posições."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Em um trajeto como o anterior, fica proibido começar subindo. Quantos caminhos curtos restam?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>1</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>3</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Retire da lista somente o caminho que começa com a subida.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Em um trajeto como o anterior, fica proibido começar subindo. Quantos caminhos curtos restam?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "1"
-            },
-            {
-              "id": "b",
-              "label": "2"
-            },
-            {
-              "id": "c",
-              "label": "3"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Dos três caminhos, um começa para cima. Restam dois."
+          ]
         }
       }
     },
@@ -187,15 +295,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +321,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

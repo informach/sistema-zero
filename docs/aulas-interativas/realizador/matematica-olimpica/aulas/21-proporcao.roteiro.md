@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.
 
-Três itens iguais custam R$ 27 sem taxa fixa. Quanto custam cinco?
+### Agora outro caso
 
-**Apoio.** Encontre o preço por unidade antes de ampliar a compra.
-
-**Resposta e devolutiva.** R$ 45. Cada item custa 9. Cinco custam 45.
-
-### Aplique em outro caso
-
-Uma corrida custa R$ 6 de partida mais R$ 2 por km. Qual custo para 6 km?
-
-**Apoio.** Separe a parte fixa da parcela que cresce com a distância.
-
-**Resposta e devolutiva.** R$ 18. O custo é 6 + 2 × 6 = 18. A tarifa inicial entra uma vez.
+Agora a escala é 1 : 4000. Meça o segmento com a régua.

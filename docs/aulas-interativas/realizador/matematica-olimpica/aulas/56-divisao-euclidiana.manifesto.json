@@ -13,68 +13,192 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 56-divisao-euclidiana.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual é o resto de 1.125 por 7?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>7</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>2</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Reconstrua o total com múltiplos de 7 e um resto menor que 7.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual é o resto de 1.125 por 7?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "7"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 1125 é igual a 7 vezes 160 mais 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.",
+                "hints": [
+                  "Comece pelos grupos grandes.",
+                  "Quando não couber, passe para os menores."
+                ],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 1,
+                  "dividendo": 1125,
+                  "divisor": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
+                    "opcoes": ["Mais de 100", "Menos de 100"]
+                  },
+                  "situacao": {
+                    "contexto": "Um evento tem 230 convidados, e cada mesa tem 8 lugares. Quantas mesas é preciso montar para todos sentarem?",
+                    "metodos": [
+                      "Só o quociente: 28 mesas",
+                      "Montar mesas até o salão encher",
+                      "Grupos de 8, e decidir o que fazer com o resto"
+                    ],
+                    "pergunta": "O que garante que são 29 mesas?",
+                    "razoes": [
+                      "Sempre se arredonda a divisão para cima.",
+                      "230 = 8 × 28 + 6: as 28 mesas lotam, e os 6 que sobram pedem mais uma.",
+                      "O resto 6 é maior que a metade de 8."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 160,
+                      "erros": [
+                        {
+                          "valor": 1120,
+                          "fala": "1120 é o que os grupos usaram. Aqui vai quantos grupos."
+                        },
+                        {
+                          "valor": 106,
+                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Cada toque do meio são 10 grupos. Veja o contador de grupos."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é o que sobrou. Aqui vai quantos grupos."
+                        }
+                      ],
+                      "outro": "Confira: some os grupos de cada etapa."
+                    },
+                    {
+                      "certo": 5,
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "8 × 28 = 224: sobram 6 convidados sem lugar. O resto também precisa de mesa.",
+                      "Faz sentido na festa, mas não responde: a pergunta é quantas mesas os 230 pedem.",
+                      "É a mesma matemática da aula: 230 = 8 × 28 + 6. Os 6 de fora pedem mais uma: 29 mesas."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Nem sempre: com R$ 230 e vales de R$ 8, só dá para comprar 28. O contexto decide.",
+                      "Isso! 1125 = 7 × 160 + 5. Sobram 5: o resto é 5.",
+                      "Com resto 1, essa pessoa também precisaria de mesa. Não é o tamanho do resto."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "5"
-            },
-            {
-              "id": "c",
-              "label": "2"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: cem grupos de 7 usam 700 e deixam 534. Depois, grupos menores.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "config": {
+                  "mechanic": "aula_con_divisao",
+                  "momento": 2,
+                  "dividendo": 950,
+                  "divisor": 6,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "Um turno de 500 minutos é dividido em blocos de 45 minutos de trabalho. Quantos minutos sobram depois dos blocos completos?",
+                    "metodos": [
+                      "Tirar blocos de 45 e ver o que sobra",
+                      "Ler o resto na vírgula: 11,1 → 1 minuto",
+                      "Deixar um intervalo maior no fim"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 5 minutos?",
+                    "razoes": [
+                      "O resto é o último algarismo de 500.",
+                      "Num turno longo, o resto pode passar de 45.",
+                      "45 × 11 + 5 = 500 reconstrói o turno, e 5 é menor que 45."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_divisao",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 158,
+                          "fala": "158 são os grupos. A pergunta é o resto."
+                        }
+                      ],
+                      "outro": "Confira: o resto é o que fica no estoque no fim."
+                    }
+                  ],
+                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 500 = 45 × 11 + 5. Sobram 5 minutos.",
+                      "500 ÷ 45 = 11,1…: a parte depois da vírgula não é o resto em minutos.",
+                      "Faz sentido na escala, mas não responde: a pergunta é quantos minutos sobram."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "O último algarismo de 500 é 0, e sobram 5. O resto vem da divisão, não do número.",
+                      "Se sobrassem 45 ou mais, caberia mais um bloco. O resto é sempre menor que 45.",
+                      "Isso! 950 = 6 × 158 + 2. O resto é 2."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "1.125 = 7 × 160 + 5."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Numa divisão por 9, o quociente é 14 e o resto é 4. Qual era o dividendo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>122</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>126</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>130</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Junte os grupos completos e a parte que sobrou.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Numa divisão por 9, o quociente é 14 e o resto é 4. Qual era o dividendo?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "122"
-            },
-            {
-              "id": "b",
-              "label": "126"
-            },
-            {
-              "id": "c",
-              "label": "130"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "9 × 14 = 126. Com a sobra de 4, o total é 130."
+          ]
         }
       }
     }
@@ -111,17 +235,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

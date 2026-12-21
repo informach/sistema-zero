@@ -29,68 +29,184 @@
       "plannedVideo": "Título: Padrões para resolver problemas\n\nFala integral e direção visual no roteiro 12-padroes-iniciais.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma tabela mostra 3, 6, 9, 12 peças para etapas 1, 2, 3, 4. Quantas peças há na etapa 7 se a regra continua?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>18</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>24</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>21</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Relacione o número da etapa com grupos de três.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma tabela mostra 3, 6, 9, 12 peças para etapas 1, 2, 3, 4. Quantas peças há na etapa 7 se a regra continua?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "18"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: use o resto da posição na divisão por três; resto zero indica o terceiro símbolo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 24? Primeiro toque no bloco que se repete.",
+                "hints": ["Pule de bloco em bloco até o 24. Depois veja se sobra alguma posição."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 24,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "sobraZero": true,
+                  "previsao": {
+                    "pergunta": "Até a posição 24, quantos blocos de 3 cabem inteiros?",
+                    "opcoes": ["7 blocos", "8 blocos", "9 blocos"]
+                  },
+                  "situacao": {
+                    "contexto": "Num prédio, a limpeza da escada é um rodízio de 4 andares: 1º, 2º, 3º, 4º e recomeça. A semana 1 é do 1º. Quem cuida na semana 24?",
+                    "metodos": [
+                      "Sobra 0: é a vez do 1º andar",
+                      "Dividir 24 por 4 e olhar a sobra",
+                      "Esperar o aviso no grupo do prédio"
+                    ],
+                    "pergunta": "O que garante que é o 4º andar?",
+                    "razoes": [
+                      "Porque 24 é par.",
+                      "Porque 24 dividido por 3 dá exato.",
+                      "O rodízio repete a cada 4 semanas: sem sobra, a 24 é a última da volta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "registro": [
+                    {
+                      "certo": 0,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com mais 3 seria outro bloco, até o 27. O 8º bloco já chega ao 24."
+                        }
+                      ],
+                      "outro": "Veja onde termina o 8º bloco. Passa alguma posição até o 24?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "ultimo"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra 0 não é o começo: o 24 fecha o 8º bloco. A estrela volta no 25.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco. Sobra 0: o 24 fecha o bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Isso! 24 = 8 blocos de 3 + 0. Sem sobra, o 24 fecha o bloco: quadrado.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Sobra 0 não é o começo: a semana 24 fecha a 6ª volta. O 1º andar volta na 25.",
+                      "É a mesma matemática da aula: 24 = 6 voltas de 4, sem sobra. Fecha a volta: 4º andar.",
+                      "Faz sentido na vida, mas não responde: o rodízio tem regra, e a conta diz de quem é a vez."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Ser par não decide: a semana 22 também é par e cai no 2º andar.",
+                      "O bloco aqui tem 4 andares, não 3. A semana 21 divide por 3 e cai no 1º andar.",
+                      "Isso! 24 = 8 blocos de 3 + 0. Sem sobra, o 24 fecha o bloco: quadrado."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "24"
-            },
-            {
-              "id": "c",
-              "label": "21"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Do 24 ao 30 são mais 6 posições. O símbolo muda?",
+                    "opcoes": ["Muda", "Continua quadrado"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa planilha, as linhas repetem as cores azul, cinza, branco. A linha 1 é azul. Qual é a cor da linha 30?",
+                    "metodos": [
+                      "Ver a sobra de 30 na divisão por 3",
+                      "Pegar a cor que mais aparece na tela",
+                      "30 ÷ 3 = 10: a 10ª cor"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "A linha 30 fecha o 10º bloco, e todo bloco termina no branco.",
+                      "Porque 30 é um número redondo.",
+                      "Porque a planilha começa no azul."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 30 = 10 blocos de 3, sem sobra. Fecha o bloco: branco.",
+                      "Faz sentido na vida, mas não responde: as 3 cores se repetem igual; a vez vem da conta.",
+                      "10 é quantos blocos cabem, não o lugar dentro do bloco. O lugar vem da sobra."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                      "Redondo não decide: a linha 10 também é redonda e é azul.",
+                      "O começo só diz o 1º do bloco. Quem decide a linha 30 é a sobra da divisão por 3."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A etapa 7 usa sete grupos de três, totalizando 21."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma montagem começa com 4 peças na etapa 1 e recebe mais 2 a cada etapa. Qual regra dá a etapa n?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4 + 2(n − 1)</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>4n + 2</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>2n</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Conte n − 1 acréscimos depois da montagem inicial.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma montagem começa com 4 peças na etapa 1 e recebe mais 2 a cada etapa. Qual regra dá a etapa n?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "4 + 2(n − 1)"
-            },
-            {
-              "id": "b",
-              "label": "4n + 2"
-            },
-            {
-              "id": "c",
-              "label": "2n"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "O número de etapas e o número de acréscimos diferem em um."
+          ]
         }
       }
     },
@@ -187,15 +303,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -212,5 +328,6 @@
         "blockIds": ["video-12-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
 }

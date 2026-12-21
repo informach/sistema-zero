@@ -13,68 +13,210 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 58-estatistica.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Quatro tempos de espera foram 2, 4, 6 e 20. Qual par traz média e mediana nessa ordem?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>8 e 5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>5 e 8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>8 e 6</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Calcule a média pelo total e a mediana pelas posições centrais.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Quatro tempos de espera foram 2, 4, 6 e 20. Qual par traz média e mediana nessa ordem?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "8 e 5"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as medidas são 6, 8 e 13. Em ordem, a mediana é a do meio: 8.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda.",
+                "hints": [
+                  "A menor vai à esquerda e a maior à direita.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [13, 6, 8],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "A mediana vai ser um dos três números?",
+                    "opcoes": ["Sim, um deles", "Outro número"]
+                  },
+                  "situacao": {
+                    "contexto": "Em 5 dias, você gastou de ônibus R$ 12, R$ 9, R$ 4, R$ 30 e R$ 7. Qual é o gasto mediano por dia?",
+                    "metodos": [
+                      "O do meio da lista, como veio: R$ 4",
+                      "Usar o que costuma gastar por dia",
+                      "Pôr em ordem e pegar o do meio"
+                    ],
+                    "pergunta": "O que garante que a mediana é R$ 9?",
+                    "razoes": [
+                      "Em ordem, há 2 valores abaixo de 9 e 2 acima: 9 é o central.",
+                      "R$ 9 é a média dos 5 dias.",
+                      "O 9 é o valor que mais se repete."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 6 e o 13?"
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda.",
+                    "Em ordem! Complete o registro: 6, quanto, 13?",
+                    "Isso: 6, 8, 13. E qual é a mediana?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 6, 8, 13. A mediana é 8, a do meio.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "R$ 4 está no meio só na ordem dos dias. Antes, ponha os valores em ordem.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a mediana destes 5 dias.",
+                      "É a mesma matemática da aula: 4, 7, 9, 12, 30. O do meio é R$ 9."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Em ordem, 6, 8, 13. A mediana é 8, a do meio.",
+                      "A média é 62 ÷ 5 = 12,40. A mediana é o valor do meio, em ordem.",
+                      "Nenhum valor se repete aqui; isso seria a moda. A mediana vem da ordem."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "5 e 8"
-            },
-            {
-              "id": "c",
-              "label": "8 e 6"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um valor extremo costuma mudar mais a média que a mediana.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.",
+                "hints": ["Olhe a barra do meio. Para a média, some as três e reparta em 3."],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [6, 8, 13],
+                  "muda": {
+                    "barra": 2,
+                    "para": 31
+                  },
+                  "lacunas": ["mediana", "media"],
+                  "plano": ["Mudar uma medida", "A mediana", "A média"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Se o 13 virar 31, o que muda mais?",
+                    "opcoes": ["A mediana", "A média"]
+                  },
+                  "situacao": {
+                    "contexto": "Numa loja, os 5 salários são R$ 2000, 2100, 2200, 2300 e 11400 (o do dono). Qual medida mostra melhor o salário típico?",
+                    "metodos": [
+                      "A mediana: R$ 2200",
+                      "A média: R$ 4000",
+                      "Perguntar a um funcionário quanto ganha"
+                    ],
+                    "pergunta": "Por que a mediana serve melhor aqui?",
+                    "razoes": [
+                      "A mediana é sempre maior que a média.",
+                      "A média dá número quebrado.",
+                      "Um valor extremo puxa a média, mas o do meio continua no meio: 2200."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 31,
+                          "fala": "31 é a ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é a média, a conta dividida. A mediana é a barra do meio."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O 13 virou 31. Olhe a barra do meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é a soma. Reparta em 3."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 era a média de antes. Agora é 31, não 13."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é a mediana. A média é a soma repartida em 3."
+                        }
+                      ],
+                      "outro": "Confira: 6 + 8 + 31, e depois divida por 3."
+                    }
+                  ],
+                  "falas": [
+                    "A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.",
+                    "O 13 virou 31! A fila continua em ordem. Qual é a mediana agora?",
+                    "A mediana ficou 8. E a média? Some 6 + 8 + 31 e reparta em 3."
+                  ],
+                  "explanation": "A mediana ficou 8. A média foi de 9 para 15.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: em ordem, o do meio é 2200. O salário alto quase não mexe nela.",
+                      "20000 ÷ 5 = 4000: o salário do dono puxa a média. Ninguém da equipe ganha isso.",
+                      "Faz sentido na vida, mas não responde: um só salário não resume os 5."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Aqui é menor: 2200 contra 4000. Sem o salário alto, as duas ficam perto.",
+                      "A média deu 4000, redondo. O problema é o valor extremo, não a conta.",
+                      "A mediana ficou 8. A média foi de 9 para 15."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "32 ÷ 4 = 8. A mediana é (4 + 6)/2 = 5."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Se o 20 do conjunto anterior passa a 40, o que acontece com as duas medidas?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>As duas sobem na mesma proporção</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>A média sobe e a mediana fica 5</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>A mediana sobe e a média fica 8</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Confira a ordem e o total separadamente.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Se o 20 do conjunto anterior passa a 40, o que acontece com as duas medidas?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "As duas sobem na mesma proporção"
-            },
-            {
-              "id": "b",
-              "label": "A média sobe e a mediana fica 5"
-            },
-            {
-              "id": "c",
-              "label": "A mediana sobe e a média fica 8"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "O total aumenta, mas as duas posições centrais continuam 4 e 6."
+          ]
         }
       }
     }
@@ -111,17 +253,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

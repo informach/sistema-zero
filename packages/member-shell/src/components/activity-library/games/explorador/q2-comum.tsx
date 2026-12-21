@@ -14,14 +14,20 @@
  */
 export const acertouQ2 = (
   marks: ReadonlySet<string>,
-  play: Readonly<{ revisaoLinha?: number | null; fronteiraCaso?: number | null }>,
+  play: Readonly<{
+    revisaoLinha?: number | null
+    fronteiraCaso?: number | null
+    situacaoMetodo?: number | null
+  }>,
   passou: boolean,
 ) =>
   passou ||
   marks.has('revisao') ||
   play.revisaoLinha != null ||
   marks.has('fronteira') ||
-  play.fronteiraCaso != null
+  play.fronteiraCaso != null ||
+  marks.has('situacao') ||
+  play.situacaoMetodo != null
 
 /** A caixa da tinta clara do fundo (o cinza do registro que ainda não chegou). */
 export const Q2_APAGADO = '#9aa6bb'

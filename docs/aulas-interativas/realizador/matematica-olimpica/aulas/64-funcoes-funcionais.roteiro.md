@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+f(x + y) = f(x) + f(y) e f(1) = 6. Escolha x e y para revelar f(5).
 
-Para inteiros, f(x + y) = f(x) + f(y) e f(1) = 6. Quanto vale f(5)?
+### Agora outro caso
 
-**Apoio.** Escreva 5 como soma de cinco parcelas iguais a 1.
-
-**Resposta e devolutiva.** 30. A regra transforma f(5) em cinco parcelas f(1). O valor é 30.
-
-### Aplique em outro caso
-
-Para uma função aditiva nos inteiros com f(1) = 6, quanto vale f(−2)?
-
-**Apoio.** Use que 2 + (−2) = 0 e que a aditividade força f(0) = 0.
-
-**Resposta e devolutiva.** −12. f(2) vale 12. A soma com f(−2) precisa dar zero.
+Agora f(1) = 7. Escolha x e y até revelar f(4).

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Estrela, círculo, quadrado... Qual fica na posição 24? Primeiro toque no bloco que se repete.
 
-Uma tabela mostra 3, 6, 9, 12 peças para etapas 1, 2, 3, 4. Quantas peças há na etapa 7 se a regra continua?
+### Agora outro caso
 
-**Apoio.** Relacione o número da etapa com grupos de três.
-
-**Resposta e devolutiva.** 21. A etapa 7 usa sete grupos de três, totalizando 21.
-
-### Aplique em outro caso
-
-Uma montagem começa com 4 peças na etapa 1 e recebe mais 2 a cada etapa. Qual regra dá a etapa n?
-
-**Apoio.** Conte n − 1 acréscimos depois da montagem inicial.
-
-**Resposta e devolutiva.** 4 + 2(n − 1). O número de etapas e o número de acréscimos diferem em um.
+Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.

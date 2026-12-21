@@ -13,68 +13,185 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 57-poligonos.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual é a soma dos ângulos internos de um polígono convexo de 9 lados?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>1.440 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>1.620 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>1.260 graus</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Faça uma decomposição em triângulos a partir de um vértice.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual é a soma dos ângulos internos de um polígono convexo de 9 lados?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "1.440 graus"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: são 7 triângulos de 180°: 1260°.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.",
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 9,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "De um canto do polígono de 9 lados saem quantos triângulos?",
+                    "opcoes": ["9", "7", "6"]
+                  },
+                  "situacao": {
+                    "contexto": "Um mestre de obras confere a planta de um quiosque de 8 lados. Quanto devem somar os 8 cantos internos?",
+                    "metodos": [
+                      "Um triângulo por lado: 8 × 180°",
+                      "8 − 2 = 6 triângulos: 6 × 180°",
+                      "Medir cada canto no papel e somar"
+                    ],
+                    "pergunta": "Por que a soma tem que dar 1080°?",
+                    "razoes": [
+                      "Cada canto de um quiosque mede 135°.",
+                      "Cada lado a mais soma 90° ao polígono.",
+                      "De um canto, as diagonais cortam o quiosque em 6 triângulos de 180°."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "6 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 1260,
+                      "erros": [
+                        {
+                          "valor": 1620,
+                          "fala": "1620 usa os 9 lados. Use os 7 triângulos: 7 × 180."
+                        }
+                      ],
+                      "outro": "Confira a conta: 7 × 100 + 7 × 80."
+                    }
+                  ],
+                  "explanation": "Isso! 7 triângulos de 180°: 7 × 180 = 1260°.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "8 × 180 = 1440 conta um triângulo por lado. De um canto, saem 2 triângulos a menos.",
+                      "É a mesma matemática da aula: de um canto saem 6 triângulos. 6 × 180 = 1080°.",
+                      "Faz sentido na obra, mas a medida no papel tem erro: a conta diz quanto a soma tem que dar."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Só se os 8 cantos forem iguais. A soma 1080° vale para qualquer quiosque convexo de 8 lados.",
+                      "Do quadrado (360°) ao pentágono (540°), um lado a mais somou 180°, não 90°.",
+                      "Isso! 7 triângulos de 180°: 7 × 180 = 1260°."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "1.620 graus"
-            },
-            {
-              "id": "c",
-              "label": "1.260 graus"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um polígono de 9 lados vira 7 triângulos de 180°.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
+                "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 7,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#0f5f9e",
+                  "previsao": {
+                    "pergunta": "Com 7 lados, a soma é menor que 1260?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "situacao": {
+                    "contexto": "Num mosaico, os cantos internos de uma peça somam 900°. Quantos lados tem essa peça?",
+                    "metodos": [
+                      "900 ÷ 180 = 5 lados",
+                      "Olhar uma peça parecida e contar",
+                      "900 ÷ 180 = 5 triângulos; lados: 5 + 2"
+                    ],
+                    "pergunta": "O que garante que são 7 lados?",
+                    "razoes": [
+                      "Com n lados saem n − 2 triângulos: 7 − 2 = 5, e 5 × 180 = 900.",
+                      "Cada lado soma 180° ao polígono.",
+                      "Peças de mosaico costumam ter 7 lados."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 900,
+                      "erros": [
+                        {
+                          "valor": 1260,
+                          "fala": "1260 é para 9 lados."
+                        },
+                        {
+                          "valor": 1080,
+                          "fala": "Conte de novo os triângulos."
+                        },
+                        {
+                          "valor": 720,
+                          "fala": "4 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 5 triângulos de 180°: 900°.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "900 ÷ 180 = 5 conta os triângulos. A peça tem 2 lados a mais que triângulos.",
+                      "Faz sentido na oficina, mas não responde: a pergunta é o que a soma 900° garante.",
+                      "É a mesma matemática da aula: 5 triângulos saem de um polígono de 7 lados."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 5 triângulos de 180°: 900°.",
+                      "Então 7 lados dariam 1260°. São os triângulos que valem 180°, e há 2 a menos que lados.",
+                      "Muitas têm 4 ou 6 lados: 6 lados somariam 720°. É a soma 900° que garante 7."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "São 9 − 2 = 7 triângulos, com 180 graus cada."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um polígono convexo foi dividido em 8 triângulos a partir de um vértice. Quantos lados ele tem?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>9</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Desfaça a regra número de triângulos = lados menos 2.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um polígono convexo foi dividido em 8 triângulos a partir de um vértice. Quantos lados ele tem?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "10"
-            },
-            {
-              "id": "b",
-              "label": "8"
-            },
-            {
-              "id": "c",
-              "label": "9"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "O número de lados é dois a mais que o de triângulos."
+          ]
         }
       }
     }
@@ -111,17 +228,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

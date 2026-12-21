@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Três colunas de cubinhos, apoiadas na mesa. Quantos cubinhos há? Escolha uma vista.
 
-Uma placa quadrada foi girada 45 graus. O que ocorre com seus quatro ângulos internos?
+### Agora outro caso
 
-**Apoio.** Imagine a placa inteira rodando sem se deformar.
-
-**Resposta e devolutiva.** Continuam retos. O giro altera a posição da placa, mas preserva medidas de ângulos.
-
-### Aplique em outro caso
-
-Três colunas completas de uma pilha têm alturas 2, 5 e 3 cubos. Quantos cubos há?
-
-**Apoio.** Veja a pilha como três grupos, cada qual contado uma vez.
-
-**Resposta e devolutiva.** 10. As quantidades das colunas se somam: 2 + 5 + 3 = 10.
+Agora colunas de 4, 5 e 6. Quantos cubinhos há ao todo? Use as vistas e o teclado.

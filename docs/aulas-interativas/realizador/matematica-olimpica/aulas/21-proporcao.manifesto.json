@@ -29,68 +29,222 @@
       "plannedVideo": "Título: Proporções encadeadas\n\nFala integral e direção visual no roteiro 21-proporcao.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Três itens iguais custam R$ 27 sem taxa fixa. Quanto custam cinco?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 32</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 54</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 45</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Encontre o preço por unidade antes de ampliar a compra.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Três itens iguais custam R$ 27 sem taxa fixa. Quanto custam cinco?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "R$ 32"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 3 vezes 2000 cm é igual a 6000 cm, que é igual a 60 m.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                "hints": [
+                  "Ponha o 0 da régua no começo do segmento.",
+                  "Cada cm do mapa vale 2000 cm de verdade. E 100 cm = 1 m."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 1,
+                  "escala": 2000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4, 4],
+                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
+                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
+                  },
+                  "situacao": {
+                    "contexto": "A planta de um apartamento está na escala 1 : 50. A sala mede 8 cm na planta. Quantos metros ela tem de verdade?",
+                    "metodos": [
+                      "Medir a sala com passos",
+                      "Fazer 8 × 50 = 400 e dizer 400 m",
+                      "Fazer 8 × 50 cm e passar para metros"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Porque planta de casa sempre usa metros.",
+                      "Cada cm da planta vale 50 cm reais; depois, 100 cm = 1 m.",
+                      "Porque multiplicar sempre aumenta a medida."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "outro": "Olhe o contador: três cm de 2000 cm cada."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 6000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 6000?"
+                    }
+                  ],
+                  "falas": [
+                    "Escala 1 : 2000. Leve a régua até o começo do segmento, ou toque nela.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 2000 cm de verdade. Toque em cada cm.",
+                    "Três cm: complete o registro. 3 × 2000 é igual a quanto?",
+                    "Isso: 6000 cm. Agora passe para metros: 100 cm = 1 m."
+                  ],
+                  "explanation": "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a planta informa.",
+                      "400 está em cm, a unidade da planta. 400 cm são 4 m, não 400 m.",
+                      "É a mesma matemática da aula: 8 × 50 = 400 cm, que são 4 m."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "A escala 1 : 50 não tem unidade: 1 cm vale 50 cm. O metro só entra ao converter.",
+                      "Isso! 3 × 2000 cm = 6000 cm, que são 60 m.",
+                      "Aumentar não basta: 8 × 5 também aumenta e dá 40 cm, que está errado."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "R$ 54"
-            },
-            {
-              "id": "c",
-              "label": "R$ 45"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: mantenha as grandezas e a unidade identificadas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "hints": [
+                  "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
+                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                ],
+                "config": {
+                  "mechanic": "aula_con_escala",
+                  "momento": 2,
+                  "escala": 4000,
+                  "cm": 3,
+                  "cartas": [2, 3, 4],
+                  "lacunas": [5],
+                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "A escala passou para 1 : 4000. E a distância de verdade?",
+                    "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
+                  },
+                  "situacao": {
+                    "contexto": "Um táxi cobra R$ 5 fixos mais R$ 3 por km. Uma corrida de 4 km custou R$ 17. Uma de 8 km vai custar R$ 34?",
+                    "metodos": [
+                      "Refazer a conta: 5 + 8 × 3",
+                      "Dobrar o preço: 2 × 17 = 34",
+                      "Lembrar quanto pagou da última vez"
+                    ],
+                    "pergunta": "O que decide se dá para dobrar?",
+                    "razoes": [
+                      "Corridas maiores sempre custam o dobro.",
+                      "Os dois números são inteiros.",
+                      "Só dobra se a razão preço por km for constante, sem parte fixa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_escala",
+                  "medida": {
+                    "certo": 3,
+                    "erros": [
+                      {
+                        "valor": 2,
+                        "fala": "O segmento passa do 2. Olhe na régua onde ele termina."
+                      },
+                      {
+                        "valor": 4,
+                        "fala": "O segmento termina antes do 4. Olhe na régua."
+                      }
+                    ]
+                  },
+                  "registro": [
+                    {
+                      "certo": 120,
+                      "erros": [
+                        {
+                          "valor": 12000,
+                          "fala": "Isso está em centímetros. A pergunta pede metros."
+                        },
+                        {
+                          "valor": 1200,
+                          "fala": "1 m tem 100 cm, não 10."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "1 m tem 100 cm, não 1000."
+                        }
+                      ],
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 12000?"
+                    }
+                  ],
+                  "falas": [
+                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "O 0 está no começo. Quanto mede o segmento no mapa?",
+                    "Isso: 3 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
+                  ],
+                  "explanation": "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: só a parte por km é proporcional. 5 + 24 = R$ 29.",
+                      "Dobrar paga os R$ 5 fixos duas vezes, mas eles entram uma vez só. Dá R$ 29.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o preço com estas tarifas."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "4 km custam R$ 17 e 8 km custam R$ 29: a parte fixa de R$ 5 não dobra.",
+                      "17 e 34 são inteiros, e mesmo assim o dobro falha: o problema é a parte fixa.",
+                      "Isso! 3 × 4000 cm = 12000 cm, que são 120 m."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Cada item custa 9. Cinco custam 45."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma corrida custa R$ 6 de partida mais R$ 2 por km. Qual custo para 6 km?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>R$ 18</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>R$ 12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>R$ 24</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe a parte fixa da parcela que cresce com a distância.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma corrida custa R$ 6 de partida mais R$ 2 por km. Qual custo para 6 km?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "R$ 18"
-            },
-            {
-              "id": "b",
-              "label": "R$ 12"
-            },
-            {
-              "id": "c",
-              "label": "R$ 24"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "O custo é 6 + 2 × 6 = 18. A tarifa inicial entra uma vez."
+          ]
         }
       }
     },
@@ -187,15 +341,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +367,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.
 
-Três modelos de camiseta podem ser combinados com quatro estampas. Quantas combinações há?
+### Agora outro caso
 
-**Apoio.** Monte uma tabela de linhas para modelos e colunas para estampas.
-
-**Resposta e devolutiva.** 12. Cada um dos três modelos tem quatro opções, totalizando 3 × 4.
-
-### Aplique em outro caso
-
-A loja oferece 3 modelos e 4 estampas, mas proíbe duas combinações distintas. Quantas sobram?
-
-**Apoio.** Conte as células da tabela completa e risque somente as duas proibidas.
-
-**Resposta e devolutiva.** 10. Há 12 combinações na tabela e duas saem, então restam 10.
+Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.

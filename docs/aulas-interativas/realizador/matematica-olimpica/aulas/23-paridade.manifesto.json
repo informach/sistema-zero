@@ -29,68 +29,181 @@
       "plannedVideo": "Título: Ciclos numéricos\n\nFala integral e direção visual no roteiro 23-paridade.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>A soma de dois inteiros ímpares é par ou ímpar?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Ímpar</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Par</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Depende da ordem</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Veja cada ímpar como grupos de dois e uma unidade extra.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "A soma de dois inteiros ímpares é par ou ímpar?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "Ímpar"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois ímpares somam um par; somar outro ímpar produz ímpar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Três ímpares podem somar um número par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "situacao": {
+                    "contexto": "Três entregas custaram R$ 13, R$ 17 e R$ 21. Dá para dividir o total entre 2 pessoas, em partes iguais e sem centavos?",
+                    "metodos": [
+                      "Dois ímpares dão par, então o total é par",
+                      "Ver a paridade: somar três valores ímpares",
+                      "Um paga R$ 1 a mais e pronto"
+                    ],
+                    "pergunta": "O que garante que não dá para dividir igual?",
+                    "razoes": [
+                      "Ímpar + ímpar é par; par + ímpar é ímpar. O total, 51, é ímpar.",
+                      "Tentei dividir de dois jeitos e não deu.",
+                      "Porque o maior valor, 21, é ímpar."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Conte de novo: 3 + 5 dá 8, mais 7."
+                    }
+                  ],
+                  "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Dois ímpares dão par, mas o terceiro ímpar deixa 1 sem par: 13 + 17 + 21 = 51, ímpar.",
+                      "É a mesma matemática da aula: ímpar + ímpar + ímpar dá ímpar. 51 não divide em 2 iguais.",
+                      "Faz sentido na vida, mas não responde: a pergunta é se dá para dividir igual."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                      "Tentativas que falham não provam. Quem decide é a paridade do total: 51 é ímpar.",
+                      "O maior não decide sozinho: 13 + 18 + 21 = 52, que divide em 26 e 26."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "Par"
-            },
-            {
-              "id": "c",
-              "label": "Depende da ordem"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: há 25 casas, número ímpar, e cada dominó cobre duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 5,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma escala de plantão pede duplas fixas. A equipe tem 15 pessoas e ninguém pode ficar sem dupla. Dá para montar?",
+                    "metodos": [
+                      "Deixar quem sobrar de folga",
+                      "Montar duplas até não conseguir mais",
+                      "Ver se 15 se divide em grupos de 2 sem sobra"
+                    ],
+                    "pergunta": "Por que dá para confiar na resposta?",
+                    "razoes": [
+                      "Porque 15 é um número grande.",
+                      "Cada dupla usa 2 pessoas: duplas somam sempre um número par, e 15 é ímpar.",
+                      "Porque toda equipe tem alguém sobrando."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "25 é ímpar: de 2 em 2, não fecha. Olhe a casa 25."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: a pergunta é se todos ficam em duplas.",
+                      "Tentar ajuda a ver, mas uma tentativa não prova que nenhum arranjo dá.",
+                      "É a mesma matemática da aula: 15 = 7 duplas e 1 pessoa. Ímpar: sempre sobra uma."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "O tamanho não decide: com 16 pessoas saem 8 duplas, sem sobra.",
+                      "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                      "Não é regra: com 14 pessoas saem 7 duplas e ninguém sobra."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "As duas unidades extras formam mais um par."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Quantos ímpares há numa sequência de cinco inteiros consecutivos que começa em número par?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>3</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>1</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>2</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Alterne os estados par e ímpar e conte apenas os ímpares.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Quantos ímpares há numa sequência de cinco inteiros consecutivos que começa em número par?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "3"
-            },
-            {
-              "id": "b",
-              "label": "1"
-            },
-            {
-              "id": "c",
-              "label": "2"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A ordem é par, ímpar, par, ímpar, par."
+          ]
         }
       }
     },
@@ -187,15 +300,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -212,5 +325,6 @@
         "blockIds": ["video-23-conferir"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -13,68 +13,193 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 51-calendario.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma atividade começa às 9h45 e dura 90 min. A que horas acaba?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>10h35</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10h15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>11h15</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use a próxima hora cheia como referência no relógio.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma atividade começa às 9h45 e dura 90 min. A que horas acaba?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "10h35"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
+                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 1,
+                  "inicio": 585,
+                  "passo": 15,
+                  "blocos": 6,
+                  "marco": 600,
+                  "nome": "evento",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Até as 10h", "O que passa das 10h"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
+                    "opcoes": ["Mais de 1 hora", "Menos"]
+                  },
+                  "situacao": {
+                    "contexto": "O último ônibus sai às 22h35 e a viagem dura 50 minutos. A que horas ele chega?",
+                    "metodos": [
+                      "Somar como número: 22h85",
+                      "25 min até as 23h, depois mais 25",
+                      "Pedir para avisarem quando chegar"
+                    ],
+                    "pergunta": "Por que esse caminho serve?",
+                    "razoes": [
+                      "Parar na hora cheia faz a troca de 60 minutos por 1 hora.",
+                      "Porque viagem de noite termina antes da meia-noite.",
+                      "Porque minutos se somam como centavos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é o minuto do começo. Conte de 9h45 até 10h."
+                        }
+                      ],
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 10h."
+                    },
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é o evento todo."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é antes das 10h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 10h."
+                    }
+                  ],
+                  "explanation": "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "85 minutos não cabem num horário: 60 minutos viram 1 hora. Chega às 23h25.",
+                      "É a mesma matemática da aula: 25 até as 23h e sobram 25. Chega às 23h25.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a hora da chegada."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                      "Não há essa regra: com 90 minutos de viagem, chegaria à 0h05.",
+                      "Não: 100 centavos fazem 1 real, mas 60 minutos fazem 1 hora."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "10h15"
-            },
-            {
-              "id": "c",
-              "label": "11h15"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
+                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 890,
+                  "passo": 10,
+                  "blocos": 10,
+                  "marco": 900,
+                  "nome": "filme",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 15h", "O que passa das 15h"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "O filme passa das 15h por mais de 1 hora?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "situacao": {
+                    "contexto": "O prazo de 10 dias para entregar documentos começa a contar em 26 de abril. Em que dia ele termina?",
+                    "metodos": [
+                      "Contar como se abril tivesse 31 dias",
+                      "Esperar a empresa avisar o vencimento",
+                      "4 dias até 30 de abril, depois mais 6"
+                    ],
+                    "pergunta": "O que garante o dia 6 de maio?",
+                    "razoes": [
+                      "Prazos sempre terminam no começo do mês.",
+                      "Abril tem 30 dias: 4 fecham o mês, e os 6 que restam caem em maio.",
+                      "Porque 26 + 10 = 36, e basta tirar 30."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "100 é o filme todo."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é antes das 15h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 15h."
+                    }
+                  ],
+                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Abril tem 30 dias. Com 31, daria 5 de maio, um dia antes do certo.",
+                      "Faz sentido na vida, mas não responde: a pergunta é em que dia o prazo termina.",
+                      "É a mesma matemática da aula: 4 dias fecham abril e sobram 6. Termina em 6 de maio."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Não há essa regra: 10 dias a partir de 5 de abril terminam em 15 de abril.",
+                      "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                      "Tirar 30 só vale em mês de 30 dias: de 26 de março, que tem 31, cai em 5 de abril."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Dos 90 minutos, 15 chegam às 10h. Os 75 restantes chegam às 11h15."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma revisão ocorre a cada 7 dias. A primeira foi numa terça. Em qual dia cai a terceira?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Terça</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Quarta</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Quinta</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Cada intervalo corresponde a uma semana completa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma revisão ocorre a cada 7 dias. A primeira foi numa terça. Em qual dia cai a terceira?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Terça"
-            },
-            {
-              "id": "b",
-              "label": "Quarta"
-            },
-            {
-              "id": "c",
-              "label": "Quinta"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Duas semanas após terça caem novamente na terça."
+          ]
         }
       }
     }
@@ -111,17 +236,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }
