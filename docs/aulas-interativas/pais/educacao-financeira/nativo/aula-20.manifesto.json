@@ -29,16 +29,6 @@
       }
     },
     {
-      "key": "certificado",
-      "content": {
-        "kind": "certificate",
-        "title": "Certificado de conclusão",
-        "introLine": "Certificamos que",
-        "coursePhrase": "concluiu o curso Educação financeira em família",
-        "bodyText": "Conheceu formas de conversar sobre escolhas financeiras, acompanhar a prática e rever um plano em família."
-      }
-    },
-    {
       "key": "faca-voce-explorar",
       "content": {
         "kind": "interactive",
@@ -125,13 +115,13 @@
       "title": "Montar o plano de acompanhamento",
       "objective": "Integrar vídeos, atividades, registros e revisão final.",
       "intent": "explanation",
-      "blockKeys": ["video-2", "ponte-2", "certificado"],
+      "blockKeys": ["video-2", "ponte-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-2", "certificado"]
+        "blockIds": ["video-2"]
       }
     },
     {
@@ -148,5 +138,6 @@
         "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["certificado"]
 }

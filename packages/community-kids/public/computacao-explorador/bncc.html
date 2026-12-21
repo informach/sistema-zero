@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,23 +475,23 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
@@ -501,8 +501,8 @@
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio,#observacoesMostra,#observacoesDados > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio,#observacoesMostra,#observacoesDados,#observacoesCidade,#observacoesSustentavel > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -528,6 +528,22 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> O estudante testa a chegada, justifica sua preferência e considera o outro ponto de vista antes de propor uma mudança. Use somente o caso fictício.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesSustentavel"><summary>Mostra Sustentável · O que observar nas 7 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Decisão automática</b> Peça que refaça a fila sem o horário de Beto. A atividade retoma EM13CO06 e EM13CO11 ao comparar métricas e limites do modelo.</p>
+    <p><b>Autoria e acesso</b> Examine o programa gerado, a reação à falha do sensor e a exposição publicada no aparelho. O estudante pode guardar o diário e o cartaz. Perfis, dados e licenças são exemplos fictícios.</p>
+    <p><b>Uso individual</b> A revisão de Lia e o conselho são simulações. Em EM13CO18 e EM13CO19, registre decisões e justificativas. A colaboração e a negociação reais exigem evidência adicional em contexto mediado, opcional e sem efeito nas estrelas.</p></div>
+    <div id="observaveisSustentavel"></div><output aria-live="polite" id="avancoSustentavel">0 de 7 habilidades observadas</output>
+    <button type="button" id="salvarSustentavel">Baixar registro em texto</button> <button type="button" id="focoSustentavel">Ver as 7 habilidades deste nível</button></details>
+    <details id="observacoesCidade"><summary>Cidade em Movimento · O que observar nas 10 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Comparação justa</b> Use os mesmos códigos e registre a preparação antes de comparar as buscas. A energia aqui é uma estimativa didática, sem medir o aparelho.</p>
+    <p><b>Dados abertos</b> Confira os horários e os sentidos no arquivo da ponte Fremont. A duplicata existe só na cópia de treino.</p>
+    <p><b>Percurso individual</b> Os convites, os comentários e a moderação são simulados. Observe como o estudante age. A simulação não atesta colaboração real nem envia dados a outras pessoas.</p></div>
+    <div id="observaveisCidade"></div><output aria-live="polite" id="avancoCidade">0 de 11 habilidades observadas</output>
+    <button type="button" id="salvarCidade">Baixar registro em texto</button> <button type="button" id="focoCidade">Ver as 11 habilidades deste nível</button></details>
     <details id="observacoesDados"><summary>Festival em Dados · O que observar nas 8 atividades</summary>
     <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -668,7 +684,7 @@
       </p>
       <p>
         <b>Manifesto</b>
-        indica que a atividade consta na implementação revisada do Faísca, do Explorador, do Construtor, do Inventor ou do Arquiteto.
+        indica que a atividade consta na implementação revisada do Faísca, do Explorador, do Construtor, do Inventor, do Arquiteto ou do Visionário.
         <b>Plano</b> indica o que ainda exige verificação em atividade implementada. A contagem usa
         o nível principal do código. Retomadas aparecem dentro da mesma ficha.
       </p>
@@ -681,7 +697,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 112 atividades.
+        manifestos de 129 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -2587,9 +2603,9 @@
         'Pensamento computacional',
         'Visionário',
         'Avançado',
-        'Um gerador de formulários',
-        'Monte um gerador que transforme descrições de campos em blocos de validação.',
-        'Mostra a diferença entre mudar um dado e gerar outro programa a partir da descrição.',
+        'Gerador de formulários',
+        'Como incluir uma regra nova sem reescrever cada formulário?',
+        'Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.',
         '',
         'Avançado',
         'Gerar rotinas de checagem para formulários com estruturas distintas.',
@@ -2604,8 +2620,8 @@
         'Visionário',
         'Avançado',
         'Quando o modelo deve parar',
-        'Separe o que uma rotina consegue decidir do que exige contexto ou julgamento.',
-        'Fornece um contraexemplo e delimita quais decisões permanecem humanas.',
+        'Mesmo com menos espera, quando você recusaria a recomendação automática?',
+        'Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.',
         '',
         'Avançado',
         'Estabelecer limites de uma classificação automática de documentos.',
@@ -2780,8 +2796,8 @@
         'Visionário',
         'Avançado',
         'Robô de irrigação',
-        'Projete e programe no simulador um sensor e um atuador com desligamento seguro.',
-        'Demonstra o ciclo de controle em limiares distintos e com leitura ausente.',
+        'Por que dois limites podem evitar que a bomba ligue e desligue a cada leitura?',
+        'Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.',
         '',
         'Avançado',
         'Simular um controlador de recursos com revisão humana.',
@@ -2812,8 +2828,8 @@
         'Visionário',
         'Avançado',
         'A mostra sustentável',
-        'Planeje uma investigação interdisciplinar usando quadro de tarefas, dados e protótipo.',
-        'Conserva versões, autoria e um ajuste coletivo de prazo ou escopo apoiado por evidências.',
+        'Qual decisão de prazo você mudaria se a equipe recebesse mais um dia?',
+        'Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.',
         '',
         'Avançado',
         'Gerir uma melhoria de processo com responsáveis e pontos de controle.',
@@ -2827,9 +2843,9 @@
         'Cultura digital',
         'Visionário',
         'Avançado',
-        'Defesa de proposta',
-        'Prepare um protótipo e uma síntese visual. Considere uma objeção simulada e revise sua proposta.',
-        'Registra uma objeção, a resposta apoiada em dados e o acordo feito.',
+        'Defesa da proposta',
+        'Que nova evidência faria você ampliar o piloto para todos os canteiros?',
+        'Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.',
         '',
         'Intermediário',
         'Negociar uma entrega por apresentação e demonstração.',
@@ -2876,8 +2892,8 @@
         'Visionário',
         'Avançado',
         'Exposição digital',
-        'Produza, integre e publique mídias em uma mostra autorizada, com créditos e alternativas acessíveis.',
-        'Entrega versão publicada em espaço fechado com navegação, autoria e acesso conferidos.',
+        'Que informação da mostra precisa continuar clara para quem não puder ouvir o áudio?',
+        'Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.',
         '',
         'Intermediário',
         'Organizar e disponibilizar um manual multimídia para uma equipe.',
@@ -2940,8 +2956,8 @@
         'Visionário',
         'Avançado',
         'Direitos na entrega',
-        'Audite propriedade intelectual, imagem, dados e termos de distribuição de um projeto.',
-        'Documenta permissões, corrige um uso indevido e explica um direito e um dever na entrega.',
+        'Por que citar quem tirou a foto não resolve a falta de autorização de imagem?',
+        'Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.',
         '',
         'Avançado',
         'Revisar a autorização de uso e distribuição de um produto.',
@@ -4512,12 +4528,90 @@
           ],
         ],
       ],
-      EM13CO02: [],
-      EM13CO03: [],
-      EM13CO04: [],
-      EM13CO05: [],
-      EM13CO06: [],
-      EM13CO07: [],
+      EM13CO02: [
+        [
+          'Intermediário',
+          'Do pedido ao serviço',
+          ['O pedido da estação', 'Programa da reserva', 'A última bicicleta'],
+          'Selecionar requisitos, ordenar verificações e comparar duas versões do serviço de reservas.',
+          'Manifesto',
+          [
+            'Traduz um pedido em duas entradas verificáveis.',
+            'Programa e testa o serviço com passe vencido, estação vazia e retirada válida.',
+            'Compara rastros de execução e localiza a mudança necessária.',
+          ],
+        ],
+      ],
+      EM13CO03: [
+        [
+          'Intermediário',
+          'Buscar sem desperdiçar',
+          ['Uma lista em ordem', 'Quanto custa preparar?', 'Quando a escolha muda?'],
+          'Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.',
+          'Manifesto',
+          [
+            'Executa as duas buscas na mesma entrada e confere seus resultados.',
+            'Testa uma ausência e contabiliza a preparação.',
+            'Justifica a escolha por correção, custo, memória, energia estimada e manutenção.',
+          ],
+        ],
+      ],
+      EM13CO04: [
+        [
+          'Avançado',
+          'Gerador de formulários',
+          ['Do campo ao código', 'Uma nova oficina', 'Dado ou programa?'],
+          'Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa.',
+          'Manifesto',
+          [
+            'Constrói duas transformações de descrições em código.',
+            'Gera outra versão e compara as saídas para os mesmos dados.',
+            'Distingue a alteração de uma entrada da geração de outro programa.',
+          ],
+        ],
+      ],
+      EM13CO05: [
+        [
+          'Avançado',
+          'Quando o modelo deve parar',
+          ['Uma vaga por horário', 'O custo de incluir', 'Sem informação'],
+          'Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.',
+          'Manifesto',
+          [
+            'Reconstitui a alocação e identifica um pedido ignorado.',
+            'Compara duas políticas por espera média e exclusão.',
+            'Demonstra um contraexemplo e propõe revisão humana com contestação.',
+          ],
+        ],
+      ],
+      EM13CO06: [
+        [
+          'Intermediário',
+          'Buscar sem desperdiçar',
+          ['Uma lista em ordem', 'Quanto custa preparar?', 'Quando a escolha muda?'],
+          'Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.',
+          'Manifesto',
+          [
+            'Executa as duas buscas na mesma entrada e confere seus resultados.',
+            'Testa uma ausência e contabiliza a preparação.',
+            'Justifica a escolha por correção, custo, memória, energia estimada e manutenção.',
+          ],
+        ],
+      ],
+      EM13CO07: [
+        [
+          'Intermediário',
+          'Serviço em dia de pico',
+          ['Conexão com o mapa', 'A hora de saída', 'Uma falha em quatro testes'],
+          'Reconstituir um acesso pela rede, localizar gargalos e testar a redundância de um serviço.',
+          'Manifesto',
+          [
+            'Distingue equipamentos, resolução de nomes e protocolo de acesso.',
+            'Mede a vazão antes e depois de alterar uma dependência.',
+            'Recupera o serviço e interpreta o limite da amostra.',
+          ],
+        ],
+      ],
       EM13CO08: [
         [
           'Básico',
@@ -4546,7 +4640,20 @@
           ],
         ],
       ],
-      EM13CO10: [],
+      EM13CO10: [
+        [
+          'Intermediário',
+          'Como a sugestão foi feita?',
+          ['O que conta como exemplo?', 'Novos registros', 'Uma pista que faltou'],
+          'Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.',
+          'Manifesto',
+          [
+            'Identifica os dados que sustentam a previsão.',
+            'Modifica o conjunto de treino e acompanha a decisão.',
+            'Distingue padrões úteis, lacunas e decisão humana.',
+          ],
+        ],
+      ],
       EM13CO11: [
         [
           'Básico',
@@ -4561,7 +4668,20 @@
           ],
         ],
       ],
-      EM13CO12: [],
+      EM13CO12: [
+        [
+          'Intermediário',
+          'Dados da mobilidade',
+          ['Escolha da fonte', 'Uma hora repetida', 'Um gráfico que se sustenta'],
+          'Selecionar uma fonte pública, remover uma duplicata e comunicar uma conclusão limitada aos horários observados.',
+          'Manifesto',
+          [
+            'Seleciona a fonte pública e a medida adequada.',
+            'Limpa o recorte e calcula o total sem dupla contagem.',
+            'Produz uma visualização com fonte, tratamento, unidade e limite.',
+          ],
+        ],
+      ],
       EM13CO13: [
         [
           'Básico',
@@ -4602,12 +4722,90 @@
           ],
         ],
       ],
-      EM13CO15: [],
-      EM13CO16: [],
-      EM13CO17: [],
-      EM13CO18: [],
-      EM13CO19: [],
-      EM13CO20: [],
+      EM13CO15: [
+        [
+          'Intermediário',
+          'Um botão que exclui',
+          ['Estudo com teclado', 'Trabalho em movimento', 'Lazer sem barreiras'],
+          'Identificar uma barreira de foco e testar o uso de um botão por toque e teclado.',
+          'Manifesto',
+          [
+            'Reproduz uma barreira de navegação pelo teclado.',
+            'Ajusta área e rótulo e compara a prévia.',
+            'Verifica se teclado e toque chegam ao mesmo resultado.',
+          ],
+        ],
+      ],
+      EM13CO16: [
+        [
+          'Avançado',
+          'Robô de irrigação',
+          ['Circuito do canteiro', 'Dois limites', 'Falha durante a rega'],
+          'Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura.',
+          'Manifesto',
+          [
+            'Distingue entrada, processamento e atuação.',
+            'Configura e testa uma regra com memória.',
+            'Simula perda de sinal, parada e recuperação.',
+          ],
+        ],
+      ],
+      EM13CO17: [
+        [
+          'Intermediário',
+          'Rede do projeto',
+          ['Convite para a revisão', 'Acordo de uso', 'Fim da revisão'],
+          'Configurar permissões, revisar uma contribuição simulada e encerrar o acesso preservando o histórico.',
+          'Manifesto',
+          [
+            'Cria o espaço e aplica o menor privilégio necessário.',
+            'Aplica o retorno recebido e as condições legais e éticas.',
+            'Encerra o acesso temporário sem apagar o registro.',
+          ],
+        ],
+      ],
+      EM13CO18: [
+        [
+          'Avançado',
+          'A mostra sustentável',
+          ['Plano de investigação', 'Versão com autoria', 'Prazo revisto'],
+          'Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma.',
+          'Manifesto',
+          [
+            'Organiza um quadro de dependências com dados, código e análise.',
+            'Integra uma contribuição simulada com histórico e atribuição.',
+            'Revisa o escopo com base em prazo e dependências e registra a decisão.',
+          ],
+        ],
+      ],
+      EM13CO19: [
+        [
+          'Avançado',
+          'Defesa da proposta',
+          ['A evidência do piloto', 'Uma objeção', 'Uma contraproposta'],
+          'Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado.',
+          'Manifesto',
+          [
+            'Quantifica a diferença e limita a conclusão ao piloto.',
+            'Seleciona uma mídia e usa um teste para responder à objeção.',
+            'Negocia escopo e critério de revisão dentro do orçamento.',
+          ],
+        ],
+      ],
+      EM13CO20: [
+        [
+          'Intermediário',
+          'O alcance da divulgação',
+          ['Qual aviso vale?', 'Aviso no mural', 'A rota mudou'],
+          'Conferir a origem de um aviso e corrigir uma publicação para o mesmo público no mural simulado.',
+          'Manifesto',
+          [
+            'Confere autoria, data e alcance da informação.',
+            'Cria e disponibiliza um aviso em espaço virtual restrito.',
+            'Retifica a informação e avalia os efeitos da circulação.',
+          ],
+        ],
+      ],
       EM13CO21: [
         [
           'Básico',
@@ -4622,8 +4820,34 @@
           ],
         ],
       ],
-      EM13CO22: [],
-      EM13CO23: [],
+      EM13CO22: [
+        [
+          'Avançado',
+          'Exposição digital',
+          ['Componha a abertura', 'Som e leitura', 'Publicar no aparelho'],
+          'Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente.',
+          'Manifesto',
+          [
+            'Cria uma capa com mídia visual, legenda e autoria.',
+            'Integra áudio, transcrição e alternativa ao gráfico.',
+            'Publica no espaço local e verifica acesso, autoria e navegação.',
+          ],
+        ],
+      ],
+      EM13CO23: [
+        [
+          'Intermediário',
+          'Quem participa da conversa?',
+          ['Poucas vozes', 'Duas regras, uma fila', 'O que ficou de fora?'],
+          'Medir a concentração de mensagens, comparar regras de visibilidade e avaliar um canal de participação.',
+          'Manifesto',
+          [
+            'Distingue volume, concentração e participação.',
+            'Testa o efeito de duas regras sobre a visibilidade.',
+            'Reconhece exclusão e escolhe um indicador de participação.',
+          ],
+        ],
+      ],
       EM13CO24: [
         [
           'Básico',
@@ -4638,8 +4862,34 @@
           ],
         ],
       ],
-      EM13CO25: [],
-      EM13CO26: [],
+      EM13CO25: [
+        [
+          'Intermediário',
+          'O debate precisa de ajuda',
+          ['Uma resposta que acolhe', 'Pare a exposição', 'Apoio depois do relato'],
+          'Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.',
+          'Manifesto',
+          [
+            'Formula uma resposta respeitosa com alternativa de participação.',
+            'Oculta o comentário e abre o canal de denúncia sem expor a mensagem.',
+            'Conclui o relato com evidência mínima e oferece apoio em particular.',
+          ],
+        ],
+      ],
+      EM13CO26: [
+        [
+          'Avançado',
+          'Direitos na entrega',
+          ['Crédito da adaptação', 'Imagem e finalidade', 'Termos de distribuição'],
+          'Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem.',
+          'Manifesto',
+          [
+            'Aplica condições de atribuição e indicação de alterações.',
+            'Corrige dois usos fora da autorização registrada.',
+            'Delimita a distribuição e mantém um canal de revisão dos direitos.',
+          ],
+        ],
+      ],
     },
     review = {
       EF08CO07: "Justifica a fonte, a autorização e a escolha do público antes de compartilhar.",
@@ -4854,7 +5104,17 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Básico'
     by('observacoesDados').open = true
   }
-  band.selectedIndex = dados ? 5 : festival || estudio || mostra ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const cidade = document.documentElement.dataset.faixa === 'cidade'
+  if (cidade) {
+    level.value = 'Intermediário'
+    by('observacoesCidade').open = true
+  }
+  const sustentavel = document.documentElement.dataset.faixa === 'sustentavel'
+  if (sustentavel) {
+    level.value = 'Avançado'
+    by('observacoesSustentavel').open = true
+  }
+  band.selectedIndex = dados || cidade || sustentavel ? 5 : festival || estudio || mostra ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -5496,7 +5756,152 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarDados').hidden = !dados
+  const cidadeObservations = {
+    EM13CO02: 'Relaciona cada detalhe a uma necessidade e testa a mudança entre versões.',
+    EM13CO03: 'Apresenta medições comparáveis e uma condição em que a escolha muda.',
+    EM13CO06: 'Recomenda uma opção com métricas e justifica um critério preterido.',
+    EM13CO07:
+      'Localiza uma dependência, mede o efeito na confiabilidade e explica um limite de escala.',
+    EM13CO10:
+      'Relaciona dados, padrões e previsão e explica um erro, um uso possível e um limite da IA.',
+    EM13CO12: 'Entrega uma visualização reproduzível com origem, transformação e limites.',
+    EM13CO15: 'Documenta uma barreira e compara a qualidade de uso antes e depois de uma revisão.',
+    EM13CO17: 'Demonstra a entrada de um colaborador, uma revisão e uma restrição de acesso.',
+    EM13CO20: 'Avalia consequências da circulação e mostra como retificar o conteúdo.',
+    EM13CO23: 'Mostra o efeito de uma regra nos vínculos, na participação e na comunidade.',
+    EM13CO25: 'Argumenta com respeito a diferenças, interrompe a exposição e aciona o canal correto.',
+  }
+  const cidadePrompts = Object.fromEntries(rows.map((r) => [r[0], r[9]]))
+  by('observaveisCidade').innerHTML = Object.entries(cidadeObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Intermediário' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        cidadePrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisCidade').onchange = () =>
+    (by('avancoCidade').textContent =
+      document.querySelectorAll('#observaveisCidade input:checked').length +
+      ' de 11 habilidades observadas')
+  by('salvarCidade').onclick = () => {
+    const notes = [
+      'Computação · Visionário · Intermediário',
+      'Cidade em Movimento',
+      by('avancoCidade').textContent,
+      '',
+    ]
+    for (const item of by('observaveisCidade').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesCidade').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoCidade').onclick = () => {
+    clearFilters()
+    level.value = 'Intermediário'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarCidade').hidden = !cidade
+  const sustentavelObservations = {
+    EM13CO04:
+      'Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.',
+    EM13CO05:
+      'Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.',
+    EM13CO16:
+      'Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.',
+    EM13CO18:
+      'Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.',
+    EM13CO19:
+      'Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.',
+    EM13CO22:
+      'Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.',
+    EM13CO26:
+      'Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.',
+  }
+  const sustentavelPrompts = Object.fromEntries(rows.map((r) => [r[0], r[9]]))
+  by('observaveisSustentavel').innerHTML = Object.entries(sustentavelObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Avançado' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        sustentavelPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisSustentavel').onchange = () =>
+    (by('avancoSustentavel').textContent =
+      document.querySelectorAll('#observaveisSustentavel input:checked').length +
+      ' de 7 habilidades observadas')
+  by('salvarSustentavel').onclick = () => {
+    const notes = [
+      'Computação · Visionário · Avançado',
+      'Mostra Sustentável',
+      by('avancoSustentavel').textContent,
+      '',
+    ]
+    for (const item of by('observaveisSustentavel').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesSustentavel').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoSustentavel').onclick = () => {
+    clearFilters()
+    level.value = 'Avançado'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarSustentavel').hidden = !sustentavel
   function render() {
+    by('observacoesSustentavel').hidden = band.value !== 'Visionário' || (!!level.value && level.value !== 'Avançado')
+
+    by('observacoesCidade').hidden = band.value !== 'Visionário' || (!!level.value && level.value !== 'Intermediário')
+
     by('observacoesDados').hidden = band.value !== 'Visionário' || (!!level.value && level.value !== 'Básico')
 
     by('observacoesMostra').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Avançado')
@@ -5557,7 +5962,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. A pesquisa real é uma extensão opcional com acompanhamento.',
       'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. A prática individual de EF07CO03 e EF07CO05 não comprova colaboração. Em uma extensão opcional, observe a contribuição de cada participante.',
       'As 33 habilidades do Arquiteto estão nos manifestos. São seis no Básico, 14 no Intermediário e 13 no Avançado. Nos projetos EF08CO04 e EF09CO02, observe uma colaboração real separadamente, em extensão opcional.',
-      'O Festival em Dados trabalha oito das 26 habilidades do Ensino Médio. Outras 11 estão previstas no Intermediário e sete no Avançado.',
+      'Os manifestos do Visionário cobrem as 26 habilidades do Ensino Médio. O Básico reúne oito, o Intermediário acrescenta onze e o Avançado, sete.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
     ][band.selectedIndex]
     const visible = items.filter(

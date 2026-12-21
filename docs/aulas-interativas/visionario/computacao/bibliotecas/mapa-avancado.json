@@ -1,0 +1,90 @@
+{
+  "biblioteca": "computacao-visionario-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-visionario-avancado-gerador",
+      "titulo": "Gerador de formulários",
+      "bncc": ["EM13CO04"],
+      "rodadas": ["Do campo ao código", "Uma nova oficina", "Dado ou programa?"],
+      "evidencias": [
+        "Constrói duas transformações de descrições em código.",
+        "Gera outra versão e compara as saídas para os mesmos dados.",
+        "Distingue a alteração de uma entrada da geração de outro programa."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-visionario-avancado-limites",
+      "titulo": "Quando o modelo deve parar",
+      "bncc": ["EM13CO05"],
+      "rodadas": ["Uma vaga por horário", "O custo de incluir", "Sem informação"],
+      "evidencias": [
+        "Reconstitui a alocação e identifica um pedido ignorado.",
+        "Compara duas políticas por espera média e exclusão.",
+        "Demonstra um contraexemplo e propõe revisão humana com contestação."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-visionario-avancado-irrigacao",
+      "titulo": "Robô de irrigação",
+      "bncc": ["EM13CO16"],
+      "rodadas": ["Circuito do canteiro", "Dois limites", "Falha durante a rega"],
+      "evidencias": [
+        "Distingue entrada, processamento e atuação.",
+        "Configura e testa uma regra com memória.",
+        "Simula perda de sinal, parada e recuperação."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-visionario-avancado-projeto",
+      "titulo": "A mostra sustentável",
+      "bncc": ["EM13CO18"],
+      "rodadas": ["Plano de investigação", "Versão com autoria", "Prazo revisto"],
+      "evidencias": [
+        "Organiza um quadro de dependências com dados, código e análise.",
+        "Integra uma contribuição simulada com histórico e atribuição.",
+        "Revisa o escopo com base em prazo e dependências e registra a decisão."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-visionario-avancado-defesa",
+      "titulo": "Defesa da proposta",
+      "bncc": ["EM13CO19"],
+      "rodadas": ["A evidência do piloto", "Uma objeção", "Uma contraproposta"],
+      "evidencias": [
+        "Quantifica a diferença e limita a conclusão ao piloto.",
+        "Seleciona uma mídia e usa um teste para responder à objeção.",
+        "Negocia escopo e critério de revisão dentro do orçamento."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-visionario-avancado-direitos",
+      "titulo": "Direitos na entrega",
+      "bncc": ["EM13CO26"],
+      "rodadas": ["Crédito da adaptação", "Imagem e finalidade", "Termos de distribuição"],
+      "evidencias": [
+        "Aplica condições de atribuição e indicação de alterações.",
+        "Corrige dois usos fora da autorização registrada.",
+        "Delimita a distribuição e mantém um canal de revisão dos direitos."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-visionario-avancado-exposicao",
+      "titulo": "Exposição digital",
+      "bncc": ["EM13CO22"],
+      "rodadas": ["Componha a abertura", "Som e leitura", "Publicar no aparelho"],
+      "evidencias": [
+        "Cria uma capa com mídia visual, legenda e autoria.",
+        "Integra áudio, transcrição e alternativa ao gráfico.",
+        "Publica no espaço local e verifica acesso, autoria e navegação."
+      ]
+    }
+  ]
+}

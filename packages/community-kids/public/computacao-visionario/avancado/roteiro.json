@@ -1,0 +1,405 @@
+{
+  "title": "Mostra Sustentável",
+  "label": "Computação · Visionário · Avançado",
+  "games": [
+    {
+      "title": "Gerador de formulários",
+      "area": "Metaprogramação",
+      "bncc": "EM13CO04",
+      "icon": "code-xml",
+      "adult": "Observe se o estudante transforma descrições em instruções e executa o programa resultante com exemplos diferentes.",
+      "ask": "Como incluir uma regra nova sem reescrever cada formulário?",
+      "rounds": [
+        [
+          "Do campo ao código",
+          "Associe cada campo a uma regra. O gerador deve aceitar o título Horta e rejeitar um título vazio e 2,5 vagas.",
+          "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo.",
+          "Você programou um gerador. Cada descrição agora produz uma instrução de validação.",
+          "Teste o valor 2,5 para uma contagem e um título vazio. Que regra detecta cada erro?"
+        ],
+        [
+          "Uma nova oficina",
+          "A oficina passou de 6 para 9 vagas. Mude a descrição e confira o programa gerado para grupos de 8, 9 e 10.",
+          "O número de pessoas é um dado de teste. A capacidade faz parte da regra.",
+          "A nova regra aceita 8 e 9 pessoas e ainda barra um grupo de 10. O gerador mudou o programa.",
+          "Confira o grupo que ocupa exatamente as nove vagas."
+        ],
+        [
+          "Dado ou programa?",
+          "O formulário já aceita de 1 a 9 pessoas. Corrija a inscrição para 7 sem mudar a regra e execute os dois testes.",
+          "A outra inscrição, de 10 pessoas, deve continuar recusada.",
+          "Só a entrada mudou. O mesmo programa conferiu as duas inscrições.",
+          "Compare a regra atual com a original. A inscrição mudou a capacidade da oficina?"
+        ]
+      ]
+    },
+    {
+      "title": "Quando o modelo deve parar",
+      "area": "Limites da automação",
+      "bncc": "EM13CO05",
+      "icon": "clock",
+      "adult": "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
+      "ask": "Mesmo com menos espera, quando você recusaria a recomendação automática?",
+      "rounds": [
+        [
+          "Uma vaga por horário",
+          "A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
+          "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana.",
+          "Ana ocupou a única opção de Beto. A rotina não procurou uma troca.",
+          "Confira quem só podia vir às 14 h e quem já estava nessa vaga."
+        ],
+        [
+          "O custo de incluir",
+          "Teste as duas regras. Escolha a que atende todos e calcule quanto aumenta a espera média por pessoa atendida.",
+          "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos.",
+          "Dar prioridade a quem tem menos opções inclui Beto. A espera de 120 minutos de Ana eleva a média em 40.",
+          "Na regra que inclui todos, apenas Ana espera. Divida a espera dela entre os três atendidos."
+        ],
+        [
+          "Sem informação",
+          "Apague o horário de Beto. Configure a resposta à falta de dados e teste se ele consegue corrigir o registro.",
+          "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu.",
+          "Com o pedido em revisão, Beto corrigiu o horário. Uma pessoa poderá conferir a nova proposta antes de confirmá-la.",
+          "Um dado ausente não prova que Beto não pode vir. Deixe a decisão em aberto."
+        ]
+      ]
+    },
+    {
+      "title": "Robô de irrigação",
+      "area": "Sensor e controle",
+      "bncc": "EM13CO16",
+      "icon": "circuit-board",
+      "adult": "Verifique se o estudante programa o ciclo completo da bomba, testa os dois limites e trata a falha do sensor.",
+      "ask": "Por que dois limites podem evitar que a bomba ligue e desligue a cada leitura?",
+      "rounds": [
+        [
+          "Circuito do canteiro",
+          "Monte o circuito. Escolha o componente que mede a umidade e o que envia água ao solo.",
+          "Um sensor lê uma grandeza. Um atuador muda algo no ambiente.",
+          "A sonda informa a umidade. O controlador lê esse valor e pode acionar a bomba.",
+          "Uma lâmpada só sinaliza. Que peça consegue molhar a terra?"
+        ],
+        [
+          "Dois limites",
+          "Ligue a bomba abaixo de 35% e desligue a partir de 55%. Selecione uma leitura para inspecionar o ciclo.",
+          "Observe a leitura de 35%. A bomba começa desligada. Em 34%, ela precisa ligar.",
+          "Em 34% a bomba ligou. Em 54% continuou ligada e em 55% desligou. A memória evita trocas desnecessárias.",
+          "Confira as leituras nas bordas. Em 35% a bomba não deve iniciar e em 55% deve parar."
+        ],
+        [
+          "Falha durante a rega",
+          "A bomba estava ligada e a leitura sumiu. Programe uma parada segura e decida quando retomar o controle automático.",
+          "Sem leitura não dá para saber se o canteiro ainda precisa de água.",
+          "O robô interrompeu a rega e esperou uma medição válida. A leitura de 60% manteve a bomba desligada.",
+          "Um temporizador não confirma a volta da sonda. O que acontece se a falha continuar?"
+        ]
+      ]
+    },
+    {
+      "title": "A mostra sustentável",
+      "area": "Gestão de projeto",
+      "bncc": "EM13CO18",
+      "icon": "clipboard-list",
+      "adult": "Observe o uso do quadro, da medição e das versões. A revisão fictícia exercita decisões de gestão. A colaboração entre pessoas exige observação separada.",
+      "ask": "Qual decisão de prazo você mudaria se a equipe recebesse mais um dia?",
+      "rounds": [
+        [
+          "Plano de investigação",
+          "Ordene as tarefas da mostra. Cada entrega precisa ficar pronta antes da tarefa que a utiliza.",
+          "O programa precisa da faixa de umidade. A comparação precisa de um programa funcionando.",
+          "O plano liga Biologia, programação e análise de dados. Cada entrega tem um uso definido.",
+          "Verifique as dependências. Como medir a economia sem antes testar o controle?"
+        ],
+        [
+          "Versão com autoria",
+          "Abra a revisão de Lia. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+          "Uma correção muda a leitura, não a pessoa que a registrou.",
+          "A nova ficha mantém o registro anterior e identifica Lia como fonte da correção.",
+          "Confira se a primeira leitura continua disponível e quem assinou a nova medição."
+        ],
+        [
+          "Prazo revisto",
+          "A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
+          "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?",
+          "O plano cabe em três dias. O registro explica por que a animação foi adiada.",
+          "Somar as durações não basta. A mostra precisa da validação da bomba e da análise."
+        ]
+      ]
+    },
+    {
+      "title": "Defesa da proposta",
+      "area": "Argumentação com dados",
+      "bncc": "EM13CO19",
+      "icon": "megaphone",
+      "adult": "Observe se o estudante combina gráfico, demonstração e texto para responder a uma objeção e rever o escopo com um interlocutor simulado.",
+      "ask": "Que nova evidência faria você ampliar o piloto para todos os canteiros?",
+      "rounds": [
+        [
+          "A evidência do piloto",
+          "Compare dois períodos de sete dias. Ajuste a economia em litros e escolha a afirmação que o gráfico sustenta.",
+          "Subtraia o consumo do robô do consumo manual. O piloto envolveu apenas um canteiro.",
+          "A diferença foi de 30 litros neste teste. Um teste não garante economia em toda estação.",
+          "A comparação é de um único canteiro. Separe o resultado medido de uma promessa futura."
+        ],
+        [
+          "Uma objeção",
+          "O conselho pergunta se a bomba pode inundar a horta. Demonstre a falha do sensor e responda com a evidência adequada.",
+          "O gráfico mede consumo. A demonstração da falha testa o desligamento.",
+          "A demonstração mostra a parada na perda do sinal. Ainda precisamos testar outras falhas.",
+          "O consumo da semana não mostra como o controlador reage ao perder o sinal."
+        ],
+        [
+          "Uma contraproposta",
+          "O conselho tem R$ 180. Apresente o custo de um piloto com vistoria e responda à condição para ampliar o projeto.",
+          "Uma unidade custa 120 reais e a vistoria custa 40. Veja o que o conselho pede antes de ampliar.",
+          "Acordo registrado. Um canteiro com vistoria custa 160 reais. A ampliação depende dos resultados.",
+          "Confira o orçamento e a condição do conselho. A ampliação pode ser decidida antes do novo teste?"
+        ]
+      ]
+    },
+    {
+      "title": "Direitos na entrega",
+      "area": "Direito digital",
+      "bncc": "EM13CO26",
+      "icon": "shield-check",
+      "adult": "Observe se a auditoria distingue licença de obra, uso de imagem e finalidade dos dados pessoais. As autorizações são fictícias.",
+      "ask": "Por que citar quem tirou a foto não resolve a falta de autorização de imagem?",
+      "rounds": [
+        [
+          "Crédito da adaptação",
+          "Você adaptou as cores de uma ilustração. Monte um crédito que identifique a fonte, a licença e a mudança.",
+          "A licença permite adaptar com atribuição. Registre também o que foi alterado.",
+          "O crédito identifica a obra, a autora, a licença e a adaptação. A versão aponta para a fonte.",
+          "Indicar só o nome não informa a licença nem o que mudou na imagem."
+        ],
+        [
+          "Imagem e finalidade",
+          "O retrato foi autorizado apenas para o mural da sala. Prepare a versão digital sem usar o rosto nem os contatos da inscrição.",
+          "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade.",
+          "A versão usa apenas o desenho. Os telefones permanecem fora da exposição.",
+          "O mural da sala e a mostra digital têm públicos diferentes. O telefone é necessário para entender a horta?"
+        ],
+        [
+          "Termos de distribuição",
+          "Leia as duas permissões. Escolha onde exibir a montagem com áudio e como atender um pedido de retirada.",
+          "As mídias têm permissões distintas. A montagem precisa respeitar ambas.",
+          "A sala local atende às duas autorizações. O registro permite localizar e retirar a mídia se necessário.",
+          "O desenho admite redistribuição, mas onde o áudio pode ser ouvido? Consulte os dois termos."
+        ]
+      ]
+    },
+    {
+      "title": "Exposição digital",
+      "area": "Produção multimídia",
+      "bncc": "EM13CO22",
+      "icon": "panels-top-left",
+      "adult": "Peça que abra a mostra publicada neste dispositivo, navegue pelas duas telas, teste a narração e confira a alternativa textual. Nenhum conteúdo sai do aparelho.",
+      "ask": "Que informação da mostra precisa continuar clara para quem não puder ouvir o áudio?",
+      "rounds": [
+        [
+          "Componha a abertura",
+          "Escolha uma capa, combine a imagem com uma legenda verificável e inclua o crédito da ilustração.",
+          "A ilustração representa o piloto. Uma medida local não é garantia de economia permanente.",
+          "A abertura combina imagem, autoria e uma conclusão limitada à semana observada.",
+          "Uma exposição precisa identificar a autoria e distinguir o resultado do teste de uma garantia."
+        ],
+        [
+          "Som e leitura",
+          "Ouça ou leia o relato. Escolha a transcrição fiel e uma descrição do gráfico que funcione sem as cores.",
+          "A alternativa ao gráfico precisa identificar as duas medições. A transcrição preserva a informação do áudio.",
+          "Agora o visitante pode ler a fala e comparar os números mesmo sem ver as barras.",
+          "Compare o texto com o roteiro e confira se os dois volumes aparecem na descrição."
+        ],
+        [
+          "Publicar no aparelho",
+          "Visite as duas telas da prévia. Confira a navegação e escolha um destino permitido para publicar a mostra neste aparelho.",
+          "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta.",
+          "A mostra está nesta sala local. Abra pelo mapa, confira as duas telas ou baixe um cartaz sem o áudio.",
+          "O áudio tem uso local. Volte à abertura depois de conferir os dados antes de publicar."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Constrói duas transformações de descrições em código.",
+      "Gera outra versão e compara as saídas para os mesmos dados.",
+      "Distingue a alteração de uma entrada da geração de outro programa."
+    ],
+    [
+      "Reconstitui a alocação e identifica um pedido ignorado.",
+      "Compara duas políticas por espera média e exclusão.",
+      "Demonstra um contraexemplo e propõe revisão humana com contestação."
+    ],
+    [
+      "Distingue entrada, processamento e atuação.",
+      "Configura e testa uma regra com memória.",
+      "Simula perda de sinal, parada e recuperação."
+    ],
+    [
+      "Organiza um quadro de dependências com dados, código e análise.",
+      "Integra uma contribuição simulada com histórico e atribuição.",
+      "Revisa o escopo com base em prazo e dependências e registra a decisão."
+    ],
+    [
+      "Quantifica a diferença e limita a conclusão ao piloto.",
+      "Seleciona uma mídia e usa um teste para responder à objeção.",
+      "Negocia escopo e critério de revisão dentro do orçamento."
+    ],
+    [
+      "Aplica condições de atribuição e indicação de alterações.",
+      "Corrige dois usos fora da autorização registrada.",
+      "Delimita a distribuição e mantém um canal de revisão dos direitos."
+    ],
+    [
+      "Cria uma capa com mídia visual, legenda e autoria.",
+      "Integra áudio, transcrição e alternativa ao gráfico.",
+      "Publica no espaço local e verifica acesso, autoria e navegação."
+    ]
+  ],
+  "msg": {
+    "intro": "Escolha uma das sete atividades. Cada atividade tem três rodadas.",
+    "finish": "Você concluiu as vinte e uma rodadas da mostra.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora."
+  },
+  "more": [
+    "Os campos são título obrigatório e vagas inteiras entre um e seis.",
+    "Cada coluna mostra um grupo. Compare a capacidade antiga e o limite gerado para oito, nove e dez pessoas.",
+    "A capacidade original é nove. Mude a quantidade informada.",
+    "Ana aceita das quatorze às dezesseis horas. Beto aceita só quatorze e Cris só quinze.",
+    "Compare o número de pedidos sem vaga e a espera de quem foi atendido.",
+    "Remova o horário, faça as duas escolhas e use Testar correção.",
+    "O controlador recebe um sinal e envia um comando.",
+    "A bomba começa desligada. As leituras são trinta e cinco, trinta e quatro, cinquenta e quatro e cinquenta e cinco por cento.",
+    "A sequência começa com solo seco, perde o sinal e termina com sessenta por cento.",
+    "Biologia indica a faixa de umidade. O programa usa essa faixa e a análise precisa do robô pronto.",
+    "Consulte a ficha de campo e a sugestão de revisão.",
+    "O teste leva dois dias, a análise leva um e a animação leva um.",
+    "Rega manual, cento e vinte litros. Rega automática, noventa litros.",
+    "Observe o estado da bomba quando o sinal da sonda desaparece.",
+    "O limite é de cento e oitenta reais. Inclua quarenta reais para a vistoria e apresente a proposta ao conselho.",
+    "O desenho Canteiro é de Lia e usa licença Creative Commons Atribuição quatro ponto zero.",
+    "A foto só pode ir ao mural físico da sala. Os contatos servem para confirmar horários.",
+    "Confira a autorização para o áudio antes de escolher o público.",
+    "O desenho é de Lia e o piloto durou uma semana.",
+    "Na semana do teste, o robô usou trinta litros a menos no canteiro.",
+    "Visite a tela de dados e retorne à abertura."
+  ],
+  "why": [
+    [
+      "Um título com letras falhou. Qual teste verifica se há conteúdo sem exigir um número?",
+      "Com a sua regra, duas vagas e meia passam. Escolha a instrução que verifica se o valor é inteiro."
+    ],
+    [
+      "O grupo de oito ainda foi recusado. Veja a capacidade gerada na linha nova.",
+      "Oito pessoas passaram, mas a nona foi barrada. A oficina pode ficar com uma vaga ociosa.",
+      "Dez pessoas foram aceitas para nove lugares. Compare o último teste com a capacidade real."
+    ],
+    [
+      "A inscrição foi corrigida, mas o limite mudou. Devolva ao programa a regra original.",
+      "O programa continua igual. Confira agora o número de participantes do grupo A.",
+      "O limite representa a oficina inteira. Qual valor pertence apenas ao grupo A?"
+    ],
+    [
+      "Acompanhe a coluna Reserva. Qual pessoa terminou a fila sem um horário?",
+      "Beto chegou no prazo. Veja qual horário já tinha sido ocupado por Ana."
+    ],
+    [
+      "A menor espera esconde uma exclusão. Compare quantos pedidos cada regra atende.",
+      "Sua regra inclui os três. Calcule a média dividindo a espera total pelo número de atendidos."
+    ],
+    [
+      "Recusar agora transforma a falta de informação em exclusão. Beto poderia confirmar um horário.",
+      "O pedido está em revisão, mas Beto não consegue responder. Que caminho deixa corrigir o cadastro?"
+    ],
+    [
+      "O relógio informa a hora. O controlador precisa de um valor de umidade.",
+      "A sonda mediu o solo, mas a lâmpada não envia água. Confira a saída do circuito."
+    ],
+    [
+      "A bomba está ligando já em 35%. O programa só deve ligar abaixo dessa leitura.",
+      "A leitura de 34% ainda não ligou a bomba. Revise o limite de partida.",
+      "A bomba parou antes da hora. Em 54% ela ainda precisa manter a rega.",
+      "Em 55% a bomba continua ligada. Reduza o limite de parada."
+    ],
+    [
+      "O sensor parou de medir. A umidade passou a ser desconhecida. Evite regar sem saber a umidade.",
+      "A bomba voltou a ligar na segunda leitura ausente. Tempo decorrido não é sinal recuperado."
+    ],
+    [
+      "A análise não tem um robô para testar. Veja qual entrega precisa vir antes.",
+      "Programar sem conhecer a faixa de umidade deixa os limites sem referência.",
+      "A medição precisa de um robô pronto. Reveja as duas últimas tarefas."
+    ],
+    [
+      "A correção apagaria a primeira leitura. Como deixar as duas disponíveis para comparar?",
+      "A medição veio de Lia. Incorporar a sugestão não muda a autoria do dado."
+    ],
+    [
+      "O prazo cabe, mas a bomba ficaria sem teste de segurança.",
+      "Sem a análise, a equipe não consegue comparar o consumo.",
+      "O quadro já cabe no prazo. Sua resposta ainda promete a entrega que foi adiada."
+    ],
+    [
+      "O volume economizado é a diferença entre os dois períodos. Compare as pontas das barras.",
+      "A diferença está certa. Uma única comparação prova o que vai acontecer em outras estações?"
+    ],
+    [
+      "O gráfico mede litros, não o que acontece na falha. Use a demonstração da sonda.",
+      "A bomba parou nesta situação. O teste não cobre todos os defeitos possíveis."
+    ],
+    [
+      "O custo ultrapassa o orçamento. Reduza a quantidade e mantenha a vistoria.",
+      "A proposta não prevê vistoria. Reserve parte do orçamento para conferir a instalação.",
+      "O custo cabe. O conselho ainda precisa ver uma medição antes de aceitar a expansão."
+    ],
+    [
+      "O crédito está sem a referência completa. O visitante precisa localizar a obra e conferir a licença.",
+      "Você identificou a obra, mas o visitante ainda não sabe quais mudanças foram feitas."
+    ],
+    [
+      "A permissão do retrato vale para o mural físico. Verifique qual imagem pode ir para a tela.",
+      "O telefone serve para confirmar horários. O que justifica exibir esse contato na mostra?"
+    ],
+    [
+      "Um site aberto ultrapassa o público autorizado para a voz.",
+      "O termo da voz prevê retirada. Escolha uma ação que deixe registro do atendimento."
+    ],
+    [
+      "A legenda promete o mesmo resultado em qualquer semana. Volte ao período observado.",
+      "A legenda já delimita o teste. Falta identificar a obra e a licença."
+    ],
+    [
+      "O áudio fala em trinta litros a menos. Sua transcrição apresenta isso como consumo total.",
+      "O texto preserva a fala, mas quem não vê as cores ainda precisa saber os dois volumes."
+    ],
+    ["Um site aberto levaria a voz para fora da sala autorizada. Confira o destino."]
+  ],
+  "answers": [
+    [1, 0],
+    [9],
+    [7, 9],
+    [1, 0],
+    [1, 40],
+    [1, 0],
+    [0, 1],
+    [35, 55],
+    [1, 0],
+    [2, 0, 1],
+    [1, 0],
+    [2, 1],
+    [30, 0],
+    [1, 0],
+    [1, 1, 0],
+    [1, 0],
+    [0, 1],
+    [1, 0],
+    [0, 1],
+    [1, 0],
+    [1]
+  ],
+  "sequences": {
+    "9": ["Programar o robô", "Comparar volumes", "Definir umidade"]
+  }
+}

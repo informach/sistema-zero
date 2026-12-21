@@ -299,6 +299,16 @@
           }
         ]
       }
+    },
+    {
+      "key": "certificado",
+      "content": {
+        "kind": "certificate",
+        "title": "Certificado de conclusão",
+        "introLine": "Certificamos que",
+        "coursePhrase": "concluiu o curso Educação financeira em família",
+        "bodyText": "Conheceu formas de conversar sobre escolhas financeiras, acompanhar a prática e rever um plano em família."
+      }
     }
   ],
   "sections": [
@@ -314,6 +324,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["simulado-final"]
+      }
+    },
+    {
+      "key": "certificacao",
+      "title": "Certificado",
+      "objective": "Confira seus dados e emita o certificado da formação.",
+      "intent": "closing",
+      "blockKeys": ["certificado"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["certificado"]
       }
     }
   ]

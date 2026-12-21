@@ -1,7 +1,10 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
+import { act, type ReactNode, use } from 'react'
+import { FaiscaEspacoTopo } from '../src/components/kids/faisca/faisca-espaco'
 import { bandTabletBar } from '../src/components/kids/faisca/faisca-nav'
 import { FamilyWatchNotice } from '../src/components/kids/family-watch-notice'
+import { KidsAvatar } from '../src/components/kids/kids-avatar'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { homeModel } from '../src/lib/home-model'
 import type { MyCourseView } from '../src/lib/types'
@@ -25,13 +28,14 @@ const novidade: MyCourseView = {
 
 function renderHome(
   sources = emptyHome(),
-  extra: { novidade?: MyCourseView; aviso?: boolean } = {},
+  extra: { novidade?: MyCourseView; aviso?: boolean; avatar?: ReactNode } = {},
 ) {
   const model = homeModel(sources)
   return render(
     <PlatformSupports viewerId="viewer" band="faisca" readOnly={false}>
       <FaiscaHome
         greetName="Lia"
+        avatar={extra.avatar}
         pintaAvailable
         model={model}
         creations={sources.creations.flatMap((read) => read.items)}
@@ -49,6 +53,48 @@ test('primeira vez: o Zappy se apresenta e o Começar leva à primeira proposta'
   expect(view.getByRole('link', { name: 'Começar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByRole('link', { name: 'Quero desenhar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByText('Um adulto fica com você.')).toBeTruthy()
+})
+
+test.each([
+  '/avatar-lia.webp',
+  null,
+])('a porta Meu espaço usa o mesmo retrato da página do perfil (%s)', (avatarPhotoUrl) => {
+  const inicio = renderHome(emptyHome(), {
+    avatar: avatarPhotoUrl ? <KidsAvatar photoUrl={avatarPhotoUrl} /> : undefined,
+  })
+  const porta = inicio.getByRole('link', { name: 'Meu espaço' })
+  expect(porta.getAttribute('href')).toBe('/perfil')
+  expect(porta.hasAttribute('data-segurar-para-ouvir')).toBe(true)
+  const espaco = render(
+    <FaiscaEspacoTopo nome="Lia" fotoDoAvatar={avatarPhotoUrl} trilhas={null} />,
+  )
+  const retrato = espaco.container.querySelector('[data-avatar-do-espaco]')
+  if (avatarPhotoUrl) {
+    expect(porta.querySelector('img')?.getAttribute('src')).toBe(avatarPhotoUrl)
+    expect(retrato?.querySelector('img')?.getAttribute('src')).toBe(avatarPhotoUrl)
+  } else {
+    expect(porta.querySelector('img')).toBeNull()
+    expect(porta.querySelector('svg title')?.textContent).toBe('Avatar padrão')
+    expect(porta.querySelector('svg:has(title)')?.outerHTML).toBe(
+      retrato?.querySelector('svg:has(title)')?.outerHTML,
+    )
+  }
+})
+
+test('a porta Meu espaço funciona enquanto o retrato do perfil carrega', async () => {
+  const { promise, resolve } = Promise.withResolvers<string>()
+  function RetratoDoPerfil() {
+    return <KidsAvatar photoUrl={use(promise)} />
+  }
+  const view = await act(async () => renderHome(emptyHome(), { avatar: <RetratoDoPerfil /> }))
+  const porta = view.getByRole('link', { name: 'Meu espaço' })
+  expect(porta.getAttribute('href')).toBe('/perfil')
+  expect(porta.querySelector('svg title')?.textContent).toBe('Avatar padrão')
+  expect(view.getByRole('link', { name: 'Começar' })).toBeTruthy()
+
+  await act(async () => resolve('/avatar-lia.webp'))
+  expect(porta.querySelector('img')?.getAttribute('src')).toBe('/avatar-lia.webp')
+  expect(view.getByRole('link', { name: 'Meu espaço' })).toBe(porta)
 })
 
 test('retomar: o Continuar abre o trabalho e as criações aparecem com a ferramenta', () => {

@@ -114,6 +114,27 @@ export const festival = [
   'Um alerta inesperado',
   'Debate do evento',
 ] as const
+export const mostraSustentavel = [
+  'Gerador de formulários',
+  'Quando o modelo deve parar',
+  'Robô de irrigação',
+  'A mostra sustentável',
+  'Defesa da proposta',
+  'Direitos na entrega',
+  'Exposição digital',
+] as const
+export const cidadeEmMovimento = [
+  'Do pedido ao serviço',
+  'Buscar sem desperdiçar',
+  'Serviço em dia de pico',
+  'Como a sugestão foi feita?',
+  'Dados da mobilidade',
+  'Um botão que exclui',
+  'Rede do projeto',
+  'O alcance da divulgação',
+  'Quem participa da conversa?',
+  'O debate precisa de ajuda',
+] as const
 export const festivalEmDados = [
   'A previsão da fila',
   'Quanto tempo na fila?',
@@ -149,6 +170,8 @@ export const estudio = [
   'A imagem da campanha',
 ] as const
 const niveis = {
+  'visionario-avancado': mostraSustentavel,
+  'visionario-intermediario': cidadeEmMovimento,
   'visionario-basico': festivalEmDados,
   'arquiteto-avancado': mostraEmMovimento,
   'arquiteto-intermediario': estudio,
@@ -181,6 +204,8 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
 }
 
 const variante: Record<Nivel, string> = {
+  'visionario-avancado': 'Explorar a Mostra Sustentável',
+  'visionario-intermediario': 'Explorar a Cidade em Movimento',
   'visionario-basico': 'Explorar o Festival em Dados',
   'arquiteto-avancado': 'Explorar a Mostra em Movimento',
   'arquiteto-intermediario': 'Explorar o Estúdio em Rede',
