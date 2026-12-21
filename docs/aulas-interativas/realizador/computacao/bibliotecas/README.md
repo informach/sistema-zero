@@ -12,6 +12,6 @@ A [matriz do curso](../roteiros/BNCC.md) apresenta as 26 habilidades usadas como
 
 ## Conferência
 
-Na raiz, execute `bun docs/aulas-interativas/realizador/computacao/bibliotecas/gerar.ts`. A fonte de cada nível fica em `packages/community-kids/public/computacao-realizador`. A validação usa o Core e a correção de tentativas. Rode `bun test ./tests/computacao-oficina-realizador.test.ts` em `packages/community-kids`.
+Na raiz, execute `bun docs/aulas-interativas/realizador/computacao/bibliotecas/gerar.ts`. O gerador usa o Biome instalado no repositório para formatar os três manifestos e os três mapas. A fonte de cada nível fica em `packages/community-kids/public/computacao-realizador`. Ao editar os roteiros, use `bunx biome format --write packages/community-kids/public/computacao-realizador/*/roteiro.json` na raiz. A validação usa o Core e a correção de tentativas. Rode `bun test ./tests/computacao-oficina-realizador.test.ts` em `packages/community-kids`.
 
 Importe os três manifestos em ordem, preservando as chaves de atividade. Na trilha publicada, mantenha o curso primeiro e a avaliação final depois das bibliotecas.
