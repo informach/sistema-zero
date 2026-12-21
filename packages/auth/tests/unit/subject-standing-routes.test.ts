@@ -53,7 +53,8 @@ describe(`POST ${SUBJECT_STANDING_PATH}`, () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(ok.seen).toEqual([body])
-    expect((await response.json()).state).toBe('active')
+    const standing = (await response.json()) as { state?: unknown }
+    expect(standing.state).toBe('active')
 
     expect((await post(app().server, {}, body)).status).toBe(401)
     expect((await post(app().server, { 'x-internal-token': 'outro' }, body)).status).toBe(401)
