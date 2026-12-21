@@ -9,6 +9,7 @@ import { pxConfig, pxLogica, pxPlay, pxSolution } from './aula-exp-computacao'
 import { expFinConfig, expFinLogica, expFinPlay, expFinSolution } from './aula-exp-financas'
 import { finConfig, finLogica, finPlay, finSolution } from './aula-financas'
 import { ivPcConfig, ivPcLogica, ivPcPlay, ivPcSolution } from './aula-iv-computacao'
+import { vsPcConfig, vsPcLogica, vsPcPlay, vsPcSolution } from './aula-vs-computacao'
 import type { ExploradorLogica } from './base'
 import { I1_CONFIGS, I1_LOGICA, I1_MECHANICS, I1_PLAYS, I1_SOLUTIONS } from './i1'
 import { I2_CONFIGS, I2_LOGICA, I2_MECHANICS, I2_PLAYS, I2_SOLUTIONS } from './i2'
@@ -69,6 +70,7 @@ export const EXPLORADOR_MECHANICS = [
   ...A3_MECHANICS,
   'aula_computacao',
   'aula_exp_computacao',
+  'aula_vs_computacao',
   'aula_aq_computacao',
   'aula_iv_computacao',
   'aula_ct_computacao',
@@ -117,6 +119,7 @@ export const EXPLORADOR_CONFIGS = [
   ...A3_CONFIGS,
   pcConfig,
   pxConfig,
+  vsPcConfig,
   aqPcConfig,
   ivPcConfig,
   ctPcConfig,
@@ -163,6 +166,7 @@ export const EXPLORADOR_PLAYS = [
   ...A3_PLAYS,
   pcPlay,
   pxPlay,
+  vsPcPlay,
   aqPcPlay,
   ivPcPlay,
   ctPcPlay,
@@ -209,6 +213,7 @@ export const EXPLORADOR_SOLUTIONS = [
   ...A3_SOLUTIONS,
   pcSolution,
   pxSolution,
+  vsPcSolution,
   aqPcSolution,
   ivPcSolution,
   ctPcSolution,
@@ -259,6 +264,7 @@ export const EXPLORADOR_LOGICA: Readonly<
   ...A3_LOGICA,
   aula_computacao: pcLogica,
   aula_exp_computacao: pxLogica,
+  aula_vs_computacao: vsPcLogica,
   aula_aq_computacao: aqPcLogica,
   aula_iv_computacao: ivPcLogica,
   aula_ct_computacao: ctPcLogica,

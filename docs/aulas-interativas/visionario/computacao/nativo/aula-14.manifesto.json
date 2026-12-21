@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-14",
+  "title": "Uma proposta negociável",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um plano que cabe no turno\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Dois públicos, um dado\n\nDelimitar uma entrega, compor uma proposta com evidências e negociar compromissos.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a14-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue o painel testado, com 1 h de reserva e revisão em dupla.",
+                "hints": [
+                  "Reserve o tempo da avaliação antes do acabamento.",
+                  "Some painel e teste e deixe uma hora livre."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escopo",
+                  "historia": "Restam seis horas de trabalho para a equipe. Um painel simples custa três horas. O teste com usuário e a revisão do texto juntos exigem mais duas. Compare as propostas e deixe uma hora para imprevistos. O projeto precisa ter uma pessoa responsável por validar a entrega.",
+                  "titulo": "Um plano que cabe no turno",
+                  "quadro": "Prazo • 6 h. Painel simples 3 h ou animado 5 h. Teste e revisão levam 2 h.",
+                  "grupos": [
+                    {
+                      "nome": "Painel",
+                      "opcoes": ["Animado", "Simples"]
+                    },
+                    {
+                      "nome": "Teste e revisão",
+                      "opcoes": ["Incluir", "Pular"]
+                    },
+                    {
+                      "nome": "Validação",
+                      "opcoes": ["Só autor", "Colega da dupla"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escopo",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "O painel animado consome o tempo do teste.",
+                  "tente": "O teste exige duas horas e outra pessoa responsável.",
+                  "explanation": "Três horas de construção mais duas de revisão deixam uma de margem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Defenda um piloto verificável sem prometer resultado permanente.",
+                "hints": [
+                  "Limite a conclusão ao período observado.",
+                  "Cada parte precisa de um indicador e de uma data de revisão."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "defesa",
+                  "historia": "O conselho quer economizar água. A equipe de cultivo quer manter as plantas saudáveis. Uma comparação de dois dias sugere economia, mas não mostra o efeito de longo prazo. O grupo decide propor um piloto reversível e acompanhar também a umidade.",
+                  "titulo": "Dois públicos, um dado",
+                  "quadro": "Dois dias comparáveis • 9 L e 6 L. Conselho prioriza consumo. Cultivo prioriza umidade. A amostra é curta.",
+                  "grupos": [
+                    {
+                      "nome": "Evidência",
+                      "opcoes": ["Queda de 3 L no teste", "Economia garantida"]
+                    },
+                    {
+                      "nome": "Acordo",
+                      "opcoes": ["Medir só consumo", "Medir consumo e umidade"]
+                    },
+                    {
+                      "nome": "Prazo",
+                      "opcoes": ["Piloto com revisão", "Mudança definitiva"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "defesa",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Os números descrevem dois dias, não o futuro inteiro.",
+                  "tente": "Inclua a umidade e uma oportunidade de rever o acordo.",
+                  "explanation": "O acordo considera os dois interesses. A equipe pode reavaliar a proposta com novas medições."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um plano que cabe no turno",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Dois públicos, um dado",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Delimitar uma entrega, compor uma proposta com evidências e negociar compromissos.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}
