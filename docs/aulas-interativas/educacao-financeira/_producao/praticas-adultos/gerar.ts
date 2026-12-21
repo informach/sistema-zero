@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isLearningManifest } from '../../../../../packages/core/src/learning'
+import { separarCertificado } from '../../../../aulas-interativas-tecnico/avaliacoes-adultas/certificados'
 import { formatarJson } from '../../../../aulas-interativas-tecnico/qa/formatar-json'
 import {
   blocoDePratica,
@@ -150,6 +151,7 @@ for (const curso of catalogo.courses) {
       pendingMedia: [],
       completion: { version: 1, blockIds: chaves },
     })
+    separarCertificado(aula)
     assert(isLearningManifest(aula), arquivo)
     gravar(caminho, formatarJson(aula))
     if (comum) continue

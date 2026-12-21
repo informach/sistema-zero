@@ -26,6 +26,7 @@ import {
   MyTracksList,
 } from '@/components/kids/home/track-home-cards'
 import { UltimosLancamentos } from '@/components/kids/home/ultimos-lancamentos'
+import { KidsAvatar } from '@/components/kids/kids-avatar'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascot } from '@/components/kids/mascot'
@@ -43,6 +44,7 @@ import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
   checkChallengeAccessReadonly,
+  getAvatarReadonly,
   getChallengeReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
@@ -139,6 +141,16 @@ async function PersonalBandChip({
 }) {
   const catalog = await ageBandsReadonly().catch(() => null)
   return <BandChip band={band} catalog={catalog} large />
+}
+
+async function FaiscaAvatarDoPerfil() {
+  const avatar = await getAvatarReadonly().catch(() => null)
+  return (
+    <KidsAvatar
+      photoUrl={avatar?.status === 200 ? avatar.body?.photoUrl : null}
+      className="size-full"
+    />
+  )
 }
 
 export default async function HomePage() {
@@ -245,6 +257,7 @@ export default async function HomePage() {
         ) : band === 'faisca' ? (
           <FaiscaHome
             greetName={greetName}
+            avatar={user?.activeProfile ? <FaiscaAvatarDoPerfil /> : null}
             model={model}
             creations={learning.sources.creations
               .flatMap((read) => read.items)

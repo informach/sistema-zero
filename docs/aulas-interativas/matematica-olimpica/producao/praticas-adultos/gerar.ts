@@ -4,6 +4,7 @@ import {
   isLearningManifest,
   type LearningManifest,
 } from '../../../../../packages/core/src/learning'
+import { separarCertificado } from '../../../../aulas-interativas-tecnico/avaliacoes-adultas/certificados'
 import { formatarJson } from '../../../../aulas-interativas-tecnico/qa/formatar-json'
 import {
   blocoDePratica,
@@ -126,6 +127,7 @@ for (const [publico, curso] of Object.entries(cursos)) {
     if (!isLearningManifest(dados)) throw new Error(`Manifesto original inválido: ${nome}`)
     const par = casos.slice(i * 2, i * 2 + 2)
     const revisado = acrescentarPraticas(dados, par, i, curso.objetivo)
+    separarCertificado(revisado)
     if (!isLearningManifest(revisado)) throw new Error(`Manifesto revisado inválido: ${nome}`)
     const roteiro = caminho.replace(/\.manifesto\.json$/, '.roteiro.md')
     const original = readFileSync(roteiro, 'utf8')

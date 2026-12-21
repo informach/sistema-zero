@@ -2,7 +2,7 @@ import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { BedDouble, Star, UserRound } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { estrelasAcesas } from '@/lib/faisca-stars'
-import { KidsMascot } from '../mascot'
+import { KidsAvatar } from '../kids-avatar'
 import { corDa, FaiscaBotao, FaiscaEstrelas } from './faisca-parts'
 
 /** Os cursos das trilhas da criança, uma vez cada (as estrelas e os adesivos saem daqui). */
@@ -70,17 +70,7 @@ export function FaiscaEspacoTopo({
             data-avatar-do-espaco
             className="relative grid size-40 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ffe3b3] shadow-[0_0_0_6px_#fff,0_8px_0_6px_var(--fx-degrau)]"
           >
-            {fotoDoAvatar ? (
-              <img
-                src={fotoDoAvatar}
-                alt=""
-                width={160}
-                height={160}
-                className="size-full object-cover"
-              />
-            ) : (
-              <KidsMascot expression="happy" className="size-32" />
-            )}
+            <KidsAvatar photoUrl={fotoDoAvatar} size="xl" className="size-full" />
           </span>
           <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-4">
             <h2 className="sz-display fx-sombra break-words text-6xl">{nome}</h2>

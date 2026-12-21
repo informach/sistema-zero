@@ -1,0 +1,126 @@
+{
+  "biblioteca": "computacao-visionario-intermediario",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-visionario-intermediario-reserva",
+      "titulo": "Do pedido ao serviço",
+      "bncc": ["EM13CO02"],
+      "rodadas": ["O pedido da estação", "Programa da reserva", "A última bicicleta"],
+      "evidencias": [
+        "Traduz um pedido em duas entradas verificáveis.",
+        "Programa e testa o serviço com passe vencido, estação vazia e retirada válida.",
+        "Compara rastros de execução e localiza a mudança necessária."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-visionario-intermediario-buscas",
+      "titulo": "Buscar sem desperdiçar",
+      "bncc": ["EM13CO03", "EM13CO06"],
+      "rodadas": ["Uma lista em ordem", "Quanto custa preparar?", "Quando a escolha muda?"],
+      "evidencias": [
+        "Executa as duas buscas na mesma entrada e confere seus resultados.",
+        "Testa uma ausência e contabiliza a preparação.",
+        "Justifica a escolha por correção, custo, memória, energia estimada e manutenção."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-visionario-intermediario-rede",
+      "titulo": "Serviço em dia de pico",
+      "bncc": ["EM13CO07"],
+      "rodadas": ["Conexão com o mapa", "A hora de saída", "Uma falha em quatro testes"],
+      "evidencias": [
+        "Distingue equipamentos, resolução de nomes e protocolo de acesso.",
+        "Mede a vazão antes e depois de alterar uma dependência.",
+        "Recupera o serviço e interpreta o limite da amostra."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-visionario-intermediario-modelo",
+      "titulo": "Como a sugestão foi feita?",
+      "bncc": ["EM13CO10"],
+      "rodadas": ["O que conta como exemplo?", "Novos registros", "Uma pista que faltou"],
+      "evidencias": [
+        "Identifica os dados que sustentam a previsão.",
+        "Modifica o conjunto de treino e acompanha a decisão.",
+        "Distingue padrões úteis, lacunas e decisão humana."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-visionario-intermediario-mobilidade",
+      "titulo": "Dados da mobilidade",
+      "bncc": ["EM13CO12"],
+      "rodadas": ["Escolha da fonte", "Uma hora repetida", "Um gráfico que se sustenta"],
+      "evidencias": [
+        "Seleciona a fonte pública e a medida adequada.",
+        "Limpa o recorte e calcula o total sem dupla contagem.",
+        "Produz uma visualização com fonte, tratamento, unidade e limite."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-visionario-intermediario-acesso",
+      "titulo": "Um botão que exclui",
+      "bncc": ["EM13CO15"],
+      "rodadas": ["Estudo com teclado", "Trabalho em movimento", "Lazer sem barreiras"],
+      "evidencias": [
+        "Reproduz uma barreira de navegação pelo teclado.",
+        "Ajusta área e rótulo e compara a prévia.",
+        "Verifica se teclado e toque chegam ao mesmo resultado."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-visionario-intermediario-convites",
+      "titulo": "Rede do projeto",
+      "bncc": ["EM13CO17"],
+      "rodadas": ["Convite para a revisão", "Acordo de uso", "Fim da revisão"],
+      "evidencias": [
+        "Cria o espaço e aplica o menor privilégio necessário.",
+        "Aplica o retorno recebido e as condições legais e éticas.",
+        "Encerra o acesso temporário sem apagar o registro."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-visionario-intermediario-boletim",
+      "titulo": "O alcance da divulgação",
+      "bncc": ["EM13CO20"],
+      "rodadas": ["Qual aviso vale?", "Aviso no mural", "A rota mudou"],
+      "evidencias": [
+        "Confere autoria, data e alcance da informação.",
+        "Cria e disponibiliza um aviso em espaço virtual restrito.",
+        "Retifica a informação e avalia os efeitos da circulação."
+      ]
+    },
+    {
+      "numero": 9,
+      "atividade": "computacao-visionario-intermediario-vozes",
+      "titulo": "Quem participa da conversa?",
+      "bncc": ["EM13CO23"],
+      "rodadas": ["Poucas vozes", "Duas regras, uma fila", "O que ficou de fora?"],
+      "evidencias": [
+        "Distingue volume, concentração e participação.",
+        "Testa o efeito de duas regras sobre a visibilidade.",
+        "Reconhece exclusão e escolhe um indicador de participação."
+      ]
+    },
+    {
+      "numero": 10,
+      "atividade": "computacao-visionario-intermediario-apoio",
+      "titulo": "O debate precisa de ajuda",
+      "bncc": ["EM13CO25"],
+      "rodadas": ["Uma resposta que acolhe", "Pare a exposição", "Apoio depois do relato"],
+      "evidencias": [
+        "Formula uma resposta respeitosa com alternativa de participação.",
+        "Oculta o comentário e abre o canal de denúncia sem expor a mensagem.",
+        "Conclui o relato com evidência mínima e oferece apoio em particular."
+      ]
+    }
+  ]
+}

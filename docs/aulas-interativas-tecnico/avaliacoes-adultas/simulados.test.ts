@@ -7,6 +7,7 @@ import {
   isLearningManifest,
   sectionCompletionIssues,
 } from '../../../packages/core/src/learning'
+import { certificateLessonIssues } from '../../../packages/members/src/domain/course/certificate-lesson'
 import {
   toMemberFacingQuizContent,
   validateQuizAuthoring,
@@ -34,7 +35,7 @@ test('as seis formações terminam com uma aula que pode ser concluída pelo qui
   const enunciados = new Set<string>()
   for (const { slug, aulas } of cursos) {
     const ultima = aulas.at(-1)
-    assert(ultima && ultima.endsWith('/simulado-final-formacao.manifesto.json'), slug)
+    assert(ultima?.endsWith('/simulado-final-formacao.manifesto.json'), slug)
     expect(aulas.filter((aula) => aula === ultima)).toHaveLength(1)
     const aula: unknown = JSON.parse(readFileSync(resolve(raiz, ultima), 'utf8'))
     assert(isLearningManifest(aula), slug)
@@ -52,7 +53,26 @@ test('as seis formações terminam com uma aula que pode ser concluída pelo qui
       workspaceBlockId: parte.workspaceKey,
     }))
     expect(sectionCompletionIssues(partes, blocos)).toEqual([])
-    expect(partes.flatMap((parte) => parte.completion?.blockIds ?? [])).toEqual(['simulado-final'])
+    const emite = [
+      'apoiar-a-preparacao-matematica',
+      'educacao-financeira-realizador-responsaveis',
+    ].includes(slug)
+    expect(partes.map((parte) => parte.completion?.blockIds)).toEqual(
+      emite ? [['simulado-final'], ['certificado']] : [['simulado-final']],
+    )
+    expect(blocos.filter((b) => b.content.kind === 'certificate')).toHaveLength(emite ? 1 : 0)
+    expect(certificateLessonIssues(partes, blocos)).toEqual([])
+    if (emite) {
+      const anterior = JSON.parse(readFileSync(resolve(raiz, aulas.at(-2) ?? ''), 'utf8'))
+      assert(isLearningManifest(anterior))
+      expect(anterior.retireBlockKeys).toContain('certificado')
+      expect(anterior.blocks.some((b) => b.key === 'certificado')).toBe(false)
+      expect(
+        anterior.blocks.filter(
+          (b) => 'content' in b && b.content.kind === 'interactive' && b.content.required,
+        ),
+      ).toHaveLength(2)
+    }
     const quiz = blocos.find((bloco) => bloco.id === 'simulado-final')?.content
     assert(quiz?.kind === 'quiz', slug)
     expect(validateQuizAuthoring(quiz)).toBeNull()

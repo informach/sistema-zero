@@ -14,7 +14,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { type ReactNode, Suspense } from 'react'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MyCourseView } from '@/lib/types'
@@ -30,6 +30,7 @@ import {
   type FaiscaParte,
   ZappyFala,
 } from '../faisca/faisca-parts'
+import { KidsAvatar } from '../kids-avatar'
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
@@ -46,6 +47,7 @@ export const UMA_PARTE_NAO_VEIO = 'Uma parte não veio agora.'
  */
 export function FaiscaHome({
   greetName,
+  avatar,
   model,
   creations,
   liveSlot,
@@ -54,6 +56,7 @@ export function FaiscaHome({
   avisoFamilia,
 }: {
   greetName: string | null
+  avatar?: ReactNode
   model: ReturnType<typeof homeModel>
   creations: readonly HomeCreation[]
   liveSlot?: ReactNode
@@ -74,6 +77,7 @@ export function FaiscaHome({
         ? `Vamos continuar? ${primary.title}.`
         : `O que vamos fazer agora? ${primary.title}.`
   const primeiraVez = state === 'start' || !primary
+  const avatarPadrao = <KidsAvatar className="size-full" />
   return (
     <div className="flex flex-col gap-8 md:gap-10">
       <FaiscaCabecalho
@@ -105,7 +109,11 @@ export function FaiscaHome({
           href="/perfil"
           parte="espaco"
           titulo="Meu espaço"
-          desenho={<KidsMascot expression="happy" className="size-36" />}
+          desenho={
+            <span className="grid size-36">
+              <Suspense fallback={avatarPadrao}>{avatar ?? avatarPadrao}</Suspense>
+            </span>
+          }
         />
       </nav>
       {!primeiraVez && novidade ? <FaiscaNovidade course={novidade} /> : null}

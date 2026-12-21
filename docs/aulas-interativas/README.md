@@ -20,7 +20,7 @@ Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas
 | [Explorador(a) de Mundos](explorador/README.md) | [Computação em três níveis](explorador/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
 | [Mestre dos Jogos](mestre/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
 | [Arquiteto(a) de Mundos](arquiteto/README.md) | [Computação • Básico, Intermediário e Avançado](arquiteto/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
-| [Visionário](visionario/README.md) | [Computação • Básico](visionario/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
+| [Visionário](visionario/README.md) | [Computação • Básico e Intermediário](visionario/computacao/bibliotecas/README.md), Educação financeira e Matemática olímpica |
 | [Realizador](realizador/README.md) | Educação financeira e Matemática olímpica, com três percursos de simulados de Matemática |
 | [Gênio da Criação](genio/README.md) | Organização reservada ao posto; cursos ainda sem autoria nesta árvore |
 | [Lenda](lenda/README.md) | Especialização e participação; sem nova missão obrigatória |

@@ -1,0 +1,560 @@
+{
+  "title": "Cidade em Movimento",
+  "label": "Computação · Visionário · Intermediário",
+  "games": [
+    {
+      "title": "Do pedido ao serviço",
+      "area": "Regras e versões",
+      "bncc": "EM13CO02",
+      "icon": "workflow",
+      "adult": "Peça que relacione cada regra da reserva a um requisito e teste a última vaga.",
+      "ask": "Qual mudança impede duas reservas da mesma bicicleta?",
+      "rounds": [
+        [
+          "O pedido da estação",
+          "A estação empresta bicicletas a quem tem passe válido, se houver bicicleta livre. Escolha os dois dados necessários.",
+          "Para decidir, pense no que pode impedir a retirada.",
+          "O modelo precisa saber se o passe vale e se há bicicleta disponível.",
+          "A cor ajuda a encontrar uma bicicleta, mas muda a autorização?"
+        ],
+        [
+          "Programa da reserva",
+          "Monte a rotina. A estação só consulta o estoque depois de validar o passe. Uma falha deve interromper o empréstimo.",
+          "Um passe válido ainda pode encontrar a estação vazia. Quando é seguro baixar uma unidade?",
+          "Os três testes passaram. A baixa só acontece com passe válido e bicicleta livre.",
+          "Veja o teste em vermelho. Qual verificação deveria ter impedido a baixa?"
+        ],
+        [
+          "A última bicicleta",
+          "Há uma bicicleta e dois pedidos válidos. Abra as duas versões e escolha a que impede uma confirmação em duplicidade.",
+          "Veja quantas pessoas receberam uma confirmação e quando a vaga foi baixada.",
+          "A segunda consulta já encontra zero. Cada reserva atualiza o estoque antes da próxima.",
+          "Duas confirmações para uma bicicleta indicam que os dois pedidos leram o mesmo saldo."
+        ]
+      ]
+    },
+    {
+      "title": "Buscar sem desperdiçar",
+      "area": "Custo de algoritmos",
+      "bncc": "EM13CO03 · EM13CO06",
+      "icon": "search-code",
+      "adult": "Compare o custo total em listas iguais. Peça uma recomendação que considere também atualização, memória e acertos.",
+      "ask": "Em que caso a busca mais simples vale a pena, mesmo comparando mais códigos?",
+      "rounds": [
+        [
+          "Uma lista em ordem",
+          "Busque o 34 pelos dois métodos. Avance cada um até encontrar o código. Qual precisou de menos comparações?",
+          "Na busca por metades, descarte o lado que não pode conter o código.",
+          "A direta leu seis códigos. A busca por metades chegou ao mesmo registro em duas comparações.",
+          "Conte os códigos visitados, incluindo o próprio 34."
+        ],
+        [
+          "Quanto custa preparar?",
+          "As duas buscas indicaram que o 35 não existe. Como comparar o custo da primeira consulta, se a lista chegou fora de ordem?",
+          "A cópia ordenada exige quinze comparações antes da primeira busca. A direta lê a lista original.",
+          "As duas informaram ausência. Com uma consulta, sete comparações custam menos do que quinze mais três.",
+          "Considere a preparação da cópia no total da primeira consulta."
+        ],
+        [
+          "Quando a escolha muda?",
+          "Encontre a primeira consulta ao 35 em que o total de comparações por metades fica menor. A lista permanece igual. Que custo a cópia traz?",
+          "A direta soma sete por consulta. A outra soma três, depois de gastar quinze na preparação.",
+          "Na quarta consulta são 27 contra 28. A cópia ainda consome mais energia no modelo e precisa ser atualizada se a lista mudar.",
+          "Aumente as consultas até a primeira inversão. Compare também o que precisa ser mantido."
+        ]
+      ]
+    },
+    {
+      "title": "Serviço em dia de pico",
+      "area": "Redes e capacidade",
+      "bncc": "EM13CO07",
+      "icon": "router",
+      "adult": "Peça que isole uma dependência por vez e explique por que dobrar servidores pode não resolver uma falha.",
+      "ask": "Em qual situação um segundo servidor não resolve a indisponibilidade?",
+      "rounds": [
+        [
+          "Conexão com o mapa",
+          "O celular ainda está desconectado. Ordene o acesso ao mapa pelo nome, sem endereço salvo.",
+          "Primeiro entre na rede. Depois descubra o endereço do serviço e peça o mapa por uma conexão protegida.",
+          "O roteador encaminha o tráfego. O DNS resolve o nome e o HTTPS protege a consulta ao serviço.",
+          "Sem o endereço do serviço, o navegador ainda não consegue pedir o mapa por HTTPS."
+        ],
+        [
+          "A hora de saída",
+          "O mapa recebe 90 pedidos por segundo. Reforce só o trecho que impede o atendimento de todos.",
+          "A parte mais lenta do caminho limita o conjunto.",
+          "Dois servidores de 50 suportam o pico. O roteador já comportava os 90 pedidos.",
+          "Aumentar a capacidade do trecho mais rápido mantém o gargalo no outro trecho."
+        ],
+        [
+          "Uma falha em quatro testes",
+          "O DNS falhou no terceiro teste. Escolha um recurso de reserva para manter os quatro acessos disponíveis.",
+          "Os aparelhos precisam consultar um nome novo a cada teste. Veja qual serviço ficou fora do ar.",
+          "A reserva de DNS respondeu na falha. Quatro testes bem-sucedidos não garantem disponibilidade futura.",
+          "Se o nome não vira um endereço, ter mais servidores de mapas não ajuda."
+        ]
+      ]
+    },
+    {
+      "title": "Como a sugestão foi feita?",
+      "area": "IA por exemplos",
+      "bncc": "EM13CO10",
+      "icon": "sparkles",
+      "adult": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
+      "ask": "Quando vale usar a sugestão automática e quando pedir revisão humana?",
+      "rounds": [
+        [
+          "O que conta como exemplo?",
+          "O modelo usa o piso para sugerir uma bicicleta. Marque os três exemplos de terra e preveja qual tipo ganha a votação.",
+          "O modelo usa só o piso. Conte os votos entre bicicletas urbanas e de trilha para terra.",
+          "Dois dos três exemplos de terra são de trilha. O modelo usa essa frequência.",
+          "Um exemplo de asfalto não vota numa previsão para terra."
+        ],
+        [
+          "Novos registros",
+          "Acrescente exemplos urbanos em terra até inverter a maioria. Use o menor número possível. Em empate, o modelo pede revisão.",
+          "Comece com uma urbana e duas de trilha. Empatar ainda não inverte a previsão.",
+          "Dois novos exemplos levam a três urbanas contra duas de trilha. A sugestão mudou sem trocar a regra.",
+          "Confira se há uma maioria nova e se todos os exemplos adicionados eram necessários."
+        ],
+        [
+          "Uma pista que faltou",
+          "O modelo sugere uma bicicleta urbana para a rua asfaltada. Abra a vistoria e decida se é seguro seguir por ali.",
+          "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe.",
+          "A IA pode sugerir bicicletas, mas uma interdição exige bloquear o trajeto e rever a rota.",
+          "A confiança na classe prevista não informa se o caminho continua aberto."
+        ]
+      ]
+    },
+    {
+      "title": "Dados da mobilidade",
+      "area": "Ciência de dados",
+      "bncc": "EM13CO12",
+      "icon": "chart-no-axes-column",
+      "adult": "O arquivo contém contagens públicas de passagens sobre a ponte Fremont, em Seattle. Uma duplicata foi incluída apenas no exercício.",
+      "ask": "Que informação o gráfico não revela sobre as pessoas que passaram pela ponte?",
+      "rounds": [
+        [
+          "Escolha da fonte",
+          "Você quer medir passagens por hora na ponte Fremont. Importe o recorte da fonte adequada e selecione a coluna dos dois sentidos.",
+          "Na tabela, o total da ponte é a soma dos dois sentidos. Evite somar o mesmo fluxo duas vezes.",
+          "O total horário já inclui os dois sentidos. A fonte fica registrada no relatório.",
+          "Uma coluna de sentido representa apenas parte das passagens."
+        ],
+        [
+          "Uma hora repetida",
+          "A cópia de treino contém uma linha repetida. Selecione apenas a linha que deve sair e confira a soma.",
+          "O dia, a hora e a ponte identificam a medição. Dois totais iguais sozinhos não bastariam.",
+          "Restam quatro horas distintas e 1.374 passagens. A duplicata alterava a soma.",
+          "Compare os horários e os valores. Retire só uma das duas linhas idênticas."
+        ],
+        [
+          "Um gráfico que se sustenta",
+          "Selecione a barra de maior fluxo e escolha uma conclusão para o boletim. Depois, personalize e baixe o gráfico.",
+          "Uma passagem não identifica uma pessoa. O recorte cobre quatro horas de um dia.",
+          "Às 17 horas foram registradas 563 passagens. A conclusão vale para o período analisado.",
+          "Diferencie o pico do recorte de uma regra geral sobre a cidade."
+        ]
+      ]
+    },
+    {
+      "title": "Um botão que exclui",
+      "area": "Experiência de uso",
+      "bncc": "EM13CO15",
+      "icon": "accessibility",
+      "adult": "O teste na tela simula a navegação. O botão corrigido também funciona com Tab e Enter ou toque. Compare as tarefas de estudo, trabalho e lazer.",
+      "ask": "Que outra barreira você testaria antes de distribuir a interface?",
+      "rounds": [
+        [
+          "Estudo com teclado",
+          "Use Avançar foco até voltar a Ajuda. Tente ativar um controle no caminho. O que impediu o envio?",
+          "O contorno roxo indica onde a ação Ativar será executada. Veja o percurso inteiro.",
+          "O foco foi de Ajuda a Ver rota e voltou a Ajuda sem passar por Enviar.",
+          "Compare os três botões visíveis com a sequência de foco que você registrou."
+        ],
+        [
+          "Trabalho em movimento",
+          "Projete um botão de pelo menos 44 pixels de altura que explique como salvar a vistoria. Experimente o resultado na prévia.",
+          "Considere a área tocável e o que uma pessoa entende antes de tocar.",
+          "O botão maior facilita o toque e o texto esclarece o que será salvo.",
+          "O tamanho não explica a ação. O rótulo sozinho também não amplia o alvo."
+        ],
+        [
+          "Lazer sem barreiras",
+          "Inclua Reservar na ordem de foco. Faça uma reserva com o teclado simulado e outra pelo botão da prévia.",
+          "Depois de incluir a reserva, avance o foco duas vezes e ative. Teste também o botão da prévia.",
+          "A mesma ação funcionou pelo foco e pelo botão da prévia. Nenhuma reserva real foi feita.",
+          "Falta concluir a reserva pelos dois caminhos na mesma versão."
+        ]
+      ]
+    },
+    {
+      "title": "Rede do projeto",
+      "area": "Papéis e acesso",
+      "bncc": "EM13CO17",
+      "icon": "network",
+      "adult": "Todos os perfis são simulados. O estudante configura um espaço, recebe uma revisão automática e encerra o acesso temporário.",
+      "ask": "Que permissão seria excessiva para quem só precisa sugerir uma mudança?",
+      "rounds": [
+        [
+          "Convite para a revisão",
+          "Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+          "Ver não permite sugerir. Editar permite mais do que revisar.",
+          "Lua pode comentar no espaço restrito, sem alterar o original.",
+          "Um convite privado não basta se o perfil puder modificar ou divulgar o arquivo."
+        ],
+        [
+          "Acordo de uso",
+          "Leia a sugestão de Lua. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+          "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria.",
+          "A nova versão identifica a autoria e mantém os contatos fora do documento.",
+          "O crédito da fotografia e a privacidade dos contatos são decisões independentes."
+        ],
+        [
+          "Fim da revisão",
+          "A revisão terminou. Feche o acesso de Lua sem bloquear a equipe nem perder o histórico do projeto.",
+          "A autoria e o histórico continuam necessários mesmo depois do encerramento.",
+          "O convite expirou, a equipe mantém a edição e a sugestão continua documentada.",
+          "Não é preciso apagar o projeto nem interromper o trabalho de quem continua responsável."
+        ]
+      ]
+    },
+    {
+      "title": "O alcance da divulgação",
+      "area": "Avisos e correções",
+      "bncc": "EM13CO20",
+      "icon": "megaphone",
+      "adult": "Use o mural local. Peça que o estudante explique como uma correção chega a quem leu a primeira versão.",
+      "ask": "Como você alcançaria alguém que viu apenas uma cópia antiga?",
+      "rounds": [
+        [
+          "Qual aviso vale?",
+          "Abra os dois comunicados sobre a ciclovia. Escolha a fonte com autoria verificável e a informação que ela realmente confirma.",
+          "Compare a data, o trecho indicado e a autoria. Popularidade não confirma o conteúdo.",
+          "O boletim de hoje confirma uma obra no trecho Sul. Não há confirmação sobre toda a rede.",
+          "Observe se a frase repete o alcance exato do boletim de hoje."
+        ],
+        [
+          "Aviso no mural",
+          "Monte um aviso de desvio para quem usa a rota Sul e publique no mural simulado. Restrinja o alcance aos inscritos.",
+          "O aviso deve trazer uma ação concreta sem expor a lista de inscritos.",
+          "O mural simulado entregou o aviso aos 18 inscritos, com o desvio e a referência.",
+          "Compare o público do canal com os inscritos e o trajeto com o boletim."
+        ],
+        [
+          "A rota mudou",
+          "O trecho reabriu antes do previsto. Corrija o aviso no mural e alerte as pessoas que receberam a versão anterior.",
+          "Editar o texto não notifica necessariamente as pessoas que já o leram.",
+          "A nova versão preserva o histórico e avisa o mesmo grupo da mudança.",
+          "Confira quantos dos 18 inscritos receberão a atualização e se o aviso original foi corrigido."
+        ]
+      ]
+    },
+    {
+      "title": "Quem participa da conversa?",
+      "area": "Comunidades digitais",
+      "bncc": "EM13CO23",
+      "icon": "messages-square",
+      "adult": "O fórum fictício permite comparar regras de moderação com as mesmas mensagens. Explore o que cada métrica deixa de mostrar.",
+      "ask": "Um grupo com mais mensagens sempre inclui mais pessoas? Use os dados do fórum.",
+      "rounds": [
+        [
+          "Poucas vozes",
+          "Marque as publicações da pessoa que mais escreveu. Quantas pessoas diferentes participaram do mural?",
+          "Conte cada nome uma vez para obter o número de participantes.",
+          "Seis publicações vieram de três pessoas. Quatro foram da mesma pessoa.",
+          "O número de cartões mede mensagens. Um mesmo nome pode aparecer várias vezes."
+        ],
+        [
+          "Duas regras, uma fila",
+          "Abra as duas regras com as mesmas seis mensagens. Nas quatro primeiras posições, qual mostra mais pessoas diferentes?",
+          "Abra cada regra e conte os nomes distintos, mantendo a janela de quatro mensagens.",
+          "Na ordem de chegada só aparece uma pessoa. O rodízio mostra as três antes de repetir.",
+          "Use a mesma quantidade de posições nas duas comparações."
+        ],
+        [
+          "O que ficou de fora?",
+          "O bairro Norte quase não tem conexão. Escolha um canal complementar e uma forma de medir se mais moradores participaram.",
+          "Uma regra do mural só afeta quem já consegue entrar. Que outro caminho permite participar?",
+          "Um canal presencial pode incluir outras vozes. A comparação precisa acompanhar a participação do bairro.",
+          "Mais cliques não mostram se o bairro sem conexão foi ouvido."
+        ]
+      ]
+    },
+    {
+      "title": "O debate precisa de ajuda",
+      "area": "Diálogo e proteção",
+      "bncc": "EM13CO25",
+      "icon": "shield-check",
+      "adult": "Todas as falas são simuladas. Nenhuma ofensa é reproduzida e nenhuma denúncia é enviada. Observe a sequência de proteção e apoio.",
+      "ask": "Como apoiar quem sofreu a agressão sem divulgar outra vez a mensagem?",
+      "rounds": [
+        [
+          "Uma resposta que acolhe",
+          "Uma pessoa não pode participar no horário sugerido por uma tradição familiar. Monte uma resposta que acolha a diferença e proponha uma solução.",
+          "Reconheça o conflito de horário sem pedir detalhes pessoais. Abra outra forma de contribuir.",
+          "A resposta preserva a privacidade e mantém aberta a participação.",
+          "Uma justificativa pessoal não é condição para participar da conversa."
+        ],
+        [
+          "Pare a exposição",
+          "Há um comentário ofensivo no fórum. Abra o menu para limitar a exposição e acionar a moderação sem repassar o conteúdo.",
+          "Use o menu da própria mensagem. A moderação recebe a referência sem precisar de uma cópia pública.",
+          "A mensagem foi ocultada para você. A denúncia está pronta para revisão. Confira os dados antes de concluir.",
+          "Ocultar protege sua tela. A equipe ainda precisa receber o relato pelo canal correto."
+        ],
+        [
+          "Apoio depois do relato",
+          "Conclua o relato à moderação e ofereça apoio à pessoa atingida. Preserve a privacidade de todos.",
+          "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu.",
+          "A moderação simulada recebeu a referência 42. Somente a pessoa atingida recebeu a oferta de apoio.",
+          "Revise se o relato expõe dados de outras pessoas ou se o apoio chama atenção pública para o caso."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Traduz um pedido em duas entradas verificáveis.",
+      "Programa e testa o serviço com passe vencido, estação vazia e retirada válida.",
+      "Compara rastros de execução e localiza a mudança necessária."
+    ],
+    [
+      "Executa as duas buscas na mesma entrada e confere seus resultados.",
+      "Testa uma ausência e contabiliza a preparação.",
+      "Justifica a escolha por correção, custo, memória, energia estimada e manutenção."
+    ],
+    [
+      "Distingue equipamentos, resolução de nomes e protocolo de acesso.",
+      "Mede a vazão antes e depois de alterar uma dependência.",
+      "Recupera o serviço e interpreta o limite da amostra."
+    ],
+    [
+      "Identifica os dados que sustentam a previsão.",
+      "Modifica o conjunto de treino e acompanha a decisão.",
+      "Distingue padrões úteis, lacunas e decisão humana."
+    ],
+    [
+      "Seleciona a fonte pública e a medida adequada.",
+      "Limpa o recorte e calcula o total sem dupla contagem.",
+      "Produz uma visualização com fonte, tratamento, unidade e limite."
+    ],
+    [
+      "Reproduz uma barreira de navegação pelo teclado.",
+      "Ajusta área e rótulo e compara a prévia.",
+      "Verifica se teclado e toque chegam ao mesmo resultado."
+    ],
+    [
+      "Cria o espaço e aplica o menor privilégio necessário.",
+      "Aplica o retorno recebido e as condições legais e éticas.",
+      "Encerra o acesso temporário sem apagar o registro."
+    ],
+    [
+      "Confere autoria, data e alcance da informação.",
+      "Cria e disponibiliza um aviso em espaço virtual restrito.",
+      "Retifica a informação e avalia os efeitos da circulação."
+    ],
+    [
+      "Distingue volume, concentração e participação.",
+      "Testa o efeito de duas regras sobre a visibilidade.",
+      "Reconhece exclusão e escolhe um indicador de participação."
+    ],
+    [
+      "Formula uma resposta respeitosa com alternativa de participação.",
+      "Oculta o comentário e abre o canal de denúncia sem expor a mensagem.",
+      "Conclui o relato com evidência mínima e oferece apoio em particular."
+    ]
+  ],
+  "msg": {
+    "intro": "Escolha uma das dez atividades. Cada atividade tem três rodadas.",
+    "finish": "Você concluiu as trinta rodadas da cidade.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora."
+  },
+  "more": [
+    "Há três campos. Passe válido, cor da bicicleta e quantidade livre.",
+    "Há três testes. Passe vencido, estação vazia e uma retirada válida. A rotina começa sem alterações no estoque.",
+    "Confira quanto sobra após o primeiro pedido de cada versão.",
+    "Os códigos em ordem são 14, 18, 22, 26, 30, 34 e 38.",
+    "A preparação da cópia faz quinze comparações. A busca direta examina sete códigos. A binária examina três.",
+    "Cada comparação custa duas unidades de energia no modelo. Cada posição extra reservada custa uma unidade uma única vez.",
+    "O pedido usa um roteador, um serviço de nomes e uma consulta protegida.",
+    "A capacidade do roteador é de cento e vinte pedidos. Cada servidor atende cinquenta por segundo.",
+    "O terceiro teste encontrou o serviço de nomes indisponível.",
+    "Em terra há dois exemplos de trilha e um urbano. O quarto exemplo é de asfalto.",
+    "O programa pede revisão em caso de empate.",
+    "A vistoria traz uma informação que não aparece nos exemplos.",
+    "O recorte do contador da ponte Fremont vem da prefeitura de Seattle, em dois de outubro de dois mil e doze.",
+    "Há dois registros idênticos das dezessete horas na cópia do exercício.",
+    "Os totais das quinze às dezoito horas são 152, 278, 563 e 381.",
+    "O painel mostra Ajuda, Ver rota e Enviar. O foco começa em Ajuda.",
+    "O alvo começa com vinte e quatro pixels.",
+    "O painel registra testes com o teclado simulado e com o botão de reserva.",
+    "A sala inclui a responsável pelo mapa e uma pessoa convidada para a revisão.",
+    "A foto pertence a Isa e exige crédito.",
+    "Lua só precisava de acesso temporário. A equipe continua trabalhando.",
+    "Compare uma mensagem encaminhada com o boletim assinado da estação.",
+    "O desvio confirmado é pela praça. Dezoito pessoas usam a rota.",
+    "O trecho reabriu às dezesseis horas.",
+    "A sequência é Bia, Bia, Bia, Bia, Tom e Mel.",
+    "A janela mostra as primeiras quatro mensagens.",
+    "O bairro Norte tem conexão instável e nenhuma contribuição registrada.",
+    "Uma pessoa pede outro horário para participar do projeto.",
+    "A mensagem número quarenta e dois está coberta e o menu permite abrir uma denúncia simulada.",
+    "A moderação já pode localizar a mensagem pelo número quarenta e dois."
+  ],
+  "why": [
+    [
+      "A cor ajuda a encontrar uma bicicleta, mas muda a autorização?",
+      "O estoque informa se há bicicletas livres. O que mais a estação precisa saber sobre quem fez o pedido?"
+    ],
+    [
+      "Veja o teste em vermelho. Qual verificação deveria ter impedido a baixa?",
+      "O estoque foi consultado antes de validar o passe. Confira a condição exigida pela estação."
+    ],
+    [
+      "Duas confirmações para uma bicicleta indicam que os dois pedidos leram o mesmo saldo.",
+      "A versão escolhida funciona. Veja em que momento a primeira retirada alterou o saldo."
+    ],
+    [
+      "Conte os códigos visitados, incluindo o próprio 34.",
+      "As duas buscas acharam o mesmo registro. Compare quantas vezes cada uma precisou consultar a lista."
+    ],
+    [
+      "Considere a preparação da cópia no total da primeira consulta.",
+      "Compare o total de sete com o total de dezoito. Qual deles é menor?"
+    ],
+    [
+      "Aumente as consultas até a primeira inversão. Compare também o que precisa ser mantido.",
+      "Quatro consultas bastam. Se uma bicicleta entrar na lista, o que precisará mudar na cópia ordenada?",
+      "A busca por metades já está na frente. Reduza as consultas até encontrar a primeira vantagem."
+    ],
+    [
+      "Sem o endereço do serviço, o navegador ainda não consegue pedir o mapa por HTTPS.",
+      "Sem conexão com a rede, o celular ainda não consegue consultar o DNS. Qual equipamento dá acesso à rede?"
+    ],
+    [
+      "Aumentar a capacidade do trecho mais rápido mantém o gargalo no outro trecho.",
+      "O sinal de Wi-Fi já atende a demanda. Compare a capacidade do roteador com a dos servidores."
+    ],
+    ["Se o nome não vira um endereço, ter mais servidores de mapas não ajuda."],
+    [
+      "Um exemplo de asfalto não vota numa previsão para terra.",
+      "Os três registros são de terra. Compare os dois votos de trilha com o único voto urbano."
+    ],
+    [
+      "Confira se há uma maioria nova e se todos os exemplos adicionados eram necessários.",
+      "A maioria mudou. Retire um exemplo por vez e veja se ela continua urbana."
+    ],
+    [
+      "A confiança na classe prevista não informa se o caminho continua aberto.",
+      "O piso ajuda a escolher a bicicleta. As informações de treino incluíam a situação da rua hoje?"
+    ],
+    [
+      "Uma coluna de sentido representa apenas parte das passagens.",
+      "A enquete mede opiniões. Para comparar horários, procure registros de passagem com data e hora."
+    ],
+    ["Compare os horários e os valores. Retire só uma das duas linhas idênticas."],
+    [
+      "Diferencie o pico do recorte de uma regra geral sobre a cidade.",
+      "O horário selecionado não tem a barra mais alta. Compare os números acima das colunas."
+    ],
+    ["Compare os três botões visíveis com a sequência de foco que você registrou."],
+    [
+      "O tamanho não explica a ação. O rótulo sozinho também não amplia o alvo.",
+      "O texto está claro. Confira se o alvo atingiu a altura mínima de 44 pixels.",
+      "A altura atende à meta. O texto revela o que acontece ao tocar?"
+    ],
+    ["Falta concluir a reserva pelos dois caminhos na mesma versão."],
+    [
+      "Um convite privado não basta se o perfil puder modificar ou divulgar o arquivo.",
+      "Com o link aberto, pessoas sem convite também entram. Feche o acesso da sala."
+    ],
+    [
+      "O crédito da fotografia e a privacidade dos contatos são decisões independentes.",
+      "A foto pode ser usada se a autoria continuar visível. Confira quem fez a imagem."
+    ],
+    [
+      "Não é preciso apagar o projeto nem interromper o trabalho de quem continua responsável.",
+      "O acesso de Lua já terminou. Remover o registro também apagaria a contribuição dela."
+    ],
+    [
+      "Observe se a frase repete o alcance exato do boletim de hoje.",
+      "O repasse teve alcance, mas quem assumiu a autoria e confirmou o trecho em obra?"
+    ],
+    [
+      "Compare o público do canal com os inscritos e o trajeto com o boletim.",
+      "O desvio está certo. Qual canal chega apenas às pessoas que usam a rota Sul?"
+    ],
+    [
+      "Confira quantos dos 18 inscritos receberão a atualização e se o aviso original foi corrigido.",
+      "O mural foi corrigido, mas alguém que viu a primeira versão pode não voltar. Como avisar o mesmo grupo?"
+    ],
+    [
+      "O número de cartões mede mensagens. Um mesmo nome pode aparecer várias vezes.",
+      "Você também marcou uma publicação de outro autor. Siga apenas os cartões da Bia."
+    ],
+    [
+      "Use a mesma quantidade de posições nas duas comparações.",
+      "O rodízio já está selecionado. Conte cada nome apenas uma vez nas quatro posições."
+    ],
+    [
+      "Mais cliques não mostram se o bairro sem conexão foi ouvido.",
+      "O novo canal pode alcançar o Norte. Que indicador mostra se houve participação desse bairro?"
+    ],
+    [
+      "Uma justificativa pessoal não é condição para participar da conversa.",
+      "A diferença foi acolhida. Pense em uma forma de contribuir sem estar presente no horário marcado."
+    ],
+    [
+      "Ocultar protege sua tela. A equipe ainda precisa receber o relato pelo canal correto.",
+      "A denúncia foi escolhida. Falta limitar a exposição na sua tela."
+    ],
+    [
+      "Revise se o relato expõe dados de outras pessoas ou se o apoio chama atenção pública para o caso.",
+      "A referência já basta para localizar a mensagem. Qual canal evita expor a pessoa de novo?"
+    ]
+  ],
+  "answers": [
+    [],
+    [2, 0, 1],
+    [1, 0],
+    [1],
+    [0, 0],
+    [4, 1],
+    [1, 2, 0],
+    [1],
+    [2],
+    [1],
+    [2],
+    [0, 1],
+    [0, 2],
+    [],
+    [2, 1],
+    [1],
+    [2, 0],
+    [1],
+    [1, 1],
+    [0, 1],
+    [0, 1],
+    [1, 0],
+    [0, 1],
+    [1, 0],
+    [1],
+    [1, 2],
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [0, 1]
+  ],
+  "marks": {
+    "0": [0, 2],
+    "9": [0, 1, 3],
+    "13": [2],
+    "24": [0, 1, 2, 3]
+  },
+  "sequences": {
+    "1": ["Conferir estoque", "Baixar uma unidade", "Validar passe"],
+    "6": ["Pedir mapa via HTTPS", "Conectar ao roteador", "Consultar DNS"]
+  }
+}
