@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f05662b37cf3b5d6da1082a5af8eeaf140506d86'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '0ef99ff6d2afcdbedd1c0ea88187014e3b6d09fd'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -25,7 +25,7 @@ jobs:
             scripts/release
             docs/aulas-interativas
       - uses: ./.github/actions/setup-railway
-      - name: labscheck
+      - name: labs
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -136,11 +136,11 @@ jobs:
           for(const [j,file] of files.entries()){
            const whole=read(file.path)
            if(file.n!==whole.activities.length)throw Error('fonte')
-           const max=false?12:48
+           const max=true?12:48
            for(let i=0;i<file.n;i+=max){
            const manifest={...whole,activities:whole.activities.slice(i,i+max)}
            const last=i+max>=file.n&&!files[j+1]?.path.includes(whole.library.slug+'-')
-           const result=request(source,async(p,obj)=>run({...p,...obj}),{manifest,last,apply:false})
+           const result=request(source,async(p,obj)=>run({...p,...obj}),{manifest,last,apply:true})
            console.log('CATALOGO lote '+JSON.stringify({j,i,last,result}))
            if(!result.state)throw Error('Conferir antes de continuar')
            }
