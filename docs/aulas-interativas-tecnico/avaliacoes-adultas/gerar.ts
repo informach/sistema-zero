@@ -7,6 +7,7 @@ import {
   type ManifestQuiz,
 } from '../../../packages/core/src/learning'
 import { formatarJson } from '../qa/formatar-json'
+import { certificadoDaFormacao } from './certificados'
 
 const aulas = resolve(import.meta.dir, '../../aulas-interativas')
 const arquivo = 'simulado-final-formacao.manifesto.json'
@@ -125,6 +126,21 @@ for (const [indiceCurso, formacao] of formacoes.entries()) {
         completion: { version: 1, blockIds: ['simulado-final'] },
       },
     ],
+  }
+  const certificado = certificadoDaFormacao(formacao.curso)
+  if (certificado) {
+    manifesto.blocks.push({ key: 'certificado', content: certificado })
+    manifesto.sections.push({
+      key: 'certificacao',
+      title: 'Certificado',
+      objective: 'Confira seus dados e emita o certificado da formação.',
+      intent: 'closing',
+      blockKeys: ['certificado'],
+      workspaceKey: null,
+      externalTool: null,
+      pendingMedia: [],
+      completion: { version: 1, blockIds: ['certificado'] },
+    })
   }
   assert(isLearningManifest(manifesto), formacao.curso)
   const caminho = resolve(aulas, formacao.pasta, arquivo)
