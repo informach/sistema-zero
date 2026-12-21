@@ -63,6 +63,23 @@
    passariam a seguir o modo escuro do sistema operacional. Com ela, e sem `.dark` em lugar
    nenhum, eles não fazem nada. */
 
+:root {
+  --kids-content-width: 73.25rem;
+  --kids-content-gutter: 1.25rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --kids-content-gutter: 2.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --kids-content-gutter: 4rem;
+  }
+}
+
 /* ============================================================
    APOIOS DE USO (menu único, 12/12/2026; `PlatformSupports` põe os atributos no <html>).
 

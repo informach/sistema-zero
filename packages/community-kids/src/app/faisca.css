@@ -14,6 +14,21 @@
  * moram em `@sistemazero/ui/faixa-faisca.css` desde 18/12/2026 (a galeria do Estúdio da Faísca as
  * usa); o `globals.css` importa aquele antes deste.
  */
+/* As galerias ficam na régua do Criar. A regra fica fora da camada para ajustar
+   o padding horizontal dos pacotes de ferramentas. */
+html[data-sz-faixa-plataforma="faisca"]
+:is(
+  [data-pin-faisca-galeria],
+  [data-mld-faisca-galeria],
+  [data-sz-faisca-gallery="estudio"],
+  [data-pz-faisca-galeria]
+) {
+  width: 100%;
+  max-width: var(--kids-content-width);
+  margin-inline: auto;
+  padding-inline: var(--kids-content-gutter);
+}
+
 @layer components {
   /* Herói de cada parte: a cor da parte, o degrau por baixo e a arte por trás. */
   .fx-hero {
