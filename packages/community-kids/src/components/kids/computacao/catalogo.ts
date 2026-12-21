@@ -106,7 +106,16 @@ export const horta = [
   'Destino das peças',
   'Boletim da horta',
 ] as const
+export const festival = [
+  'A fila do festival',
+  'Cadastro do evento',
+  'Entrada e retorno',
+  'Para que esse dado?',
+  'Um alerta inesperado',
+  'Debate do evento',
+] as const
 const niveis = {
+  'arquiteto-basico': festival,
   'inventor-avancado': horta,
   'inventor-intermediario': orbita,
   'inventor-basico': rali,
@@ -135,6 +144,7 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
 }
 
 const variante: Record<Nivel, string> = {
+  'arquiteto-basico': 'Explorar o Festival em Código',
   basico: 'Brincar nas ilhas',
   intermediario: 'Brincar nas ilhas',
   avancado: 'Brincar nas ilhas',
@@ -148,26 +158,18 @@ const variante: Record<Nivel, string> = {
   'inventor-avancado': 'Explorar a Horta em Rede',
   'inventor-basico': 'Explorar o Rali Lunar',
 }
+// Só os três níveis do Faísca usam a chave de dificuldade sem o prefixo da faixa.
+export function faixaDeComputacao(nivel: Nivel) {
+  return nivel.includes('-') ? nivel.split('-', 1)[0]! : 'faisca'
+}
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
-  const explorador = nivel.startsWith('explorador-')
-  const construtor = nivel.startsWith('construtor-')
+  const faixa = faixaDeComputacao(nivel)
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
-    if (
-      item?.ageBand !==
-        (nivel.startsWith('inventor-')
-          ? 'inventor'
-          : construtor
-            ? 'construtor'
-            : explorador
-              ? 'explorador'
-              : 'faisca') ||
-      item.learningArea !== 'computacao'
-    )
-      return null
+    if (item?.ageBand !== faixa || item.learningArea !== 'computacao') return null
     const variants =
       title === intermediario[5]
         ? Object.values(convites)

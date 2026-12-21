@@ -5,11 +5,12 @@ import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-z
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { type Item, mapaDeComputacao, type Nivel } from './catalogo'
+import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'arquiteto-basico': 'Arquiteto · Básico',
   'inventor-intermediario': 'Inventor · Intermediário',
   'inventor-avancado': 'Inventor · Avançado',
   'inventor-basico': 'Inventor · Básico',
@@ -22,6 +23,13 @@ const nomes: Record<Nivel, string> = {
   'construtor-basico': 'Construtor · Básico',
   'construtor-avancado': 'Construtor · Avançado',
   'construtor-intermediario': 'Construtor · Intermediário',
+}
+const arquivos: Partial<Record<Nivel, string>> = {
+  'arquiteto-basico': 'Festival-em-Codigo',
+  'inventor-avancado': 'Horta-em-Rede',
+  'inventor-intermediario': 'Missao-Orbita',
+  'inventor-basico': 'Rali-Lunar',
+  'construtor-avancado': 'Feira-em-Cena',
 }
 export function MapaComputacao({
   items,
@@ -64,17 +72,13 @@ export function MapaComputacao({
     const channel = new MessageChannel()
     const rali = nivel === 'inventor-basico'
     const orbita = nivel === 'inventor-intermediario'
+    const festival = nivel === 'arquiteto-basico'
     const horta = nivel === 'inventor-avancado'
     const inventor = rali || orbita || horta
     const feira = nivel.startsWith('construtor-')
+    const arquivo = arquivos[nivel]
     const key = [
-      inventor
-        ? 'sz.computacao.inventor.v1'
-        : feira
-          ? 'sz.computacao.construtor.v1'
-          : nivel.startsWith('explorador-')
-            ? 'sz.computacao.explorador.v1'
-            : 'sz.computacao.faisca.v1',
+      `sz.computacao.${faixaDeComputacao(nivel)}.v1`,
       subject,
       library,
       ...items.map((i) => i.revisionId),
@@ -131,8 +135,8 @@ export function MapaComputacao({
           return
         }
         if (
-          ((nivel === 'construtor-avancado' && data.type === 'observacoes') ||
-            (inventor && (data.type === 'observacoes' || data.type === 'diario'))) &&
+          arquivo &&
+          (data.type === 'observacoes' || ((inventor || festival) && data.type === 'diario')) &&
           typeof data.text === 'string' &&
           data.text.length <= (data.type === 'diario' ? 85000 : 12000)
         ) {
@@ -141,19 +145,8 @@ export function MapaComputacao({
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
           link.href = url
-          link.download = horta
-            ? data.type === 'diario'
-              ? 'Horta-em-Rede-Diario.txt'
-              : 'Observacoes-Horta-em-Rede.txt'
-            : orbita
-              ? data.type === 'diario'
-                ? 'Missao-Orbita-Diario.txt'
-                : 'Observacoes-Missao-Orbita.txt'
-              : rali
-                ? data.type === 'diario'
-                  ? 'Rali-Lunar-Diario.txt'
-                  : 'Observacoes-Rali-Lunar.txt'
-                : 'Observacoes-Feira-em-Cena.txt'
+          link.download =
+            data.type === 'diario' ? `${arquivo}-Diario.txt` : `Observacoes-${arquivo}.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -235,7 +228,8 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (inventor ||
+          (festival ||
+            inventor ||
             feira ||
             nivel === 'explorador-intermediario' ||
             nivel === 'explorador-avancado')
@@ -334,21 +328,23 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'inventor-avancado'
-            ? 'Não deu para abrir a Horta em Rede agora.'
-            : nivel === 'inventor-intermediario'
-              ? 'Não deu para abrir a Missão Órbita agora.'
-              : nivel === 'inventor-basico'
-                ? 'Não deu para abrir o Rali Lunar agora.'
-                : nivel?.startsWith('construtor-')
-                  ? 'Não deu para abrir a feira agora.'
-                  : nivel === 'explorador-avancado'
-                    ? 'Não deu para abrir o parque agora.'
-                    : nivel === 'explorador-intermediario'
-                      ? 'Não deu para abrir a estação agora.'
-                      : nivel === 'explorador-basico'
-                        ? 'Não deu para abrir a vila agora.'
-                        : 'Não deu para abrir as ilhas agora.'
+          nivel === 'arquiteto-basico'
+            ? 'Não deu para abrir o Festival em Código agora.'
+            : nivel === 'inventor-avancado'
+              ? 'Não deu para abrir a Horta em Rede agora.'
+              : nivel === 'inventor-intermediario'
+                ? 'Não deu para abrir a Missão Órbita agora.'
+                : nivel === 'inventor-basico'
+                  ? 'Não deu para abrir o Rali Lunar agora.'
+                  : nivel?.startsWith('construtor-')
+                    ? 'Não deu para abrir a feira agora.'
+                    : nivel === 'explorador-avancado'
+                      ? 'Não deu para abrir o parque agora.'
+                      : nivel === 'explorador-intermediario'
+                        ? 'Não deu para abrir a estação agora.'
+                        : nivel === 'explorador-basico'
+                          ? 'Não deu para abrir a vila agora.'
+                          : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -360,7 +356,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'arquiteto-basico' || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }
