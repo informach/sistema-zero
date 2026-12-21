@@ -181,7 +181,7 @@
     "fflate": "^0.8.2",
     "idb-keyval": "^6.2.1",
     "monaco-editor": "^0.52.2",
-    "parse5": "8.0.0",
+    "parse5": "8.1.1",
     "react-resizable-panels": "^2.1.9",
     "sucrase": "^3.35.1",
     "terser": "^5.37.0",

@@ -5,6 +5,7 @@
     "packages/*"
   ],
   "overrides": {
+    "parse5": "8.1.1",
     "happy-dom": "20.11.2",
     "postcss": "8.5.23"
   },
