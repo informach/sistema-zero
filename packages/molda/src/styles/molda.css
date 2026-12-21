@@ -8127,7 +8127,7 @@
   aspect-ratio: auto;
   background: transparent;
 }
-[data-molda-theme] .mld-fxg-continuar__foto .mld-fxg-miniatura {
+[data-molda-theme] :is(.fx-projeto__foto, .mld-fxg-continuar__foto) .mld-fxg-miniatura {
   inset: 0;
   border-radius: inherit;
 }

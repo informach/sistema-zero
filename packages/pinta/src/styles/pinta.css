@@ -5623,9 +5623,12 @@
   aspect-ratio: auto;
   background: transparent;
 }
-[data-pinta-theme] .pin-fx-continuar__foto .pin-fx-miniatura {
+[data-pinta-theme] :is(.fx-projeto__foto, .pin-fx-continuar__foto) .pin-fx-miniatura {
   inset: 0;
   border-radius: inherit;
+}
+[data-pinta-theme] [data-pin-thumb-fit="cover"] canvas {
+  object-fit: cover;
 }
 
 /* A Faísca no celular (19/12/2026, retrato e deitado): empilhada, a folha encolhia até sumir (a
