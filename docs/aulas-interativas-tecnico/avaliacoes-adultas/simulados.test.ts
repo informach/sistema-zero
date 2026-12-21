@@ -11,6 +11,7 @@ import {
   toMemberFacingQuizContent,
   validateQuizAuthoring,
 } from '../../../packages/members/src/domain/course/quiz'
+import computacao from '../../aulas-interativas/computacao/_producao/catalogo-nativo.json'
 import financeiro from '../../aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json'
 import matematica from '../../aulas-interativas/matematica-olimpica/producao/catalogo-staging.json'
 
@@ -22,17 +23,18 @@ const cursos = [
       slug: curso.slug,
       aulas: curso.modules.flatMap((modulo) => modulo.lessons),
     })),
+  ...computacao.courses.map((curso) => ({ slug: curso.slug, aulas: curso.lessons })),
   ...financeiro.courses
     .filter((curso) => ['realizador-responsaveis', 'realizador-educadores'].includes(curso.profile))
     .map((curso) => ({ slug: curso.slug, aulas: curso.lessons })),
 ]
 
-test('as quatro formações terminam com uma aula que pode ser concluída pelo quiz nativo', () => {
-  expect(cursos).toHaveLength(4)
+test('as seis formações terminam com uma aula que pode ser concluída pelo quiz nativo', () => {
+  expect(cursos).toHaveLength(6)
   const enunciados = new Set<string>()
   for (const { slug, aulas } of cursos) {
     const ultima = aulas.at(-1)
-    assert(ultima?.endsWith('/simulado-final-formacao.manifesto.json'), slug)
+    assert(ultima && ultima.endsWith('/simulado-final-formacao.manifesto.json'), slug)
     expect(aulas.filter((aula) => aula === ultima)).toHaveLength(1)
     const aula: unknown = JSON.parse(readFileSync(resolve(raiz, ultima), 'utf8'))
     assert(isLearningManifest(aula), slug)
@@ -88,5 +90,5 @@ test('as quatro formações terminam com uma aula que pode ser concluída pelo q
       expect(resultado.questions.every((pergunta) => pergunta.explanation)).toBe(true)
     }
   }
-  expect(enunciados.size).toBe(40)
+  expect(enunciados.size).toBe(60)
 })

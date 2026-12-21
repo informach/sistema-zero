@@ -1,5 +1,7 @@
 # Aulas interativas
 
+As [formações de Computação para famílias e educadores](computacao/formacoes.md) têm percursos próprios, oficinas por etapa escolar e simulados de mediação.
+
 A [conferência de staging de 20/12/2026](../qa/2026-12-20-catalogos-kids-familia.md) distingue as revisões publicadas das etapas nas trilhas e das aulas que ainda aguardam gravação.
 
 O preparatório de **educação financeira** tem [índice de revisão](educacao-financeira/index.html) e [projeto e materiais](educacao-financeira/README.md). Reúne cursos em vídeo por faixa, roteiros de gravação, apostilas ilustradas em HTML/PDF/Word, bibliotecas básica, intermediária e avançada, experiências e avaliações. O perfil Realizador atende estudantes de 18 anos ou mais. Responsáveis e educadores têm pastas próprias. OLITEF é a referência interna do preparatório. A autoria revisada e o estado da integração estão no [relatório de revisão](educacao-financeira/revisao/REVISAO-COMPLETA.md). Os vídeos aguardam definição do apresentador e gravação.

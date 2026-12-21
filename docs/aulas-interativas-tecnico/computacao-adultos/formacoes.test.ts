@@ -1,0 +1,126 @@
+import { expect, test } from 'bun:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  evaluateLearning,
+  isInteractiveBlock,
+  isLearningManifest,
+  publicInteractiveBlock,
+  sectionCompletionIssues,
+} from '../../../packages/core/src/learning'
+import {
+  courseServesSession,
+  distributionChoiceRefusal,
+} from '../../../packages/members/src/domain/course/course-distribution'
+import catalogo from '../../aulas-interativas/computacao/_producao/catalogo-nativo.json'
+
+const raiz = resolve(import.meta.dir, '../../..')
+const ler = (path: string) => JSON.parse(readFileSync(resolve(raiz, path), 'utf8'))
+test('formações de Computação • percurso adulto e práticas de mediação distintas', () => {
+  const casos = new Set<string>()
+  expect(catalogo.courses.map((c) => [c.audience, c.learner, c.distribution])).toEqual([
+    ['kids', 'parents', 'familia'],
+    ['adult', 'child', 'escola'],
+  ])
+  for (const curso of catalogo.courses) {
+    const lengths: number[][] = []
+    const indice = ler(curso.folder + '/curso.json')
+    const refs = ler(curso.folder + '/referencias-bncc.json')
+    expect(indice.courseSlug).toBe(curso.slug)
+    expect(indice.learner).toBe(curso.learner)
+    expect(indice.lessonFiles.map((f: string) => curso.folder + '/' + f)).toEqual(curso.lessons)
+    expect(curso.lessons).toHaveLength(22)
+    expect(new Set(curso.videoParts.map((v) => v.partKey)).size).toBe(42)
+    for (const [i, path] of curso.lessons.slice(0, 21).entries()) {
+      const doc: unknown = ler(path)
+      assert(isLearningManifest(doc), path)
+      const sections = doc.sections.map((s) => ({
+        ...s,
+        id: s.key,
+        blockIds: s.blockKeys,
+        workspaceBlockId: s.workspaceKey,
+      }))
+      const blocks = doc.blocks.map((b) => ({
+        id: b.key,
+        content: 'content' in b ? b.content : { kind: 'video' },
+      }))
+      expect(doc.blocks.some((b) => 'plannedVideo' in b)).toBe(false)
+      expect(doc.sections.every((s) => s.blockKeys.length >= 2)).toBe(true)
+      expect(sectionCompletionIssues(sections, blocks)).toEqual([])
+      expect(doc.courseSlug).toBe(curso.slug)
+      expect(doc.lessonSlug).toBe(curso.slug + '-aula-' + (i + 1))
+      expect(refs[doc.lessonSlug].length).toBeGreaterThan(0)
+      expect(doc.sections.map((s) => s.completion?.blockIds)).toEqual([['faca-voce'], ['mediacao']])
+      const exercicios = doc.blocks.flatMap((b) =>
+        'content' in b && isInteractiveBlock(b.content) ? [b.content] : [],
+      )
+      expect(exercicios).toHaveLength(2)
+      if (i < 15) {
+        const original = ler(
+          'docs/aulas-interativas/realizador/computacao/nativo/aula-' + (i + 1) + '.manifesto.json',
+        )
+        expect(exercicios[0]).toEqual(original.blocks.at(-1).content)
+      }
+      for (const [j, block] of exercicios.entries()) {
+        expect(block.required).toBe(true)
+        if (j === 0 && i < 15) continue
+        assert(block.activity.type === 'html' && block.checkpoint)
+        expect(block.hints).toHaveLength(1)
+        expect(block.activity.html).toContain('window.learning.participated()')
+        expect(JSON.stringify(publicInteractiveBlock(block))).not.toContain('correctChoiceId')
+        if (j === 1) {
+          casos.add(block.checkpoint.prompt)
+          const q = block.checkpoint
+          lengths.push(
+            q.choices
+              .slice()
+              .sort(
+                (a, b) => Number(b.id === q.correctChoiceId) - Number(a.id === q.correctChoiceId),
+              )
+              .map((c) => c.label.length),
+          )
+        }
+        const certo = block.checkpoint.correctChoiceId
+        expect(evaluateLearning(block, { checkpoint: certo }).passed).toBe(false)
+        for (const { id } of block.checkpoint.choices)
+          expect(evaluateLearning(block, { participated: true, checkpoint: id }).passed).toBe(
+            id === certo,
+          )
+      }
+    }
+    for (const extreme of [Math.min, Math.max]) {
+      expect(lengths.filter((row) => row[0] === extreme(...row)).length).toBeLessThan(14)
+    }
+  }
+  expect(casos.size).toBe(42)
+})
+
+test('a formação só atende a conta adulta no aplicativo correspondente', () => {
+  for (const course of catalogo.courses) {
+    const teacher = course.profile === 'realizador-educadores'
+    const expected = teacher
+      ? ({ audience: 'adult', learner: 'child', destination: 'escola' } as const)
+      : ({ audience: 'kids', learner: 'parents', destination: 'familia' } as const)
+    expect(course.audience).toEqual(expected.audience)
+    expect(course.learner).toEqual(expected.learner)
+    expect(course.distribution).toEqual(expected.destination)
+    expect(distributionChoiceRefusal(expected, expected.destination)).toBeNull()
+    const target = { origin: 'app_specific' as const, ...expected }
+    for (const app of ['escola', 'familia', 'kids'] as const) {
+      expect(
+        courseServesSession(target, { app, subjectKind: 'learner_profile', schoolStaff: false }),
+      ).toBe(false)
+      expect(
+        courseServesSession(target, { app, subjectKind: 'adult_account', schoolStaff: true }),
+      ).toBe(teacher ? app === 'escola' : app !== 'escola')
+    }
+    expect(
+      courseServesSession(target, {
+        app: 'escola',
+        subjectKind: 'adult_account',
+        schoolStaff: false,
+      }),
+    ).toBe(false)
+  }
+})

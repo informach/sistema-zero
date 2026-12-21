@@ -17,6 +17,8 @@ Para cursos de responsáveis sem modelos específicos, o [serviço de lembretes]
 
 ## Acervo
 
+[Pensamento computacional em família](computacao/README.md) reúne 21 aulas, situações de acompanhamento, um plano de prática e um simulado final para responsáveis.
+
 [Educação financeira para pais e responsáveis](educacao-financeira/README.md): 14 aulas financeiras compartilhadas e seis aulas próprias de acompanhamento, com consulta ilustrada e 36 casos de mediação em três dificuldades.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](apoiar-a-preparacao-matematica/README.md).

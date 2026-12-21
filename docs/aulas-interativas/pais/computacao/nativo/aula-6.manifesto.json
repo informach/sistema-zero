@@ -1,0 +1,193 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-6",
+  "title": "Onde o pedido parou?",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção. Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O pedido começa no navegador e sai da rede local antes de chegar ao serviço. Que equipamento faz essa ligação?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o caminho do pedido até a agenda remota.",
+                "hints": [
+                  "A consulta sai do aparelho.",
+                  "O roteador liga a rede local ao provedor."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "historia": "Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção.",
+                  "titulo": "O caminho da consulta",
+                  "quadro": "O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Provedor", "Servidor da agenda", "Aparelho", "Roteador"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "rede",
+                  "planos": [[2, 3, 0, 1]],
+                  "ajuste": "Quem faz o pedido é a pessoa usando o navegador.",
+                  "tente": "Confira o que liga a rede local à internet.",
+                  "explanation": "O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois terminais podem depender do mesmo serviço. Anotar um pedido pendente é diferente de prometer uma vaga.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Preserve o pedido durante a queda sem confirmar uma vaga incerta.",
+                "hints": [
+                  "Um segundo aparelho pode depender do mesmo serviço.",
+                  "Separe receber uma solicitação de garantir a vaga."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "historia": "Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado.",
+                  "titulo": "Um balcão pode continuar?",
+                  "quadro": "O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.",
+                  "grupos": [
+                    {
+                      "nome": "Durante a queda",
+                      "opcoes": ["Outro terminal no mesmo serviço", "Registrar pendência local"]
+                    },
+                    {
+                      "nome": "Confirmar",
+                      "opcoes": ["Depois de sincronizar", "Pelo saldo antigo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "falha",
+                  "planos": [[1, 0]],
+                  "ajuste": "O outro terminal também depende do serviço indisponível.",
+                  "tente": "A cópia antiga pode indicar uma vaga já ocupada.",
+                  "explanation": "O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "A demora pode dar vontade de apertar outra vez. Contem o caminho do pedido como uma história de ida e volta. Uma resposta que ainda não chegou deixa mais de uma explicação possível."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Onde o pedido parou?",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Até onde vai a mensagem que a luz do roteador consegue comprovar?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A tela congelou depois do envio de uma reserva. A criança quer apertar várias vezes.\",\"scene\":\"\",\"items\":[[\"Aperte até aparecer uma resposta.\",\"Vários pedidos podem chegar juntos quando a conexão voltar.\",\"\"],[\"Vamos marcar como pendente e verificar a confirmação?\",\"A consulta posterior mostra um único pedido. O grupo evita duplicá-lo.\",\"\"],[\"Se a tela travou, está cancelado.\",\"O pedido pode ter chegado antes da falha na resposta.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "A luz do roteador está acesa. Isso garante que a reserva foi gravada?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Só o registro do serviço pode confirmar a reserva."
+            },
+            {
+              "id": "b",
+              "label": "Um segundo aparelho ligado já garante a vaga."
+            },
+            {
+              "id": "c",
+              "label": "A luz confirma o recebimento do pedido."
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "A conexão local é apenas uma parte do caminho."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nPasse um bilhete entre três pessoas. Interrompa o bilhete de volta e compare o que cada pessoa sabe.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Onde a conexão faz falta",
+      "objective": "Reconhecer dependências de rede e preservar o atendimento quando o serviço de inscrições falha.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Onde o pedido parou?",
+      "objective": "Passe um bilhete entre três pessoas. Interrompa o bilhete de volta e compare o que cada pessoa sabe.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

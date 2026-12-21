@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    __TITLE__ · Sistema Zero
+  </title>
+  <style>
+    @font-face {
+      font-family: Nunito;
+      src: url(data:font/woff2;base64,__FONT__);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #172b50;
+      --blue: #224fc4;
+      --soft: #edf3ff;
+      --navy: #162d68;
+      --gold: #ffda77;
+      --line: #d7e1ed;
+      --mint: #8de6d0;
+      margin: 0;
+      background: #f4f7fc;
+      color: var(--ink);
+      font:
+        17px/1.48 Nunito,
+        system-ui,
+        sans-serif;
+    }
+    body.school {
+      --blue: #126d69;
+      --navy: #123f54;
+      --soft: #e4f5f1;
+    }
+    button,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      padding: 10px 16px;
+      min-height: 46px;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        background 0.17s,
+        transform 0.17s;
+    }
+    button:enabled:hover {
+      background: var(--soft);
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #d27b00;
+      outline-offset: 3px;
+    }
+    button:disabled {
+      opacity: 0.54;
+      cursor: default;
+    }
+    button.primary,
+    button.primary:hover {
+      background: var(--blue);
+      color: white;
+      border: none;
+      box-shadow: inset 0 -3px #0002;
+    }
+    button[aria-pressed='true'],
+    button[aria-current] {
+      color: var(--blue);
+      background: var(--soft);
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+    .row,
+    nav,
+    header > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .between,
+    header > div {
+      justify-content: space-between;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    header > div,
+    main,
+    footer {
+      width: min(1080px, 93%);
+      margin: auto;
+    }
+    header > div {
+      padding: 15px 0;
+    }
+    .logo {
+      font-size: 21px;
+      letter-spacing: -0.7px;
+      border: 0;
+      padding: 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo b {
+      background: var(--navy);
+      color: var(--gold);
+      width: 38px;
+      line-height: 38px;
+      border-radius: 12px;
+      font-size: 27px;
+    }
+    .k {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    main {
+      padding: 26px 0 10px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 0.65em;
+    }
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    h1 {
+      font-size: clamp(28px, 4.1vw, 48px);
+    }
+    h2 {
+      font-size: clamp(23px, 3vw, 30px);
+    }
+    h3 {
+      font-size: 20px;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      align-items: center;
+      background: var(--navy);
+      color: white;
+      padding: clamp(24px, 4vw, 46px);
+      border-radius: 28px;
+      gap: 20px;
+    }
+    .hero h1 {
+      margin: 0.28em 0;
+    }
+    .hero p {
+      max-width: 55ch;
+      color: #eaf2ff;
+      margin-bottom: 20px;
+    }
+    .hero .k {
+      color: var(--mint);
+    }
+    button.gold,
+    button.gold:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #162849;
+      box-shadow: inset 0 -3px #d49630;
+    }
+    .hero svg {
+      width: 100%;
+      max-height: 245px;
+    }
+    .progress {
+      padding: 21px 4px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 850;
+    }
+    progress {
+      width: 0;
+      flex: 1;
+      height: 12px;
+      accent-color: var(--blue);
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    progress::-webkit-progress-bar {
+      background: #e0e7f2;
+    }
+    progress::-webkit-progress-value {
+      background: var(--blue);
+      border-radius: 10px;
+    }
+    .cards {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .card,
+    section {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-radius: 21px;
+      box-shadow: 0 4px 0 #24345507;
+      min-width: 0;
+    }
+    .card h3 {
+      margin: 6px 0 12px;
+    }
+    .entry {
+      display: flex;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      border: none;
+      align-items: center;
+      padding: 9px 6px;
+      border-top: 1px solid #e7ecf3;
+      border-radius: 6px;
+    }
+    .entry span {
+      flex: 1;
+    }
+    .entry b,
+    .chip {
+      padding: 4px 9px;
+      background: var(--soft);
+      color: var(--blue);
+      font-size: 14px;
+      border-radius: 9px;
+    }
+    .entry i {
+      font: 24px system-ui;
+      color: var(--blue);
+    }
+    .done b,
+    .pass {
+      background: #dbf7ec;
+      color: #125945;
+    }
+    .end {
+      margin-top: 20px;
+      background: var(--navy);
+      color: white;
+    }
+    .lesson {
+      max-width: 860px;
+      margin: auto;
+    }
+    .lesson h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 10px 0 14px;
+    }
+    nav {
+      margin: 16px 0;
+      gap: 7px;
+    }
+    nav button {
+      flex: auto;
+      font-size: 15px;
+      padding: 8px;
+    }
+    .box,
+    .pass,
+    .try,
+    .trace {
+      border-radius: 15px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .box {
+      background: var(--soft);
+      white-space: pre-line;
+    }
+    .try {
+      background: #fff2d6;
+      color: #694005;
+    }
+    .trace {
+      background: var(--navy);
+      color: white;
+    }
+    .trace strong {
+      color: var(--gold);
+    }
+    .trace div + div {
+      border-top: 1px solid #ffffff38;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .trace small {
+      color: var(--mint);
+    }
+    .chips {
+      margin: 8px 0;
+    }
+    .chips span {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #ffffff1a;
+      font-size: 15px;
+    }
+    .chips .hit {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 900;
+    }
+    fieldset {
+      margin: 16px 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+    legend {
+      font-weight: 900;
+      padding: 0;
+      margin-bottom: 8px;
+    }
+    .wide {
+      display: block;
+      width: 100%;
+      margin: 7px 0;
+      text-align: left;
+      font-weight: 700;
+    }
+    small,
+    footer {
+      font-size: 15px;
+    }
+    footer {
+      padding: 25px 0 42px;
+      color: #48607b;
+      text-align: center;
+    }
+    .bottom {
+      margin-top: 20px;
+    }
+    .tiles {
+      display: grid;
+      gap: 4px;
+      margin: 8px 0;
+      max-width: 320px;
+    }
+    .tiles span {
+      background: #ffffff17;
+      border-radius: 8px;
+      text-align: center;
+      padding: 7px;
+    }
+    .tiles span.path {
+      background: #9feacb;
+      color: var(--ink);
+    }
+    textarea {
+      resize: vertical;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #8195b4;
+      margin: 6px 0 15px;
+    }
+    label {
+      font-weight: 800;
+    }
+    details {
+      margin: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 800;
+      padding: 7px 0;
+    }
+    #live {
+      position: absolute;
+      left: -10000px;
+    }
+    #notice {
+      text-align: center;
+      background: #fff2d6;
+    }
+    #paper {
+      display: none;
+    }
+    section + section {
+      margin-top: 16px;
+    }
+    button,
+    section,
+    p {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 750px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero svg {
+        display: none;
+      }
+      .card,
+      section {
+        padding: 17px;
+      }
+      .progress {
+        font-size: 15px;
+        gap: 10px;
+      }
+      header > div {
+        padding: 8px 0;
+      }
+      .logo {
+        font-size: 18px;
+      }
+      .logo b {
+        width: 31px;
+        line-height: 31px;
+        font-size: 21px;
+      }
+      header button {
+        font-size: 14px;
+        padding: 7px;
+      }
+      main {
+        padding-top: 16px;
+      }
+      .hero {
+        border-radius: 19px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .row button {
+        max-width: 100%;
+      }
+      .bottom button {
+        flex: auto;
+      }
+      body {
+        font-size: 16px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+    @media print {
+      header,
+      footer,
+      main,
+      #notice {
+        display: none;
+      }
+      #paper {
+        display: block;
+        white-space: pre-wrap;
+      }
+      #paper section {
+        break-inside: avoid;
+        padding: 12px;
+        border: 0;
+        box-shadow: none;
+      }
+      #paper section + section {
+        border-top: 1px solid #999;
+      }
+      #paper .box {
+        padding: 0;
+      }
+      body {
+        background: white;
+        font-size: 12pt;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <button type="button" class="logo" onclick="go(-1)"><b>0</b>Sistema Zero</button>
+      <div class="row">
+        <button type="button" onclick="go(-1)">Percurso</button><button type="button" onclick="go(22)">Meu plano</button>
+      </div>
+    </div>
+  </header>
+  <div id="notice"></div>
+  <div id="live" role="status"></div>
+  <main id="app" tabindex="-1"></main>
+  <footer>Formação de adultos · Prévia de estudo · Progresso salvo neste navegador</footer>
+  <div id="paper"></div>
+  <script>
+    __ENGINE__
+  </script>
+  <script>
+    const course = __COURSE__,
+      { lessons, teacher, quiz } = course,
+      app = document.querySelector('main'),
+      key = 'sz-v1-' + course.slug
+    document.body.classList.toggle('school', teacher)
+    const txt = (s) =>
+      String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+    let state = { steps: {}, exam: {}, plan: {}, last: 0 },
+      page = -1,
+      stage = 0,
+      spoken
+    function warn() {
+      document.querySelector('#notice').textContent =
+        'O armazenamento está indisponível. Seu progresso fica apenas nesta sessão.'
+      document.querySelector('footer').textContent = 'Prévia de estudo · Sessão temporária'
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}')
+      if (
+        saved &&
+        Number.isInteger(saved.last) &&
+        lessons[saved.last] &&
+        saved.steps &&
+        saved.exam &&
+        saved.plan
+      ) {
+        Object.assign(state, saved)
+        state.best = Math.max(state.best || 0, state.score || 0)
+      }
+    } catch {
+      warn()
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(state))
+      } catch {
+        warn()
+      }
+    }
+    const labels = (i) =>
+      i < 15
+        ? ['Conceito', 'Teste 1', 'Teste 2', 'Mediação', 'Sem tela']
+        : ['Conceito', 'Oficina', 'Mediação', 'Sem tela']
+    const done = (i) => state.steps[i]?.done
+    const num = (n) => String(n).padStart(2, '0')
+    const btn = (label, cmd, cl = '', extra = '') =>
+      '<button type="button" class="' + cl + '" onclick="' + cmd + '" ' + extra + '>' + label + '</button>'
+    const sel = (v) => 'aria-pressed="' + v + '"'
+    const voice = (s) => {
+      if (!('speechSynthesis' in window)) return
+      const active = speechSynthesis.speaking || speechSynthesis.pending
+      speechSynthesis.cancel()
+      if (active && s === spoken) return
+      spoken = s
+      const u = new SpeechSynthesisUtterance(s)
+      u.lang = 'pt-BR'
+      u.rate = 0.96
+      speechSynthesis.speak(u)
+    }
+    const art =
+      '<svg aria-hidden="true" viewBox="0 0 330 244" fill="none"><path d="M36 52H124V103H290V186H213V231H103V195H47V126" stroke="#8DE6D0" stroke-width="3" stroke-dasharray="7 6"/><circle cx="36" cy="52" r="9" fill="#ffda77"/><circle cx="290" cy="186" r="9" fill="#8de6d0"/><g transform="rotate(-6 150 120)"><rect x="57" y="42" width="205" height="157" rx="21" fill="#091c45"/><rect x="57" y="34" width="205" height="157" rx="21" fill="#fff"/><path d="M59 73H260" stroke="#cddcf1" stroke-width="3"/><circle cx="78" cy="54" r="5" fill="#e68767"/><circle cx="95" cy="54" r="5" fill="#ffce5a"/><circle cx="112" cy="54" r="5" fill="#32b99c"/><path d="M110 101L84 126L110 151M161 101L187 126L161 151M144 93L126 158" stroke="#2b57cb" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="rotate(7 245 150)"><path d="M221 112H294Q308 112 308 126V176Q308 190 294 190H253L222 212V190H215Q201 190 201 176V126Q201 112 221 112" fill="#ffda77"/><path d="M232 150L247 164L275 136" stroke="#162d68" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M38 150L43 166L60 172L43 178L38 194L32 178L15 172L32 166Z" fill="#8de6d0"/><path d="M289 12V53M269 32H309" stroke="#ffda77" stroke-width="7" stroke-linecap="round"/></svg>'
+    function home() {
+      const n = lessons.filter((_, i) => done(i)).length,
+        next = lessons.findIndex((_, i) => !done(i)),
+        resumeExam = state.inExam && !state.sent && Object.keys(state.exam).length > 0,
+        start = resumeExam ? 21 : !done(state.last) ? state.last : next < 0 ? 21 : next
+      const intro = teacher
+        ? 'Planeje uma investigação, teste as hipóteses da turma e identifique o que cada estudante já consegue explicar.'
+        : 'Aprenda a dar uma pista, esperar uma tentativa e transformar situações do dia a dia em descobertas em família.'
+      return (
+        '<div class="hero"><div><div class="k">' +
+        course.audience +
+        '</div><h1>' +
+        course.title +
+        '</h1><p>' +
+        intro +
+        '</p>' +
+        btn(
+          resumeExam
+            ? 'Continuar simulado →'
+            : n === 21 && state.passed
+              ? 'Rever a primeira aula →'
+              : Object.keys(state.steps).length
+                ? 'Continuar formação →'
+                : 'Começar a primeira aula →',
+          !resumeExam && n === 21 && state.passed ? 'go(0,0)' : 'go(' + start + ')',
+          'gold',
+        ) +
+        '</div>' +
+        art +
+        '</div><div class="progress">' +
+        n +
+        ' de 21 aulas concluídas <progress max="21" value="' +
+        n +
+        '" aria-label="Aulas concluídas"></progress>' +
+        (state.passed ? '✓ Aprovação registrada' : '1 simulado final') +
+        '</div><div class="row between" style="margin:0 0 16px"><h2 style="margin:0">Percurso de estudo</h2>' +
+        btn('Guia de prática', 'go(23)') +
+        '</div><div class="cards">' +
+        course.modules
+          .map(
+            (m, k) =>
+              '<div class="card"><div class="k">Módulo ' +
+              num(k + 1) +
+              '</div><h3>' +
+              m +
+              '</h3>' +
+              lessons
+                .slice(k * 5, k === 3 ? 21 : k * 5 + 5)
+                .map((l, j) => {
+                  let i = k * 5 + j
+                  return btn(
+                    '<b>' + (done(i) ? '✓' : num(i + 1)) + '</b><span>' + l.name + '</span><i>›</i>',
+                    'go(' + i + ')',
+                    'entry' + (done(i) ? ' done' : ''),
+                  )
+                })
+                .join('') +
+              '</div>',
+          )
+          .join('') +
+        '</div><div class="card end row between"><div><h3>Simulado final</h3>10 situações · 7 acertos para passar</div>' +
+        btn(
+          state.sent
+            ? 'Ver resultado'
+            : Object.keys(state.exam).length
+              ? 'Continuar simulado'
+              : 'Abrir simulado',
+          'go(21)',
+          'gold',
+        ) +
+        '</div>'
+      )
+    }
+    function go(i, s) {
+      document.querySelector('#paper').replaceChildren()
+      window.speechSynthesis?.cancel()
+      page = i
+      if (i >= 0 && i < 21) {
+        state.inExam = false
+        state.last = i
+        state.steps[i] ??= {}
+        const a = state.steps[i]
+        stage = s ?? a.stage ?? 0
+        a.stage = stage
+      }
+      save()
+      draw()
+      window.scrollTo(0, 0)
+      app.focus({ preventScroll: true })
+    }
+    function draw(refocus) {
+      const focus = refocus && document.activeElement?.getAttribute('onclick')
+      app.innerHTML =
+        page < 0 ? home() : page === 21 ? exam() : page === 22 ? plan() : page === 23 ? guide() : lesson()
+      if (focus)
+        Array.from(app.querySelectorAll('button'))
+          .find((b) => b.getAttribute('onclick') === focus)
+          ?.focus({ preventScroll: true })
+    }
+    function current() {
+      state.steps[page][stage] ??= {}
+      return state.steps[page][stage]
+    }
+    function getBlock() {
+      let l = lessons[page]
+      return stage === labels(page).length - 2 ? l.second : page < 15 ? l.first[stage - 1] : l.first
+    }
+    function lesson() {
+      const l = lessons[page],
+        tabs = labels(page),
+        a = state.steps[page],
+        x = current(),
+        last = tabs.length - 1,
+        transfer = stage === last - 1
+      const complete = Array.from({ length: last - 1 }, (_, i) => a[i + 1]?.ok).every(Boolean)
+      const audio = 'speechSynthesis' in window ? btn('Ouvir / parar', 'readPart()') : ''
+      let body
+      if (!stage)
+        body =
+          '<h2>' +
+          l.topic +
+          '</h2><p>' +
+          l.concept +
+          '</p><div class="box"><h3>' +
+          (teacher ? 'Para observar na turma' : 'Para conversar em casa') +
+          '</h3>' +
+          l.guidance +
+          '</div><details><summary>Referência curricular</summary>' +
+          l.band +
+          ' · ' +
+          l.codes +
+          '<p>' +
+          (page < 15
+            ? 'Referência de aprofundamento para o adulto. Ajuste a mediação à experiência da pessoa.'
+            : 'Recorte da BNCC Computação para esta oficina.') +
+          '</p></details>' +
+          audio
+      else if (stage === last)
+        body =
+          '<h2>' +
+          (complete ? 'Práticas concluídas' : 'Proposta sem tela') +
+          '</h2><div class="box">' +
+          l.action +
+          '</div><p>Leve a proposta ao seu plano e escolha quando experimentar. O registro é opcional.</p>' +
+          btn('Usar no meu plano', 'usePlan()') +
+          ' ' +
+          audio +
+          (!complete ? '<div class="try">Para concluir, volte às práticas que ainda estão sem ✓.</div>' : '')
+      else
+        body =
+          (transfer ? '<h2>' + (teacher ? 'Decisão em sala' : 'Conversa em família') + '</h2>' : '') +
+          (x.ok && x.repeat
+            ? '<p class="pass">Prática já concluída. Você pode testar outras ideias sem perder o progresso.</p>'
+            : '') +
+          (getBlock().config ? simulation(getBlock(), x) : decision(getBlock(), x)) +
+          audio
+      const next =
+        stage === last
+          ? complete
+            ? 'go(' + (page + 1) + ')'
+            : 'go(page,' + Array.from({ length: last - 1 }, (_, i) => i + 1).find((i) => !a[i]?.ok) + ')'
+          : 'go(page,stage+1)'
+      return (
+        '<div class="lesson"><div class="k">Aula ' +
+        num(page + 1) +
+        ' de 21 · ' +
+        l.band +
+        '</div><h1>' +
+        l.name +
+        '</h1><nav>' +
+        tabs
+          .map((t, i) =>
+            btn(
+              (a[i]?.ok ? '✓ ' : '') + t,
+              'go(page,' + i + ')',
+              '',
+              stage === i ? 'aria-current="step"' : '',
+            ),
+          )
+          .join('') +
+        '</nav><section>' +
+        body +
+        '</section><div class="row between bottom">' +
+        btn(stage ? '← Voltar' : '← Percurso', stage ? 'go(page,stage-1)' : 'go(-1)') +
+        btn(
+          stage === last
+            ? complete
+              ? page === 20
+                ? 'Ir ao simulado →'
+                : 'Próxima aula →'
+              : 'Retomar prática →'
+            : tabs[stage + 1] + ' →',
+          next,
+          'primary',
+          stage && stage !== last && !x.ok ? 'disabled' : '',
+        ) +
+        '</div></div>'
+      )
+    }
+    function readPart() {
+      const l = lessons[page],
+        b = getBlock(),
+        x = current()
+      voice(
+        !stage
+          ? l.concept + ' ' + l.guidance
+          : stage === labels(page).length - 1
+            ? l.action
+            : b.config
+              ? b.config.quadro +
+                ' ' +
+                b.prompt +
+                ' ' +
+                b.config.grupos.map((g) => g.nome + '. ' + g.opcoes.join('. ')).join('. ') +
+                ' ' +
+                (x.frames || []).map((f) => f.texto + '. ' + f.nota).join('. ')
+              : [
+                  b.prompt,
+                  b.scene,
+                  ...b.items.map((i) => i[0]),
+                  ...(x.hist || []).map((i) => b.items[i].slice(1).join(' ')),
+                  ...(x.hist?.length === 2 ? [b.check.prompt, ...b.check.choices.map((c) => c.label)] : []),
+                  ...(x.pick != null ? [x.ok && !x.repeat ? b.check.explanation : b.hint] : []),
+                ].join('. '),
+      )
+    }
+    function announce(s) {
+      document.querySelector('#live').textContent = s
+    }
+    function update(message) {
+      save()
+      draw(true)
+      announce(message || '')
+    }
+    function pass(x) {
+      x.ok = true
+      x.repeat = false
+      const a = state.steps[page]
+      if (Array.from({ length: labels(page).length - 2 }, (_, i) => a[i + 1]?.ok).every(Boolean))
+        a.done = true
+    }
+    function choose(i) {
+      const x = current()
+      x.hist = [i, ...(x.hist || []).filter((k) => k !== i)].slice(0, 2)
+      update(getBlock().items[i].slice(1).join(' '))
+    }
+    function answer(i) {
+      const q = getBlock().check,
+        x = current()
+      if (x.ok && !x.repeat) return
+      x.pick = i
+      if (q.choices[i].id === q.correctChoiceId) {
+        pass(x)
+        x.repeat = false
+      }
+      update(x.ok && !x.repeat ? q.explanation : getBlock().hint)
+    }
+    function decision(b, x) {
+      let ids = x.hist || [],
+        q = b.check
+      return (
+        '<h3>' +
+        b.prompt +
+        '</h3>' +
+        (b.scene ? '<div class="box">' + b.scene + '</div>' : '') +
+        '<small>' +
+        (ids.length === 2
+          ? 'Compare as consequências e responda abaixo.'
+          : ids.length
+            ? 'Agora teste uma escolha diferente.'
+            : 'Experimente duas escolhas diferentes para liberar a pergunta.') +
+        '</small>' +
+        b.items.map(([a], i) => btn(a, 'choose(' + i + ')', 'wide', sel(ids[0] === i))).join('') +
+        ids
+          .map(
+            (i, k) =>
+              '<div class="box"><b>' +
+              (k ? 'Antes' : 'Agora') +
+              ' · ' +
+              b.items[i][0] +
+              '</b><p>' +
+              b.items[i][1] +
+              '</p>' +
+              b.items[i][2] +
+              '</div>',
+          )
+          .join('') +
+        (ids.length === 2
+          ? '<fieldset><legend>' +
+            q.prompt +
+            '</legend>' +
+            q.choices
+              .map((c, i) =>
+                btn(
+                  c.label,
+                  'answer(' + i + ')',
+                  'wide',
+                  sel(x.pick === i) + (x.ok && !x.repeat ? ' aria-disabled="true"' : ''),
+                ),
+              )
+              .join('') +
+            '</fieldset>' +
+            (x.ok && !x.repeat
+              ? '<div class="pass">✓ ' + q.explanation + '</div>'
+              : x.pick != null
+                ? '<div class="try"><b>Tente outra vez.</b> ' + b.hint + '</div>'
+                : '')
+          : '') +
+        (!x.ok && x.pick == null && ids.length === 2
+          ? '<details><summary>Preciso de uma pista</summary>' + b.hint + '</details>'
+          : '') +
+        btn('Recomeçar', 'resetStep()') +
+        ' '
+      )
+    }
+    function resetStep() {
+      const prev = current()
+      state.steps[page][stage] = { ok: prev.ok, repeat: !!prev.ok }
+      update('Prática reiniciada.')
+    }
+    function option(g, j) {
+      const x = current()
+      if (x.ok) x.repeat = true
+      x.p ??= []
+      x.p[g] = j
+      delete x.frames
+      update()
+    }
+    function testPlan() {
+      let x = current(),
+        b = getBlock()
+      x.frames = window.simularOficina(b.config, x.p)
+      x.valid = b.solution.planos.some((p) => p.every((v, i) => v === x.p[i]))
+      if (x.valid) pass(x)
+      update(x.frames.map((f) => f.texto + ' ' + f.nota).join('. '))
+      document.querySelector('.trace')?.scrollIntoView({ block: 'nearest' })
+    }
+    function trace(f, c) {
+      let sensor = c.cena === 'sensor'
+      const robot =
+        f.robo === undefined
+          ? ''
+          : '<div class="tiles" style="grid-template-columns:repeat(' +
+            (sensor ? 4 : 3) +
+            ',1fr)">' +
+            Array.from(
+              { length: sensor ? 4 : 6 },
+              (_, i) =>
+                '<span class="' +
+                (f.caminho.includes(i) ? 'path' : '') +
+                '">' +
+                (i === f.robo
+                  ? 'Robô'
+                  : i === (sensor ? 3 : 4)
+                    ? 'Caixa'
+                    : !sensor && i === 2
+                      ? 'Meta'
+                      : f.caminho.includes(i)
+                        ? '✓'
+                        : '·') +
+                '</span>',
+            ).join('') +
+            '</div>'
+      return (
+        '<div><strong>' +
+        txt(f.texto) +
+        '</strong>' +
+        robot +
+        '<aside class="chips row">' +
+        f.itens
+          .map((s, i) => '<span class="' + (i === f.foco ? 'hit' : '') + '">' + txt(s) + '</span>')
+          .join('') +
+        '</aside>' +
+        (f.codigo || []).map(txt).join(' → ') +
+        (f.comparacao || []).map(txt).join(' · ') +
+        (f.intervalos || [])
+          .map(
+            (i) =>
+              '<p>Chegadas ' +
+              i.chegadas +
+              ' · aguardavam ' +
+              i.anterior +
+              ' · atendidos ' +
+              i.atendidos +
+              ' · em espera ' +
+              i.espera +
+              '</p>',
+          )
+          .join('') +
+        '<p>' +
+        txt(f.nota) +
+        '</p></div>'
+      )
+    }
+    function simulation(b, x) {
+      let c = b.config,
+        p = x.p || [],
+        s = b.solution
+      return (
+        '<h2>' +
+        c.titulo +
+        '</h2><div class="box">' +
+        c.quadro +
+        '</div><b>' +
+        b.prompt +
+        '</b>' +
+        c.grupos
+          .map(
+            (g, i) =>
+              '<fieldset><legend>' +
+              g.nome +
+              '</legend><div class="row">' +
+              g.opcoes.map((v, j) => btn(v, 'option(' + i + ',' + j + ')', '', sel(p[i] === j))).join('') +
+              '</div></fieldset>',
+          )
+          .join('') +
+        '<div class="row">' +
+        btn(
+          'Testar plano',
+          'testPlan()',
+          'primary',
+          c.grupos.every((g, i) => p[i] != null) ? '' : 'disabled',
+        ) +
+        btn('Limpar escolhas', 'resetStep()') +
+        '</div>' +
+        (x.frames
+          ? '<div class="trace">' +
+            x.frames.map((f) => trace(f, c)).join('') +
+            '</div><div class="' +
+            (x.valid ? 'pass' : 'try') +
+            '">' +
+            (x.valid ? '✓ ' + s.explanation : s.tente) +
+            '</div>'
+          : '') +
+        '<details><summary>Preciso de uma pista</summary>' +
+        b.hints.join(' ') +
+        '</details>'
+      )
+    }
+    function usePlan() {
+      if (
+        state.plan[0] &&
+        state.plan[0] !== lessons[page].action &&
+        !confirm('Substituir a proposta do plano por esta atividade? As outras anotações serão mantidas.')
+      )
+        return
+      state.plan[0] = lessons[page].action
+      go(22)
+    }
+    const prompts = [
+      'O que vamos experimentar?',
+      teacher ? 'Qual decisão quero observar?' : 'Como vou convidar a pessoa a participar?',
+      teacher ? 'Qual apoio vou oferecer e quando retirá-lo?' : 'Que pista posso oferecer sem resolver?',
+      teacher
+        ? 'Que evidência vou registrar e como adaptar a próxima aula?'
+        : 'O que mudou entre as tentativas?',
+      'Quando vamos rever o plano?',
+    ]
+    function plan() {
+      return (
+        '<div class="lesson"><div class="k">' +
+        course.audience +
+        '</div><h1>Meu plano de ' +
+        (teacher ? 'aula' : 'prática em família') +
+        '</h1><section><p>Use exemplos fictícios. Evite nomes, dados de contato e informações pessoais. O plano fica salvo neste navegador.</p>' +
+        prompts
+          .map(
+            (p, i) =>
+              '<label>' +
+              p +
+              '<textarea rows="3" maxlength="1400" oninput="state.plan[' +
+              i +
+              ']=this.value;save()">' +
+              txt(state.plan[i] || '') +
+              '</textarea></label>',
+          )
+          .join('') +
+        '<div class="row">' +
+        btn('Imprimir ou salvar PDF', 'printPlan()', 'primary') +
+        btn('Apagar plano', 'erasePlan()') +
+        btn('Voltar à aula', 'go(state.last)') +
+        '</div></section></div>'
+      )
+    }
+    function guide() {
+      const focus = teacher
+        ? 'Na primeira tentativa, registre qual hipótese foi proposta. Na segunda, mude uma entrada. Observe se o estudante explica a diferença, com qual apoio e em que situação consegue reutilizar a ideia.'
+        : 'Escolham uma situação de interesse. Comecem com poucos objetos e perguntem o que pode acontecer. Esperem uma tentativa. Se a pessoa pedir uma pista, mostrem apenas uma parte. Deixem a decisão seguinte com ela.'
+      const cards = lessons
+        .map(
+          (l, i) =>
+            '<section><div class="k">' +
+            l.band +
+            ' · ' +
+            l.codes +
+            '</div><h3>' +
+            num(i + 1) +
+            ' · ' +
+            l.name +
+            '</h3><p>' +
+            l.guidance +
+            '</p><div class="box">' +
+            l.action +
+            '</div>' +
+            btn('Abrir aula ' + (i + 1), 'go(' + i + ',0)') +
+            '</section>',
+        )
+        .join('')
+      return (
+        '<div class="lesson"><h1>Guia de prática</h1><p>' +
+        course.audience +
+        ' · ' +
+        course.title +
+        '</p><p>' +
+        focus +
+        '</p><p>As referências das primeiras 15 aulas orientam o aprofundamento do adulto. Nas seis oficinas finais, escolha a proposta de acordo com a etapa e a experiência de quem participa.</p><div class="row" style="margin-bottom:18px">' +
+        btn('Imprimir guia', 'printGuide()', 'primary') +
+        btn('Voltar ao percurso', 'go(-1)') +
+        '</div>' +
+        cards +
+        '</div>'
+      )
+    }
+    function printGuide() {
+      const paper = document.querySelector('#paper')
+      paper.innerHTML = guide()
+      paper.querySelectorAll('button').forEach((b) => { b.remove() })
+      window.print()
+    }
+    function printPlan() {
+      document.querySelector('#paper').textContent =
+        course.title +
+        '\n\n' +
+        prompts.map((p, i) => p + '\n' + (state.plan[i] || '\n_____________________________')).join('\n\n')
+      window.print()
+    }
+    function erasePlan() {
+      if (confirm('Apagar apenas as anotações deste plano?')) {
+        state.plan = {}
+        document.querySelector('#paper').textContent = ''
+        save()
+        draw()
+      }
+    }
+    function mark(i, j) {
+      if (state.sent) return
+      state.inExam = true
+      state.exam[i] = j
+      save()
+      const buttons = document.querySelectorAll('#q' + i + ' button.wide')
+      buttons.forEach((b, n) => { b.setAttribute('aria-pressed', String(n === j)) })
+      document.querySelector('#count').textContent = Object.keys(state.exam).length + ' de 10 marcadas'
+      const missing = Object.keys(state.exam).length !== 10
+      document.querySelector('#send').disabled = missing
+      document.querySelector('#missing').hidden = !missing
+    }
+    function firstMissing() {
+      const i = quiz.questions.findIndex((_, j) => state.exam[j] === undefined)
+      if (i !== -1) {
+        const target = document.querySelector('#q' + i + ' button')
+        target.focus()
+        target.scrollIntoView({ block: 'center' })
+      }
+    }
+    function readQuestion(i) {
+      const q = quiz.questions[i]
+      voice([q.prompt, ...q.choices.map((c) => c.label), state.sent ? q.explanation : ''].join('. '))
+    }
+    const hit = (q, i) => q.correctChoiceIds.includes(q.choices[state.exam[i]]?.id)
+    function submitExam() {
+      if (Object.keys(state.exam).length !== 10) return
+      state.sent = true
+      state.score = quiz.questions.filter(hit).length
+      state.best = Math.max(state.best || 0, state.score)
+      state.passed = state.best * 10 >= quiz.passingScore
+      go(21)
+    }
+    function retry() {
+      state.exam = {}
+      state.sent = false
+      state.inExam = true
+      go(21)
+    }
+    function exam() {
+      let n = Object.keys(state.exam).length
+      let result = state.sent
+        ? '<div class="' +
+          (state.score >= 7 ? 'pass' : 'try') +
+          '"><h2>' +
+          state.score +
+          ' de 10 · ' +
+          (state.score >= 7 ? 'Você passou!' : 'Vale rever os casos') +
+          (state.best > state.score ? '</h2><h2>Melhor resultado · ' + state.best + ' de 10' : '') +
+          '</h2><p>' +
+          (state.passed && lessons.every((_, i) => done(i))
+            ? 'Formação concluída. Seu próximo passo é experimentar o plano.'
+            : 'Confira as explicações e retome as práticas quando quiser.') +
+          '</p>' +
+          btn('Nova tentativa', 'retry()') +
+          ' ' +
+          btn('Percurso', 'go(-1)') +
+          '</div>'
+        : (state.passed
+            ? '<div class="pass">Sua aprovação anterior está preservada. Melhor resultado · ' +
+              state.best +
+              ' de 10.</div>'
+            : '') +
+          '<p>Escolha uma resposta por questão. Você pode marcar “Deixar em branco”. Confira antes de entregar. São necessários sete acertos.</p>'
+      return (
+        '<div class="lesson"><div class="k">' +
+        course.audience +
+        '</div><h1>Simulado final</h1>' +
+        result +
+        quiz.questions
+          .map(
+            (q, i) =>
+              '<section id="q' +
+              i +
+              '"><h3>' +
+              (i + 1) +
+              '. ' +
+              q.prompt +
+              '</h3>' +
+              q.choices
+                .map((c, j) =>
+                  btn(
+                    c.label,
+                    'mark(' + i + ',' + j + ')',
+                    'wide',
+                    sel(state.exam[i] === j) + (state.sent ? ' disabled' : ''),
+                  ),
+                )
+                .join('') +
+              (state.sent
+                ? '<div class="' +
+                  (hit(q, i) ? 'pass' : 'try') +
+                  '"><b>' +
+                  (hit(q, i)
+                    ? '✓ Acerto'
+                    : 'Reveja · ' + q.choices.find((c) => q.correctChoiceIds.includes(c.id)).label) +
+                  '</b><p>' +
+                  q.explanation +
+                  '</p></div>'
+                : '') +
+              ('speechSynthesis' in window ? btn('Ouvir / parar', 'readQuestion(' + i + ')') : '') +
+              '</section>',
+          )
+          .join('') +
+        '<div class="row between bottom">' +
+        (state.sent
+          ? btn('Nova tentativa', 'retry()') + btn('Voltar ao percurso', 'go(-1)', 'primary')
+          : '<b role="status" id="count">' +
+            n +
+            ' de 10 marcadas</b>' +
+            btn(
+              'Ir para questão pendente',
+              'firstMissing()',
+              '',
+              'id="missing" ' + (n === 10 ? 'hidden' : ''),
+            ) +
+            btn(
+              'Entregar simulado',
+              'submitExam()',
+              'primary',
+              'id="send" ' + (n === 10 ? '' : 'disabled'),
+            )) +
+        '</div></div>'
+      )
+    }
+    draw()
+  </script>
+</html>
