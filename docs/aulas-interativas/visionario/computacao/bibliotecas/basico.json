@@ -1,0 +1,1969 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-visionario-basico",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-basico",
+    "title": "Computação • Visionário • Básico",
+    "description": "Festival em Dados para 15 a 17 anos. Modele uma fila, teste programas, confronte fontes e produza um infográfico sobre o festival.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-fila",
+      "contentVersion": 1,
+      "content": {
+        "title": "A previsão da fila",
+        "description": "Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena as operações e acompanha os quatro saldos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Isola uma variável e compara a previsão com a execução.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reproduz a série observada e revê a hipótese de capacidade constante.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte o programa da portaria. Inclua quem chegou no turno, atenda até três pessoas e registre a fila que ficou.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O modelo começa com duas pessoas. As chegadas ocorrem antes do atendimento. Cada turno dura cinco minutos. Compare ocupação, atendimento e fila restante. Os dados são fictícios.",
+          "Qual hipótese explica a diferença entre o previsto e o observado? Como você testaria outra explicação?"
+        ],
+        "professionalGuidance": [
+          "Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.",
+          "O modelo começa com duas pessoas. As chegadas ocorrem antes do atendimento. Cada turno dura cinco minutos. Compare ocupação, atendimento e fila restante. Os dados são fictícios.",
+          "Qual hipótese explica a diferença entre o previsto e o observado? Como você testaria outra explicação?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um turno de cada vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um turno de cada vez Monte o programa da portaria. Inclua quem chegou no turno, atenda até três pessoas e registre a fila que ficou.",
+                    "hints": [
+                      "Some as chegadas ao saldo anterior. Atenda até o limite, sem deixar o saldo negativo."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Anotar o saldo"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Atender até 3"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Somar chegadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-1", "bloco-0"],
+                      "explanation": "O saldo de um turno passa para o próximo. Em quatro turnos, a equipe atendeu doze pessoas e duas ficaram na fila."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Chuva no festival",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chuva no festival Na chuva, chegaram duas pessoas a mais no terceiro turno. Altere essa entrada e preveja a fila ao fim do quarto turno.",
+                    "hints": [
+                      "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-7-4",
+                          "label": "7 chegadas no T3 e 4 na fila final"
+                        },
+                        {
+                          "id": "plano-5-2",
+                          "label": "5 chegadas no T3 e 2 na fila final"
+                        },
+                        {
+                          "id": "plano-7-2",
+                          "label": "7 chegadas no T3 e 2 na fila final"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-7-4",
+                      "feedbackByChoiceId": {
+                        "plano-5-2": "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez.",
+                        "plano-7-2": "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez."
+                      },
+                      "explanation": "Com duas chegadas extras e o mesmo limite, a fila final passou de duas para quatro pessoas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A pausa que faltava",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A pausa que faltava Sem chuva, a portaria fez uma pausa de um turno. Compare os saldos com a simulação. Quando foi a pausa e qual hipótese falhou?",
+                    "hints": [
+                      "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "T2, atendimento interrompido"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "T1, atendimento interrompido"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "T2, mudança nas chegadas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?",
+                        "plano-1-0": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?"
+                      },
+                      "explanation": "A pausa no segundo turno explica os cinco que ficaram. O teste mostra por que vale confrontar o modelo com observações."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O modelo começa com duas pessoas. As chegadas ocorrem antes do atendimento. Cada turno dura cinco minutos. Compare ocupação, atendimento e fila restante. Os dados são fictícios.",
+              "objective": "Construir um modelo de fila, alterar uma entrada e confrontar a previsão com os saldos observados.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-tempos",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quanto tempo na fila?",
+        "description": "Filtrar registros, calcular a média sem substituir ausências por zero e comparar representações.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Filtrar registros, calcular a média sem substituir ausências por zero e comparar representações.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reproduz uma consulta sobre local e duração.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Calcula a média e informa a cobertura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Alterna representações e recupera o registro que sustenta a conclusão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Filtre só as senhas da entrada Norte que esperaram mais de cinco minutos. Confira quais registros sobraram.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os tempos simulam a diferença entre a emissão da senha e a chamada. Uma leitura ausente permanece na tabela. O filtro e a soma permitem reproduzir o cálculo.",
+          "Que dado falta para comparar as duas entradas com mais segurança? Deixe uma consulta que outra pessoa consiga repetir."
+        ],
+        "professionalGuidance": [
+          "Filtrar registros, calcular a média sem substituir ausências por zero e comparar representações.",
+          "Os tempos simulam a diferença entre a emissão da senha e a chamada. Uma leitura ausente permanece na tabela. O filtro e a soma permitem reproduzir o cálculo.",
+          "Que dado falta para comparar as duas entradas com mais segurança? Deixe uma consulta que outra pessoa consiga repetir."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Encontre as esperas longas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre as esperas longas Filtre só as senhas da entrada Norte que esperaram mais de cinco minutos. Confira quais registros sobraram.",
+                    "hints": [
+                      "O sinal de maior exclui o próprio cinco. Um traço significa que a chamada não foi registrada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-2",
+                          "label": "Norte, mais de cinco minutos"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Norte, cinco minutos ou mais"
+                        },
+                        {
+                          "id": "plano-2-2",
+                          "label": "Sul, mais de cinco minutos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-2",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "O sinal de maior exclui o próprio cinco. Um traço significa que a chamada não foi registrada.",
+                        "plano-2-2": "O sinal de maior exclui o próprio cinco. Um traço significa que a chamada não foi registrada."
+                      },
+                      "explanation": "As senhas N2 e N4 atendem aos dois critérios. O filtro preserva a identificação dos registros."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma média verificável",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma média verificável Calcule a média do Norte. Marque as leituras que devem entrar na conta e indique o resultado em minutos.",
+                    "hints": [
+                      "Use os tempos de espera que foram medidos. Some os valores e divida pela quantidade de leituras válidas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1-3-8",
+                          "label": "N1, N2 e N4 com média de 8 min"
+                        },
+                        {
+                          "id": "plano-0-1-2-4",
+                          "label": "N1, N2 e N3 com média de 4 min"
+                        },
+                        {
+                          "id": "plano-0-1-3-6",
+                          "label": "N1, N2 e N4 com média de 6 min"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1-3-8",
+                      "feedbackByChoiceId": {
+                        "plano-0-1-2-4": "Use os tempos de espera que foram medidos. Some os valores e divida pela quantidade de leituras válidas.",
+                        "plano-0-1-3-6": "Use os tempos de espera que foram medidos. Some os valores e divida pela quantidade de leituras válidas."
+                      },
+                      "explanation": "Cinco, oito e onze somam vinte e quatro. A média é de oito minutos, com três das quatro senhas medidas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "De volta à fonte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De volta à fonte Qual senha teve a maior espera registrada? Compare as duas entradas e deixe aberta a vista que mostra as durações pelo comprimento.",
+                    "hints": [
+                      "As barras começam em zero. Compare as alturas e confirme o código da senha na tabela."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-3",
+                          "label": "Barras, N4"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Barras, N2"
+                        },
+                        {
+                          "id": "plano-1-5",
+                          "label": "Barras, S2"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-3",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "As barras começam em zero. Compare as alturas e confirme o código da senha na tabela.",
+                        "plano-1-5": "As barras começam em zero. Compare as alturas e confirme o código da senha na tabela."
+                      },
+                      "explanation": "A senha N4 esperou onze minutos. O gráfico facilita comparar durações e a tabela permite verificar o registro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os tempos simulam a diferença entre a emissão da senha e a chamada. Uma leitura ausente permanece na tabela. O filtro e a soma permitem reproduzir o cálculo.",
+              "objective": "Filtrar registros, calcular a média sem substituir ausências por zero e comparar representações.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-contador",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma peça reaproveitável",
+        "description": "Reutilizar um contador, compor filtros e testar listas vazias, cancelamentos e reentradas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reutilizar um contador, compor filtros e testar listas vazias, cancelamentos e reentradas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reutiliza um contador e filtra registros cancelados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Adapta o programa e preserva a compatibilidade entre as etapas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa lista vazia, dados repetidos e um caso comum.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O contador antigo soma os itens da lista. Monte um programa de dois blocos para contar entradas válidas, inclusive reentradas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O contador antigo soma itens de uma lista. A atividade pede uma adaptação por vez e inclui uma lista vazia. Os blocos operam de cima para baixo.",
+          "Qual parte do programa você manteve? Que entrada faria a nova versão falhar?"
+        ],
+        "professionalGuidance": [
+          "Reutilizar um contador, compor filtros e testar listas vazias, cancelamentos e reentradas.",
+          "O contador antigo soma itens de uma lista. A atividade pede uma adaptação por vez e inclui uma lista vazia. Os blocos operam de cima para baixo.",
+          "Qual parte do programa você manteve? Que entrada faria a nova versão falhar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Aproveite o contador",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Aproveite o contador O contador antigo soma os itens da lista. Monte um programa de dois blocos para contar entradas válidas, inclusive reentradas.",
+                    "hints": [
+                      "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Só válidos → Contar itens"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "Tirar repetições → Contar itens"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Contar itens → Só válidos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-2-0": "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu.",
+                        "plano-0-1": "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu."
+                      },
+                      "explanation": "O filtro adapta a entrada. O contador antigo ainda serve e as reentradas continuam na conta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Pessoas, não leituras",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pessoas, não leituras Agora conte pessoas diferentes com ao menos uma leitura válida. Um código cancelado pode aparecer de novo como válido.",
+                    "hints": [
+                      "A remoção de repetições mantém a primeira leitura de cada código. Pense no que acontece com o código B."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Contar itens"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Só válidos"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Tirar repetições"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "Filtrar antes de tirar repetições preservou o ingresso válido de B. O contador recebeu três códigos diferentes."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Teste de regressão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste de regressão Preveja a saída do novo contador para cada lote. Verifique se ele ainda funciona sem leituras e com repetições.",
+                    "hints": [
+                      "Uma lista vazia dá zero. Se um código aparece duas vezes entre os válidos, conte uma só pessoa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1-2",
+                          "label": "Saídas 0, 1 e 2"
+                        },
+                        {
+                          "id": "plano-0-2-3",
+                          "label": "Saídas 0, 2 e 3"
+                        },
+                        {
+                          "id": "plano-0-1-1",
+                          "label": "Saídas 0, 1 e 1"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1-2",
+                      "feedbackByChoiceId": {
+                        "plano-0-2-3": "Uma lista vazia dá zero. Se um código aparece duas vezes entre os válidos, conte uma só pessoa.",
+                        "plano-0-1-1": "Uma lista vazia dá zero. Se um código aparece duas vezes entre os válidos, conte uma só pessoa."
+                      },
+                      "explanation": "O mesmo programa passou nos três lotes. Testar um caso vazio ajuda a evitar erros ao reutilizar código."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O contador antigo soma itens de uma lista. A atividade pede uma adaptação por vez e inclui uma lista vazia. Os blocos operam de cima para baixo.",
+              "objective": "Reutilizar um contador, compor filtros e testar listas vazias, cancelamentos e reentradas.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-privacidade",
+      "contentVersion": 1,
+      "content": {
+        "title": "O novo compartilhamento",
+        "description": "Revisar permissões após uma atualização e reagir a uma solicitação indevida de código.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Revisar permissões após uma atualização e reagir a uma solicitação indevida de código.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Localiza duas mudanças que aumentam a exposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Restringe o acesso sem impedir a visualização autorizada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reconhece a suspeita, simula a denúncia e procura ajuda segura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Compare as versões do aplicativo. Marque as duas permissões que passaram a expor mais informações de quem publicou.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ambiente fictício sem links ativos, localização real ou envio de mensagens. Compare os padrões de duas versões e exercite o caminho de ajuda.",
+          "Que mudança no aplicativo faria você rever as permissões? O que verificaria antes de compartilhar?"
+        ],
+        "professionalGuidance": [
+          "Revisar permissões após uma atualização e reagir a uma solicitação indevida de código.",
+          "Ambiente fictício sem links ativos, localização real ou envio de mensagens. Compare os padrões de duas versões e exercite o caminho de ajuda.",
+          "Que mudança no aplicativo faria você rever as permissões? O que verificaria antes de compartilhar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Depois da atualização",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois da atualização Compare as versões do aplicativo. Marque as duas permissões que passaram a expor mais informações de quem publicou.",
+                    "hints": [
+                      "Compare cada linha. Uma legenda que já era visível para os convidados não mudou."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Público e localização"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "Público e legenda"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Localização e legenda"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-2": "Compare cada linha. Uma legenda que já era visível para os convidados não mudou.",
+                        "plano-1-2": "Compare cada linha. Uma legenda que já era visível para os convidados não mudou."
+                      },
+                      "explanation": "A versão nova abre o acesso pelo link e inclui a localização. O conteúdo da legenda ficou igual."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma prévia privada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma prévia privada Configure a prévia para que só convidados possam ver a imagem, sem localização e sem permissão de edição.",
+                    "hints": [
+                      "Quem recebe o link não precisa editar a imagem. Confira os três controles antes de compartilhar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0-0",
+                          "label": "Convidados, ocultar local, só ver"
+                        },
+                        {
+                          "id": "plano-0-0-0",
+                          "label": "Qualquer pessoa, ocultar local, só ver"
+                        },
+                        {
+                          "id": "plano-1-1-1",
+                          "label": "Convidados, anexar local, editar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0-0": "Quem recebe o link não precisa editar a imagem. Confira os três controles antes de compartilhar.",
+                        "plano-1-1-1": "Quem recebe o link não precisa editar a imagem. Confira os três controles antes de compartilhar."
+                      },
+                      "explanation": "Os convidados podem ver a imagem sem receber coordenadas nem acesso de edição."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um pedido suspeito",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pedido suspeito Uma mensagem pede seu código de acesso. Sem responder, use as ferramentas do aplicativo para denunciar e buscar ajuda pelo canal oficial.",
+                    "hints": [
+                      "Abra as opções da mensagem. Registre a suspeita e procure o suporte pelo próprio aplicativo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Denunciar e usar o suporte do aplicativo"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Responder e usar o suporte"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Denunciar e usar o contato recebido"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Abra as opções da mensagem. Registre a suspeita e procure o suporte pelo próprio aplicativo.",
+                        "plano-1-0": "Abra as opções da mensagem. Registre a suspeita e procure o suporte pelo próprio aplicativo."
+                      },
+                      "explanation": "A suspeita foi registrada na simulação. O canal oficial não precisa do seu código para receber o alerta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Ambiente fictício sem links ativos, localização real ou envio de mensagens. Compare os padrões de duas versões e exercite o caminho de ajuda.",
+              "objective": "Revisar permissões após uma atualização e reagir a uma solicitação indevida de código.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-profissoes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Profissões em transformação",
+        "description": "Avaliar ferramentas digitais usadas no som e na logística e distinguir medição de decisão profissional.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Avaliar ferramentas digitais usadas no som e na logística e distinguir medição de decisão profissional.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Usa um medidor e reconhece o papel da escuta profissional.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cruza a recomendação digital com uma restrição do trabalho.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue automação de responsabilidade nas duas profissões.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "No ensaio, ajuste o ganho para levar o pico de voz à faixa verde. Depois escolha como validar o som.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Duas rotinas simuladas, de operação de áudio e de logística, mostram o que os instrumentos medem e o que cabe a quem decide.",
+          "Em qual das duas rotinas uma pessoa precisa de informação que a ferramenta não recebeu? Dê um exemplo."
+        ],
+        "professionalGuidance": [
+          "Avaliar ferramentas digitais usadas no som e na logística e distinguir medição de decisão profissional.",
+          "Duas rotinas simuladas, de operação de áudio e de logística, mostram o que os instrumentos medem e o que cabe a quem decide.",
+          "Em qual das duas rotinas uma pessoa precisa de informação que a ferramenta não recebeu? Dê um exemplo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Mesa de som",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mesa de som No ensaio, ajuste o ganho para levar o pico de voz à faixa verde. Depois escolha como validar o som.",
+                    "hints": [
+                      "Some o ajuste ao pico. A faixa verde inclui as duas extremidades. O medidor não detecta toda distorção audível."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-3-1",
+                          "label": "Ganho de 2 a 4 dB e escuta do ensaio"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ganho de 1 dB e escuta do ensaio"
+                        },
+                        {
+                          "id": "plano-3-0",
+                          "label": "Ganho na faixa e aprovação só pelo medidor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-3-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "Some o ajuste ao pico. A faixa verde inclui as duas extremidades. O medidor não detecta toda distorção audível.",
+                        "plano-3-0": "Some o ajuste ao pico. A faixa verde inclui as duas extremidades. O medidor não detecta toda distorção audível."
+                      },
+                      "explanation": "O medidor orientou o ajuste. A escuta do ensaio continua necessária para avaliar a qualidade."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rota de entrega",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rota de entrega A entrega precisa chegar em até vinte minutos. Confira o aviso mais recente e escolha a rota aberta mais rápida.",
+                    "hints": [
+                      "O mapa automático ainda mostra a ponte. Confira o aviso da operação antes de comparar os tempos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Ponte"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Parque"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Centro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "O mapa automático ainda mostra a ponte. Confira o aviso da operação antes de comparar os tempos.",
+                        "plano-2": "O mapa automático ainda mostra a ponte. Confira o aviso da operação antes de comparar os tempos."
+                      },
+                      "explanation": "A rota pelo parque leva dezoito minutos e evita a ponte. Um aviso recente mudou a recomendação automática."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quem decide?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem decide? Distribua as quatro tarefas entre ferramentas digitais e responsáveis pelas decisões do evento.",
+                    "hints": [
+                      "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1-0-1",
+                          "label": "Ferramenta, pessoa, ferramenta, pessoa"
+                        },
+                        {
+                          "id": "plano-0-0-0-0",
+                          "label": "Ferramenta para todas as tarefas"
+                        },
+                        {
+                          "id": "plano-1-0-1-0",
+                          "label": "Pessoa, ferramenta, pessoa, ferramenta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0-0-0": "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas.",
+                        "plano-1-0-1-0": "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas."
+                      },
+                      "explanation": "A tecnologia mede e sugere. A equipe considera o contexto e assume a decisão final."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Duas rotinas simuladas, de operação de áudio e de logística, mostram o que os instrumentos medem e o que cabe a quem decide.",
+              "objective": "Avaliar ferramentas digitais usadas no som e na logística e distinguir medição de decisão profissional.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-fontes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Segunda fonte",
+        "description": "Rastrear uma notícia, comparar horários equivalentes e distinguir coincidência de causa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Rastrear uma notícia, comparar horários equivalentes e distinguir coincidência de causa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reconstrói a cadeia entre registro, anúncio e republicação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Identifica o recorte de dados usado para promover o aplicativo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue evidência descritiva de alegação causal.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra as publicações e reconstrua o caminho da informação, do registro original até a última republicação.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "As publicações, o patrocinador e os dados da portaria são fictícios. Verifique autoria, recorte de horários e finalidade antes da conclusão.",
+          "Que comparação você pediria antes de atribuir uma mudança ao aplicativo?"
+        ],
+        "professionalGuidance": [
+          "Rastrear uma notícia, comparar horários equivalentes e distinguir coincidência de causa.",
+          "As publicações, o patrocinador e os dados da portaria são fictícios. Verifique autoria, recorte de horários e finalidade antes da conclusão.",
+          "Que comparação você pediria antes de atribuir uma mudança ao aplicativo?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem publicou primeiro?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem publicou primeiro? Abra as publicações e reconstrua o caminho da informação, do registro original até a última republicação.",
+                    "hints": [
+                      "Procure quem mediu os tempos. O anúncio cita esse registro e o perfil de notícias repete o anúncio."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Canal Giro"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Portaria"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Marca Veloz"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "A portaria mediu. A marca usou parte do relatório e o canal repetiu o anúncio. Três publicações não são três medições."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O recorte do anúncio",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O recorte do anúncio A marca diz que o aplicativo reduziu a espera pela metade. Selecione as duas medições que ela comparou para anunciar essa queda.",
+                    "hints": [
+                      "O anúncio compara dez e cinco minutos. Confira os horários de cada medição."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-2",
+                          "label": "Sexta às 18 h e sábado às 14 h"
+                        },
+                        {
+                          "id": "plano-1-3",
+                          "label": "Sexta e sábado às 18 h"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "Sexta e sábado às 14 h"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-2",
+                      "feedbackByChoiceId": {
+                        "plano-1-3": "O anúncio compara dez e cinco minutos. Confira os horários de cada medição.",
+                        "plano-0-2": "O anúncio compara dez e cinco minutos. Confira os horários de cada medição."
+                      },
+                      "explanation": "Comparar o pico de sexta com o início de sábado dá uma redução de cinquenta por cento, mas mistura horários."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O que podemos afirmar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que podemos afirmar? Compare os dois dias no mesmo horário de pico. Escolha uma manchete sustentada pelos registros e pelo tipo de estudo.",
+                    "hints": [
+                      "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "18 h, queda de um minuto no pico"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "18 h, o aplicativo causou a queda"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "14 h, queda pela metade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-2": "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo.",
+                        "plano-0-0": "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo."
+                      },
+                      "explanation": "A espera média caiu um minuto no pico observado. O registro não demonstra qual foi a causa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "As publicações, o patrocinador e os dados da portaria são fictícios. Verifique autoria, recorte de horários e finalidade antes da conclusão.",
+              "objective": "Rastrear uma notícia, comparar horários equivalentes e distinguir coincidência de causa.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-infografico",
+      "contentVersion": 1,
+      "content": {
+        "title": "O sistema em uma página",
+        "description": "Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Organiza visualmente entrada, processo e saída.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Seleciona título e escala que permitem reconstruir o resultado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Produz um objeto digital com representação, legenda e limite explícito.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO21",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Organize o infográfico para que um visitante entenda o que entra no modelo, o que a equipe faz e qual saldo sobra.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante cria um infográfico do modelo de fila e escolhe sua aparência. A revisão pode ser feita pelo próprio estudante. O material pode ser baixado, sem publicação.",
+          "Que aviso daria a quem vai visitar o festival? Escreva uma frase curta para acompanhar o gráfico."
+        ],
+        "professionalGuidance": [
+          "Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão.",
+          "O estudante cria um infográfico do modelo de fila e escolhe sua aparência. A revisão pode ser feita pelo próprio estudante. O material pode ser baixado, sem publicação.",
+          "Que aviso daria a quem vai visitar o festival? Escreva uma frase curta para acompanhar o gráfico."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Um mapa do processo",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um mapa do processo Organize o infográfico para que um visitante entenda o que entra no modelo, o que a equipe faz e qual saldo sobra.",
+                    "hints": [
+                      "Comece com a fila e as chegadas. Mostre o atendimento antes de exibir o saldo."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Saldo na fila"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Fila e chegadas"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Atendimentos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "A sequência mostra como seis pessoas disponíveis se tornam três atendimentos e três pessoas à espera."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma legenda útil",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma legenda útil Monte a legenda para o público identificar o que as barras medem e quanto tempo dura cada turno.",
+                    "hints": [
+                      "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Pessoas na fila, 5 minutos"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Pessoas atendidas, 5 minutos"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Pessoas na fila, 15 minutos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos.",
+                        "plano-1-1": "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos."
+                      },
+                      "explanation": "A legenda informa quantidade, unidade e duração. O leitor pode conferir o movimento da fila."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Pronto para circular?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pronto para circular? Escolha uma cor e uma ressalva que ajude o público a interpretar a previsão. Depois, personalize o infográfico para baixar.",
+                    "hints": [
+                      "A previsão usa o mesmo limite de atendimento em todos os turnos. Pense no que uma pausa mudaria."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Pausa sem efeito"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Uma pausa pode aumentar a espera"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Sempre duas pessoas ao final"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "A previsão usa o mesmo limite de atendimento em todos os turnos. Pense no que uma pausa mudaria.",
+                        "plano-2": "A previsão usa o mesmo limite de atendimento em todos os turnos. Pense no que uma pausa mudaria."
+                      },
+                      "explanation": "O infográfico reúne processo, dados e limite da previsão. Você pode baixar o resultado para revisar ou apresentar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante cria um infográfico do modelo de fila e escolhe sua aparência. A revisão pode ser feita pelo próprio estudante. O material pode ser baixado, sem publicação.",
+              "objective": "Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-basico-atencao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Atenção e bem-estar",
+        "description": "Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona notificações, interrupção e disponibilidade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Planeja pausas e interpreta a maior duração contínua de uso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Relaciona uso noturno e descanso sem deduzir um diagnóstico.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO24",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Durante o estudo, silencie as redes sociais sem perder o aviso urgente da organização. Confira a linha do tempo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os horários e alertas são fictícios. Os efeitos variam entre pessoas. Evite inferir um diagnóstico ou pedir relatos de saúde.",
+          "Que ajuste você manteria em outro cenário? Qual consequência vale observar antes de decidir?"
+        ],
+        "professionalGuidance": [
+          "Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais.",
+          "Os horários e alertas são fictícios. Os efeitos variam entre pessoas. Evite inferir um diagnóstico ou pedir relatos de saúde.",
+          "Que ajuste você manteria em outro cenário? Qual consequência vale observar antes de decidir?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Festival em Dados",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Foco com um canal aberto",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Foco com um canal aberto Durante o estudo, silencie as redes sociais sem perder o aviso urgente da organização. Confira a linha do tempo.",
+                    "hints": [
+                      "Os avisos de rede aparecem em roxo. O aviso urgente tem um losango e precisa continuar visível."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Adiar redes e receber urgências"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Adiar tudo"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Receber tudo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Os avisos de rede aparecem em roxo. O aviso urgente tem um losango e precisa continuar visível.",
+                        "plano-1-1": "Os avisos de rede aparecem em roxo. O aviso urgente tem um losango e precisa continuar visível."
+                      },
+                      "explanation": "Os avisos sociais foram adiados. O canal de urgência permaneceu disponível sem interromper o estudo a cada postagem."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Pausas no ensaio",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pausas no ensaio Planeje duas pausas para mudar de posição em uma hora de ensaio. Neste exercício, cada bloco de tela pode durar até vinte minutos.",
+                    "hints": [
+                      "Divida a hora em três blocos de duração igual. Toque nos horários para incluir ou retirar pausas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-3",
+                          "label": "20 e 40 min"
+                        },
+                        {
+                          "id": "plano-0-3",
+                          "label": "10 e 40 min"
+                        },
+                        {
+                          "id": "plano-1-4",
+                          "label": "20 e 50 min"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-3",
+                      "feedbackByChoiceId": {
+                        "plano-0-3": "Divida a hora em três blocos de duração igual. Toque nos horários para incluir ou retirar pausas.",
+                        "plano-1-4": "Divida a hora em três blocos de duração igual. Toque nos horários para incluir ou retirar pausas."
+                      },
+                      "explanation": "As pausas dividem o período em três blocos. Mudar o foco do olhar e a posição pode aliviar o desconforto."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Depois do evento",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Depois do evento A reprodução automática prolongou a sessão até tarde. Ajuste o aplicativo e escolha o que observar para avaliar a mudança.",
+                    "hints": [
+                      "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Desligar e comparar horários de uso e descanso"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Manter e comparar horários"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Desligar e medir curtidas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso.",
+                        "plano-0-0": "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso."
+                      },
+                      "explanation": "Desligar a reprodução automática pode facilitar a decisão de parar. Um registro de horários ajuda a avaliar o efeito, sem dar diagnóstico."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os horários e alertas são fictícios. Os efeitos variam entre pessoas. Evite inferir um diagnóstico ou pedir relatos de saúde.",
+              "objective": "Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}
