@@ -6,21 +6,14 @@
     {
       "slug": "vagas",
       "title": "Reservas sem duplicar",
-      "bncc": [
-        "EM13CO01",
-        "EM13CO02"
-      ],
+      "bncc": ["EM13CO01", "EM13CO02"],
       "context": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
       "order": [
         "Liberar só o saldo positivo",
         "Ler limite e inscrições válidas",
         "Subtrair inscrições do limite"
       ],
-      "sequence": [
-        1,
-        2,
-        0
-      ],
+      "sequence": [1, 2, 0],
       "hint": "O que deve ser calculado antes de anunciar vagas?",
       "prompt": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
       "param": "Novos pedidos",
@@ -42,21 +35,14 @@
     {
       "slug": "cadastro",
       "title": "A lista de presença",
-      "bncc": [
-        "EM13CO12",
-        "EM13CO13"
-      ],
+      "bncc": ["EM13CO12", "EM13CO13"],
       "context": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
       "order": [
         "Agrupar pelo código do cartão",
         "Contar grupos diferentes",
         "Carregar leituras do turno"
       ],
-      "sequence": [
-        2,
-        0,
-        1
-      ],
+      "sequence": [2, 0, 1],
       "hint": "A chave identifica uma pessoa. Uma linha identifica uma passagem.",
       "prompt": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
       "param": "Leituras descartadas",
@@ -78,21 +64,14 @@
     {
       "slug": "contato",
       "title": "O formulário mínimo",
-      "bncc": [
-        "EM13CO08",
-        "EM13CO26"
-      ],
+      "bncc": ["EM13CO08", "EM13CO26"],
       "context": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
       "order": [
         "Restringir acesso à equipe responsável",
         "Selecionar só os campos necessários",
         "Definir a finalidade da lista"
       ],
-      "sequence": [
-        2,
-        1,
-        0
-      ],
+      "sequence": [2, 1, 0],
       "hint": "A finalidade determina o que é necessário. A permissão vem sobre essa seleção.",
       "prompt": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
       "param": "Campos removidos",
@@ -114,21 +93,14 @@
     {
       "slug": "comunicado",
       "title": "O aviso corrigido",
-      "bncc": [
-        "EM13CO14",
-        "EM13CO20"
-      ],
+      "bncc": ["EM13CO14", "EM13CO20"],
       "context": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
       "order": [
         "Conferir a data e o horário vigentes",
         "Localizar o comunicado original",
         "Publicar a errata nos canais usados"
       ],
-      "sequence": [
-        1,
-        0,
-        2
-      ],
+      "sequence": [1, 0, 2],
       "hint": "Um compartilhamento recente pode citar um aviso antigo.",
       "prompt": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
       "param": "Novos grupos avisados",
@@ -150,21 +122,14 @@
     {
       "slug": "acesso",
       "title": "Um painel para todos",
-      "bncc": [
-        "EM13CO15",
-        "EM13CO21"
-      ],
+      "bncc": ["EM13CO15", "EM13CO21"],
       "context": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
       "order": [
         "Identificar o que cada cor representa",
         "Testar a leitura sem ver as cores",
         "Associar rótulos e valores às categorias"
       ],
-      "sequence": [
-        0,
-        2,
-        1
-      ],
+      "sequence": [0, 2, 1],
       "hint": "Primeiro descubra qual informação se perde.",
       "prompt": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
       "param": "Novos rótulos",
@@ -186,22 +151,14 @@
     {
       "slug": "pausa",
       "title": "O grupo do turno",
-      "bncc": [
-        "EM13CO23",
-        "EM13CO24",
-        "EM13CO25"
-      ],
+      "bncc": ["EM13CO23", "EM13CO24", "EM13CO25"],
       "context": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
       "order": [
         "Testar o acordo e revisar as exceções",
         "Ouvir os turnos sobre interrupções",
         "Combinar o que é urgente e quem atende"
       ],
-      "sequence": [
-        1,
-        2,
-        0
-      ],
+      "sequence": [1, 2, 0],
       "hint": "Uma regra para todos precisa considerar quem está de plantão.",
       "prompt": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
       "param": "Avisos adiados",

@@ -22,11 +22,7 @@
           {
             "key": "jogar",
             "observableResult": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -55,10 +51,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -95,11 +88,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -107,12 +96,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -123,9 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "O que deve ser calculado antes de anunciar vagas?"
-                    ],
+                    "hints": ["O que deve ser calculado antes de anunciar vagas?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -145,18 +128,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Ler limite e inscrições válidas → Subtrair inscrições do limite → Liberar só o saldo positivo"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -168,15 +145,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
-                    "hints": [
-                      "12 − 5 − pedidos. Um saldo negativo indica excesso."
-                    ],
+                    "hints": ["12 − 5 − pedidos. Um saldo negativo indica excesso."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Novos pedidos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 7,
@@ -186,9 +159,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -230,9 +201,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -261,9 +230,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -282,11 +249,7 @@
           {
             "key": "jogar",
             "observableResult": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -315,10 +278,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -355,11 +315,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -367,12 +323,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -383,9 +335,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "A chave identifica uma pessoa. Uma linha identifica uma passagem."
-                    ],
+                    "hints": ["A chave identifica uma pessoa. Uma linha identifica uma passagem."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -405,18 +355,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s0",
-                        "s1"
-                      ],
+                      "order": ["s2", "s0", "s1"],
                       "explanation": "Carregar leituras do turno → Agrupar pelo código do cartão → Contar grupos diferentes"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -428,15 +372,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
-                    "hints": [
-                      "Cada leitura extra descartada reduz o total em um."
-                    ],
+                    "hints": ["Cada leitura extra descartada reduz o total em um."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Leituras descartadas",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 4,
@@ -446,9 +386,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -490,9 +428,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -521,9 +457,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -542,11 +476,7 @@
           {
             "key": "jogar",
             "observableResult": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -575,10 +505,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -615,11 +542,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -627,12 +550,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -665,18 +584,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s1",
-                        "s0"
-                      ],
+                      "order": ["s2", "s1", "s0"],
                       "explanation": "Definir a finalidade da lista → Selecionar só os campos necessários → Restringir acesso à equipe responsável"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -694,9 +607,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Campos removidos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
@@ -706,9 +617,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -750,9 +659,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -781,9 +688,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -802,11 +707,7 @@
           {
             "key": "jogar",
             "observableResult": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -835,10 +736,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -875,11 +773,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -887,12 +781,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -903,9 +793,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Um compartilhamento recente pode citar um aviso antigo."
-                    ],
+                    "hints": ["Um compartilhamento recente pode citar um aviso antigo."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -925,18 +813,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s0",
-                        "s2"
-                      ],
+                      "order": ["s1", "s0", "s2"],
                       "explanation": "Localizar o comunicado original → Conferir a data e o horário vigentes → Publicar a errata nos canais usados"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -948,15 +830,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
-                    "hints": [
-                      "Conte destinatários distintos. Ir além dos seis repete grupos."
-                    ],
+                    "hints": ["Conte destinatários distintos. Ir além dos seis repete grupos."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Novos grupos avisados",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 4,
@@ -966,9 +844,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1010,9 +886,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1041,9 +915,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1062,11 +934,7 @@
           {
             "key": "jogar",
             "observableResult": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1095,10 +963,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1135,11 +1000,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1147,12 +1008,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1163,9 +1020,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Primeiro descubra qual informação se perde."
-                    ],
+                    "hints": ["Primeiro descubra qual informação se perde."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1185,18 +1040,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s0",
-                        "s2",
-                        "s1"
-                      ],
+                      "order": ["s0", "s2", "s1"],
                       "explanation": "Identificar o que cada cor representa → Associar rótulos e valores às categorias → Testar a leitura sem ver as cores"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1208,15 +1057,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
-                    "hints": [
-                      "Compare as sete categorias com as que já têm alternativa em texto."
-                    ],
+                    "hints": ["Compare as sete categorias com as que já têm alternativa em texto."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Novos rótulos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
@@ -1226,9 +1071,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1270,9 +1113,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1301,9 +1142,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1322,11 +1161,7 @@
           {
             "key": "jogar",
             "observableResult": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1355,10 +1190,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1401,11 +1233,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1413,12 +1241,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1429,9 +1253,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Uma regra para todos precisa considerar quem está de plantão."
-                    ],
+                    "hints": ["Uma regra para todos precisa considerar quem está de plantão."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1451,18 +1273,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Ouvir os turnos sobre interrupções → Combinar o que é urgente e quem atende → Testar o acordo e revisar as exceções"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1480,9 +1296,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Avisos adiados",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 8,
@@ -1492,9 +1306,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1536,9 +1348,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1567,9 +1377,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],

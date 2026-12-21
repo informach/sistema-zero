@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { $ } from 'bun'
 import avancado from '../../../../../packages/community-kids/public/computacao-realizador/avancado/roteiro.json'
 import basico from '../../../../../packages/community-kids/public/computacao-realizador/basico/roteiro.json'
 import intermediario from '../../../../../packages/community-kids/public/computacao-realizador/intermediario/roteiro.json'
@@ -10,6 +11,7 @@ import {
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
 
+const outputs: string[] = []
 const sourceNamespace = 'informach.computacao'
 const levels = { basico, intermediario, avancado }
 function interactions(g: (typeof basico.games)[number]) {
@@ -186,7 +188,9 @@ for (const [nivel, lib] of Object.entries(levels)) {
     if (issues.length) throw Error(JSON.stringify(issues))
   }
   function save(name: string, value: unknown) {
-    writeFileSync(join(import.meta.dir, name + '.json'), JSON.stringify(value, null, 2) + '\n')
+    const path = join(import.meta.dir, name + '.json')
+    outputs.push(path)
+    writeFileSync(path, JSON.stringify(value, null, 2) + '\n')
   }
 
   save(nivel, manifest)
@@ -201,3 +205,6 @@ for (const [nivel, lib] of Object.entries(levels)) {
     })),
   })
 }
+
+// Mesma formatação exigida no CI, em uma só execução para os seis arquivos gerados.
+await $`bun run biome format --write ${outputs}`.quiet()

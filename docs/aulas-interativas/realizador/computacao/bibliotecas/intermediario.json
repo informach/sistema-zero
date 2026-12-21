@@ -22,11 +22,7 @@
           {
             "key": "jogar",
             "observableResult": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -55,10 +51,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -95,11 +88,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -107,12 +96,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -123,9 +108,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Inclua o custo pago uma única vez antes da primeira busca."
-                    ],
+                    "hints": ["Inclua o custo pago uma única vez antes da primeira busca."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -145,18 +128,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Fixar os registros e as consultas → Medir montagem e buscas → Comparar o custo total"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -174,9 +151,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Consultas",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
@@ -186,9 +161,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -230,9 +203,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -261,9 +232,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -282,11 +251,7 @@
           {
             "key": "jogar",
             "observableResult": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -315,10 +280,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -349,11 +311,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -361,12 +319,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -377,9 +331,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Sem identificador, uma nova tentativa pode criar uma cópia."
-                    ],
+                    "hints": ["Sem identificador, uma nova tentativa pode criar uma cópia."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -399,18 +351,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s0",
-                        "s1"
-                      ],
+                      "order": ["s2", "s0", "s1"],
                       "explanation": "Gerar um identificador local → Enviar o pedido pelo canal seguro → Marcar como entregue só após confirmação"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -422,15 +368,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
-                    "hints": [
-                      "A etapa mais lenta limita o fluxo. Não há novas entradas."
-                    ],
+                    "hints": ["A etapa mais lenta limita o fluxo. Não há novas entradas."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Minutos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 8,
@@ -440,9 +382,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -484,9 +424,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -515,9 +453,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -536,11 +472,7 @@
           {
             "key": "jogar",
             "observableResult": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -569,10 +501,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -609,11 +538,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -621,12 +546,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -659,18 +580,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s2",
-                        "s1",
-                        "s0"
-                      ],
+                      "order": ["s2", "s1", "s0"],
                       "explanation": "Separar semanas comparáveis → Calcular a média do conjunto escolhido → Conferir a previsão com o valor observado"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -688,9 +603,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Procura na terceira semana",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 17,
@@ -700,9 +613,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -744,9 +655,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -775,9 +684,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -796,11 +703,7 @@
           {
             "key": "jogar",
             "observableResult": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -829,10 +732,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -869,11 +769,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -881,12 +777,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -897,9 +789,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "As permissões vêm antes de qualquer entrada de dados."
-                    ],
+                    "hints": ["As permissões vêm antes de qualquer entrada de dados."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -919,18 +809,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s0",
-                        "s2"
-                      ],
+                      "order": ["s1", "s0", "s2"],
                       "explanation": "Definir quem pode editar cada coluna → Importar em uma cópia com histórico → Revisar divergências antes de liberar"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -948,9 +832,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Turnos",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
@@ -960,9 +842,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1004,9 +884,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1035,9 +913,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1056,11 +932,7 @@
           {
             "key": "jogar",
             "observableResult": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1089,10 +961,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1129,11 +998,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1141,12 +1006,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1179,18 +1040,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s0",
-                        "s2",
-                        "s1"
-                      ],
+                      "order": ["s0", "s2", "s1"],
                       "explanation": "Registrar requisitos das duas equipes → Estimar custos e dependências → Negociar uma entrega que preserve os requisitos"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1208,9 +1063,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Visitas",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
@@ -1220,9 +1073,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1264,9 +1115,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1295,9 +1144,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],
@@ -1316,11 +1163,7 @@
           {
             "key": "jogar",
             "observableResult": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
-            "criterionKeys": [
-              "rodada-1",
-              "rodada-2",
-              "rodada-3"
-            ]
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
@@ -1349,10 +1192,7 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": [
-          "planejar",
-          "testar"
-        ],
+        "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1389,11 +1229,7 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": [
-              "desktop",
-              "tablet",
-              "phone"
-            ],
+            "devices": ["desktop", "tablet", "phone"],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1401,12 +1237,8 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": [
-              "Figuras e voz do Zappy."
-            ],
-            "alternatives": [
-              "Usar o teclado e explicar a solução em voz alta."
-            ],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1417,9 +1249,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Dar crédito não substitui uma licença de uso."
-                    ],
+                    "hints": ["Dar crédito não substitui uma licença de uso."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1439,18 +1269,12 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": [
-                        "s1",
-                        "s2",
-                        "s0"
-                      ],
+                      "order": ["s1", "s2", "s0"],
                       "explanation": "Verificar a licença de cada obra → Montar a peça com créditos e transcrição → Revisar permissões e publicar a versão aprovada"
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-1"
-                ],
+                "criterionKeys": ["rodada-1"],
                 "assets": []
               },
               {
@@ -1468,9 +1292,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Arquivos trocados",
-                      "acceptedForms": [
-                        "integer"
-                      ]
+                      "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
@@ -1480,9 +1302,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-2"
-                ],
+                "criterionKeys": ["rodada-2"],
                 "assets": []
               },
               {
@@ -1524,9 +1344,7 @@
                     }
                   }
                 },
-                "criterionKeys": [
-                  "rodada-3"
-                ],
+                "criterionKeys": ["rodada-3"],
                 "assets": []
               }
             ]
@@ -1555,9 +1373,7 @@
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
-              "supports": [
-                "Figuras, instruções faladas e dicas para testar outra vez."
-              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
             }
           ],

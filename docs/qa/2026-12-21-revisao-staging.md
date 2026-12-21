@@ -18,6 +18,15 @@ A versão publicada do Kids em `f9e4ef5487` contém as galerias do Estúdio, Pin
 - As práticas dos PRs #632 e #634 podem ser concluídas individualmente. A busca usa o acervo local e o mural não envia o boletim. O #633 conserva a chave de importação da segunda parada do Explorador ao mudar o título para **Caminho e som**. Reimportar com outra chave separaria tentativas da mesma atividade. No Intermediário e no Avançado de Matemática do Explorador, usar os metadados da parte mais recente da biblioteca ao reunir as partes.
 - [A prévia de Matemática do Realizador](https://github.com/informach/sistema-zero/actions/runs/50832329656) encontrou dez aulas com dois painéis HTML e 58 com uma pergunta opcional. A edição do #630 reúne dois momentos em uma prática obrigatória por aula. Preservar as 371 partes de vídeo e os anexos. O teste local abriu cada aula em 390 e 1.280 pixels. Os clipes de dois segundos são mídia provisória exclusiva de homologação.
 
+## Atualização de 21/12 às 20h15 UTC
+
+A [leitura do catálogo em staging](https://github.com/informach/sistema-zero/actions/runs/50889181807) conferiu 4.144 atividades em 127 bibliotecas e 539 aulas publicadas em 29 cursos do recorte. As chaves, títulos e versões das atividades coincidiram. A leitura conferiu também se cada revisão atual corresponde ao rascunho importado. As sete trilhas de Computação contêm o curso, os três níveis de prática e a avaliação final nessa ordem. Das 127 bibliotecas, 103 apareceram nas trilhas de faixa consultadas. As demais incluem laboratórios, avaliações por competição e bibliotecas de adultos. A publicação por si só não comprova a licença nem a navegação de cada perfil.
+
+- [Matemática do Realizador](https://github.com/informach/sistema-zero/actions/runs/50869662485) tem uma prática com dois momentos em cada uma das 68 aulas. A publicação manteve os 371 trechos de vídeo de teste e preservou os campos de mídia do rascunho.
+- [Percursos individuais](https://github.com/informach/sistema-zero/actions/runs/50871049766) tiveram 127 atividades conferidas em nova prévia sem alterações. Os manifestos antigos de Matemática do Explorador permanecem fora da seleção de staging.
+- [Certificados de responsáveis](https://github.com/informach/sistema-zero/actions/runs/50888648103) foram conferidos na aula anterior e no simulado final das duas formações. A emissão fica após a aprovação de 70%. Os dados institucionais são provisórios.
+- O [deploy manual](https://github.com/informach/sistema-zero/actions/runs/50883081010) incluiu a largura compartilhada das quatro galerias e o avatar da Faísca. A verificação com o CSS público cobriu 390, 767, 768, 1.023, 1.024 e 1.440 pixels em marcação de teste. O [runtime](https://github.com/informach/sistema-zero/actions/runs/50857244298) passou após a renovação da credencial de staging.
+
 ## Como repetir a conferência local
 
 A partir da raiz, com as dependências instaladas, execute os comandos abaixo. O último usa PostgreSQL e Redis descartáveis via Docker.
