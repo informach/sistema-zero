@@ -1,0 +1,482 @@
+{
+  "title": "Estúdio em Rede",
+  "label": "Computação · Arquiteto · Intermediário",
+  "games": [
+    {
+      "title": "A porta do estúdio",
+      "area": "Estados e eventos",
+      "bncc": "EF09CO03",
+      "stops": ["Prever", "Programar", "Depurar"],
+      "icons": ["eye", "workflow", "bug"],
+      "adult": "Explique que cada nó é um estado e cada seta, um evento. Acompanhem também a tabela. Retoma EF07CO02 do Inventor sem contá-la outra vez.",
+      "ask": "Em que situação empurrar abre a porta? Mostre um caso em que o mesmo evento não muda nada.",
+      "rounds": [
+        [
+          "O cartão não abre sozinho",
+          "A porta começa trancada. Cada quadro é um estado. Siga a seta do evento e preveja os três resultados.",
+          "Siga uma seta só quando o evento combinar com ela. Sem seta, mantenha o estado.",
+          "O cartão libera. Empurrar abre e fechar tranca novamente.",
+          "Observe o estado anterior. O cartão apenas libera a passagem."
+        ],
+        [
+          "Programe as transições",
+          "Programe as três setas. Qual evento libera a porta? E qual permite entrar? Execute as regras e observe o ciclo.",
+          "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial.",
+          "O programa fez o ciclo inteiro e terminou com a porta trancada.",
+          "Uma das regras não levou ao estado esperado. Veja onde a porta parou."
+        ],
+        [
+          "O cartão passou duas vezes",
+          "Corrija a regra do cartão repetido. Depois preveja o que acontece se alguém empurrar após fechar a porta.",
+          "Um cartão repetido não deve abrir a porta nem cancelar uma liberação. Depois de fechar é preciso outro cartão.",
+          "Repetir o cartão mantém a liberação. Empurrar a porta trancada não muda o estado.",
+          "Confira a segunda leitura do cartão e o último empurrão. Nenhum deles deve mudar o estado."
+        ]
+      ]
+    },
+    {
+      "title": "Recepção programada",
+      "area": "Algoritmos",
+      "bncc": "EF69CO02 · EF69CO03",
+      "stops": ["Montar", "Repetir", "Validar"],
+      "icons": ["blocks", "repeat-2", "clipboard-check"],
+      "adult": "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
+      "ask": "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?",
+      "rounds": [
+        [
+          "Do ingresso à decisão",
+          "A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
+          "O teste depende da leitura. O registro precisa do resultado do teste.",
+          "O ingresso foi lido e o prazo foi conferido antes do registro.",
+          "Um bloco usou uma informação que ainda não estava disponível."
+        ],
+        [
+          "A fila precisa terminar",
+          "Faça a fila avançar até ficar vazia. Cada ficha precisa de uma única decisão. Teste também uma fila vazia.",
+          "O que diminui a quantidade de fichas a cada volta? A fila pode começar vazia.",
+          "O programa tratou as duas respostas e parou quando não havia mais fichas.",
+          "Veja se alguma ficha ficou sem atendimento ou se a primeira apareceu de novo."
+        ],
+        [
+          "Exceção no contrato",
+          "Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
+          "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
+          "Descrição e programa coincidiram nos três testes. Compartilhe a regra com uma dupla.",
+          "Compare o contrato e o programa nos casos em que só uma condição é verdadeira."
+        ]
+      ]
+    },
+    {
+      "title": "A fila do festival",
+      "area": "Busca e inserção",
+      "bncc": "EF08CO03",
+      "stops": ["Buscar", "Inserir", "Ordenar"],
+      "icons": ["search", "list-ordered", "arrow-up-down"],
+      "adult": "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
+      "ask": "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?",
+      "rounds": [
+        [
+          "Busca sequencial",
+          "Programe onde parar ao buscar o código 23. Preveja quantas comparações serão feitas na ordem mostrada.",
+          "Comece pela esquerda. Conte também a comparação que encontra o código.",
+          "A busca examinou três posições e parou no primeiro código igual.",
+          "Conte os códigos até encontrar o 23. Não é preciso percorrer o resto."
+        ],
+        [
+          "Abra espaço para o 23",
+          "Encaixe o código 23 na parte já ordenada. Escolha o que fazer com os números maiores.",
+          "Desloque os maiores para a direita. Preserve todas as reservas anteriores.",
+          "O 23 entrou entre 17 e 31. Os maiores mudaram de posição sem desaparecer.",
+          "Confira a ordem e a quantidade de reservas depois da inserção."
+        ],
+        [
+          "Ordene a fila inteira",
+          "Complete a ordenação por inserção. Em seguida, decida o que a busca deve devolver para o código 99.",
+          "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém.",
+          "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões.",
+          "Veja qual trecho já estava em ordem. Procure o 99 sem inventar uma posição."
+        ]
+      ]
+    },
+    {
+      "title": "Da sala ao servidor",
+      "area": "Internet",
+      "bncc": "EF08CO06 · EF69CO10",
+      "stops": ["Traçar", "Desviar", "Diagnosticar"],
+      "icons": ["router", "route", "wifi-off"],
+      "adult": "Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.",
+      "ask": "Que parte do trajeto até o servidor pode falhar sem impedir uma impressão local?",
+      "rounds": [
+        [
+          "Caminho do ingresso",
+          "O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
+          "O roteador liga a rede local ao provedor. Depois vem a rede de destino.",
+          "O pedido atravessou a rede da escola, o provedor e a rede do estúdio.",
+          "Confira cada ligação entre vizinhos. O tablet não está na rede do servidor."
+        ],
+        [
+          "Uma ligação caiu",
+          "O link A falhou. Trace a ida do pedido e a volta da confirmação. Teste o que acontece quando outra ligação cai.",
+          "Siga as linhas conectadas nos dois sentidos. A impressora não dá acesso à internet.",
+          "Na rede desenhada, a rota B ainda funciona para o pedido e para a resposta.",
+          "Uma das rotas usa o trecho interrompido ou termina na rede local."
+        ],
+        [
+          "Sem internet na escola",
+          "O provedor ficou indisponível. A rede local continua ligada. Preveja quais serviços funcionam.",
+          "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela.",
+          "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet.",
+          "Compare o destino de cada pedido com o ponto em que a conexão caiu."
+        ]
+      ]
+    },
+    {
+      "title": "Cartaz em viagem",
+      "area": "Pacotes de dados",
+      "bncc": "EF69CO07",
+      "stops": ["Dividir", "Reenviar", "Recompor"],
+      "icons": ["grid-3x3", "send", "image"],
+      "adult": "Cada faixa representa um pacote numerado. A simulação permite observar fragmentação, transporte e recomposição fora de ordem.",
+      "ask": "Por que a posição de cada parte importa mais que sua ordem de chegada?",
+      "rounds": [
+        [
+          "Do desenho aos pacotes",
+          "Divida o cartaz de 12 blocos em pacotes de até 4 blocos. Use o menor número possível e preserve a ordem de montagem.",
+          "Divida doze pela capacidade de cada pacote. Marque a posição original de cada faixa.",
+          "Três pacotes numerados guardam o cartaz inteiro. Cada um leva quatro blocos.",
+          "Confira a capacidade e a informação que permite reconstruir a imagem."
+        ],
+        [
+          "Um pedaço ficou pelo caminho",
+          "Chegaram os pacotes 3 e 1. Escolha qual reenviar e uma rota que evite o equipamento parado.",
+          "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta.",
+          "O segundo pacote passou pelo roteador B e chegou ao destino.",
+          "Compare os números recebidos e verifique o equipamento marcado."
+        ],
+        [
+          "A ordem de chegada mudou",
+          "Os pedaços chegaram fora de ordem. Monte a imagem da esquerda para a direita usando os números de posição.",
+          "O pacote de posição um vai à esquerda mesmo quando chega por último.",
+          "A imagem foi reconstruída pelas posições originais, apesar dos caminhos diferentes.",
+          "A imagem ficou cortada. Veja a numeração das faixas e troque as posições."
+        ]
+      ]
+    },
+    {
+      "title": "Arquivo do evento",
+      "area": "Arquivos e metadados",
+      "bncc": "EF69CO08",
+      "stops": ["Nomear", "Compactar", "Restaurar"],
+      "icons": ["file-text", "package", "folder-open"],
+      "adult": "Compare o tamanho do arquivo original com o pacote compactado. Extraia a versão solicitada e confirme o crédito. Os arquivos são exemplos do estúdio.",
+      "ask": "Se duas versões tiverem o mesmo nome, que informação ajudaria a recuperar a certa?",
+      "rounds": [
+        [
+          "Uma versão reconhecível",
+          "Prepare a segunda versão do cartaz. Escolha um nome que indique a versão e preserve a autoria da equipe Luz.",
+          "O nome precisa distinguir versões. Copiar ou renomear não altera quem criou.",
+          "O nome identifica a versão dois. A autoria continua associada ao cartaz.",
+          "Um arquivo chamado apenas final pode ser confundido. Confira também o crédito original."
+        ],
+        [
+          "Uma cópia para a cabine",
+          "A cabine recebe até 2 mil bytes. Escolha como transferir o arquivo inteiro e como preservar o original.",
+          "Compactar sem perdas reduz repetições. Não apague o original antes de conferir a cópia.",
+          "A cópia compactada coube na transferência. O original ficou disponível.",
+          "Confira o tamanho, a integridade do conteúdo e se ainda há uma cópia de segurança."
+        ],
+        [
+          "Recupere a versão aprovada",
+          "A cabine recebeu três versões. Consulte os dados de cada uma e recupere o cartaz aprovado da equipe Luz.",
+          "A versão mais recente pode ser um rascunho. Descompacte a versão pedida e confira a autoria.",
+          "O conteúdo recuperado confere com o original e mantém a identificação da equipe Luz.",
+          "Confira a versão e a operação. Trocar a extensão não recupera o conteúdo."
+        ]
+      ]
+    },
+    {
+      "title": "Dados protegidos",
+      "area": "Criptografia",
+      "bncc": "EF09CO05",
+      "stops": ["Guardar", "Enviar", "Restringir"],
+      "icons": ["hard-drive", "shield-check", "lock"],
+      "adult": "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+      "ask": "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?",
+      "rounds": [
+        [
+          "Uma cópia no disco",
+          "Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
+          "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento.",
+          "A criptografia de armazenamento protege os dados gravados quando a chave não está disponível.",
+          "A proteção da conexão não cobre sozinha os dados que permanecem no disco."
+        ],
+        [
+          "No caminho até o servidor",
+          "O arquivo vai para o servidor. Escolha a proteção da transmissão e indique o trecho que ela cobre.",
+          "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria.",
+          "Uma conexão com TLS protege a transmissão entre o aplicativo e o servidor.",
+          "Separe o caminho percorrido das cópias que ficam nos dispositivos."
+        ],
+        [
+          "Quem ainda pode ler?",
+          "Apenas a edição precisa abrir o projeto. Proteja a cópia, o caminho e o acesso ao arquivo recebido.",
+          "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto.",
+          "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto.",
+          "Revise as três decisões. Um arquivo protegido ainda pode ser aberto por pessoas autorizadas."
+        ]
+      ]
+    },
+    {
+      "title": "Uma sala mais segura",
+      "area": "Termos e privacidade",
+      "bncc": "EF08CO09 · EF08CO10",
+      "stops": ["Comparar", "Negociar", "Rever"],
+      "icons": ["file-search", "users", "user-check"],
+      "adult": "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+      "ask": "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?",
+      "rounds": [
+        [
+          "Leia antes de aceitar",
+          "Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
+          "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
+          "A cláusula B limita o uso à sessão da turma. Uma nova finalidade exige rever o acordo.",
+          "Procure a cláusula que realmente restringe a finalidade, não apenas a que promete crédito."
+        ],
+        [
+          "Proponha uma regra",
+          "A edição precisa alterar os originais. O público deve ver apenas a obra final. Configure os dois acessos.",
+          "Compare o que cada papel precisa fazer com o material a que terá acesso.",
+          "A edição trabalha com os originais. O público recebe só a versão final.",
+          "A regra bloqueou uma tarefa necessária ou expôs um arquivo sem necessidade."
+        ],
+        [
+          "Uma objeção legítima",
+          "A revisão precisa deixar comentários antes da estreia. Responda à objeção e ajuste a regra sem abrir os arquivos brutos.",
+          "Um link de revisão pode limitar o público e permitir comentários sem permitir edição.",
+          "O convite restrito permite comentar a prévia. Os arquivos brutos permanecem com a edição.",
+          "Confira se a revisão consegue comentar e se a mudança preserva o limite de acesso."
+        ]
+      ]
+    },
+    {
+      "title": "Uma manchete em três meios",
+      "area": "Fontes e evidências",
+      "bncc": "EF09CO10",
+      "stops": ["Assistir", "Comparar", "Verificar"],
+      "icons": ["film", "layers", "file-search"],
+      "adult": "As peças e os números foram criados para este caso. Pausem o clipe e comparem o que a chamada sugere com o que os dados medem.",
+      "ask": "Por que um dado verdadeiro sobre inscrições não comprova a mesma afirmação sobre presença?",
+      "rounds": [
+        [
+          "De onde veio a chamada?",
+          "Assista ao clipe ou leia a transcrição. Identifique quem fez a chamada e o que queria conseguir.",
+          "Procure a assinatura e o convite no final do clipe.",
+          "O vídeo da produção divulga a sessão. Uma chamada de divulgação precisa ser conferida.",
+          "Reveja a assinatura e o pedido feito ao público no último quadro."
+        ],
+        [
+          "O gráfico mede o quê?",
+          "Consulte o boletim e o gráfico. Confira qual indicador dobrou e quantas pessoas compareceram na sexta.",
+          "Leia as duas séries. Inscrever-se não significa comparecer.",
+          "As inscrições passaram de vinte para quarenta. A presença passou de dezoito para vinte e quatro.",
+          "Compare as unidades das duas séries e observe o dia da pergunta."
+        ],
+        [
+          "Corrija a manchete",
+          "Consulte as três peças. Escolha uma chamada fiel à presença e a fonte relevante para comprová-la.",
+          "A pergunta é sobre pessoas na sessão. Considere o registro de entradas, não apenas as reservas.",
+          "A lista de entrada sustenta um aumento de seis pessoas. O público não dobrou.",
+          "A peça de divulgação não mede presença. Confira a diferença entre os dois registros de entrada."
+        ]
+      ]
+    },
+    {
+      "title": "A imagem da campanha",
+      "area": "Autoria e circulação",
+      "bncc": "EF09CO09 · EF08CO07",
+      "stops": ["Criar", "Creditar", "Compartilhar"],
+      "icons": ["paintbrush", "stamp", "send"],
+      "adult": "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+      "ask": "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?",
+      "rounds": [
+        [
+          "Crie o cartaz",
+          "Substitua o retrato sem autorização por uma arte permitida e escolha uma chamada para a sessão das quinze horas.",
+          "Leia as condições de uso de cada imagem. Há duas ilustrações disponíveis para a turma.",
+          "A peça tem uma ilustração permitida e uma chamada com o horário da sessão.",
+          "O retrato ainda não tem autorização. Escolha uma das ilustrações disponíveis."
+        ],
+        [
+          "Quem fez a arte?",
+          "Complete a ficha de crédito do cartaz. Use o nome da equipe criadora e respeite a permissão de circulação.",
+          "A ficha da imagem informa a autoria e limita a circulação à turma.",
+          "O crédito e a permissão acompanham a arte escolhida. A imagem não foi liberada para circulação pública.",
+          "Confira o nome da equipe criadora. Dar crédito não amplia uma autorização."
+        ],
+        [
+          "Uma notícia corre",
+          "Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
+          "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
+          "Cartaz no mural simulado da turma. Para circular de verdade, combinem a publicação com o educador.",
+          "Confira a agenda e o público. Um repasse sem fonte não substitui a confirmação da escola."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Distingue o estado da porta do evento recebido.",
+      "Liga eventos aos três pares de estados e executa o programa.",
+      "Testa eventos repetidos e rejeita transições indevidas."
+    ],
+    [
+      "Ordena leitura, teste e registro.",
+      "Usa repetição com seleção e condição de parada.",
+      "Explicita e implementa o critério, testa a exceção e entrega o contrato."
+    ],
+    [
+      "Implementa a busca sequencial com parada na igualdade.",
+      "Escolhe a posição e desloca a parte maior sem perder elementos.",
+      "Executa o algoritmo completo e trata a ausência."
+    ],
+    [
+      "Traça um pedido entre redes e identifica a função do provedor.",
+      "Seleciona uma rota alternativa de ida e volta.",
+      "Explica quais serviços dependem da internet."
+    ],
+    [
+      "Fragmenta a imagem e identifica a posição de cada pacote.",
+      "Detecta uma perda e encaminha a parte ausente por outra rota.",
+      "Reconstrói a imagem sem confundir ordem de chegada e posição."
+    ],
+    [
+      "Nomeia uma versão e preserva os metadados de autoria.",
+      "Compacta e transfere uma cópia sem descartar o original.",
+      "Restaura e verifica versão, autoria e conteúdo."
+    ],
+    [
+      "Identifica a proteção de dados armazenados.",
+      "Diferencia proteção em trânsito e em repouso.",
+      "Combina as duas proteções com permissões de leitura."
+    ],
+    [
+      "Relaciona uma cláusula a uma consequência de uso.",
+      "Define permissões mínimas e defende uma regra.",
+      "Revê uma permissão diante de uma objeção e explica a mudança."
+    ],
+    [
+      "Identifica autoria e intenção em uma peça audiovisual.",
+      "Cruza informação textual e gráfica e separa inscrições de presenças.",
+      "Confronta a chamada com a fonte mais relevante e justifica a correção."
+    ],
+    [
+      "Compõe uma peça e substitui uma imagem sem autorização.",
+      "Documenta autoria e limites de uso no próprio material.",
+      "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada."
+    ]
+  ],
+  "msg": {
+    "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
+    "finish": "Você concluiu as trinta rodadas do estúdio.",
+    "run": "Acompanhe a execução.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora."
+  },
+  "voiceCase": {},
+  "diagnostics": {
+    "0": [
+      "O cartão muda a trava. Verifique se a porta já se moveu.",
+      "Parta do estado depois do cartão e siga a seta de empurrar.",
+      "Observe o destino da seta de fechar. O ciclo termina onde começou?"
+    ],
+    "1": [
+      "A primeira regra precisa liberar a trava antes de qualquer movimento.",
+      "A trava já foi liberada. Falta o evento que move a porta.",
+      "Ao sair, a porta precisa voltar ao estado inicial."
+    ],
+    "2": [
+      "O segundo cartão não deveria mudar a liberação. Compare a primeira leitura com a segunda.",
+      "Depois de fechar, existe uma seta para empurrar sem passar o cartão?"
+    ],
+    "4": [
+      "Uma volta só atende a primeira ficha. Observe quantas restam.",
+      "Se a primeira ficha ficar na fila, qual será a próxima a ser lida?"
+    ],
+    "5": [
+      "Leia o contrato como se o passe estivesse vencido, mas sem uso. Ele passaria?",
+      "Teste seu programa com um passe válido já usado e outro vencido sem uso. Os dois devem ser recusados."
+    ],
+    "6": [
+      "A fila não está ordenada. Encontrar um valor maior garante que o procurado não virá depois?",
+      "Conte cada comparação, inclusive a do próprio código procurado."
+    ],
+    "7": [
+      "Confira se o número imediatamente anterior ao novo cartão é menor e o seguinte é maior.",
+      "A fila começou com três reservas. A chegada de mais uma deve deixar quatro."
+    ],
+    "8": [
+      "Veja se o trecho destacado está crescendo em ordem crescente.",
+      "Uma busca sem resultado não deve alterar as reservas."
+    ],
+    "10": [
+      "O pedido precisa sair da rede da escola e chegar ao estúdio por uma ligação ativa.",
+      "O pedido chegou. Falta trazer a confirmação por um caminho sem interrupções."
+    ],
+    "12": [
+      "Cada pacote leva até quatro blocos. Tente cobrir doze blocos com a menor quantidade de pacotes.",
+      "Se o último trecho chegar primeiro, o que indica onde encaixá-lo?"
+    ],
+    "13": [
+      "Compare as posições de um a três com as que chegaram. Qual número está faltando?",
+      "O pacote está certo, mas a rota escolhida está interrompida."
+    ],
+    "15": [
+      "Uma pessoa que só vê o nome sabe que esta é a segunda versão?",
+      "Quem copia o arquivo não passa a ser o autor da imagem."
+    ],
+    "16": [
+      "Verifique se o arquivo cabe no limite e se todos os dados podem ser recuperados.",
+      "A cópia ainda não foi verificada. Como voltar atrás se a transferência falhar?"
+    ],
+    "17": [
+      "Consulte a situação de cada versão. A mais recente pode ser um rascunho.",
+      "Mudar o nome não extrai o conteúdo de um pacote."
+    ],
+    "20": [
+      "Qual medida protege a cópia mesmo com o computador desligado?",
+      "O arquivo está viajando entre sistemas. Qual medida protege a conexão?",
+      "A proteção do caminho não escolhe quem pode abrir o arquivo depois."
+    ],
+    "21": [
+      "Procure a palavra anúncios e veja qual termo concede essa permissão.",
+      "Leia o limite de exibição previsto no termo que você escolheu."
+    ],
+    "22": [
+      "A equipe consegue alterar o material que precisa editar?",
+      "Para assistir à estreia, o público precisa ver os bastidores?"
+    ],
+    "23": [
+      "A revisão precisa apontar problemas antes da estreia. Como ouvir a equipe?",
+      "Procure um acesso que permita comentar sem alterar os originais."
+    ],
+    "24": [
+      "Confira a assinatura no fim da chamada.",
+      "O convite final tenta medir a presença ou atrair espectadores?"
+    ],
+    "25": [
+      "Compare vinte com quarenta e dezoito com vinte e quatro. Qual par indica o dobro?",
+      "No gráfico, procure a barra de presenças na sexta."
+    ],
+    "26": [
+      "Compare o número de entradas nos dois dias. Qual foi a diferença?",
+      "Qual registro é feito quando a pessoa realmente entra na sessão?"
+    ],
+    "28": [
+      "Consulte o nome da equipe na ficha desta ilustração.",
+      "Atribuir crédito não aumenta o público autorizado."
+    ],
+    "29": [
+      "Quem pode confirmar o horário da sessão? Confira a origem da informação.",
+      "Compare o alcance do mural com a autorização que acompanha o cartaz."
+    ]
+  }
+}
