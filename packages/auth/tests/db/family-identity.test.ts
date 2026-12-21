@@ -2602,7 +2602,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     // Uma conta sem guarda sobre a criança (outra família): não hospeda por ela.
     const other = await household()
     expect(await state(other.principalId, home.profileId, 'kids')).toBe('inactive')
-    // Perfil arquivado: a sala da criança não continua.
+    // Perfil arquivado: a sala da criança não continua (antes, a dela mesma estava ativa).
+    expect(await state(other.principalId, other.profileId, 'kids')).toBe('active')
     await current()
       .db.update(profiles)
       .set({ status: 'archived' })

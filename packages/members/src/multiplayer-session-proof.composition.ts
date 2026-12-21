@@ -11,6 +11,12 @@ import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/ow
 type Fetch = (url: URL, init: RequestInit) => Promise<Response>
 
 /**
+ * Prazo de cada pergunta ao Auth. Uma negação confirmada faz duas, com a espera entre elas
+ * (`CONFIRM_DENIAL_MS`), e tudo tem de caber antes de o Multiplayer desistir da resposta (3 s).
+ */
+export const PROOF_TIMEOUT_MS = 1_000
+
+/**
  * As provas que a reconferência do Multiplayer pede ao Auth (Etapa 5.5):
  * - `sessions`: a sessão de quem ocupa um lugar, pelas mesmas perguntas que o resto do Members já
  *   faz (a sessão regular própria do adulto e a sessão de estudo da criança);
@@ -23,6 +29,7 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
     baseUrl: env.AUTH_BASE_URL,
     internalToken: env.AUTH_INTERNAL_TOKEN,
     clock,
+    timeoutMs: PROOF_TIMEOUT_MS,
     ...(fetchImpl ? { fetchImpl } : {}),
   })
   const study = env.AUTH_BASE_URL
@@ -30,6 +37,7 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
         baseUrl: env.AUTH_BASE_URL,
         internalToken: env.AUTH_INTERNAL_TOKEN,
         clock,
+        timeoutMs: PROOF_TIMEOUT_MS,
         ...(fetchImpl ? { fetchImpl: fetchImpl as typeof fetch } : {}),
       })
     : null
@@ -71,7 +79,7 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
           'x-internal-token': env.AUTH_INTERNAL_TOKEN,
         },
         body: JSON.stringify(request),
-        signal: AbortSignal.timeout(5_000),
+        signal: AbortSignal.timeout(PROOF_TIMEOUT_MS),
       })
       if (response.status !== 200) throw new Error(`Auth respondeu ${response.status}.`)
       const standing = SubjectStandingSchema.parse(await response.json())

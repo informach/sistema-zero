@@ -11,6 +11,8 @@ export function createOwnRegularSessionHttpGateway(options: {
   internalToken: string | undefined
   clock: () => Date
   fetchImpl?: (url: URL, init: RequestInit) => Promise<Response>
+  /** Prazo da pergunta (padrão 10 s); a reconferência do Multiplayer usa um curto. */
+  timeoutMs?: number
 }): OwnRegularSessionAuthority {
   if (!options.baseUrl?.trim() || !options.internalToken?.trim())
     return {
@@ -35,7 +37,7 @@ export function createOwnRegularSessionHttpGateway(options: {
             'x-internal-token': options.internalToken,
           },
           body: JSON.stringify(request),
-          signal: AbortSignal.timeout(10_000),
+          signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),
         })
         if (response.status !== 200) throw new LearningIdentityUnavailableError()
         const proof = OwnRegularSessionScopeSchema.parse(await response.json()),
