@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5e9055aec253547427db0ba28bab6b0426aa081b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ab2c1cacf00222fb5ccdecad78bc418ba82d51ae'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 0865687c1e5a96add6ee87ed33947eec2f936d4f
+          ref: 529a8c7845727989ce8bec2d219efb728f2cc77f
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
@@ -24,8 +24,18 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
+            docs/como-fazer
+            docs/como-fazer-adulto
+      - uses: actions/checkout@v5
+        with:
+          ref: 94101a1096f29be3b4e747f52f0f3a0ec56e2f35
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: |
+            docs/como-fazer
+            docs/como-fazer-adulto
       - uses: ./.github/actions/setup-railway
-      - name: mover
+      - name: ler
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -93,7 +103,6 @@ jobs:
           const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
           const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
           console.log('CATALOGO matriculas '+JSON.stringify(data))
-          if(data.length!==2||data.some(c=>c.progress||c.issued||c.status!=='published'||c.workload_hours!==1||c.presenter))throw Error('cadastro ou historico mudou')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
            const {slug,docs,videos}=p.payload
@@ -107,95 +116,20 @@ jobs:
           if(course.slug!==slug||course.status!=='published')throw Error('curso')
           const items=course.modules.flatMap(m=>m.lessons).slice(-2)
           let rows=[]
-          let phase='inicio'
-          try{
-          const math=slug==='apoiar-a-preparacao-matematica'
-          if(!math&&slug!=='educacao-financeira-realizador-responsaveis'||items.length!==2||docs.length!==2)throw Error('escopo')
-          const plans=[]
-          function desired(d,i){
-           const take=k=>d.blocks.filter(b=>b.content.kind===k)
-           const cert=take('certificate'),quiz=take('quiz'),games=take('interactive')
-           const required=(s,blocks)=>same(s?.completion?.blockIds,blocks.map(b=>b.id))
-           if(i===1)return cert.length===1&&quiz.length===1&&quiz[0].content.passingScore===70&&d.sections.length===2&&required(d.sections[0],quiz)&&required(d.sections[1],cert)&&same(cert[0].content,docs[i].blocks.at(-1).content)
-           return cert.length===0&&games.length===2&&required(d.sections.at(-1),games)&&games.every((b,j)=>same(b.content,docs[i].blocks.filter(t=>t.content?.kind==='interactive')[j].content))
-          }
           for(const [i,doc] of docs.entries()){
-           phase='previa '+i
            const l=items[i],path='/lessons/'+l.id+'/draft'
            if(l.slug!==doc.lessonSlug||!l.isPublished||doc.courseSlug!==slug)throw Error('aula')
            const draft=await call(path),initial=draft.document,live=(await call(path+'/published')).document
            const diff=await call('/lessons/'+l.id+'/import-preview','POST',{document:doc,mode:'preserve'})
-           if(diff.fingerprint!==draft.revision||draft.canUndoRestore||diff.removedExamples.length||diff.removedSections.length||!sameAttachments(initial.attachments,live.attachments))throw Error('divergencia')
-           const count=a=>diff.blocks.filter(b=>b.action===a).length
-           const active=live.blocks.filter(b=>b.content.kind==='video')
-           const pending=initial.plannedVideos
-           if(pending.length!==(i?0:math?3:2)||pending.length!==active.length||pending.some((v,j)=>v.videoId!==null||v.blockId!==active[j].id||active[j].content.durationSeconds!==2||!/^https:\/\/player\.vimeo\.com\/video\/\d+/.test(active[j].content.src)))throw Error('midia')
-           if(desired(live,i)&&desired(initial,i)&&count('preserve')===diff.blocks.length){rows.push({i,kept:true});continue}
-           if(!desired(initial,i)){
-           const retire=diff.blocks.filter(x=>x.action==='retire')
-           if(i===1){
-           if(count('create')!==1||count('preserve')!==2||diff.blocks.length!==3||!same(initial.blocks.map(b=>b.content),live.blocks.map(b=>b.content)))throw Error('prova alterada')
-           }else{
-           if(retire.length!==1||retire[0].label!=='certificado'||!live.blocks.some(b=>b.id===retire[0].id&&b.content.kind==='certificate')||count('update')!==(math?0:1)||count('create')!==(math?0:2)||count('preserve')!==(math?5:3))throw Error('praticas alteradas')
-           if(initial.blocks.some(b=>!['video','interactive'].includes(b.content.kind)&&!live.blocks.some(x=>x.id===b.id&&same(x.content,b.content))))throw Error('rascunho divergente')
-           }
-           }
-           plans.push({i,doc,l,path,draft,initial,live,diff,active,pending})
+           const other=d=>d.blocks.filter(b=>b.content.kind!=='video').map(x=>x.content.kind)
+           const changed=initial.blocks.filter(b=>b.content.kind!=='video'&&!live.blocks.some(x=>x.id===b.id&&same(x.content,b.content)))
+           rows.push({slug,position:i,draft:other(initial),published:other(live),planned:initial.plannedVideos.length,ids:initial.plannedVideos.map(v=>live.blocks.filter(b=>b.content.kind==='video').findIndex(b=>b.id===v.blockId)),sameVideos:initial.blocks.filter(b=>b.content.kind==='video').every(b=>live.blocks.some(t=>b.id===t.id)),linked:initial.plannedVideos.filter(x=>x.videoId).length,media:live.blocks.filter(x=>x.content.kind==='video').map(x=>x.content.durationSeconds),attachments:sameAttachments(initial.attachments,live.attachments),changed:changed.length,removed:diff.removedSections.length,examples:diff.removedExamples.length,actions:diff.blocks.map(b=>[b.label,b.action]),sections:diff.sections.map(s=>s.title)})
           }
-          for(const item of plans){
-           const {i,l,doc,path,diff,initial,active,pending}=item
-           phase='importar '+i
-           let draft=item.draft
-           if(!desired(initial,i)){
-           const saved=await call('/lessons/'+l.id+'/import-learning','POST',{document:doc,mode:'preserve',expectedFingerprint:diff.fingerprint,operationId:crypto.randomUUID()})
-           draft=await call(path)
-           if(saved.revision!==draft.revision||!same(diff.sections,draft.document.sections))throw Error('versao')
-           }
-           const base=draft.document
-           if(!same(base.plannedVideos,pending)||!same(base.attachments,initial.attachments)||!desired(base,i))throw Error('criterio ou anexo')
-           const originals=pending.map(v=>base.blocks.find(b=>b.id===v.blockId))
-           if(originals.some(b=>b.content.kind!=='video'||b.content.src))throw Error('vinculo')
-           const ids=active.map(b=>new URL(b.content.src).pathname.split('/').at(-1))
-           const command=()=>({expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds:[...new Set(ids)]})
-           const patch=async change=>{draft=await call(path,'PATCH',{expectedRevision:draft.revision,operationId:crypto.randomUUID(),change})}
-           const restore=async()=>{
-           for(const b of originals)await patch({type:'block',block:b})
-           if(pending.length)await patch({type:'planned-videos',plannedVideos:pending})
-           if(!same((await call(path)).document,base))throw Error('restauracao')
-           }
-           item.prepare=async()=>{
-           for(const [j,b] of originals.entries())await patch({type:'block',block:{...b,content:{...b.content,src:active[j].content.src,durationSeconds:2}}})
-           if(pending.length)await patch({type:'planned-videos',plannedVideos:pending.map((v,j)=>({...v,videoId:ids[j]}))})
-           const issues=await call(path+'/validate','POST',command())
-           if(issues.length)throw Error(issues.slice(0,2).map(x=>x.message).join(' / '))
-           }
-           item.release=async()=>{
-           draft=await call(path+'/publish','POST',command())
-           const live=(await call(path+'/published')).document
-           if(!desired(live,i)||!sameAttachments(live.attachments,base.attachments)||!active.every(b=>live.blocks.some(x=>x.id===b.id&&x.content.src===b.content.src&&x.content.durationSeconds===2)))throw Error('releitura')
-           rows.push({i,published:true,parts:ids.length})
-           }
-           item.restore=restore
-          }
-          const restore=[]
-          try{
-           for(const item of plans){phase='validar '+item.i;restore.push(item);await item.prepare()}
-           for(const item of [...plans].reverse()){phase='publicar '+item.i;await item.release()}
-          }finally{
-           for(const item of restore)await item.restore()
-          }
-          for(const [i,l] of items.entries()){
-           phase='conferencia '+i
-           const path='/lessons/'+l.id+'/draft'
-           if(!desired((await call(path+'/published')).document,i)||!desired((await call(path)).document,i))throw Error('divergencia final')
-          }
-          return {slug,rows,state:'conferida'}
-          }catch(e){return {slug,phase,rows,error:String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,150)}}
+          return rows
           }
           for(const paths of [['apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa','apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao'],['educacao-financeira/nativo/aula-20','educacao-financeira/nativo/simulado-final-formacao']]){
           const docs=paths.map(x=>read(dir+'pais/'+x+'.manifesto.json'))
           const result=request(source,async(p,payload)=>run({...p,payload}),{slug:docs[0].courseSlug,docs})
           console.log('CATALOGO certificados '+JSON.stringify(result))
-          if(!result.state)process.exitCode=1
           }
           NODE
