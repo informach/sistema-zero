@@ -16,6 +16,7 @@ import {
   type Convite,
   convites,
   estacao,
+  estudio,
   festas,
   type Item,
   intermediario,
@@ -98,7 +99,20 @@ export async function conectar(
     event: 'ride',
   }
   const criacao = { fruit: 'apple', light: 'pinklight', verb: '' }
+  let cartaz: { art: number; copy: number; palette: number } | undefined
   function recuperarEscolhas(view: View, item: Item) {
+    if (item.title === estudio[9]) {
+      const state = view.interactions?.find(
+        (i) => i.stepId === view.content.steps[0]?.id && i.result === 'passed',
+      )?.state
+      if (state?.kind === 'ordering') {
+        const art = ['serra', 'orbita'].indexOf(state.order[0]!)
+        const copy = ['luz', 'sessao'].indexOf(state.order[3]!)
+        const palette = ['festival', 'sol', 'floresta'].indexOf(state.order[5]!)
+        if (art >= 0 && copy >= 0 && palette >= 0) cartaz = { art: art + 1, copy, palette }
+      }
+      return
+    }
     // O histórico pode vir em outra ordem. Use a etapa que criou cada escolha.
     if (item.title === parque[2] || item.title === parque[5]) {
       const escolhido = (round: number, position = 0) => {
@@ -169,7 +183,7 @@ export async function conectar(
       const completed = mine.find((c) => c.state === 'completed')
       if (completed) {
         // Depois da conclusão, a área do adulto ainda oferece os arquivos criados.
-        if (item.title === parque[2]) {
+        if (item.title === parque[2] || item.title === estudio[9]) {
           const view = await api.get(completed.attemptId)
           if (view.attempt.revisionId === item.revisionId && !view.revisionWithdrawn) {
             validate(view, item)
@@ -347,6 +361,7 @@ export async function conectar(
     estacao: cartao,
     parque: criacao,
     signs,
+    cartaz,
     submit,
     get invite() {
       return invite

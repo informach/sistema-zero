@@ -11,6 +11,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   const pastas: Record<Nivel, string> = {
+    'arquiteto-intermediario': '/computacao-arquiteto/intermediario/',
     'arquiteto-basico': '/computacao-arquiteto/basico/',
     'inventor-intermediario': '/computacao-inventor/intermediario/',
     'inventor-avancado': '/computacao-inventor/avancado/',
@@ -36,7 +37,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] =
+  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos, estudo] =
     await Promise.all([
       nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
         ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
@@ -59,6 +60,11 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       text('icons.json'),
       !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
       text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
+      nivel === 'arquiteto-intermediario'
+        ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
+            m.prepararEstudio(video),
+          )
+        : undefined,
     ])
   // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
   const falas = new Set([
@@ -74,6 +80,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
       : undefined
   const config = JSON.stringify({
+    estudo: estudo?.dados,
     arquivo: missao?.dados,
     images: Object.fromEntries(images),
     roteiro: JSON.parse(roteiro, (_, value) => {
@@ -91,10 +98,10 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
- const {images,roteiro,icons,arquivo}=${config}
+ const {images,roteiro,icons,arquivo,estudo}=${config}
  ${ilhas}
  ${jogos}
  },{once:true})
  </script></body></html>`
-  return { html, falas, pacote: missao?.pacote }
+  return { html, falas, pacote: missao?.pacote, material: estudo?.material }
 }
