@@ -12,6 +12,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const ilhasDoFaisca = !nivel.includes('-')
   const pastas: Record<Nivel, string> = {
     'inventor-intermediario': '/computacao-inventor/intermediario/',
+    'inventor-avancado': '/computacao-inventor/avancado/',
     'inventor-basico': '/computacao-inventor/basico/',
     basico: path,
     intermediario: path + 'intermediario/',

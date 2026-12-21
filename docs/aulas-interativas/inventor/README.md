@@ -6,6 +6,8 @@
 
 [Computação · Missão Órbita](computacao/bibliotecas/README.md#intermediário--missão-órbita) é a biblioteca intermediária de prática com seis atividades, 18 rodadas e sete habilidades da BNCC Computação.
 
+[Computação · Horta em Rede](computacao/bibliotecas/README.md#avançado--horta-em-rede) reúne seis atividades e 18 rodadas de prática avançada. As oito habilidades desse nível completam as 21 previstas para o Inventor.
+
 [Educação financeira](educacao-financeira/README.md): curso em vídeo para 11 a 12 anos, exemplos resolvidos, três bibliotecas de prática e simulado.
 
 O preparatório de **matemática olímpica** reúne cursos, bibliotecas interativas e materiais de apoio por perfil. [Abrir a preparação Canguru, OBMEP e Mirim](matematica-olimpica/README.md).

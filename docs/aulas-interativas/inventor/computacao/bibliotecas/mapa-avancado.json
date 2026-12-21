@@ -1,0 +1,78 @@
+{
+  "biblioteca": "computacao-inventor-avancado",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-inventor-avancado-chuva",
+      "titulo": "A chuva muda de fase",
+      "bncc": ["EF06CO04", "EF06CO06", "EF07CO05"],
+      "rodadas": ["Da nuvem ao chão", "Dois ritmos", "Um novo canteiro"],
+      "evidencias": [
+        "Decompõe o ciclo da gota e programa a integração das três rotinas.",
+        "Compara duas instâncias da rotina e calibra cada intervalo.",
+        "Aplica um terceiro parâmetro e isola a limpeza de uma cena."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-inventor-avancado-sensor",
+      "titulo": "O sensor da horta",
+      "bncc": ["EF07CO03"],
+      "rodadas": ["Fichas do solo", "A regra da rega", "Rega sem desperdício"],
+      "evidencias": [
+        "Escolhe uma estrutura que associa cada canteiro à sua leitura.",
+        "Programa um laço e uma decisão, testando o valor no limite.",
+        "Integra a proposta de outra pessoa e justifica a previsão com as medições."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-inventor-avancado-mensagem",
+      "titulo": "A mensagem chegou?",
+      "bncc": ["EF07CO06"],
+      "rodadas": ["Qual é o recado?", "Uma parte sumiu", "Recebido duas vezes"],
+      "evidencias": [
+        "Usa o identificador e a posição para reconstruir um envio.",
+        "Identifica a lacuna e solicita apenas o pacote ausente.",
+        "Explica por que uma repetição precisa de identificação e confirmação."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-inventor-avancado-aparelho",
+      "titulo": "O caminho do aparelho",
+      "bncc": ["EF06CO10"],
+      "rodadas": ["Antes de ligar", "Consertar ou trocar?", "Quando o suporte acaba"],
+      "evidencias": [
+        "Relaciona matérias-primas, peças e montagem ao consumo.",
+        "Compara vida útil, massa descartada e consequências de duas decisões.",
+        "Distingue obsolescência de software de falha física e avalia alternativas seguras."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-inventor-avancado-destino",
+      "titulo": "Destino das peças",
+      "bncc": ["EF07CO10"],
+      "rodadas": ["Cada peça no seu lugar", "Onde entregar?", "Uma fonte confiável"],
+      "evidencias": [
+        "Distingue reutilização e canais de coleta para pilhas e eletrônicos.",
+        "Compara locais por material aceito e horário de funcionamento.",
+        "Justifica a escolha de uma fonte e relaciona o destino ao impacto ambiental."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-inventor-avancado-boletim",
+      "titulo": "Boletim da horta",
+      "bncc": ["EF07CO11"],
+      "rodadas": ["Nossa edição", "Texto, som e fonte", "O mural da turma"],
+      "evidencias": [
+        "Compõe uma publicação escolhendo uma pauta e uma ilustração coerente.",
+        "Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.",
+        "Publica uma versão no mural local e prepara a circulação em ambiente autorizado."
+      ]
+    }
+  ]
+}

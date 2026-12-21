@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,34 +475,34 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
     .practical p {margin-top:.5rem}
     #salvarCena {margin-bottom:.5rem}
-  #salvarRali,#salvarOrbita {margin-bottom:.5rem}
+  #salvarRali,#salvarOrbita,#salvarHorta {margin-bottom:.5rem}
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -527,6 +527,16 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> Cada pessoa testa a chegada, apresenta sua preferência e repete a razão da outra antes de propor uma mudança. Usem uma situação fictícia e evitem expor relatos pessoais.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesHorta"><summary>Horta em Rede · O que observar nas 6 atividades</summary>
+    <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Chuva em dupla</b> Uma pessoa programa a criação e testa intervalos. A outra programa a queda e a retirada. Integrem as duas partes e troquem de papel. Usem Passo a passo para conferir os pulsos. O Laboratório da chuva aceita intervalos de 1 a 12.</p>
+    <p><b>Rega em dupla</b> Abram o Laboratório da rega. Uma pessoa varia a umidade entre 39%, 40% e 41% e a outra prevê a resposta das regras E e OU. Repitam com chuva. Comparem os testes salvos no diário e expliquem o primeiro resultado diferente. A medida de 40% é uma convenção didática deste simulador. O cultivo real depende da espécie e do solo.</p>
+    <p><b>Mensagem em cartões</b> Uma pessoa transmite o recado dividido em partes. A outra confere o código e a posição. Simulem um cartão perdido e depois uma confirmação perdida.</p>
+    <p><b>Consumo e descarte</b> As massas, os horários e os pontos são fictícios. Comparem conserto e troca. Com um adulto, confirmem um ponto real e os materiais recebidos nas fontes da atividade 5. Na atividade 5, usem o campo de pesquisa para registrar a entidade, o ponto público, o material e a data, sem endereço pessoal.</p>
+    <p><b>Boletim acessível</b> Peça ao aluno que escreva no boletim uma descoberta feita no laboratório. Confiram a observação durante a revisão. O áudio lê o texto base. O mural não envia arquivos pela internet. Com autorização, apresentem a página baixada a um grupo fechado e confiram áudio, texto e descrição da figura. Anotem uma devolutiva, a data e o canal, sem nomes. O mural local sozinho não comprova a circulação real.</p></div>
+    <div id="observaveisHorta"></div><output aria-live="polite" id="avancoHorta">0 de 8 habilidades observadas</output>
+    <button type="button" id="salvarHorta">Baixar registro em texto</button> <button type="button" id="focoHorta">Ver as 8 habilidades deste nível</button></details>
     <details id="observacoesOrbita"><summary>Missão Órbita · O que observar nas 6 atividades</summary>
     <p>Convide a criança a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -636,7 +646,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 72 atividades.
+        manifestos de 78 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -3727,7 +3737,20 @@
           ],
         ],
       ],
-      EF06CO04: [],
+      EF06CO04: [
+        [
+          'Avançado',
+          'A chuva muda de fase',
+          ['Da nuvem ao chão', 'Dois ritmos', 'Um novo canteiro'],
+          'Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.',
+          'Manifesto',
+          [
+            'Decompõe o ciclo da gota e programa a integração das três rotinas.',
+            'Compara duas instâncias da rotina e calibra cada intervalo.',
+            'Aplica um terceiro parâmetro e isola a limpeza de uma cena.',
+          ],
+        ],
+      ],
       EF06CO05: [
         [
           'Básico',
@@ -3742,7 +3765,20 @@
           ],
         ],
       ],
-      EF06CO06: [],
+      EF06CO06: [
+        [
+          'Avançado',
+          'A chuva muda de fase',
+          ['Da nuvem ao chão', 'Dois ritmos', 'Um novo canteiro'],
+          'Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.',
+          'Manifesto',
+          [
+            'Decompõe o ciclo da gota e programa a integração das três rotinas.',
+            'Compara duas instâncias da rotina e calibra cada intervalo.',
+            'Aplica um terceiro parâmetro e isola a limpeza de uma cena.',
+          ],
+        ],
+      ],
       EF06CO07: [
         [
           'Básico',
@@ -3785,7 +3821,20 @@
           ],
         ],
       ],
-      EF06CO10: [],
+      EF06CO10: [
+        [
+          'Avançado',
+          'O caminho do aparelho',
+          ['Antes de ligar', 'Consertar ou trocar?', 'Quando o suporte acaba'],
+          'Compare um aparelho que aceita reparo com outro que perdeu suporte. Os tempos e as massas são fictícios. O cálculo considera só a massa retirada de uso, sem estimar todas as emissões.',
+          'Manifesto',
+          [
+            'Relaciona matérias-primas, peças e montagem ao consumo.',
+            'Compara vida útil, massa descartada e consequências de duas decisões.',
+            'Distingue obsolescência de software de falha física e avalia alternativas seguras.',
+          ],
+        ],
+      ],
       EF07CO01: [
         [
           'Intermediário',
@@ -3814,7 +3863,20 @@
           ],
         ],
       ],
-      EF07CO03: [],
+      EF07CO03: [
+        [
+          'Avançado',
+          'O sensor da horta',
+          ['Fichas do solo', 'A regra da rega', 'Rega sem desperdício'],
+          'Os dados são simulados. O limite de 40% pertence a este experimento. Uma pessoa programa a regra de umidade e a outra propõe como tratar a chuva. Troquem os testes e registrem o que cada uma acrescentou.',
+          'Manifesto',
+          [
+            'Escolhe uma estrutura que associa cada canteiro à sua leitura.',
+            'Programa um laço e uma decisão, testando o valor no limite.',
+            'Integra a proposta de outra pessoa e justifica a previsão com as medições.',
+          ],
+        ],
+      ],
       EF07CO04: [
         [
           'Intermediário',
@@ -3829,8 +3891,34 @@
           ],
         ],
       ],
-      EF07CO05: [],
-      EF07CO06: [],
+      EF07CO05: [
+        [
+          'Avançado',
+          'A chuva muda de fase',
+          ['Da nuvem ao chão', 'Dois ritmos', 'Um novo canteiro'],
+          'Em dupla, uma pessoa cria as gotas e a outra programa a queda e a retirada. Testem cada parte e depois juntem os blocos. Troquem de papel ao ajustar os intervalos. O modo individual permite ensaiar essas ações.',
+          'Manifesto',
+          [
+            'Decompõe o ciclo da gota e programa a integração das três rotinas.',
+            'Compara duas instâncias da rotina e calibra cada intervalo.',
+            'Aplica um terceiro parâmetro e isola a limpeza de uma cena.',
+          ],
+        ],
+      ],
+      EF07CO06: [
+        [
+          'Avançado',
+          'A mensagem chegou?',
+          ['Qual é o recado?', 'Uma parte sumiu', 'Recebido duas vezes'],
+          'Uma dupla pode encenar a transmissão com cartões. Combinem um identificador, o número de cada parte e a resposta de confirmação. Simulem a perda da última resposta.',
+          'Manifesto',
+          [
+            'Usa o identificador e a posição para reconstruir um envio.',
+            'Identifica a lacuna e solicita apenas o pacote ausente.',
+            'Explica por que uma repetição precisa de identificação e confirmação.',
+          ],
+        ],
+      ],
       EF07CO07: [
         [
           'Intermediário',
@@ -3873,8 +3961,34 @@
           ],
         ],
       ],
-      EF07CO10: [],
-      EF07CO11: [],
+      EF07CO10: [
+        [
+          'Avançado',
+          'Destino das peças',
+          ['Cada peça no seu lugar', 'Onde entregar?', 'Uma fonte confiável'],
+          'Os pontos do exercício são fictícios. Com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.',
+          'Manifesto',
+          [
+            'Distingue reutilização e canais de coleta para pilhas e eletrônicos.',
+            'Compara locais por material aceito e horário de funcionamento.',
+            'Justifica a escolha de uma fonte e relaciona o destino ao impacto ambiental.',
+          ],
+        ],
+      ],
+      EF07CO11: [
+        [
+          'Avançado',
+          'Boletim da horta',
+          ['Nossa edição', 'Texto, som e fonte', 'O mural da turma'],
+          'O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Para observar circulação real, revise a página com a turma, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.',
+          'Manifesto',
+          [
+            'Compõe uma publicação escolhendo uma pauta e uma ilustração coerente.',
+            'Documenta a origem dos dados e adiciona alternativas acessíveis ao produto.',
+            'Publica uma versão no mural local e prepara a circulação em ambiente autorizado.',
+          ],
+        ],
+      ],
       EF08CO01: [],
       EF08CO02: [],
       EF08CO03: [],
@@ -3936,6 +4050,14 @@
       EM13CO26: [],
     },
     review = {
+      EF07CO11: "Cria um boletim acessível e documentado e comprova a circulação em um canal fechado autorizado.",
+      EF07CO10: "Compara impactos e confirma com um adulto um destino real e sua fonte de consulta.",
+      EF06CO10: "Explica o caminho dos materiais e compara vida útil, descarte e obsolescência de software.",
+      EF07CO06: "Recompõe a mensagem, pede a parte ausente e trata a perda da confirmação sem repetir a rega.",
+      EF07CO03: "Justifica a estrutura das fichas e integra uma regra da dupla usando os dados de umidade e chuva.",
+      EF07CO05: "Em dupla, demonstra a sua rotina e como utilizou a da outra pessoa.",
+      EF06CO06: "Explica o efeito do intervalo e aplica um terceiro valor sem copiar o programa.",
+      EF06CO04: "Integra rotinas de criação, queda e retirada e testa o comportamento do conjunto.",
       EF07CO09: "Reconhece humilhação recorrente e debate, com mediação, como apoiar a pessoa sem ampliar a exposição.",
       EF07CO07: "Reconhece um pedido suspeito e testa como proteger a conta e buscar ajuda no painel fictício.",
       EF06CO08: "Organiza as versões por data, compacta e recupera os arquivos com os metadados.",
@@ -4095,7 +4217,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Intermediário'
     by('observacoesOrbita').open = true
   }
-  band.selectedIndex = rali || orbita ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const horta = document.documentElement.dataset.faixa === 'horta'
+  if (horta) {
+    level.value = 'Avançado'
+    by('observacoesHorta').open = true
+  }
+  band.selectedIndex = rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -4371,7 +4498,88 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarOrbita').hidden = !orbita
+  const hortaObservations = {
+    EF06CO04: 'Integra rotinas de criação, queda e retirada e testa o comportamento do conjunto.',
+    EF06CO06: 'Explica o efeito do intervalo e aplica um terceiro valor sem copiar o programa.',
+    EF07CO05: 'Em dupla, demonstra a sua rotina e como utilizou a da outra pessoa.',
+    EF07CO03:
+      'Justifica a estrutura das fichas e integra uma regra da dupla usando os dados de umidade e chuva.',
+    EF07CO06:
+      'Recompõe a mensagem, pede a parte ausente e trata a perda da confirmação sem repetir a rega.',
+    EF06CO10:
+      'Explica o caminho dos materiais e compara vida útil, descarte e obsolescência de software.',
+    EF07CO10: 'Compara impactos e confirma com um adulto um destino real e sua fonte de consulta.',
+    EF07CO11:
+      'Cria um boletim acessível e documentado e comprova a circulação em um canal fechado autorizado.',
+  }
+  const hortaPrompts = {
+    EF06CO04: 'O que acontece se não retirarmos as gotas do chão?',
+    EF06CO06:
+      'Que intervalo produz quatro gotas em doze pulsos? Que parte do programa permaneceu igual?',
+    EF07CO05: 'Quem fez cada parte? Como vocês testaram a integração?',
+    EF07CO03: 'Como o programa mudou com a ideia da dupla? Qual canteiro demonstra essa mudança?',
+    EF07CO06: 'O que o transmissor faz quando não recebe uma confirmação?',
+    EF06CO10: 'Um aparelho sem suporte ainda pode servir? Em que condições?',
+    EF07CO10: 'Qual ponto real aceita o material? Como vocês verificaram?',
+    EF07CO11: 'Como uma pessoa que não vê a figura acompanha a notícia? Que resposta o grupo deu?',
+  }
+  by('observaveisHorta').innerHTML = Object.entries(hortaObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Avançado' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        hortaPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisHorta').onchange = () =>
+    (by('avancoHorta').textContent =
+      document.querySelectorAll('#observaveisHorta input:checked').length +
+      ' de 8 habilidades observadas')
+  by('salvarHorta').onclick = () => {
+    const notes = [
+      'Computação · Inventor · Avançado',
+      'Horta em Rede',
+      by('avancoHorta').textContent,
+      '',
+    ]
+    for (const item of by('observaveisHorta').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesHorta').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoHorta').onclick = () => {
+    clearFilters()
+    level.value = 'Avançado'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarHorta').hidden = !horta
   function render() {
+    by('observacoesHorta').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Avançado')
+
     by('observacoesOrbita').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Intermediário')
 
     by('observacoesRali').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Básico')
@@ -4420,7 +4628,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis têm atividades para os 18 códigos. Acompanhe também a montagem com objetos, os gestos e os hábitos de uso saudável.',
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
-      'O Rali Lunar trabalha as seis habilidades do Básico e a Missão Órbita, as sete do Intermediário. As oito do Avançado estão no plano. Complete as conversas simuladas com prática em dupla.',
+      'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. Observe também a criação em dupla, a pesquisa local e a circulação autorizada do boletim.',
       'Inclui as sínteses do 6º ao 9º ano. Confira a contribuição individual e o trabalho coletivo quando solicitado.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',

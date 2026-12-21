@@ -1,6 +1,6 @@
 # Computação • Inventor
 
-Os dois níveis cobrem 13 das 21 habilidades da faixa. As oito restantes estão previstas para o Avançado.
+Os três níveis reúnem 16 atividades e 48 rodadas. Os manifestos mapeiam as 21 habilidades de Computação do 6º e do 7º ano. Para verificar o aprendizado, combine os resultados das rodadas com a observação das práticas mediadas.
 
 ## Básico • Rali Lunar
 
@@ -43,6 +43,27 @@ Seis atividades para 11 e 12 anos, cada uma com três rodadas em sequência e um
 2. Conferir a retomada das estrelas pela conta, a repetição de uma gravação interrompida e a conclusão em 18/18. A estratégia da moeda, os rascunhos, os laboratórios e o diário ficam separados por aluno, biblioteca e revisões no navegador. O texto livre não vai para a conta nem para a narração.
 3. Conferir os laboratórios de moedas e fichas, o diário e as sete observações do painel do adulto. Abrir `missao.zip` e conferir `mapa.svg`, `rota.txt` e `metadados.json`. A compactação ocorre no dispositivo. Nuvem, sessões e mensagens são simuladas. Não solicitar dados pessoais ou relatos reais.
 
+## Avançado • Horta em Rede
+
+Seis atividades para 11 e 12 anos. O aluno escolhe uma atividade no mapa e faz as três rodadas em sequência. A cada teste, comparem a previsão com o primeiro resultado diferente. A explicação final e os laboratórios ficam no diário e não valem estrelas.
+
+| Atividade | Habilidades | Evidência |
+| --- | --- | --- |
+| A chuva muda de fase | EF06CO04, EF06CO06, EF07CO05 | Programa e integra as rotinas em dupla. Usa intervalos diferentes em três canteiros e limpa só uma cena. |
+| O sensor da horta | EF07CO03 | Estrutura os dados, programa a rega e incorpora a sugestão da dupla. No laboratório, testa a diferença entre E e OU com umidade abaixo, no limite e acima de 40%. |
+| A mensagem chegou? | EF07CO06 | Reordena os pacotes, solicita a parte ausente e confirma o recebimento sem repetir a rega. |
+| O caminho do aparelho | EF06CO10 | Reconstrói a produção do sensor e compara as consequências do reparo, da troca e da perda de suporte. |
+| Destino das peças | EF07CO10 | Compara destinos por horário e material. Com um adulto, confirma um ponto real e registra fonte e data sem fornecer endereço pessoal. |
+| Boletim da horta | EF07CO11 | Compõe uma edição com imagem, descrição, texto, áudio e fonte. Revê o público, publica no mural local e baixa a página para apresentação. |
+
+O mural não envia o boletim à turma. Com autorização, compartilhem a página em um canal fechado e registrem uma devolutiva sem identificar pessoas. O painel do adulto permite registrar observações e exportá-las antes de sair. As estrelas sozinhas não comprovam colaboração, pesquisa de campo ou circulação.
+
+### Publicação e conferência
+
+1. Importar [avancado.json](avancado.json) com a chave `computacao-inventor-avancado`. Conferir os títulos, a variante **Explorar a Horta em Rede** e o [mapa de evidências](mapa-avancado.json). Publicar as seis atividades, a biblioteca e seu vínculo na trilha de Computação do Inventor.
+2. Verificar a gravação e a retomada das 18 estrelas pela conta. Rascunhos, diário, pesquisa e edições ficam no navegador por aluno, biblioteca e revisões. Os textos livres não integram a resposta à API. Sem uma capa local, o aluno pode recompô-la preservando as estrelas.
+3. Abrir **Para o adulto**, conferir as oito habilidades, testar o registro e baixar o boletim. As duas faixas de áudio da página exportada foram sintetizadas com Piper pt_BR-faber-medium.
+
 ## Manutenção
 
 Os roteiros do [Básico](../../../../../packages/community-kids/public/computacao-inventor/basico/roteiro.json) e do [Intermediário](../../../../../packages/community-kids/public/computacao-inventor/intermediario/roteiro.json) alimentam cada jogo e seu gerador. Ao alterar a interação, conferir a resposta em `jogos.js`, o gerador e as evidências no [painel da BNCC](../../../../../packages/community-kids/public/computacao-explorador/bncc.html). As fontes e os ícones seguem as [licenças da biblioteca](../../../../../packages/community-kids/public/computacao-faisca/LICENCAS.txt).
@@ -52,6 +73,7 @@ Na raiz do repositório, executar
 ```sh
 bun docs/aulas-interativas/inventor/computacao/bibliotecas/basico.ts
 bun docs/aulas-interativas/inventor/computacao/bibliotecas/intermediario.ts
+bun docs/aulas-interativas/inventor/computacao/bibliotecas/avancado.ts
 bunx biome format --write docs/aulas-interativas/inventor/computacao/bibliotecas/*.json
 (cd packages/community-kids && bun test tests/computacao-*.test.ts)
 ```

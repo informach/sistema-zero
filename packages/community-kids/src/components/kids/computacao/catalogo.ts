@@ -98,7 +98,16 @@ export const orbita = [
   'Conta protegida',
   'A conversa saiu do rumo',
 ] as const
+export const horta = [
+  'A chuva muda de fase',
+  'O sensor da horta',
+  'A mensagem chegou?',
+  'O caminho do aparelho',
+  'Destino das peças',
+  'Boletim da horta',
+] as const
 const niveis = {
+  'inventor-avancado': horta,
   'inventor-intermediario': orbita,
   'inventor-basico': rali,
   'construtor-avancado': cena,
@@ -136,6 +145,7 @@ const variante: Record<Nivel, string> = {
   'construtor-intermediario': 'Explorar a oficina',
   'construtor-avancado': 'Explorar a mostra',
   'inventor-intermediario': 'Explorar a Missão Órbita',
+  'inventor-avancado': 'Explorar a Horta em Rede',
   'inventor-basico': 'Explorar o Rali Lunar',
 }
 export function ordemDosJogos(items: readonly Item[]) {
