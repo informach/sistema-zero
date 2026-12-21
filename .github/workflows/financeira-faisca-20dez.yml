@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'e78402ffd3a745c3de11f650bc4aae2802da04be'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '90ca4ce3307e1a2f140c7e8388da08659b547c13'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -78,7 +78,7 @@ jobs:
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
           const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
           async function lessons(p,call){
-           const aplicar=true
+           const aplicar=false
            const slug='computacao-realizador'
            const title='Computação • Realizador: Oficina do Bairro'
            const subtitle='Organize as inscrições de uma oficina, proteja os dados e teste uma agenda de atendimento.'
@@ -102,7 +102,9 @@ jobs:
            const refs=d=>d.items.map(({kind,id,challenge,unitId})=>({kind,id,challenge,unit:unitId??null}))
            const libs=refs(track).filter(x=>x.kind==='library')
            assert((!rota||((track.status==='published'||track.status==='draft')&&track.name==='Computação · Realizador'))&&libs.length<=4&&libs.length===new Set(libs.map(l=>l.id)).size,'ordem')
-           assert((await call('/age-bands')).areas.some(x=>x.slug==='computacao'&&!x.archived),'area')
+           const area=(await call('/age-bands')).areas.find(x=>x.slug==='computacao'&&!x.archived)
+           assert(area&&area.audience==='learners'&&['visionario','realizador'].includes(area.toBand),'area')
+           report.area=[area.fromBand,area.toBand]
            assert(docs.length===15&&docs.every((d,i)=>d.courseSlug===slug&&d.lessonSlug===slug+'-aula-'+(i+1)&&d.blocks.length===3&&d.sections.length===3&&d.blocks[2].content.required&&d.blocks[2].content.activity.momentos.length===2&&d.blocks[2].content.activity.momentos.every(m=>m.interaction.config.mechanic==='aula_rl_computacao')),'manifestos')
            const modelo=(await call('/courses?q=educacao-financeira-faisca&limit=100&offset=0')).items.find(x=>x.slug==='educacao-financeira-faisca')
            const ref=await call('/courses/'+modelo.id)
@@ -124,10 +126,20 @@ jobs:
            let tree=await get()
            const valido=t=>t.slug===slug&&t.title===title&&t.subtitle===subtitle&&t.description===description&&t.audience==='kids'&&t.learner==='child'&&t.modality==='recorded'&&!t.sequentialLock&&!t.videoBeforeActivity&&['draft','published'].includes(t.status)&&t.modules.length<=3&&t.modules.every((m,j)=>m.title===modulos[j].title&&m.lessons.length<=limites[j+1]-limites[j]&&m.lessons.every((l,i)=>l.slug===docs[limites[j]+i]?.lessonSlug&&l.title===docs[limites[j]+i]?.title))
            assert(valido(tree),'curso')
+           if(!aplicar&&tree.status==='draft'){
+           report.modulos=tree.modules.map(m=>m.lessons.length)
+           return report
+           }
            const criar=aplicar&&tree.status==='draft'
            if(criar){
            etapa='modulo'
            for(const m of modulos.slice(tree.modules.length))await call(pathCurso+'/modules','POST',m)
+           etapa='faixa da area'
+           if(area.toBand==='visionario'){
+           const atual=await call('/learning-areas/computacao','PATCH',{toBand:'realizador'})
+           assert(atual.slug===area.slug&&atual.audience===area.audience&&atual.fromBand===area.fromBand&&atual.toBand==='realizador','area-ampliada')
+           report.areaDepois=[atual.fromBand,atual.toBand]
+           }
            etapa='faixa'
            await call(pathCurso+'/band-markings','PUT',{ageBand:'realizador',allAges:false,primaryArea:'computacao',supportCourseId:null,bnccCodes:[],socioSkills:[]})
            tree=await get()
