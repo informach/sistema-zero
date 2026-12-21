@@ -4,6 +4,7 @@ import {
   type MultiplayerErrorCode,
   type PlayerSlot,
 } from '@sistemazero/core/multiplayer'
+import { roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
 import {
   parseRoomClientMessage,
   ROOM_CLIENT_MESSAGES,
@@ -1222,6 +1223,26 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#broadcastInfo()
       await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
       return true
+    }
+
+    /**
+     * Aviso imediato (5.5c): reconfere na hora quem o aviso cita, pela regra de sempre. Conta
+     * inteira: os direitos da sala (se a sala é dela) e todos os lugares conferidos; perfis: a sala
+     * se o autor está entre eles e os lugares deles. O aviso sozinho não tira ninguém.
+     */
+    recheckNow(notice: { accountId: string | null; profileIds: readonly string[] }): void {
+      const runtime = this.#runtime
+      if (!runtime || this.#ending) return
+      const profiles = new Set(notice.profileIds.map((id) => id.toLowerCase()))
+      const account = notice.accountId?.toLowerCase() ?? null
+      const author = roomOriginAuthor(runtime.opened.origin)
+      if (
+        profiles.has(runtime.opened.authorProfileId) ||
+        (account !== null && author.accountId.toLowerCase() === account)
+      )
+        this.#rights.demand()
+      for (const [profileId, watch] of this.#seatRights)
+        if (account !== null || profiles.has(profileId)) watch.demand()
     }
 
     /** O serviço manda encerrar (desligamento ou fim pedido por quem hospeda). */

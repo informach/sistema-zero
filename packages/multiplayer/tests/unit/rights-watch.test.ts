@@ -87,3 +87,32 @@ test('renovação move o fim e a sala segue até o novo', () => {
   expect(watch.next(T + 1)).toBe('idle')
   expect(watch.next(renewed)).toBe('expired')
 })
+
+test('5.5c: o aviso imediato reconfere na hora, sem esperar o prazo nem o intervalo mínimo', () => {
+  const watch = new RightsWatch(new Date(T + HOUR), new Date(T + HOUR / 2))
+  expect(watch.next(T)).toBe('idle')
+  watch.demand()
+  expect(watch.next(T)).toBe('recheck')
+  watch.begin(T)
+  watch.settle({ accessEnd: new Date(T + HOUR), recheckAt: new Date(T + HOUR / 2) })
+  // Logo depois de uma resposta, outro aviso ainda reconfere (o intervalo vale para o prazo).
+  expect(watch.next(T + 1)).toBe('idle')
+  watch.demand()
+  expect(watch.next(T + 1)).toBe('recheck')
+})
+
+test('5.5c: aviso durante uma pergunta em andamento repete logo depois dela', () => {
+  const watch = new RightsWatch(new Date(T + HOUR), new Date(T))
+  expect(watch.next(T)).toBe('recheck')
+  watch.begin(T)
+  watch.demand()
+  // A resposta em voo pode ser de antes da mudança: a sala pergunta de novo em seguida.
+  watch.settle({ accessEnd: new Date(T + HOUR), recheckAt: new Date(T + HOUR / 2) })
+  expect(watch.next(T + 1)).toBe('recheck')
+})
+
+test('5.5c: sala sem prazo nem reconferência (prévia da equipe) não reconfere nem com aviso', () => {
+  const watch = new RightsWatch(null, null)
+  watch.demand()
+  expect(watch.next(T)).toBe('idle')
+})

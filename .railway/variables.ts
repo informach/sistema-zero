@@ -611,6 +611,9 @@ const common: Record<string, string[]> = {
     'MP_HOSTING_POLICY',
     'MP_MEMBERS_HOSTING_TOKEN',
     'MP_MEMBERS_URL',
+    // Etapa 5.5c: o token exclusivo do aviso imediato que o Members e o Auth mandam ao serviço
+    // (`MULTIPLAYER_REVOCATION_TOKEN` dos dois). Sem ele, a rota do aviso não existe.
+    'MP_REVOCATION_TOKEN',
     // Etapa 6.4: a base dos endereços assinados das cópias seladas dos projetos salvos (a mesma
     // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
     // não abre.
@@ -673,6 +676,10 @@ const extra: Record<string, Record<string, string[]>> = {
     marketing: [],
     auth: [
       'ADULT_REMOVAL_V2_ENABLED',
+      // Multiplayer, Etapa 5.5c (21/12/2026): o aviso imediato ao serviço (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
       'HUB_BASE_URL',
       'HUB_INTERNAL_TOKEN',
       // Proposta Família (07/12/2026): criadas só no staging; produção quando a direção pedir.
@@ -718,6 +725,10 @@ const extra: Record<string, Record<string, string[]>> = {
       // Multiplayer, Etapa 5.1 (11/12/2026): o token exclusivo da pergunta "quem pode hospedar"
       // (o mesmo valor de `MP_MEMBERS_HOSTING_TOKEN` do multiplayer). Só no staging, como o serviço.
       'MEMBERS_MULTIPLAYER_HOSTING_TOKEN',
+      // Multiplayer, Etapa 5.5c (21/12/2026): o aviso imediato ao serviço (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer). Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
       // Proposta Família, item 10 (06/12/2026): leitura das criações no bucket privado, com a
       // mesma credencial do `community`. Criadas só no staging, sem deploy; produção recebe na
       // promoção do item 10 (aí passam para `common`).

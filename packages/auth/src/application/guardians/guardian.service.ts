@@ -25,6 +25,14 @@ export class GuardianService {
   constructor(
     private readonly families: FamilyRepository,
     private readonly clock: () => Date,
+    /**
+     * Multiplayer (5.5c): a guarda deste responsável sobre a criança acabou; as salas reconferem
+     * a criança e os lugares em que ela entrou pelo aparelho dele (não espera nem falha).
+     */
+    private readonly multiplayerNotice?: (input: {
+      guardianUserId: string
+      profileId: string
+    }) => void,
   ) {}
 
   async resolveParentSession(userId: string, sessionId: string) {
@@ -110,6 +118,10 @@ export class GuardianService {
     })
     switch (result.outcome) {
       case 'revoked':
+        this.multiplayerNotice?.({
+          guardianUserId: command.guardianUserId,
+          profileId: command.profileId,
+        })
         return { authorizationVersion: result.authorizationVersion }
       case 'not_found':
         throw new ProfileNotFoundError()

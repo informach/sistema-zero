@@ -18,6 +18,8 @@ export class RightsWatch {
   #recheck: number | null
   #lastAttempt: number | null = null
   #inFlight = false
+  /** Um aviso pediu reconferência enquanto outra estava em andamento: repete logo depois dela. */
+  #demanded = false
 
   constructor(
     accessEnd: Date | null,
@@ -52,11 +54,32 @@ export class RightsWatch {
     this.#lastAttempt = wall
   }
 
+  /**
+   * Aviso imediato (5.5c): algo pode ter tirado o direito agora. A próxima volta da limpeza
+   * reconfere, sem esperar o prazo nem o intervalo mínimo; com uma pergunta em andamento, repete
+   * logo depois dela (a resposta em voo pode ser de antes da mudança).
+   */
+  demand(): void {
+    // Sem prazo nem reconferência (prévia da equipe): nada a reconferir, nem com aviso.
+    if (this.#end === null && this.#recheck === null && !this.#inFlight) return
+    if (this.#inFlight) {
+      this.#demanded = true
+      return
+    }
+    this.#recheck = Number.NEGATIVE_INFINITY
+    this.#lastAttempt = null
+  }
+
   /** Resposta confirmada (fim e reconferência novos), ou `null` (indisponível: tenta de novo). */
   settle(result: { accessEnd: Date | null; recheckAt: Date | null } | null): void {
     this.#inFlight = false
-    if (!result) return
-    this.#end = result.accessEnd === null ? null : result.accessEnd.getTime()
-    this.#recheck = result.recheckAt === null ? null : result.recheckAt.getTime()
+    if (result) {
+      this.#end = result.accessEnd === null ? null : result.accessEnd.getTime()
+      this.#recheck = result.recheckAt === null ? null : result.recheckAt.getTime()
+    }
+    if (this.#demanded) {
+      this.#demanded = false
+      this.demand()
+    }
   }
 }

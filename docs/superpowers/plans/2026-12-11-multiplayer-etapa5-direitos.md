@@ -230,9 +230,12 @@ Nada no Core é importado pelo índice `@sistemazero/core/multiplayer` no editor
   autor sem sessão (`core/multiplayer/subject-standing`, rota nova no Auth), para sair da conta não
   fechar a sala dos outros; cada LUGAR confere a sessão de quem o ocupa (campo `session` no
   `hosting-decision`, com a conta dona dela). O adulto participante passa a reconferir a cada 1 h.
-- **5.5c (aprovada):** aviso imediato `profile-revocation` de quem grava a mudança (Members: chaves
-  dos pais, fim do direito; Auth: suspensão, arquivamento, guarda) ao Multiplayer, que reconfere a
-  pessoa em todas as salas; token próprio no Railway.
+- **5.5c (aprovada, feita em 21/12):** aviso imediato `profile-revocation` de quem grava a mudança
+  (Members: chaves dos pais, matrícula revogada ou vencida; Auth: suspensão ou bloqueio, perfil
+  arquivado, guarda retirada) ao Multiplayer, que manda reconferir na hora as salas e os lugares
+  dessas pessoas. Variáveis: `MP_REVOCATION_TOKEN` no multiplayer e `MULTIPLAYER_REVOCATION_URL` +
+  `MULTIPLAYER_REVOCATION_TOKEN` no members e no auth. Ainda sem aviso (cobertos pela reconferência
+  periódica): sair da conta, exclusão de conta e o fim de assinatura do comércio da Família.
 - **A trava sai:** a `TEAM_ROLES` deixa as rotas `/multiplayer/*` do gateway, e a `HostingPolicy`
   vira a única regra.
 - **Antes de a trava sair (achado da revisão da 5.3c parte 2):** a sala sem anfitrião grava esse

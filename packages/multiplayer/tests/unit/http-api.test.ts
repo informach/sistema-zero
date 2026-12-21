@@ -735,3 +735,89 @@ describe('HTTP da expulsão (5.3c)', () => {
     expect(removed).toEqual([[ROOM, PERSON]])
   })
 })
+
+describe('aviso imediato do Members e do Auth (5.5c)', () => {
+  const REVOCATION = 'r'.repeat(40)
+  const notice = { accountId: USER, profileIds: [], reason: 'account_status' }
+  const send = (
+    handle: (request: Request) => Promise<Response>,
+    headers: Record<string, string>,
+    body: unknown,
+    path = '/internal/v1/revocations',
+  ) =>
+    handle(
+      new Request(`http://mp.test${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      }),
+    )
+
+  test('só com o token próprio do aviso, corpo estrito; o token entre os nós não serve', async () => {
+    const seen: unknown[] = []
+    const handle = api(
+      {},
+      {
+        revocations: {
+          token: REVOCATION,
+          service: {
+            async notify(input) {
+              seen.push(input)
+              return { rooms: 2 }
+            },
+          },
+        },
+      },
+    )
+    const ok = await send(handle, { 'x-multiplayer-revocation-token': REVOCATION }, notice)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toEqual({ rooms: 2 })
+    expect(seen).toEqual([notice])
+    expect((await send(handle, {}, notice)).status).toBe(401)
+    expect((await send(handle, { 'x-internal-token': TOKEN }, notice)).status).toBe(401)
+    expect(
+      (await send(handle, { 'x-multiplayer-revocation-token': 'outro'.repeat(8) }, notice)).status,
+    ).toBe(401)
+    for (const body of [
+      { ...notice, extra: true },
+      { accountId: null, profileIds: [], reason: 'account_status' },
+      { ...notice, reason: 'qualquer' },
+    ])
+      expect(
+        (await send(handle, { 'x-multiplayer-revocation-token': REVOCATION }, body)).status,
+      ).toBe(422)
+    expect(seen).toHaveLength(1)
+  })
+
+  test('sem o token configurado, a rota do aviso não existe', async () => {
+    const handle = api({}, {})
+    expect(
+      (await send(handle, { 'x-multiplayer-revocation-token': REVOCATION }, notice)).status,
+    ).toBe(404)
+  })
+
+  test('entre os nós, a sala dona recebe o aviso pela rota interna', async () => {
+    const seen: unknown[] = []
+    const room = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'
+    const handle = api(
+      {},
+      {
+        internal: {
+          recover: async () => ({}),
+          shutdown: async () => {},
+          drain: async () => ({}),
+          status: async () => ({}),
+          async recheck(roomId, input) {
+            seen.push([roomId, input])
+          },
+        },
+      },
+    )
+    const path = `/internal/v1/rooms/${room}/recheck`
+    expect((await send(handle, { 'x-internal-token': TOKEN }, notice, path)).status).toBe(200)
+    expect(seen).toEqual([[room, notice]])
+    expect((await send(handle, { 'x-internal-token': TOKEN }, { reason: 'x' }, path)).status).toBe(
+      422,
+    )
+  })
+})

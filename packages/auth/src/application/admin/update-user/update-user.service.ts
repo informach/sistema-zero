@@ -27,6 +27,8 @@ export class UpdateUserService {
     private readonly users: UserRepository,
     private readonly refreshTokens: RefreshTokenRepository,
     private readonly logger: Logger,
+    /** Multiplayer (5.5c): conta suspensa ou bloqueada sai das salas na hora (não espera nem falha). */
+    private readonly multiplayerNotice?: (accountId: string) => void,
   ) {}
 
   async execute(command: UpdateUserCommand): Promise<AdminUserView> {
@@ -65,6 +67,7 @@ export class UpdateUserService {
     // a janela ao TTL do access token e força nova sessão.
     const roleChanged = user.role !== previousRole
     const becameInactive = user.status !== previousStatus && INACTIVE_STATUSES.has(user.status)
+    if (becameInactive) this.multiplayerNotice?.(user.id)
     if (roleChanged || becameInactive) {
       await this.refreshTokens.revokeAllForUser(user.id)
       this.logger.info('admin.user.sessions_revoked', {
