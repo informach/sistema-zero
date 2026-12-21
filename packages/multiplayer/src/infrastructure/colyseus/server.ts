@@ -197,6 +197,7 @@ export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] =
   ['/v1/rooms/:roomId/admissions', 'GET'],
   ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
   ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
+  ['/v1/rooms/:roomId/reports', 'POST'],
   ['/v1/invitations/resolve', 'POST'],
   ['/v1/invitations/request', 'POST'],
   ['/v1/admissions/:requestId', 'GET'],

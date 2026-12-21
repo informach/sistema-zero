@@ -108,6 +108,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const SEAT_PROOF_MS = 15 * 60_000
 /** Lugar sem pedido (equipe, quem entrou sem convite): confere só o bloqueio, de minuto em minuto. */
 const EXEMPT_SEAT_RECHECK_MS = 60_000
+/** Sem anfitrião e sem ninguém elegível para a vez, a sala fecha neste prazo (5.3c). */
+const HOSTLESS_CLOSE_MS = 60_000
 
 const identityOf = (seat: { profileId: string; seatEpoch: number }) =>
   `${seat.profileId}:${seat.seatEpoch}`
@@ -172,6 +174,8 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #sweeping = false
     #output = new RoomOutputBudget(now())
     #ticking = false
+    /** A rodada está começando: nenhum tick confirma nem avança antes do checkpoint dela. */
+    #roundStarting = false
     #ending = false
     #emptySince: number | null = null
     #lobbySince: number | null = null
@@ -180,6 +184,13 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     #rights = new RightsWatch(null, null)
     /** Os direitos de cada lugar de quem entrou por pedido aprovado (5.3c). */
     readonly #seatRights = new Map<string, RightsWatch>()
+    /** Desde quando a sala está sem anfitrião e sem ninguém para a vez (`null`: tem anfitrião). */
+    #hostlessSince: number | null = null
+    #handingOver = false
+    /** Quem hospedava e saiu de vez, esperando a vez passar (a varredura tenta de novo). */
+    #hostGone: string | null = null
+    /** O anfitrião já entrou nesta sala (antes disso, não ter anfitrião conectado não é saída). */
+    #hostSeen = false
     #timers: ReturnType<typeof setInterval>[] = []
     /** Tick com efeito que não pode sumir, esperando o diário durável para ser entregue. */
     #unconfirmed: TickReport | null = null
@@ -207,7 +218,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       this.#emptySince = now()
       this.#lastCheckpointSeq = runtime.authority.seq
       // Retomada (6.5): os lugares guardados esperam a volta pela borda; a varredura confere.
-      if (runtime.recovered) this.#waiting = true
+      // Na sala retomada o anfitrião já existia: se não voltar, a vez passa adiante.
+      if (runtime.recovered) {
+        this.#waiting = true
+        this.#hostSeen = true
+      }
       this.#stopLost = runtime.onKernelLost((code) => void this.#fail(code))
       this.onMessage('*', (client, type, payload) => this.#message(client, type, payload))
       this.#timers.push(
@@ -253,6 +268,15 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const runtime = this.#runtime
       if (!runtime || this.#ending) throw new RoomRefusal('STALE_GENERATION')
       const profileId = options?.profileId
+      // Sem anfitrião, a sala não recebe gente nova: só volta quem já tem lugar no jogo (quem
+      // hospedava ou quem caiu e volta no prazo; ao voltar, pode receber a vez).
+      if (
+        this.#hostlessSince !== null &&
+        (typeof profileId !== 'string' ||
+          (profileId.toLowerCase() !== runtime.opened.hostProfileId &&
+            !this.#holdsSlot(profileId.toLowerCase())))
+      )
+        throw new RoomRefusal('STALE_GENERATION')
       if (typeof profileId !== 'string' || !UUID.test(profileId))
         throw new RoomRefusal('TICKET_INVALID')
       const claims = deps.admission.verify(context.headers)
@@ -314,10 +338,11 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         this.#refuse(client, refusalOf(error))
       }
       // Quem entrou por pedido aprovado é reconferido: na entrada e de tempos em tempos. Reconexão
-      // conserva a vigia que já existe; anfitrião e equipe saem dela na primeira resposta.
+      // conserva a vigia existente. A equipe continua sujeita à verificação de bloqueio.
+      // O autor fica de fora: os direitos dele são os da sala. Quem herdou a vez segue conferido.
       if (
         deps.rights?.recheckSeat &&
-        seat.profileId !== runtime.opened.hostProfileId &&
+        seat.profileId !== runtime.opened.authorProfileId &&
         !this.#seatRights.has(seat.profileId)
       ) {
         const wall = wallClock()
@@ -325,6 +350,12 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           seat.profileId,
           new RightsWatch(new Date(wall + SEAT_PROOF_MS), new Date(wall)),
         )
+      }
+      // Quem hospedava voltou no prazo: a sala tem anfitrião de novo.
+      if (seat.profileId === runtime.opened.hostProfileId) {
+        this.#hostlessSince = null
+        this.#hostGone = null
+        this.#hostSeen = true
       }
       this.#emptySince = null
       this.#broadcastInfo()
@@ -348,6 +379,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         }
         this.#broadcastInfo()
         await this.#persist({ kind: 'left', profileId, connection: binding.seat.connection })
+        if (profileId === runtime.opened.hostProfileId) {
+          this.#hostGone = profileId
+          await this.#handOver()
+        }
         return
       }
       // Queda: o lugar e a época ficam guardados pelo prazo de reconexão (a volta passa de novo
@@ -432,6 +467,17 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           changed = true
         }
         if (changed) this.#broadcastInfo()
+        // Quem hospedava caiu e não voltou no prazo: a vez passa adiante.
+        const host = runtime.opened.hostProfileId
+        if (
+          this.#hostSeen &&
+          this.#hostGone === null &&
+          !this.#bindings.has(host) &&
+          !rows.some((row) => row.profileId === host)
+        ) {
+          this.#hostGone = host
+          void this.#handOver()
+        }
       } catch (error) {
         log('room.sweep_failed', {
           roomId: this.roomId,
@@ -529,6 +575,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
     }
 
     async #hostControl(type: string) {
+      if (this.#roundStarting) throw new RoomRefusal('ADMISSION_PENDING')
       const runtime = this.#runtime!
       const authority = runtime.authority
       if (type === ROOM_CLIENT_MESSAGES.start) {
@@ -536,20 +583,26 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
         // Prontidão: todos os que estão na sala disseram que estão prontos.
         if (roster.some((slot) => !this.#ready.has(slot)))
           throw new RoomRefusal('ADMISSION_PENDING')
-        // O banco grava "partida rodando" ANTES: sem a gravação, nenhuma partida começa pela metade.
-        try {
-          await deps.store.markRunning(runtime.opened.roomId, runtime.opened.generation)
-        } catch (error) {
-          if (error instanceof RoomRefusal) throw error
-          throw new RoomRefusal('SERVICE_UNAVAILABLE')
-        }
-        const report = await authority.start()
-        this.#lobbySince = null
         // A rodada nova só aparece depois do checkpoint dela (o ponto de partida da retomada);
-        // até lá nenhum tick avança.
-        this.#unconfirmed = report
-        await this.#phaseCheckpoint()
-        await this.#confirm()
+        // até lá nenhum tick avança. Sem a trava, o tick do intervalo confirmava e entregava o
+        // primeiro retrato enquanto a captura do kernel ainda corria (antes do checkpoint).
+        this.#roundStarting = true
+        try {
+          // O banco grava "partida rodando" ANTES: sem a gravação, nenhuma partida começa pela metade.
+          try {
+            await deps.store.markRunning(runtime.opened.roomId, runtime.opened.generation)
+          } catch (error) {
+            if (error instanceof RoomRefusal) throw error
+            throw new RoomRefusal('SERVICE_UNAVAILABLE')
+          }
+          const report = await authority.start()
+          this.#lobbySince = null
+          this.#unconfirmed = report
+          await this.#phaseCheckpoint()
+          await this.#confirm()
+        } finally {
+          this.#roundStarting = false
+        }
       } else if (type === ROOM_CLIENT_MESSAGES.pause) {
         authority.pause()
         void this.#phaseCheckpoint()
@@ -668,7 +721,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 
     async #tick() {
       const runtime = this.#runtime
-      if (!runtime || this.#ending || this.#ticking) return
+      if (!runtime || this.#ending || this.#ticking || this.#roundStarting) return
       // Posse vencida (banco pendurado ou recusando): nenhuma confirmação a mais.
       if (!this.#lease.fresh(now()))
         return this.#end('lease-expired', ROOM_CLOSE_CODES.fenced, false)
@@ -798,6 +851,10 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       const verdict = this.#rights.next(wall)
       if (verdict === 'expired') return this.#accessEnded()
       if (verdict === 'recheck') void this.#recheckRights(wall)
+      if (this.#hostlessSince !== null && now() - this.#hostlessSince >= HOSTLESS_CLOSE_MS)
+        return this.#end('host-left', ROOM_CLOSE_CODES.ended, true)
+      // A vez ainda não passou (erro do banco, ninguém conectado ou alguém voltando): tenta de novo.
+      if (this.#hostGone !== null) void this.#handOver()
       for (const [profileId, watch] of this.#seatRights) {
         const seatVerdict = watch.next(wall)
         if (seatVerdict === 'expired') {
@@ -903,6 +960,71 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
           ? { accessEnd: result.accessEnd, recheckAt: result.recheckAt }
           : null,
       )
+    }
+
+    /** Alguém desta pessoa ocupa um lugar no jogo (conectado agora ou guardado para a volta). */
+    #holdsSlot(profileId: string): boolean {
+      const runtime = this.#runtime
+      if (!runtime) return false
+      return PLAYER_SLOTS.some((slot) =>
+        runtime.authority.occupant(slot)?.startsWith(`${profileId}:`),
+      )
+    }
+
+    /** Quem tem conexão viva na sala agora. */
+    #present(): string[] {
+      return [...this.#bindings.entries()]
+        .filter(([, binding]) => this.#bySession.has(binding.client.sessionId))
+        .map(([profileId]) => profileId)
+    }
+
+    /**
+     * Quem hospeda saiu de vez (5.3c): a vez passa a quem está conectado há mais tempo, entre quem
+     * a sala tem conectado agora; a sala aberta passa a reconhecer o novo anfitrião. Sem ninguém
+     * elegível, a sala fica sem anfitrião, não recebe gente nova e fecha no prazo. Erro do banco ou
+     * sala mudada não contam o prazo: a limpeza tenta de novo a cada segundo.
+     */
+    async #handOver() {
+      const runtime = this.#runtime
+      const departing = this.#hostGone
+      if (!runtime || !departing || this.#ending || this.#handingOver) return
+      this.#handingOver = true
+      let changed = false
+      try {
+        const result = await this.#write(() =>
+          deps.store.transferHost(
+            runtime.opened.roomId,
+            runtime.opened.generation,
+            departing,
+            this.#present(),
+          ),
+        )
+        // O banco é a verdade: a vez passou, mesmo que quem hospedava tenha voltado agora.
+        if (result.kind === 'transferred') {
+          runtime.opened.hostProfileId = result.profileId
+          this.#hostlessSince = null
+          // Quem recebeu a vez saiu enquanto a troca rodava: a vez segue adiante.
+          this.#hostGone = this.#present().includes(result.profileId) ? null : result.profileId
+          changed = true
+          log('room.host_transferred', { roomId: this.roomId })
+        } else if (
+          result.kind === 'none' &&
+          this.#hostGone === departing &&
+          this.#hostlessSince === null
+        ) {
+          this.#hostlessSince = now()
+          changed = true
+          log('room.hostless', { roomId: this.roomId })
+        }
+      } catch (error) {
+        log('room.host_transfer_failed', {
+          roomId: this.roomId,
+          name: error instanceof Error ? error.name : 'unknown',
+        })
+      } finally {
+        this.#handingOver = false
+        if (changed) this.#broadcastInfo()
+      }
     }
 
     /** O direito de hospedar acabou (prazo sem renovação ou revogação): a sala termina. */

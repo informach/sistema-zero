@@ -77,3 +77,8 @@ export function newInvitationCode(): string {
   for (const byte of bytes) binary += String.fromCharCode(byte)
   return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
 }
+
+/** Somente motivos predefinidos. A denúncia de sala não recebe texto livre. */
+export const RoomReportSchema = z.strictObject({
+  reason: z.enum(['unsafe-content', 'unexpected-player', 'other']),
+})
