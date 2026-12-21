@@ -1,0 +1,2452 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-visionario-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-visionario-intermediario",
+    "title": "Computação • Visionário • Intermediário",
+    "description": "Cidade em Movimento para 15 a 17 anos. Teste um serviço de bicicletas, compare custos, analise dados de mobilidade e modere uma comunidade simulada.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-reserva",
+      "contentVersion": 1,
+      "content": {
+        "title": "Do pedido ao serviço",
+        "description": "Selecionar requisitos, ordenar verificações e comparar duas versões do serviço de reservas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Selecionar requisitos, ordenar verificações e comparar duas versões do serviço de reservas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Traduz um pedido em duas entradas verificáveis.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Programa e testa o serviço com passe vencido, estação vazia e retirada válida.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Compara rastros de execução e localiza a mudança necessária.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A estação empresta bicicletas a quem tem passe válido, se houver bicicleta livre. Escolha os dois dados necessários.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que relacione cada regra da reserva a um requisito e teste a última vaga.",
+          "Qual mudança impede duas reservas da mesma bicicleta?"
+        ],
+        "professionalGuidance": [
+          "Selecionar requisitos, ordenar verificações e comparar duas versões do serviço de reservas.",
+          "Peça que relacione cada regra da reserva a um requisito e teste a última vaga.",
+          "Qual mudança impede duas reservas da mesma bicicleta?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O pedido da estação",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O pedido da estação A estação empresta bicicletas a quem tem passe válido, se houver bicicleta livre. Escolha os dois dados necessários.",
+                    "hints": ["Para decidir, pense no que pode impedir a retirada."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-2",
+                          "label": "Passe e estoque"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Passe e cor"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Cor e estoque"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-2",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Para decidir, pense no que pode impedir a retirada.",
+                        "plano-1-2": "Para decidir, pense no que pode impedir a retirada."
+                      },
+                      "explanation": "O modelo precisa saber se o passe vale e se há bicicleta disponível."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Programa da reserva",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Programa da reserva Monte a rotina. A estação só consulta o estoque depois de validar o passe. Uma falha deve interromper o empréstimo.",
+                    "hints": [
+                      "Um passe válido ainda pode encontrar a estação vazia. Quando é seguro baixar uma unidade?"
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Conferir estoque"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Baixar uma unidade"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Validar passe"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-0", "bloco-1"],
+                      "explanation": "Os três testes passaram. A baixa só acontece com passe válido e bicicleta livre."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A última bicicleta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A última bicicleta Há uma bicicleta e dois pedidos válidos. Abra as duas versões e escolha a que impede uma confirmação em duplicidade.",
+                    "hints": [
+                      "Veja quantas pessoas receberam uma confirmação e quando a vaga foi baixada."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "B, atualizar em cada reserva"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "A, atualizar no fim do lote"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "B, atualizar no fim do lote"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Veja quantas pessoas receberam uma confirmação e quando a vaga foi baixada.",
+                        "plano-1-1": "Veja quantas pessoas receberam uma confirmação e quando a vaga foi baixada."
+                      },
+                      "explanation": "A segunda consulta já encontra zero. Cada reserva atualiza o estoque antes da próxima."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Peça que relacione cada regra da reserva a um requisito e teste a última vaga.",
+              "objective": "Selecionar requisitos, ordenar verificações e comparar duas versões do serviço de reservas.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-buscas",
+      "contentVersion": 1,
+      "content": {
+        "title": "Buscar sem desperdiçar",
+        "description": "Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Executa as duas buscas na mesma entrada e confere seus resultados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa uma ausência e contabiliza a preparação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justifica a escolha por correção, custo, memória, energia estimada e manutenção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Busque o 34 pelos dois métodos. Avance cada um até encontrar o código. Qual precisou de menos comparações?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare o custo total em listas iguais. Peça uma recomendação que considere também atualização, memória e acertos.",
+          "Em que caso a busca mais simples vale a pena, mesmo comparando mais códigos?"
+        ],
+        "professionalGuidance": [
+          "Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.",
+          "Compare o custo total em listas iguais. Peça uma recomendação que considere também atualização, memória e acertos.",
+          "Em que caso a busca mais simples vale a pena, mesmo comparando mais códigos?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma lista em ordem",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma lista em ordem Busque o 34 pelos dois métodos. Avance cada um até encontrar o código. Qual precisou de menos comparações?",
+                    "hints": [
+                      "Na busca por metades, descarte o lado que não pode conter o código."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Direta"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Metades"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Empate"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "Na busca por metades, descarte o lado que não pode conter o código.",
+                        "plano-2": "Na busca por metades, descarte o lado que não pode conter o código."
+                      },
+                      "explanation": "A direta leu seis códigos. A busca por metades chegou ao mesmo registro em duas comparações."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quanto custa preparar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quanto custa preparar? As duas buscas indicaram que o 35 não existe. Como comparar o custo da primeira consulta, se a lista chegou fora de ordem?",
+                    "hints": [
+                      "A cópia ordenada exige quinze comparações antes da primeira busca. A direta lê a lista original."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-0",
+                          "label": "Somar 15 e escolher direta"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Somar 15 e escolher metades"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ignorar a preparação e escolher metades"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "A cópia ordenada exige quinze comparações antes da primeira busca. A direta lê a lista original.",
+                        "plano-1-1": "A cópia ordenada exige quinze comparações antes da primeira busca. A direta lê a lista original."
+                      },
+                      "explanation": "As duas informaram ausência. Com uma consulta, sete comparações custam menos do que quinze mais três."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quando a escolha muda?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quando a escolha muda? Encontre a primeira consulta ao 35 em que o total de comparações por metades fica menor. A lista permanece igual. Que custo a cópia traz?",
+                    "hints": [
+                      "A direta soma sete por consulta. A outra soma três, depois de gastar quinze na preparação."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-4-1",
+                          "label": "Quatro, reservar espaço e revisar"
+                        },
+                        {
+                          "id": "plano-3-1",
+                          "label": "Três, reservar espaço e revisar"
+                        },
+                        {
+                          "id": "plano-4-0",
+                          "label": "Quatro, sem revisão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-4-1",
+                      "feedbackByChoiceId": {
+                        "plano-3-1": "A direta soma sete por consulta. A outra soma três, depois de gastar quinze na preparação.",
+                        "plano-4-0": "A direta soma sete por consulta. A outra soma três, depois de gastar quinze na preparação."
+                      },
+                      "explanation": "Na quarta consulta são 27 contra 28. A cópia ainda consome mais energia no modelo e precisa ser atualizada se a lista mudar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compare o custo total em listas iguais. Peça uma recomendação que considere também atualização, memória e acertos.",
+              "objective": "Medir o custo de duas buscas, incluindo preparação, espaço adicional e consumo simulado de energia.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-rede",
+      "contentVersion": 1,
+      "content": {
+        "title": "Serviço em dia de pico",
+        "description": "Reconstituir um acesso pela rede, localizar gargalos e testar a redundância de um serviço.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconstituir um acesso pela rede, localizar gargalos e testar a redundância de um serviço.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue equipamentos, resolução de nomes e protocolo de acesso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Mede a vazão antes e depois de alterar uma dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Recupera o serviço e interpreta o limite da amostra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O celular ainda está desconectado. Ordene o acesso ao mapa pelo nome, sem endereço salvo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que isole uma dependência por vez e explique por que dobrar servidores pode não resolver uma falha.",
+          "Em qual situação um segundo servidor não resolve a indisponibilidade?"
+        ],
+        "professionalGuidance": [
+          "Reconstituir um acesso pela rede, localizar gargalos e testar a redundância de um serviço.",
+          "Peça que isole uma dependência por vez e explique por que dobrar servidores pode não resolver uma falha.",
+          "Em qual situação um segundo servidor não resolve a indisponibilidade?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Conexão com o mapa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conexão com o mapa O celular ainda está desconectado. Ordene o acesso ao mapa pelo nome, sem endereço salvo.",
+                    "hints": [
+                      "Primeiro entre na rede. Depois descubra o endereço do serviço e peça o mapa por uma conexão protegida."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Pedir mapa via HTTPS"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Conectar ao roteador"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Consultar DNS"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "O roteador encaminha o tráfego. O DNS resolve o nome e o HTTPS protege a consulta ao serviço."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A hora de saída",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A hora de saída O mapa recebe 90 pedidos por segundo. Reforce só o trecho que impede o atendimento de todos.",
+                    "hints": ["A parte mais lenta do caminho limita o conjunto."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Duplicar o roteador"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Ligar outro servidor"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Adicionar um ponto Wi-Fi"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "A parte mais lenta do caminho limita o conjunto.",
+                        "plano-2": "A parte mais lenta do caminho limita o conjunto."
+                      },
+                      "explanation": "Dois servidores de 50 suportam o pico. O roteador já comportava os 90 pedidos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma falha em quatro testes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma falha em quatro testes O DNS falhou no terceiro teste. Escolha um recurso de reserva para manter os quatro acessos disponíveis.",
+                    "hints": [
+                      "Os aparelhos precisam consultar um nome novo a cada teste. Veja qual serviço ficou fora do ar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Roteador"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Servidor do mapa"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Serviço DNS"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2",
+                      "feedbackByChoiceId": {
+                        "plano-0": "Os aparelhos precisam consultar um nome novo a cada teste. Veja qual serviço ficou fora do ar.",
+                        "plano-1": "Os aparelhos precisam consultar um nome novo a cada teste. Veja qual serviço ficou fora do ar."
+                      },
+                      "explanation": "A reserva de DNS respondeu na falha. Quatro testes bem-sucedidos não garantem disponibilidade futura."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Peça que isole uma dependência por vez e explique por que dobrar servidores pode não resolver uma falha.",
+              "objective": "Reconstituir um acesso pela rede, localizar gargalos e testar a redundância de um serviço.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-modelo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Como a sugestão foi feita?",
+        "description": "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Identifica os dados que sustentam a previsão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Modifica o conjunto de treino e acompanha a decisão.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue padrões úteis, lacunas e decisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O modelo usa o piso para sugerir uma bicicleta. Marque os três exemplos de terra e preveja qual tipo ganha a votação.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
+          "Quando vale usar a sugestão automática e quando pedir revisão humana?"
+        ],
+        "professionalGuidance": [
+          "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
+          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
+          "Quando vale usar a sugestão automática e quando pedir revisão humana?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O que conta como exemplo?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que conta como exemplo? O modelo usa o piso para sugerir uma bicicleta. Marque os três exemplos de terra e preveja qual tipo ganha a votação.",
+                    "hints": [
+                      "O modelo usa só o piso. Conte os votos entre bicicletas urbanas e de trilha para terra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1-3-1",
+                          "label": "Exemplos 1, 2 e 4, trilha"
+                        },
+                        {
+                          "id": "plano-0-1-3-0",
+                          "label": "Exemplos 1, 2 e 4, urbana"
+                        },
+                        {
+                          "id": "plano-0-1-2-0",
+                          "label": "Exemplos 1, 2 e 3, urbana"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1-3-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-1-3-0": "O modelo usa só o piso. Conte os votos entre bicicletas urbanas e de trilha para terra.",
+                        "plano-0-1-2-0": "O modelo usa só o piso. Conte os votos entre bicicletas urbanas e de trilha para terra."
+                      },
+                      "explanation": "Dois dos três exemplos de terra são de trilha. O modelo usa essa frequência."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Novos registros",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Novos registros Acrescente exemplos urbanos em terra até inverter a maioria. Use o menor número possível. Em empate, o modelo pede revisão.",
+                    "hints": [
+                      "Comece com uma urbana e duas de trilha. Empatar ainda não inverte a previsão."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1",
+                          "label": "Um exemplo"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Dois exemplos"
+                        },
+                        {
+                          "id": "plano-3",
+                          "label": "Três exemplos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2",
+                      "feedbackByChoiceId": {
+                        "plano-1": "Comece com uma urbana e duas de trilha. Empatar ainda não inverte a previsão.",
+                        "plano-3": "Comece com uma urbana e duas de trilha. Empatar ainda não inverte a previsão."
+                      },
+                      "explanation": "Dois novos exemplos levam a três urbanas contra duas de trilha. A sugestão mudou sem trocar a regra."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma pista que faltou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma pista que faltou O modelo sugere uma bicicleta urbana para a rua asfaltada. Abra a vistoria e decida se é seguro seguir por ali.",
+                    "hints": [
+                      "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Rever a rota, obras ausentes do treino"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Seguir a IA, amostra suficiente"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Rever a rota, amostra suficiente"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-0": "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe.",
+                        "plano-0-0": "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe."
+                      },
+                      "explanation": "A IA pode sugerir bicicletas, mas uma interdição exige bloquear o trajeto e rever a rota."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
+              "objective": "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-mobilidade",
+      "contentVersion": 1,
+      "content": {
+        "title": "Dados da mobilidade",
+        "description": "Selecionar uma fonte pública, remover uma duplicata e comunicar uma conclusão limitada aos horários observados.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Selecionar uma fonte pública, remover uma duplicata e comunicar uma conclusão limitada aos horários observados.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Seleciona a fonte pública e a medida adequada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Limpa o recorte e calcula o total sem dupla contagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Produz uma visualização com fonte, tratamento, unidade e limite.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Você quer medir passagens por hora na ponte Fremont. Importe o recorte da fonte adequada e selecione a coluna dos dois sentidos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O arquivo contém contagens públicas de passagens sobre a ponte Fremont, em Seattle. Uma duplicata foi incluída apenas no exercício.",
+          "Que informação o gráfico não revela sobre as pessoas que passaram pela ponte?"
+        ],
+        "professionalGuidance": [
+          "Selecionar uma fonte pública, remover uma duplicata e comunicar uma conclusão limitada aos horários observados.",
+          "O arquivo contém contagens públicas de passagens sobre a ponte Fremont, em Seattle. Uma duplicata foi incluída apenas no exercício.",
+          "Que informação o gráfico não revela sobre as pessoas que passaram pela ponte?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Escolha da fonte",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Escolha da fonte Você quer medir passagens por hora na ponte Fremont. Importe o recorte da fonte adequada e selecione a coluna dos dois sentidos.",
+                    "hints": [
+                      "Na tabela, o total da ponte é a soma dos dois sentidos. Evite somar o mesmo fluxo duas vezes."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-2",
+                          "label": "Contador e total"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Contador e norte"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Contador e sul"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-2",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Na tabela, o total da ponte é a soma dos dois sentidos. Evite somar o mesmo fluxo duas vezes.",
+                        "plano-0-1": "Na tabela, o total da ponte é a soma dos dois sentidos. Evite somar o mesmo fluxo duas vezes."
+                      },
+                      "explanation": "O total horário já inclui os dois sentidos. A fonte fica registrada no relatório."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma hora repetida",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma hora repetida A cópia de treino contém uma linha repetida. Selecione apenas a linha que deve sair e confira a soma.",
+                    "hints": [
+                      "O dia, a hora e a ponte identificam a medição. Dois totais iguais sozinhos não bastariam."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1",
+                          "label": "A leitura das 16 h"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Uma das duas leituras das 17 h"
+                        },
+                        {
+                          "id": "plano-4",
+                          "label": "A leitura das 18 h"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2",
+                      "feedbackByChoiceId": {
+                        "plano-1": "O dia, a hora e a ponte identificam a medição. Dois totais iguais sozinhos não bastariam.",
+                        "plano-4": "O dia, a hora e a ponte identificam a medição. Dois totais iguais sozinhos não bastariam."
+                      },
+                      "explanation": "Restam quatro horas distintas e 1.374 passagens. A duplicata alterava a soma."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um gráfico que se sustenta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um gráfico que se sustenta Selecione a barra de maior fluxo e escolha uma conclusão para o boletim. Depois, personalize e baixe o gráfico.",
+                    "hints": [
+                      "Uma passagem não identifica uma pessoa. O recorte cobre quatro horas de um dia."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-2-1",
+                          "label": "17 h, pico do recorte"
+                        },
+                        {
+                          "id": "plano-2-0",
+                          "label": "17 h, pessoas distintas"
+                        },
+                        {
+                          "id": "plano-2-2",
+                          "label": "17 h, pico permanente"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2-1",
+                      "feedbackByChoiceId": {
+                        "plano-2-0": "Uma passagem não identifica uma pessoa. O recorte cobre quatro horas de um dia.",
+                        "plano-2-2": "Uma passagem não identifica uma pessoa. O recorte cobre quatro horas de um dia."
+                      },
+                      "explanation": "Às 17 horas foram registradas 563 passagens. A conclusão vale para o período analisado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O arquivo contém contagens públicas de passagens sobre a ponte Fremont, em Seattle. Uma duplicata foi incluída apenas no exercício.",
+              "objective": "Selecionar uma fonte pública, remover uma duplicata e comunicar uma conclusão limitada aos horários observados.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-acesso",
+      "contentVersion": 1,
+      "content": {
+        "title": "Um botão que exclui",
+        "description": "Identificar uma barreira de foco e testar o uso de um botão por toque e teclado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Identificar uma barreira de foco e testar o uso de um botão por toque e teclado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reproduz uma barreira de navegação pelo teclado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ajusta área e rótulo e compara a prévia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Verifica se teclado e toque chegam ao mesmo resultado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO15",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Use Avançar foco até voltar a Ajuda. Tente ativar um controle no caminho. O que impediu o envio?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O teste na tela simula a navegação. O botão corrigido também funciona com Tab e Enter ou toque. Compare as tarefas de estudo, trabalho e lazer.",
+          "Que outra barreira você testaria antes de distribuir a interface?"
+        ],
+        "professionalGuidance": [
+          "Identificar uma barreira de foco e testar o uso de um botão por toque e teclado.",
+          "O teste na tela simula a navegação. O botão corrigido também funciona com Tab e Enter ou toque. Compare as tarefas de estudo, trabalho e lazer.",
+          "Que outra barreira você testaria antes de distribuir a interface?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Estudo com teclado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Estudo com teclado Use Avançar foco até voltar a Ajuda. Tente ativar um controle no caminho. O que impediu o envio?",
+                    "hints": [
+                      "O contorno roxo indica onde a ação Ativar será executada. Veja o percurso inteiro."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Texto pouco legível"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "O foco pula Enviar"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Página sem rede"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "O contorno roxo indica onde a ação Ativar será executada. Veja o percurso inteiro.",
+                        "plano-2": "O contorno roxo indica onde a ação Ativar será executada. Veja o percurso inteiro."
+                      },
+                      "explanation": "O foco foi de Ajuda a Ver rota e voltou a Ajuda sem passar por Enviar."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Trabalho em movimento",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Trabalho em movimento Projete um botão de pelo menos 44 pixels de altura que explique como salvar a vistoria. Experimente o resultado na prévia.",
+                    "hints": [
+                      "Considere a área tocável e o que uma pessoa entende antes de tocar."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-2-0",
+                          "label": "48 px, Salvar vistoria"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "32 px, Salvar vistoria"
+                        },
+                        {
+                          "id": "plano-2-1",
+                          "label": "48 px, OK"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-2-0",
+                      "feedbackByChoiceId": {
+                        "plano-1-0": "Considere a área tocável e o que uma pessoa entende antes de tocar.",
+                        "plano-2-1": "Considere a área tocável e o que uma pessoa entende antes de tocar."
+                      },
+                      "explanation": "O botão maior facilita o toque e o texto esclarece o que será salvo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Lazer sem barreiras",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lazer sem barreiras Inclua Reservar na ordem de foco. Faça uma reserva com o teclado simulado e outra pelo botão da prévia.",
+                    "hints": [
+                      "Depois de incluir a reserva, avance o foco duas vezes e ative. Teste também o botão da prévia."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0",
+                          "label": "Pular reserva"
+                        },
+                        {
+                          "id": "plano-1",
+                          "label": "Incluir reserva"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1",
+                      "feedbackByChoiceId": {
+                        "plano-0": "Depois de incluir a reserva, avance o foco duas vezes e ative. Teste também o botão da prévia."
+                      },
+                      "explanation": "A mesma ação funcionou pelo foco e pelo botão da prévia. Nenhuma reserva real foi feita."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O teste na tela simula a navegação. O botão corrigido também funciona com Tab e Enter ou toque. Compare as tarefas de estudo, trabalho e lazer.",
+              "objective": "Identificar uma barreira de foco e testar o uso de um botão por toque e teclado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-convites",
+      "contentVersion": 1,
+      "content": {
+        "title": "Rede do projeto",
+        "description": "Configurar permissões, revisar uma contribuição simulada e encerrar o acesso preservando o histórico.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Configurar permissões, revisar uma contribuição simulada e encerrar o acesso preservando o histórico.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Cria o espaço e aplica o menor privilégio necessário.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Aplica o retorno recebido e as condições legais e éticas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Encerra o acesso temporário sem apagar o registro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO17",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Todos os perfis são simulados. O estudante configura um espaço, recebe uma revisão automática e encerra o acesso temporário.",
+          "Que permissão seria excessiva para quem só precisa sugerir uma mudança?"
+        ],
+        "professionalGuidance": [
+          "Configurar permissões, revisar uma contribuição simulada e encerrar o acesso preservando o histórico.",
+          "Todos os perfis são simulados. O estudante configura um espaço, recebe uma revisão automática e encerra o acesso temporário.",
+          "Que permissão seria excessiva para quem só precisa sugerir uma mudança?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Convite para a revisão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Convite para a revisão Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+                    "hints": ["Ver não permite sugerir. Editar permite mais do que revisar."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Convite e comentário"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Link aberto e comentário"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Convite e edição"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Ver não permite sugerir. Editar permite mais do que revisar.",
+                        "plano-1-0": "Ver não permite sugerir. Editar permite mais do que revisar."
+                      },
+                      "explanation": "Lua pode comentar no espaço restrito, sem alterar o original."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Acordo de uso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Acordo de uso Leia a sugestão de Lua. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+                    "hints": [
+                      "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Crédito e sem telefones"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Crédito e telefones"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Sem crédito e sem telefones"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria.",
+                        "plano-1-1": "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria."
+                      },
+                      "explanation": "A nova versão identifica a autoria e mantém os contatos fora do documento."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Fim da revisão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Fim da revisão A revisão terminou. Feche o acesso de Lua sem bloquear a equipe nem perder o histórico do projeto.",
+                    "hints": [
+                      "A autoria e o histórico continuam necessários mesmo depois do encerramento."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Revogar Lua e preservar histórico"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Revogar Lua e apagar histórico"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Revogar equipe e preservar histórico"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "A autoria e o histórico continuam necessários mesmo depois do encerramento.",
+                        "plano-1-1": "A autoria e o histórico continuam necessários mesmo depois do encerramento."
+                      },
+                      "explanation": "O convite expirou, a equipe mantém a edição e a sugestão continua documentada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Todos os perfis são simulados. O estudante configura um espaço, recebe uma revisão automática e encerra o acesso temporário.",
+              "objective": "Configurar permissões, revisar uma contribuição simulada e encerrar o acesso preservando o histórico.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-boletim",
+      "contentVersion": 1,
+      "content": {
+        "title": "O alcance da divulgação",
+        "description": "Conferir a origem de um aviso e corrigir uma publicação para o mesmo público no mural simulado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir a origem de um aviso e corrigir uma publicação para o mesmo público no mural simulado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Confere autoria, data e alcance da informação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cria e disponibiliza um aviso em espaço virtual restrito.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Retifica a informação e avalia os efeitos da circulação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO20",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Abra os dois comunicados sobre a ciclovia. Escolha a fonte com autoria verificável e a informação que ela realmente confirma.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Use o mural local. Peça que o estudante explique como uma correção chega a quem leu a primeira versão.",
+          "Como você alcançaria alguém que viu apenas uma cópia antiga?"
+        ],
+        "professionalGuidance": [
+          "Conferir a origem de um aviso e corrigir uma publicação para o mesmo público no mural simulado.",
+          "Use o mural local. Peça que o estudante explique como uma correção chega a quem leu a primeira versão.",
+          "Como você alcançaria alguém que viu apenas uma cópia antiga?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Qual aviso vale?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual aviso vale? Abra os dois comunicados sobre a ciclovia. Escolha a fonte com autoria verificável e a informação que ela realmente confirma.",
+                    "hints": [
+                      "Compare a data, o trecho indicado e a autoria. Popularidade não confirma o conteúdo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Estação, obra no Sul"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Repasse, rede fechada"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Estação, rede fechada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-1": "Compare a data, o trecho indicado e a autoria. Popularidade não confirma o conteúdo.",
+                        "plano-1-1": "Compare a data, o trecho indicado e a autoria. Popularidade não confirma o conteúdo."
+                      },
+                      "explanation": "O boletim de hoje confirma uma obra no trecho Sul. Não há confirmação sobre toda a rede."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Aviso no mural",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Aviso no mural Monte um aviso de desvio para quem usa a rota Sul e publique no mural simulado. Restrinja o alcance aos inscritos.",
+                    "hints": [
+                      "O aviso deve trazer uma ação concreta sem expor a lista de inscritos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Praça, Grupo Sul"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Praça, mural aberto"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ponte, Grupo Sul"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "O aviso deve trazer uma ação concreta sem expor a lista de inscritos.",
+                        "plano-1-1": "O aviso deve trazer uma ação concreta sem expor a lista de inscritos."
+                      },
+                      "explanation": "O mural simulado entregou o aviso aos 18 inscritos, com o desvio e a referência."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A rota mudou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A rota mudou O trecho reabriu antes do previsto. Corrija o aviso no mural e alerte as pessoas que receberam a versão anterior.",
+                    "hints": [
+                      "Editar o texto não notifica necessariamente as pessoas que já o leram."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Corrigir e alertar o Grupo Sul"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Manter e alertar o Grupo Sul"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Corrigir sem alerta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Editar o texto não notifica necessariamente as pessoas que já o leram.",
+                        "plano-1-1": "Editar o texto não notifica necessariamente as pessoas que já o leram."
+                      },
+                      "explanation": "A nova versão preserva o histórico e avisa o mesmo grupo da mudança."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Use o mural local. Peça que o estudante explique como uma correção chega a quem leu a primeira versão.",
+              "objective": "Conferir a origem de um aviso e corrigir uma publicação para o mesmo público no mural simulado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-vozes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quem participa da conversa?",
+        "description": "Medir a concentração de mensagens, comparar regras de visibilidade e avaliar um canal de participação.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Medir a concentração de mensagens, comparar regras de visibilidade e avaliar um canal de participação.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue volume, concentração e participação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa o efeito de duas regras sobre a visibilidade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reconhece exclusão e escolhe um indicador de participação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO23",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Marque as publicações da pessoa que mais escreveu. Quantas pessoas diferentes participaram do mural?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O fórum fictício permite comparar regras de moderação com as mesmas mensagens. Explore o que cada métrica deixa de mostrar.",
+          "Um grupo com mais mensagens sempre inclui mais pessoas? Use os dados do fórum."
+        ],
+        "professionalGuidance": [
+          "Medir a concentração de mensagens, comparar regras de visibilidade e avaliar um canal de participação.",
+          "O fórum fictício permite comparar regras de moderação com as mesmas mensagens. Explore o que cada métrica deixa de mostrar.",
+          "Um grupo com mais mensagens sempre inclui mais pessoas? Use os dados do fórum."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Poucas vozes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Poucas vozes Marque as publicações da pessoa que mais escreveu. Quantas pessoas diferentes participaram do mural?",
+                    "hints": ["Conte cada nome uma vez para obter o número de participantes."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1-2-3-1",
+                          "label": "Quatro primeiras mensagens, três autores"
+                        },
+                        {
+                          "id": "plano-0-1-2-3-2",
+                          "label": "Quatro primeiras mensagens, seis autores"
+                        },
+                        {
+                          "id": "plano-1-2-3-4-0",
+                          "label": "Mensagens de 2 a 5, dois autores"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1-2-3-1",
+                      "feedbackByChoiceId": {
+                        "plano-0-1-2-3-2": "Conte cada nome uma vez para obter o número de participantes.",
+                        "plano-1-2-3-4-0": "Conte cada nome uma vez para obter o número de participantes."
+                      },
+                      "explanation": "Seis publicações vieram de três pessoas. Quatro foram da mesma pessoa."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Duas regras, uma fila",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas regras, uma fila Abra as duas regras com as mesmas seis mensagens. Nas quatro primeiras posições, qual mostra mais pessoas diferentes?",
+                    "hints": [
+                      "Abra cada regra e conte os nomes distintos, mantendo a janela de quatro mensagens."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-2",
+                          "label": "Rodízio, três vozes"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Chegada, uma voz"
+                        },
+                        {
+                          "id": "plano-1-3",
+                          "label": "Rodízio, quatro vozes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-2",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Abra cada regra e conte os nomes distintos, mantendo a janela de quatro mensagens.",
+                        "plano-1-3": "Abra cada regra e conte os nomes distintos, mantendo a janela de quatro mensagens."
+                      },
+                      "explanation": "Na ordem de chegada só aparece uma pessoa. O rodízio mostra as três antes de repetir."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O que ficou de fora?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que ficou de fora? O bairro Norte quase não tem conexão. Escolha um canal complementar e uma forma de medir se mais moradores participaram.",
+                    "hints": [
+                      "Uma regra do mural só afeta quem já consegue entrar. Que outro caminho permite participar?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Ponto presencial, participantes do Norte"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Sala online, participantes do Norte"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Ponto presencial, cliques"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "Uma regra do mural só afeta quem já consegue entrar. Que outro caminho permite participar?",
+                        "plano-0-0": "Uma regra do mural só afeta quem já consegue entrar. Que outro caminho permite participar?"
+                      },
+                      "explanation": "Um canal presencial pode incluir outras vozes. A comparação precisa acompanhar a participação do bairro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O fórum fictício permite comparar regras de moderação com as mesmas mensagens. Explore o que cada métrica deixa de mostrar.",
+              "objective": "Medir a concentração de mensagens, comparar regras de visibilidade e avaliar um canal de participação.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-apoio",
+      "contentVersion": 1,
+      "content": {
+        "title": "O debate precisa de ajuda",
+        "description": "Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Formula uma resposta respeitosa com alternativa de participação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Oculta o comentário e abre o canal de denúncia sem expor a mensagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Conclui o relato com evidência mínima e oferece apoio em particular.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO25",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Uma pessoa não pode participar no horário sugerido por uma tradição familiar. Monte uma resposta que acolha a diferença e proponha uma solução.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Todas as falas são simuladas. Nenhuma ofensa é reproduzida e nenhuma denúncia é enviada. Observe a sequência de proteção e apoio.",
+          "Como apoiar quem sofreu a agressão sem divulgar outra vez a mensagem?"
+        ],
+        "professionalGuidance": [
+          "Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.",
+          "Todas as falas são simuladas. Nenhuma ofensa é reproduzida e nenhuma denúncia é enviada. Observe a sequência de proteção e apoio.",
+          "Como apoiar quem sofreu a agressão sem divulgar outra vez a mensagem?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma resposta que acolhe",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma resposta que acolhe Uma pessoa não pode participar no horário sugerido por uma tradição familiar. Monte uma resposta que acolha a diferença e proponha uma solução.",
+                    "hints": [
+                      "Reconheça o conflito de horário sem pedir detalhes pessoais. Abra outra forma de contribuir."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-0",
+                          "label": "Agradecer e aceitar a ideia antes"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Pedir detalhes e aceitar a ideia antes"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Agradecer e exigir presença"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-0",
+                      "feedbackByChoiceId": {
+                        "plano-0-0": "Reconheça o conflito de horário sem pedir detalhes pessoais. Abra outra forma de contribuir.",
+                        "plano-1-1": "Reconheça o conflito de horário sem pedir detalhes pessoais. Abra outra forma de contribuir."
+                      },
+                      "explanation": "A resposta preserva a privacidade e mantém aberta a participação."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Pare a exposição",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pare a exposição Há um comentário ofensivo no fórum. Abra o menu para limitar a exposição e acionar a moderação sem repassar o conteúdo.",
+                    "hints": [
+                      "Use o menu da própria mensagem. A moderação recebe a referência sem precisar de uma cópia pública."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-1-1",
+                          "label": "Ocultar e denunciar à moderação"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Ocultar e enviar ao grupo"
+                        },
+                        {
+                          "id": "plano-0-1",
+                          "label": "Manter e denunciar à moderação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-1-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-0": "Use o menu da própria mensagem. A moderação recebe a referência sem precisar de uma cópia pública.",
+                        "plano-0-1": "Use o menu da própria mensagem. A moderação recebe a referência sem precisar de uma cópia pública."
+                      },
+                      "explanation": "A mensagem foi ocultada para você. A denúncia está pronta para revisão. Confira os dados antes de concluir."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Apoio depois do relato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Apoio depois do relato Conclua o relato à moderação e ofereça apoio à pessoa atingida. Preserve a privacidade de todos.",
+                    "hints": [
+                      "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "plano-0-1",
+                          "label": "Mensagem 42 e apoio privado"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Lista de contatos e apoio privado"
+                        },
+                        {
+                          "id": "plano-0-0",
+                          "label": "Mensagem 42 e marcação pública"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "plano-0-1",
+                      "feedbackByChoiceId": {
+                        "plano-1-1": "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu.",
+                        "plano-0-0": "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu."
+                      },
+                      "explanation": "A moderação simulada recebeu a referência 42. Somente a pessoa atingida recebeu a oferta de apoio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Todas as falas são simuladas. Nenhuma ofensa é reproduzida e nenhuma denúncia é enviada. Observe a sequência de proteção e apoio.",
+              "objective": "Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}
