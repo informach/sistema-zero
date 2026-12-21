@@ -170,6 +170,31 @@ export const estudio = [
   'A imagem da campanha',
 ] as const
 const niveis = {
+  'realizador-basico': [
+    'Reservas sem duplicar',
+    'A lista de presença',
+    'O formulário mínimo',
+    'O aviso corrigido',
+    'Um painel para todos',
+    'O grupo do turno',
+  ],
+  'realizador-intermediario': [
+    'Tempo de busca',
+    'Fila de sincronização',
+    'Previsão sob revisão',
+    'Trabalho em equipe',
+    'Uma entrega possível',
+    'Créditos em dia',
+  ],
+  'realizador-avancado': [
+    'Uma regra que cria regras',
+    'Quando interromper?',
+    'O carrinho da oficina',
+    'Falha na central',
+    'Auditoria de triagem',
+    'A proposta da cooperativa',
+  ],
+
   'visionario-avancado': mostraSustentavel,
   'visionario-intermediario': cidadeEmMovimento,
   'visionario-basico': festivalEmDados,
@@ -204,6 +229,10 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
 }
 
 const variante: Record<Nivel, string> = {
+  'realizador-basico': 'Explorar · Balcão da cooperativa',
+  'realizador-intermediario': 'Explorar · Central de serviços',
+  'realizador-avancado': 'Explorar · Oficina de automação',
+
   'visionario-avancado': 'Explorar a Mostra Sustentável',
   'visionario-intermediario': 'Explorar a Cidade em Movimento',
   'visionario-basico': 'Explorar o Festival em Dados',

@@ -40,6 +40,8 @@ export function resposta(
     interaction.config.choices.some((c) => c.id === answer)
   )
     return { kind: 'choice', choiceId: answer }
+  if (interaction.kind === 'numeric' && typeof answer === 'string' && /^\d{1,3}$/.test(answer))
+    return { kind: 'numeric', answer }
   if (interaction.kind === 'grid_path' && Array.isArray(answer)) {
     const { allowedCommands, maxCommands } = interaction.config
     const commands = answer.map((cmd) => allowedCommands.find((x) => x === cmd))

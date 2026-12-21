@@ -141,8 +141,8 @@ test('as fontes das formações e os sete roteiros de Computação apontam para 
     const texto = readFileSync(arquivo, 'utf8')
     expect(texto).toContain('bncc-computacao-anexo-parecer-cne-ceb-2-2022.txt)')
     for (const [, url] of texto.matchAll(/\]\(([^)\s]+)\)/g)) {
-      if (/^(?:https?:|#)/.test(url)) continue
-      const destino = resolve(arquivo, '..', decodeURIComponent(url.split('#')[0]))
+      if (!url || /^(?:https?:|#)/.test(url)) continue
+      const destino = resolve(arquivo, '..', decodeURIComponent(url.split('#')[0] ?? ''))
       assert(existsSync(destino), arquivo + ' → ' + url)
     }
   }

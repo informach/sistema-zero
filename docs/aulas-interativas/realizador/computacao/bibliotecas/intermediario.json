@@ -1,0 +1,1569 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-realizador-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-intermediario",
+    "title": "Computação • Realizador • Intermediário",
+    "description": "Central de serviços. Compare ferramentas e redes, investigue falhas e justifique suas escolhas com testes.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-custo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Tempo de busca",
+        "description": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Tempo de busca e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+          "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Inclua o custo pago uma única vez antes da primeira busca."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Comparar o custo total"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Fixar os registros e as consultas"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Medir montagem e buscas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s2",
+                        "s0"
+                      ],
+                      "explanation": "Fixar os registros e as consultas → Medir montagem e buscas → Comparar o custo total"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
+                    "hints": [
+                      "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Consultas",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Consultas = 6. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Direta com 6 operações"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Índice com 20 operações"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Índice com 2 operações"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c0",
+                      "feedbackByChoiceId": {
+                        "c1": "Confira as consequências dessa escolha. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia.",
+                        "c2": "Confira as consequências dessa escolha. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                      },
+                      "explanation": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+              "objective": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-rede",
+      "contentVersion": 1,
+      "content": {
+        "title": "Fila de sincronização",
+        "description": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Fila de sincronização e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+          "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Sem identificador, uma nova tentativa pode criar uma cópia."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Enviar o pedido pelo canal seguro"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Marcar como entregue só após confirmação"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Gerar um identificador local"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s2",
+                        "s0",
+                        "s1"
+                      ],
+                      "explanation": "Gerar um identificador local → Enviar o pedido pelo canal seguro → Marcar como entregue só após confirmação"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+                    "hints": [
+                      "A etapa mais lenta limita o fluxo. Não há novas entradas."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Minutos",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Minutos = 8. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Apagar a fila antes de verificar o recibo"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Criar um número novo para cada tentativa"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Reenviar o mesmo pedido com o mesmo identificador"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c2",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. A etapa mais lenta limita o fluxo. Não há novas entradas.",
+                        "c1": "Confira as consequências dessa escolha. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                      },
+                      "explanation": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+              "objective": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-previsao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Previsão sob revisão",
+        "description": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Previsão sob revisão e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+          "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "A previsão precisa ser feita antes de conhecer o resultado usado para avaliá-la."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Conferir a previsão com o valor observado"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Calcular a média do conjunto escolhido"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Separar semanas comparáveis"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s2",
+                        "s1",
+                        "s0"
+                      ],
+                      "explanation": "Separar semanas comparáveis → Calcular a média do conjunto escolhido → Conferir a previsão com o valor observado"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
+                    "hints": [
+                      "Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Procura na terceira semana",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 17,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Procura na terceira semana = 17. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Comparar semanas equivalentes e revisar com a equipe"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Automatizar a escala sem checar o contexto"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Trocar os números do feriado por zero"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c0",
+                      "feedbackByChoiceId": {
+                        "c1": "Confira as consequências dessa escolha. Some os três valores antes de dividir por três. Uma semana especial altera toda a média.",
+                        "c2": "Confira as consequências dessa escolha. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                      },
+                      "explanation": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+              "objective": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-automatizar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Trabalho em equipe",
+        "description": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Trabalho em equipe e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO17",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+          "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "As permissões vêm antes de qualquer entrada de dados."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Importar em uma cópia com histórico"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Definir quem pode editar cada coluna"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Revisar divergências antes de liberar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s0",
+                        "s2"
+                      ],
+                      "explanation": "Definir quem pode editar cada coluna → Importar em uma cópia com histórico → Revisar divergências antes de liberar"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+                    "hints": [
+                      "Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Turnos",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Turnos = 6. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Dar acesso público para escolher por votação"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Comparar versões com a origem e registrar a decisão"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Aceitar sempre a versão mais recente"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c1",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Some a capacidade dos dois revisores antes de multiplicar pelos turnos.",
+                        "c2": "Confira as consequências dessa escolha. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                      },
+                      "explanation": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+              "objective": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-planejar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma entrega possível",
+        "description": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Uma entrega possível e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. A equipe solicita sete visitas. Qual argumento é verificável?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO19",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+          "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Definir um corte antes de conhecer o requisito pode eliminar uma função essencial."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Registrar requisitos das duas equipes"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Negociar uma entrega que preserve os requisitos"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Estimar custos e dependências"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s0",
+                        "s2",
+                        "s1"
+                      ],
+                      "explanation": "Registrar requisitos das duas equipes → Estimar custos e dependências → Negociar uma entrega que preserve os requisitos"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+                    "hints": [
+                      "Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Visitas",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Visitas = 6. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe solicita sete visitas. Qual argumento é verificável?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Informar que sobram R$ 55 com sete visitas"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Mostrar que faltam R$ 55 e negociar a sétima visita"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Aceitar a proposta ignorando o custo fixo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c1",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite.",
+                        "c2": "Confira as consequências dessa escolha. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                      },
+                      "explanation": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+              "objective": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-intermediario-publicar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Créditos em dia",
+        "description": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Créditos em dia e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+          "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Central de serviços",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Dar crédito não substitui uma licença de uso."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Revisar permissões e publicar a versão aprovada"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Verificar a licença de cada obra"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Montar a peça com créditos e transcrição"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s2",
+                        "s0"
+                      ],
+                      "explanation": "Verificar a licença de cada obra → Montar a peça com créditos e transcrição → Revisar permissões e publicar a versão aprovada"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+                    "hints": [
+                      "Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Arquivos trocados",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Arquivos trocados = 5. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Usar só dez segundos sem verificar a licença"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Remover o nome do artista e alterar a velocidade"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Escolher faixa que permita remix e cumprir os créditos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c2",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Cada troca resolve uma pendência diferente até acabar o material sem autorização.",
+                        "c1": "Confira as consequências dessa escolha. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                      },
+                      "explanation": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+              "objective": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

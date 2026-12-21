@@ -1,0 +1,1599 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-realizador-avancado",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-realizador-avancado",
+    "title": "Computação • Realizador • Avançado",
+    "description": "Oficina de automação. Crie regras, teste limites e decida quando é necessário interromper uma automação.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-gerador",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma regra que cria regras",
+        "description": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Uma regra que cria regras e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. Qual saída distingue um gerador de programas de uma calculadora de preços?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+          "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "O gerador recebe parâmetros e devolve programas. A venda só entra depois."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Executar as funções geradas em uma venda de teste"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Definir a função com uma taxa substituível"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Gerar uma função por taxa selecionada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s2",
+                        "s0"
+                      ],
+                      "explanation": "Definir a função com uma taxa substituível → Gerar uma função por taxa selecionada → Executar as funções geradas em uma venda de teste"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+                    "hints": [
+                      "Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Taxa em porcentagem",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Taxa em porcentagem = 13. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "A média dos preços do dia"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "O total da última venda com desconto"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Uma função reutilizável com a taxa escolhida"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c2",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto.",
+                        "c1": "Confira as consequências dessa escolha. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                      },
+                      "explanation": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+              "objective": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-limites",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quando interromper?",
+        "description": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Quando interromper? e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. A busca não terminou no limite. O que é possível concluir?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+          "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Atingir o limite do teste não revela o futuro da execução."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Executar até encontrar ou atingir o limite"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Separar os inconclusivos para revisão humana"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Definir o limite de operações"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s2",
+                        "s0",
+                        "s1"
+                      ],
+                      "explanation": "Definir o limite de operações → Executar até encontrar ou atingir o limite → Separar os inconclusivos para revisão humana"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
+                    "hints": [
+                      "Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Passos executados",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Passos executados = 13. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A busca não terminou no limite. O que é possível concluir?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Nesta entrada ainda não houve resposta no prazo"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Nenhum programa desse tipo termina"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "O documento certamente não existe"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c0",
+                      "feedbackByChoiceId": {
+                        "c1": "Confira as consequências dessa escolha. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso.",
+                        "c2": "Confira as consequências dessa escolha. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                      },
+                      "explanation": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+              "objective": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-robo",
+      "contentVersion": 1,
+      "content": {
+        "title": "O carrinho da oficina",
+        "description": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de O carrinho da oficina e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO16",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+          "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "O comando do motor depende da comparação feita com a leitura atual."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Enviar ao motor a ordem de parar ou seguir"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Comparar com a margem de frenagem"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Ler a distância do sensor"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s2",
+                        "s1",
+                        "s0"
+                      ],
+                      "explanation": "Ler a distância do sensor → Comparar com a margem de frenagem → Enviar ao motor a ordem de parar ou seguir"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
+                    "hints": [
+                      "Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Distância de acionamento em m",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Distância de acionamento em m = 5. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Reduzir a distância de acionamento para 3 m"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Acionar a partir de 7 m e testar com carga"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Acionar a partir de 5 m como antes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c1",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida.",
+                        "c2": "Confira as consequências dessa escolha. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                      },
+                      "explanation": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+              "objective": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-replica",
+      "contentVersion": 1,
+      "content": {
+        "title": "Falha na central",
+        "description": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Falha na central e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO11",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+          "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Uma cópia que nunca foi restaurada ainda não foi testada."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Simular a perda da unidade principal"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Criar uma cópia com acesso restrito"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Restaurar e conferir a última alteração"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s0",
+                        "s2"
+                      ],
+                      "explanation": "Criar uma cópia com acesso restrito → Simular a perda da unidade principal → Restaurar e conferir a última alteração"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
+                    "hints": [
+                      "Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Intervalo entre cópias em min",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Intervalo entre cópias em min = 5. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Três minutos"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Dois minutos"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Cinco minutos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c1",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante.",
+                        "c2": "Confira as consequências dessa escolha. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                      },
+                      "explanation": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+              "objective": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-triagem",
+      "contentVersion": 1,
+      "content": {
+        "title": "Auditoria de triagem",
+        "description": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de Auditoria de triagem e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+          "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Totais absolutos não permitem comparar grupos de tamanhos diferentes."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Separar os pedidos por grupo"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Comparar taxas e investigar a diferença"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Dividir erros pelo total de cada grupo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s0",
+                        "s2",
+                        "s1"
+                      ],
+                      "explanation": "Separar os pedidos por grupo → Dividir erros pelo total de cada grupo → Comparar taxas e investigar a diferença"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+                    "hints": [
+                      "Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Erros no grupo B",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Erros no grupo B = 2. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Apenas a cor do gráfico do grupo A"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Nada, as taxas provam que o sistema é justo"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Tipos de erro, tamanho da amostra e impacto nas pessoas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c2",
+                      "feedbackByChoiceId": {
+                        "c0": "Confira as consequências dessa escolha. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60.",
+                        "c1": "Confira as consequências dessa escolha. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                      },
+                      "explanation": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+              "objective": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-realizador-avancado-projeto",
+      "contentVersion": 1,
+      "content": {
+        "title": "A proposta da cooperativa",
+        "description": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordenar as ações de A proposta da cooperativa e justificar a dependência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Justificar uma decisão no novo cenário. A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO17",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO18",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO19",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "professionalGuidance": [
+          "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+          "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+          "Que mudança faria você rever sua decisão?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar · Oficina de automação",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Usar o teclado e explicar a solução em voz alta."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Planejar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível. Organize as ações em ordem de execução.",
+                    "hints": [
+                      "Uma etapa só pode começar quando recebe o material de que depende."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "s0",
+                          "label": "Revisar a peça com a equipe antes da publicação"
+                        },
+                        {
+                          "id": "s1",
+                          "label": "Definir entregas e responsáveis no quadro comum"
+                        },
+                        {
+                          "id": "s2",
+                          "label": "Combinar dependências entre roteiro e gravação"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": [
+                        "s1",
+                        "s2",
+                        "s0"
+                      ],
+                      "explanation": "Definir entregas e responsáveis no quadro comum → Combinar dependências entre roteiro e gravação → Revisar a peça com a equipe antes da publicação"
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Simular",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
+                    "hints": [
+                      "Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Duração do áudio em dias",
+                      "acceptedForms": [
+                        "integer"
+                      ]
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [],
+                      "explanation": "Duração do áudio em dias = 6. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Decidir",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
+                    "hints": [
+                      "Compare a nova condição com o teste anterior. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "c0",
+                          "label": "Apresentar o cronograma de 13 dias e negociar a data"
+                        },
+                        {
+                          "id": "c1",
+                          "label": "Somar o áudio e a ilustração como se fossem sequenciais"
+                        },
+                        {
+                          "id": "c2",
+                          "label": "Apagar a revisão sem avisar a equipe"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c0",
+                      "feedbackByChoiceId": {
+                        "c1": "Confira as consequências dessa escolha. Some o roteiro, a maior duração entre as etapas paralelas e a revisão.",
+                        "c2": "Confira as consequências dessa escolha. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                      },
+                      "explanation": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 12
+          },
+          "suggestedAges": null,
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "realizador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "realizador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+              "objective": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

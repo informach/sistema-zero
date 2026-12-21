@@ -1,0 +1,222 @@
+{
+  "level": "Intermediário",
+  "title": "Central de serviços",
+  "goal": "Compare ferramentas e redes, investigue falhas e justifique suas escolhas com testes.",
+  "games": [
+    {
+      "slug": "custo",
+      "title": "Tempo de busca",
+      "bncc": [
+        "EM13CO03",
+        "EM13CO06"
+      ],
+      "context": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+      "order": [
+        "Comparar o custo total",
+        "Fixar os registros e as consultas",
+        "Medir montagem e buscas"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Inclua o custo pago uma única vez antes da primeira busca.",
+      "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
+      "param": "Consultas",
+      "min": 1,
+      "max": 12,
+      "target": 6,
+      "model": "busca",
+      "out": "Operações economizadas",
+      "formula": "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia.",
+      "transfer": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
+      "choices": [
+        "Direta com 6 operações",
+        "Índice com 20 operações",
+        "Índice com 2 operações"
+      ],
+      "correct": 0,
+      "why": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
+    },
+    {
+      "slug": "rede",
+      "title": "Fila de sincronização",
+      "bncc": [
+        "EM13CO07"
+      ],
+      "context": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+      "order": [
+        "Enviar o pedido pelo canal seguro",
+        "Marcar como entregue só após confirmação",
+        "Gerar um identificador local"
+      ],
+      "sequence": [
+        2,
+        0,
+        1
+      ],
+      "hint": "Sem identificador, uma nova tentativa pode criar uma cópia.",
+      "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+      "param": "Minutos",
+      "min": 0,
+      "max": 12,
+      "target": 8,
+      "model": "fila",
+      "out": "Pedidos pendentes",
+      "formula": "A etapa mais lenta limita o fluxo. Não há novas entradas.",
+      "transfer": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+      "choices": [
+        "Apagar a fila antes de verificar o recibo",
+        "Criar um número novo para cada tentativa",
+        "Reenviar o mesmo pedido com o mesmo identificador"
+      ],
+      "correct": 2,
+      "why": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva."
+    },
+    {
+      "slug": "previsao",
+      "title": "Previsão sob revisão",
+      "bncc": [
+        "EM13CO10",
+        "EM13CO11"
+      ],
+      "context": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+      "order": [
+        "Conferir a previsão com o valor observado",
+        "Calcular a média do conjunto escolhido",
+        "Separar semanas comparáveis"
+      ],
+      "sequence": [
+        2,
+        1,
+        0
+      ],
+      "hint": "A previsão precisa ser feita antes de conhecer o resultado usado para avaliá-la.",
+      "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
+      "param": "Procura na terceira semana",
+      "min": 0,
+      "max": 25,
+      "target": 17,
+      "model": "media",
+      "out": "Média prevista",
+      "formula": "Some os três valores antes de dividir por três. Uma semana especial altera toda a média.",
+      "transfer": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+      "choices": [
+        "Comparar semanas equivalentes e revisar com a equipe",
+        "Automatizar a escala sem checar o contexto",
+        "Trocar os números do feriado por zero"
+      ],
+      "correct": 0,
+      "why": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção."
+    },
+    {
+      "slug": "automatizar",
+      "title": "Trabalho em equipe",
+      "bncc": [
+        "EM13CO09",
+        "EM13CO17"
+      ],
+      "context": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+      "order": [
+        "Importar em uma cópia com histórico",
+        "Definir quem pode editar cada coluna",
+        "Revisar divergências antes de liberar"
+      ],
+      "sequence": [
+        1,
+        0,
+        2
+      ],
+      "hint": "As permissões vêm antes de qualquer entrada de dados.",
+      "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+      "param": "Turnos",
+      "min": 0,
+      "max": 10,
+      "target": 6,
+      "model": "turno",
+      "out": "Fichas por revisar",
+      "formula": "Some a capacidade dos dois revisores antes de multiplicar pelos turnos.",
+      "transfer": "Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
+      "choices": [
+        "Dar acesso público para escolher por votação",
+        "Comparar versões com a origem e registrar a decisão",
+        "Aceitar sempre a versão mais recente"
+      ],
+      "correct": 1,
+      "why": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte."
+    },
+    {
+      "slug": "planejar",
+      "title": "Uma entrega possível",
+      "bncc": [
+        "EM13CO18",
+        "EM13CO19"
+      ],
+      "context": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+      "order": [
+        "Registrar requisitos das duas equipes",
+        "Negociar uma entrega que preserve os requisitos",
+        "Estimar custos e dependências"
+      ],
+      "sequence": [
+        0,
+        2,
+        1
+      ],
+      "hint": "Definir um corte antes de conhecer o requisito pode eliminar uma função essencial.",
+      "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+      "param": "Visitas",
+      "min": 0,
+      "max": 10,
+      "target": 6,
+      "model": "visita",
+      "out": "Saldo em reais",
+      "formula": "Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite.",
+      "transfer": "A equipe solicita sete visitas. Qual argumento é verificável?",
+      "choices": [
+        "Informar que sobram R$ 55 com sete visitas",
+        "Mostrar que faltam R$ 55 e negociar a sétima visita",
+        "Aceitar a proposta ignorando o custo fixo"
+      ],
+      "correct": 1,
+      "why": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo."
+    },
+    {
+      "slug": "publicar",
+      "title": "Créditos em dia",
+      "bncc": [
+        "EM13CO22",
+        "EM13CO26"
+      ],
+      "context": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+      "order": [
+        "Revisar permissões e publicar a versão aprovada",
+        "Verificar a licença de cada obra",
+        "Montar a peça com créditos e transcrição"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Dar crédito não substitui uma licença de uso.",
+      "prompt": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+      "param": "Arquivos trocados",
+      "min": 0,
+      "max": 9,
+      "target": 5,
+      "model": "direitos",
+      "out": "Arquivos sem autorização",
+      "formula": "Cada troca resolve uma pendência diferente até acabar o material sem autorização.",
+      "transfer": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+      "choices": [
+        "Usar só dez segundos sem verificar a licença",
+        "Remover o nome do artista e alterar a velocidade",
+        "Escolher faixa que permita remix e cumprir os créditos"
+      ],
+      "correct": 2,
+      "why": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível."
+    }
+  ]
+}

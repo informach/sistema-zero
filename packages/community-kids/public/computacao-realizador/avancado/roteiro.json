@@ -1,0 +1,227 @@
+{
+  "level": "Avançado",
+  "title": "Oficina de automação",
+  "goal": "Crie regras, teste limites e decida quando é necessário interromper uma automação.",
+  "games": [
+    {
+      "slug": "gerador",
+      "title": "Uma regra que cria regras",
+      "bncc": [
+        "EM13CO01",
+        "EM13CO04"
+      ],
+      "context": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+      "order": [
+        "Executar as funções geradas em uma venda de teste",
+        "Definir a função com uma taxa substituível",
+        "Gerar uma função por taxa selecionada"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "O gerador recebe parâmetros e devolve programas. A venda só entra depois.",
+      "prompt": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+      "param": "Taxa em porcentagem",
+      "min": 0,
+      "max": 20,
+      "target": 13,
+      "model": "taxa",
+      "out": "Preço em reais",
+      "formula": "Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto.",
+      "transfer": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
+      "choices": [
+        "A média dos preços do dia",
+        "O total da última venda com desconto",
+        "Uma função reutilizável com a taxa escolhida"
+      ],
+      "correct": 2,
+      "why": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador."
+    },
+    {
+      "slug": "limites",
+      "title": "Quando interromper?",
+      "bncc": [
+        "EM13CO05",
+        "EM13CO10"
+      ],
+      "context": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+      "order": [
+        "Executar até encontrar ou atingir o limite",
+        "Separar os inconclusivos para revisão humana",
+        "Definir o limite de operações"
+      ],
+      "sequence": [
+        2,
+        0,
+        1
+      ],
+      "hint": "Atingir o limite do teste não revela o futuro da execução.",
+      "prompt": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
+      "param": "Passos executados",
+      "min": 0,
+      "max": 20,
+      "target": 13,
+      "model": "tempo",
+      "out": "Tempo total em ms",
+      "formula": "Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso.",
+      "transfer": "A busca não terminou no limite. O que é possível concluir?",
+      "choices": [
+        "Nesta entrada ainda não houve resposta no prazo",
+        "Nenhum programa desse tipo termina",
+        "O documento certamente não existe"
+      ],
+      "correct": 0,
+      "why": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas."
+    },
+    {
+      "slug": "robo",
+      "title": "O carrinho da oficina",
+      "bncc": [
+        "EM13CO16",
+        "EM13CO02"
+      ],
+      "context": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+      "order": [
+        "Enviar ao motor a ordem de parar ou seguir",
+        "Comparar com a margem de frenagem",
+        "Ler a distância do sensor"
+      ],
+      "sequence": [
+        2,
+        1,
+        0
+      ],
+      "hint": "O comando do motor depende da comparação feita com a leitura atual.",
+      "prompt": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
+      "param": "Distância de acionamento em m",
+      "min": 1,
+      "max": 12,
+      "target": 5,
+      "model": "robo",
+      "out": "Distância final em m",
+      "formula": "Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida.",
+      "transfer": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+      "choices": [
+        "Reduzir a distância de acionamento para 3 m",
+        "Acionar a partir de 7 m e testar com carga",
+        "Acionar a partir de 5 m como antes"
+      ],
+      "correct": 1,
+      "why": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem."
+    },
+    {
+      "slug": "replica",
+      "title": "Falha na central",
+      "bncc": [
+        "EM13CO07",
+        "EM13CO08",
+        "EM13CO11"
+      ],
+      "context": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+      "order": [
+        "Simular a perda da unidade principal",
+        "Criar uma cópia com acesso restrito",
+        "Restaurar e conferir a última alteração"
+      ],
+      "sequence": [
+        1,
+        0,
+        2
+      ],
+      "hint": "Uma cópia que nunca foi restaurada ainda não foi testada.",
+      "prompt": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
+      "param": "Intervalo entre cópias em min",
+      "min": 1,
+      "max": 12,
+      "target": 5,
+      "model": "copia",
+      "out": "Registros em risco",
+      "formula": "Modele o pior instante imediatamente antes da próxima cópia, com taxa constante.",
+      "transfer": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
+      "choices": [
+        "Três minutos",
+        "Dois minutos",
+        "Cinco minutos"
+      ],
+      "correct": 1,
+      "why": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16."
+    },
+    {
+      "slug": "triagem",
+      "title": "Auditoria de triagem",
+      "bncc": [
+        "EM13CO06",
+        "EM13CO12",
+        "EM13CO13"
+      ],
+      "context": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+      "order": [
+        "Separar os pedidos por grupo",
+        "Comparar taxas e investigar a diferença",
+        "Dividir erros pelo total de cada grupo"
+      ],
+      "sequence": [
+        0,
+        2,
+        1
+      ],
+      "hint": "Totais absolutos não permitem comparar grupos de tamanhos diferentes.",
+      "prompt": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+      "param": "Erros no grupo B",
+      "min": 0,
+      "max": 10,
+      "target": 2,
+      "model": "taxas",
+      "out": "Taxa de B em %",
+      "formula": "Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60.",
+      "transfer": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+      "choices": [
+        "Apenas a cor do gráfico do grupo A",
+        "Nada, as taxas provam que o sistema é justo",
+        "Tipos de erro, tamanho da amostra e impacto nas pessoas"
+      ],
+      "correct": 2,
+      "why": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana."
+    },
+    {
+      "slug": "projeto",
+      "title": "A proposta da cooperativa",
+      "bncc": [
+        "EM13CO17",
+        "EM13CO18",
+        "EM13CO19",
+        "EM13CO22"
+      ],
+      "context": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+      "order": [
+        "Revisar a peça com a equipe antes da publicação",
+        "Definir entregas e responsáveis no quadro comum",
+        "Combinar dependências entre roteiro e gravação"
+      ],
+      "sequence": [
+        1,
+        2,
+        0
+      ],
+      "hint": "Uma etapa só pode começar quando recebe o material de que depende.",
+      "prompt": "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
+      "param": "Duração do áudio em dias",
+      "min": 1,
+      "max": 10,
+      "target": 6,
+      "model": "projeto",
+      "out": "Prazo total em dias",
+      "formula": "Some o roteiro, a maior duração entre as etapas paralelas e a revisão.",
+      "transfer": "A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
+      "choices": [
+        "Apresentar o cronograma de 13 dias e negociar a data",
+        "Somar o áudio e a ilustração como se fossem sequenciais",
+        "Apagar a revisão sem avisar a equipe"
+      ],
+      "correct": 0,
+      "why": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição."
+    }
+  ]
+}

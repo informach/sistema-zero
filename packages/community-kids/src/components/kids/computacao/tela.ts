@@ -11,6 +11,10 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   const pastas: Record<Nivel, string> = {
+    'realizador-basico': '/computacao-realizador/basico/',
+    'realizador-intermediario': '/computacao-realizador/intermediario/',
+    'realizador-avancado': '/computacao-realizador/avancado/',
+
     'visionario-avancado': '/computacao-visionario/avancado/',
     'visionario-intermediario': '/computacao-visionario/intermediario/',
     'visionario-basico': '/computacao-visionario/basico/',
@@ -31,7 +35,11 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'construtor-intermediario': '/computacao-construtor/intermediario/',
   }
   const pasta = pastas[nivel]
-  const text = async (name: string) => (await resource(pasta + name)).text()
+  const text = async (name: string) => {
+    const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
+    if (comum && name === 'icons.json') return '{}'
+    return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
+  }
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
     return new Promise<string>((resolve, reject) => {

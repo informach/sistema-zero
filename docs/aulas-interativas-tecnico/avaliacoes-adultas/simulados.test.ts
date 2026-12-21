@@ -35,7 +35,8 @@ test('as seis formações terminam com uma aula que pode ser concluída pelo qui
   const enunciados = new Set<string>()
   for (const { slug, aulas } of cursos) {
     const ultima = aulas.at(-1)
-    assert(ultima?.endsWith('/simulado-final-formacao.manifesto.json'), slug)
+    assert(ultima, slug)
+    assert(ultima.endsWith('/simulado-final-formacao.manifesto.json'), slug)
     expect(aulas.filter((aula) => aula === ultima)).toHaveLength(1)
     const aula: unknown = JSON.parse(readFileSync(resolve(raiz, ultima), 'utf8'))
     assert(isLearningManifest(aula), slug)
@@ -61,7 +62,13 @@ test('as seis formações terminam com uma aula que pode ser concluída pelo qui
       emite ? [['simulado-final'], ['certificado']] : [['simulado-final']],
     )
     expect(blocos.filter((b) => b.content.kind === 'certificate')).toHaveLength(emite ? 1 : 0)
-    expect(certificateLessonIssues(partes, blocos)).toEqual([])
+    const publicaveis = blocos.map(({ id, content }) => {
+      assert(
+        content.kind === 'certificate' || content.kind === 'rich_text' || content.kind === 'quiz',
+      )
+      return { id, content }
+    })
+    expect(certificateLessonIssues(partes, publicaveis)).toEqual([])
     if (emite) {
       const anterior = JSON.parse(readFileSync(resolve(raiz, aulas.at(-2) ?? ''), 'utf8'))
       assert(isLearningManifest(anterior))

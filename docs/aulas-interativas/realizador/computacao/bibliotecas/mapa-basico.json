@@ -1,0 +1,85 @@
+{
+  "biblioteca": "computacao-realizador-basico",
+  "versao": 1,
+  "paradas": [
+    {
+      "atividade": "computacao-realizador-basico-vagas",
+      "titulo": "Reservas sem duplicar",
+      "bncc": [
+        "EM13CO01",
+        "EM13CO02"
+      ],
+      "evidencias": [
+        "Ordenar as ações de Reservas sem duplicar e justificar a dependência.",
+        "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
+        "Justificar uma decisão no novo cenário. Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-cadastro",
+      "titulo": "A lista de presença",
+      "bncc": [
+        "EM13CO12",
+        "EM13CO13"
+      ],
+      "evidencias": [
+        "Ordenar as ações de A lista de presença e justificar a dependência.",
+        "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
+        "Justificar uma decisão no novo cenário. Os códigos são A, B, A, C e B. Que resumo publicar?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-contato",
+      "titulo": "O formulário mínimo",
+      "bncc": [
+        "EM13CO08",
+        "EM13CO26"
+      ],
+      "evidencias": [
+        "Ordenar as ações de O formulário mínimo e justificar a dependência.",
+        "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
+        "Justificar uma decisão no novo cenário. Um contato pede o código de acesso em nome da coordenação. Como proceder?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-comunicado",
+      "titulo": "O aviso corrigido",
+      "bncc": [
+        "EM13CO14",
+        "EM13CO20"
+      ],
+      "evidencias": [
+        "Ordenar as ações de O aviso corrigido e justificar a dependência.",
+        "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
+        "Justificar uma decisão no novo cenário. Qual é a melhor atualização no mural simulado?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-acesso",
+      "titulo": "Um painel para todos",
+      "bncc": [
+        "EM13CO15",
+        "EM13CO21"
+      ],
+      "evidencias": [
+        "Ordenar as ações de Um painel para todos e justificar a dependência.",
+        "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
+        "Justificar uma decisão no novo cenário. A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?"
+      ]
+    },
+    {
+      "atividade": "computacao-realizador-basico-pausa",
+      "titulo": "O grupo do turno",
+      "bncc": [
+        "EM13CO23",
+        "EM13CO24",
+        "EM13CO25"
+      ],
+      "evidencias": [
+        "Ordenar as ações de O grupo do turno e justificar a dependência.",
+        "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
+        "Justificar uma decisão no novo cenário. Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?"
+      ]
+    }
+  ]
+}
