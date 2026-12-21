@@ -24,9 +24,9 @@ function gallery(
     onDelete: mock(async (_id: string) => true as unknown),
     onDuplicate: mock(async (_id: string) => true),
   }
-  const view = render(
+  const tela = (ideias: readonly FaiscaGalleryItem[]) => (
     <FaiscaGallery
-      items={items}
+      items={ideias}
       readOnly={false}
       listen={(_textos, rotulo, textoLivre) => (
         <button type="button" data-livre={textoLivre ? 'sim' : 'nao'}>
@@ -36,9 +36,14 @@ function gallery(
       undoMs={40}
       {...handlers}
       {...props}
-    />,
+    />
   )
-  return { ...handlers, view }
+  const view = render(tela(items))
+  return {
+    ...handlers,
+    view,
+    atualizar: (ideias: readonly FaiscaGalleryItem[]) => view.rerender(tela(ideias)),
+  }
 }
 
 function ladrilho(id: string): HTMLElement {
@@ -110,13 +115,17 @@ describe('Faísca: Minhas ideias (galeria de 19/12/2026)', () => {
     expect(onDuplicate).toHaveBeenCalledWith('b')
   })
 
-  test('Escape fecha o menu do card e devolve o foco ao botão de ações', () => {
-    gallery(ITEMS)
+  test('o menu preserva o foco durante atualizações e Escape volta ao botão de ações', () => {
+    const { atualizar } = gallery(ITEMS)
     const gatilho = screen.getByRole('button', { name: T.mais('Robô no espaço') })
     fireEvent.click(gatilho)
     const copiar = screen.getByRole('button', { name: T.copiar })
     expect(document.activeElement).toBe(copiar)
-    fireEvent.keyDown(copiar, { key: 'Escape' })
+    const tirar = screen.getByRole('button', { name: T.tirar })
+    tirar.focus()
+    atualizar([{ ...ITEMS[0]!, title: 'Outra ideia' }, ITEMS[1]!])
+    expect(document.activeElement).toBe(tirar)
+    fireEvent.keyDown(tirar, { key: 'Escape' })
     expect(gatilho.getAttribute('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(gatilho)
   })

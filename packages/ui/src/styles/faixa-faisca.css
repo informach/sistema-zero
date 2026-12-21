@@ -12,7 +12,6 @@
 @layer components {
   /* Ladrilhos de projetos nas quatro galerias. As figuras e as cores vêm de cada ferramenta. */
   .fx-projeto {
-    position: relative;
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -63,6 +62,7 @@
     font-size: 1.375rem;
   }
   .fx-projeto__linha {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -94,7 +94,7 @@
   .fx-projeto__menu {
     position: absolute;
     inset-inline-end: 0;
-    bottom: 4.5rem;
+    bottom: calc(100% + 1rem);
     z-index: 5;
     display: flex;
     width: min(17rem, 100%);

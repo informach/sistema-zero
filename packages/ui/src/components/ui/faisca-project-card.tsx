@@ -66,12 +66,15 @@ export function FaiscaProjectCard({
     }
     document.addEventListener('pointerdown', onDown)
     document.addEventListener('keydown', onKey)
-    menuRef.current?.querySelector('button')?.focus()
     return () => {
       document.removeEventListener('pointerdown', onDown)
       document.removeEventListener('keydown', onKey)
     }
   }, [open, close])
+
+  useEffect(() => {
+    if (open) menuRef.current?.querySelector('button')?.focus()
+  }, [open])
 
   return (
     <li
@@ -110,12 +113,12 @@ export function FaiscaProjectCard({
             </svg>
           </button>
         ) : null}
+        {open && menu ? (
+          <div ref={menuRef} className="fx-projeto__menu">
+            {menu.children}
+          </div>
+        ) : null}
       </div>
-      {open && menu ? (
-        <div ref={menuRef} className="fx-projeto__menu">
-          {menu.children}
-        </div>
-      ) : null}
     </li>
   )
 }
