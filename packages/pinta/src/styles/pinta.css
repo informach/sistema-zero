@@ -5627,6 +5627,9 @@
   inset: 0;
   border-radius: inherit;
 }
+[data-pinta-theme] [data-pin-thumb-fit="cover"] canvas {
+  object-fit: cover;
+}
 
 /* A Faísca no celular (19/12/2026, retrato e deitado): empilhada, a folha encolhia até sumir (a
    coluna das cores e o Zappy ficavam com a altura). Como no Explorador: a folha tem altura própria

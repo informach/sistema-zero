@@ -71,9 +71,10 @@ async function comOficina(
 
 describe('Molda da Faísca: a galeria "Meus modelos"', () => {
   test('as peças: título, Zappy, Continuar, os dois começos e os ladrilhos com selo', async () => {
+    const thumb = 'data:image/png;base64,AAA='
     await galeria([
-      makeModel({ name: 'minha-criacao-2', updatedAt: 1_800_000_000_000 }),
-      makeTexture(),
+      makeModel({ name: 'minha-criacao-2', updatedAt: 1_800_000_000_000, thumb }),
+      makeTexture({ thumb }),
     ])
     expect(screen.getByText(T.zappy)).toBeTruthy()
     // O Continuar é o mais novo, com o nome como a criança lê.
@@ -84,6 +85,10 @@ describe('Molda da Faísca: a galeria "Meus modelos"', () => {
     await waitFor(() => expect(ladrilhos()).toHaveLength(2))
     const selos = ladrilhos().map((li) => li.querySelector('[data-tipo]')?.textContent)
     expect(selos).toEqual([T.selo.modelo, T.selo.outro])
+    expect(ladrilhos().every((li) => li.querySelector('img.object-cover') !== null)).toBe(true)
+    expect(
+      continuar.closest('.mld-fxg-continuar')?.querySelector('img.object-contain'),
+    ).toBeTruthy()
     // Sem busca, filtros, cartão lilás e as ações de sempre.
     expect(screen.queryByText('Procurar')).toBeNull()
     expect(screen.queryByRole('button', { name: COPY.gallery.importJson })).toBeNull()

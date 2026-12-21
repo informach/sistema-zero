@@ -74,7 +74,8 @@ describe('a galeria da Faísca: o que aparece', () => {
       [T.selo.personagem, T.selo.cenario, T.selo.outro].sort() as string[],
     )
     expect(within(lista).getByRole('button', { name: 'céu com sol' }) !== null).toBe(true)
-    expect(within(lista).getByRole('button', { name: 'herói' }) !== null).toBe(true)
+    const heroi = within(lista).getByRole('button', { name: 'herói' })
+    expect(heroi.querySelector('[data-pin-thumb-fit="cover"] canvas') !== null).toBe(true)
     expect(within(lista).getByRole('button', { name: T.mais('gato') }) !== null).toBe(true)
   })
 

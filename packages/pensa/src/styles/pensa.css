@@ -8583,6 +8583,12 @@
   inset: 0;
   border-radius: inherit;
 }
+.pensa-planner .fx-projeto__foto .pz-fx-cover__who:not(.is-front) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .pensa-planner .pz-fxg-capa .pz-fx-cover__empty {
   color: #d9a93a;
 }

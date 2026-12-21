@@ -177,11 +177,13 @@ export const VectorFrameSvg = memo(function VectorFrameSvg({
   height,
   shapes,
   className,
+  preserveAspectRatio,
 }: {
   width: number
   height: number
   shapes: VectorShape[]
   className?: string
+  preserveAspectRatio?: string
 }): JSX.Element {
   useEffect(() => {
     void ensureVectorFontsForShapes(shapes)
@@ -192,6 +194,7 @@ export const VectorFrameSvg = memo(function VectorFrameSvg({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       className={className}
+      preserveAspectRatio={preserveAspectRatio}
       aria-hidden="true"
       focusable="false"
     >

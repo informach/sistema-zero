@@ -319,6 +319,7 @@ export function AssetThumb({
   findAsset,
   paint = true,
   surface = 'checker',
+  fit = 'contain',
 }: {
   asset: PintaWorkshopAsset
   findAsset?: (id: string) => PintaWorkshopAsset | null
@@ -326,6 +327,7 @@ export function AssetThumb({
   paint?: boolean
   /** O fundo por trás do desenho (ver `THUMB_SURFACE_CLASSES`). */
   surface?: keyof typeof THUMB_SURFACE_CLASSES
+  fit?: 'cover' | 'contain'
 }): JSX.Element {
   const bitmap = useMemo(() => thumbnailBitmap(asset), [asset])
   const shapesDoc = useMemo(() => thumbnailShapes(asset), [asset])
@@ -344,6 +346,7 @@ export function AssetThumb({
           height={shapesDoc.height}
           shapes={shapesDoc.shapes}
           className="relative h-full w-full"
+          preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : undefined}
         />
       ) : null}
       {isWorkshopProjectedMap(asset) && paint ? (
@@ -379,19 +382,21 @@ export function GalleryEntryThumb({
   asset,
   findAsset,
   className,
+  fit = 'contain',
 }: {
   asset: PintaGalleryEntry
   findAsset?: (id: string) => PintaWorkshopAsset | null
   className?: string
+  fit?: 'cover' | 'contain'
 }): JSX.Element {
   const rootRef = useRef<HTMLDivElement>(null)
   const near = useNearViewport(rootRef, true)
   return (
-    <div ref={rootRef} className={className} aria-hidden="true">
+    <div ref={rootRef} className={className} data-pin-thumb-fit={fit} aria-hidden="true">
       {isRegionalGalleryCard(asset) ? (
         <RegionalCardThumb asset={asset} paint={near} />
       ) : (
-        <AssetThumb asset={asset} findAsset={findAsset} paint={near} surface="cover" />
+        <AssetThumb asset={asset} findAsset={findAsset} paint={near} surface="cover" fit={fit} />
       )}
     </div>
   )
