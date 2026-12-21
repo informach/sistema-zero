@@ -1,0 +1,130 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-10",
+  "title": "Salvei, e agora?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Um nome para a capa\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mais uma estrela\n\nCombinar figura e texto, salvar com um nome e recuperar a versão editada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Lembre o nome que escolheu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha uma capa para salvar.",
+                "hints": [
+                  "Pode salvar qualquer uma das duas.",
+                  "Na prateleira, procure o mesmo nome."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "capa",
+                  "historia": "O clube vai guardar uma capa. Você pode testar uma legenda e uma cor. Escolha uma figura e salve com o nome que aparece junto dela. Vou fechar o desenho. Agora olhe a prateleira. Os arquivos trocaram de lugar! Use o nome da sua capa para abrir de novo.",
+                  "titulo": "Um nome para a capa",
+                  "depois": "Abra a capa que você salvou."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "capa",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "As duas capas valem. Escolha uma.",
+                  "tente": "Essa é outra capa. Compare o nome com o cartão salvo.",
+                  "explanation": "Você usou o nome para abrir a mesma capa em outro lugar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A versão nova tem uma estrela.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha um desenho para ganhar uma estrela.",
+                "hints": ["Os dois desenhos aceitam a mudança.", "Procure a versão nova."],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "edicao",
+                  "historia": "Vamos editar um convite sem apagar o original. Escolha um dos desenhos. Vou colocar uma estrela nele e guardar uma cópia com a palavra nova. Agora há duas versões. Descubra qual tem a estrela e abra para ver a mudança.",
+                  "titulo": "Mais uma estrela",
+                  "depois": "Abra a versão nova, com a estrela."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "edicao",
+                  "planos": [[0, 1], [1, 1]],
+                  "ajuste": "Você pode escolher qualquer desenho.",
+                  "tente": "Essa é a versão antiga. A estrela ficou na cópia nova.",
+                  "explanation": "Você abriu a cópia com a estrela. O original ficou guardado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Um nome para a capa",
+      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mais uma estrela",
+      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Combinar figura e texto, salvar com um nome e recuperar a versão editada.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

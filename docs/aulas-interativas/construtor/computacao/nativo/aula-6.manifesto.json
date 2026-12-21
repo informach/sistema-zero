@@ -1,0 +1,177 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-6",
+  "title": "O recado em pixels",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A marca da trilha\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um código com cores\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cada pixel vira um dígito. A ordem também faz parte do código.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Copie o símbolo. Toque nos pixels e transmita o código.",
+                "hints": [
+                  "A primeira linha tem só o centro pintado.",
+                  "Na segunda linha, compare as três casas com o modelo."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "bits",
+                  "historia": "Para enviar o símbolo da trilha, vamos transformar o desenho em dados. Cada quadradinho é um pixel. Usaremos um para uma casa pintada e zero para uma casa vazia. Leia uma linha de cada vez, começando no alto à esquerda. O outro computador usa a mesma legenda para reconstruir a figura.",
+                  "titulo": "A marca da trilha",
+                  "quadro": "0 vazio • 1 pintado",
+                  "grupos": [
+                    {
+                      "nome": "1",
+                      "opcoes": ["0", "1"]
+                    },
+                    {
+                      "nome": "2",
+                      "opcoes": ["0", "1"]
+                    },
+                    {
+                      "nome": "3",
+                      "opcoes": ["0", "1"]
+                    },
+                    {
+                      "nome": "4",
+                      "opcoes": ["0", "1"]
+                    },
+                    {
+                      "nome": "5",
+                      "opcoes": ["0", "1"]
+                    },
+                    {
+                      "nome": "6",
+                      "opcoes": ["0", "1"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "bits",
+                  "planos": [[0, 1, 0, 1, 1, 1]],
+                  "ajuste": "Leia da esquerda para a direita. Comece pelo canto vazio.",
+                  "tente": "O primeiro pixel diferente está marcado. Inverta essa casa e transmita de novo.",
+                  "explanation": "O desenho virou seis dígitos. Com a mesma ordem e legenda, o receptor refez a imagem."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Cada par de dígitos representa uma cor da legenda.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Decifre os quatro pares na ordem da mensagem.",
+                "hints": [
+                  "Veja o par inteiro, inclusive o zero à esquerda.",
+                  "01 e 10 têm os mesmos dígitos, mas a ordem muda a cor."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cores",
+                  "historia": "Agora vamos receber uma imagem. Dois dígitos juntos representam uma cor. Zero zero indica areia. Zero um representa água. Um zero indica mata. Um um é o sol. Para ler a mensagem, separe os pares em vez de ler cada dígito sozinho.",
+                  "titulo": "Um código com cores",
+                  "quadro": "01   10   00   11",
+                  "grupos": [
+                    {
+                      "nome": "1",
+                      "opcoes": ["Areia", "Água", "Mata", "Sol"]
+                    },
+                    {
+                      "nome": "2",
+                      "opcoes": ["Areia", "Água", "Mata", "Sol"]
+                    },
+                    {
+                      "nome": "3",
+                      "opcoes": ["Areia", "Água", "Mata", "Sol"]
+                    },
+                    {
+                      "nome": "4",
+                      "opcoes": ["Areia", "Água", "Mata", "Sol"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "cores",
+                  "planos": [[1, 2, 0, 3]],
+                  "ajuste": "O primeiro par é zero um. Procure essa linha na legenda.",
+                  "tente": "Confira o par da casa marcada, sem inverter os dígitos.",
+                  "explanation": "Água, mata, areia e sol. A legenda permitiu reconstruir as quatro cores."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A marca da trilha",
+      "objective": "Codificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um código com cores",
+      "objective": "Codificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Codificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

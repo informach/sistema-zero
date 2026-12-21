@@ -1,13 +1,36 @@
 'use client'
 
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { type Item, mapaDeComputacao } from './catalogo'
+import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
+const nomes: Record<Nivel, string> = {
+  'arquiteto-basico': 'Arquiteto · Básico',
+  'inventor-intermediario': 'Inventor · Intermediário',
+  'inventor-avancado': 'Inventor · Avançado',
+  'inventor-basico': 'Inventor · Básico',
+  basico: 'Faísca · Básico',
+  intermediario: 'Faísca · Intermediário',
+  avancado: 'Faísca · Avançado',
+  'explorador-basico': 'Explorador · Básico',
+  'explorador-intermediario': 'Explorador · Intermediário',
+  'explorador-avancado': 'Explorador · Avançado',
+  'construtor-basico': 'Construtor · Básico',
+  'construtor-avancado': 'Construtor · Avançado',
+  'construtor-intermediario': 'Construtor · Intermediário',
+}
+const arquivos: Partial<Record<Nivel, string>> = {
+  'arquiteto-basico': 'Festival-em-Codigo',
+  'inventor-avancado': 'Horta-em-Rede',
+  'inventor-intermediario': 'Missao-Orbita',
+  'inventor-basico': 'Rali-Lunar',
+  'construtor-avancado': 'Feira-em-Cena',
+}
 export function MapaComputacao({
   items,
   library,
@@ -27,6 +50,7 @@ export function MapaComputacao({
   }, [])
   const voice = useNarracaoZappy(false, onPart)
   const narracao = voice.hospedada && voice.temVoz
+  const fallback = useFallbackNavegador()
   const latest = useRef(voice)
   latest.current = voice
   const [request, setRequest] = useState<number | null>(null)
@@ -46,19 +70,21 @@ export function MapaComputacao({
     const controller = new AbortController()
     const { signal } = controller
     const channel = new MessageChannel()
-    const feira = nivel === 'construtor-basico'
+    const rali = nivel === 'inventor-basico'
+    const orbita = nivel === 'inventor-intermediario'
+    const festival = nivel === 'arquiteto-basico'
+    const horta = nivel === 'inventor-avancado'
+    const inventor = rali || orbita || horta
+    const feira = nivel.startsWith('construtor-')
+    const arquivo = arquivos[nivel]
     const key = [
-      feira
-        ? 'sz.computacao.construtor.v1'
-        : nivel.startsWith('explorador-')
-          ? 'sz.computacao.explorador.v1'
-          : 'sz.computacao.faisca.v1',
+      `sz.computacao.${faixaDeComputacao(nivel)}.v1`,
       subject,
       library,
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const [{ html, falas }, session] = await Promise.all([
+      const [{ html, falas, pacote }, session] = await Promise.all([
         carregarTela(signal, nivel),
         conectar(library, items, signal),
       ])
@@ -108,7 +134,57 @@ export function MapaComputacao({
           latest.current.falar(texts)
           return
         }
-        if (feira && data.type === 'manual') {
+        if (
+          arquivo &&
+          (data.type === 'observacoes' || ((inventor || festival) && data.type === 'diario')) &&
+          typeof data.text === 'string' &&
+          data.text.length <= (data.type === 'diario' ? 85000 : 12000)
+        ) {
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(
+            new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
+          )
+          link.href = url
+          link.download =
+            data.type === 'diario' ? `${arquivo}-Diario.txt` : `Observacoes-${arquivo}.txt`
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if (horta && data.type === 'reference') {
+          const sources = [
+            'https://abree.org.br/pontos-de-recebimento',
+            'https://greeneletron.org.br/onde-descartar/',
+            'https://sinir.gov.br/perfis/logistica-reversa/logistica-reversa/eletroeletronicos-e-seus-componentes/',
+          ]
+          const href = Number.isInteger(data.index) && sources[data.index]
+          if (href) window.open(href, '_blank', 'noopener,noreferrer')
+          return
+        }
+        if (horta && data.type === 'boletim') {
+          try {
+            const { baixarBoletim } = await import('./boletim')
+            await baixarBoletim(
+              data,
+              signal,
+              !narracao ? 'desativada' : fallback ? 'com-fallback' : 'zappy',
+            )
+          } catch {
+            if (!signal.aborted) channel.port1.postMessage({ type: 'boletimErro' })
+          }
+          return
+        }
+        if (data.type === 'pacote' && pacote) {
+          // O arquivo contém apenas os três documentos da atividade, sem conteúdo enviado pelo iframe.
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(pacote)
+          link.href = url
+          link.download = 'missao.zip'
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
+          return
+        }
+        if ((feira || rali) && data.type === 'manual') {
           // A moldura envia apenas o PNG desenhado no dispositivo, nunca um endereço de download.
           if (
             !(data.png instanceof Blob) ||
@@ -119,7 +195,17 @@ export function MapaComputacao({
           const link = document.createElement('a')
           const url = URL.createObjectURL(data.png)
           link.href = url
-          link.download = 'Manual-da-feira.png'
+          link.download = rali
+            ? 'Rali-Lunar-Chegada.png'
+            : nivel === 'construtor-avancado'
+              ? data.game === 0
+                ? 'Meu-piso.png'
+                : data.game === 6
+                  ? 'Tirinha-de-Joana.png'
+                  : 'Guia-do-visitante.png'
+              : nivel === 'construtor-intermediario'
+                ? 'Creditos-do-mural.png'
+                : 'Manual-da-feira.png'
           link.click()
           setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
@@ -142,7 +228,11 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (feira || nivel === 'explorador-intermediario' || nivel === 'explorador-avancado')
+          (festival ||
+            inventor ||
+            feira ||
+            nivel === 'explorador-intermediario' ||
+            nivel === 'explorador-avancado')
         ) {
           // A matriz só é carregada ao abrir a área do adulto.
           try {
@@ -233,20 +323,28 @@ export function MapaComputacao({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao, nivel])
+  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
   if (failure)
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'construtor-basico'
-            ? 'Não deu para abrir a feira agora.'
-            : nivel === 'explorador-avancado'
-              ? 'Não deu para abrir o parque agora.'
-              : nivel === 'explorador-intermediario'
-                ? 'Não deu para abrir a estação agora.'
-                : nivel === 'explorador-basico'
-                  ? 'Não deu para abrir a vila agora.'
-                  : 'Não deu para abrir as ilhas agora.'
+          nivel === 'arquiteto-basico'
+            ? 'Não deu para abrir o Festival em Código agora.'
+            : nivel === 'inventor-avancado'
+              ? 'Não deu para abrir a Horta em Rede agora.'
+              : nivel === 'inventor-intermediario'
+                ? 'Não deu para abrir a Missão Órbita agora.'
+                : nivel === 'inventor-basico'
+                  ? 'Não deu para abrir o Rali Lunar agora.'
+                  : nivel?.startsWith('construtor-')
+                    ? 'Não deu para abrir a feira agora.'
+                    : nivel === 'explorador-avancado'
+                      ? 'Não deu para abrir o parque agora.'
+                      : nivel === 'explorador-intermediario'
+                        ? 'Não deu para abrir a estação agora.'
+                        : nivel === 'explorador-basico'
+                          ? 'Não deu para abrir a vila agora.'
+                          : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -257,22 +355,8 @@ export function MapaComputacao({
     <iframe
       ref={frame}
       sandbox="allow-scripts"
-      title={
-        nivel === 'construtor-basico'
-          ? 'Computação · Construtor · Básico'
-          : nivel === 'explorador-avancado'
-            ? 'Computação · Explorador · Avançado'
-            : nivel === 'explorador-intermediario'
-              ? 'Computação · Explorador · Intermediário'
-              : nivel === 'explorador-basico'
-                ? 'Computação · Explorador · Básico'
-                : nivel === 'avancado'
-                  ? 'Computação · Faísca · Avançado'
-                  : nivel === 'intermediario'
-                    ? 'Computação · Faísca · Intermediário'
-                    : 'Computação · Faísca · Básico'
-      }
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'construtor-basico' || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'arquiteto-basico' || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }

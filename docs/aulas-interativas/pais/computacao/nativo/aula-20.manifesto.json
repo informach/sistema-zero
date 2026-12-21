@@ -1,0 +1,125 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-responsaveis",
+  "lessonSlug": "computacao-realizador-responsaveis-aula-20",
+  "title": "Ajudar só quando combinado",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Uma busca sequencial percorre uma lista em ordem. A cada posição, compara o valor com o alvo. Pode parar ao encontrar o item ou ao terminar a lista. Vale testar o último item e um ausente, pois os dois exigem percorrer a lista inteira."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Até onde procurar?",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Marque as posições visitadas até encontrar o alvo ou chegar ao final."],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Compare duas condições de parada.\",\"scene\":\"Lista de letras B, D, F, G · procure G\",\"items\":[[\"Incluir a última\",\"B → D → F → G → encontrado\",\"A quarta comparação encontra o alvo.\"],[\"Parar antes da última\",\"B → D → F → ausente\",\"A última posição foi ignorada. A resposta de ausência é falsa.\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Ao procurar Z nessa lista completa, quantas comparações a busca sequencial faz?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Cinco."
+            },
+            {
+              "id": "b",
+              "label": "Quatro."
+            },
+            {
+              "id": "c",
+              "label": "Três."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "O algoritmo percorre as quatro posições e encerra sem acessar uma quinta."
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Combine o tipo de ajuda desejada. Você pode ser quem escolhe o alvo enquanto o jovem testa o método. Deixe que ele decida quando quer discutir o resultado."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Ajudar só quando combinado",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Quando o primeiro palpite falha, o que a busca faz?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um adolescente procura um título em uma lista grande. Ele pede tempo para tentar antes de ouvir sua sugestão.\",\"scene\":\"\",\"items\":[[\"Ler a solução em voz alta de surpresa.\",\"A resposta interrompe a tentativa que ele pediu para preservar.\",\"\"],[\"Assumir o teclado para terminar mais cedo.\",\"A busca termina sem que ele teste o método que planejou.\",\"\"],[\"Combinar quando voltar e pedir que mostre onde já procurou.\",\"O registro de itens visitados deixa visível uma repetição que ele mesmo identifica.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Ele encontrou um item no início. Qual convite testa o método mais a fundo?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "E se o título estiver no fim ou nem estiver na lista?"
+            },
+            {
+              "id": "b",
+              "label": "Quer procurar o mesmo primeiro título de novo?"
+            },
+            {
+              "id": "c",
+              "label": "E se trocarmos apenas a cor das letras?"
+            }
+          ],
+          "correctChoiceId": "a",
+          "explanation": "Uma busca precisa informar também quando o elemento está ausente."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nCombinem um intervalo curto. Escondam um cartão e testem a busca sem ele. Aceitem encerrar se a pessoa preferir.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Até onde procurar?",
+      "objective": "Utilizar algoritmos clássicos de manipulação sobre listas.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Em família · Ajudar só quando combinado",
+      "objective": "Combinem um intervalo curto. Escondam um cartão e testem a busca sem ele. Aceitem encerrar se a pessoa preferir.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-2",
+  "title": "Da mochila à trilha",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A mochila muda\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A ponte que faltava\n\nAlterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Ao tirar um item, os próximos mudam de posição.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Retire a lanterna. Ponha o rádio antes da água e deixe o mapa por último.",
+                "hints": [
+                  "Use o sinal de menos para tirar a lanterna.",
+                  "Quem vai precisar do rádio deve alcançá-lo primeiro."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "lista",
+                  "historia": "Uma lista guarda itens em sequência. A equipe colocou água, lanterna e mapa na mochila. Já é dia, e o rádio precisa ficar pronto para uso. Retire o que sobrou, acrescente o rádio e leve o primeiro item para o começo. Acompanhe como as posições mudam.",
+                  "titulo": "A mochila muda",
+                  "quadro": "Use as setas para mudar a ordem.",
+                  "grupos": [
+                    {
+                      "nome": "Primeiro",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    },
+                    {
+                      "nome": "Segundo",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    },
+                    {
+                      "nome": "Terceiro",
+                      "opcoes": ["Água", "Lanterna", "Mapa", "Rádio"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "lista",
+                  "planos": [[3, 0, 2]],
+                  "ajuste": "O rádio ficou longe do começo. Mova-o para a primeira posição.",
+                  "tente": "A água fica entre o rádio e o mapa.",
+                  "explanation": "A lista encolheu, cresceu e mudou de ordem sem perder a água e o mapa."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Para viajar entre dois pontos, procure uma linha ligando os dois.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ligue o mirante à rede e chegue lá com uma parada.",
+                "hints": [
+                  "A ponte nova precisa tocar o mirante.",
+                  "Passe pelo ponto que acabou de ganhar uma ponte até o mirante."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rede",
+                  "historia": "Um mapa de ligações, ou grafo, tem pontos e caminhos. Uma linha permite ir de um ponto ao outro nos dois sentidos. A base já alcança o lago e a torre. O mirante ainda está isolado. Adicione uma ponte e escolha uma parada para testar a viagem.",
+                  "titulo": "A ponte que faltava",
+                  "quadro": "Saída na base • Chegada no mirante",
+                  "grupos": [
+                    {
+                      "nome": "Nova ponte",
+                      "opcoes": ["Lago e mirante", "Lago e torre", "Torre e mirante"]
+                    },
+                    {
+                      "nome": "Parada",
+                      "opcoes": ["Lago", "Torre"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "rede",
+                  "planos": [[0, 0], [2, 1]],
+                  "ajuste": "Essa ponte une dois pontos já ligados à base. O mirante ficou de fora.",
+                  "tente": "A primeira parte funciona, mas falta a ligação da parada ao mirante. Troque a parada ou a ponte.",
+                  "explanation": "Você criou um caminho com duas ligações. Há outra ponte que também resolve."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A mochila muda",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A ponte que faltava",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Alterar uma lista e testar o efeito de incluir ou retirar uma ligação da rede de trilhas.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

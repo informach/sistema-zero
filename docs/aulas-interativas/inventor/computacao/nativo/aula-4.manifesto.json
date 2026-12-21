@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-4",
+  "title": "Uma regra, vários casos",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Painéis de energia\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Energia para voltar\n\nUsar um parâmetro e testar a mesma regra em entradas diferentes.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Teste a regra com 2 e 4 painéis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Produza duas unidades por painel em qualquer estação.",
+                "hints": [
+                  "O que varia entre as estações?",
+                  "Compare somar dois e duplicar quando há quatro painéis."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "dobro",
+                  "historia": "Cada painel fornece duas unidades no nosso modelo. A primeira estação tem dois painéis e a outra tem quatro. Um programa que sempre devolve quatro parece funcionar na primeira. Precisamos de uma regra que receba a quantidade de painéis como parâmetro e sirva às duas.",
+                  "titulo": "Painéis de energia",
+                  "quadro": "Teste a regra com 2 e 4 painéis.",
+                  "grupos": [
+                    {
+                      "nome": "Valor que entra",
+                      "opcoes": ["Sempre 2", "Quantidade de painéis"]
+                    },
+                    {
+                      "nome": "Cálculo",
+                      "opcoes": ["Somar 2", "Multiplicar por 2", "Manter o valor"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Com 4 painéis, quantas unidades?",
+                    "opcoes": ["4", "6", "8"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "dobro",
+                  "planos": [[1, 1]],
+                  "ajuste": "Usar sempre dois esconde a diferença entre as estações.",
+                  "tente": "Cada painel rende duas unidades. Confira se ambas as estações recebem o dobro.",
+                  "explanation": "O parâmetro mudou. A operação continuou a mesma e produziu quatro e oito unidades."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Comece com 12. Cada trecho consome 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Calcule o saldo para viagens de 1 e 3 trechos.",
+                "hints": ["Quantas vezes se gasta três?", "Gastar faz a reserva diminuir."],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "custo",
+                  "historia": "Ao sair, o veículo tem doze unidades. Cada trecho custa três. O número de trechos varia. Para prever quanto sobra, desconte o gasto de toda a viagem. Uma regra que usa apenas o custo de um trecho falha assim que o caminho aumenta.",
+                  "titulo": "Energia para voltar",
+                  "quadro": "Comece com 12. Cada trecho consome 3.",
+                  "grupos": [
+                    {
+                      "nome": "Gasto",
+                      "opcoes": ["Sempre 3", "Trechos mais 3", "Trechos vezes 3"]
+                    },
+                    {
+                      "nome": "Saldo",
+                      "opcoes": ["12 menos gasto", "12 mais gasto"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto sobra após 3 trechos?",
+                    "opcoes": ["3", "6", "9"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "custo",
+                  "planos": [[2, 0]],
+                  "ajuste": "Compare o gasto de um trecho com o gasto de três.",
+                  "tente": "Você já achou o gasto. Confira o sinal da operação final.",
+                  "explanation": "Com um trecho sobram nove unidades. Com três, sobram três."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Painéis de energia",
+      "objective": "Usar um parâmetro e testar a mesma regra em entradas diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Energia para voltar",
+      "objective": "Usar um parâmetro e testar a mesma regra em entradas diferentes.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Usar um parâmetro e testar a mesma regra em entradas diferentes.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

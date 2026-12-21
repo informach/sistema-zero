@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-11",
+  "title": "Quem cuida de quem?",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Alertas fora de hora\n\nAnalisar o efeito da automação no trabalho e negociar limites de disponibilidade.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Um turno redesenhado\n\nAnalisar o efeito da automação no trabalho e negociar limites de disponibilidade.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Turno estudantil de 8 h a 17 h. Avisos comuns às 9 h, 21 h e 23 h. Urgência às 22 h com equipe adulta de plantão.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Evite alertas noturnos aos estudantes sem ignorar urgências.",
+                "hints": [
+                  "Conte quantos avisos o estudante recebe à noite.",
+                  "Separe os canais de rotina e de urgência."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "plantao",
+                  "historia": "O grupo recebe alertas comuns até de madrugada. Alguns integrantes desligam tudo e perdem o aviso da manhã. Uma opção é agrupar os avisos comuns dentro do turno combinado, com preferências de acessibilidade e um responsável adulto para urgências.",
+                  "titulo": "Alertas fora de hora",
+                  "quadro": "Turno estudantil de 8 h a 17 h. Avisos comuns às 9 h, 21 h e 23 h. Urgência às 22 h com equipe adulta de plantão.",
+                  "grupos": [
+                    {
+                      "nome": "Comuns após o turno",
+                      "opcoes": ["Enviar na hora", "Resumo às 8 h"]
+                    },
+                    {
+                      "nome": "Urgência",
+                      "opcoes": ["Equipe adulta", "Turma toda"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "plantao",
+                  "planos": [[1, 0]],
+                  "ajuste": "Agrupe avisos comuns fora do turno.",
+                  "tente": "A equipe de plantão responde por urgências.",
+                  "explanation": "Dois avisos vão para o resumo. A urgência segue para a equipe responsável."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes • registro de 20 min e revisão de 10 min. O preenchimento automático reduz o registro a 5 min.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reduza o tempo total mantendo revisão humana e direito de contestar.",
+                "hints": [
+                  "Compare as duas formas de registrar.",
+                  "Some os dez minutos de revisão ao registro escolhido."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "oficio",
+                  "historia": "Uma ferramenta preenche o relatório de manutenção. O tempo de registro cai, mas as falhas do sensor ainda precisam de revisão. A pessoa que cuida da horta conhece o solo, observa sinais e pode contestar uma sugestão. Compare os tempos sem eliminar essa etapa.",
+                  "titulo": "Um turno redesenhado",
+                  "quadro": "Antes • registro de 20 min e revisão de 10 min. O preenchimento automático reduz o registro a 5 min.",
+                  "grupos": [
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Manual", "Automático"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Equipe pode corrigir", "Sem revisão"]
+                    },
+                    {
+                      "nome": "Total previsto",
+                      "opcoes": ["5 min", "15 min", "30 min"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "oficio",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A tarefa manual já ocupava os trinta minutos.",
+                  "tente": "A equipe precisa de tempo para conferir e corrigir.",
+                  "explanation": "O processo leva 15 minutos. A equipe conserva a decisão sobre casos duvidosos."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Alertas fora de hora",
+      "objective": "Analisar o efeito da automação no trabalho e negociar limites de disponibilidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Um turno redesenhado",
+      "objective": "Analisar o efeito da automação no trabalho e negociar limites de disponibilidade.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Analisar o efeito da automação no trabalho e negociar limites de disponibilidade.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

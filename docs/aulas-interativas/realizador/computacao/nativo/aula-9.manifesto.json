@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-9",
+  "title": "Conferir antes de divulgar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma promessa no anúncio\n\nAnalisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: O resumo inventou vagas\n\nAnalisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Comentários descrevem experiências de outras pessoas. Para conferir um reconhecimento, procure quem tem autoridade para concedê-lo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Escolha onde verificar o certificado e o que já é possível afirmar.",
+                "hints": [
+                  "Uma opinião favorável confirma o reconhecimento oficial?",
+                  "Sem confirmação, evite tanto a garantia quanto a acusação."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "fonte",
+                  "historia": "Um anúncio oferece uma formação com certificado reconhecido. Há muitos comentários positivos, mas o material não identifica o registro. Uma busca útil procura a instituição, o curso e o órgão mencionado. Até confirmar a informação, não apresente a promessa como fato.",
+                  "titulo": "Uma promessa no anúncio",
+                  "quadro": "O anúncio não cita registro. A consulta simulada ao órgão não trouxe confirmação. A ausência de resultado não prova fraude.",
+                  "grupos": [
+                    {
+                      "nome": "Referência",
+                      "opcoes": ["Comentários no anúncio", "Cadastro do órgão responsável"]
+                    },
+                    {
+                      "nome": "Conclusão",
+                      "opcoes": [
+                        "Ainda sem confirmação",
+                        "Reconhecimento garantido",
+                        "Fraude comprovada"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "fonte",
+                  "planos": [[1, 0]],
+                  "ajuste": "Procure uma fonte independente da oferta.",
+                  "tente": "A busca não confirmou a informação. Isso não basta para acusar a instituição.",
+                  "explanation": "O reconhecimento segue em aberto. A equipe pode pedir o registro antes de divulgar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um texto gerado por inteligência artificial pode soar convincente e errar uma conta. Refazer a conta exige uma fonte independente.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Corrija o número disponível e deixe claro como o aviso foi preparado.",
+                "hints": [
+                  "Comece pelo documento da associação.",
+                  "Desconte as reservas e identifique quem revisou."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ia",
+                  "historia": "Um assistente de inteligência artificial escreveu que há dez vagas. O documento da associação mostra oito lugares, dos quais dois já estão ocupados. Um texto convincente pode confundir lugares e vagas disponíveis. Compare o resumo com os dados e identifique a contribuição da ferramenta.",
+                  "titulo": "O resumo inventou vagas",
+                  "quadro": "Resumo automático • 10 vagas. Registro de hoje • 8 lugares, 2 reservas ativas. Nenhuma outra fonte foi fornecida.",
+                  "grupos": [
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Registro de hoje", "Resumo automático"]
+                    },
+                    {
+                      "nome": "Vagas livres",
+                      "opcoes": ["6", "8", "10"]
+                    },
+                    {
+                      "nome": "Crédito",
+                      "opcoes": ["Omitir apoio", "Rascunho automático com revisão humana"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ia",
+                  "planos": [[0, 0, 1]],
+                  "ajuste": "O resumo não é a fonte do saldo.",
+                  "tente": "Confira oito menos dois e registre a assistência recebida.",
+                  "explanation": "O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da inteligência artificial."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma promessa no anúncio",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "O resumo inventou vagas",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Analisar uma resposta de inteligência artificial e verificar uma alegação de certificação com uma fonte independente.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

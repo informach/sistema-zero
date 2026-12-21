@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-5",
+  "title": "Robô de inspeção",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Entre os canteiros\n\nProgramar um robô simulado com deslocamento, sensor e condição de segurança.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a05-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Pare antes do obstáculo\n\nProgramar um robô simulado com deslocamento, sensor e condição de segurança.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a05-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Grade 3 por 3. Saída embaixo à esquerda. Destino em cima à direita. Norte sobe. Leste vai à direita.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Chegue ao sensor em quatro movimentos sem passar pelo centro.",
+                "hints": [
+                  "A primeira curva não pode levar ao centro.",
+                  "Use duas casas para cima e duas para a direita."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "rota",
+                  "historia": "Um robô se desloca numa grade. Norte significa uma casa para cima e leste uma casa para a direita. O centro está interditado. A sequência deve evitar o obstáculo e chegar ao sensor no canto oposto. Você pode distribuir os movimentos de mais de uma maneira.",
+                  "titulo": "Entre os canteiros",
+                  "quadro": "Grade 3 por 3. Saída embaixo à esquerda. Destino em cima à direita. Norte sobe. Leste vai à direita.",
+                  "grupos": [
+                    {
+                      "nome": "1º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "2º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "3º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    },
+                    {
+                      "nome": "4º movimento",
+                      "opcoes": ["Norte", "Leste"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "rota",
+                  "planos": [[0, 0, 1, 1], [1, 1, 0, 0]],
+                  "ajuste": "Observe as bordas da grade.",
+                  "tente": "Faça a curva depois de alcançar uma borda livre.",
+                  "explanation": "As duas rotas pelas bordas funcionam. A ordem das instruções define as células visitadas."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Leituras da pista • livre, livre, bloqueada. O robô parte da posição 0. A caixa está na 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Avance nas casas livres e pare quando o sensor detectar a caixa.",
+                "hints": [
+                  "A primeira leitura permite andar.",
+                  "O robô precisa ficar na posição 2."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "sensor",
+                  "historia": "O caminho pode mudar. Agora o robô usa um sensor antes de cada avanço. Com uma casa livre ele anda. Diante de um obstáculo precisa parar, mesmo quando o plano original mandava continuar. Teste a regra em três leituras sucessivas.",
+                  "titulo": "Pare antes do obstáculo",
+                  "quadro": "Leituras da pista • livre, livre, bloqueada. O robô parte da posição 0. A caixa está na 3.",
+                  "grupos": [
+                    {
+                      "nome": "Casa livre",
+                      "opcoes": ["Parar", "Avançar"]
+                    },
+                    {
+                      "nome": "Bloqueio",
+                      "opcoes": ["Parar", "Avançar"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "sensor",
+                  "planos": [[1, 0]],
+                  "ajuste": "Verifique o comando executado quando a casa está livre.",
+                  "tente": "A caixa ocupa a próxima casa. Interrompa antes dela.",
+                  "explanation": "O robô avançou duas vezes e parou antes da caixa. O sensor mudou a ação."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Entre os canteiros",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Pare antes do obstáculo",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Programar um robô simulado com deslocamento, sensor e condição de segurança.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

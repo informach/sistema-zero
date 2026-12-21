@@ -60,7 +60,67 @@ export const feira = [
   'Quem publicou?',
   'Manual da feira',
 ] as const
+export const oficina = [
+  'A esteira da oficina',
+  'Portas da feira',
+  'Pontes do bairro',
+  'Desenho por sinais',
+  'Paleta em números',
+  'Pesquisa com respeito',
+  'Créditos do mural',
+  'Duas cópias do cartaz',
+  'A vez de imprimir',
+  'Quem organiza a cabine?',
+] as const
+export const cena = [
+  'Um piso inteiro',
+  'A feira em quatro vistas',
+  'Atendimento da feira',
+  'Montagem em equipe',
+  'O mapa em trânsito',
+  'O boato da feira',
+  'Um trabalho que mudou',
+  'Ferramenta certa',
+  'Guia do visitante',
+  'Revisão antes da mostra',
+] as const
+export const rali = [
+  'Um placar confiável',
+  'A foto em pacotes',
+  'Revisão entre colegas',
+  'Duas opiniões',
+] as const
+export const orbita = [
+  'Uma moeda só',
+  'Fichas de missão',
+  'Conexões da turma',
+  'Pasta de produção',
+  'Conta protegida',
+  'A conversa saiu do rumo',
+] as const
+export const horta = [
+  'A chuva muda de fase',
+  'O sensor da horta',
+  'A mensagem chegou?',
+  'O caminho do aparelho',
+  'Destino das peças',
+  'Boletim da horta',
+] as const
+export const festival = [
+  'A fila do festival',
+  'Cadastro do evento',
+  'Entrada e retorno',
+  'Para que esse dado?',
+  'Um alerta inesperado',
+  'Debate do evento',
+] as const
 const niveis = {
+  'arquiteto-basico': festival,
+  'inventor-avancado': horta,
+  'inventor-intermediario': orbita,
+  'inventor-basico': rali,
+  'construtor-avancado': cena,
+  'construtor-intermediario': oficina,
   'construtor-basico': feira,
   'explorador-avancado': parque,
   basico: titulos,
@@ -83,30 +143,39 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
   return null
 }
 
+const variante: Record<Nivel, string> = {
+  'arquiteto-basico': 'Explorar o Festival em Código',
+  basico: 'Brincar nas ilhas',
+  intermediario: 'Brincar nas ilhas',
+  avancado: 'Brincar nas ilhas',
+  'explorador-basico': 'Explorar a vila',
+  'explorador-intermediario': 'Explorar a estação',
+  'explorador-avancado': 'Explorar o parque',
+  'construtor-basico': 'Explorar a feira',
+  'construtor-intermediario': 'Explorar a oficina',
+  'construtor-avancado': 'Explorar a mostra',
+  'inventor-intermediario': 'Explorar a Missão Órbita',
+  'inventor-avancado': 'Explorar a Horta em Rede',
+  'inventor-basico': 'Explorar o Rali Lunar',
+}
+// Só os três níveis do Faísca usam a chave de dificuldade sem o prefixo da faixa.
+export function faixaDeComputacao(nivel: Nivel) {
+  return nivel.includes('-') ? nivel.split('-', 1)[0]! : 'faisca'
+}
 export function ordemDosJogos(items: readonly Item[]) {
   const nivel = mapaDeComputacao(items)
   if (!nivel || new Set(items.map((i) => i.activityId)).size !== items.length) return null
-  const explorador = nivel.startsWith('explorador-')
-  const construtor = nivel === 'construtor-basico'
+  const faixa = faixaDeComputacao(nivel)
   const result: Item[] = []
   for (const title of niveis[nivel]) {
     const item = items.find((i) => i.title === title)
-    if (
-      item?.ageBand !== (construtor ? 'construtor' : explorador ? 'explorador' : 'faisca') ||
-      item.learningArea !== 'computacao'
-    )
-      return null
-    const variants = construtor
-      ? ['Explorar a feira']
-      : title === intermediario[5]
+    if (item?.ageBand !== faixa || item.learningArea !== 'computacao') return null
+    const variants =
+      title === intermediario[5]
         ? Object.values(convites)
         : title === estacao[4]
           ? Object.values(festas)
-          : nivel === 'explorador-avancado'
-            ? ['Explorar o parque']
-            : nivel === 'explorador-intermediario'
-              ? ['Explorar a estação']
-              : [explorador ? 'Explorar a vila' : 'Brincar nas ilhas']
+          : [variante[nivel]]
     if (
       item.variants.length !== variants.length ||
       !variants.every((name) => item.variants.some((v) => v.title === name)) ||

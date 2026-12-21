@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-6",
+  "title": "Quando todos se conectam",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O caminho da consulta\n\nRastrear um pedido de rede e lidar com um pico de tráfego sem perder registros.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Hora de pico\n\nRastrear um pedido de rede e lidar com um pico de tráfego sem perder registros.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Tablet no Wi-Fi da escola. O roteador usa o link do provedor. O painel HTTPS está no servidor externo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o pedido do tablet ao servidor pelo caminho da escola.",
+                "hints": [
+                  "Comece no dispositivo que envia o pedido.",
+                  "O roteador conecta a rede local ao provedor."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "pedido",
+                  "historia": "O tablet quer consultar o painel remoto. A rede sem fio liga o tablet ao roteador. O provedor dá acesso à internet. Um servidor responde ao pedido feito por HTTPS. O caminho aqui é simplificado. Seguir uma consulta ajuda a localizar o que pode falhar.",
+                  "titulo": "O caminho da consulta",
+                  "quadro": "Tablet no Wi-Fi da escola. O roteador usa o link do provedor. O painel HTTPS está no servidor externo.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": ["Servidor", "Roteador", "Provedor", "Tablet"]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": ["Servidor", "Roteador", "Provedor", "Tablet"]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": ["Servidor", "Roteador", "Provedor", "Tablet"]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": ["Servidor", "Roteador", "Provedor", "Tablet"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "pedido",
+                  "planos": [[3, 1, 2, 0]],
+                  "ajuste": "O pedido parte do tablet.",
+                  "tente": "A rede local vem antes do provedor. A resposta parte do servidor.",
+                  "explanation": "O pedido percorreu tablet, roteador e provedor até o serviço HTTPS no servidor."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Dois lotes de 4 MB. Link de 6 MB/min. Ampliar para 8 custa 1 crédito. Adiar o segundo lote por 1 minuto custa 1 crédito em tempo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Entregue os dois lotes sem rejeição com no máximo um crédito.",
+                "hints": [
+                  "Some a carga de cada minuto.",
+                  "Mudar o horário ou ampliar o link já resolve. Use só um crédito."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "carga",
+                  "historia": "O link transmite seis megabytes por minuto. Precisamos enviar dois lotes de quatro megabytes em até dois minutos. Se a soma ultrapassa a capacidade de um minuto, o simulador rejeita o lote excedente. Podemos mudar os horários ou contratar uma ampliação temporária.",
+                  "titulo": "Hora de pico",
+                  "quadro": "Dois lotes de 4 MB. Link de 6 MB/min. Ampliar para 8 custa 1 crédito. Adiar o segundo lote por 1 minuto custa 1 crédito em tempo.",
+                  "grupos": [
+                    {
+                      "nome": "Capacidade",
+                      "opcoes": ["6 MB/min", "8 MB/min"]
+                    },
+                    {
+                      "nome": "Envios",
+                      "opcoes": ["Juntos", "Em minutos distintos"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se os dois lotes saírem juntos no link original, quanto excede o limite?",
+                    "opcoes": ["1 MB", "2 MB", "4 MB"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "carga",
+                  "planos": [[0, 1], [1, 0]],
+                  "ajuste": "Calcule quanto chega no primeiro minuto.",
+                  "tente": "Separe os lotes se mantiver 6 MB. Com 8 MB pode enviar juntos.",
+                  "explanation": "O pico cabe na capacidade. As duas estratégias trocam tempo por capacidade."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O caminho da consulta",
+      "objective": "Rastrear um pedido de rede e lidar com um pico de tráfego sem perder registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Hora de pico",
+      "objective": "Rastrear um pedido de rede e lidar com um pico de tráfego sem perder registros.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Rastrear um pedido de rede e lidar com um pico de tráfego sem perder registros.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -20,7 +20,7 @@ Organizar e executar uma sequência curta de imagens. EI03CO02, EI03CO03, EF01CO
 
 ### Aula 4. Um voo até a flor
 
-Criar e testar mais de um caminho para a mesma chegada. EI03CO03, EI03CO04, EI03CO05.
+Criar e testar mais de um caminho para a mesma chegada. EI03CO03, EI03CO04, EI03CO05, EF01CO03.
 
 ### Aula 5. Onde o plano parou?
 

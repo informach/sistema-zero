@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-11",
+  "title": "Uma equipe, várias ideias",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Duas rotas possíveis\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Quando a brincadeira machuca\n\nDistinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a11-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Nina • “Prefiro o caminho curto para poupar energia.”",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte uma resposta que acolha a ideia e proponha um teste.",
+                "hints": [
+                  "Que razão Nina apresentou?",
+                  "Um teste pode comparar propostas sem escolher um lado antes."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "forum",
+                  "historia": "Uma colega quer a rota curta porque gasta menos energia. Você prefere contornar a cratera. Antes de discordar, reconheça o motivo da proposta. Depois, sugira um teste que compare segurança e consumo. Assim a equipe pode discutir uma ideia sem desqualificar quem participou.",
+                  "titulo": "Duas rotas possíveis",
+                  "quadro": "Nina • “Prefiro o caminho curto para poupar energia.”",
+                  "grupos": [
+                    {
+                      "nome": "Começar com",
+                      "opcoes": [
+                        "Você nunca pensa.",
+                        "Entendi a economia.",
+                        "Só a minha rota serve."
+                      ]
+                    },
+                    {
+                      "nome": "Continuar com",
+                      "opcoes": ["Vamos medir as duas?", "Não vou testar.", "Deixa isso para lá."]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "forum",
+                  "planos": [[1, 0]],
+                  "ajuste": "Retome a preocupação de Nina sem atacar a pessoa.",
+                  "tente": "Falta propor uma ação que permita comparar as rotas.",
+                  "explanation": "A resposta reconhece o argumento e convida a equipe a testar as duas opções."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Identifique a situação e monte uma resposta de proteção.",
+                "hints": [
+                  "Considere a repetição e o impacto sobre a pessoa.",
+                  "Como apoiar sem ampliar a exposição?"
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajuda",
+                  "historia": "No grupo fictício, uma pessoa é excluída e ridicularizada repetidas vezes. Ela já pediu que parem. Isso é diferente de discordar sobre uma rota. Pode ser cyberbullying. Quem presencia pode acolher em particular, buscar ajuda de um adulto e usar o canal de denúncia sem divulgar as mensagens.",
+                  "titulo": "Quando a brincadeira machuca",
+                  "quadro": "Exclusão e humilhações repetidas, mesmo depois de um pedido para parar.",
+                  "grupos": [
+                    {
+                      "nome": "O que está ocorrendo?",
+                      "opcoes": ["Discordância técnica", "Possível cyberbullying"]
+                    },
+                    {
+                      "nome": "Para apoiar",
+                      "opcoes": ["Acolher em particular", "Repostar as mensagens"]
+                    },
+                    {
+                      "nome": "Buscar ajuda",
+                      "opcoes": ["Exigir confronto", "Adulto e canal de denúncia"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "ajuda",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Discordar sobre uma regra não explica os ataques repetidos à pessoa.",
+                  "tente": "Interrompa a circulação. Apoie quem sofreu e procure mediação, sem exigir confronto.",
+                  "explanation": "Você reconheceu o risco e mobilizou ajuda sem espalhar as mensagens. O grupo não precisa resolver isso sozinho."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Duas rotas possíveis",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Quando a brincadeira machuca",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir discordância de intimidação repetida e escolher respostas de apoio e mediação.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

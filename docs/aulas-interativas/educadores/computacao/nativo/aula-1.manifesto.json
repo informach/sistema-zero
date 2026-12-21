@@ -1,0 +1,189 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador-educadores",
+  "lessonSlug": "computacao-realizador-educadores-aula-1",
+  "title": "Distinguir acesso e cópia",
+  "blocks": [
+    {
+      "key": "leitura-1",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai. A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores."
+      }
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Um link guarda o caminho até o site. Uma cópia completa leva o conteúdo para o aparelho. O que acontece se você desligar a rede?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde o aviso e comprove que ele abre sem conexão.",
+                "hints": [
+                  "Qual opção traz o conteúdo junto?",
+                  "Um nome na pasta não garante que o arquivo abre."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "historia": "Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai.",
+                  "titulo": "O aviso precisa abrir sem internet",
+                  "quadro": "O site exige conexão e não guarda cópia automática. O PDF inclui todo o aviso. A pasta do aparelho continua disponível sem rede.",
+                  "grupos": [
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Link do site", "PDF no aparelho"]
+                    },
+                    {
+                      "nome": "Conferir",
+                      "opcoes": ["Abrir sem rede", "Ver só o nome"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se o site mudar depois, o PDF baixado também muda sozinho?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "O endereço ainda precisa do site.",
+                  "tente": "Simule a queda da rede e tente ler o conteúdo.",
+                  "explanation": "A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Antes de corrigir, confira duas coisas na origem. Ela permite editar? Ainda contém os dois dias?",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere o sábado em uma versão editável e preserve as anteriores.",
+                "hints": [
+                  "Confira qual fonte tem os dois dias.",
+                  "Escolha um destino que ainda não existe."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "historia": "A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores.",
+                  "titulo": "Recuperar sem perder o original",
+                  "quadro": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["PDF da v1", "Editável v1", "Editável v2"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Substituir v1", "Criar v3"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 1]],
+                  "ajuste": "A fonte precisa permitir edição e conter o sábado.",
+                  "tente": "Mantenha a v1 disponível para conferência.",
+                  "explanation": "A v3 contém os dois dias. As duas versões anteriores continuam disponíveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "leitura-2",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "Compare duas previsões com o mesmo arquivo. Uma dupla guarda o endereço e outra leva uma cópia. Revele o resultado só depois que todos tiverem indicado o que acreditam que acontecerá e por quê."
+      }
+    },
+    {
+      "key": "mediacao",
+      "content": {
+        "kind": "interactive",
+        "title": "Distinguir acesso e cópia",
+        "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
+        "hints": ["Que ação exige abrir e aproveitar uma versão anterior?"],
+        "required": true,
+        "activity": {
+          "type": "html",
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Todos favoritaram o aviso. A turma acredita que ele abrirá em uma sala sem rede. Qual experimento propor?\",\"scene\":\"\",\"items\":[[\"Prever e comparar link e arquivo com a rede simulada desligada.\",\"A turma registra a diferença entre um endereço e o conteúdo disponível no aparelho.\",\"\"],[\"Contar quantos favoritos cada grupo criou.\",\"O registro mede cliques e deixa a hipótese intacta.\",\"\"],[\"Abrir os dois com conexão rápida.\",\"Ambos abrem. A condição que distinguia as previsões sumiu.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+        },
+        "checkpoint": {
+          "prompt": "Que produção evidencia compreensão de versões?",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Mostrar o nome do arquivo mais recente."
+            },
+            {
+              "id": "b",
+              "label": "Restaurar um trecho perdido mantendo as duas fontes."
+            },
+            {
+              "id": "c",
+              "label": "Excluir versões antigas ao terminar."
+            }
+          ],
+          "correctChoiceId": "b",
+          "explanation": "A recuperação preserva as evidências e torna visível a origem da alteração."
+        }
+      }
+    },
+    {
+      "key": "plano",
+      "content": {
+        "kind": "rich_text",
+        "markdown": "**Para experimentar sem tela**\n\nDistribua um endereço e um texto em envelopes. Peça uma previsão individual antes de retirar o acesso à fonte.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma cópia que você consegue abrir",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "application",
+      "blockKeys": ["leitura-1", "faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Na sala de aula · Distinguir acesso e cópia",
+      "objective": "Distribua um endereço e um texto em envelopes. Peça uma previsão individual antes de retirar o acesso à fonte.",
+      "intent": "application",
+      "blockKeys": ["leitura-2", "mediacao", "plano"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["mediacao"]
+      }
+    }
+  ]
+}

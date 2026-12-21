@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-8",
+  "title": "Um convite inesperado",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Arquivo sem confirmação\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A tela mudou\n\nDistinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "“Instale o novo mapa agora ou sua inscrição expira.” A equipe não avisou sobre mudanças.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Confira o convite mantendo o anexo fechado.",
+                "hints": [
+                  "Para verificar a autoria, você precisa mesmo executar algo?",
+                  "Escolha um canal independente da mensagem."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "convite",
+                  "historia": "Um suposto organizador envia um arquivo inesperado. Um programa malicioso pode se passar por um documento ou aplicativo útil e tentar executar ações indesejadas. Uma mensagem urgente tenta reduzir o tempo de verificação. Como conferir sem abrir o arquivo?",
+                  "titulo": "Arquivo sem confirmação",
+                  "quadro": "“Instale o novo mapa agora ou sua inscrição expira.” A equipe não avisou sobre mudanças.",
+                  "grupos": [
+                    {
+                      "nome": "Anexo",
+                      "opcoes": ["Abrir para conferir", "Manter fechado", "Repassar ao grupo"]
+                    },
+                    {
+                      "nome": "Confirmar por",
+                      "opcoes": ["Contato oficial já conhecido", "Resposta ao remetente"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "convite",
+                  "planos": [[1, 0]],
+                  "ajuste": "Abrir ou repassar um arquivo desconhecido aumenta a exposição.",
+                  "tente": "O próprio remetente pode manter o engano. Confirme pelo canal habitual.",
+                  "explanation": "O arquivo não foi aberto. A equipe pode confirmar o pedido por um contato independente."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Simulação • janelas se abrem sem solicitação. A equipe de suporte está disponível.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Interrompa o uso e comunique os sinais sem inventar um diagnóstico.",
+                "hints": [
+                  "Evite expor novos dados enquanto há dúvida.",
+                  "Diferencie o que viu do que ainda precisa ser investigado."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "incidente",
+                  "historia": "No computador da feira apareceram anúncios e ações inesperadas depois que alguém abriu um arquivo. Pode ser um programa indesejado ou outra falha. Um programa malicioso pode alterar arquivos ou coletar informações sem autorização. Pare o uso e acione o responsável sem tentar resolver sozinho.",
+                  "titulo": "A tela mudou",
+                  "quadro": "Simulação • janelas se abrem sem solicitação. A equipe de suporte está disponível.",
+                  "grupos": [
+                    {
+                      "nome": "Primeira ação",
+                      "opcoes": ["Continuar digitando", "Interromper o uso"]
+                    },
+                    {
+                      "nome": "Relato ao suporte",
+                      "opcoes": [
+                        "É vírus, com certeza",
+                        "Nada aconteceu",
+                        "Janelas abriram sozinhas"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "incidente",
+                  "planos": [[1, 2]],
+                  "ajuste": "Continuar usando pode expor mais informações. Procure apoio.",
+                  "tente": "Descreva as janelas inesperadas. O diagnóstico cabe ao suporte.",
+                  "explanation": "A equipe recebeu sinais observáveis. Isso permite investigar uma possível ação maliciosa sem afirmar uma causa ainda incerta."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Arquivo sem confirmação",
+      "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A tela mudou",
+      "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir indícios de um problema de uma confirmação e praticar uma resposta segura em situações fictícias.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

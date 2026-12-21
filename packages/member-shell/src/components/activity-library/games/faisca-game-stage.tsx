@@ -234,6 +234,12 @@ function GameStage({
   const toy = Boolean(card) && view === 'brinquedo'
   const aulaPorEtapas =
     config.mechanic === 'aula_computacao' ||
+    config.mechanic === 'aula_exp_computacao' ||
+    config.mechanic === 'aula_rl_computacao' ||
+    config.mechanic === 'aula_vs_computacao' ||
+    config.mechanic === 'aula_aq_computacao' ||
+    config.mechanic === 'aula_iv_computacao' ||
+    config.mechanic === 'aula_ct_computacao' ||
     config.mechanic === 'aula_financas' ||
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_ct_financas'
@@ -252,7 +258,11 @@ function GameStage({
   const asked =
     toy && card
       ? card.toyPrompt
-      : falaDaRodada(prever ?? mudar ?? (segundoGesto ? (config.depois ?? prompt) : prompt))
+      : falaDaRodada(
+          prever ??
+            mudar ??
+            (segundoGesto && 'depois' in config ? (config.depois ?? prompt) : prompt),
+        )
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
@@ -312,7 +322,14 @@ function GameStage({
         <button
           type="button"
           aria-label={
-            config.mechanic === 'aula_ct_financas' || config.mechanic === 'aula_computacao'
+            config.mechanic === 'aula_ct_financas' ||
+            config.mechanic === 'aula_computacao' ||
+            config.mechanic === 'aula_exp_computacao' ||
+            config.mechanic === 'aula_rl_computacao' ||
+            config.mechanic === 'aula_vs_computacao' ||
+            config.mechanic === 'aula_aq_computacao' ||
+            config.mechanic === 'aula_iv_computacao' ||
+            config.mechanic === 'aula_ct_computacao'
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }
@@ -479,7 +496,7 @@ function GameStage({
         </div>
         {passed ? (
           <div
-            className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center"
+            className="fg-celebrate pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-center"
             aria-hidden="true"
           >
             {[0, 1, 2, 3, 4].map((index) => (
@@ -521,7 +538,7 @@ function GameStage({
               disabled={disabled}
               onClick={() => {
                 const index =
-                  aulaPorEtapas && config.depois
+                  aulaPorEtapas && 'depois' in config && config.depois
                     ? segundoGesto
                       ? result?.marks?.includes('revisada') && hints.length > 2
                         ? 2

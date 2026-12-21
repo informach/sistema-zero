@@ -1,0 +1,161 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-visionario",
+  "lessonSlug": "computacao-visionario-aula-10",
+  "title": "Da fonte à correção",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Uma barra parece o dobro\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma versão corrigida\n\nReconstruir um gráfico e publicar uma correção rastreável para o público original.\n\nVídeo ainda não gravado. Fala integral: computacao-visionario-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Apresente os volumes totais sem exagerar a diferença e cite a fonte.",
+                "hints": [
+                  "Separe altura visível e volume real.",
+                  "Em barras de volume total, use a origem zero e procure o registro."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escala",
+                  "historia": "Uma publicação sem fonte mostra barras de noventa e oito e noventa e nove litros. O eixo começa em noventa e sete. A parte visível da segunda barra mede o dobro da primeira, mas o volume cresceu só um litro. Refaça o gráfico de barras com uma base comum e confira o registro.",
+                  "titulo": "Uma barra parece o dobro",
+                  "quadro": "Volume em dois dias • 98 L e 99 L. O boletim da horta identifica a medição. Uma captura anônima corta o eixo em 97.",
+                  "grupos": [
+                    {
+                      "nome": "Início do eixo",
+                      "opcoes": ["97 L", "0 L"]
+                    },
+                    {
+                      "nome": "Fonte",
+                      "opcoes": ["Boletim datado", "Captura anônima"]
+                    },
+                    {
+                      "nome": "Diferença",
+                      "opcoes": ["1 L", "Dobrou"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "escala",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "O recorte ampliou visualmente um aumento pequeno.",
+                  "tente": "A variação é 99 menos 98. Confira no boletim identificado.",
+                  "explanation": "A nova escala mostra os volumes totais. A diferença é 1 L, com origem verificável."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atualize o boletim e avise quem recebeu a primeira versão.",
+                "hints": [
+                  "Procure o valor revisado.",
+                  "Torne a mudança visível onde a primeira versão circulou."
+                ],
+                "config": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "errata",
+                  "historia": "A equipe descobriu uma correção no registro da horta. A terceira leitura era quarenta e cinco, e não cinquenta. Quem recebeu o resumo anterior precisa conseguir localizar a mudança e conferir a fonte. Apagar silenciosamente o arquivo quebra esse caminho.",
+                  "titulo": "Uma versão corrigida",
+                  "quadro": "A turma recebeu v1 com 50%. A planilha revisada de hoje registra 45%. Preserve a referência da correção.",
+                  "grupos": [
+                    {
+                      "nome": "Valor",
+                      "opcoes": ["50%", "45%"]
+                    },
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Trocar sem aviso", "Versão, data e fonte"]
+                    },
+                    {
+                      "nome": "Avisar",
+                      "opcoes": ["Turma original", "Público externo"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_vs_computacao",
+                  "cena": "errata",
+                  "planos": [[1, 1, 0]],
+                  "ajuste": "O valor antigo já foi corrigido na fonte.",
+                  "tente": "A correção precisa de origem e de público definido.",
+                  "explanation": "A turma recebe a versão corrigida, com data e acesso à origem."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Uma barra parece o dobro",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma versão corrigida",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Reconstruir um gráfico e publicar uma correção rastreável para o público original.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

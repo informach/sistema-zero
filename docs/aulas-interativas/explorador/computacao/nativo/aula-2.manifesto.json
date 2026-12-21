@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-2",
+  "title": "Programe a entrega",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Passos de robô\n\nCriar uma rota curta e localizar o primeiro passo que impediu a entrega.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Obra na praça\n\nCriar uma rota curta e localizar o primeiro passo que impediu a entrega.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Cada seta vale uma casa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o robô até a bandeira com três setas.",
+                "hints": [
+                  "Conte as casas à direita e a subida.",
+                  "Use duas setas para a direita e uma para cima."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "entrega",
+                  "historia": "O robô do clube só entende setas. Cada seta manda andar um quadrado. A ponta mostra para onde. Vou andar com os dedos e parar em cada casa. Use três setas para levar o pacote até a bandeira. Existe mais de um caminho!",
+                  "titulo": "Passos de robô"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "entrega",
+                  "planos": [[0, 0, 1], [0, 1, 0], [1, 0, 0]],
+                  "ajuste": "Confira para que lado o robô pode andar.",
+                  "tente": "Uma seta levou o robô para fora. Troque a seta marcada.",
+                  "explanation": "Entrega feita! Você pode subir no começo, no meio ou no fim."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O robô não atravessa a pedra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conserte a entrega. Desvie da pedra.",
+                "hints": [
+                  "Troque a primeira seta que bate na pedra.",
+                  "Experimente subir logo na saída."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "obra",
+                  "historia": "Uma pedra apareceu no caminho do robô. Vamos testar o plano antigo. Opa! Ele parou. Não jogue tudo fora. Acompanhe as setas uma por uma. Em que casa dá para subir antes da pedra?",
+                  "titulo": "Obra na praça"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "obra",
+                  "planos": [[1, 0, 0]],
+                  "ajuste": "A pedra bloqueia a direita. Troque o começo.",
+                  "tente": "Depois de subir, siga pela fileira de cima.",
+                  "explanation": "Você achou o bloqueio e mudou o caminho até a bandeira."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Passos de robô",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Obra na praça",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar uma rota curta e localizar o primeiro passo que impediu a entrega.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

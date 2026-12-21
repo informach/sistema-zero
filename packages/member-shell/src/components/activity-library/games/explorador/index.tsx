@@ -11,10 +11,16 @@ import type { FaiscaGameMode } from '../faisca-game-kit'
 import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
 import { A2_FIGURAS, A2_JOGOS } from './a2-jogos'
 import { A3_FIGURAS, A3_JOGOS } from './a3-jogos'
+import { AulaAqComputacao } from './aula-aq-computacao'
 import { AulaComputacao } from './aula-computacao'
+import { AulaCtComputacao } from './aula-ct-computacao'
 import { AulaCtFinancas } from './aula-ct-financas'
+import { AulaExpComputacao } from './aula-exp-computacao'
 import { AulaExpFinancas } from './aula-exp-financas'
 import { AulaFinancas } from './aula-financas'
+import { AulaIvComputacao } from './aula-iv-computacao'
+import { AulaRlComputacao } from './aula-rl-computacao'
+import { AulaVsComputacao } from './aula-vs-computacao'
 import { I1_FIGURAS, I1_JOGOS } from './i1-jogos'
 import { I2_FIGURAS, I2_JOGOS } from './i2-jogos'
 import { I3_FIGURAS, I3_JOGOS } from './i3-jogos'
@@ -79,6 +85,12 @@ const JOGOS: ExploradorJogos = {
   ...V5_JOGOS,
   ...A1_JOGOS,
   aula_computacao: AulaComputacao,
+  aula_exp_computacao: AulaExpComputacao,
+  aula_rl_computacao: AulaRlComputacao,
+  aula_vs_computacao: AulaVsComputacao,
+  aula_aq_computacao: AulaAqComputacao,
+  aula_iv_computacao: AulaIvComputacao,
+  aula_ct_computacao: AulaCtComputacao,
   aula_financas: AulaFinancas,
   aula_exp_financas: AulaExpFinancas,
   aula_ct_financas: AulaCtFinancas,

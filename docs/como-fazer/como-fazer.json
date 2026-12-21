@@ -538,6 +538,16 @@
             "body": "Se as ilhas aparecerem na sua trilha, escolha uma parada. Clique em **Ouvir** para escutar a instrução. Cada rodada concluída vale uma estrela."
           },
           {
+            "id": "praticar-computacao",
+            "title": "Nos mapas de Computação",
+            "body": "Se o mapa aparecer na sua trilha, escolha uma missão. O que você acha que vai acontecer? Faça um teste e compare. Na Horta em Rede, use só dados de faz de conta. Peça ajuda a um adulto antes de compartilhar o boletim."
+          },
+          {
+            "id": "revisar-computacao",
+            "title": "No fim da trilha de Computação",
+            "body": "Se aparecer um simulado, confira suas escolhas antes de entregar. Depois, leia as explicações e tente outra vez o que achou difícil. Na Faísca, o desafio dá pistas enquanto você brinca."
+          },
+          {
             "id": "cinema",
             "title": "Na mostra de cinema do Realizador",
             "body": "Se tiver acesso ao Avançado de Educação financeira, abra **Meu projeto**. Guarde dois planos diferentes e escolha **Comparar**. Teste o que acontece se menos pessoas vierem."

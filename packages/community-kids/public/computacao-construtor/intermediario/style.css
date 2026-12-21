@@ -1,0 +1,1540 @@
+.map .lane {
+  grid-template-columns: 15% 17% 1fr;
+  padding: 0.38rem 1.1rem;
+  gap: 0.23rem;
+}
+.map .laneTitle h2 {
+  font-size: clamp(1.37rem, 2.25vw, 2rem);
+}
+.map .node strong {
+  font-size: clamp(1.09rem, 1.45vw, 1.4rem);
+  max-width: 10.8em;
+  padding: 0 0.2em;
+  line-height: 1.06;
+}
+.map .node {
+  justify-content: flex-start;
+  padding-top: max(0.28rem, calc(45cqh - 4rem));
+}
+.map .medal {
+  width: min(47cqh, 6.3rem);
+  flex: none;
+}
+.map .road {
+  top: 25%;
+}
+.map .heading small {
+  max-width: 20rem;
+}
+.arena {
+  --space: min(1.03rem, 3.25cqh);
+  --soft: #e7efff;
+  --stroke: #b3c9fb;
+  --edge: #a9c2fa;
+  font:
+    850 1.16rem / 1.18 Nunito,
+    sans-serif;
+}
+.board,
+.toolsx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  min-width: 0;
+  align-items: stretch;
+  justify-content: center;
+  width: 50%;
+  max-width: 42rem;
+  text-align: center;
+}
+.toolsx {
+  width: 41%;
+  max-width: 32rem;
+}
+.board {
+  align-items: center;
+}
+.toolsx .toolHead {
+  width: 100%;
+}
+.toolsx .toolHead strong {
+  text-align: left;
+  font-size: 1.53rem;
+}
+.toolsx .reset {
+  min-width: 40px;
+}
+.toolsx button,
+.board button {
+  font-weight: 900;
+}
+.capx,
+.hintx,
+.flag,
+.totals,
+.legend,
+.samplebox,
+.track,
+.recipe,
+.channel,
+.license,
+.wire,
+.record > div,
+.pixels > div,
+.pixels > i,
+.stampLine,
+.copybox,
+.illustr,
+.passCard > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.57rem;
+}
+.capx {
+  font-size: 1.56rem;
+  color: var(--deep);
+  line-height: 1.1;
+}
+.capx .ic,
+.toolsx .ic,
+.board .ic {
+  width: 1.38em;
+  height: 1.38em;
+}
+.toolsx button .ic,
+.board button .ic {
+  color: var(--blue);
+}
+.hintx,
+.legend,
+.stampLine,
+.question,
+.record,
+.copybox,
+.samplebox,
+.track,
+.recipe,
+.license,
+.tickets,
+.sandPanel {
+  width: 100%;
+  border-radius: 1.1rem;
+  padding: 0.92rem;
+  background: white;
+  border: 2px solid var(--stroke);
+}
+.hintx,
+.legend,
+.stampLine {
+  background: #e5eeff;
+  color: #153b8f;
+  font-size: 1.09rem;
+  border: 1px solid #bfd2ff;
+  padding: 0.83rem;
+  text-align: left;
+}
+.toolsx .work,
+.stepBtn {
+  color: #13387c;
+  padding: 0.82rem;
+}
+.work:disabled,
+.network:disabled:not(.on) {
+  opacity: 0.6;
+}
+.duo,
+.plan,
+.tickets,
+.copies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.78rem;
+}
+.question {
+  display: grid;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 0.72rem 0.85rem 0.96rem;
+}
+.question > b {
+  color: var(--deep);
+  font-size: 1.09rem;
+}
+.question button,
+.channel button {
+  padding: 0.6rem 0.26rem;
+}
+.duo button.on,
+.channel button.on,
+.stepBtn.on,
+.network.on {
+  background: #1958ed;
+  color: white;
+  border-color: #1958ed;
+  box-shadow: 0 0.24rem #103a9e;
+}
+.duo .on .ic,
+.toolsx .stepBtn.on .ic,
+.toolsx .network.on .ic {
+  color: white;
+}
+.totals {
+  width: 100%;
+  gap: 0.71rem;
+}
+.totals .flag {
+  flex: 1;
+  padding: 0.76rem 0.3rem;
+}
+.flag {
+  gap: 0.28rem;
+  padding: 0.35rem 0.44rem;
+  border-radius: 0.73rem;
+  font-weight: 950;
+}
+.ok,
+.built,
+.played {
+  background: #d9f8e9;
+  color: #006a4a;
+}
+.halt {
+  background: #fff0d5;
+  color: #954100;
+}
+.illustr {
+  width: 100%;
+  height: min(34cqh, 14rem);
+  background: radial-gradient(ellipse 50% 80% at 50% 45%, #e6f1ff 48%, #e6f1ff00 100%);
+}
+.illustr .pic {
+  height: 100%;
+  width: 90%;
+  filter: drop-shadow(0 0.34rem 0.04rem #132d6322);
+}
+.beltPanel {
+  width: 100%;
+  display: grid;
+  gap: 0.67rem;
+  padding: 0.9rem 0.74rem 1rem;
+  background: #e3edff;
+  border: 2px solid #afc9ff;
+  border-radius: 1.35rem;
+}
+.cargo {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.51rem;
+}
+.crate,
+.passCard {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 0.4rem;
+  padding: 0.65rem 0.18rem;
+  flex: 1;
+  font-size: 1.03rem;
+  box-shadow: 0 0.26rem #bed1ed;
+}
+.crate {
+  max-width: 14rem;
+}
+.crate i,
+.passCard i {
+  font-style: normal;
+  background: #e4eeff;
+  color: #153d97;
+  border-radius: 50%;
+  width: 1.74em;
+  height: 1.74em;
+  display: grid;
+  place-items: center;
+  font-weight: 1000;
+}
+.crate .pic {
+  width: 96%;
+  height: min(20cqh, 8.5rem);
+}
+.crate b {
+  font-size: 1.18em;
+}
+.crate small {
+  font-size: 1.05em;
+  color: #586681;
+}
+.crate.on small {
+  color: var(--blue);
+}
+.rollers {
+  height: 1.99rem;
+  border-radius: 1.3rem;
+  background:
+    radial-gradient(circle, #6086c0 18%, #c4d8fa 21% 43%, #2b4676 47%) left center / 2rem 2rem;
+  border: 0.2rem solid #243d69;
+}
+.crate .flag {
+  font-size: 0.98em;
+  gap: 0.13rem;
+  width: 94%;
+  padding: 0.4rem 0.11rem;
+}
+.game0 .board .work {
+  width: fit-content;
+  padding: 0.63rem 1.2rem;
+}
+.game0.round2 .board {
+  width: 55%;
+}
+.tickets {
+  background: #ebf2ff;
+}
+.passCard {
+  flex-direction: column;
+  font-size: 1.12rem;
+}
+.passCard i {
+  position: absolute;
+  left: 5%;
+  top: 8%;
+}
+.passCard .pic,
+.passCard > div > .ic {
+  width: min(5rem, 10cqw);
+  height: min(5rem, 14cqh);
+}
+.passCard > div {
+  height: min(5.5rem, 15cqh);
+}
+.passCard .red {
+  color: #b23a1f;
+}
+.town {
+  width: 100%;
+  height: min(78cqh, 32rem);
+  background:
+    radial-gradient(circle at 32% 30%, #cbedb4 1.25%, transparent 1.6%),
+    radial-gradient(circle at 74% 68%, #bce5aa 1.65%, transparent 2%), #e5f8df;
+  background-size: 25% 26%;
+  border: 2px solid #aed7a0;
+  border-radius: 1.33rem;
+  position: relative;
+}
+.roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.place {
+  position: absolute;
+  flex-direction: column;
+  gap: 0.41rem;
+  width: 32%;
+  height: 34%;
+  padding: 0.25rem;
+  font-size: 1.1rem;
+}
+.board .place .ic {
+  width: 2.6em;
+  height: 2.6em;
+  max-height: 46%;
+}
+.p0,
+.p2 {
+  left: 2%;
+}
+.p1,
+.p3 {
+  right: 2%;
+}
+.p0,
+.p1 {
+  top: 4%;
+}
+.p2,
+.p3 {
+  bottom: 4%;
+}
+.plan b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46rem;
+  border: 2px solid #afc5ef;
+  background: white;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  font-size: 1.21em;
+}
+.plan .built {
+  background: #dcf7ea;
+  border-color: #6dd3b6;
+}
+.pixels {
+  align-self: center;
+  display: grid;
+  grid-template-columns: 0.47fr repeat(3, minmax(0, 1fr));
+  grid-template-rows: 0.4fr repeat(3, minmax(0, 1fr));
+  gap: 0.32rem;
+  width: min(96%, 53cqh, 22rem);
+  aspect-ratio: 1;
+}
+.pixel {
+  font:
+    bold 1.94rem Baloo,
+    sans-serif;
+  line-height: 1;
+  position: relative;
+  padding: 0.12rem;
+  min-height: 0;
+  background: white;
+  box-shadow: none;
+  border: 2px solid #b4c8f0;
+  border-radius: 0.72rem;
+  overflow: hidden;
+}
+.pixels .pixel b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+}
+.pixel.high {
+  background: #e2ebff;
+  color: #1246cf;
+}
+.pixels .pixel.on {
+  box-shadow: none;
+}
+.pixel.selected {
+  border-color: #ee9715;
+  outline: 3px solid #e99303;
+  outline-offset: -3px;
+}
+.pixels i {
+  font-style: normal;
+  color: #1445a6;
+}
+.legend {
+  width: fit-content;
+  padding: 0.46rem 1.3rem;
+}
+.legend b {
+  border: 1px solid var(--stroke);
+  border-radius: 0.4rem;
+  background: white;
+  padding: 0.2rem 0.45rem;
+}
+.channel > button,
+.channel > b {
+  flex: 1;
+}
+.channel > b {
+  width: 2.3em;
+  flex: none;
+  background: #c33034;
+  color: white;
+  padding: 0.45rem;
+  border-radius: 0.6rem;
+}
+.channel:nth-of-type(4) > b {
+  background: #008252;
+}
+.channel:nth-of-type(5) > b {
+  background: #1a5ae6;
+}
+.recipe {
+  font-size: 1.27em;
+  gap: 0.8rem;
+}
+.recipe span {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.6rem;
+  border: 2px solid #c37a00;
+}
+.record {
+  padding: 0.42rem 1rem;
+}
+.record > div {
+  justify-content: space-between;
+  padding: 0.76rem 0.2rem;
+  text-align: left;
+}
+.record > div + div {
+  border-top: 1px solid #c9d5ec;
+}
+.record b {
+  color: #1445ad;
+  text-align: right;
+}
+.license {
+  text-align: left;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+.license .pic {
+  width: 22%;
+  height: min(6.4rem, 20cqh);
+}
+.license strong {
+  display: block;
+  margin-bottom: 0.33rem;
+  font-size: 1.42rem;
+  color: var(--deep);
+}
+.license span {
+  font-size: 1.09rem;
+}
+.samplebox {
+  height: min(30cqh, 13rem);
+  border-style: dashed;
+  overflow: hidden;
+}
+.samplebox .pic {
+  width: 85%;
+  height: 100%;
+}
+.samplebox.cropx .pic {
+  transform: scale(1.8);
+}
+.samplebox.soundx {
+  color: #5d25b2;
+  font-size: 1.6rem;
+}
+.copies {
+  width: 100%;
+}
+.copybox {
+  flex-direction: column;
+  padding: 1rem 0.48rem;
+}
+.copybox .illustr {
+  height: min(28cqh, 11rem);
+}
+.copybox .capx {
+  font-size: 1.31rem;
+}
+.offline,
+.pale {
+  opacity: 0.54;
+  filter: grayscale(1);
+}
+.track {
+  gap: 0.67rem;
+  padding: 0.64rem;
+}
+.trackItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.4rem 0.14rem;
+  min-height: 4.8rem;
+  font-size: 1.04rem;
+  border-style: dashed;
+}
+.trackItem.played {
+  border-color: #019c71;
+}
+.trackItem b {
+  overflow-wrap: anywhere;
+}
+.wire {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 0.59rem;
+  text-align: left;
+}
+.wire b {
+  display: grid;
+  text-align: center;
+  place-items: center;
+  width: 40%;
+  min-height: 3.54rem;
+  margin-left: auto;
+  border: 2px dashed #89abec;
+  border-radius: 0.7rem;
+  background: #eef4ff;
+  color: #17409d;
+  font-size: 0.95em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes spinbelt {
+    to {
+      background-position-x: 2rem;
+    }
+  }
+  @keyframes beatx {
+    50% {
+      transform: translateY(-0.46rem);
+    }
+  }
+  .rollers.running {
+    animation: spinbelt 0.55s linear infinite;
+  }
+  .pulse .pic,
+  .crate.pulse,
+  .soundx .pic {
+    animation: beatx 0.48s ease 2;
+  }
+}
+@media (max-width: 920px) {
+  .arena {
+    font-size: 1.03rem;
+    gap: 2cqw;
+  }
+  .board {
+    width: 53%;
+  }
+  .toolsx {
+    width: 44%;
+  }
+  .map .heading small {
+    font-size: 0.91rem;
+  }
+  .map h1 {
+    font-size: 1.84rem;
+  }
+  .map .tools .listen span {
+    display: none;
+  }
+  .map .lane {
+    grid-template-columns: 13% 16% 1fr;
+    padding: 0.38rem 0.56rem;
+  }
+  .map .laneTitle h2 {
+    font-size: 1.19rem;
+  }
+  .crate {
+    font-size: 0.95rem;
+  }
+  .crate .flag .ic {
+    display: none;
+  }
+  .passCard .pic {
+    width: 3rem;
+  }
+}
+@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px) {
+  .map header .heading small {
+    font-size: 0.82rem;
+    max-width: 14rem;
+  }
+  .map .heading h1 {
+    font-size: 1.47rem;
+  }
+  .map .tools .meter {
+    font-size: 1rem;
+  }
+  .map .lane {
+    grid-template-columns: 1fr;
+    grid-template-rows: 24% 76%;
+    padding: 0.42rem 0.35rem;
+    gap: 0;
+  }
+  .map .banner {
+    height: 26%;
+    width: 17%;
+    top: 0;
+    left: 4%;
+  }
+  .map .laneTitle {
+    transform: none;
+    align-self: center;
+    text-align: left;
+    grid-area: 1 / 1;
+    margin-left: 22%;
+  }
+  .map .laneTitle h2 {
+    font-size: 1.32rem;
+    text-align: left;
+    max-width: none;
+  }
+  .map .trail {
+    grid-area: 2 / 1;
+  }
+  .map .node {
+    padding: 0.33rem 0.18rem 0;
+    justify-content: center;
+  }
+  .map .medal {
+    width: min(32cqh, 5.1rem);
+  }
+  .map .node strong {
+    font-size: 1.01rem;
+    max-width: 9.7rem;
+    margin-top: 0.27rem;
+  }
+  .map .road {
+    top: 20%;
+  }
+  .map .node .stars {
+    gap: 0.29rem;
+    padding: 0.1rem 0.35rem;
+  }
+  .arena {
+    --space: min(0.77rem, 1.78cqh);
+    gap: min(1.45rem, 3.46cqh);
+    font-size: 1.07rem;
+  }
+  .arena .board,
+  .arena .toolsx,
+  .game0.round2 .arena .board {
+    width: min(100%, 38rem);
+    flex: none;
+  }
+  .toolsx .toolHead strong,
+  .capx {
+    font-size: 1.31rem;
+  }
+  .hintx,
+  .legend,
+  .stampLine,
+  .recipe,
+  .question,
+  .license,
+  .track,
+  .tickets,
+  .wire,
+  .record,
+  .copybox {
+    padding: 0.53rem 0.61rem;
+  }
+  .toolsx .work,
+  .stepBtn {
+    padding: 0.53rem;
+  }
+  .illustr {
+    height: 18cqh;
+  }
+  .cargo {
+    gap: 0.39rem;
+  }
+  .crate {
+    font-size: 1rem;
+    padding: 0.23rem 0.12rem;
+    gap: 0.16rem;
+  }
+  .crate .pic {
+    height: 11cqh;
+  }
+  .crate i,
+  .passCard i {
+    font-size: 0.91rem;
+  }
+  .beltPanel {
+    padding: 0.56rem 0.48rem;
+    gap: 0.37rem;
+  }
+  .rollers {
+    height: 1.44rem;
+  }
+  .crate .flag {
+    padding: 0.28rem 0.1rem;
+  }
+  .question {
+    gap: 0.32rem;
+  }
+  .question > b,
+  .hintx,
+  .legend,
+  .stampLine {
+    font-size: 1.04rem;
+  }
+  .question button {
+    padding: 0.34rem 0.12rem;
+  }
+  .tickets,
+  .duo,
+  .plan {
+    gap: 0.58rem;
+  }
+  .passCard .pic,
+  .passCard > div > .ic,
+  .passCard > div {
+    height: 7cqh;
+    width: auto;
+  }
+  .passCard {
+    font-size: 1rem;
+    gap: 0.11rem;
+    padding: 0.32rem 0.07rem;
+  }
+  .passCard i {
+    font-size: 0.82rem;
+  }
+  .town {
+    height: 48cqh;
+  }
+  .place {
+    font-size: 1rem;
+    gap: 0.1rem;
+  }
+  .place .ic {
+    max-height: 40%;
+  }
+  .plan b {
+    font-size: 1.12rem;
+    padding: 0.58rem;
+  }
+  .trackItem {
+    font-size: 1rem;
+    min-height: 4.05rem;
+  }
+  .track {
+    gap: 0.4rem;
+  }
+  .pixels {
+    width: min(100%, 36cqh, 18rem);
+    gap: 0.27rem;
+  }
+  .pixel {
+    font-size: 1.6rem;
+    border-width: 1.6px;
+    border-radius: 0.5rem;
+  }
+  .legend {
+    padding: 0.24rem 0.7rem;
+  }
+  .game4:not(.round0) .pixels {
+    width: 36cqh;
+  }
+  .channel > button {
+    padding: 0.34rem 0.1rem;
+  }
+  .recipe {
+    padding: 0.35rem;
+  }
+  .recipe span {
+    height: 1.6rem;
+    width: 1.6rem;
+  }
+  .license .pic {
+    height: min(11cqh, 5rem);
+  }
+  .license strong {
+    font-size: 1.23rem;
+  }
+  .samplebox {
+    height: 15cqh;
+  }
+  .copybox .illustr {
+    height: 17cqh;
+  }
+  .copybox .capx {
+    font-size: 1.15rem;
+  }
+  .wire b {
+    min-height: 3rem;
+  }
+  .record > div {
+    padding: 0.53rem 0.14rem;
+  }
+  .game0.round1 .capx {
+    display: none;
+  }
+}
+@media (max-height: 760px) and (max-aspect-ratio: 1 / 1),
+  (max-height: 760px) and (max-width: 740px) and (min-height: 556px) {
+  .arena {
+    --space: 1.42cqh;
+    gap: 2.36cqh;
+  }
+  .arena button:not(.pixel) {
+    min-height: 36px;
+  }
+  .arena .illustr {
+    height: 15cqh;
+  }
+  .arena .reset {
+    min-height: 36px;
+    min-width: 36px;
+    width: 36px;
+  }
+  .map .node strong {
+    font-size: 0.98rem;
+  }
+  .map .node {
+    justify-content: flex-start;
+  }
+  .map .medal {
+    width: min(29cqh, 4.4rem);
+  }
+  .question,
+  .legend,
+  .hintx,
+  .stampLine,
+  .license,
+  .copybox,
+  .wire,
+  .tickets,
+  .track,
+  .record,
+  .recipe {
+    padding: 0.32rem 0.43rem;
+  }
+  .question > b {
+    font-size: 1rem;
+  }
+  .toolsx .work {
+    padding: 0.31rem;
+  }
+  .trackItem {
+    font-size: 0.95rem;
+  }
+  .toolsx .toolHead strong,
+  .capx {
+    font-size: 1.22rem;
+  }
+  .arena .pixels {
+    width: 34cqh;
+  }
+  .arena .pixel {
+    font-size: 1.32rem;
+  }
+  .game4:not(.round0) .pixels {
+    width: 32cqh;
+  }
+  .game4:not(.round0) .legend {
+    display: none;
+  }
+  .crate .pic {
+    height: 9cqh;
+  }
+  .beltPanel {
+    padding: 0.32rem;
+  }
+  .passCard .pic,
+  .passCard > div,
+  .passCard > div > .ic {
+    height: 6cqh;
+  }
+  .place .ic {
+    max-height: 37%;
+  }
+  .game0.round1 .toolsx small {
+    display: none;
+  }
+}
+@media (max-height: 555px) and (min-aspect-ratio: 1001 / 1000),
+  (min-width: 741px) and (max-height: 630px) and (min-aspect-ratio: 1001 / 1000) {
+  .map .node {
+    padding: 0.26rem 0.11rem;
+    justify-content: center;
+  }
+  .map .node strong {
+    font-size: 1.02rem;
+    line-height: 1;
+  }
+  .map .medal {
+    width: min(40cqh, 5.4rem);
+  }
+  .map .laneTitle h2 {
+    font-size: 1.18rem;
+  }
+  .map h1 {
+    font-size: 1.52rem;
+  }
+  .arena {
+    --space: 2.65cqh;
+    font-size: 1.06rem;
+    gap: 1.7cqw;
+  }
+  .arena button:not(.pixel) {
+    min-height: 3.1rem;
+  }
+  .arena .reset {
+    width: 3.21rem;
+    min-width: 3.21rem;
+  }
+  .toolsx .work,
+  .hintx,
+  .legend,
+  .stampLine,
+  .question,
+  .recipe,
+  .record,
+  .copybox,
+  .track,
+  .wire,
+  .tickets,
+  .license,
+  .channel > button,
+  .question button,
+  .stepBtn {
+    padding: 0.34rem 0.42rem;
+  }
+  .toolsx .toolHead strong,
+  .capx {
+    font-size: 1.25rem;
+  }
+  .duo,
+  .plan,
+  .tickets {
+    gap: 0.48rem;
+  }
+  .question {
+    gap: 0.23rem;
+  }
+  .question > b {
+    font-size: 1rem;
+  }
+  .crate {
+    padding: 0.13rem;
+    gap: 0.16rem;
+  }
+  .game0.round1 .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .game0.round1 .question > b {
+    width: 33%;
+  }
+  .game0.round1 .duo {
+    flex: 1;
+  }
+  .game0.round1 .question button {
+    font-size: 0.97rem;
+  }
+  .passCard {
+    font-size: 1rem;
+    padding: 0.25rem 0.12rem;
+    gap: 0.14rem;
+  }
+  .passCard .pic,
+  .passCard > div > .ic,
+  .passCard > div {
+    height: 14cqh;
+  }
+  .town {
+    height: 83cqh;
+  }
+  .pixels {
+    width: 57cqh;
+  }
+  .pixel {
+    font-size: 1.36rem;
+  }
+  .crate .flag .ic {
+    display: none;
+  }
+  .crate .flag {
+    font-size: 0.96em;
+  }
+  .beltPanel {
+    padding: 0.32rem;
+    gap: 0.26rem;
+  }
+  .record > div {
+    padding: 0.4rem;
+  }
+  .trackItem {
+    font-size: 0.95rem;
+  }
+  .wire b {
+    min-height: 3rem;
+  }
+}
+@media (max-aspect-ratio: 1 / 1), (max-width: 740px) and (min-height: 556px) {
+  .map .lane .banner {
+    width: 17%;
+    left: 4%;
+    height: 23%;
+    top: 2%;
+  }
+  .map .node {
+    justify-content: flex-start;
+    padding-top: min(3.9cqh, 0.83rem);
+  }
+  .map .medal {
+    width: min(34cqh, 5.3rem);
+  }
+  .arena {
+    gap: 1.4vh;
+  }
+  .board,
+  .toolsx {
+    --space: 1.34cqh;
+  }
+  .game0:not(.round0) .capx {
+    display: none;
+  }
+  .game0:not(.round0) .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.39rem 0.54rem;
+    gap: 0.35rem;
+  }
+  .game0:not(.round0) .question > b {
+    width: 33%;
+    line-height: 1.1;
+    font-size: 1rem;
+  }
+  .game0:not(.round0) .duo {
+    flex: 1;
+    gap: 0.34rem;
+  }
+  .game0:not(.round0) .duo button {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  .game0.round2 .toolsx .hintx {
+    padding: 0.36rem;
+  }
+  .game0:not(.round0) .crate i {
+    position: absolute;
+    top: 0.22rem;
+    left: 0.18rem;
+    font-size: 0.8rem;
+  }
+  .game0:not(.round0) .crate .pic {
+    height: 10cqh;
+  }
+  .game0.round2 .crate .pic {
+    width: 72%;
+    transform: translateX(9%);
+  }
+  .game0.round2 .crate b {
+    font-size: 1.02em;
+  }
+  .game3 .pixels,
+  .game4 .pixels {
+    width: min(31cqh, 17.6rem);
+  }
+  .game4:not(.round0) .pixels {
+    width: min(32cqh, 18rem);
+  }
+  .game4:not(.round0) .legend {
+    display: none;
+  }
+  .game5.round2 .illustr {
+    height: 11cqh;
+  }
+  .game1.round2 .passCard > div,
+  .game1.round2 .passCard .pic,
+  .game1.round2 .passCard > div > .ic {
+    height: 5.7cqh;
+  }
+  @container (height < 425px) {
+    .game0:not(.round0) .crate .pic {
+      height: 9cqh;
+    }
+    .game0.round2 .crate .flag {
+      font-size: 0.9rem;
+      padding: 0.09rem;
+    }
+    .game0:not(.round0) .crate {
+      gap: 0.08rem;
+      padding: 0.15rem 0.07rem;
+    }
+    .game0.round2 .board .work {
+      padding: 0.29rem 0.7rem;
+    }
+    .game0.round2 .hintx {
+      font-size: 0.96rem;
+    }
+    .game1.round2 .capx,
+    .game5.round2 .illustr {
+      display: none;
+    }
+    .game3 .legend {
+      padding: 0.18rem;
+    }
+    .game4:not(.round0) .capx {
+      display: none;
+    }
+    .game0.round2 .rollers {
+      height: 0.89rem;
+    }
+  }
+}
+@media (max-height: 365px) and (min-aspect-ratio: 1001 / 1000) {
+  .game0.round2 .capx {
+    display: none;
+  }
+  .game0.round2 .hintx,
+  .game0.round2 .question {
+    padding: 0.19rem 0.32rem;
+  }
+}
+.play .toolsx .toolHead {
+  display: flex;
+}
+.play .toolsx .toolHead strong {
+  display: block;
+}
+@media (max-width: 480px) {
+  .map .laneTitle h2 {
+    margin-left: 0.7rem;
+  }
+  .map .medal {
+    width: min(31cqh, 5rem);
+  }
+}
+.game0.round2 .crate .flag {
+  line-height: 1.05;
+}
+.game1 .passCard.on::after {
+  content: "✓";
+  position: absolute;
+  top: 5%;
+  right: 4%;
+  width: 1.44em;
+  height: 1.44em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1755e4;
+  color: white;
+}
+.partScore {
+  display: inline-block;
+  margin-left: 0.65rem;
+  letter-spacing: 0;
+  padding: 0.16em 0.57em;
+  border-radius: 1em;
+  color: var(--dark);
+  border: 1px solid var(--line);
+  background: white;
+}
+.map .laneTitle small {
+  white-space: nowrap;
+}
+.medal {
+  background: linear-gradient(150deg, #ffffff23, transparent 70%), var(--accent);
+  box-shadow:
+    inset 0 -0.23rem #071d5324,
+    0 0.24rem #18295126;
+}
+.play .board .crate.on {
+  background: #e7f0ff;
+  border-color: #1b59f5;
+}
+.crate.on i {
+  color: white;
+  background: #114fe6;
+}
+.crate.on:after {
+  content: "✓";
+  display: grid;
+  position: absolute;
+  top: 0.24rem;
+  right: 0.27rem;
+  background: #1656ea;
+  color: white;
+  border-radius: 50%;
+  place-items: center;
+  width: 1.48em;
+  height: 1.48em;
+}
+.guidePixel {
+  background: #ffdf8a;
+  outline: 1px solid #b97500;
+}
+.recipe {
+  font-size: 1.12em;
+  gap: 0.5em;
+}
+.recipe .ic {
+  width: 1.1em;
+  height: 1.1em;
+}
+.recipe span {
+  border: 1px solid #14275340;
+}
+.recipe span:last-of-type {
+  outline: 1px solid #a2b7e9;
+  outline-offset: 2px;
+}
+.version {
+  border-radius: 1.5rem;
+  padding: 0.26rem 0.8rem;
+  background: #f2f5fa;
+  color: #3b5272;
+}
+.v1 {
+  background: #e8efff;
+  color: #153885;
+}
+.v2 {
+  background: #dbf9ea;
+  color: #006944;
+}
+.record > div .ic {
+  color: #1552db;
+  width: 1.2em;
+  height: 1.2em;
+}
+.record > div b {
+  margin-left: auto;
+}
+.chart {
+  width: 95%;
+  max-width: 30rem;
+  display: grid;
+  gap: 0.8rem;
+  background: #e9f1ff;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+}
+.chart > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+}
+.chart i {
+  border-radius: 0.35rem;
+  height: 1.45rem;
+  background: #2762ee;
+}
+.chart > div + div i {
+  background: #018662;
+}
+
+.trackItem.played {
+  background: #def9ed;
+  color: #006744;
+}
+.duetLink,
+.duetExit {
+  margin: 0.8rem auto 1.2rem;
+  color: #1647bc;
+}
+.duetLink {
+  border-color: #699af8;
+  background: #f3f7ff;
+}
+.duet {
+  width: min(95vw, 46rem);
+  padding: 1.7rem;
+}
+.duet .actions,
+.workshop,
+.workshop > div,
+.miniCell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.duet .actions {
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.duet .main .ic {
+  width: 1.24em;
+  height: 1.24em;
+}
+.duet small {
+  margin-top: 0.55rem;
+}
+.workshop {
+  gap: 1.3rem;
+}
+.workshop > div {
+  flex: 1;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.workshop strong {
+  font-size: 1.35rem;
+  color: #163887;
+}
+.miniPaper {
+  width: min(100%, 34dvh, 18rem);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.36rem;
+  padding: 0.53rem;
+  background: #e8f0ff;
+  border-radius: 1rem;
+}
+.miniCell {
+  font:
+    800 1.8rem Baloo,
+    sans-serif;
+  border: 2px solid #acc5fa;
+  border-radius: 0.57rem;
+  padding: 0;
+  box-shadow: none;
+  aspect-ratio: 1;
+  width: 100%;
+  min-height: 0;
+  background: white;
+}
+.miniCell.on,
+.miniCell.painted {
+  background: #285be7;
+  outline: none;
+  box-shadow: none;
+  border-color: #1241c4;
+}
+.miniCell:focus-visible,
+.pixel:focus-visible,
+.play button:focus-visible {
+  outline: 3px solid #7424bb !important;
+  outline-offset: 1px !important;
+}
+.duetKey {
+  margin: 0.9rem auto;
+  color: #1648ad;
+}
+.duetExit {
+  box-shadow: none;
+  border: 0;
+  margin-bottom: 0;
+}
+@media (max-width: 680px) {
+  .duet {
+    padding: 1rem 0.72rem;
+  }
+  .duet small {
+    margin-top: 1rem;
+    font-size: 0.91rem;
+  }
+  .duet h2 {
+    margin-top: 1.4rem;
+  }
+  .workshop {
+    gap: 0.5rem;
+  }
+  .workshop strong {
+    font-size: 1.1rem;
+  }
+  .miniPaper {
+    padding: 0.28rem;
+    gap: 0.18rem;
+  }
+  .miniCell {
+    font-size: 1.32rem;
+  }
+  .duet .main {
+    font-size: 1.2rem;
+    padding: 0.6rem 0.76rem;
+  }
+  .duet .actions {
+    gap: 0.4rem;
+  }
+  .duet .close {
+    top: 0.28rem;
+    right: 0.24rem;
+  }
+  .chart {
+    padding: 0.36rem 0.7rem;
+    gap: 0.29rem;
+  }
+  .chart > div {
+    font-size: 1rem;
+    gap: 0.72rem;
+  }
+  .chart i {
+    height: 1rem;
+  }
+  .record > div {
+    font-size: 1rem;
+  }
+  .recipe {
+    font-size: 1.03rem;
+  }
+  .game0.round2 .crate.on:after {
+    right: 0.1rem;
+    top: 0.11rem;
+    font-size: 0.82rem;
+  }
+  .game0.round2 .crate.on i {
+    left: 0.05rem;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .duet {
+    padding: 0.6rem 1rem;
+    width: 95vw;
+  }
+  .duet small,
+  .duetExit {
+    display: none;
+  }
+  .duet h2 {
+    margin: 0 0 0.2rem;
+  }
+  .duet p {
+    margin: 0 auto 0.3rem;
+    font-size: 1rem;
+    width: 86%;
+  }
+  .workshop {
+    gap: 0.3rem;
+  }
+  .workshop > div {
+    gap: 0.25rem;
+  }
+  .workshop strong {
+    font-size: 1rem;
+  }
+  .miniPaper {
+    width: 37dvh;
+    padding: 0.25rem;
+    gap: 0.23rem;
+  }
+  .miniCell {
+    font-size: 1.24rem;
+  }
+  .duetKey {
+    margin: 0.2rem auto;
+  }
+  .duet .actions button {
+    min-height: 34px;
+    font-size: 1.15rem;
+  }
+}
+.miniCell.mismatch {
+  outline: 3px solid #ca4800;
+  outline-offset: -3px;
+  border-color: #ffaa22;
+}
+.levelCount {
+  display: inline-block;
+  font-size: 0.91em;
+  padding: 0.2rem 0.6rem;
+  color: #173d8e;
+  border-radius: 1rem;
+  background: #e9f2ff;
+}
+.confirmed {
+  width: auto;
+  color: #006644;
+  border-color: #9bdcc0;
+  background: #e2faef;
+}
+.chart > div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr 1.5em;
+  text-align: right;
+  gap: 0.7em;
+}
+
+.chart > div:first-child i {
+  width: 100%;
+}
+.chart > div + div i {
+  width: 75%;
+}
+.pixels .pixel.paired {
+  outline: 0.19rem solid #dd8400;
+  outline-offset: -0.18rem;
+}
+.pixels .pixel.paired b {
+  border: 1px solid white;
+}
+@media (max-width: 480px) {
+  .map header .heading small {
+    font-size: 0.82rem;
+    max-width: 10rem;
+  }
+}

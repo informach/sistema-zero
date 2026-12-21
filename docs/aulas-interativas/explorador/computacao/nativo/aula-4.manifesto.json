@@ -1,0 +1,131 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-4",
+  "title": "A hora de parar",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O sinal do trem\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Já chegamos?\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Olhe a bandeira antes de cada passo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Pare na bandeira. Escolha a regra e preveja quantos passos dará.",
+                "hints": [
+                  "Três passos podem levar o trem longe demais.",
+                  "Conte os espaços entre o trem e a bandeira."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "parada",
+                  "historia": "O trem passeia por uma linha de estações. Uma regra manda andar sempre três casas. Outra manda olhar antes de cada passo. Já cheguei à bandeira? Se sim, paro. Se ainda não, ando uma casa. A bandeira pode mudar de lugar a cada volta.",
+                  "titulo": "O sinal do trem"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "parada",
+                  "planos": [[1, 2]],
+                  "ajuste": "Três passos passam da bandeira. Teste a regra que olha o sinal.",
+                  "tente": "Conte as mudanças de casa, sem contar a partida.",
+                  "explanation": "O trem andou duas casas. A bandeira fez o trem parar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Primeiro olhe onde o trem está.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A bandeira está na partida. Faça o trem parar lá.",
+                "hints": [
+                  "Procure a regra que olha antes de andar.",
+                  "Se já chegou, precisa sair do lugar?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "partida",
+                  "historia": "Mudamos a bandeira. Agora ela está bem na estação de partida! Vou perguntar de novo, antes de ligar o motor. O trem já está na bandeira? Mostre com os dedos quantos passos ele deve dar. Pode ser nenhum.",
+                  "titulo": "Já chegamos?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "partida",
+                  "planos": [[1, 0]],
+                  "ajuste": "Com três passos o trem sai da estação. Use o sinal.",
+                  "tente": "O trem já chegou. Tente zero passos.",
+                  "explanation": "Zero passos! O trem viu a bandeira antes de andar."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O sinal do trem",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Já chegamos?",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

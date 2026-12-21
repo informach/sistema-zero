@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-construtor",
+  "lessonSlug": "computacao-construtor-aula-10",
+  "title": "Investigação no mural",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: A ponte está aberta?\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A revisão do relatório\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte sua ideia e teste. Use as pistas para rever uma escolha.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Duas publicações podem repetir a mesma fonte.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre a inspeção de hoje e uma confirmação independente.",
+                "hints": [
+                  "Procure quem esteve na ponte hoje.",
+                  "Uma segunda equipe precisa ter conferido por conta própria."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "fontes",
+                  "historia": "O mural tem uma notícia antiga, um aviso da equipe de hoje e uma cópia do aviso. Para decidir sobre a ponte, precisamos saber quem observou, quando e com que evidência. Uma cópia não é uma nova observação. Vamos comparar o relatório com o registro de outra equipe.",
+                  "titulo": "A ponte está aberta?",
+                  "quadro": "Hoje é dia 12. A turma precisa de uma informação atual.",
+                  "grupos": [
+                    {
+                      "nome": "Inspeção",
+                      "opcoes": ["Blog do dia 4", "Equipe do dia 12", "Repostagem"]
+                    },
+                    {
+                      "nome": "Confirmação",
+                      "opcoes": ["Cópia do aviso", "Vistoria dos guardas"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "fontes",
+                  "planos": [[1, 1]],
+                  "ajuste": "Compare a data e quem fez a inspeção, não o destaque do título.",
+                  "tente": "Uma cópia repete o aviso. Procure a outra vistoria.",
+                  "explanation": "Duas equipes observaram a ponte fechada hoje. A notícia antiga já não orienta a visita."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Uma única exceção pode derrubar uma frase sobre todos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Confira o palpite e monte uma conclusão com a origem da ideia.",
+                "hints": [
+                  "Que registro tem outra cor?",
+                  "Conte o que foi observado e indique quem revisou."
+                ],
+                "config": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "palpite",
+                  "historia": "Uma ferramenta de inteligência artificial sugeriu que todas as aves registradas eram azuis. A planilha tem três observações. Examine cada registro, procure uma exceção e escreva uma conclusão que os dados apoiam. Guarde também a origem da sugestão.",
+                  "titulo": "A revisão do relatório",
+                  "quadro": "Palpite da ferramenta • Todas as aves eram azuis.",
+                  "grupos": [
+                    {
+                      "nome": "Registro que contradiz",
+                      "opcoes": ["1 · Azul", "2 · Verde", "3 · Azul"]
+                    },
+                    {
+                      "nome": "Conclusão",
+                      "opcoes": ["Todas azuis", "Nenhuma azul", "Duas azuis e uma verde"]
+                    },
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["Ferramenta e revisão da turma", "Só a ferramenta"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_ct_computacao",
+                  "cena": "palpite",
+                  "planos": [[1, 2, 0]],
+                  "ajuste": "Esse registro combina com o palpite. Procure uma exceção.",
+                  "tente": "A conclusão deve respeitar as três observações e reconhecer a sugestão da ferramenta.",
+                  "explanation": "Você corrigiu a sugestão com evidência, contou as três aves e identificou a ajuda recebida."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "A ponte está aberta?",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A revisão do relatório",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-inventor",
+  "lessonSlug": "computacao-inventor-aula-15",
+  "title": "Uma página para a turma",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Manual jogável\n\nCriar, documentar e preparar uma página jogável para um público autorizado.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a15-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Revisão de publicação\n\nCriar, documentar e preparar uma página jogável para um público autorizado.\n\nVídeo ainda não gravado. Fala integral: computacao-inventor-a15-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Escolha sua versão. O manual deve acompanhar a regra do jogo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Crie uma página de jogo com título, meta e tema.",
+                "hints": [
+                  "O título dá uma identidade à página.",
+                  "Defina a meta e escolha as cores."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pagina",
+                  "historia": "Uma boa página diz o que fazer, para quem foi criada e quem contribuiu. Escolha um título, defina a meta de uma fase e escolha um tema visual. A página monta o jogo e o manual com essas decisões. Você pode baixar a criação e testar localmente antes de compartilhar.",
+                  "titulo": "Manual jogável",
+                  "quadro": "Escolha sua versão. O manual deve acompanhar a regra do jogo.",
+                  "grupos": [
+                    {
+                      "nome": "Título",
+                      "opcoes": ["Salto lunar", "Rota das estrelas"]
+                    },
+                    {
+                      "nome": "Meta",
+                      "opcoes": ["2 pontos", "3 pontos"]
+                    },
+                    {
+                      "nome": "Tema",
+                      "opcoes": ["Aurora", "Pôr do sol"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "pagina",
+                  "planos": [
+                    [0, 0, 0],
+                    [0, 0, 1],
+                    [0, 1, 0],
+                    [0, 1, 1],
+                    [1, 0, 0],
+                    [1, 0, 1],
+                    [1, 1, 0],
+                    [1, 1, 1]
+                  ],
+                  "ajuste": "Escolha um título para seu jogo.",
+                  "tente": "Complete as decisões para montar o manual.",
+                  "explanation": "Página pronta para teste. Confira as instruções com alguém antes de publicar."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "O desenho está liberado. A foto não tem autorização.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Prepare o mural da turma com autorização e créditos.",
+                "hints": [
+                  "Confira a permissão para a imagem escolhida.",
+                  "Registre tanto o trabalho da equipe quanto o apoio usado."
+                ],
+                "config": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "publicar",
+                  "historia": "A equipe definiu a meta e revisou o manual. O sistema forneceu a base do jogo. Na capa há um desenho autorizado da turma e uma foto de alguém que não deu permissão. Prepare uma publicação restrita com os créditos das contribuições. Esta prévia apenas simula a publicação.",
+                  "titulo": "Revisão de publicação",
+                  "quadro": "O desenho está liberado. A foto não tem autorização.",
+                  "grupos": [
+                    {
+                      "nome": "Capa",
+                      "opcoes": ["Foto do colega", "Desenho da turma"]
+                    },
+                    {
+                      "nome": "Créditos",
+                      "opcoes": ["Equipe e base do sistema", "Só minha autoria"]
+                    },
+                    {
+                      "nome": "Público",
+                      "opcoes": ["Internet aberta", "Turma autorizada"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_iv_computacao",
+                  "cena": "publicar",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "A foto ainda não tem autorização. Escolha a capa que podemos usar.",
+                  "tente": "Confira quem contribuiu e limite a visualização ao público combinado.",
+                  "explanation": "Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Manual jogável",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Revisão de publicação",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Criar, documentar e preparar uma página jogável para um público autorizado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

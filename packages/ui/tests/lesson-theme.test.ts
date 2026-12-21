@@ -131,3 +131,15 @@ test('universal rules style the document scrollbar as well as nested scroll area
   )
   expect(creator).not.toContain(':where(body:has(.sz-lesson-ui)) *::-webkit-scrollbar')
 })
+
+test('Família e Escola carregam o tabuleiro, os comandos e a orientação das práticas de Computação', () => {
+  for (const host of ['familia', 'escola']) {
+    const css = readFileSync(
+      resolve(import.meta.dir, '../../' + host + '/src/app/globals.generated.css'),
+      'utf8',
+    )
+    const games = css.indexOf('@import "../../../member-shell/src/styles/faisca-games.css"')
+    expect(games).toBeGreaterThan(-1)
+    expect(games).toBeLessThan(css.indexOf('@source "'))
+  }
+})

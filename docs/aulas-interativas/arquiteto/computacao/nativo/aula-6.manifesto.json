@@ -1,0 +1,169 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-arquiteto",
+  "lessonSlug": "computacao-arquiteto-aula-6",
+  "title": "Dois balcões, um estoque",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Repartir o trabalho\n\nDividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a06-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A última gravação\n\nDividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.\n\nVídeo ainda não gravado. Fala integral: computacao-arquiteto-a06-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "As caixas têm 2, 5, 4 e 1 kits. Divida a fila em dois lotes. Combinar os totais é imediato no modelo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte quatro caixas em dois minutos e reúna os totais.",
+                "hints": [
+                  "O segundo balcão recebe as caixas restantes.",
+                  "A maior soma parcial não inclui as caixas do outro balcão."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "paralelo",
+                  "historia": "Cada balcão leva um minuto por caixa para contar os kits. Se os dois trabalharem juntos, o tempo da contagem será o do balcão mais lento. Cada caixa deve ser contada uma vez. No final, combine os resultados parciais para obter o total.",
+                  "titulo": "Repartir o trabalho",
+                  "quadro": "As caixas têm 2, 5, 4 e 1 kits. Divida a fila em dois lotes. Combinar os totais é imediato no modelo.",
+                  "grupos": [
+                    {
+                      "nome": "Caixas no balcão A",
+                      "opcoes": ["1", "2", "3"]
+                    },
+                    {
+                      "nome": "Reunir resultados",
+                      "opcoes": ["Maior subtotal", "Somar os dois", "Só balcão A"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Qual o total de kits?",
+                    "opcoes": ["7", "10", "12"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "paralelo",
+                  "planos": [[1, 1]],
+                  "ajuste": "Um balcão ainda trabalha quando o outro já terminou. Equilibre os lotes.",
+                  "tente": "Os postos contam caixas diferentes. Combine os dois subtotais.",
+                  "explanation": "Os balcões contaram sete e cinco em paralelo. Em dois minutos havia doze kits registrados."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Saldo inicial 5. A retira 2. B retira 1. Cada balcão usa a própria leitura para gravar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Registre as duas retiradas sem perder uma atualização.",
+                "hints": [
+                  "Um balcão precisa ler antes de gravar.",
+                  "Compare o valor lido pelo segundo com o saldo do primeiro."
+                ],
+                "config": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "concorrencia",
+                  "historia": "Há cinco kits. O balcão A retira dois e o B retira um. Se ambos lerem cinco antes de qualquer gravação, o segundo resultado pode apagar o primeiro. Monte uma ordem em que cada leitura veja o saldo mais recente. Experimente começar por outro balcão.",
+                  "titulo": "A última gravação",
+                  "quadro": "Saldo inicial 5. A retira 2. B retira 1. Cada balcão usa a própria leitura para gravar.",
+                  "grupos": [
+                    {
+                      "nome": "Posição 1",
+                      "opcoes": ["A lê", "B lê", "A grava", "B grava"]
+                    },
+                    {
+                      "nome": "Posição 2",
+                      "opcoes": ["A lê", "B lê", "A grava", "B grava"]
+                    },
+                    {
+                      "nome": "Posição 3",
+                      "opcoes": ["A lê", "B lê", "A grava", "B grava"]
+                    },
+                    {
+                      "nome": "Posição 4",
+                      "opcoes": ["A lê", "B lê", "A grava", "B grava"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Quanto deve restar?",
+                    "opcoes": ["2", "3", "4"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_aq_computacao",
+                  "cena": "concorrencia",
+                  "planos": [[0, 2, 1, 3], [1, 3, 0, 2]],
+                  "ajuste": "Uma gravação não tem saldo de origem. Comece por uma leitura.",
+                  "tente": "Conclua a atualização de um balcão antes de o outro ler. Observe o saldo que foi sobrescrito.",
+                  "explanation": "Restaram dois kits. Encerrar uma atualização antes da outra protegeu o saldo compartilhado."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Repartir o trabalho",
+      "objective": "Dividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A última gravação",
+      "objective": "Dividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Dividir um cálculo entre dois postos e evitar perda de atualizações em um recurso compartilhado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

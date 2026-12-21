@@ -1,0 +1,133 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-explorador",
+  "lessonSlug": "computacao-explorador-aula-9",
+  "title": "Os registros da horta",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O que significa três?\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A visita do sabiá\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Toque nas figuras. Você pode ouvir a pergunta e testar de novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O número conta quanto. A etiqueta mostra o que foi contado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde a quantidade de folhas com um número.",
+                "hints": [
+                  "Conte as folhas. Escolha a forma com um número.",
+                  "O que você contou no ramo?"
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "folhas",
+                  "historia": "Na horta contamos três folhas. Quero guardar a quantidade sem desenhar as folhas. Se eu deixar só o número três, alguém pode achar que contei três dias. Vamos escolher um registro e colocar uma palavra que explique a contagem.",
+                  "titulo": "O que significa três?",
+                  "depois": "Complete o registro. Três o quê?"
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "folhas",
+                  "planos": [[1, 0]],
+                  "ajuste": "A figura mostra a planta. Procure o número que conta as folhas.",
+                  "tente": "Dias medem tempo. Nós contamos as folhas.",
+                  "explanation": "Três folhas! O número com a legenda conta a descoberta."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Escolha o registro que dá para ouvir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde o canto do sabiá para ouvir depois.",
+                "hints": [
+                  "Uma fotografia mostra as cores.",
+                  "O registro é do pássaro, não da chuva."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "canto",
+                  "historia": "Um sabiá veio cantar. A foto mostra as penas. Uma gravação guarda a melodia para ouvir depois. Qual delas leva o canto aos colegas? Para encontrar o registro mais tarde, escolha também uma etiqueta que diga o que ele guarda.",
+                  "titulo": "A visita do sabiá",
+                  "depois": "Dê um nome à gravação do pássaro."
+                },
+                "solution": {
+                  "mechanic": "aula_exp_computacao",
+                  "cena": "canto",
+                  "planos": [[0, 1]],
+                  "ajuste": "A foto mostra o sabiá, mas não toca a melodia.",
+                  "tente": "A gravação veio do pássaro. Confira a etiqueta.",
+                  "explanation": "Uma gravação guarda o canto. A etiqueta ajuda a encontrá-lo."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O que significa três?",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A visita do sabiá",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

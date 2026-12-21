@@ -1,0 +1,78 @@
+{
+  "biblioteca": "computacao-inventor-intermediario",
+  "versao": 1,
+  "paradas": [
+    {
+      "numero": 1,
+      "atividade": "computacao-inventor-intermediario-moeda",
+      "titulo": "Uma moeda só",
+      "bncc": ["EF07CO02", "EF06CO03"],
+      "rodadas": ["O ponto que sobrou", "Conserte a coleta", "Duas moedas iguais"],
+      "evidencias": [
+        "Localiza o primeiro instante em que o resultado se afasta do esperado.",
+        "Descreve e implementa uma regra de coleta usando condição, soma e mudança de estado.",
+        "Confere a correção com uma segunda moeda e o retorno ao primeiro local."
+      ]
+    },
+    {
+      "numero": 2,
+      "atividade": "computacao-inventor-intermediario-fichas",
+      "titulo": "Fichas de missão",
+      "bncc": ["EF07CO01"],
+      "rodadas": ["Qual bateria mudou?", "Uma busca automática", "E se não existir?"],
+      "evidencias": [
+        "Distingue posição, código e campos ao atualizar um registro do vetor.",
+        "Constrói um programa que percorre um vetor de registros, compara códigos e devolve um campo.",
+        "Testa uma busca sem resultado e verifica se um registro existente continua acessível."
+      ]
+    },
+    {
+      "numero": 3,
+      "atividade": "computacao-inventor-intermediario-rede",
+      "titulo": "Conexões da turma",
+      "bncc": ["EF07CO04"],
+      "rodadas": ["Quantos vizinhos?", "Uma mensagem para Eva", "Uma ponte na rede"],
+      "evidencias": [
+        "Cria uma aresta e calcula o grau de um vértice.",
+        "Constrói um caminho válido e compara seu comprimento com uma alternativa.",
+        "Prevê a mudança no número de componentes e verifica a hipótese ao remover uma aresta."
+      ]
+    },
+    {
+      "numero": 4,
+      "atividade": "computacao-inventor-intermediario-arquivos",
+      "titulo": "Pasta de produção",
+      "bncc": ["EF06CO08"],
+      "rodadas": ["Duas versões da rota", "Uma cópia menor", "Restaure a missão"],
+      "evidencias": [
+        "Manipula arquivos e consulta nome, conteúdo e metadados para organizar a versão correta.",
+        "Compara tamanhos e guarda uma cópia compactada em outro local simulado.",
+        "Extrai o pacote e confere a versão restaurada pela autoria e pelo conteúdo."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-inventor-intermediario-conta",
+      "titulo": "Conta protegida",
+      "bncc": ["EF07CO07"],
+      "rodadas": ["Um prêmio urgente", "Revise os acessos", "Uma entrada inesperada"],
+      "evidencias": [
+        "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
+        "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+        "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-inventor-intermediario-conversa",
+      "titulo": "A conversa saiu do rumo",
+      "bncc": ["EF07CO09"],
+      "rodadas": ["O padrão no grupo", "Apoie sem espalhar", "Uma decisão em grupo"],
+      "evidencias": [
+        "Distingue crítica a uma ideia de um padrão de humilhação recorrente.",
+        "Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.",
+        "Compara propostas, justifica uma decisão e combina apoio com denúncia mediada."
+      ]
+    }
+  ]
+}

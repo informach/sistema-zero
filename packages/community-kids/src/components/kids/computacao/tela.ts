@@ -10,18 +10,22 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
-  const pasta =
-    nivel === 'construtor-basico'
-      ? '/computacao-construtor/'
-      : nivel === 'explorador-avancado'
-        ? '/computacao-explorador/avancado/'
-        : nivel === 'explorador-intermediario'
-          ? '/computacao-explorador/intermediario/'
-          : !ilhasDoFaisca
-            ? '/computacao-explorador/'
-            : nivel === 'basico'
-              ? path
-              : path + nivel + '/'
+  const pastas: Record<Nivel, string> = {
+    'arquiteto-basico': '/computacao-arquiteto/basico/',
+    'inventor-intermediario': '/computacao-inventor/intermediario/',
+    'inventor-avancado': '/computacao-inventor/avancado/',
+    'inventor-basico': '/computacao-inventor/basico/',
+    basico: path,
+    intermediario: path + 'intermediario/',
+    avancado: path + 'avancado/',
+    'explorador-basico': '/computacao-explorador/',
+    'explorador-intermediario': '/computacao-explorador/intermediario/',
+    'explorador-avancado': '/computacao-explorador/avancado/',
+    'construtor-basico': '/computacao-construtor/',
+    'construtor-avancado': '/computacao-construtor/avancado/',
+    'construtor-intermediario': '/computacao-construtor/intermediario/',
+  }
+  const pasta = pastas[nivel]
   const text = async (name: string) => (await resource(pasta + name)).text()
   async function url(path: string) {
     const blob = await (await resource(path)).blob()
@@ -32,22 +36,30 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] = await Promise.all([
-    !ilhasDoFaisca ? '' : resource(path + 'style.css').then((r) => r.text()),
-    nivel !== 'basico' ? text('style.css') : '',
-    url(path + 'Baloo2.woff2'),
-    url(path + 'Nunito.woff2'),
-    Promise.all(
-      ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
-        name,
-        await url('/zappy/' + name + '.webp'),
-      ]),
-    ),
-    text('roteiro.json'),
-    text('icons.json'),
-    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
-    text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
-  ])
+  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos] =
+    await Promise.all([
+      nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
+        ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
+        : !ilhasDoFaisca
+          ? ''
+          : resource(path + 'style.css').then((r) => r.text()),
+      nivel === 'construtor-avancado'
+        ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
+        : '',
+      nivel !== 'basico' ? text('style.css') : '',
+      url(path + 'Baloo2.woff2'),
+      url(path + 'Nunito.woff2'),
+      Promise.all(
+        ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
+          name,
+          await url('/zappy/' + name + '.webp'),
+        ]),
+      ),
+      text('roteiro.json'),
+      text('icons.json'),
+      !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+      text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
+    ])
   // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
   const falas = new Set([
     'Vamos!',
@@ -57,7 +69,12 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
   ])
+  const missao =
+    nivel === 'inventor-intermediario'
+      ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
+      : undefined
   const config = JSON.stringify({
+    arquivo: missao?.dados,
     images: Object.fromEntries(images),
     roteiro: JSON.parse(roteiro, (_, value) => {
       if (typeof value === 'string') falas.add(value)
@@ -69,14 +86,15 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
  <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
  @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
  </style><style>${style}
+${oficina}
 ${extra}</style></head><body><main></main><dialog></dialog><script>
  window.addEventListener('message',event=>{
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
- const {images,roteiro,icons}=${config}
+ const {images,roteiro,icons,arquivo}=${config}
  ${ilhas}
  ${jogos}
  },{once:true})
  </script></body></html>`
-  return { html, falas }
+  return { html, falas, pacote: missao?.pacote }
 }

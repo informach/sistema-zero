@@ -1,0 +1,194 @@
+{
+  "title": "Rali Lunar",
+  "label": "Computação · Inventor · Básico",
+  "games": [
+    {
+      "title": "Um placar confiável",
+      "bncc": "EF06CO01 · EF06CO05 · EF06CO02",
+      "icon": "trophy",
+      "area": "Programação",
+      "adult": "Use a tabela para localizar a primeira diferença. Convide a dupla a mudar os pontos e o bônus no laboratório e prever o total antes de executar.",
+      "stops": ["Tipos de dados", "Programe o placar", "Duas partidas"],
+      "rounds": [
+        [
+          "Separe os dados",
+          "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+          "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
+          "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+        ],
+        [
+          "Monte o programa",
+          "Monte o programa e preveja o total. Cada estrela vale dois pontos extras. Use Passo para ver um lance por vez.",
+          "Comece em zero. Repita a leitura de cada lance, some os pontos e só acrescente dois quando houver estrela.",
+          "A soma dos três lances é seis. Uma estrela acrescentou dois. O programa terminou com oito pontos."
+        ],
+        [
+          "Ache o primeiro erro",
+          "Rode o teste. Toque na primeira linha em que os totais diferem. Mude a regra e execute outra vez.",
+          "Se o total anterior ficou guardado, o erro já aparece antes do primeiro lance da segunda partida. Preserve o apelido.",
+          "As duas partidas começaram em zero. O apelido ficou guardado e cada total usou só seus próprios lances."
+        ]
+      ],
+      "ask": "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
+    },
+    {
+      "title": "A foto em pacotes",
+      "bncc": "EF06CO07",
+      "icon": "network",
+      "area": "Redes",
+      "adult": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+      "stops": ["Dividir e enviar", "Reconstruir", "Recuperar"],
+      "rounds": [
+        [
+          "Da pista até a base",
+          "Divida a foto. Envie um par por cada caminho e observe por quais equipamentos ele passa.",
+          "Cada caminho passa por um roteador. Troque de caminho no segundo envio. A base precisa receber quatro pacotes.",
+          "A foto foi dividida e cada pacote passou por equipamentos até a base. O número indica sua posição na imagem."
+        ],
+        [
+          "Fora de ordem",
+          "Na base, os pacotes se misturaram. Toque nas peças na ordem da foto, da esquerda para a direita, linha por linha.",
+          "A etiqueta mostra a posição original. Na primeira linha ficam os pacotes um e dois. Você pode desfazer a última escolha.",
+          "A numeração recuperou a imagem mesmo com a entrega fora de ordem. O desenho atravessa as bordas das peças."
+        ],
+        [
+          "Uma falha na rede",
+          "A foto nova tem seis partes. Localize o pacote ausente, peça o reenvio e confira a imagem reconstruída.",
+          "Compare as posições da foto com os números recebidos. Um pacote repetido não preenche outra posição.",
+          "O pacote que faltava completou a foto. Foi suficiente reenviar só aquela parte."
+        ]
+      ],
+      "ask": "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
+    },
+    {
+      "title": "Revisão entre colegas",
+      "bncc": "EF06CO09",
+      "icon": "messages-square",
+      "area": "Comunicação",
+      "adult": "A conversa é uma simulação. Em dupla, uma pessoa relata o que observou e a outra tenta repetir o teste. Troquem de papel e comparem os relatos.",
+      "stops": ["Investigar", "Reescrever", "Combinar um teste"],
+      "rounds": [
+        [
+          "O que aconteceu?",
+          "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+          "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?",
+          "Na pista de gelo, os pontos aparecem no computador e ficam cobertos no celular. Agora a equipe pode repetir o teste."
+        ],
+        [
+          "Reescreva o recado",
+          "Troque o recado “Tá tudo errado!” por três trechos. Diga onde testou, o que viu e o que sugere.",
+          "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
+          "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+        ],
+        [
+          "Responda à colega",
+          "Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+          "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
+          "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+        ]
+      ],
+      "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
+    },
+    {
+      "title": "Duas opiniões",
+      "bncc": "EF07CO08",
+      "icon": "heart-handshake",
+      "area": "Convivência",
+      "adult": "A sala é fictícia e mediada. Depois da simulação, peça que duas pessoas defendam alternativas, expliquem a razão da outra e negociem um teste em comum.",
+      "stops": ["Ouvir", "Discordar", "Testar ideias"],
+      "rounds": [
+        [
+          "Qual é a preocupação?",
+          "Leia as mensagens. Escolha o que cada pessoa quer conseguir na chegada.",
+          "Procure o motivo, além da preferência. Uma pessoa quer perceber o fim da corrida. A outra quer ler a pontuação.",
+          "Você identificou duas necessidades diferentes. Destacar a chegada e manter a pontuação legível são objetivos legítimos."
+        ],
+        [
+          "Uma discordância respeitosa",
+          "Escolha uma posição. Reconheça o motivo de quem pensa diferente e explique sua preferência sem desqualificar ninguém.",
+          "Releia a mensagem da outra pessoa. Retome a preocupação dela antes de defender o que você prefere.",
+          "Você discordou de uma ideia e reconheceu o motivo da outra pessoa. As duas posições podem contribuir para o projeto."
+        ],
+        [
+          "Uma solução para testar",
+          "Crie uma chegada que sinalize o fim e deixe o placar livre. Escolha como a turma vai avaliar a proposta e simule o teste.",
+          "Confira duas coisas na prévia. Dá para perceber o fim da corrida? Os pontos continuam à vista?",
+          "O grupo percebeu o fim e conseguiu ler a pontuação. A resposta da equipe simulada é um ponto de partida para testar com colegas reais."
+        ]
+      ],
+      "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
+    }
+  ],
+  "evidence": [
+    [
+      "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+      "Monta sequência, repetição e condição. Compara previsão e resultado.",
+      "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido."
+    ],
+    [
+      "Divide uma imagem e acompanha os pacotes pelos roteadores.",
+      "Reordena dados no destino usando identificadores.",
+      "Identifica a lacuna e solicita uma retransmissão."
+    ],
+    [
+      "Compara a mesma pista em duas telas e reproduz a falha relatada.",
+      "Reformula a crítica com evidência e proposta concreta.",
+      "Responde com respeito e combina nova verificação."
+    ],
+    [
+      "Distingue duas opiniões e seus motivos.",
+      "Reconstitui a posição alheia antes de discordar.",
+      "Testa uma solução que atende às duas necessidades."
+    ]
+  ],
+  "msg": {
+    "compare": "Você encontrou a falha! Mantenha a pista, teste a outra tela e volte à combinação que esconde os pontos.",
+    "verify": "A falha apareceu em um dos testes. Volte à combinação em que o relógio cobriu os pontos.",
+    "rerun": "Compare o resultado da sua regra com o esperado. Em que linha a pontuação deixou de acumular?",
+    "agreed": "Na votação, cada pessoa indicou se gostou do efeito. Isso mostra se as duas conseguiram usar o jogo?",
+    "checkpoint": "Você marcou uma linha. O que o placar deve guardar de uma partida para outra?",
+    "select": "Agora toque no grupo que combina com o dado selecionado.",
+    "outputPrompt": "Agora identifique o tipo de dado que o placar devolve ao calcular o total.",
+    "inspect": "Observe os valores em cada linha. Escolha a primeira diferença e mude a regra de início.",
+    "pack": "Observe a posição destacada. Qual número deveria ocupar esse lugar? Desfaça as peças até poder corrigi-lo.",
+    "ready": "Os blocos já estão no lugar. Faça uma previsão e execute o programa para conferir.",
+    "intro": "Escolha uma atividade do Rali Lunar. Cada uma tem três rodadas.",
+    "finish": "Você completou todas as atividades do Rali Lunar.",
+    "output": "Que tipo de dado permite somar os pontos do próximo lance ao total que já aparece no placar?",
+    "types": "Confira o cartão destacado. Ele serve para identificar alguém, calcular um total ou indicar se houve bônus?",
+    "start": "A soma precisa de um valor inicial antes da primeira leitura. Toque no bloco destacado para retirá-lo.",
+    "loop": "Leia os lances um a um. A soma e a verificação do bônus precisam ficar dentro da repetição.",
+    "add": "O placar precisa guardar os pontos anteriores. Trocar o total pelos pontos do lance apaga parte da corrida.",
+    "bonus": "Compare os lances com e sem estrela. O acréscimo deve depender dessa condição.",
+    "guess": "A regra funcionou. Observe a última linha e compare o total com sua previsão.",
+    "reset": "Observe quando os pontos mudam. O valor deve atravessar os lances, mas não deve passar de uma partida para a outra.",
+    "name": "O nome identifica quem está jogando. Qual valor precisa voltar a zero?",
+    "diff": "Compare as colunas linha por linha. Marque onde o valor obtido começa a divergir do esperado.",
+    "packet": "Uma parte está fora de posição. Desfaça até o primeiro número fora de ordem e retome dali.",
+    "missing": "Esse pacote já está na base. Confira qual posição continua vazia.",
+    "sent": "O primeiro par chegou. Teste o outro caminho para enviar os dois últimos pacotes.",
+    "repro": "Nesse teste os números estão separados. Mude uma condição e observe novamente.",
+    "context": "Indique em qual pista e em qual tamanho de tela o problema apareceu.",
+    "fact": "Descreva o que cobriu os pontos. Evite atribuir uma intenção a quem fez o jogo.",
+    "request": "Qual frase sugere uma mudança que a colega pode testar sem ser atacada?",
+    "reply": "Reconheça o trabalho de Iara e diga apenas o que você conseguiu verificar.",
+    "follow": "Ainda falta observar outra situação. Proponha um teste que vocês possam fazer em conjunto.",
+    "views": "Volte às mensagens e compare cada motivo com as palavras da pessoa que escreveu.",
+    "other": "Essa frase não representa a preocupação de quem pensa diferente. Leia o motivo da outra pessoa.",
+    "respect": "Apresente uma razão para a sua escolha. Evite julgar a pessoa ou a habilidade dela.",
+    "invisible": "O placar ficou visível, mas não há nenhum sinal de chegada. Como destacar o fim da corrida?",
+    "covered": "A chegada ficou evidente, mas o efeito cobriu os pontos. Experimente outra posição.",
+    "poll": "Uma votação mede preferência. Como verificar se os dois objetivos foram atendidos?",
+    "route": "Esse caminho já foi usado. Nesta simulação, teste a outra via para comparar os dois trajetos.",
+    "arrived": "Os quatro pacotes chegaram à base. Confira o envio.",
+    "delivered": "O pacote que faltava chegou. Confira se a imagem está completa.",
+    "run": "Acompanhe o teste.",
+    "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer."
+  },
+  "chats": [
+    "Às vezes o relógio cobre os pontos. Na pista da Lua, consegui ler tudo. Será que a tela faz diferença?",
+    "Mudei o relógio de lugar. Pode conferir se resolveu no celular?",
+    "Quero um efeito bem visível. Sem ele, não percebo quando a corrida acaba.",
+    "Prefiro uma chegada discreta. Quando a tela se enche de luz, não consigo ler os pontos."
+  ]
+}

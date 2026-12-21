@@ -1,0 +1,272 @@
+{
+  "title": "Festival em Código",
+  "label": "Computação · Arquiteto · Básico",
+  "games": [
+    {
+      "title": "A fila do festival",
+      "area": "Listas e busca",
+      "bncc": "EF08CO02",
+      "stops": ["Inserir", "Buscar", "Testar"],
+      "icons": ["list-ordered", "search", "flask-conical"],
+      "adult": "Use duas reservas de mesmo nome. Peça para explicar o efeito de inserir no início ou no fim. A busca por código antecipa a prática de EF08CO03. A ordenação por inserção será trabalhada no Intermediário.",
+      "ask": "Em que caso procurar pelo nome retiraria a reserva errada? Como você testaria a correção?",
+      "rounds": [
+        [
+          "Quem chegou primeiro?",
+          "Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+          "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome.",
+          "A lista cresceu na ordem de chegada. Bia 17 e Bia 42 mantiveram posições próprias."
+        ],
+        [
+          "Cancelar uma reserva",
+          "Bia 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
+          "Primeiro percorra a fila. Compare algo que não se repete antes de retirar.",
+          "A busca passou por Bia 17 e por Rui. Só o código 42 saiu. Caio avançou uma posição."
+        ],
+        [
+          "E se ninguém aparecer?",
+          "Defina como responder a um código ausente. Teste a mesma regra na fila com reservas e na fila vazia.",
+          "O fim da busca não é uma autorização para retirar alguém. Uma fila sem reservas também precisa de resposta.",
+          "As duas buscas terminaram sem retirar ninguém. Na fila vazia, nem foi preciso comparar códigos."
+        ]
+      ]
+    },
+    {
+      "title": "Cadastro do evento",
+      "area": "Tipos de dados",
+      "bncc": "EF69CO01",
+      "stops": ["Agrupar", "Importar", "Corrigir"],
+      "icons": ["blocks", "file", "wrench"],
+      "adult": "Peça para distinguir identificação e quantidade. Altere o código para 000 e pergunte se o festival ganhou ou perdeu alguma vaga.",
+      "ask": "Como dois campos feitos só de algarismos podem precisar de tipos diferentes?",
+      "rounds": [
+        [
+          "Que tipo de dado é esse?",
+          "Selecione cada campo e atribua seu tipo. O código precisa manter os zeros. A quantidade entra em contas.",
+          "Texto preserva a escrita. Inteiro serve para contar. Lógico registra sim ou não.",
+          "O código manteve os zeros, os lugares podem ser somados e a confirmação tem dois valores possíveis."
+        ],
+        [
+          "Antes de importar",
+          "O leitor transformou 007 em 7. Ajuste a leitura do código e escolha como calcular o total de lugares.",
+          "Para conferir a importação, compare o código com o ingresso. Some a coluna que representa uma quantidade.",
+          "Os códigos permaneceram iguais aos ingressos. A soma de lugares deu cinco."
+        ],
+        [
+          "Uma linha fora do padrão",
+          "A coluna de lugares aceita inteiros positivos. Marque a célula incompatível e decida como tratar o valor.",
+          "Sim ou não respondem a uma pergunta lógica. Não informam quantos lugares reservar.",
+          "A linha foi separada para revisão. A equipe pode confirmar a quantidade sem inventar um número."
+        ]
+      ]
+    },
+    {
+      "title": "Entrada e retorno",
+      "area": "Regras de reserva",
+      "bncc": "EF69CO05",
+      "stops": ["Definir", "Simular", "Refutar"],
+      "icons": ["workflow", "play", "scan-search"],
+      "adult": "Peça para ler o diagrama da esquerda para a direita e explicar que cada linha é um novo teste. Convide a criar um caso em que uma regra incompleta falhe.",
+      "ask": "Qual pedido mostra que comparar apenas com o número de vagas não basta?",
+      "rounds": [
+        [
+          "O que a função recebe?",
+          "Defina os tipos das duas entradas e da saída. A função vai responder se o grupo inteiro cabe na oficina.",
+          "Conte vagas e pessoas com números inteiros. A resposta pode ser só sim ou não.",
+          "Duas contagens entram. A função devolve um valor lógico, que indica se o pedido cabe."
+        ],
+        [
+          "Quantas reservas cabem?",
+          "Complete a regra para aceitar um pedido positivo que caiba nas vagas. Preveja o resultado dos três testes.",
+          "Cada teste começa com três vagas livres. Se o grupo ocupar a última vaga, ainda cabe.",
+          "Dois e três lugares cabem. Quatro não. A igualdade faz diferença no limite."
+        ],
+        [
+          "Encontre um contraexemplo",
+          "A regra da tela só testa o limite de vagas. Escolha um pedido que revele o defeito e acrescente uma condição que o corrija.",
+          "Um pedido de reserva precisa incluir pelo menos uma pessoa. Qual valor o programa aceitaria por engano?",
+          "O pedido de zero lugares passava na regra antiga. Exigir um pedido positivo corrige esse caso."
+        ]
+      ]
+    },
+    {
+      "title": "Para que esse dado?",
+      "area": "Privacidade",
+      "bncc": "EF08CO08",
+      "stops": ["Selecionar", "Classificar", "Restringir"],
+      "icons": ["ticket", "shield-check", "lock"],
+      "adult": "Todos os dados são simulados. Compare a finalidade da bilheteria com a de uma equipe de saúde. Não peça relatos pessoais ou dados de participantes.",
+      "ask": "Que risco surge se a planilha de atendimento circular com a lista da portaria?",
+      "rounds": [
+        [
+          "O mínimo para entrar",
+          "A portaria só valida o ingresso e o turno. Monte a tela com os campos necessários para essa função.",
+          "Compare o que cada campo revela com a tarefa de validar uma entrada.",
+          "O código e o turno resolvem a conferência. A portaria não precisa do endereço nem de dados de saúde."
+        ],
+        [
+          "Riscos diferentes",
+          "Relacione cada dado ao tipo de informação que ele pode revelar. Use uma descrição por campo.",
+          "Uma alergia informa sobre saúde. Um endereço pode localizar a pessoa. Um apelido ligado à conta também pode identificar.",
+          "Um apelido pode identificar alguém. A localização pode expor sua rotina. Informações de saúde são dados sensíveis."
+        ],
+        [
+          "Quem precisa acessar?",
+          "A equipe de saúde preparou uma lista restrita. Configure o acesso e a tela da portaria sem divulgar informações de saúde.",
+          "Defina a função de cada equipe. A portaria confere a reserva. O atendimento de saúde tem outra finalidade.",
+          "A informação sensível ficou restrita à equipe autorizada. A portaria recebeu apenas o necessário."
+        ]
+      ]
+    },
+    {
+      "title": "Um alerta inesperado",
+      "area": "Segurança digital",
+      "bncc": "EF09CO04",
+      "stops": ["Investigar", "Distinguir", "Proteger"],
+      "icons": ["search", "shield-alert", "shield-check"],
+      "adult": "Simulação com relatos fictícios, sem arquivos, links ou credenciais. Trabalhe causa, indício e proteção. Um alerta por si só não confirma uma infecção.",
+      "ask": "Como uma mensagem enganosa pode causar prejuízo sem instalar nenhum programa?",
+      "rounds": [
+        [
+          "Reconstrua o incidente",
+          "Organize os relatos do computador do palco, da primeira ocorrência ao alerta. Não há arquivos reais aqui.",
+          "O convite antecede a abertura. O aviso de comportamento suspeito veio depois da abertura.",
+          "A equipe recebeu um falso convite, abriu um anexo e viu o aviso. A sequência ajuda o suporte a investigar."
+        ],
+        [
+          "Dois caminhos de risco",
+          "Examine os dois relatos. Associe cada um ao mecanismo que melhor explica o risco.",
+          "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados.",
+          "No primeiro relato há indícios de software malicioso. No segundo, o engano tenta obter um código sem instalar nada."
+        ],
+        [
+          "Hora de interromper",
+          "A equipe recebeu outro convite suspeito. Escolha a primeira ação e um meio independente para pedir ajuda.",
+          "Evite interagir com o conteúdo. Use um contato que a escola já confirmou.",
+          "A equipe interrompeu a ação e procurou suporte pelo canal conhecido. Assim, não dependeu da própria mensagem."
+        ]
+      ]
+    },
+    {
+      "title": "Debate do evento",
+      "area": "Comunicação ética",
+      "bncc": "EF69CO11",
+      "stops": ["Analisar", "Redigir", "Negociar"],
+      "icons": ["align-left", "pencil", "users"],
+      "adult": "Use a conversa local como ensaio. Depois conduza uma troca com uma dupla. Cada participante parafraseia o argumento do outro, propõe uma mudança e responde a uma objeção sem expor pessoas.",
+      "ask": "Qual parte da sua proposta mudou depois de ouvir a objeção? Que critério orientou a mudança?",
+      "rounds": [
+        [
+          "O que está em discussão?",
+          "Leia as mensagens da comissão. Identifique a crítica ao horário que pode ser verificada sem atacar nem expor ninguém.",
+          "Uma crítica útil descreve uma situação concreta e deixa espaço para responder.",
+          "A sobreposição de horários é verificável. A comissão pode discutir a programação sem julgar pessoas."
+        ],
+        [
+          "Reescreva a crítica",
+          "Monte uma resposta com o problema e uma proposta respeitosa. Use a prévia para revisar antes de enviar à comissão simulada.",
+          "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas.",
+          "A mensagem saiu no grupo simulado. Ela aponta o conflito e propõe uma ação que a comissão pode discutir."
+        ],
+        [
+          "Uma objeção da equipe",
+          "O ônibus mudou de horário. Refaça a proposta sem perder a oficina de som nem atrasar o embarque.",
+          "Se a oficina acabar às quatro, ainda sobram quinze minutos para embarcar? Teste a opção antes do som.",
+          "Luz das treze às catorze, depois som até as quinze. Sobra uma hora para embarcar. Compare a solução com a de uma dupla."
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Insere registros no fim da lista sem sobrescrever nomes iguais.",
+      "Programa a busca sequencial e preserva a ordem dos demais registros.",
+      "Trata ausência e lista vazia sem remover itens nem deixar o pedido sem resposta."
+    ],
+    [
+      "Agrupa código, quantidade e confirmação por tipo e finalidade.",
+      "Configura a importação de identificadores e soma apenas a coleção de inteiros.",
+      "Localiza uma incompatibilidade e rejeita uma conversão que alteraria o sentido."
+    ],
+    [
+      "Especifica os tipos de vagas, pedido e confirmação.",
+      "Executa a relação entre entradas e saída e inclui a igualdade no limite.",
+      "Mostra um contraexemplo e verifica a regra corrigida com entradas novas."
+    ],
+    [
+      "Reduz a coleta aos campos necessários para uma finalidade explícita.",
+      "Distingue identificação, localização e informação sensível de saúde.",
+      "Separa públicos e justifica o risco de acesso indevido."
+    ],
+    [
+      "Ordena o relato e identifica uma possível execução de software malicioso.",
+      "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+      "Interrompe a exposição e procura apoio em um canal verificado."
+    ],
+    [
+      "Distingue uma crítica ao problema de um ataque ou exposição pessoal.",
+      "Reformula a crítica em uma mensagem específica, respeitosa e sem exposição.",
+      "Responde à objeção e negocia uma solução com um critério explícito."
+    ]
+  ],
+  "msg": {
+    "late": "A oficina terminaria depois da saída do ônibus. Compare o horário de término com o embarque.",
+    "tight": "Terminar às dezesseis deixa zero minutos para embarcar. A equipe precisa de quinze minutos.",
+    "expose": "A portaria está vendo um dado que não ajuda a conferir o ingresso. Toque nele para ocultá-lo.",
+    "lack": "A portaria ainda não consegue validar a reserva e o horário. Que informação está faltando?",
+    "omit": "A regra rejeita um grupo de uma pessoa. Esse grupo cabe nas três vagas. Confira o limite inferior.",
+    "accept": "Mesmo com a nova condição, um pedido de zero lugares ainda passa. Como exigir pelo menos uma pessoa?",
+    "lost": "A busca terminou sem resposta. Informe o resultado mesmo quando o código não estiver na fila.",
+    "intro": "Escolha uma das seis atividades do Festival em Código. Cada atividade tem três rodadas.",
+    "finish": "Você concluiu as dezoito rodadas do festival.",
+    "run": "Acompanhe a execução.",
+    "restart": "Rodada reiniciada. Você pode desfazer agora.",
+    "front": "A última pessoa a chegar passou à frente das outras. Mude o ponto de inserção.",
+    "overwrite": "Uma das reservas da Bia desapareceu. O nome não identifica uma reserva de forma única.",
+    "order": "Observe a posição marcada. Percorra a lista e compare antes de retirar.",
+    "name": "A busca encontrou a primeira Bia. Confira o código da reserva que deveria sair.",
+    "missing": "O código não apareceu. Mesmo assim, a primeira reserva saiu. A regra precisa conservar a fila.",
+    "empty": "A busca precisa terminar com uma resposta explícita, inclusive quando não há reservas.",
+    "fields": "Reveja o campo marcado. O tipo precisa preservar a informação e permitir a operação certa.",
+    "zeros": "A leitura como número apagou os zeros do código. Confira o ingresso original.",
+    "sum": "Os códigos distinguem as reservas. Em que coluna está a quantidade de lugares?",
+    "cell": "A quantidade de lugares precisa responder à pergunta quantos. Confira a coluna marcada.",
+    "guess": "O valor é inválido, mas a inscrição pode ser recuperada. Como conferir a quantidade sem inventar um número?",
+    "types": "Uma contagem e uma resposta de sim ou não cumprem funções diferentes. Reveja o tipo marcado.",
+    "bound": "O pedido de três lugares cabe nas três vagas. Sua regra rejeitou o pedido no limite.",
+    "predict": "Compare sua previsão com a última coluna da tabela. Cada linha usa o mesmo número de vagas.",
+    "counter": "Esse pedido não revela o defeito. Procure um pedido que a regra aceita, mas que não representa um grupo.",
+    "positive": "A nova condição ainda deixa passar zero ou exclui um pedido válido. Teste um grupo de uma pessoa.",
+    "privacy": "A tela ainda expõe um campo desnecessário ou deixou de fora algo que a portaria precisa.",
+    "risk": "Confira o dado marcado e o que uma pessoa poderia descobrir com ele.",
+    "audience": "A restrição de acesso precisa acompanhar a função da equipe. Quem realmente cuida da saúde?",
+    "gate": "A portaria precisa validar a entrada sem receber a ficha de saúde.",
+    "events": "Confira o primeiro relato fora de ordem. O que aconteceu antes do alerta?",
+    "cause": "Reveja o relato marcado. O risco vem de um programa ou de uma tentativa de convencer a pessoa?",
+    "help": "Não teste o convite. Interrompa a ação e peça ajuda sem usar os contatos da mensagem.",
+    "attack": "A mensagem julga uma pessoa ou expõe uma conversa. Qual delas trata do horário?",
+    "respect": "Leia a parte marcada como se fosse uma resposta à sua proposta. Ela discute o problema com respeito?",
+    "last": "A equipe precisa de tempo para embarcar. Reconheça essa preocupação na sua resposta."
+  },
+  "voiceCase": {
+    "0": ["A fila começa com Bia dezessete e Rui vinte e oito."],
+    "1": [
+      "A fila tem Bia dezessete, Rui vinte e oito, Bia quarenta e dois e Caio cinquenta e sete."
+    ],
+    "2": ["Procure a reserva noventa e nove, que não está na lista."],
+    "3": ["O primeiro cadastro tem código zero zero sete, dois lugares, e está confirmado."],
+    "4": ["A segunda reserva tem código zero quatro um e três lugares."],
+    "5": ["Na nova linha, o código é zero cinco dois, lugares é sim e confirmado é não."],
+    "7": ["Há três vagas para cada teste. Os grupos têm duas, três e quatro pessoas."],
+    "8": ["A regra aceita pedidos menores ou iguais a três. Teste zero, dois ou quatro lugares."],
+    "13": [
+      "No caso A, após abrir um anexo, um programa alterou arquivos. No caso B, um perfil falso pediu o código de acesso de alguém."
+    ],
+    "14": ["A mensagem fictícia diz que o passe vence hoje e pede para abrir um anexo agora."],
+    "15": ["Som e luz acontecem das catorze às quinze. A turma quer participar das duas oficinas."],
+    "16": ["As duas oficinas são das catorze às quinze. A comissão pergunta o que mudar."],
+    "17": [
+      "O ônibus sai às dezesseis. A equipe precisa de quinze minutos para embarcar. Som continua das catorze às quinze."
+    ]
+  }
+}
