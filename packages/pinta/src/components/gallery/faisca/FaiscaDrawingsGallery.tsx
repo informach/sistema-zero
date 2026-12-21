@@ -364,7 +364,12 @@ function Ladrilho({
       thumbnail={
         <>
           {' '}
-          <GalleryEntryThumb asset={entry} findAsset={findAsset} className="pin-fx-miniatura" />
+          <GalleryEntryThumb
+            asset={entry}
+            findAsset={findAsset}
+            className="pin-fx-miniatura"
+            fit="cover"
+          />
           <span className="fx-projeto__selo pin-fx-selo" data-tipo={tipo}>
             {T.selo[tipo]}
           </span>

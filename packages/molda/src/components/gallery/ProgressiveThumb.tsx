@@ -57,19 +57,18 @@ function useGalleryPreview(summary: MoldaAssetSummary, previews: GalleryPreviews
 export function ProgressiveThumb({
   summary,
   previews,
-  fit = 'cover',
+  fit,
 }: {
   summary: MoldaAssetSummary
   previews: GalleryPreviews
-  /**
-   * `contain` (a galeria da Faísca, 19/12/2026): a foto do modelo (256 x 160) inteira no quadro;
-   * o `cover` de sempre enche a caixa 4:3 e corta os lados.
-   */
+  /** Por padrão, texturas aparecem inteiras e fotos de modelos preenchem o quadro. */
   fit?: 'cover' | 'contain'
 }): JSX.Element {
   const { ref, preview, failed } = useGalleryPreview(summary, previews)
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const label = COPY.gallery.preview(summary.name)
+  const texture = summary.kind === 'texture'
+  const imageFit = fit ?? (texture ? 'contain' : 'cover')
   const source = summary.thumbDataUrl ?? (preview?.kind === 'texture' ? preview.dataUrl : null)
   const unavailable = failed || (source !== null && failedImage === source)
   let content: JSX.Element
@@ -82,25 +81,20 @@ export function ProgressiveThumb({
         loading="lazy"
         decoding="async"
         draggable={false}
-        className={
-          summary.kind === 'texture'
-            ? 'mld-pixelated size-full object-contain'
-            : fit === 'contain'
-              ? 'size-full object-contain'
-              : 'size-full object-cover'
-        }
+        className={`size-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}${texture ? ' mld-pixelated' : ''}`}
       />
     )
   } else if (preview?.kind === 'sky') {
     content = <SkyThumb params={preview.params} />
   } else if (preview?.kind === 'model' && preview.projection) {
+    const cover = fit === 'cover'
     content = (
       <svg
         viewBox={preview.projection.viewBox}
         role="img"
         aria-label={label}
-        preserveAspectRatio="xMidYMid meet"
-        className="size-full p-2"
+        preserveAspectRatio={cover ? 'xMidYMid slice' : 'xMidYMid meet'}
+        className={cover ? 'size-full' : 'size-full p-2'}
       >
         {preview.projection.polygons.map((polygon, index) => (
           <polygon
@@ -129,10 +123,7 @@ export function ProgressiveThumb({
     )
   }
   return (
-    <div
-      ref={ref}
-      className={summary.kind === 'texture' ? 'mld-checkerboard size-full' : 'size-full'}
-    >
+    <div ref={ref} className={texture ? 'mld-checkerboard size-full' : 'size-full'}>
       {content}
     </div>
   )

@@ -329,13 +329,15 @@ function ItemDoMenu({
 function Miniatura({
   entry,
   previews,
+  fit,
 }: {
   entry: MoldaAssetSummary
   previews: GalleryPreviews
+  fit: 'cover' | 'contain'
 }): JSX.Element {
   return (
     <span className="mld-fxg-miniatura">
-      <ProgressiveThumb summary={entry} previews={previews} fit="contain" />
+      <ProgressiveThumb summary={entry} previews={previews} fit={fit} />
     </span>
   )
 }
@@ -378,7 +380,7 @@ function Ladrilho({
       thumbnail={
         <>
           {' '}
-          <Miniatura entry={entry} previews={previews} />
+          <Miniatura entry={entry} previews={previews} fit="cover" />
           <span className="fx-projeto__selo mld-fxg-selo" data-tipo={tipo}>
             {T.selo[tipo]}
           </span>
@@ -709,7 +711,7 @@ export function FaiscaModelsGallery({
       {ultimo ? (
         <section aria-labelledby="mld-fxg-continuar" className="fx-carta mld-fxg-continuar">
           <span className="mld-fxg-continuar__foto" aria-hidden="true">
-            <Miniatura entry={ultimo} previews={previews} />
+            <Miniatura entry={ultimo} previews={previews} fit="contain" />
           </span>
           <div className="mld-fxg-continuar__texto">
             <span className="mld-fxg-continuar__rotulo">{T.selo[faiscaTipoDoModelo(ultimo)]}</span>
