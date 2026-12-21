@@ -533,9 +533,7 @@ dbTest(
     expect(await hostlessOf()).toBeNull()
     expect(await store.markHostless(room.roomId, room.generation, host.subjectId, since)).toBe(true)
     // Quem hospedava saiu de vez: a vez passa e a troca apaga o estado na mesma transação.
-    await rig.db.sql`
-      update multiplayer.room_participants set status='left', reservation_id=null,
-        reservation_until=null where room_id=${room.roomId} and profile_id=${host.subjectId}`
+    expect(await store.left(room.roomId, host.subjectId)).toBe(true)
     expect(
       await store.transferHost(room.roomId, room.generation, host.subjectId, [
         seatedChild.subjectId,
