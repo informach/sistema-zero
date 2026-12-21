@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: operacao-catalogo-staging-20dez
+  group: leitura-certificados-staging
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == '24356b3cfbf25dc9f70e09ced10e9cf1cf492203'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/financeira-faisca-20dez' && github.run_attempt == 1 && github.event.before == 'f39d981e7574afb296b6eca9096a1d5ae7d56829'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -84,56 +84,88 @@ jobs:
            return remote(cmd)
           }
           const original=readFileSync(math+'staging-remoto.mjs','utf8')
-          const source=original.replace('return perform(p, call)','return exam(p,call)')+'\n'+exam.toString()
-          async function exam(p,call){
-           const check=(v,msg)=>{if(!v)throw Error(msg)}
-           const slug='avaliacao-mirim-2-fase-2', key='exam.mo.mirim-2-fase-2'
-           let phase='fontes'
+          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
+          async function lessons(p,call){
+           const report=[]
+           for(const [slug,count] of p.payload){
+           const r={slug,count,live:0,lessons:0,interactive:0,quizzes:0,videos:0,certificates:0,missing:0,placeholders:0,unavailable:0}
            try{
-           const [old,manifest]=p.pair
-           const steps=m=>m.activities[0].content.variants[0].steps.map(x=>x.workspace.interaction)
-           for(const [i,m]of p.pair.entries())check(m.library.slug===slug&&m.activities.length===1&&m.activities[0].key===key&&m.contentVersion===2+i&&steps(m).length===15,'escopo')
-           const original=steps(old),revised=steps(manifest)
-           const validate=a=>a.length===15&&a.every((t,i)=>t.kind==='choice'&&t.prompt===original[i].prompt&&t.config.choices.filter(x=>x.id!=='blank').length===5&&t.config.choices.find(x=>x.id===t.solution.answerId)?.label===String(original[i].solution.value)&&!t.hints.length)
-           check(validate(revised),'questoes')
-           const verify=m=>call('/activity-manifests/preview','POST',{manifest:m,targetLibraryId:null})
-           phase='previa'
-           const a=await verify(old),b=await verify(manifest)
-           const libraryId=b.library.libraryId,item=b.items[0],activityId=item.activityId
-           check(libraryId&&activityId&&b.items.length===1&&item.key===key,'ids')
-           const lib=()=>call('/activity-libraries/'+libraryId)
-           const valid=l=>l.slug===slug&&l.state==='published'&&l.activityCount===1&&l.publishedActivityCount===1
-           check(valid(await lib()),'acervo')
-           const active=async()=>(await call('/library-activities/'+activityId+'/revisions')).find(r=>r.current)
-           const current=await active()
-           check(current?.id,'revisao inicial')
-           let draftId=item.draftId
-           if(item.status==='update'){
-           check(a.library.libraryId===libraryId&&a.items[0].activityId===activityId&&a.items[0].status==='unchanged'&&a.library.status==='unchanged'&&b.library.status==='update','edicao anterior')
-           phase='atualizacao'
-           const result=await call('/activity-manifests/apply','POST',{manifest,targetLibraryId:null,operationId:crypto.randomUUID(),expectedFingerprint:b.fingerprint,resolutions:[]})
-           check(result.items[0].status==='updated'&&result.items[0].activityId===activityId&&result.libraryId===libraryId,'edicao')
-           draftId=result.items[0].draftId
-           }else check(item.status==='unchanged'&&b.library.status==='unchanged','divergente')
-           phase='previsualizacao'
-           const draft=await call('/activity-drafts/'+draftId)
-           check(draft.libraryId===libraryId&&draft.activityId===activityId,'rascunho')
-           const made=await call('/activity-drafts/'+draftId+'/previews','POST',{requestId:crypto.randomUUID(),draftId,expectedVersion:draft.version})
-           const {preview,content}=await call('/activity-previews/'+made.id)
-           check(preview.ready&&preview.draftVersion===draft.version&&content.variants.length===1&&validate(content.variants[0].steps.map(x=>x.workspace.interaction)),'conteudo')
-           if(current.contentSha256!==preview.contentSha256){
-           phase='revisao'
-           const review=await call('/activity-previews/'+preview.id+'/reviews','POST',{requestId:crypto.randomUUID(),previewId:preview.id,contentSha256:preview.contentSha256,decision:'approved',summary:'Mirim 2, segunda fase. Verificação automatizada dos 15 enunciados e respostas contra a edição anterior, das cinco alternativas por item e do player. Sem teste com estudantes.',criteria:content.variants.flatMap(v=>content.criteria.map(c=>({variantId:v.id,criterionId:c.id,baseline:'not_met',solution:'met',note:'O resultado da versão numérica corresponde à única alternativa correta.'})))})
-           phase='publicacao'
-           const revision=await call('/activity-drafts/'+draftId+'/publish','POST',{requestId:crypto.randomUUID(),draftId,expectedVersion:draft.version,expectedCurrentRevisionId:current.id,previewId:preview.id,contentSha256:preview.contentSha256,reviewId:review.id})
-           check(revision.publishedBy===p.actorId,'operador')
+           const list=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+           if(list.length!==1)throw Error('cadastro')
+           const c=await call('/courses/'+list[0].id)
+           r.target=[c.audience,c.learner,c.destination,c.status]
+           const lessons=c.modules.flatMap(m=>m.lessons)
+           r.lessons=lessons.length
+           const teacher=slug==='ensinar-matematica-olimpica'||slug.endsWith('-educadores')
+           const family=slug==='apoiar-a-preparacao-matematica'||slug.endsWith('-responsaveis')
+           const certified=family&&!slug.startsWith('computacao-')
+           const expected=teacher?'adult/child/escola/published':family?'kids/parents/familia/published':'kids/child/kids/published'
+           r.destinationOk=r.target.join('/')===expected
+           r.structureOk=true
+           r.gates=0
+           r.invalid=0
+           for(const l of lessons){
+           if(!l.isPublished){r.missing++;continue}
+           const d=(await call('/lessons/'+l.id+'/draft/published')).document
+           if(!d||!d.sections.length||!d.blocks.length||d.slug!==l.slug){r.missing++;continue}
+           r.live++
+           const qs=d.blocks.filter(b=>b.content.kind==='quiz')
+           r.quizzes+=qs.length
+           const all=new Set(d.blocks.map(b=>b.id))
+           const ids=d.sections.flatMap(s=>s.blockIds)
+           if(ids.some(id=>!all.has(id))||[...all].some(id=>!ids.includes(id)))r.invalid++
+           const final=(teacher||family)&&l.id===lessons.at(-1).id
+           const certificate=d.blocks.find(b=>b.content.kind==='certificate')
+           const certSection=certificate&&d.sections.find(s=>s.blockIds.includes(certificate.id))
+           if(Boolean(certificate)!==(certified&&final))r.structureOk=false
+           if(certificate&&(certSection!==d.sections.at(-1)||certSection.blockIds.length!==1||d.sections.length!==2))r.structureOk=false
+           if(final){
+           if(qs.length!==1||qs[0].content.passingScore!==70||qs[0].content.questions.length!==10||!d.sections[0].completion?.blockIds?.includes(qs[0].id))r.structureOk=false
+           else r.gates++
            }
-           phase='confirmacao'
-           check((await active()).contentSha256===preview.contentSha256&&valid(await lib())&&(await verify(manifest)).items[0].status==='unchanged','releitura')
-           return {slug,state:'published',version:3,questions:15,choices:5}
-           }catch(e){return {phase,error:String(e.message).replace(/[a-f0-9-]{22,}/g,'*').slice(0,156)}}
+           const games=d.blocks.filter(b=>b.content.kind==='interactive')
+           r.interactive+=games.length
+           if(!games.length&&!qs.length)r.unavailable++;if(!final&&games.length!==(teacher||family?2:1))r.structureOk=false
+           for(const b of d.blocks){
+           if(b.content.kind==='certificate')r.certificates++
+           if(b.content.kind==='video'){r.videos++;if(b.content.durationSeconds===2)r.placeholders++}
+           }
+           }
+           }catch(e){r.error='releitura'}
+           report.push(r)
+           }
+           return report
           }
-          const pair=[2,3].map(n=>read(dir+'construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v'+n+'.json'))
-          const r=request(source,async(p,pair)=>run({...p,pair}),pair)
-          console.log('CONFERENCIA '+JSON.stringify(r));if(r.error)process.exitCode=1
+          const grades=['faisca','explorador','construtor','inventor','arquiteto','visionario','realizador']
+          const wanted=Object.entries({'matematica-olimpica':[12,18,25,32,38,42,68],'educacao-financeira':[6,13,13,13,14,14,14],computacao:[9,12,14,15,15,15,15]}).flatMap(([s,c])=>grades.map((g,i)=>[s+'-'+g,c[i]]))
+          wanted.push(['apoiar-a-preparacao-matematica',9],['ensinar-matematica-olimpica',11],...['responsaveis','educadores'].flatMap(g=>[['educacao-financeira-realizador-'+g,21],['computacao-realizador-'+g,22]]))
+          for(let i=0;i<wanted.length;i+=6){
+           const rows=request(source,async(p,payload)=>run({...p,payload}),wanted.slice(i,i+6))
+           for(const row of rows){
+           console.log('AUDIT '+JSON.stringify(row))
+           if(row.live!==row.count||row.error||row.missing||row.unavailable||!row.destinationOk||!row.structureOk||row.invalid||row.target?.[3]!=='published')process.exitCode=1
+           }
+          }
+          
+          const trackSource=original.replace('return perform(p, call)','return inspect(p,call)')+'\n'+inspect.toString()
+          async function inspect(p,call){
+           const res=[],matrix=await call('/band-tracks')
+           for(const [band,counts] of Object.entries({faisca:[6,6,6],explorador:[6,6,6],construtor:[6,10,10],inventor:[4,6,6],arquiteto:[6,10,10],visionario:[8,10,7],realizador:[6,6,6]})){
+           const base='computacao-'+band,found=matrix.tracks.filter(t=>!t.archived&&t.audience==='kids'&&t.ageBand===band&&t.areaSlug==='computacao')
+           const r={band,items:[],ok:false}
+           res.push(r)
+           if(found.length!==1)continue
+           const track=await call('/band-tracks/'+found[0].id)
+           const expected=[base,...['basico','intermediario','avancado',band==='faisca'?'desafio-final':'simulado-final'].map(l=>base+'-'+l)]
+           for(const x of track.items){
+           const row=await call((x.kind==='course'?'/courses/':'/activity-libraries/')+x.id)
+           r.items.push([row.slug,x.state,row.status??row.state,row.publishedActivityCount??0])
+           }
+           r.ok=track.status==='published'&&r.items.length===5&&r.items.every(([s,h,c,n],i)=>s===expected[i]&&h==='live'&&c==='published'&&n===[0,...counts,1][i])
+           }
+           return res
+          }
+          for(const row of request(trackSource,async p=>run(p),null)){
+           console.log('CATALOGO '+JSON.stringify(row));if(!row.ok)process.exitCode=1
+          }
           NODE
