@@ -1,0 +1,2482 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.computacao",
+  "key": "computacao-arquiteto-intermediario",
+  "contentVersion": 1,
+  "library": {
+    "slug": "computacao-arquiteto-intermediario",
+    "title": "Computação • Arquiteto • Intermediário",
+    "description": "Estúdio em Rede para 13 e 14 anos. Programe a entrada, ordene reservas, simule uma rede e crie uma campanha com fontes e créditos.",
+    "curriculumFramework": "BNCC"
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-porta",
+      "contentVersion": 1,
+      "content": {
+        "title": "A porta do estúdio",
+        "description": "Programar uma porta com três estados, testar as transições e corrigir o efeito de eventos repetidos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Programar uma porta com três estados, testar as transições e corrigir o efeito de eventos repetidos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Distingue o estado da porta do evento recebido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Liga eventos aos três pares de estados e executa o programa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Testa eventos repetidos e rejeita transições indevidas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A porta começa trancada. Cada quadro é um estado. Siga a seta do evento e preveja os três resultados.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Explique que cada nó é um estado e cada seta, um evento. Acompanhem também a tabela. Retoma EF07CO02 do Inventor sem contá-la outra vez.",
+          "Em que situação empurrar abre a porta? Mostre um caso em que o mesmo evento não muda nada."
+        ],
+        "professionalGuidance": [
+          "Programar uma porta com três estados, testar as transições e corrigir o efeito de eventos repetidos.",
+          "Explique que cada nó é um estado e cada seta, um evento. Acompanhem também a tabela. Retoma EF07CO02 do Inventor sem contá-la outra vez.",
+          "Em que situação empurrar abre a porta? Mostre um caso em que o mesmo evento não muda nada."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O cartão não abre sozinho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão não abre sozinho A porta começa trancada. Cada quadro é um estado. Siga a seta do evento e preveja os três resultados.",
+                    "hints": [
+                      "Siga uma seta só quando o evento combinar com ela. Sem seta, mantenha o estado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "abre",
+                          "label": "Abrir ao passar o cartão"
+                        },
+                        {
+                          "id": "libera",
+                          "label": "Liberada, aberta, trancada"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Prever outra sequência de estados"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "libera",
+                      "feedbackByChoiceId": {
+                        "abre": "Siga uma seta só quando o evento combinar com ela. Sem seta, mantenha o estado.",
+                        "outra": "Siga uma seta só quando o evento combinar com ela. Sem seta, mantenha o estado."
+                      },
+                      "explanation": "O cartão libera. Empurrar abre e fechar tranca novamente."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Programe as transições",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Programe as transições Programe as três setas. Qual evento libera a porta? E qual permite entrar? Execute as regras e observe o ciclo.",
+                    "hints": [
+                      "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ciclo",
+                          "label": "Cartão, empurrar, fechar"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Ligar os eventos a outras transições"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ciclo",
+                      "feedbackByChoiceId": {
+                        "outra": "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial."
+                      },
+                      "explanation": "O programa fez o ciclo inteiro e terminou com a porta trancada."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O cartão passou duas vezes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O cartão passou duas vezes Corrija a regra do cartão repetido. Depois preveja o que acontece se alguém empurrar após fechar a porta.",
+                    "hints": [
+                      "Um cartão repetido não deve abrir a porta nem cancelar uma liberação. Depois de fechar é preciso outro cartão."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "abrir",
+                          "label": "Abrir na repetição"
+                        },
+                        {
+                          "id": "manter",
+                          "label": "Manter a liberação e terminar com a porta trancada"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Cancelar a liberação ou terminar destrancada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "manter",
+                      "feedbackByChoiceId": {
+                        "abrir": "Um cartão repetido não deve abrir a porta nem cancelar uma liberação. Depois de fechar é preciso outro cartão.",
+                        "outra": "Um cartão repetido não deve abrir a porta nem cancelar uma liberação. Depois de fechar é preciso outro cartão."
+                      },
+                      "explanation": "Repetir o cartão mantém a liberação. Empurrar a porta trancada não muda o estado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Explique que cada nó é um estado e cada seta, um evento. Acompanhem também a tabela. Retoma EF07CO02 do Inventor sem contá-la outra vez.",
+              "objective": "Programar uma porta com três estados, testar as transições e corrigir o efeito de eventos repetidos.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-recepcao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Recepção programada",
+        "description": "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena leitura, teste e registro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Usa repetição com seleção e condição de parada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Explicita e implementa o critério, testa a exceção e entrega o contrato.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
+          "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?"
+        ],
+        "professionalGuidance": [
+          "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
+          "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
+          "Como descrever sua regra para outra dupla prever o resultado sem ver os blocos?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Do ingresso à decisão",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Do ingresso à decisão A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
+                    "hints": [
+                      "O teste depende da leitura. O registro precisa do resultado do teste."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Registrar decisão"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Ler o ingresso"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Testar a validade"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-1", "bloco-2", "bloco-0"],
+                      "explanation": "O ingresso foi lido e o prazo foi conferido antes do registro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A fila precisa terminar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A fila precisa terminar Faça a fila avançar até ficar vazia. Cada ficha precisa de uma única decisão. Teste também uma fila vazia.",
+                    "hints": [
+                      "O que diminui a quantidade de fichas a cada volta? A fila pode começar vazia."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "uma",
+                          "label": "Executar só uma vez"
+                        },
+                        {
+                          "id": "consumir",
+                          "label": "Repetir enquanto houver fichas e retirar a primeira"
+                        },
+                        {
+                          "id": "repetir",
+                          "label": "Manter a ficha processada na fila"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "consumir",
+                      "feedbackByChoiceId": {
+                        "uma": "O que diminui a quantidade de fichas a cada volta? A fila pode começar vazia.",
+                        "repetir": "O que diminui a quantidade de fichas a cada volta? A fila pode começar vazia."
+                      },
+                      "explanation": "O programa tratou as duas respostas e parou quando não havia mais fichas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Exceção no contrato",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Exceção no contrato Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
+                    "hints": [
+                      "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "ou",
+                          "label": "Aceitar uma das condições no contrato"
+                        },
+                        {
+                          "id": "ambas",
+                          "label": "Exigir validade e ausência de uso no contrato e no programa"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Programar um teste que deixa passar exceções"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "ambas",
+                      "feedbackByChoiceId": {
+                        "ou": "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
+                        "outra": "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado."
+                      },
+                      "explanation": "Descrição e programa coincidiram nos três testes. Compartilhe a regra com uma dupla."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.",
+              "objective": "Organizar a leitura, a decisão e o registro de passes, encerrar o laço e testar as exceções do contrato.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-fila",
+      "contentVersion": 1,
+      "content": {
+        "title": "A fila do festival",
+        "description": "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Implementa a busca sequencial com parada na igualdade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Escolhe a posição e desloca a parte maior sem perder elementos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Executa o algoritmo completo e trata a ausência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Programe onde parar ao buscar o código 23. Preveja quantas comparações serão feitas na ordem mostrada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
+          "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?"
+        ],
+        "professionalGuidance": [
+          "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
+          "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
+          "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Busca sequencial",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Busca sequencial Programe onde parar ao buscar o código 23. Preveja quantas comparações serão feitas na ordem mostrada.",
+                    "hints": [
+                      "Comece pela esquerda. Conte também a comparação que encontra o código."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "maior",
+                          "label": "Parar no primeiro maior"
+                        },
+                        {
+                          "id": "igual",
+                          "label": "Parar na igualdade após três comparações"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Percorrer até o fim ou errar a contagem"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "igual",
+                      "feedbackByChoiceId": {
+                        "maior": "Comece pela esquerda. Conte também a comparação que encontra o código.",
+                        "outra": "Comece pela esquerda. Conte também a comparação que encontra o código."
+                      },
+                      "explanation": "A busca examinou três posições e parou no primeiro código igual."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Abra espaço para o 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Abra espaço para o 23 Encaixe o código 23 na parte já ordenada. Escolha o que fazer com os números maiores.",
+                    "hints": [
+                      "Desloque os maiores para a direita. Preserve todas as reservas anteriores."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "apagar",
+                          "label": "Substituir uma reserva"
+                        },
+                        {
+                          "id": "inserir",
+                          "label": "Inserir na segunda posição e deslocar os maiores à direita"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Deslocar a partir de outra posição"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "inserir",
+                      "feedbackByChoiceId": {
+                        "apagar": "Desloque os maiores para a direita. Preserve todas as reservas anteriores.",
+                        "outra": "Desloque os maiores para a direita. Preserve todas as reservas anteriores."
+                      },
+                      "explanation": "O 23 entrou entre 17 e 31. Os maiores mudaram de posição sem desaparecer."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Ordene a fila inteira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ordene a fila inteira Complete a ordenação por inserção. Em seguida, decida o que a busca deve devolver para o código 99.",
+                    "hints": [
+                      "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "inverter",
+                          "label": "Deslocar os menores"
+                        },
+                        {
+                          "id": "remover",
+                          "label": "Excluir a última reserva"
+                        },
+                        {
+                          "id": "preservar",
+                          "label": "Deslocar os maiores e informar ausência sem alterar a fila"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "preservar",
+                      "feedbackByChoiceId": {
+                        "inverter": "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém.",
+                        "remover": "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém."
+                      },
+                      "explanation": "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
+              "objective": "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-servidor",
+      "contentVersion": 1,
+      "content": {
+        "title": "Da sala ao servidor",
+        "description": "Traçar o caminho entre redes e distinguir serviços locais de serviços que dependem da internet.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Traçar o caminho entre redes e distinguir serviços locais de serviços que dependem da internet.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Traça um pedido entre redes e identifica a função do provedor.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Seleciona uma rota alternativa de ida e volta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Explica quais serviços dependem da internet.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.",
+          "Que parte do trajeto até o servidor pode falhar sem impedir uma impressão local?"
+        ],
+        "professionalGuidance": [
+          "Traçar o caminho entre redes e distinguir serviços locais de serviços que dependem da internet.",
+          "Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.",
+          "Que parte do trajeto até o servidor pode falhar sem impedir uma impressão local?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Caminho do ingresso",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Caminho do ingresso O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
+                    "hints": [
+                      "O roteador liga a rede local ao provedor. Depois vem a rede de destino."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Provedor"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Servidor do estúdio"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Roteador da escola"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-0", "bloco-1"],
+                      "explanation": "O pedido atravessou a rede da escola, o provedor e a rede do estúdio."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma ligação caiu",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma ligação caiu O link A falhou. Trace a ida do pedido e a volta da confirmação. Teste o que acontece quando outra ligação cai.",
+                    "hints": [
+                      "Siga as linhas conectadas nos dois sentidos. A impressora não dá acesso à internet."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "falha",
+                          "label": "Enviar pelo link interrompido"
+                        },
+                        {
+                          "id": "rota",
+                          "label": "Enviar e receber pelo link B"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Usar impressora ou voltar pela rota interrompida"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "rota",
+                      "feedbackByChoiceId": {
+                        "falha": "Siga as linhas conectadas nos dois sentidos. A impressora não dá acesso à internet.",
+                        "outra": "Siga as linhas conectadas nos dois sentidos. A impressora não dá acesso à internet."
+                      },
+                      "explanation": "Na rede desenhada, a rota B ainda funciona para o pedido e para a resposta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Sem internet na escola",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sem internet na escola O provedor ficou indisponível. A rede local continua ligada. Preveja quais serviços funcionam.",
+                    "hints": [
+                      "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "local",
+                          "label": "Manter impressão e leitura local, sem emissão remota"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Confundir a disponibilidade dos serviços"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "local",
+                      "feedbackByChoiceId": {
+                        "outra": "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela."
+                      },
+                      "explanation": "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.",
+              "objective": "Traçar o caminho entre redes e distinguir serviços locais de serviços que dependem da internet.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-pacotes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Cartaz em viagem",
+        "description": "Dividir uma imagem em pacotes, reenviar um trecho por outra rota e reconstruir a imagem na ordem original.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Dividir uma imagem em pacotes, reenviar um trecho por outra rota e reconstruir a imagem na ordem original.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Fragmenta a imagem e identifica a posição de cada pacote.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Detecta uma perda e encaminha a parte ausente por outra rota.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reconstrói a imagem sem confundir ordem de chegada e posição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Divida o cartaz de 12 blocos em pacotes de até 4 blocos. Use o menor número possível e preserve a ordem de montagem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Cada faixa representa um pacote numerado. A simulação permite observar fragmentação, transporte e recomposição fora de ordem.",
+          "Por que a posição de cada parte importa mais que sua ordem de chegada?"
+        ],
+        "professionalGuidance": [
+          "Dividir uma imagem em pacotes, reenviar um trecho por outra rota e reconstruir a imagem na ordem original.",
+          "Cada faixa representa um pacote numerado. A simulação permite observar fragmentação, transporte e recomposição fora de ordem.",
+          "Por que a posição de cada parte importa mais que sua ordem de chegada?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Do desenho aos pacotes",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Do desenho aos pacotes Divida o cartaz de 12 blocos em pacotes de até 4 blocos. Use o menor número possível e preserve a ordem de montagem.",
+                    "hints": [
+                      "Divida doze pela capacidade de cada pacote. Marque a posição original de cada faixa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "quantidade",
+                          "label": "Fazer dois ou quatro pacotes"
+                        },
+                        {
+                          "id": "posicao",
+                          "label": "Três pacotes com a posição de origem"
+                        },
+                        {
+                          "id": "chegada",
+                          "label": "Numerar pela chegada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "posicao",
+                      "feedbackByChoiceId": {
+                        "quantidade": "Divida doze pela capacidade de cada pacote. Marque a posição original de cada faixa.",
+                        "chegada": "Divida doze pela capacidade de cada pacote. Marque a posição original de cada faixa."
+                      },
+                      "explanation": "Três pacotes numerados guardam o cartaz inteiro. Cada um leva quatro blocos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Um pedaço ficou pelo caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um pedaço ficou pelo caminho Chegaram os pacotes 3 e 1. Escolha qual reenviar e uma rota que evite o equipamento parado.",
+                    "hints": [
+                      "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "repetir",
+                          "label": "Reenviar um trecho já recebido"
+                        },
+                        {
+                          "id": "reenviar",
+                          "label": "Reenviar a posição dois pelo roteador B"
+                        },
+                        {
+                          "id": "falha",
+                          "label": "Usar a rota interrompida"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "reenviar",
+                      "feedbackByChoiceId": {
+                        "repetir": "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta.",
+                        "falha": "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta."
+                      },
+                      "explanation": "O segundo pacote passou pelo roteador B e chegou ao destino."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A ordem de chegada mudou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A ordem de chegada mudou Os pedaços chegaram fora de ordem. Monte a imagem da esquerda para a direita usando os números de posição.",
+                    "hints": [
+                      "O pacote de posição um vai à esquerda mesmo quando chega por último."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "bloco-0",
+                          "label": "Posição 2"
+                        },
+                        {
+                          "id": "bloco-1",
+                          "label": "Posição 3"
+                        },
+                        {
+                          "id": "bloco-2",
+                          "label": "Posição 1"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["bloco-2", "bloco-0", "bloco-1"],
+                      "explanation": "A imagem foi reconstruída pelas posições originais, apesar dos caminhos diferentes."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cada faixa representa um pacote numerado. A simulação permite observar fragmentação, transporte e recomposição fora de ordem.",
+              "objective": "Dividir uma imagem em pacotes, reenviar um trecho por outra rota e reconstruir a imagem na ordem original.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-arquivo",
+      "contentVersion": 1,
+      "content": {
+        "title": "Arquivo do evento",
+        "description": "Identificar a versão, compactar uma cópia e recuperar o arquivo preservando dados e autoria.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Identificar a versão, compactar uma cópia e recuperar o arquivo preservando dados e autoria.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Nomeia uma versão e preserva os metadados de autoria.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Compacta e transfere uma cópia sem descartar o original.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Restaura e verifica versão, autoria e conteúdo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Prepare a segunda versão do cartaz. Escolha um nome que indique a versão e preserve a autoria da equipe Luz.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare o tamanho do arquivo original com o pacote compactado. Extraia a versão solicitada e confirme o crédito. Os arquivos são exemplos do estúdio.",
+          "Se duas versões tiverem o mesmo nome, que informação ajudaria a recuperar a certa?"
+        ],
+        "professionalGuidance": [
+          "Identificar a versão, compactar uma cópia e recuperar o arquivo preservando dados e autoria.",
+          "Compare o tamanho do arquivo original com o pacote compactado. Extraia a versão solicitada e confirme o crédito. Os arquivos são exemplos do estúdio.",
+          "Se duas versões tiverem o mesmo nome, que informação ajudaria a recuperar a certa?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma versão reconhecível",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma versão reconhecível Prepare a segunda versão do cartaz. Escolha um nome que indique a versão e preserve a autoria da equipe Luz.",
+                    "hints": [
+                      "O nome precisa distinguir versões. Copiar ou renomear não altera quem criou."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "nome",
+                          "label": "Usar nome genérico ou indicar outra versão"
+                        },
+                        {
+                          "id": "autor",
+                          "label": "cartaz-v2.svg da equipe Luz"
+                        },
+                        {
+                          "id": "copia",
+                          "label": "Atribuir a quem copiou"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "autor",
+                      "feedbackByChoiceId": {
+                        "nome": "O nome precisa distinguir versões. Copiar ou renomear não altera quem criou.",
+                        "copia": "O nome precisa distinguir versões. Copiar ou renomear não altera quem criou."
+                      },
+                      "explanation": "O nome identifica a versão dois. A autoria continua associada ao cartaz."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma cópia para a cabine",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma cópia para a cabine A cabine recebe até 2 mil bytes. Escolha como transferir o arquivo inteiro e como preservar o original.",
+                    "hints": [
+                      "Compactar sem perdas reduz repetições. Não apague o original antes de conferir a cópia."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "perda",
+                          "label": "Recortar ou exceder o limite"
+                        },
+                        {
+                          "id": "copia",
+                          "label": "Compactar e manter o original"
+                        },
+                        {
+                          "id": "apagar",
+                          "label": "Excluir a única cópia verificada"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "copia",
+                      "feedbackByChoiceId": {
+                        "perda": "Compactar sem perdas reduz repetições. Não apague o original antes de conferir a cópia.",
+                        "apagar": "Compactar sem perdas reduz repetições. Não apague o original antes de conferir a cópia."
+                      },
+                      "explanation": "A cópia compactada coube na transferência. O original ficou disponível."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Recupere a versão aprovada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Recupere a versão aprovada A cabine recebeu três versões. Consulte os dados de cada uma e recupere o cartaz aprovado da equipe Luz.",
+                    "hints": [
+                      "A versão mais recente pode ser um rascunho. Descompacte a versão pedida e confira a autoria."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Abrir uma versão diferente"
+                        },
+                        {
+                          "id": "extrair",
+                          "label": "Descompactar a versão dois"
+                        },
+                        {
+                          "id": "nome",
+                          "label": "Trocar somente a extensão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "extrair",
+                      "feedbackByChoiceId": {
+                        "outra": "A versão mais recente pode ser um rascunho. Descompacte a versão pedida e confira a autoria.",
+                        "nome": "A versão mais recente pode ser um rascunho. Descompacte a versão pedida e confira a autoria."
+                      },
+                      "explanation": "O conteúdo recuperado confere com o original e mantém a identificação da equipe Luz."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compare o tamanho do arquivo original com o pacote compactado. Extraia a versão solicitada e confirme o crédito. Os arquivos são exemplos do estúdio.",
+              "objective": "Identificar a versão, compactar uma cópia e recuperar o arquivo preservando dados e autoria.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-protecao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Dados protegidos",
+        "description": "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Identifica a proteção de dados armazenados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Diferencia proteção em trânsito e em repouso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Combina as duas proteções com permissões de leitura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+          "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?"
+        ],
+        "professionalGuidance": [
+          "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
+          "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+          "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Uma cópia no disco",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma cópia no disco Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
+                    "hints": [
+                      "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "rede",
+                          "label": "Ativar na conexão"
+                        },
+                        {
+                          "id": "disco",
+                          "label": "Proteger o conteúdo gravado no disco"
+                        },
+                        {
+                          "id": "trajeto",
+                          "label": "Limitar a proteção ao trajeto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "disco",
+                      "feedbackByChoiceId": {
+                        "rede": "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento.",
+                        "trajeto": "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento."
+                      },
+                      "explanation": "A criptografia de armazenamento protege os dados gravados quando a chave não está disponível."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "No caminho até o servidor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No caminho até o servidor O arquivo vai para o servidor. Escolha a proteção da transmissão e indique o trecho que ela cobre.",
+                    "hints": [
+                      "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "nome",
+                          "label": "Renomear o arquivo"
+                        },
+                        {
+                          "id": "tls",
+                          "label": "Usar TLS entre aplicativo e servidor"
+                        },
+                        {
+                          "id": "pasta",
+                          "label": "Proteger apenas a pasta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "tls",
+                      "feedbackByChoiceId": {
+                        "nome": "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria.",
+                        "pasta": "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria."
+                      },
+                      "explanation": "Uma conexão com TLS protege a transmissão entre o aplicativo e o servidor."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quem ainda pode ler?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem ainda pode ler? Apenas a edição precisa abrir o projeto. Proteja a cópia, o caminho e o acesso ao arquivo recebido.",
+                    "hints": [
+                      "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "camadas",
+                          "label": "Disco cifrado, conexão TLS e acesso só para a edição"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Trocar as funções das medidas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "camadas",
+                      "feedbackByChoiceId": {
+                        "outra": "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto."
+                      },
+                      "explanation": "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+              "objective": "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-sala",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma sala mais segura",
+        "description": "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Relaciona uma cláusula a uma consequência de uso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Define permissões mínimas e defende uma regra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Revê uma permissão diante de uma objeção e explica a mudança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+          "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?"
+        ],
+        "professionalGuidance": [
+          "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
+          "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+          "Qual foi a menor mudança capaz de atender à revisão sem expor o material bruto?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Leia antes de aceitar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leia antes de aceitar Compare os termos. A turma quer impedir reúso em anúncios. Escolha a cláusula adequada e explique a consequência.",
+                    "hints": [
+                      "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "anuncio",
+                          "label": "Escolher o termo A"
+                        },
+                        {
+                          "id": "turma",
+                          "label": "Escolher B para limitar à sessão da turma"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Atribuir publicidade ao termo B"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "turma",
+                      "feedbackByChoiceId": {
+                        "anuncio": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
+                        "outra": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
+                      },
+                      "explanation": "A cláusula B limita o uso à sessão da turma. Uma nova finalidade exige rever o acordo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Proponha uma regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Proponha uma regra A edição precisa alterar os originais. O público deve ver apenas a obra final. Configure os dois acessos.",
+                    "hints": [
+                      "Compare o que cada papel precisa fazer com o material a que terá acesso."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "papeis",
+                          "label": "Edição altera originais e público vê a versão final"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Bloquear uma tarefa necessária ou expor os originais"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "papeis",
+                      "feedbackByChoiceId": {
+                        "outra": "Compare o que cada papel precisa fazer com o material a que terá acesso."
+                      },
+                      "explanation": "A edição trabalha com os originais. O público recebe só a versão final."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma objeção legítima",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma objeção legítima A revisão precisa deixar comentários antes da estreia. Responda à objeção e ajuste a regra sem abrir os arquivos brutos.",
+                    "hints": [
+                      "Um link de revisão pode limitar o público e permitir comentários sem permitir edição."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "recusar",
+                          "label": "Ignorar a objeção"
+                        },
+                        {
+                          "id": "convite",
+                          "label": "Convidar a revisão para comentar a prévia"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Liberar originais ou acesso público"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "convite",
+                      "feedbackByChoiceId": {
+                        "recusar": "Um link de revisão pode limitar o público e permitir comentários sem permitir edição.",
+                        "outra": "Um link de revisão pode limitar o público e permitir comentários sem permitir edição."
+                      },
+                      "explanation": "O convite restrito permite comentar a prévia. Os arquivos brutos permanecem com a edição."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.",
+              "objective": "Analisar termos de uso e negociar acessos para a edição e a revisão sem expor os originais.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-manchete",
+      "contentVersion": 1,
+      "content": {
+        "title": "Uma manchete em três meios",
+        "description": "Comparar as fontes de um vídeo, um boletim e um gráfico e corrigir uma afirmação sobre presença.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar as fontes de um vídeo, um boletim e um gráfico e corrigir uma afirmação sobre presença.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Identifica autoria e intenção em uma peça audiovisual.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Cruza informação textual e gráfica e separa inscrições de presenças.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Confronta a chamada com a fonte mais relevante e justifica a correção.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Assista ao clipe ou leia a transcrição. Identifique quem fez a chamada e o que queria conseguir.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "As peças e os números foram criados para este caso. Pausem o clipe e comparem o que a chamada sugere com o que os dados medem.",
+          "Por que um dado verdadeiro sobre inscrições não comprova a mesma afirmação sobre presença?"
+        ],
+        "professionalGuidance": [
+          "Comparar as fontes de um vídeo, um boletim e um gráfico e corrigir uma afirmação sobre presença.",
+          "As peças e os números foram criados para este caso. Pausem o clipe e comparem o que a chamada sugere com o que os dados medem.",
+          "Por que um dado verdadeiro sobre inscrições não comprova a mesma afirmação sobre presença?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "De onde veio a chamada?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De onde veio a chamada? Assista ao clipe ou leia a transcrição. Identifique quem fez a chamada e o que queria conseguir.",
+                    "hints": ["Procure a assinatura e o convite no final do clipe."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "fonte",
+                          "label": "Atribuir à bilheteria"
+                        },
+                        {
+                          "id": "promover",
+                          "label": "Identificar um convite da produção para divulgar a sessão"
+                        },
+                        {
+                          "id": "contar",
+                          "label": "Interpretar como contagem de entradas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "promover",
+                      "feedbackByChoiceId": {
+                        "fonte": "Procure a assinatura e o convite no final do clipe.",
+                        "contar": "Procure a assinatura e o convite no final do clipe."
+                      },
+                      "explanation": "O vídeo da produção divulga a sessão. Uma chamada de divulgação precisa ser conferida."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O gráfico mede o quê?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico mede o quê? Consulte o boletim e o gráfico. Confira qual indicador dobrou e quantas pessoas compareceram na sexta.",
+                    "hints": ["Leia as duas séries. Inscrever-se não significa comparecer."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "publico",
+                          "label": "Dobrar as presenças"
+                        },
+                        {
+                          "id": "inscricoes",
+                          "label": "Dobrar as inscrições e identificar 24 presentes na sexta"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Informar outro número de presentes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "inscricoes",
+                      "feedbackByChoiceId": {
+                        "publico": "Leia as duas séries. Inscrever-se não significa comparecer.",
+                        "outra": "Leia as duas séries. Inscrever-se não significa comparecer."
+                      },
+                      "explanation": "As inscrições passaram de vinte para quarenta. A presença passou de dezoito para vinte e quatro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Corrija a manchete",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Corrija a manchete Consulte as três peças. Escolha uma chamada fiel à presença e a fonte relevante para comprová-la.",
+                    "hints": [
+                      "A pergunta é sobre pessoas na sessão. Considere o registro de entradas, não apenas as reservas."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "dobro",
+                          "label": "Dizer que o público dobrou"
+                        },
+                        {
+                          "id": "entradas",
+                          "label": "Mais seis presentes segundo as listas de entrada"
+                        },
+                        {
+                          "id": "outra",
+                          "label": "Usar vídeo ou reservas para contar entradas"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "entradas",
+                      "feedbackByChoiceId": {
+                        "dobro": "A pergunta é sobre pessoas na sessão. Considere o registro de entradas, não apenas as reservas.",
+                        "outra": "A pergunta é sobre pessoas na sessão. Considere o registro de entradas, não apenas as reservas."
+                      },
+                      "explanation": "A lista de entrada sustenta um aumento de seis pessoas. O público não dobrou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "As peças e os números foram criados para este caso. Pausem o clipe e comparem o que a chamada sugere com o que os dados medem.",
+              "objective": "Comparar as fontes de um vídeo, um boletim e um gráfico e corrigir uma afirmação sobre presença.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-campanha",
+      "contentVersion": 1,
+      "content": {
+        "title": "A imagem da campanha",
+        "description": "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compõe uma peça e substitui uma imagem sem autorização.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Documenta autoria e limites de uso no próprio material.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Substitua o retrato sem autorização por uma arte permitida e escolha uma chamada para a sessão das quinze horas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+          "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?"
+        ],
+        "professionalGuidance": [
+          "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
+          "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+          "Se o cartaz sair da turma, o que precisa ser conferido outra vez antes de compartilhar?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e descrever a solução para uma dupla."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Crie o cartaz",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Crie o cartaz Substitua o retrato sem autorização por uma arte permitida e escolha uma chamada para a sessão das quinze horas.",
+                    "hints": [
+                      "Leia as condições de uso de cada imagem. Há duas ilustrações disponíveis para a turma."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "serra",
+                          "label": "Serra"
+                        },
+                        {
+                          "id": "orbita",
+                          "label": "Órbita"
+                        },
+                        {
+                          "id": "retrato",
+                          "label": "Retrato sem autorização"
+                        },
+                        {
+                          "id": "luz",
+                          "label": "Luz às 15h"
+                        },
+                        {
+                          "id": "sessao",
+                          "label": "Sessão das 15h"
+                        },
+                        {
+                          "id": "festival",
+                          "label": "Festival"
+                        },
+                        {
+                          "id": "sol",
+                          "label": "Pôr do sol"
+                        },
+                        {
+                          "id": "floresta",
+                          "label": "Floresta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["serra", "retrato"],
+                        ["orbita", "retrato"],
+                        ["retrato", "luz"],
+                        ["retrato", "sessao"],
+                        ["luz", "festival"],
+                        ["luz", "sol"],
+                        ["luz", "floresta"],
+                        ["sessao", "festival"],
+                        ["sessao", "sol"],
+                        ["sessao", "floresta"]
+                      ],
+                      "explanation": "A peça tem uma ilustração permitida e uma chamada com o horário da sessão."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quem fez a arte?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem fez a arte? Complete a ficha de crédito do cartaz. Use o nome da equipe criadora e respeite a permissão de circulação.",
+                    "hints": ["A ficha da imagem informa a autoria e limita a circulação à turma."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "autor",
+                          "label": "Indicar outra equipe"
+                        },
+                        {
+                          "id": "credito",
+                          "label": "Creditar a equipe da ilustração escolhida e limitar o uso à turma"
+                        },
+                        {
+                          "id": "canal",
+                          "label": "Autorizar qualquer canal"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "credito",
+                      "feedbackByChoiceId": {
+                        "autor": "A ficha da imagem informa a autoria e limita a circulação à turma.",
+                        "canal": "A ficha da imagem informa a autoria e limita a circulação à turma."
+                      },
+                      "explanation": "O crédito e a permissão acompanham a arte escolhida. A imagem não foi liberada para circulação pública."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Uma notícia corre",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma notícia corre Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
+                    "hints": [
+                      "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "repasse",
+                          "label": "Usar repasse anônimo"
+                        },
+                        {
+                          "id": "agenda",
+                          "label": "Confirmar na agenda e compartilhar no mural restrito"
+                        },
+                        {
+                          "id": "aberto",
+                          "label": "Enviar ao canal aberto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "agenda",
+                      "feedbackByChoiceId": {
+                        "repasse": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
+                        "aberto": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado."
+                      },
+                      "explanation": "Cartaz no mural simulado da turma. Para circular de verdade, combinem a publicação com o educador."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.",
+              "objective": "Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    }
+  ]
+}

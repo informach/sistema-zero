@@ -10,6 +10,7 @@ import { carregarTela } from './tela'
 import { conectar } from './tentativas'
 
 const nomes: Record<Nivel, string> = {
+  'arquiteto-intermediario': 'Arquiteto · Intermediário',
   'arquiteto-basico': 'Arquiteto · Básico',
   'inventor-intermediario': 'Inventor · Intermediário',
   'inventor-avancado': 'Inventor · Avançado',
@@ -25,6 +26,7 @@ const nomes: Record<Nivel, string> = {
   'construtor-intermediario': 'Construtor · Intermediário',
 }
 const arquivos: Partial<Record<Nivel, string>> = {
+  'arquiteto-intermediario': 'Estudio-em-Rede',
   'arquiteto-basico': 'Festival-em-Codigo',
   'inventor-avancado': 'Horta-em-Rede',
   'inventor-intermediario': 'Missao-Orbita',
@@ -72,7 +74,7 @@ export function MapaComputacao({
     const channel = new MessageChannel()
     const rali = nivel === 'inventor-basico'
     const orbita = nivel === 'inventor-intermediario'
-    const festival = nivel === 'arquiteto-basico'
+    const arquiteto = nivel.startsWith('arquiteto-')
     const horta = nivel === 'inventor-avancado'
     const inventor = rali || orbita || horta
     const feira = nivel.startsWith('construtor-')
@@ -84,7 +86,7 @@ export function MapaComputacao({
       ...items.map((i) => i.revisionId),
     ].join(':')
     const open = async (host: HTMLIFrameElement) => {
-      const [{ html, falas, pacote }, session] = await Promise.all([
+      const [{ html, falas, pacote, material }, session] = await Promise.all([
         carregarTela(signal, nivel),
         conectar(library, items, signal),
       ])
@@ -136,7 +138,7 @@ export function MapaComputacao({
         }
         if (
           arquivo &&
-          (data.type === 'observacoes' || ((inventor || festival) && data.type === 'diario')) &&
+          (data.type === 'observacoes' || ((inventor || arquiteto) && data.type === 'diario')) &&
           typeof data.text === 'string' &&
           data.text.length <= (data.type === 'diario' ? 85000 : 12000)
         ) {
@@ -172,6 +174,17 @@ export function MapaComputacao({
           } catch {
             if (!signal.aborted) channel.port1.postMessage({ type: 'boletimErro' })
           }
+          return
+        }
+        if (material && data.type === 'material') {
+          const file = material(data)
+          if (!file) return
+          const link = document.createElement('a')
+          const url = URL.createObjectURL(file)
+          link.href = url
+          link.download = file.name
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(url), 30000)
           return
         }
         if (data.type === 'pacote' && pacote) {
@@ -228,7 +241,7 @@ export function MapaComputacao({
         }
         if (
           data.type === 'bncc' &&
-          (festival ||
+          (arquiteto ||
             inventor ||
             feira ||
             nivel === 'explorador-intermediario' ||
@@ -294,6 +307,7 @@ export function MapaComputacao({
         host.contentWindow?.postMessage(
           {
             stars: session.stars,
+            cartaz: session.cartaz,
             slow,
             auto,
             vila: session.vila,
@@ -328,23 +342,25 @@ export function MapaComputacao({
     return (
       <KidsAccessUnavailable
         title={
-          nivel === 'arquiteto-basico'
-            ? 'Não deu para abrir o Festival em Código agora.'
-            : nivel === 'inventor-avancado'
-              ? 'Não deu para abrir a Horta em Rede agora.'
-              : nivel === 'inventor-intermediario'
-                ? 'Não deu para abrir a Missão Órbita agora.'
-                : nivel === 'inventor-basico'
-                  ? 'Não deu para abrir o Rali Lunar agora.'
-                  : nivel?.startsWith('construtor-')
-                    ? 'Não deu para abrir a feira agora.'
-                    : nivel === 'explorador-avancado'
-                      ? 'Não deu para abrir o parque agora.'
-                      : nivel === 'explorador-intermediario'
-                        ? 'Não deu para abrir a estação agora.'
-                        : nivel === 'explorador-basico'
-                          ? 'Não deu para abrir a vila agora.'
-                          : 'Não deu para abrir as ilhas agora.'
+          nivel === 'arquiteto-intermediario'
+            ? 'Não deu para abrir o Estúdio em Rede agora.'
+            : nivel === 'arquiteto-basico'
+              ? 'Não deu para abrir o Festival em Código agora.'
+              : nivel === 'inventor-avancado'
+                ? 'Não deu para abrir a Horta em Rede agora.'
+                : nivel === 'inventor-intermediario'
+                  ? 'Não deu para abrir a Missão Órbita agora.'
+                  : nivel === 'inventor-basico'
+                    ? 'Não deu para abrir o Rali Lunar agora.'
+                    : nivel?.startsWith('construtor-')
+                      ? 'Não deu para abrir a feira agora.'
+                      : nivel === 'explorador-avancado'
+                        ? 'Não deu para abrir o parque agora.'
+                        : nivel === 'explorador-intermediario'
+                          ? 'Não deu para abrir a estação agora.'
+                          : nivel === 'explorador-basico'
+                            ? 'Não deu para abrir a vila agora.'
+                            : 'Não deu para abrir as ilhas agora.'
         }
         onRetry={() => {
           fail(false)
@@ -356,7 +372,7 @@ export function MapaComputacao({
       ref={frame}
       sandbox="allow-scripts"
       title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
-      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel === 'arquiteto-basico' || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
+      className={`block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh ${nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
     />
   )
 }

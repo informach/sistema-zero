@@ -114,7 +114,20 @@ export const festival = [
   'Um alerta inesperado',
   'Debate do evento',
 ] as const
+export const estudio = [
+  'A porta do estúdio',
+  'Recepção programada',
+  'A fila do festival',
+  'Da sala ao servidor',
+  'Cartaz em viagem',
+  'Arquivo do evento',
+  'Dados protegidos',
+  'Uma sala mais segura',
+  'Uma manchete em três meios',
+  'A imagem da campanha',
+] as const
 const niveis = {
+  'arquiteto-intermediario': estudio,
   'arquiteto-basico': festival,
   'inventor-avancado': horta,
   'inventor-intermediario': orbita,
@@ -144,6 +157,7 @@ export function mapaDeComputacao(items: readonly { title: string }[]): Nivel | n
 }
 
 const variante: Record<Nivel, string> = {
+  'arquiteto-intermediario': 'Explorar o Estúdio em Rede',
   'arquiteto-basico': 'Explorar o Festival em Código',
   basico: 'Brincar nas ilhas',
   intermediario: 'Brincar nas ilhas',

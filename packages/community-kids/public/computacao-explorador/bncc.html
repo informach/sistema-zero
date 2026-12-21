@@ -454,19 +454,19 @@
     margin-top: 12px;
     color: #0f6b58;
   }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) {
       margin: 1rem 0;
       background: white;
       border: 2px solid #a8bfff;
       padding: 0.8rem 1rem;
       border-radius: 16px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) > summary {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) > summary {
       font-weight: 850;
       cursor: pointer;
       color: #103385;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) label {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) label {
       display: flex;
       align-items: center;
       gap: 0.7rem;
@@ -475,34 +475,34 @@
       background: #f3f7ff;
       border-radius: 10px;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) input {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) input {
       flex: 0 0 1.25rem;
       accent-color: #1b5cf3;
       width: 1.25rem;
       height: 1.25rem;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) b {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) b {
       display: block;
       color: #163986;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) output {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) output {
       display: block;
       margin: 1rem auto 0.7rem;
       font-weight: 850;
       color: #075c41;
     }
-    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival) label:has(:checked) {
+    :is(#observacoes,#observacoesCena,#observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio) label:has(:checked) {
       background: #e0faed;
     }
   .practical {padding: 1rem;background: #f0f6ff;border-radius: 1rem;margin: .75rem 0}
     .practical p {margin-top:.5rem}
     #salvarCena {margin-bottom:.5rem}
-  #salvarRali,#salvarOrbita,#salvarHorta,#salvarFestival {margin-bottom:.5rem}
+  #salvarRali,#salvarOrbita,#salvarHorta,#salvarFestival,#salvarEstudio {margin-bottom:.5rem}
     .probe {margin:0 0 1rem;padding:0 .4rem}
     .probe p {margin:.26rem 0 .45rem;font-weight:730}
     .probe textarea {width:100%;resize:vertical;display:block;font:inherit;padding:.52rem;border:2px solid #b6c9ef;border-radius:10px;color:#172747}
-    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival {border-color:#c5b1fa}
-    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary {color:#482696}
+    #observacoesRali,#observacoesOrbita,#observacoesHorta,#observacoesFestival,#observacoesEstudio {border-color:#c5b1fa}
+    #observacoesRali > summary,#observacoesOrbita > summary,#observacoesHorta > summary,#observacoesFestival > summary,#observacoesEstudio > summary {color:#482696}
   </style>
   <header>
     <div>
@@ -527,6 +527,15 @@
     <p><b>Revisão entre colegas</b> Mostre dois testes da pista de gelo. Peça um relato que permita a outra pessoa repetir o erro. Pergunte que conclusão ainda não é possível tirar depois de conferir apenas a tela do celular.</p><p><b>Conversa mediada</b> Cada pessoa testa a chegada, apresenta sua preferência e repete a razão da outra antes de propor uma mudança. Usem uma situação fictícia e evitem expor relatos pessoais.</p></div>
     <div id="observaveisRali"></div><output aria-live="polite" id="avancoRali">0 de 6 habilidades observadas</output>
     <button type="button" id="salvarRali">Baixar registro em texto</button> <button type="button" id="focoRali">Ver as 6 habilidades deste nível</button></details>
+    <details id="observacoesEstudio"><summary>Estúdio em Rede · O que observar nas 10 atividades</summary>
+    <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
+    <div class="practical"><strong>Da simulação à prática</strong>
+    <p><b>Porta e fila</b> Em Simular, compare o programa com o modelo. Peça um exemplo em que o cartão repetido não muda o estado. Na busca, mude a ordem da fila e peça uma nova previsão.</p>
+    <p><b>Contrato e permissões</b> Troquem os contratos em dupla. Uma pessoa testa uma exceção e apresenta uma objeção à regra de acesso. A outra revisa e justifica.</p>
+    <p><b>Rede e proteção</b> Desligue os dois links e teste a impressora e a bilheteria. Ative cada proteção isoladamente. Peça ao estudante que explique qual risco permanece.</p>
+    <p><b>Campanha</b> O mural é simulado. Para comprovar a circulação real, publiquem apenas com autorização em rede pedagógica fechada, sem dados pessoais. Acompanhem como uma mudança de público altera o alcance.</p></div>
+    <div id="observaveisEstudio"></div><output aria-live="polite" id="avancoEstudio">0 de 14 habilidades observadas</output>
+    <button type="button" id="salvarEstudio">Baixar registro em texto</button> <button type="button" id="focoEstudio">Ver as 14 habilidades deste nível</button></details>
     <details id="observacoesFestival"><summary>Festival em Código · O que observar nas 6 atividades</summary>
     <p>Convide o estudante a explicar como chegou à solução ou a refazer o teste com uma mudança. Marque só o que observou. Anote uma evidência sem dados pessoais. Baixe o registro antes de recarregar esta página. As anotações são temporárias e não alteram as estrelas.</p>
     <div class="practical"><strong>Da simulação à prática</strong>
@@ -655,7 +664,7 @@
       </p>
       <p>
         Fontes da revisão • Guia de perfis pedagógicos, matriz de Computação do Sistema Zero,
-        manifestos de 84 atividades.
+        manifestos de 94 atividades.
       </p>
       Anexo ao Parecer CNE/CEB nº 2/2022 • Computação na Educação Básica.
     </details>
@@ -4013,11 +4022,50 @@
           ],
         ],
       ],
-      EF08CO03: [],
+      EF08CO03: [
+        [
+          'Intermediário',
+          'A fila do festival',
+          ['Busca sequencial', 'Abra espaço para o 23', 'Ordene a fila inteira'],
+          'Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.',
+          'Manifesto',
+          [
+            'Implementa a busca sequencial com parada na igualdade.',
+            'Escolhe a posição e desloca a parte maior sem perder elementos.',
+            'Executa o algoritmo completo e trata a ausência.',
+          ],
+        ],
+      ],
       EF08CO04: [],
       EF08CO05: [],
-      EF08CO06: [],
-      EF08CO07: [],
+      EF08CO06: [
+        [
+          'Intermediário',
+          'Da sala ao servidor',
+          ['Caminho do ingresso', 'Uma ligação caiu', 'Sem internet na escola'],
+          'Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.',
+          'Manifesto',
+          [
+            'Traça um pedido entre redes e identifica a função do provedor.',
+            'Seleciona uma rota alternativa de ida e volta.',
+            'Explica quais serviços dependem da internet.',
+          ],
+        ],
+      ],
+      EF08CO07: [
+        [
+          'Intermediário',
+          'A imagem da campanha',
+          ['Crie o cartaz', 'Quem fez a arte?', 'Uma notícia corre'],
+          'Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.',
+          'Manifesto',
+          [
+            'Compõe uma peça e substitui uma imagem sem autorização.',
+            'Documenta autoria e limites de uso no próprio material.',
+            'Avalia fonte, contexto e alcance antes de compartilhar na rede fechada.',
+          ],
+        ],
+      ],
       EF08CO08: [
         [
           'Básico',
@@ -4032,12 +4080,51 @@
           ],
         ],
       ],
-      EF08CO09: [],
-      EF08CO10: [],
+      EF08CO09: [
+        [
+          'Intermediário',
+          'Uma sala mais segura',
+          ['Leia antes de aceitar', 'Proponha uma regra', 'Uma objeção legítima'],
+          'Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.',
+          'Manifesto',
+          [
+            'Relaciona uma cláusula a uma consequência de uso.',
+            'Define permissões mínimas e defende uma regra.',
+            'Revê uma permissão diante de uma objeção e explica a mudança.',
+          ],
+        ],
+      ],
+      EF08CO10: [
+        [
+          'Intermediário',
+          'Uma sala mais segura',
+          ['Leia antes de aceitar', 'Proponha uma regra', 'Uma objeção legítima'],
+          'Os termos são fictícios. Em dupla, uma pessoa defende a edição e outra a revisão. Testem a regra com uma nova função e registrem a objeção.',
+          'Manifesto',
+          [
+            'Relaciona uma cláusula a uma consequência de uso.',
+            'Define permissões mínimas e defende uma regra.',
+            'Revê uma permissão diante de uma objeção e explica a mudança.',
+          ],
+        ],
+      ],
       EF08CO11: [],
       EF09CO01: [],
       EF09CO02: [],
-      EF09CO03: [],
+      EF09CO03: [
+        [
+          'Intermediário',
+          'A porta do estúdio',
+          ['O cartão não abre sozinho', 'Programe as transições', 'O cartão passou duas vezes'],
+          'Explique que cada nó é um estado e cada seta, um evento. Acompanhem também a tabela. Retoma EF07CO02 do Inventor sem contá-la outra vez.',
+          'Manifesto',
+          [
+            'Distingue o estado da porta do evento recebido.',
+            'Liga eventos aos três pares de estados e executa o programa.',
+            'Testa eventos repetidos e rejeita transições indevidas.',
+          ],
+        ],
+      ],
       EF09CO04: [
         [
           'Básico',
@@ -4052,12 +4139,51 @@
           ],
         ],
       ],
-      EF09CO05: [],
+      EF09CO05: [
+        [
+          'Intermediário',
+          'Dados protegidos',
+          ['Uma cópia no disco', 'No caminho até o servidor', 'Quem ainda pode ler?'],
+          'Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.',
+          'Manifesto',
+          [
+            'Identifica a proteção de dados armazenados.',
+            'Diferencia proteção em trânsito e em repouso.',
+            'Combina as duas proteções com permissões de leitura.',
+          ],
+        ],
+      ],
       EF09CO06: [],
       EF09CO07: [],
       EF09CO08: [],
-      EF09CO09: [],
-      EF09CO10: [],
+      EF09CO09: [
+        [
+          'Intermediário',
+          'A imagem da campanha',
+          ['Crie o cartaz', 'Quem fez a arte?', 'Uma notícia corre'],
+          'Crie um cartaz com autorização e crédito. O mural é simulado. Para observar a circulação real, usem uma rede pedagógica fechada e autorizada, com mediação e sem dados pessoais.',
+          'Manifesto',
+          [
+            'Compõe uma peça e substitui uma imagem sem autorização.',
+            'Documenta autoria e limites de uso no próprio material.',
+            'Avalia fonte, contexto e alcance antes de compartilhar na rede fechada.',
+          ],
+        ],
+      ],
+      EF09CO10: [
+        [
+          'Intermediário',
+          'Uma manchete em três meios',
+          ['De onde veio a chamada?', 'O gráfico mede o quê?', 'Corrija a manchete'],
+          'As peças e os números foram criados para este caso. Pausem o clipe e comparem o que a chamada sugere com o que os dados medem.',
+          'Manifesto',
+          [
+            'Identifica autoria e intenção em uma peça audiovisual.',
+            'Cruza informação textual e gráfica e separa inscrições de presenças.',
+            'Confronta a chamada com a fonte mais relevante e justifica a correção.',
+          ],
+        ],
+      ],
       EF69CO01: [
         [
           'Básico',
@@ -4072,8 +4198,34 @@
           ],
         ],
       ],
-      EF69CO02: [],
-      EF69CO03: [],
+      EF69CO02: [
+        [
+          'Intermediário',
+          'Recepção programada',
+          ['Do ingresso à decisão', 'A fila precisa terminar', 'Exceção no contrato'],
+          'Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.',
+          'Manifesto',
+          [
+            'Ordena leitura, teste e registro.',
+            'Usa repetição com seleção e condição de parada.',
+            'Explicita e implementa o critério, testa a exceção e entrega o contrato.',
+          ],
+        ],
+      ],
+      EF69CO03: [
+        [
+          'Intermediário',
+          'Recepção programada',
+          ['Do ingresso à decisão', 'A fila precisa terminar', 'Exceção no contrato'],
+          'Leia o contrato com a dupla antes de executar. Peça à outra pessoa que teste um ingresso vencido e uma fila vazia.',
+          'Manifesto',
+          [
+            'Ordena leitura, teste e registro.',
+            'Usa repetição com seleção e condição de parada.',
+            'Explicita e implementa o critério, testa a exceção e entrega o contrato.',
+          ],
+        ],
+      ],
       EF69CO04: [],
       EF69CO05: [
         [
@@ -4090,10 +4242,49 @@
         ],
       ],
       EF69CO06: [],
-      EF69CO07: [],
-      EF69CO08: [],
+      EF69CO07: [
+        [
+          'Intermediário',
+          'Cartaz em viagem',
+          ['Do desenho aos pacotes', 'Um pedaço ficou pelo caminho', 'A ordem de chegada mudou'],
+          'Cada faixa representa um pacote numerado. A simulação permite observar fragmentação, transporte e recomposição fora de ordem.',
+          'Manifesto',
+          [
+            'Fragmenta a imagem e identifica a posição de cada pacote.',
+            'Detecta uma perda e encaminha a parte ausente por outra rota.',
+            'Reconstrói a imagem sem confundir ordem de chegada e posição.',
+          ],
+        ],
+      ],
+      EF69CO08: [
+        [
+          'Intermediário',
+          'Arquivo do evento',
+          ['Uma versão reconhecível', 'Uma cópia para a cabine', 'Recupere a versão aprovada'],
+          'Compare o tamanho do arquivo original com o pacote compactado. Extraia a versão solicitada e confirme o crédito. Os arquivos são exemplos do estúdio.',
+          'Manifesto',
+          [
+            'Nomeia uma versão e preserva os metadados de autoria.',
+            'Compacta e transfere uma cópia sem descartar o original.',
+            'Restaura e verifica versão, autoria e conteúdo.',
+          ],
+        ],
+      ],
       EF69CO09: [],
-      EF69CO10: [],
+      EF69CO10: [
+        [
+          'Intermediário',
+          'Da sala ao servidor',
+          ['Caminho do ingresso', 'Uma ligação caiu', 'Sem internet na escola'],
+          'Compare o trajeto do ingresso entre duas redes com a impressão dentro da escola. As rotas estão simplificadas.',
+          'Manifesto',
+          [
+            'Traça um pedido entre redes e identifica a função do provedor.',
+            'Seleciona uma rota alternativa de ida e volta.',
+            'Explica quais serviços dependem da internet.',
+          ],
+        ],
+      ],
       EF69CO11: [
         [
           'Básico',
@@ -4137,6 +4328,20 @@
       EM13CO26: [],
     },
     review = {
+      EF08CO07: "Justifica a fonte, a autorização e a escolha do público antes de compartilhar.",
+      EF09CO09: "Documenta os direitos de uso e substitui um material sem autorização.",
+      EF09CO10: "Separa evidência de intenção, confere origem e avalia relevância.",
+      EF08CO10: "Defende a regra e revê uma permissão diante de uma objeção válida.",
+      EF08CO09: "Relaciona uma cláusula à consequência para o usuário e propõe uma alternativa.",
+      EF09CO05: "Explica onde cada técnica protege o conteúdo e por que ainda são necessárias permissões.",
+      EF69CO08: "Recupera a versão pedida e preserva a informação de autoria.",
+      EF69CO07: "Detecta um pacote faltante e recompõe a ordem em novo trajeto.",
+      EF69CO10: "Explica a dependência de cada etapa e o que continua local sem conexão.",
+      EF08CO06: "Distingue rede local e internet e explica o papel de uma rota alternativa.",
+      EF08CO03: "Localiza ou informa ausência e ordena sem perder reservas.",
+      EF69CO03: "A execução responde aos casos descritos, inclusive uma exceção.",
+      EF69CO02: "Trata as duas decisões e encerra na fila vazia.",
+      EF09CO03: "A tabela de transições corresponde à execução até com eventos repetidos.",
       EF69CO11: "Em uma troca mediada, reformula a crítica, ouve a objeção e oferece uma saída respeitosa.",
       EF09CO04: "Reconhece a diferença entre um programa malicioso e um pedido enganoso. Escolhe uma forma segura de pedir ajuda.",
       EF08CO08: "Limita os dados da portaria e justifica o acesso restrito à informação sensível.",
@@ -4320,7 +4525,12 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     level.value = 'Básico'
     by('observacoesFestival').open = true
   }
-  band.selectedIndex = festival ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
+  const estudio = document.documentElement.dataset.faixa === 'estudio'
+  if (estudio) {
+    level.value = 'Intermediário'
+    by('observacoesEstudio').open = true
+  }
+  band.selectedIndex = festival || estudio ? 4 : rali || orbita || horta ? 3 : document.documentElement.dataset.faixa === 'construtor' ? 2 : 1
   const norm = (v) =>
     v
       .toLowerCase()
@@ -4749,7 +4959,81 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
     by('total').scrollIntoView({ block: 'center' })
   }
   by('salvarFestival').hidden = !festival
+  const estudioObservations = {
+    EF08CO03: 'Localiza ou informa ausência e ordena sem perder reservas.',
+    EF08CO06: 'Distingue rede local e internet e explica o papel de uma rota alternativa.',
+    EF08CO07: 'Justifica a fonte, a autorização e a escolha do público antes de compartilhar.',
+    EF08CO09: 'Relaciona uma cláusula à consequência para o usuário e propõe uma alternativa.',
+    EF08CO10: 'Defende a regra e revê uma permissão diante de uma objeção válida.',
+    EF09CO03: 'A tabela de transições corresponde à execução até com eventos repetidos.',
+    EF09CO05:
+      'Explica onde cada técnica protege o conteúdo e por que ainda são necessárias permissões.',
+    EF09CO09: 'Documenta os direitos de uso e substitui um material sem autorização.',
+    EF09CO10: 'Separa evidência de intenção, confere origem e avalia relevância.',
+    EF69CO02: 'Trata as duas decisões e encerra na fila vazia.',
+    EF69CO03: 'A execução responde aos casos descritos, inclusive uma exceção.',
+    EF69CO07: 'Detecta um pacote faltante e recompõe a ordem em novo trajeto.',
+    EF69CO08: 'Recupera a versão pedida e preserva a informação de autoria.',
+    EF69CO10: 'Explica a dependência de cada etapa e o que continua local sem conexão.',
+  }
+  const estudioPrompts = Object.fromEntries(rows.map((r) => [r[0], r[9]]))
+  by('observaveisEstudio').innerHTML = Object.entries(estudioObservations)
+    .map(
+      ([code, text]) =>
+        '<label><input type="checkbox"><span><b>' +
+        lessons[code].find((v) => v[0] === 'Intermediário' && v[4] === 'Manifesto')[1] +
+        ' · ' +
+        code +
+        '</b>' +
+        text +
+        '</span></label><div class="probe"><p>' +
+        estudioPrompts[code] +
+        '</p><textarea maxlength="360" rows="2" aria-label="Evidência de ' +
+        code +
+        '" placeholder="O que fez sem ajuda? Que apoio foi necessário?"></textarea></div>',
+    )
+    .join('')
+  by('observaveisEstudio').onchange = () =>
+    (by('avancoEstudio').textContent =
+      document.querySelectorAll('#observaveisEstudio input:checked').length +
+      ' de 14 habilidades observadas')
+  by('salvarEstudio').onclick = () => {
+    const notes = [
+      'Computação · Arquiteto · Intermediário',
+      'Estúdio em Rede',
+      by('avancoEstudio').textContent,
+      '',
+    ]
+    for (const item of by('observaveisEstudio').querySelectorAll('label')) {
+      notes.push(
+        (item.querySelector('input').checked ? '[Observado] ' : '[A observar] ') +
+          item.querySelector('b').textContent,
+        item.querySelector('span').lastChild.textContent,
+        item.nextElementSibling.querySelector('p').textContent,
+        item.nextElementSibling.querySelector('textarea').value.trim() || 'Sem anotação.',
+        '',
+      )
+    }
+    notes.push(by('observacoesEstudio').querySelector('.practical').innerText)
+    parent.postMessage({ type: 'observacoes', text: notes.join('\n') }, '*')
+  }
+  by('focoEstudio').onclick = () => {
+    clearFilters()
+    level.value = 'Intermediário'
+    render()
+    by('list')
+      .querySelectorAll('details')
+      .forEach((d) => {
+        d.open = true
+      })
+    by('expand').textContent = 'Fechar fichas'
+    by('expand').focus()
+    by('total').scrollIntoView({ block: 'center' })
+  }
+  by('salvarEstudio').hidden = !estudio
   function render() {
+    by('observacoesEstudio').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Intermediário')
+
     by('observacoesFestival').hidden = band.value !== 'Arquiteto' || (!!level.value && level.value !== 'Básico')
 
     by('observacoesHorta').hidden = band.value !== 'Inventor' || (!!level.value && level.value !== 'Avançado')
@@ -4803,7 +5087,7 @@ EF04CO01: "Desenhe uma sala com fileiras e colunas numeradas. Dite uma posição
       'Os três níveis somam 18 missões para as 15 habilidades da faixa. A EF03CO07 requer também a prática acompanhada em dois navegadores reais.',
       'A Feira das Invenções trabalha 7 habilidades do básico. A Oficina da Feira trabalha 11 do intermediário. A Feira em Cena trabalha as 10 do avançado. Complete a pesquisa e o trabalho em dupla com práticas acompanhadas.',
       'O Rali Lunar trabalha seis habilidades, a Missão Órbita trabalha sete e a Horta em Rede, oito. As 21 habilidades do Inventor estão nos manifestos. Observe também a criação em dupla, a pesquisa local e a circulação autorizada do boletim.',
-      'O Festival em Código trabalha seis das 33 habilidades do Arquiteto. A busca por código antecipa EF08CO03, prevista no Intermediário com a ordenação por inserção. Completem a simulação do debate com uma negociação em dupla.',
+      'O Arquiteto tem 20 das 33 habilidades nos manifestos. São seis no Básico e 14 no Intermediário. As outras 13 estão previstas no Avançado. Observem a negociação em dupla e a circulação autorizada da campanha.',
       'As habilidades do Ensino Médio são organizadas por etapa. Verifique decisões, testes e produções em situações de uso.',
       'Esta faixa reaplica os 141 códigos em situações adultas. São 74 aplicações no básico, 49 no intermediário e 18 no avançado. Para cada contexto, defina o produto esperado e observe a execução.',
     ][band.selectedIndex]
