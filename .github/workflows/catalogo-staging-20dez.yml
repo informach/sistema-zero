@@ -1,4 +1,4 @@
-name: Staging • Galerias e avatar da Faísca • aplicativos
+name: Conferência editorial exclusiva de staging
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
@@ -10,109 +10,116 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '6cf597fe88c31dc6c9de36d4103cdd495a8e27c8'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1df7fd46e7a73758caf33b0958406b3c4c05601b'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    env:
-      SOURCE: 0865687c1e5a96add6ee87ed33947eec2f936d4f
-      RAILWAY_API: https://backboard.railway.com/graphql/v2
-      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
-      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
-      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
-      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
-      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
-      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
-      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
-      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
-      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
-      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
-      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: staging
-          fetch-depth: 30
+          ref: 0865687c1e5a96add6ee87ed33947eec2f936d4f
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
-            .github/workflows
             .railway
-            scripts
+            scripts/ci
+            scripts/release
             docs/aulas-interativas
-            packages
-            patches
-      - name: Conferir origem e escopo, sem alterações de infraestrutura
-        run: |
-          test "$(git branch --show-current)" = staging
-          test "$(git rev-parse HEAD)" = "$SOURCE"
-          git merge-base --is-ancestor 5e50a4d6a288cf0a675a88603e1df1cb481d3b26 HEAD
-          git diff --exit-code 5e50a4d6a288cf0a675a88603e1df1cb481d3b26 HEAD -- packages/auth packages/members packages/core .railway .github scripts
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - run: bun install --frozen-lockfile
-      - name: Verificar o PR e as experiências
-        run: |
-          bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
-          (cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts ./tests/aulas-financeiras.test.ts)
-          (cd packages/community-kids && bun test ./tests/computacao-*.test.ts ./tests/zappy-ouvir-plataforma.test.tsx ./tests/main-container.test.tsx ./tests/faisca-home.test.tsx)
-          (cd packages/familia && bun test ./tests/package-lock-parent-course.test.tsx)
-      - name: Provar CORS do R2 público
-        working-directory: packages/admin
-        env:
-          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
-        run: bun run r2:cors:public:check
       - uses: ./.github/actions/setup-railway
-      - name: Verificar staging e validar a origem do Members e atualizar somente Kids
+      - name: previa
         env:
-          GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
-          set -euo pipefail
-          conferir_staging() {
-            test "$(git branch --show-current)" = staging
-            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
-            node --input-type=module <<'NODE'
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){output=String(e.stdout??'')}
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
           import {readFileSync} from 'node:fs'
-          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
-          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
-          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
-          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
-          console.log('Autodeploy conferido',check.checked)
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const operator=readFileSync(dir+'educacao-financeira/_producao/cadastro-remoto.mjs','utf8')
+          const math=dir+'matematica-olimpica/producao/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','1fd78fbfd9bef5f5a5cd0a34cfc2c6c2aef10e42'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          const comp=['basico','intermediario','avancado'].map(n=>read(dir+'faisca/computacao/bibliotecas/'+n+'.json'))
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          const original=readFileSync(math+'staging-remoto.mjs','utf8')
+          async function inspect() {
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+            return await sql.begin('read only',async tx=>{
+          return await tx`select c.slug,c.status,c.workload_hours,(coalesce(trim(c.presenter_name),'')<>'') as presenter,
+          (select count(*)::int from members.certificates_issued i where i.course_id=c.id) as issued,
+          (select count(*)::int from members.lesson_progress p join members.lessons l on l.id=p.lesson_id where l.course_id=c.id) as progress
+          from members.courses c where c.slug in ('apoiar-a-preparacao-matematica','educacao-financeira-realizador-responsaveis') order by c.slug`
+            })
+           }finally{await sql.close()}
+          }
+          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
+          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
+          console.log('CATALOGO matriculas '+JSON.stringify(data))
+          const source=original.replace('return perform(p, call)','return lessons(p,call)')+'\n'+lessons.toString()
+          async function lessons(p,call){
+           const {slug,docs,videos}=p.payload
+           const clean=obj=>JSON.stringify(obj,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const sameAttachments=(a,b)=>{const normalized=arr=>arr.map(x=>({...x,zappyStudentNotebook:x.zappyStudentNotebook??false}));return same(normalized(a),normalized(b))}
+           const list=await call('/courses?q='+slug+'&limit=100&offset=0')
+           const selected=list.items.filter(c=>c.slug===slug)
+           if(selected.length!==1)throw Error('curso')
+           const course=await call('/courses/'+selected[0].id)
+          if(course.slug!==slug||course.status!=='published')throw Error('curso')
+          const items=course.modules.flatMap(m=>m.lessons).slice(-2)
+          let rows=[]
+          for(const [i,doc] of docs.entries()){
+           const l=items[i],path='/lessons/'+l.id+'/draft'
+           if(l.slug!==doc.lessonSlug||!l.isPublished||doc.courseSlug!==slug)throw Error('aula')
+           const draft=await call(path),initial=draft.document,live=(await call(path+'/published')).document
+           const diff=await call('/lessons/'+l.id+'/import-preview','POST',{document:doc,mode:'preserve'})
+           const other=d=>d.blocks.filter(b=>b.content.kind!=='video').map(x=>x.content.kind)
+           const changed=initial.blocks.filter(b=>b.content.kind!=='video'&&!live.blocks.some(x=>x.id===b.id&&same(x.content,b.content)))
+           rows.push({slug,position:i,draft:other(initial),published:other(live),planned:initial.plannedVideos.length,linked:initial.plannedVideos.filter(x=>x.videoId).length,media:live.blocks.filter(x=>x.content.kind==='video').map(x=>x.content.durationSeconds),attachments:sameAttachments(initial.attachments,live.attachments),changed:changed.length,removed:diff.removedSections.length,examples:diff.removedExamples.length,actions:diff.blocks.map(b=>[b.label,b.action]),sections:diff.sections.map(s=>s.title)})
+          }
+          return rows
+          }
+          for(const paths of [['apoiar-a-preparacao-matematica/apoiar-a-preparacao-matematica-08-ler-o-resultado-e-escolher-a-proxima-etapa','apoiar-a-preparacao-matematica/avaliacao/simulado-final-formacao'],['educacao-financeira/nativo/aula-20','educacao-financeira/nativo/simulado-final-formacao']]){
+          const docs=paths.map(x=>read(dir+'pais/'+x+'.manifesto.json'))
+          const result=request(source,async(p,payload)=>run({...p,payload}),{slug:docs[0].courseSlug,docs})
+          console.log('CATALOGO certificados '+JSON.stringify(result))
+          }
           NODE
-          }
-          conferir_staging
-          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
-          conferir_staging
-          declare -A SVC_ID=(
-            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
-          )
-          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
-
-          declare -A DEP=()
-          disparar() {
-            local s="$1"
-            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
-              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
-            RESP=$(gql "$BODY")
-            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
-            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
-            DEP[$s]="$ID"
-            echo "  $s → deployment $ID"
-          }
-
-          # Uma consulta readonly por round para toda a onda, com backoff da API.
-          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
-          esperar() {
-            local entries='[]' s
-            for s in "$@"; do
-              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
-                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
-            done
-            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
-          }
-
-          disparar community-kids
-          esperar community-kids
