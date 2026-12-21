@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.
 
-Qual é a soma dos ângulos internos de um polígono convexo de 9 lados?
+### Agora outro caso
 
-**Apoio.** Faça uma decomposição em triângulos a partir de um vértice.
-
-**Resposta e devolutiva.** 1.260 graus. São 9 − 2 = 7 triângulos, com 180 graus cada.
-
-### Aplique em outro caso
-
-Um polígono convexo foi dividido em 8 triângulos a partir de um vértice. Quantos lados ele tem?
-
-**Apoio.** Desfaça a regra número de triângulos = lados menos 2.
-
-**Resposta e devolutiva.** 10. O número de lados é dois a mais que o de triângulos.
+Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.

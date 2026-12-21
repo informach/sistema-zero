@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.
 
-Um painel repete azul, branco, verde. Qual é a cor na posição 14?
+### Agora outro caso
 
-**Apoio.** Agrupe a fila em trios e olhe a posição das sobras.
-
-**Resposta e devolutiva.** Branco. Quatro trios ocupam 12 lugares. A posição 14 é a segunda do próximo trio.
-
-### Aplique em outro caso
-
-A sequência começa 5, 8, 11 e cresce sempre 3. Qual é o sexto termo?
-
-**Apoio.** Conte os avanços a partir do primeiro termo.
-
-**Resposta e devolutiva.** 20. Do primeiro ao sexto há cinco avanços: 5 + 5 × 3 = 20.
+Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.

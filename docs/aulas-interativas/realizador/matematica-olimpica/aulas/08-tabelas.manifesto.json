@@ -29,68 +29,208 @@
       "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 08-tabelas.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Os tempos de cinco atendimentos foram 11, 4, 6, 9 e 5 min. Qual é a mediana?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>9 min</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>6 min</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>7 min</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Posicione os tempos em uma fila crescente e procure a posição central.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Os tempos de cinco atendimentos foram 11, 4, 6, 9 e 5 min. Qual é a mediana?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "9 min"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as medidas são 2, 4 e 9. Estão em ordem; a mediana é a do centro: 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Três medidas no gráfico. Primeiro leia a escala: quanto mede a barra A? Use o teclado.",
+                "hints": [
+                  "Cada linha da escala vale 2. Depois toque nas barras da menor para a maior."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 1,
+                  "medidas": [9, 2, 4],
+                  "ler": 0,
+                  "plano": ["Ler a escala", "Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Nas barras A, B e C, a mediana é a barra do meio, a B?",
+                    "opcoes": ["É a B", "Não é a B"]
+                  },
+                  "situacao": {
+                    "contexto": "Três orçamentos para consertar o celular: R$ 180, R$ 90 e R$ 120. Qual é o orçamento mediano?",
+                    "metodos": [
+                      "Pegar o do meio da lista: R$ 90",
+                      "Pôr em ordem e pegar o do centro",
+                      "Escolher a loja mais conhecida"
+                    ],
+                    "pergunta": "O que garante que R$ 120 é a mediana?",
+                    "razoes": [
+                      "Porque 120 é a média dos três.",
+                      "Porque estava na última posição da lista.",
+                      "Em ordem, um valor fica abaixo e um acima dele: é o centro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 4,
+                  "registro": [
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "A barra passa da linha do 8 e não chega à do 10: para no meio. Cada linha vale 2."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 é contar linhas. Cada linha vale 2: leia os números da escala."
+                        }
+                      ],
+                      "outro": "Leia na escala, à esquerda: onde fica o topo da barra A?"
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a média: 15 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 é a maior, a última da fila. A mediana fica no centro."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "R$ 90 está no meio da lista, mas a lista não está em ordem. Em ordem: 90, 120, 180.",
+                      "É a mesma matemática da aula: em ordem, 90, 120 e 180. A mediana é R$ 120.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o valor mediano."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "A média é 390 ÷ 3 = 130, não 120. A mediana é o valor do centro.",
+                      "A posição na lista não decide: o centro só aparece depois de ordenar.",
+                      "Isso! Em ordem, 2, 4 e 9: a mediana é 4, a medida do centro."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "6 min"
-            },
-            {
-              "id": "c",
-              "label": "7 min"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: leia categorias, unidade e escala antes de comparar números.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem rótulos. Toque nas barras da mais baixa para a mais alta.",
+                "hints": [
+                  "Ponha em ordem, da barra mais baixa para a mais alta. A mediana fica no centro."
+                ],
+                "config": {
+                  "mechanic": "aula_rea_mediana",
+                  "momento": 2,
+                  "medidas": [6, 11, 4],
+                  "plano": ["Pôr em ordem", "Achar o centro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora cada medida tem 2 cm a mais. A mediana também aumenta 2?",
+                    "opcoes": ["Aumenta 2", "Não muda", "Aumenta mais de 2"]
+                  },
+                  "situacao": {
+                    "contexto": "O ônibus levou 30, 25 e 95 minutos em três dias; no de 95 houve um acidente. Qual é o tempo mediano?",
+                    "metodos": [
+                      "Contar com o pior dia, por segurança",
+                      "Somar e dividir por 3: 150 ÷ 3 = 50",
+                      "Ordenar 25, 30, 95 e pegar o centro"
+                    ],
+                    "pergunta": "Por que a mediana é 30, e não 50?",
+                    "razoes": [
+                      "Um valor extremo não move o centro: com 95 ou 200, a mediana segue 30.",
+                      "Porque 30 é o tempo que mais se repete.",
+                      "Porque sempre se descarta o maior valor."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rea_mediana",
+                  "mediana": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a média: 21 ÷ 3. A mediana é a medida do centro da fila."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 é a soma das medidas. A mediana é uma delas: a do centro."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "4 é a menor, a 1ª da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é a maior, a última da fila. A mediana fica no centro."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é contar linhas. Cada linha vale 2: leia o número da escala."
+                        }
+                      ],
+                      "outro": "Olhe a barra do centro da fila e leia o valor dela na escala."
+                    }
+                  ],
+                  "explanation": "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: planejar folga é outra decisão. A pergunta é a mediana.",
+                      "50 é a média, puxada pelo dia de 95. A mediana é o valor do centro, em ordem.",
+                      "É a mesma matemática da aula: em ordem, 25, 30 e 95. O tempo mediano é 30 minutos."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! Em ordem, 4, 6 e 11: a mediana é 6.",
+                      "Nenhum tempo se repete aqui. O que mais se repete é a moda, não a mediana.",
+                      "Nada é descartado: o 95 fica no fim da fila. A mediana é a do centro."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A ordem é 4, 5, 6, 9, 11. A terceira posição contém 6."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>As vendas de manhã foram 8 e 12 em duas lojas. À tarde foram 9 e 6. Qual equipe vendeu mais, manhã ou tarde?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Tarde</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Empate</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Manhã</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Some por período da tabela, juntando as duas lojas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "As vendas de manhã foram 8 e 12 em duas lojas. À tarde foram 9 e 6. Qual equipe vendeu mais, manhã ou tarde?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Tarde"
-            },
-            {
-              "id": "b",
-              "label": "Empate"
-            },
-            {
-              "id": "c",
-              "label": "Manhã"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "A manhã teve 20 vendas e a tarde teve 15."
+          ]
         }
       }
     },
@@ -187,15 +327,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +353,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Qual é o resto de 1125 dividido por 7? Tire grupos de 7 do estoque.
 
-Qual é o resto de 1.125 por 7?
+### Agora outro caso
 
-**Apoio.** Reconstrua o total com múltiplos de 7 e um resto menor que 7.
-
-**Resposta e devolutiva.** 5. 1.125 = 7 × 160 + 5.
-
-### Aplique em outro caso
-
-Numa divisão por 9, o quociente é 14 e o resto é 4. Qual era o dividendo?
-
-**Apoio.** Junte os grupos completos e a parte que sobrou.
-
-**Resposta e devolutiva.** 130. 9 × 14 = 126. Com a sobra de 4, o total é 130.
+Agora 950 dividido por 6. Tire os grupos e digite só o resto.

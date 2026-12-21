@@ -13,68 +13,226 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 50-medidas-unidades.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma caixa suporta 6 kg e contém 5.650 g. Quantos gramas pode receber?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>35 g</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>350 g</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>650 g</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Use gramas nos dois lados da comparação.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma caixa suporta 6 kg e contém 5.650 g. Quantos gramas pode receber?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "35 g"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro, tudo em gramas: 6 kg são quantos gramas?",
+                "hints": [
+                  "1 kg são 1000 g.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha."
+                ],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 1,
+                  "kg": 6,
+                  "ja": 5650,
+                  "escala": 5000,
+                  "pesos": [100, 50],
+                  "conta": true,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
+                  },
+                  "situacao": {
+                    "contexto": "A bagagem de um voo pode ter até 23 kg. A mala já pesa 21800 g. Quantos gramas ainda dá para colocar?",
+                    "metodos": [
+                      "Subtrair direto: 21800 − 23",
+                      "Ir colocando até a balança acusar",
+                      "Passar 23 kg para gramas e subtrair"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 1200 g?",
+                    "razoes": [
+                      "Porque 1200 g parece razoável para uma mala.",
+                      "As duas medidas estão em gramas antes da conta: 23 kg = 23000 g.",
+                      "Porque é só tirar o número menor do maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 6000,
+                      "erros": [
+                        {
+                          "valor": 60,
+                          "fala": "1 kg são 1000 g. 60 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 600,
+                          "fala": "1 kg são 1000 g. 600 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 350,
+                      "erros": [
+                        {
+                          "valor": 5994,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        },
+                        {
+                          "valor": 5644,
+                          "fala": "6 está em quilos e 5650 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Isso mistura kg com g, e o resultado não tem sentido. Primeiro, 23 kg = 23000 g.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos gramas ainda cabem.",
+                      "É a mesma matemática da aula: 23000 − 21800 = 1200. Ainda cabem 1200 g."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Parecer não garante: com 22500 g na mala, caberiam só 500 g.",
+                      "Isso! 6000 − 5650 = 350. A caixa ainda recebe 350 g.",
+                      "21800 − 23 também tira o menor do maior e dá 21777: unidades misturadas."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "350 g"
-            },
-            {
-              "id": "c",
-              "label": "650 g"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
+                "config": {
+                  "mechanic": "aula_con_unidade",
+                  "momento": 2,
+                  "kg": 3,
+                  "ja": 2475,
+                  "escala": 2000,
+                  "pesos": [100, 25],
+                  "conta": false,
+                  "lacunas": [
+                    {
+                      "caixas": 4,
+                      "max": 4
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
+                  "tema": "#2d6a1f",
+                  "previsao": {
+                    "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais ou menos que antes (350 g)?",
+                    "opcoes": ["Mais que antes", "Menos que antes"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma receita para vender na feira pede 2 L de leite. Você tem 3 caixas de 500 mL. Quantos mL faltam?",
+                    "metodos": [
+                      "Passar 2 L para 2000 mL e comparar",
+                      "Ver que 3 caixas passam de 2 litros",
+                      "Comprar mais uma caixa por garantia"
+                    ],
+                    "pergunta": "O que garante que faltam 500 mL?",
+                    "razoes": [
+                      "Porque uma caixa a mais sempre resolve.",
+                      "Porque litro e mililitro valem o mesmo.",
+                      "Tudo em mL: 2 L = 2000 mL e 3 × 500 = 1500 mL; a diferença é 500."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_unidade",
+                  "registro": [
+                    {
+                      "certo": 3000,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "1 kg são 1000 g. 30 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "1 kg são 1000 g. 300 g não chega nem a 1 kg."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                        }
+                      ],
+                      "outro": "Lembre: 1 kg são 1000 g."
+                    },
+                    {
+                      "certo": 525,
+                      "erros": [
+                        {
+                          "valor": 2997,
+                          "fala": "3 está em quilos e 2475 em gramas."
+                        },
+                        {
+                          "valor": 2472,
+                          "fala": "3 está em quilos e 2475 em gramas."
+                        }
+                      ],
+                      "outro": "Some os pesos que você pôs na caixa."
+                    }
+                  ],
+                  "explanation": "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 3 × 500 = 1500 mL, e 2000 − 1500 = 500 mL faltam.",
+                      "3 é mais que 2, mas são caixas de 500 mL: 1500 mL ainda é menos que 2000 mL.",
+                      "Faz sentido na vida, mas não responde: a pergunta é quantos mL faltam."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Comprar não é a conta: se a receita pedisse 3 L, faltariam 1500 mL.",
+                      "Não valem: 1 L tem 1000 mL. Sem converter, 2 e 1500 não se comparam.",
+                      "Isso! 3 kg são 3000 g. Cabem mais 525 g."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "6 kg são 6.000 g. A diferença é 350 g."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Você tem 1,5 L de água e copos de 300 mL. Quantos copos completos pode encher?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>4</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>15</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>5</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Converta o volume disponível antes de dividir.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Você tem 1,5 L de água e copos de 300 mL. Quantos copos completos pode encher?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "4"
-            },
-            {
-              "id": "b",
-              "label": "15"
-            },
-            {
-              "id": "c",
-              "label": "5"
-            }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "1,5 L são 1.500 mL. Dividir por 300 dá 5 copos."
+          ]
         }
       }
     }
@@ -111,17 +269,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

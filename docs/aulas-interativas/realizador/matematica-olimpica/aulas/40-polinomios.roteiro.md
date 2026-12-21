@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.
 
-Qual é o resto de P(x) = x² + x + 1 ao dividir por x − 2?
+### Agora outro caso
 
-**Apoio.** Use o ponto em que o divisor se anula para achar o resto constante.
-
-**Resposta e devolutiva.** 7. P(2) = 4 + 2 + 1 = 7.
-
-### Aplique em outro caso
-
-Se P(−1) = 0, qual fator linear é garantido?
-
-**Apoio.** Escreva um fator que se anula exatamente em −1.
-
-**Resposta e devolutiva.** x + 1. x + 1 vale zero em −1. O resto da divisão por ele é zero.
+Agora x³ + 4x + 4 por x − 2, sem as parcelas. Ache o x e o resto.

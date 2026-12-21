@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Primeiro um caminho: leve o lápis até a estrela. Só vale para a direita ou para cima.
 
-Num trajeto curto de malha, você precisa de duas ruas à direita e uma para cima. Quantos caminhos há sem obstáculos?
+### Agora outro caso
 
-**Apoio.** Use uma tira de três posições. Decida onde fica a subida.
-
-**Resposta e devolutiva.** 3. A única subida pode ocorrer em qualquer uma das três posições.
-
-### Aplique em outro caso
-
-Em um trajeto como o anterior, fica proibido começar subindo. Quantos caminhos curtos restam?
-
-**Apoio.** Retire da lista somente o caminho que começa com a subida.
-
-**Resposta e devolutiva.** 2. Dos três caminhos, um começa para cima. Restam dois.
+Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.

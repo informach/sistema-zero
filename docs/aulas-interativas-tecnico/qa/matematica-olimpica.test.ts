@@ -22,6 +22,7 @@ import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpi
 import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
 import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
 import { comFacaVoceInventor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-inventor'
+import { comFacaVoceRealizador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-realizador'
 import { comFacaVoceVisionario } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-visionario'
 
 const root = resolve(import.meta.dir, '../../..')
@@ -183,6 +184,7 @@ test('matemática: o vídeo e a prática dão passagem sem exigir o quiz formati
 test('matemática para adultos: as duas práticas de cada aula validam participação e resposta', () => {
   let praticas = 0
   let aposentados = 0
+  let momentos = 0
   for (const curso of catalog.filter((c) =>
     ['realizador', 'pais', 'professores'].includes(c.band),
   )) {
@@ -193,6 +195,29 @@ test('matemática para adultos: as duas práticas de cada aula validam participa
       const fechamento = manifesto.sections.findIndex((s) => s.key === 'conferir')
       expect(indice, arquivo).toBe(fechamento < 0 ? manifesto.sections.length - 1 : fechamento - 1)
       const secao = manifesto.sections[indice]
+      if (curso.band === 'realizador') {
+        expect(secao.blockKeys).toEqual(['faca-voce'])
+        expect(secao.completion?.blockIds).toEqual(secao.blockKeys)
+        expect(manifesto.retireBlockKeys).toEqual(
+          expect.arrayContaining(['faca-voce-explorar', 'faca-voce-aplicar']),
+        )
+        if (manifesto.retireBlockKeys?.includes('verificacao')) aposentados++
+        const item = manifesto.blocks.find((b) => b.key === 'faca-voce')
+        if (
+          !item ||
+          !('content' in item) ||
+          item.content.kind !== 'interactive' ||
+          item.content.activity.type !== 'faisca-game'
+        )
+          throw new Error(arquivo)
+        expect(item.content.required).toBe(true)
+        expect(item.content.activity.momentos).toHaveLength(2)
+        expect(evaluateLearning(item.content, { participated: true }).passed).toBe(false)
+        const publico = publicInteractiveBlock(item.content)
+        expect(JSON.stringify(publico)).not.toContain('"solution":')
+        momentos += item.content.activity.momentos.length
+        continue
+      }
       expect(secao.blockKeys).toEqual(['faca-voce-explorar', 'faca-voce-aplicar'])
       expect(secao.completion?.blockIds).toEqual(secao.blockKeys)
       expect(manifesto.blocks.some((b) => b.key === 'verificacao')).toBe(false)
@@ -223,7 +248,9 @@ test('matemática para adultos: as duas práticas de cada aula validam participa
       }
     }
   }
-  expect(praticas).toBe(172)
+  expect(praticas).toBe(36)
+  expect(momentos).toBe(136)
+  expect(praticas + momentos).toBe(172)
   expect(aposentados).toBe(58)
 })
 
@@ -479,6 +506,24 @@ test('visionario: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
     // Aulas 1–23: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 24–42: depois do vídeo 2.
     if (numero <= 23) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('realizador: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/realizador/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(68)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceRealizador(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–47: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 48–68: depois do vídeo 2.
+    if (numero <= 47) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
     else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })

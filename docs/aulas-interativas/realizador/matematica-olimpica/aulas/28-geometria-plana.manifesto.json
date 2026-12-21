@@ -29,68 +29,189 @@
       "plannedVideo": "Título: Argumentar com figuras\n\nFala integral e direção visual no roteiro 28-geometria-plana.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual é a soma dos ângulos de um pentágono convexo?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>540 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>360 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>720 graus</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Trace diagonais de um vértice para dividir o interior em triângulos.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual é a soma dos ângulos de um pentágono convexo?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "540 graus"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um vértice, dividimos o pentágono em 3 triângulos: 540°.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 1,
+                  "lados": 5,
+                  "lacunas": [
+                    {
+                      "caixas": 1,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Quantos triângulos saem de um canto do pentágono?",
+                    "opcoes": ["5, um por lado", "Menos de 5"]
+                  },
+                  "situacao": {
+                    "contexto": "Na planta, um terreno de 4 lados tem cantos de 90°, 90° e 110°. Quanto deve medir o quarto canto?",
+                    "metodos": [
+                      "Contar um triângulo por lado: 4 × 180°",
+                      "Supor que o canto é reto, como os outros",
+                      "Uma diagonal: 2 triângulos, 360° − 290°"
+                    ],
+                    "pergunta": "O que garante que os 4 cantos somam 360°?",
+                    "razoes": [
+                      "Uma diagonal corta o terreno em 2 triângulos, e cada um soma 180°.",
+                      "Todo canto de terreno mede 90°.",
+                      "O tamanho do terreno decide a soma dos cantos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 são as diagonais. Conte os triângulos pintados."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são os lados. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados."
+                    },
+                    {
+                      "certo": 540,
+                      "erros": [
+                        {
+                          "valor": 900,
+                          "fala": "5 × 180 conta um triângulo por lado; de um canto saem 3."
+                        }
+                      ],
+                      "outro": "Confira a conta: 3 × 100 + 3 × 80."
+                    }
+                  ],
+                  "explanation": "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "4 × 180 = 720 conta um triângulo por lado. De um canto, o terreno vira só 2 triângulos.",
+                      "Faz sentido na vida, mas não responde: 90 + 90 + 110 + 90 = 380, passa de 360°.",
+                      "É a mesma matemática da aula: 2 triângulos dão 360°, e 360 − 290 = 70°."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 3 triângulos de 180°: 3 × 180 = 540°.",
+                      "O canto de 110° já mostra que não: só no retângulo os 4 cantos são retos.",
+                      "Ampliar a planta não muda os ângulos: a soma depende só do número de lados."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "360 graus"
-            },
-            {
-              "id": "c",
-              "label": "720 graus"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: de um canto, o polígono vira triângulos de 180° cada.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
+                "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
+                "config": {
+                  "mechanic": "aula_con_diagonais",
+                  "momento": 2,
+                  "lados": 6,
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
+                    "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma calçada usa piso de 6 lados com todos os cantos iguais. Quanto mede cada canto, para ajustar o corte?",
+                    "metodos": [
+                      "4 triângulos: 720°, dividido pelos 6 cantos",
+                      "Copiar o ângulo de um piso já assentado",
+                      "Um triângulo por lado: 6 × 180 ÷ 6"
+                    ],
+                    "pergunta": "Por que dá para confiar nos 120°?",
+                    "razoes": [
+                      "Todo hexágono tem cantos de 120°.",
+                      "A soma é 4 × 180 = 720°, e os 6 cantos iguais repartem: 120° cada.",
+                      "Porque 6 × 20 = 120."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_diagonais",
+                  "registro": [
+                    {
+                      "certo": 720,
+                      "erros": [
+                        {
+                          "valor": 1080,
+                          "fala": "6 × 180 conta um por lado. De um canto saem 4 triângulos."
+                        },
+                        {
+                          "valor": 540,
+                          "fala": "540 é do pentágono."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "3 são as diagonais. Conte os triângulos pintados."
+                        }
+                      ],
+                      "outro": "Conte os triângulos pintados. Cada um tem 180°."
+                    }
+                  ],
+                  "explanation": "Isso! 4 triângulos de 180°: 720°.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 4 × 180 = 720, e 720 ÷ 6 = 120° em cada canto.",
+                      "Faz sentido na obra, mas não responde: para cortar o primeiro piso, é preciso saber a medida.",
+                      "6 × 180 ÷ 6 = 180° seria uma linha reta. De um canto saem 4 triângulos, não 6."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Um hexágono em L soma 720° e tem cantos de 90° e de 270°. Só com cantos iguais dá 120°.",
+                      "Isso! 4 triângulos de 180°: 720°.",
+                      "Bate por acaso: com 8 lados, 8 × 20 = 160, mas cada canto mede 1080 ÷ 8 = 135°."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Um pentágono se divide em três triângulos: 3 × 180."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Num hexágono regular, qual é a medida de cada ângulo interno?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>60 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>120 graus</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>135 graus</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Primeiro conte os triângulos e depois distribua o total entre os vértices.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Num hexágono regular, qual é a medida de cada ângulo interno?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "60 graus"
-            },
-            {
-              "id": "b",
-              "label": "120 graus"
-            },
-            {
-              "id": "c",
-              "label": "135 graus"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "A soma é 720 graus e os seis ângulos são iguais."
+          ]
         }
       }
     },
@@ -187,15 +308,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +334,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

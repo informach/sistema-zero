@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.
 
-Um piso de 8 por 5 metros tem um recorte de 2 por 3. Qual área será revestida?
+### Agora outro caso
 
-**Apoio.** Veja o piso como retângulo inteiro menos um recorte sem sobreposição.
-
-**Resposta e devolutiva.** 34 m². Da área 40 m², retire 6 m².
-
-### Aplique em outro caso
-
-Duas chapas de 3 por 2 se unem pelo lado de 3, sem sobrepor. Que área foi formada?
-
-**Apoio.** Some a superfície das duas chapas independentes.
-
-**Resposta e devolutiva.** 12 unidades quadradas. Cada chapa tem área 6 e a borda compartilhada não cria sobreposição de área.
+Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.

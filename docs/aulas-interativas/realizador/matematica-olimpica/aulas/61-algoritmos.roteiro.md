@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.
 
-Uma máquina dobra a entrada e soma 5. A saída foi 17. Qual foi a entrada?
+### Agora outro caso
 
-**Apoio.** Desfaça primeiro o último passo da máquina.
-
-**Resposta e devolutiva.** 6. 17 − 5 = 12. A metade é 6.
-
-### Aplique em outro caso
-
-Outra máquina soma 5 e depois dobra. Sua saída foi 22. Qual foi a entrada?
-
-**Apoio.** Compare a ordem com a do caso anterior antes de inverter.
-
-**Resposta e devolutiva.** 6. O último passo foi dobrar. Primeiro 22 ÷ 2 = 11, depois 11 − 5 = 6.
+Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Comece pelo plano: toque na placa e leia a regra.
 
-O que basta para refutar “todo número par é múltiplo de 4”?
+### Agora outro caso
 
-**Apoio.** Procure um par que não satisfaça a condição de divisibilidade por 4.
-
-**Resposta e devolutiva.** O número 6. 6 é par, mas deixa resto 2 na divisão por 4.
-
-### Aplique em outro caso
-
-Qual é a negação de “todos os cartões estão numerados”?
-
-**Apoio.** Um exemplo já basta para derrubar a afirmação universal.
-
-**Resposta e devolutiva.** Existe pelo menos um cartão sem número. Negar “todos” exige pelo menos uma exceção.
+Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.

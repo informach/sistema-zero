@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.
 
-Cada lado de uma figura semelhante foi ampliado por fator 3. Por que fator a área cresce?
+### Agora outro caso
 
-**Apoio.** Imagine uma malha: a ampliação acontece em duas direções.
-
-**Resposta e devolutiva.** 9. A área muda por 3 × 3.
-
-### Aplique em outro caso
-
-Duas figuras semelhantes têm razão linear 2. A menor tem perímetro 17 e área 12. Qual par descreve a maior?
-
-**Apoio.** Aplique um fator ao contorno e o quadrado do fator à superfície.
-
-**Resposta e devolutiva.** Perímetro 34 e área 48. O perímetro dobra. A área quadruplica.
+Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.

@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.
 
-Qual a inclinação da reta que passa por (1,2) e (4,8)?
+### Agora outro caso
 
-**Apoio.** Compare quanto y mudou por unidade de variação de x.
-
-**Resposta e devolutiva.** 2. A razão é (8 − 2)/(4 − 1) = 2.
-
-### Aplique em outro caso
-
-Qual ponto pertence à reta y = 2x + 1?
-
-**Apoio.** Teste o par substituindo a coordenada x na regra.
-
-**Resposta e devolutiva.** (3, 7). Para x = 3, a saída é 2 × 3 + 1 = 7.
+Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.

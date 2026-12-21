@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Estes pares somam 7. Toque num par para testar a diferença.
 
-A equação (x − 3)/(x − 3) = 1 aceita x = 3?
+### Agora outro caso
 
-**Apoio.** Cheque o domínio antes de cancelar fatores iguais.
-
-**Resposta e devolutiva.** Não, pois o denominador zera. O quociente original não existe em x = 3.
-
-### Aplique em outro caso
-
-Se x² = 9 e x deve ser negativo, qual é a solução?
-
-**Apoio.** Liste candidatos da equação e filtre pela condição original.
-
-**Resposta e devolutiva.** −3. Os dois candidatos satisfazem o quadrado, mas só −3 é negativo.
+Agora os pares somam 8 e a diferença é 0. Teste os pares.

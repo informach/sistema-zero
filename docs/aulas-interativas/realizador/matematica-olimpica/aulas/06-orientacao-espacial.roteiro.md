@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Caminhos de (0,0) a (2,2), só → ou ↑. Primeiro, toque no ponto (1,1).
 
-Você anda duas ruas para o leste e uma para o norte. Qual é o deslocamento horizontal?
+### Agora outro caso
 
-**Apoio.** Separe no mapa os eixos leste-oeste e norte-sul.
-
-**Resposta e devolutiva.** Duas ruas para o leste. A mudança vertical não altera o deslocamento horizontal.
-
-### Aplique em outro caso
-
-Uma pilha de caixas vista de cima ocupa quatro lugares. Acrescenta-se uma caixa em cima de outra. Quantos lugares aparecem na vista superior?
-
-**Apoio.** Marque no chão as bases ocupadas, sem contar a altura da pilha.
-
-**Resposta e devolutiva.** 4. Empilhar numa base ocupada aumenta a altura, mas não a quantidade de bases.
+Agora 4 para a direita e 2 para cima. Só as bordas têm 1. Toque nos pontos da linha 1 para somar.

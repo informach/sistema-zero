@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.
 
-Um preço de R$ 200 sobe 25%. Qual é o novo preço?
+### Agora outro caso
 
-**Apoio.** O acréscimo é calculado sobre o preço de partida.
-
-**Resposta e devolutiva.** R$ 250. Um quarto de 200 vale 50. O novo preço é 250.
-
-### Aplique em outro caso
-
-Um preço de R$ 200 sobe 25% e depois cai 20% do novo valor. Onde termina?
-
-**Apoio.** Use o preço atualizado como base da redução.
-
-**Resposta e devolutiva.** R$ 200. Após subir vai a 250. Tirar 20% de 250, ou 50, volta a 200.
+Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.

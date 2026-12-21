@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+a₁ = 1 e a₂ = 3. Leve à máquina os dois termos que geram o próximo.
 
-Uma sequência começa em 2 e cada termo dobra o anterior. Qual é o quarto?
+### Agora outro caso
 
-**Apoio.** Liste os três passos realizados depois do termo inicial.
-
-**Resposta e devolutiva.** 16. Os termos são 2, 4, 8 e 16.
-
-### Aplique em outro caso
-
-A sequência começa com 1 e 3. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto?
-
-**Apoio.** Use somente os dois termos imediatamente anteriores a cada passo.
-
-**Resposta e devolutiva.** 11. O terceiro é 4, o quarto é 7 e o quinto é 11.
+Agora a₁ = 1 e a₂ = 4, sem as entradas da máquina. Digite a₃, a₄ e a₅.

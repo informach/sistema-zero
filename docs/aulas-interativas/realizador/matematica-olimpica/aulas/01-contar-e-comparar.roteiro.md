@@ -110,22 +110,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção antes do vídeo de fechamento. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo antes do vídeo de fechamento. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.
 
-Qual é o maior número com 0, 3 e 8, usados uma vez cada?
+### Agora outro caso
 
-**Apoio.** Monte três colunas: centena, dezena, unidade. Compare primeiro a centena.
-
-**Resposta e devolutiva.** 830. 8 centenas superam 3 centenas. Depois, 3 dezenas superam zero dezenas.
-
-### Aplique em outro caso
-
-Dois estoques têm 508 e 580 unidades. Quanto falta ao menor para alcançar o maior?
-
-**Apoio.** Os dois têm 5 centenas. Compare dezenas e unidades juntas.
-
-**Resposta e devolutiva.** 72. Dentro da mesma centena, a diferença é 80 − 8 = 72.
+Agora sem registro: forme o maior número com 0, 4 e 5.

@@ -13,68 +13,221 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 55-multiplicar-decompor.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Uma grade de 26 por 15 é dividida em (20 + 6) por (10 + 5). Qual é a soma das quatro áreas?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>390</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>330</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>360</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Associe cada parte de um lado a cada parte do outro.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Uma grade de 26 por 15 é dividida em (20 + 6) por (10 + 5). Qual é a soma das quatro áreas?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "390"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 26 vezes 14. Os quatro retângulos têm 200, 80, 60 e 24: somam 364.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O retângulo mede 26 por 15. Corte cada lado em dezenas e unidades.",
+                "hints": [
+                  "Corte cada lado em dezenas e unidades. Depois faça a área de cada parte."
+                ],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 1,
+                  "largura": 26,
+                  "altura": 15,
+                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
+                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "prontas": [0, 3],
+                  "malha": true,
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "26 × 15 passa de 300?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma laje retangular mede 13 m por 12 m. Quantos metros quadrados de piso é preciso comprar para cobri-la?",
+                    "metodos": [
+                      "Só dezena com dezena e unidade com unidade",
+                      "Cortar em 4 partes e somar as áreas",
+                      "Pedir o que o vendedor sugerir"
+                    ],
+                    "pergunta": "O que garante que são 156 m²?",
+                    "razoes": [
+                      "Cada parte da laje entra uma vez: 100 + 20 + 30 + 6 cobre tudo.",
+                      "Porque 156 passa de 13 + 12.",
+                      "Porque basta multiplicar dezena com dezena."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 200
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 100
+                    },
+                    {
+                      "certo": 30
+                    },
+                    {
+                      "certo": 390,
+                      "erros": [
+                        {
+                          "valor": 230,
+                          "fala": "Faltaram dois retângulos."
+                        },
+                        {
+                          "valor": 190,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 330,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 290,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 360,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "10 × 10 + 3 × 2 = 106 esquece 2 partes: 10 × 2 e 3 × 10. São 4 áreas.",
+                      "É a mesma matemática da aula: 100 + 20 + 30 + 6 = 156 m² de piso.",
+                      "Faz sentido na vida, mas não responde: a pergunta é a área, com 13 e 12."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 200 + 100 + 60 + 30 = 390. Então 26 × 15 = 390.",
+                      "Passar não prova: 106 também passa de 25, e faltam 2 partes da laje.",
+                      "10 × 10 = 100 cobre só um pedaço: a laje 13 × 12 tem mais 3 partes."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "330"
-            },
-            {
-              "id": "c",
-              "label": "360"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: divida os dois lados em dezenas e unidades e some as quatro áreas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
+                "config": {
+                  "mechanic": "aula_con_produtos",
+                  "momento": 2,
+                  "largura": 34,
+                  "altura": 12,
+                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
+                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
+                  "prontas": [],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
+                  "tema": "#9c3d6b",
+                  "previsao": {
+                    "pergunta": "34 × 12 passa de 400?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma TV vai ser paga em 12 parcelas de R$ 45. Qual é o total pago?",
+                    "metodos": [
+                      "Arredondar para R$ 50 e ver no que dá",
+                      "45 × 1 + 45 × 2 = 135",
+                      "Decompor 12 em 10 + 2: 45 × 10 + 45 × 2"
+                    ],
+                    "pergunta": "Por que dá para confiar em R$ 540?",
+                    "razoes": [
+                      "Porque 540 termina em 0, como 450.",
+                      "12 parcelas são 10 + 2: 450 + 90 conta cada parcela uma vez.",
+                      "Porque 540 fica perto de 50 × 12 = 600."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_produtos",
+                  "registro": [
+                    {
+                      "certo": 300
+                    },
+                    {
+                      "certo": 40
+                    },
+                    {
+                      "certo": 60
+                    },
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 408,
+                      "erros": [
+                        {
+                          "valor": 308,
+                          "fala": "Faltaram dois retângulos: 30 × 2 e 4 × 10."
+                        },
+                        {
+                          "valor": 108,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 368,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 348,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Faltou um retângulo. Some as quatro áreas."
+                        }
+                      ],
+                      "outro": "Some as quatro áreas, uma por uma."
+                    }
+                  ],
+                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: 50 × 12 = 600 é estimativa, não o total.",
+                      "O 1 do 12 vale 10: a linha é 45 × 10 = 450, não 45.",
+                      "É a mesma matemática da aula: 450 + 90 = 540. O total é R$ 540."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Terminar em 0 não prova: 530 também termina, e 530 não é 45 × 12.",
+                      "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
+                      "Perto não basta: 560 também fica. A estimativa só confere a ordem de grandeza."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "200 + 100 + 60 + 30 = 390."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Use 19 × 12 como (20 − 1) × 12. Qual ajuste é necessário após 20 × 12?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>Subtrair 1</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>Subtrair 12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>Somar 12</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Veja uma faixa inteira de largura 1 que sai da grade.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Use 19 × 12 como (20 − 1) × 12. Qual ajuste é necessário após 20 × 12?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "Subtrair 1"
-            },
-            {
-              "id": "b",
-              "label": "Subtrair 12"
-            },
-            {
-              "id": "c",
-              "label": "Somar 12"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Retirar uma coluna de 12 células de 240 deixa 228."
+          ]
         }
       }
     }
@@ -111,17 +264,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

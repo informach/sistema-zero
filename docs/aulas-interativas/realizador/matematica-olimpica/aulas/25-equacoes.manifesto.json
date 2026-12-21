@@ -29,68 +29,223 @@
       "plannedVideo": "Título: Equações que argumentam\n\nFala integral e direção visual no roteiro 25-equacoes.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um plano cobra R$ 10 fixos e R$ 3 por entrega. A fatura foi R$ 31. Quantas entregas houve?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>7</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>13</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Separe a tarifa fixa e represente o número de entregas por x.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um plano cobra R$ 10 fixos e R$ 3 por entrega. A fatura foi R$ 31. Quantas entregas houve?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "7"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois números somam 7; a diferença é 3. O maior é 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 7,
+                  "diferenca": 3,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Soma 7, diferença 3. O maior passa da metade de 7?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Num turno de 10 horas, você ficou 2 horas a mais no caixa do que no estoque. Quantas horas ficou no caixa?",
+                    "metodos": [
+                      "Dividir o turno ao meio: 10 ÷ 2 = 5",
+                      "Tirar as 2 h a mais e repartir o resto",
+                      "Estimar pelo cansaço do dia"
+                    ],
+                    "pergunta": "O que garante que são 6 horas no caixa?",
+                    "razoes": [
+                      "6 é mais que a metade de 10.",
+                      "Porque o caixa sempre toma mais tempo.",
+                      "6 + 4 = 10 e 6 − 4 = 2: as duas condições batem."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 5,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Tire o pedaço: 7 menos 3, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: 7 menos o pedaço."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 são as duas barras iguais juntas."
+                        }
+                      ],
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o menor. O maior tem o pedaço 3 a mais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 3,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "5 e 5 dá diferença 0, não 2. O caixa tem as 2 horas a mais.",
+                      "É a mesma matemática da aula: 10 − 2 = 8; 8 ÷ 2 = 4 no estoque; 4 + 2 = 6 h no caixa.",
+                      "Faz sentido na vida, mas não responde: cansaço não mede horas. A conta usa 10 e 2."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "7 também passa da metade, mas 7 e 3 têm diferença 4, não 2.",
+                      "Isso não vem dos dados. Quem decide são as condições: soma 10 e diferença 2.",
+                      "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "10"
-            },
-            {
-              "id": "c",
-              "label": "13"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
+                "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 8,
+                  "diferenca": 0,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Diferença 0: os dois números são iguais?",
+                    "opcoes": ["Iguais", "Diferentes"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas pessoas dividem um aluguel de R$ 1.600 e vão pagar valores com diferença 0. Quanto paga cada uma?",
+                    "metodos": [
+                      "Diferença 0: partes iguais, 1.600 ÷ 2",
+                      "Uma paga R$ 1.600 e a outra R$ 0",
+                      "Quem ganha mais paga mais"
+                    ],
+                    "pergunta": "Por que dá para confiar em R$ 800?",
+                    "razoes": [
+                      "Porque a metade é sempre a resposta.",
+                      "800 + 800 = 1.600 e 800 − 800 = 0: as duas condições valem.",
+                      "Porque 800 é um número redondo."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma dos dois."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "0 é a diferença."
+                        }
+                      ],
+                      "outro": "Reparta a soma entre as duas barras iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 4: com diferença 0, os dois são iguais.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: sem diferença, as partes são iguais. R$ 800 cada.",
+                      "1.600 + 0 dá a soma, mas a diferença seria 1.600, não 0.",
+                      "Faz sentido na vida, mas não responde: o combinado aqui é diferença 0."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Só quando a diferença é 0. Com soma 10 e diferença 2, as partes são 6 e 4.",
+                      "O maior é 4: com diferença 0, os dois são iguais.",
+                      "Ser redondo não prova: 1.000 e 600 também somam 1.600, mas diferem 400."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Resolva 10 + 3x = 31: 3x = 21 e x = 7."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois números somam 20 e diferem em 4. Qual é o maior?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>14</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>8</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Comece com duas metades iguais e redistribua sem mudar a soma.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois números somam 20 e diferem em 4. Qual é o maior?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "14"
-            },
-            {
-              "id": "b",
-              "label": "12"
-            },
-            {
-              "id": "c",
-              "label": "8"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "As metades são 10. Transferir 2 de uma à outra cria a diferença 4."
+          ]
         }
       }
     },
@@ -187,15 +342,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +368,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

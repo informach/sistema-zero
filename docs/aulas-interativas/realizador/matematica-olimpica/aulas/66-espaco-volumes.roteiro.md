@@ -50,22 +50,12 @@
 
 ## Faça você na aula
 
-Na edição da aula, inserir a seção depois do último vídeo, antes da conclusão. Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.
+Inserir o jogo depois do segundo vídeo. Em cada momento, peça uma previsão e depois compare com o resultado. Na situação nova, escolha um caminho e justifique a escolha. A previsão não vale nota. Para concluir, resolva os dois momentos.
 
-Pedir uma hipótese antes de consultar o apoio. Depois da escolha, orientar a leitura da devolutiva e a passagem para o segundo caso.
+### Como no vídeo
 
-### Explore o caso
+Monte o prisma de base 90 e altura 2, uma camada por vez.
 
-Uma pirâmide tem base de área 90 e altura 2. Qual é o volume?
+### Agora outro caso
 
-**Apoio.** Compare com o prisma de mesma base e altura.
-
-**Resposta e devolutiva.** 60. Volume = 90 × 2 ÷ 3 = 60.
-
-### Aplique em outro caso
-
-Um cilindro tem raio 2, altura 5 e base circular. Qual expressão dá seu volume?
-
-**Apoio.** Primeiro calcule a área do círculo e depois multiplique pela altura.
-
-**Resposta e devolutiva.** 20π. Área da base = π × 2² = 4π. Cinco camadas dão 20π.
+Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.

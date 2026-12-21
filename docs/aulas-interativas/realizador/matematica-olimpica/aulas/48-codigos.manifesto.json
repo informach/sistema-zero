@@ -13,68 +13,204 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 48-codigos.roteiro.md, Parte 2."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Duas caixas iguais e mais 6 fichas somam 20. Quantas fichas há em cada caixa?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>10</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>14</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>7</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Retire as fichas soltas antes de repartir o restante.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Duas caixas iguais e mais 6 fichas somam 20. Quantas fichas há em cada caixa?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "10"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
+                "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 1,
+                  "soltas": 6,
+                  "total": 16,
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Tirar o 6", "Repartir", "Conferir"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Duas peças e mais 6 somam 16. Cada peça vale mais que 6?",
+                    "opcoes": ["Mais que 6", "Menos que 6"]
+                  },
+                  "situacao": {
+                    "contexto": "Duas camisetas iguais e um boné de R$ 6 custaram R$ 56 no total. Quanto custou cada camiseta?",
+                    "metodos": [
+                      "Tirar o boné e repartir o resto por 2",
+                      "Dividir 56 por 2 e tirar 6",
+                      "Perguntar o preço na loja"
+                    ],
+                    "pergunta": "O que garante os R$ 25?",
+                    "razoes": [
+                      "Porque camiseta costuma custar uns R$ 25.",
+                      "Porque 25 + 25 = 50.",
+                      "Conferindo: 25 + 25 + 6 = 56, o total da nota."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "22 é 16 mais 6. Tirar é menos: conte o que ficou do lado do 16."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Os 6 já saíram. Conte os cubinhos que ficaram do lado do 16."
+                        }
+                      ],
+                      "outro": "Confira: conte os cubinhos que ficaram do lado do 16."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 é para as duas peças. Reparta o 10 nas duas."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "20 é 10 vezes 2. Repartir é dividir: 10 em 2 partes iguais."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Duas peças de 4 dão 8, não 10."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Duas peças de 6 dão 12, não 10."
+                        }
+                      ],
+                      "outro": "Confira: duas peças iguais que juntas dão 10."
+                    },
+                    {
+                      "certo": 16,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 são só as duas peças. Some também o 6."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "São duas peças de 5, e mais 6."
+                        }
+                      ],
+                      "outro": "Confira: 5 mais 5 mais 6."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 5: 5 + 5 + 6 = 16.",
+                  "previsao": 1,
+                  "situacao": {
+                    "metodo": 0,
+                    "falasMetodos": [
+                      "É a mesma matemática da aula: 56 − 6 = 50; 50 ÷ 2 = 25. Cada camiseta custou R$ 25.",
+                      "56 ÷ 2 reparte o boné também. Primeiro tire o boné do total, depois reparta.",
+                      "Faz sentido na vida, mas não responde: a pergunta é o que a nota já diz."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Costume não prova: com um total de R$ 66, cada uma sairia R$ 30.",
+                      "Isso confere só as camisetas. A nota tem o boné: é preciso ver se dá 56.",
+                      "Isso! Cada peça vale 5: 5 + 5 + 6 = 16."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "14"
-            },
-            {
-              "id": "c",
-              "label": "7"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
+                "config": {
+                  "mechanic": "aula_con_codigo",
+                  "momento": 2,
+                  "pistas": [16, 13],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
+                  "tema": "#6b4fa0",
+                  "previsao": {
+                    "pergunta": "Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?",
+                    "opcoes": ["Menos", "Mais"]
+                  },
+                  "situacao": {
+                    "contexto": "Num café, 2 cafés custam R$ 12, e 1 café com 1 pão de queijo, R$ 10. Quanto custam 2 pães de queijo e 1 café?",
+                    "metodos": [
+                      "Pedir e ver quanto dá no caixa",
+                      "Somar as contas: 12 + 10 = 22",
+                      "Achar o café, depois o pão de queijo"
+                    ],
+                    "pergunta": "Por que dá para confiar nos valores?",
+                    "razoes": [
+                      "Porque o pão de queijo é mais barato que o café.",
+                      "Café 6 e pão 4 conferem as duas contas: 6 + 6 = 12 e 6 + 4 = 10.",
+                      "Porque 6 + 4 = 10 confere a segunda conta."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_codigo",
+                  "registro": [
+                    {
+                      "certo": 8
+                    },
+                    {
+                      "certo": 5
+                    },
+                    {
+                      "certo": 18,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "São três símbolos: duas luas e uma estrela."
+                        }
+                      ],
+                      "outro": "Use os mesmos valores das outras pistas."
+                    }
+                  ],
+                  "explanation": "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "Faz sentido na vida, mas não responde: dá para saber antes, pelas contas que você já tem.",
+                      "22 junta 3 cafés e 1 pão de queijo, não o pedido. Ache primeiro o valor de cada item.",
+                      "É a mesma matemática da aula: café 12 ÷ 2 = 6; pão 10 − 6 = 4. 4 + 4 + 6 = R$ 14."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Mais barato não dá o valor: R$ 3 ou R$ 5 também seriam, e não fecham os R$ 10.",
+                      "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                      "Uma conta só não basta: 5 e 5 também dão 10, mas 2 cafés de 5 não dão 12."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "c",
-          "explanation": "Sobram 14 fichas em caixas iguais. Cada uma recebe 7."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Um código é obtido dobrando um número e somando 8. O código foi 24. Qual o número?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>8</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>12</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>16</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Desfaça as operações na ordem inversa.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Um código é obtido dobrando um número e somando 8. O código foi 24. Qual o número?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "8"
-            },
-            {
-              "id": "b",
-              "label": "12"
-            },
-            {
-              "id": "c",
-              "label": "16"
-            }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "Primeiro tire 8 e depois divida o restante por 2."
+          ]
         }
       }
     }
@@ -111,17 +247,17 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }

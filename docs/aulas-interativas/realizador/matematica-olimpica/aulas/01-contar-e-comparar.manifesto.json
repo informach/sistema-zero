@@ -29,68 +29,168 @@
       "plannedVideo": "Título: Pensar antes de contar\n\nFala integral e direção visual no roteiro 01-contar-e-comparar.roteiro.md, Parte 6."
     },
     {
-      "key": "faca-voce-explorar",
+      "key": "faca-voce",
       "content": {
         "kind": "interactive",
-        "title": "Explore o caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
         "hints": [],
         "required": true,
         "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Qual é o maior número com 0, 3 e 8, usados uma vez cada?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>830</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>803</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>380</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Monte três colunas: centena, dezena, unidade. Compare primeiro a centena.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Qual é o maior número com 0, 3 e 8, usados uma vez cada?",
-          "choices": [
+          "type": "faisca-game",
+          "momentos": [
             {
-              "id": "a",
-              "label": "830"
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a maior ordem recebe 4, depois 3; zero fica na unidade. O maior é 430.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Forme o maior número com 0, 3 e 4. Siga o plano: comece pela centena.",
+                "hints": [
+                  "A casa das centenas vale mais: comece por ela, com o maior cartão.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 1,
+                  "cartas": [3, 0, 4],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
+                    "opcoes": ["Passa de 400", "Não passa"]
+                  },
+                  "situacao": {
+                    "contexto": "Um aplicativo pede um código de 3 dígitos usando 2, 7 e 0, cada um uma vez. Qual é o maior código possível?",
+                    "metodos": [
+                      "Somar os dígitos: 2 + 7 + 0",
+                      "Pôr o maior dígito na casa que vale mais",
+                      "Usar um código fácil de lembrar"
+                    ],
+                    "pergunta": "Por que esse caminho dá o maior código?",
+                    "razoes": [
+                      "Cada casa vale 10 vezes a da direita: o maior dígito rende mais à esquerda.",
+                      "Porque códigos sempre começam pelo maior dígito.",
+                      "Porque o zero não conta em nenhuma casa."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 430,
+                  "registro": [
+                    {
+                      "certo": 430,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "4 + 3 + 0 soma os algarismos. Cada um vale pela casa: 400, 30 e 0."
+                        },
+                        {
+                          "valor": 403,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 340,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 304,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        },
+                        {
+                          "valor": 43,
+                          "fala": "Leia na ordem das casas: centena, dezena, unidade."
+                        }
+                      ],
+                      "outro": "Confira: 400 mais 30 mais 0."
+                    }
+                  ],
+                  "explanation": "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 1,
+                    "falasMetodos": [
+                      "Somar dá 9, mas a pergunta é a posição: cada casa vale diferente.",
+                      "É a mesma matemática da aula: 7 na centena, 2 na dezena, 0 na unidade. Dá 720.",
+                      "Faz sentido na vida, mas não responde: a pergunta é sobre o valor das casas."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 400 + 30 + 0 = 430, o maior número com 0, 3 e 4.",
+                      "Não há essa regra: 270 também é um código. 720 é o maior por causa do valor das casas.",
+                      "O zero conta: em 720 ele ocupa a unidade e mantém o 7 nas centenas."
+                    ]
+                  }
+                }
+              }
             },
             {
-              "id": "b",
-              "label": "803"
-            },
-            {
-              "id": "c",
-              "label": "380"
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: relacione cada algarismo ao valor da casa que ele ocupa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "hints": [
+                  "Siga o plano: o maior cartão na centena, depois a dezena.",
+                  "Toque num cartão e depois na casa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_casas",
+                  "momento": 2,
+                  "cartas": [4, 0, 5],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
+                  "tema": "#2b3d6e",
+                  "previsao": {
+                    "pergunta": "Agora o 3 vira 5. O maior número muda?",
+                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
+                  },
+                  "situacao": {
+                    "contexto": "Uma conta de R$ 405 vai ser paga com notas de 100, de 10 e moedas de 1, usando o mínimo de peças. Quantas notas de 100?",
+                    "metodos": [
+                      "Contar os algarismos de 405: 3",
+                      "Pagar com o que estiver na carteira",
+                      "Ler o algarismo da casa das centenas"
+                    ],
+                    "pergunta": "O que garante que são 4 notas de 100?",
+                    "razoes": [
+                      "O 4 é o maior algarismo de 405.",
+                      "O 4 está na casa das centenas: vale 4 × 100 = 400.",
+                      "O zero do meio pode ser ignorado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_casas",
+                  "numero": 540,
+                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
+                  "previsao": 0,
+                  "situacao": {
+                    "metodo": 2,
+                    "falasMetodos": [
+                      "3 é quantos algarismos há, não quantas notas de 100.",
+                      "Resolve na prática, mas não diz quantas notas de 100 o valor pede.",
+                      "É a mesma matemática da aula: o 4 está nas centenas. São 4 notas de 100."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Em 459 o maior é 9, e ele está na unidade: o que conta é a casa, não o tamanho.",
+                      "540 é o maior. A maior casa ficou com o maior cartão.",
+                      "Sem o zero, 405 viraria 45: o zero segura a casa das dezenas."
+                    ]
+                  }
+                }
+              }
             }
-          ],
-          "correctChoiceId": "a",
-          "explanation": "8 centenas superam 3 centenas. Depois, 3 dezenas superam zero dezenas."
-        }
-      }
-    },
-    {
-      "key": "faca-voce-aplicar",
-      "content": {
-        "kind": "interactive",
-        "title": "Aplique em outro caso",
-        "instructions": "Registre uma hipótese, consulte o apoio e confirme sua resposta abaixo.",
-        "hints": [],
-        "required": true,
-        "activity": {
-          "type": "html",
-          "html": "\n<style>\nbody{font:1rem/1.55 system-ui,sans-serif;color:#17243a;background:#f2f6fc;margin:0;padding:0}\nmain{padding:1rem;overflow-wrap:anywhere}p{margin:0 0 .75rem}\nfieldset{min-inline-size:0;margin:0 0 .75rem;border:0;padding:0}\nlegend{font-weight:600;margin-bottom:.35rem;padding:0}\nlabel{display:flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}\ninput[type=radio]{margin:0;width:1.05rem;height:1.05rem;flex:none;accent-color:#235ac5}\nbutton{font:inherit;color:#17243a;background:white;border:1px solid #50647d;border-radius:.45rem;padding:.5rem .8rem;min-height:44px;text-align:left;cursor:pointer}\nbutton:focus-visible,input:focus-visible{outline:3px solid #235ac5;outline-offset:3px}\n#apoio{margin:.85rem 0 0;padding:.65rem .8rem;border-left:3px solid #235ac5;background:white}\n</style><main>\n<p>Dois estoques têm 508 e 580 unidades. Quanto falta ao menor para alcançar o maior?</p>\n<fieldset><legend>Qual é sua hipótese?</legend><label><input type=\"radio\" name=\"hipotese\" value=\"a\"> <span>80</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"b\"> <span>72</span></label><label><input type=\"radio\" name=\"hipotese\" value=\"c\"> <span>82</span></label></fieldset>\n<button type=\"button\" id=\"alternar\" aria-expanded=\"false\" aria-controls=\"apoio\">Consultar apoio</button>\n<p id=\"apoio\" hidden>Os dois têm 5 centenas. Compare dezenas e unidades juntas.</p>\n</main><script>\nconst botao = document.getElementById('alternar')\nconst apoio = document.getElementById('apoio')\nconst opcoes = Array.from(document.querySelectorAll('input[name=\"hipotese\"]'))\nfunction gravar() {\n  const hipotese = opcoes.find((opcao) => opcao.checked)?.value || ''\n  window.learning.save({ hipotese, apoioAberto: !apoio.hidden })\n}\nfunction mostrar(aberto) {\n  apoio.hidden = !aberto\n  botao.setAttribute('aria-expanded', String(aberto))\n  botao.textContent = aberto ? 'Recolher apoio' : 'Consultar apoio'\n}\nbotao.addEventListener('click', () => {\n  const aberto = apoio.hidden\n  mostrar(aberto)\n  gravar()\n  if (aberto) window.learning.participated()\n})\nfor (const opcao of opcoes) opcao.addEventListener('change', gravar)\naddEventListener('learning:restore', (evento) => {\n  for (const opcao of opcoes) opcao.checked = opcao.value === evento.detail?.hipotese\n  mostrar(evento.detail?.apoioAberto === true)\n})\nconst painel = document.querySelector('main')\nnew ResizeObserver(() => window.learning.resize(Math.ceil(painel.getBoundingClientRect().height))).observe(painel)\n</script>"
-        },
-        "checkpoint": {
-          "prompt": "Dois estoques têm 508 e 580 unidades. Quanto falta ao menor para alcançar o maior?",
-          "choices": [
-            {
-              "id": "a",
-              "label": "80"
-            },
-            {
-              "id": "b",
-              "label": "72"
-            },
-            {
-              "id": "c",
-              "label": "82"
-            }
-          ],
-          "correctChoiceId": "b",
-          "explanation": "Dentro da mesma centena, a diferença é 80 − 8 = 72."
+          ]
         }
       }
     },
@@ -187,15 +287,15 @@
     {
       "key": "faca-voce",
       "title": "Faça você",
-      "objective": "Escolher uma representação, justificar a estratégia e aplicá-la a outro problema.",
+      "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": ["faca-voce-explorar", "faca-voce-aplicar"],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["faca-voce-explorar", "faca-voce-aplicar"]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -213,5 +313,5 @@
       }
     }
   ],
-  "retireBlockKeys": ["verificacao"]
+  "retireBlockKeys": ["verificacao", "faca-voce-explorar", "faca-voce-aplicar"]
 }
