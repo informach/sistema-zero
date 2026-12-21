@@ -235,6 +235,7 @@ function GameStage({
   const aulaPorEtapas =
     config.mechanic === 'aula_computacao' ||
     config.mechanic === 'aula_exp_computacao' ||
+    config.mechanic === 'aula_rl_computacao' ||
     config.mechanic === 'aula_vs_computacao' ||
     config.mechanic === 'aula_aq_computacao' ||
     config.mechanic === 'aula_iv_computacao' ||
@@ -324,6 +325,7 @@ function GameStage({
             config.mechanic === 'aula_ct_financas' ||
             config.mechanic === 'aula_computacao' ||
             config.mechanic === 'aula_exp_computacao' ||
+            config.mechanic === 'aula_rl_computacao' ||
             config.mechanic === 'aula_vs_computacao' ||
             config.mechanic === 'aula_aq_computacao' ||
             config.mechanic === 'aula_iv_computacao' ||

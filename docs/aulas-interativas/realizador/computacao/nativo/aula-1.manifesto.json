@@ -1,0 +1,157 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-1",
+  "title": "Uma cópia que você consegue abrir",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O aviso precisa abrir sem internet\n\nDistinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a01-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Recuperar sem perder o original\n\nDistinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a01-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "O site exige conexão e não guarda cópia automática. O PDF inclui todo o aviso. A pasta do aparelho continua disponível sem rede.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde o aviso e comprove que ele abre sem conexão.",
+                "hints": [
+                  "Qual opção traz o conteúdo junto?",
+                  "Um nome na pasta não garante que o arquivo abre."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "historia": "Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai.",
+                  "titulo": "O aviso precisa abrir sem internet",
+                  "quadro": "O site exige conexão e não guarda cópia automática. O PDF inclui todo o aviso. A pasta do aparelho continua disponível sem rede.",
+                  "grupos": [
+                    {
+                      "nome": "Guardar",
+                      "opcoes": ["Link do site", "PDF no aparelho"]
+                    },
+                    {
+                      "nome": "Conferir",
+                      "opcoes": ["Abrir sem rede", "Ver só o nome"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Se o site mudar depois, o PDF baixado também muda sozinho?",
+                    "opcoes": ["Sim", "Não"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "arquivo",
+                  "planos": [[1, 0]],
+                  "ajuste": "O endereço ainda precisa do site.",
+                  "tente": "Simule a queda da rede e tente ler o conteúdo.",
+                  "explanation": "A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Recupere o sábado em uma versão editável e preserve as anteriores.",
+                "hints": [
+                  "Confira qual fonte tem os dois dias.",
+                  "Escolha um destino que ainda não existe."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "historia": "A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores.",
+                  "titulo": "Recuperar sem perder o original",
+                  "quadro": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
+                  "grupos": [
+                    {
+                      "nome": "Origem",
+                      "opcoes": ["PDF da v1", "Editável v1", "Editável v2"]
+                    },
+                    {
+                      "nome": "Destino",
+                      "opcoes": ["Substituir v1", "Criar v3"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "versao",
+                  "planos": [[1, 1]],
+                  "ajuste": "A fonte precisa permitir edição e conter o sábado.",
+                  "tente": "Mantenha a v1 disponível para conferência.",
+                  "explanation": "A v3 contém os dois dias. As duas versões anteriores continuam disponíveis."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O aviso precisa abrir sem internet",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Recuperar sem perder o original",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distinguir o que está no aparelho do que depende de um serviço e recuperar uma versão do trabalho.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

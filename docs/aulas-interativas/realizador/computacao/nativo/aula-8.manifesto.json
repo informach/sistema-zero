@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-8",
+  "title": "Previsões para a sala",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O pico antes da pausa\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mesma procura, outra fila\n\nCalcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a08-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Encontre o pico real e o saldo depois do segundo intervalo.",
+                "hints": [
+                  "Após o primeiro intervalo, duas pessoas permanecem.",
+                  "Some as próximas cinco antes de retirar três."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ocupacao",
+                  "historia": "Cada intervalo começa com as chegadas. As saídas só acontecem ao final. Uma sala pode terminar vazia e ainda assim ter ultrapassado a capacidade no meio do atendimento. Reconstrua a ocupação na ordem em que os fatos ocorrem.",
+                  "titulo": "O pico antes da pausa",
+                  "quadro": "Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.",
+                  "grupos": [
+                    {
+                      "nome": "Medir o pico",
+                      "opcoes": ["Após a entrada", "Só após a saída"]
+                    },
+                    {
+                      "nome": "Pico",
+                      "opcoes": ["4", "7", "9"]
+                    },
+                    {
+                      "nome": "Saldo final",
+                      "opcoes": ["4", "7"]
+                    }
+                  ],
+                  "previsao": {
+                    "nome": "Com capacidade para seis pessoas, quantas precisariam esperar no pico?",
+                    "opcoes": ["1", "2", "3"]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ocupacao",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Medir apenas no fim esconde o momento mais cheio.",
+                  "tente": "Conte quem ficou, quem chegou e por último quem saiu.",
+                  "explanation": "O pico foi de sete pessoas. Restaram quatro ao final."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Reproduza o dia de evento e estime a maior fila após o atendimento de cada intervalo.",
+                "hints": [
+                  "Use as chegadas registradas no evento.",
+                  "No primeiro intervalo compare seis chegadas com quatro atendimentos."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pico",
+                  "historia": "Duas agendas recebem oito pessoas por hora. Se quatro chegarem em cada meia hora, a equipe atende todas sem espera. Se seis chegarem juntas, duas precisam aguardar. O total do dia não informa sozinho a maior fila.",
+                  "titulo": "Mesma procura, outra fila",
+                  "quadro": "Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.",
+                  "grupos": [
+                    {
+                      "nome": "Distribuição",
+                      "opcoes": ["Rotina", "Evento"]
+                    },
+                    {
+                      "nome": "Maior fila",
+                      "opcoes": ["0", "2", "4"]
+                    },
+                    {
+                      "nome": "Hipótese",
+                      "opcoes": ["Chegada uniforme", "Pico no início"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "pico",
+                  "planos": [[1, 1, 1]],
+                  "ajuste": "A rotina divide a procura igualmente e esconde o pico.",
+                  "tente": "A fila surge antes do segundo intervalo. Reveja a hipótese de distribuição.",
+                  "explanation": "Duas pessoas aguardaram. No fim do segundo intervalo a fila zerou, embora tenha existido um pico."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O pico antes da pausa",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mesma procura, outra fila",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Calcular a ocupação por intervalo e testar o que muda quando as chegadas se concentram.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-2",
+  "title": "Do pedido à confirmação",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quando uma inscrição está confirmada?\n\nDefinir entrada, regra e saída de uma inscrição e organizar as operações na ordem necessária.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a02-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: A ordem evita promessas em dobro\n\nDefinir entrada, regra e saída de uma inscrição e organizar as operações na ordem necessária.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a02-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Pedidos A, B e C, nessa ordem. Há duas vagas. Cada pedido é de uma pessoa. Ninguém deve desaparecer da lista.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Atenda por ordem de chegada e mantenha o excedente em espera.",
+                "hints": [
+                  "Quem pediu primeiro?",
+                  "Depois de preencher as vagas, ainda há um pedido a registrar."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "criterio",
+                  "historia": "Um aviso pede para organizar melhor a fila. Para transformar essa intenção em uma regra, precisamos de fatos observáveis. Há duas vagas e três pedidos em ordem de chegada. O atendimento precisa distinguir quem conseguiu uma vaga e quem está na espera.",
+                  "titulo": "Quando uma inscrição está confirmada?",
+                  "quadro": "Pedidos A, B e C, nessa ordem. Há duas vagas. Cada pedido é de uma pessoa. Ninguém deve desaparecer da lista.",
+                  "grupos": [
+                    {
+                      "nome": "Ordem",
+                      "opcoes": ["Mais recente primeiro", "Chegada"]
+                    },
+                    {
+                      "nome": "Quando lotar",
+                      "opcoes": ["Lista de espera", "Ignorar pedido"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "criterio",
+                  "planos": [[1, 0]],
+                  "ajuste": "Reveja qual senha entra antes.",
+                  "tente": "O terceiro pedido precisa continuar visível.",
+                  "explanation": "A e B têm vaga. C está em espera e pode ser chamado se houver desistência."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Um pedido por vez. Resta uma vaga. O registro da reserva diminui o saldo. O comprovante vem após o registro.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o atendimento até emitir uma confirmação válida.",
+                "hints": [
+                  "Comece pela informação que identifica o turno.",
+                  "O saldo precisa ser conferido antes de registrar."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sequencia",
+                  "historia": "Antes de confirmar uma inscrição, confira qual turno foi escolhido e se ainda existe vaga nele. Registre a reserva antes de mostrar a confirmação. Aqui os pedidos chegam um de cada vez e o turno escolhido ainda tem vaga.",
+                  "titulo": "A ordem evita promessas em dobro",
+                  "quadro": "Um pedido por vez. Resta uma vaga. O registro da reserva diminui o saldo. O comprovante vem após o registro.",
+                  "grupos": [
+                    {
+                      "nome": "1º passo",
+                      "opcoes": [
+                        "Registrar reserva",
+                        "Escolher turno",
+                        "Emitir comprovante",
+                        "Conferir saldo"
+                      ]
+                    },
+                    {
+                      "nome": "2º passo",
+                      "opcoes": [
+                        "Registrar reserva",
+                        "Escolher turno",
+                        "Emitir comprovante",
+                        "Conferir saldo"
+                      ]
+                    },
+                    {
+                      "nome": "3º passo",
+                      "opcoes": [
+                        "Registrar reserva",
+                        "Escolher turno",
+                        "Emitir comprovante",
+                        "Conferir saldo"
+                      ]
+                    },
+                    {
+                      "nome": "4º passo",
+                      "opcoes": [
+                        "Registrar reserva",
+                        "Escolher turno",
+                        "Emitir comprovante",
+                        "Conferir saldo"
+                      ]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "sequencia",
+                  "planos": [[1, 3, 0, 2]],
+                  "ajuste": "Ainda não sabemos qual turno consultar.",
+                  "tente": "Primeiro confira, depois reserve e só então comunique.",
+                  "explanation": "A reserva foi registrada antes da confirmação. A próxima consulta já encontra zero vagas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quando uma inscrição está confirmada?",
+      "objective": "Definir entrada, regra e saída de uma inscrição e organizar as operações na ordem necessária.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "A ordem evita promessas em dobro",
+      "objective": "Definir entrada, regra e saída de uma inscrição e organizar as operações na ordem necessária.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Definir entrada, regra e saída de uma inscrição e organizar as operações na ordem necessária.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

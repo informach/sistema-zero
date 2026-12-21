@@ -1,0 +1,158 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-12",
+  "title": "Organizar o trabalho em conjunto",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: O tempo que a automação libera\n\nDistribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a12-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Uma agenda que outra pessoa consegue revisar\n\nDistribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a12-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Termine em até 20 minutos, com revisão humana e possibilidade de correção.",
+                "hints": ["Some o tempo das duas etapas.", "O plano precisa incluir a revisão."],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "historia": "Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse trabalho para cinco, mas os casos duvidosos ainda exigem dez minutos de revisão. Compare tempos sem retirar da pessoa responsável a possibilidade de corrigir um erro.",
+                  "titulo": "O tempo que a automação libera",
+                  "quadro": "Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações.",
+                  "grupos": [
+                    {
+                      "nome": "Registro",
+                      "opcoes": ["Manual", "Importação"]
+                    },
+                    {
+                      "nome": "Conferência",
+                      "opcoes": ["Com correção humana", "Pular revisão"]
+                    },
+                    {
+                      "nome": "Tempo total",
+                      "opcoes": ["5 min", "15 min", "30 min"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "turno",
+                  "planos": [[1, 0, 1]],
+                  "ajuste": "Só o registro manual já consumiria o prazo inteiro.",
+                  "tente": "Conte cinco minutos de importação e dez de revisão.",
+                  "explanation": "A nova rotina leva quinze minutos. A decisão sobre duplicações continua com a equipe."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Só a equipe pode alterar os arquivos. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Permita revisar em outro horário, com teclado e sem edição pública.",
+                "hints": [
+                  "Quem precisa de permissão para editar?",
+                  "Garanta uma opção para outro horário e uma alternativa ao arrasto."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "historia": "Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontecer por comentários, sem uma reunião obrigatória. Restringir o acesso e manter versões ajuda a corrigir uma alteração indevida. O material também precisa funcionar com teclado.",
+                  "titulo": "Uma agenda que outra pessoa consegue revisar",
+                  "quadro": "Só a equipe pode alterar os arquivos. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+                  "grupos": [
+                    {
+                      "nome": "Permissão",
+                      "opcoes": ["Equipe autorizada", "Qualquer visitante"]
+                    },
+                    {
+                      "nome": "Revisão",
+                      "opcoes": ["Somente ao vivo", "Comentários e versões"]
+                    },
+                    {
+                      "nome": "Controle",
+                      "opcoes": ["Só arrastar", "Botões e teclado"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "acesso",
+                  "planos": [[0, 1, 1]],
+                  "ajuste": "A edição aberta expõe o documento a alterações externas.",
+                  "tente": "Comentários registram a revisão. Os botões também precisam aceitar teclado.",
+                  "explanation": "A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "O tempo que a automação libera",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Uma agenda que outra pessoa consegue revisar",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Distribuir responsabilidade, comparar uma rotina manual com uma assistida e desenhar uma revisão acessível.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

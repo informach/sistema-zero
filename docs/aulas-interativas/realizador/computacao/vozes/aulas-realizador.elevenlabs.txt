@@ -1,0 +1,539 @@
+computacao-realizador-a01-p01
+
+Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai.
+
+Guarde o aviso e comprove que ele abre sem conexão.
+
+Qual opção traz o conteúdo junto?
+
+Um nome na pasta não garante que o arquivo abre.
+
+O site exige conexão e não guarda cópia automática. O PDF inclui todo o aviso. A pasta do aparelho continua disponível sem rede.
+
+O endereço ainda precisa do site.
+
+Simule a queda da rede e tente ler o conteúdo.
+
+A cópia abriu no aparelho sem internet. Confira a data antes de reutilizá-la.
+
+computacao-realizador-a01-p02
+
+A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores.
+
+Recupere o sábado em uma versão editável e preserve as anteriores.
+
+Confira qual fonte tem os dois dias.
+
+Escolha um destino que ainda não existe.
+
+Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.
+
+A fonte precisa permitir edição e conter o sábado.
+
+Mantenha a v1 disponível para conferência.
+
+A v3 contém os dois dias. As duas versões anteriores continuam disponíveis.
+
+computacao-realizador-a02-p01
+
+Um aviso pede para organizar melhor a fila. Para transformar essa intenção em uma regra, precisamos de fatos observáveis. Há duas vagas e três pedidos em ordem de chegada. O atendimento precisa distinguir quem conseguiu uma vaga e quem está na espera.
+
+Atenda por ordem de chegada e mantenha o excedente em espera.
+
+Quem pediu primeiro?
+
+Depois de preencher as vagas, ainda há um pedido a registrar.
+
+Pedidos A, B e C, nessa ordem. Há duas vagas. Cada pedido é de uma pessoa. Ninguém deve desaparecer da lista.
+
+Reveja qual senha entra antes.
+
+O terceiro pedido precisa continuar visível.
+
+A e B têm vaga. C está em espera e pode ser chamado se houver desistência.
+
+computacao-realizador-a02-p02
+
+Antes de confirmar uma inscrição, confira qual turno foi escolhido e se ainda existe vaga nele. Registre a reserva antes de mostrar a confirmação. Aqui os pedidos chegam um de cada vez e o turno escolhido ainda tem vaga.
+
+Monte o atendimento até emitir uma confirmação válida.
+
+Comece pela informação que identifica o turno.
+
+O saldo precisa ser conferido antes de registrar.
+
+Um pedido por vez. Resta uma vaga. O registro da reserva diminui o saldo. O comprovante vem após o registro.
+
+Ainda não sabemos qual turno consultar.
+
+Primeiro confira, depois reserve e só então comunique.
+
+A reserva foi registrada antes da confirmação. A próxima consulta já encontra zero vagas.
+
+computacao-realizador-a03-p01
+
+A quantidade de vagas livres muda ao longo do dia. O número de lugares de cada sala é diferente, mas a conta é a mesma. Da capacidade de cada turno, retire as reservas que continuam ativas. Reaproveite a regra mudando apenas os valores de entrada.
+
+Calcule as vagas livres e indique o turno que ainda pode receber uma pessoa.
+
+Lugar ocupado diminui o saldo.
+
+Use a mesma conta de manhã e à tarde.
+
+Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas.
+
+Somar as reservas faria a sala parecer maior.
+
+Um saldo de zero já significa lotação.
+
+Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos.
+
+computacao-realizador-a03-p02
+
+O sistema aceitava novas reservas mesmo quando o saldo era zero. Reproduza a falha com dois pedidos e só uma vaga. Corrija a condição e decida quando atualizar o saldo. Observe o que acontece com a segunda pessoa.
+
+Aceite o primeiro pedido e envie o segundo à espera.
+
+Qual comparação impede aceitar com zero vagas?
+
+O segundo pedido precisa enxergar o saldo atualizado.
+
+Começo • 1 vaga. Pedidos A e B em sequência. A cada aceite, retire uma vaga. Um pedido em espera não diminui o saldo.
+
+Com zero vagas o primeiro sinal ainda permite entrada.
+
+Adiar a atualização faz as duas pessoas enxergarem a mesma vaga.
+
+A recebeu a vaga e o saldo passou a zero. B foi para a espera.
+
+computacao-realizador-a04-p01
+
+Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva, mesmo que o envio se repita. Para contar participantes, use só inscrições ativas e conte cada número uma vez. A tabela usa apenas códigos fictícios.
+
+Conte os pedidos ativos sem duplicação.
+
+Primeiro retire os cancelados.
+
+O código 31 entrou duas vezes na tabela.
+
+Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido.
+
+Uma reserva cancelada não ocupa lugar.
+
+Um segundo envio não cria uma nova pessoa. Conte os códigos diferentes.
+
+31 e 33 são as duas reservas ativas. A linha duplicada não aumenta a ocupação.
+
+computacao-realizador-a04-p02
+
+A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode mudar quando você ordena a tabela. A senha continua identificando o mesmo pedido. Selecione o registro e o campo necessários, preservando os demais.
+
+Mude somente a senha 33 para a tarde e conserve a situação ativa.
+
+A senha não é o número da linha.
+
+Mude só o campo do horário.
+
+Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.
+
+Confira a primeira coluna antes de editar.
+
+O pedido continua ativo. Altere o turno.
+
+O horário da senha 33 mudou. As outras duas fichas foram preservadas.
+
+computacao-realizador-a05-p01
+
+Duas rotinas entregam o mesmo resultado nesta simulação. Uma compara cada linha com todas as linhas, inclusive ela mesma. A outra percorre a lista duas vezes. Vamos observar quatro e depois oito registros. Conte operações, sem transformar essa medida em segundos.
+
+Escolha a rotina com menos operações para oito linhas e estime a contagem.
+
+Some uma visita por linha em cada passagem.
+
+Duas passagens por oito linhas usam oito mais oito operações.
+
+Cada comparação ou visita custa 1 operação neste modelo. Compare todas com todas ou faça duas passagens. As duas rotinas já foram verificadas.
+
+Comparar cada linha com todas cria uma grade de oito por oito.
+
+Confira a quantidade de vezes que a lista é percorrida.
+
+Com oito linhas são 16 visitas em duas passagens e 64 comparações na grade.
+
+computacao-realizador-a05-p02
+
+A associação usa uma conexão instável. Uma ferramenta abre mais rápido e perde o preenchimento quando a rede cai. Outra demora um pouco mais e recupera o rascunho. Faça o mesmo teste nas duas e avalie o que importa para terminar o atendimento.
+
+Escolha a opção que recupera o trabalho e um teste que comprove isso.
+
+O tempo de abertura é apenas uma parte da tarefa.
+
+Provoque a mesma interrupção e conte os campos recuperados.
+
+X abre em 1 s e não guarda rascunhos. Y abre em 2 s e salva após cada campo. A rede cai depois do segundo de três campos.
+
+Qual versão guarda um rascunho?
+
+Sem interromper, a recuperação fica sem teste.
+
+Y recuperou dois campos. A equipe só precisou concluir o último.
+
+computacao-realizador-a06-p01
+
+Ao abrir a agenda online, o navegador no aparelho envia um pedido. O roteador liga a rede local ao acesso do provedor. Na outra ponta, o servidor consulta a agenda e responde. Este desenho simplifica o trajeto para ajudar a localizar uma interrupção.
+
+Monte o caminho do pedido até a agenda remota.
+
+A consulta sai do aparelho.
+
+O roteador liga a rede local ao provedor.
+
+O aparelho usa a rede da associação. O roteador se conecta ao provedor. O servidor da agenda está fora da associação.
+
+Quem faz o pedido é a pessoa usando o navegador.
+
+Confira o que liga a rede local à internet.
+
+O pedido saiu do aparelho, passou pelo roteador e pelo provedor e chegou ao servidor.
+
+computacao-realizador-a06-p02
+
+Os dois balcões usam o mesmo serviço de reservas. Se ele cair, abrir outro balcão não resolve. Uma alternativa local permite anotar solicitações pendentes, sem garantir uma vaga que pode ter sido ocupada. A confirmação só vem depois de conferir o saldo atualizado.
+
+Preserve o pedido durante a queda sem confirmar uma vaga incerta.
+
+Um segundo aparelho pode depender do mesmo serviço.
+
+Separe receber uma solicitação de garantir a vaga.
+
+O serviço central caiu. Uma lista local protegida aceita pendências. O último saldo baixado pode estar desatualizado.
+
+O outro terminal também depende do serviço indisponível.
+
+A cópia antiga pode indicar uma vaga já ocupada.
+
+O pedido ficou pendente. Ao voltar a rede, a equipe consulta o saldo antes de confirmar.
+
+computacao-realizador-a07-p01
+
+A oficina distribui uma senha numérica impressa. Para conferir presença, a recepção precisa da senha e do turno. Pedir documento completo e informações de saúde sem finalidade explicada amplia a exposição. Também importa decidir quem verá a lista.
+
+Confirme presença sem coletar dados além do necessário.
+
+Que dados a pessoa já tem na mão?
+
+Restrinja a consulta a quem confere a entrada.
+
+A senha já identifica o pedido. A equipe da recepção precisa conferir o turno. Não há finalidade definida para outros campos.
+
+A senha e o turno resolvem a tarefa.
+
+Mesmo uma ficha curta precisa de acesso controlado.
+
+A recepção usa apenas a senha e o turno. A consulta fica restrita à equipe.
+
+computacao-realizador-a07-p02
+
+Uma mensagem afirma ser do suporte e pede um código de verificação. Esses códigos protegem o acesso à conta. Você pode encerrar o contato e procurar ajuda pelo aplicativo oficial que já utiliza. Este ensaio não solicita nenhum dado real.
+
+Proteja a conta e confira o pedido por um caminho independente.
+
+O código é de uso pessoal.
+
+Escolha um canal conhecido antes da mensagem.
+
+O contato não foi solicitado. A mensagem pede um código temporário e oferece um link. O aplicativo oficial tem uma área de ajuda.
+
+O código não deve ser compartilhado.
+
+Procure ajuda dentro do aplicativo que já conhece.
+
+O código continua privado. A equipe pode avaliar o relato pelo canal oficial.
+
+computacao-realizador-a08-p01
+
+Cada intervalo começa com as chegadas. As saídas só acontecem ao final. Uma sala pode terminar vazia e ainda assim ter ultrapassado a capacidade no meio do atendimento. Reconstrua a ocupação na ordem em que os fatos ocorrem.
+
+Encontre o pico real e o saldo depois do segundo intervalo.
+
+Após o primeiro intervalo, duas pessoas permanecem.
+
+Some as próximas cinco antes de retirar três.
+
+Começo • sala vazia. Primeiro entram 4 e depois saem 2. No intervalo seguinte entram mais 5 e saem 3. Sem limite de entrada neste teste.
+
+Medir apenas no fim esconde o momento mais cheio.
+
+Conte quem ficou, quem chegou e por último quem saiu.
+
+O pico foi de sete pessoas. Restaram quatro ao final.
+
+computacao-realizador-a08-p02
+
+Duas agendas recebem oito pessoas por hora. Se quatro chegarem em cada meia hora, a equipe atende todas sem espera. Se seis chegarem juntas, duas precisam aguardar. O total do dia não informa sozinho a maior fila.
+
+Reproduza o dia de evento e estime a maior fila após o atendimento de cada intervalo.
+
+Use as chegadas registradas no evento.
+
+No primeiro intervalo compare seis chegadas com quatro atendimentos.
+
+Atendimento • até 4 por meia hora. Rotina • 4 e 4 chegadas. Evento • 6 e 2. Quem espera mantém prioridade.
+
+A rotina divide a procura igualmente e esconde o pico.
+
+A fila surge antes do segundo intervalo. Reveja a hipótese de distribuição.
+
+Duas pessoas aguardaram. No fim do segundo intervalo a fila zerou, embora tenha existido um pico.
+
+computacao-realizador-a09-p01
+
+Um anúncio oferece uma formação com certificado reconhecido. Há muitos comentários positivos, mas o material não identifica o registro. Uma busca útil procura a instituição, o curso e o órgão mencionado. Até confirmar a informação, não apresente a promessa como fato.
+
+Investigue a certificação e redija uma conclusão proporcional à evidência.
+
+Uma opinião favorável confirma o reconhecimento oficial?
+
+Sem confirmação, evite tanto a garantia quanto a acusação.
+
+O anúncio não cita registro. A consulta simulada ao órgão não trouxe confirmação. A ausência de resultado não prova fraude.
+
+Procure uma fonte independente da oferta.
+
+A busca não confirmou a informação. Isso não basta para acusar a instituição.
+
+O reconhecimento segue em aberto. A equipe pode pedir o registro antes de divulgar.
+
+computacao-realizador-a09-p02
+
+Um assistente de inteligência artificial escreveu que há dez vagas. O documento da associação mostra oito lugares, dos quais dois já estão ocupados. Um texto convincente pode confundir lugares e vagas disponíveis. Compare o resumo com os dados e identifique a contribuição da ferramenta.
+
+Corrija o número disponível e deixe claro como o aviso foi preparado.
+
+Comece pelo documento da associação.
+
+Desconte as reservas e identifique quem revisou.
+
+Resumo de IA • 10 vagas. Registro de hoje • 8 lugares, 2 reservas ativas. Nenhuma outra fonte foi fornecida.
+
+O resumo não é a fonte do saldo.
+
+Confira oito menos dois e registre a assistência recebida.
+
+O aviso revisado informa seis vagas, identifica a fonte e reconhece o apoio da IA.
+
+computacao-realizador-a10-p01
+
+Uma etiqueta com o número três guarda um dado. Um gerador pode usar esse mesmo número para produzir três instruções de emissão. Ao executar as instruções, a fila recebe senhas diferentes. Esse uso de um programa para construir outro é uma forma de metaprogramação.
+
+Gere e execute a sequência de senhas 41, 42 e 43.
+
+O número de cópias por si só não emite uma senha.
+
+Cada emissão avança o contador uma vez.
+
+O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. Uma etiqueta não executa comandos.
+
+Escolha uma saída que contenha comandos executáveis.
+
+Conte as três senhas solicitadas.
+
+O gerador produziu três comandos. A execução emitiu 41, 42 e 43 sem repetir.
+
+computacao-realizador-a10-p02
+
+O verificador interrompe o programa depois de três passos. A rotina precisa de quatro. Se liberarmos mais um passo, o que acontece? Neste exemplo podemos conferir. Não existe um método geral capaz de decidir sempre se qualquer programa vai terminar para qualquer entrada.
+
+Conclua o lote e interprete o limite da primeira tentativa.
+
+Quantos pedidos faltavam quando o teste parou?
+
+Uma execução específica não explica todos os programas.
+
+A tarefa executa um pedido por passo. Restam quatro pedidos. A primeira tentativa parou ao atingir o limite de três passos.
+
+O teste precisa permitir o quarto passo.
+
+O corte foi do verificador. Limite sua conclusão ao lote observado.
+
+Com quatro passos, o lote terminou. Interromper cedo não prova repetição infinita.
+
+computacao-realizador-a11-p01
+
+Um carrinho precisa levar ferramentas até a bancada. Ele começa na parte de baixo do mapa e pode seguir para cima ou para a direita. A casa à direita da saída está ocupada. Experimente uma rota e confira onde fazer a curva.
+
+Chegue à bancada em três movimentos sem atravessar o bloqueio.
+
+Procure uma casa livre ao lado da saída.
+
+Depois de subir, percorra a fileira até a bancada.
+
+Grade com 2 linhas e 3 colunas. Saída embaixo à esquerda e bancada em cima à direita. A casa inferior do meio está bloqueada.
+
+A casa à direita da saída está bloqueada.
+
+A linha de cima tem um caminho livre até a bancada.
+
+O carrinho contornou a caixa e chegou à bancada sem atravessar o bloqueio.
+
+computacao-realizador-a11-p02
+
+No segundo percurso, o corredor tem duas casas livres e uma caixa. Antes de cada movimento, o carrinho consulta o sensor. Se houver obstáculo, pode parar e esperar ou parar e avisar. As duas alternativas evitam a colisão.
+
+Avance nas duas casas livres e evite a colisão na terceira.
+
+Comece verificando a ação para uma casa livre.
+
+Há duas opções que impedem o avanço diante da caixa.
+
+Pista reta • livre, livre, obstáculo. O veículo começa na posição zero. O aviso é apenas uma simulação.
+
+A pista começa livre. Use as duas casas disponíveis.
+
+Se a caixa aparecer, não avance. Decida se quer emitir o aviso.
+
+O carrinho parou na posição dois. O alerta é opcional e o sensor protegeu o percurso.
+
+computacao-realizador-a12-p01
+
+Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse trabalho para cinco, mas os casos duvidosos ainda exigem dez minutos de revisão. Compare tempos sem retirar da pessoa responsável a possibilidade de corrigir um erro.
+
+Termine em até 20 minutos, com revisão humana e possibilidade de correção.
+
+Some o tempo das duas etapas.
+
+O plano precisa incluir a revisão.
+
+Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações.
+
+Só o registro manual já consumiria o prazo inteiro.
+
+Conte cinco minutos de importação e dez de revisão.
+
+A nova rotina leva quinze minutos. A decisão sobre duplicações continua com a equipe.
+
+computacao-realizador-a12-p02
+
+Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontecer por comentários, sem uma reunião obrigatória. Restringir o acesso e manter versões ajuda a corrigir uma alteração indevida. O material também precisa funcionar com teclado.
+
+Permita revisar em outro horário, com teclado e sem edição pública.
+
+Quem precisa de permissão para editar?
+
+Garanta uma opção para outro horário e uma alternativa ao arrasto.
+
+Só a equipe pode alterar os arquivos. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.
+
+A edição aberta expõe o documento a alterações externas.
+
+Comentários registram a revisão. Os botões também precisam aceitar teclado.
+
+A agenda pode ser revisada em outro horário, com acesso restrito e alternativa ao mouse.
+
+computacao-realizador-a13-p01
+
+Durante uma reunião virtual, alguém publica uma mensagem discriminatória. Repassar a mensagem para outras pessoas pode ampliar a exposição. Uma resposta possível é oferecer apoio em particular e acionar a moderação pelo canal indicado, com o mínimo de informação necessária.
+
+Apoie a pessoa e encaminhe o caso sem ampliar a exposição.
+
+Pense em quem precisa ver a mensagem.
+
+Use o canal reservado e limite o registro.
+
+A reunião tem moderação e canal reservado. Nada será publicado. A pessoa atingida não precisa se explicar diante do grupo.
+
+O apoio não exige exposição pública.
+
+Encaminhe à moderação sem repassar a lista do grupo.
+
+O caso foi encaminhado na simulação sem expor novamente a pessoa atingida.
+
+computacao-realizador-a13-p02
+
+O grupo encerra o atendimento às dezoito horas. Uma pessoa está de plantão para urgências. Os lembretes comuns podem aguardar o início do próximo turno. Uma anotação curta do que falta fazer ajuda quem retoma a tarefa depois da pausa.
+
+Preserve o descanso da equipe e a continuidade do atendimento.
+
+Separe lembretes comuns de urgências.
+
+Depois da pausa, quem assume precisa saber o que falta.
+
+Às 20 h chegam dois avisos comuns e uma urgência. O próximo turno inicia às 8 h. Há uma pessoa de plantão.
+
+Os avisos comuns podem aguardar o novo turno.
+
+Envie a urgência só ao plantão e deixe o próximo passo registrado.
+
+O plantão recebe a urgência. A equipe retoma com o resumo e uma pendência registrada.
+
+computacao-realizador-a14-p01
+
+A associação tem um gráfico próprio, um ícone com licença aberta que exige crédito e uma fotografia de visitantes sem autorização. Antes de montar o aviso, confira se o material pode ser usado e se a identificação corresponde à obra escolhida.
+
+Escolha um recurso autorizado e indique a autoria correspondente.
+
+Quais dois materiais têm uma permissão conhecida?
+
+Confirme que a ficha descreve a obra escolhida.
+
+O gráfico é da associação. O ícone Banco, de Iara, tem licença CC BY 4.0. A foto não tem autorização de uso.
+
+A fotografia exige autorização antes da publicação.
+
+Uma obra da associação e uma obra externa precisam de créditos diferentes.
+
+O crédito corresponde ao material autorizado. Uma nova adaptação também precisa ser indicada.
+
+computacao-realizador-a14-p02
+
+O primeiro aviso dizia que a oficina começaria às nove horas. A ata mais recente confirma dez horas. A atualização deve chegar ao mesmo grupo, com fonte e data. Quem não ouve uma mensagem de voz também precisa receber o conteúdo completo.
+
+Corrija o aviso no canal de origem e permita consultar a informação sem som.
+
+Comece pela ata atualizada.
+
+Confira se o texto funciona sem áudio e se o destino é o correto.
+
+A ata de hoje confirma 10 h. A versão anterior, de 9 h, foi enviada ao grupo de inscritos. A autorização cobre apenas esse grupo.
+
+O primeiro horário foi substituído na ata.
+
+A informação precisa estar acessível sem som e chegar ao público original.
+
+O grupo recebe a correção das dez horas, com texto, fonte e data. Esta é uma prévia local.
+
+computacao-realizador-a15-p01
+
+A equipe pode abrir oito lugares, distribuídos entre manhã e tarde. Há cinco pedidos de manhã e três à tarde. Cada turno tem sua lista. Compare duas distribuições e veja se sobra lugar em um horário enquanto alguém aguarda no outro.
+
+Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.
+
+O total de vagas não indica se elas estão no horário necessário.
+
+Depois de reservar cinco lugares de manhã, quantos sobram?
+
+Há 8 vagas no dia. Cada pessoa só pode comparecer no turno pedido. A tarde recebe as vagas que restam depois de reservar as da manhã.
+
+Compare a procura de cada turno com as vagas nesse horário.
+
+Oito lugares bem distribuídos permitem atender aos oito pedidos.
+
+Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade.
+
+computacao-realizador-a15-p02
+
+Agora são dez vagas. A procura pode ser maior de manhã ou à tarde. Escolha uma distribuição para manter no máximo uma pessoa em espera em cada cenário. Depois experimente sua própria agenda, faça uma cópia e registre o que mudou. Não é preciso informar nomes.
+
+Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.
+
+Teste primeiro a maior procura de manhã e depois a maior procura da tarde.
+
+Com dez vagas, a manhã precisa de pelo menos cinco e a tarde de pelo menos quatro. Registre as duas filas.
+
+Cenário A • 6 pedidos de manhã e 3 à tarde. B • 4 de manhã e 5 à tarde. O turno não muda. A agenda deve mostrar a espera e preservar as duas simulações.
+
+Uma distribuição extrema deixa duas pessoas em espera em um dos dias.
+
+Deixe a espera explícita e mantenha os dois resultados para comparação.
+
+O plano limita a espera nos dois cenários. Compare agora o efeito de mudar uma vaga de turno.

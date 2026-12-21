@@ -1,0 +1,154 @@
+{
+  "version": 5,
+  "courseSlug": "computacao-realizador",
+  "lessonSlug": "computacao-realizador-aula-4",
+  "title": "Uma lista confiável",
+  "blocks": [
+    {
+      "key": "video-1",
+      "plannedVideo": "Título: Quantas reservas estão ativas?\n\nConsultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a04-p01"
+    },
+    {
+      "key": "video-2",
+      "plannedVideo": "Título: Mudar só uma inscrição\n\nConsultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a04-p02"
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Monte, teste e revise. Sua previsão é opcional e não vale nota.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Conte os pedidos ativos sem duplicação.",
+                "hints": [
+                  "Primeiro retire os cancelados.",
+                  "O código 31 entrou duas vezes na tabela."
+                ],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "lista",
+                  "historia": "Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva, mesmo que o envio se repita. Para contar participantes, use só inscrições ativas e conte cada número uma vez. A tabela usa apenas códigos fictícios.",
+                  "titulo": "Quantas reservas estão ativas?",
+                  "quadro": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido.",
+                  "grupos": [
+                    {
+                      "nome": "Filtro",
+                      "opcoes": ["Ativos", "Todos"]
+                    },
+                    {
+                      "nome": "Contar",
+                      "opcoes": ["Cada envio", "Códigos distintos"]
+                    },
+                    {
+                      "nome": "Total",
+                      "opcoes": ["2", "3", "4"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "lista",
+                  "planos": [[0, 1, 0]],
+                  "ajuste": "Uma reserva cancelada não ocupa lugar.",
+                  "tente": "Um segundo envio não cria uma nova pessoa. Conte os códigos diferentes.",
+                  "explanation": "31 e 33 são as duas reservas ativas. A linha duplicada não aumenta a ocupação."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Mude somente a senha 33 para a tarde e conserve a situação ativa.",
+                "hints": ["A senha não é o número da linha.", "Mude só o campo do horário."],
+                "config": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ficha",
+                  "historia": "A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode mudar quando você ordena a tabela. A senha continua identificando o mesmo pedido. Selecione o registro e o campo necessários, preservando os demais.",
+                  "titulo": "Mudar só uma inscrição",
+                  "quadro": "Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.",
+                  "grupos": [
+                    {
+                      "nome": "Localizar",
+                      "opcoes": ["Terceira linha", "Senha 33"]
+                    },
+                    {
+                      "nome": "Alterar",
+                      "opcoes": ["Situação para cancelada", "Turno para tarde"]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_rl_computacao",
+                  "cena": "ficha",
+                  "planos": [[1, 1]],
+                  "ajuste": "Confira a primeira coluna antes de editar.",
+                  "tente": "O pedido continua ativo. Altere o turno.",
+                  "explanation": "O horário da senha 33 mudou. As outras duas fichas foram preservadas."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "parte-1",
+      "title": "Quantas reservas estão ativas?",
+      "objective": "Consultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.",
+      "intent": "explanation",
+      "blockKeys": ["video-1"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-1"]
+      }
+    },
+    {
+      "key": "parte-2",
+      "title": "Mudar só uma inscrição",
+      "objective": "Consultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.",
+      "intent": "explanation",
+      "blockKeys": ["video-2"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-2"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Consultar registros, distinguir uma repetição de duas pessoas diferentes e atualizar apenas a ficha correta.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    }
+  ]
+}

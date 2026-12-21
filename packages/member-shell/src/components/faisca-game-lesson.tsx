@@ -34,6 +34,7 @@ function estadoDo(
       if (
         config.mechanic === 'aula_computacao' ||
         config.mechanic === 'aula_exp_computacao' ||
+        config.mechanic === 'aula_rl_computacao' ||
         config.mechanic === 'aula_vs_computacao' ||
         config.mechanic === 'aula_aq_computacao' ||
         config.mechanic === 'aula_iv_computacao' ||
@@ -106,6 +107,7 @@ export function FaiscaGameMomentos({
     const c = m.interaction.config
     return c.mechanic === 'aula_computacao' ||
       c.mechanic === 'aula_exp_computacao' ||
+      c.mechanic === 'aula_rl_computacao' ||
       c.mechanic === 'aula_vs_computacao' ||
       c.mechanic === 'aula_aq_computacao' ||
       c.mechanic === 'aula_iv_computacao' ||
@@ -168,7 +170,11 @@ export function FaiscaGameMomentos({
           key={momento.key}
           onToggle={(e) => abrirHistoria(e.currentTarget.open)}
         >
-          <summary>Ouvir ou ler a história</summary>
+          <summary>
+            {momento.interaction.config.mechanic === 'aula_rl_computacao'
+              ? 'Ouvir ou ler a orientação'
+              : 'Ouvir ou ler a história'}
+          </summary>
           {historiaAberta &&
             narrativas.map((item, i) => (
               <div key={item.key}>
@@ -251,6 +257,7 @@ export function FaiscaGameMomentos({
           if (
             momento.interaction.config.mechanic === 'aula_computacao' ||
             momento.interaction.config.mechanic === 'aula_exp_computacao' ||
+            momento.interaction.config.mechanic === 'aula_rl_computacao' ||
             momento.interaction.config.mechanic === 'aula_vs_computacao' ||
             momento.interaction.config.mechanic === 'aula_aq_computacao' ||
             momento.interaction.config.mechanic === 'aula_iv_computacao' ||
