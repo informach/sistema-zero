@@ -71,13 +71,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
-          "Troque a ordem das caixas com um colega. A mesma regra ainda funciona? Por quê?"
+          "A regra serve para toda a fila? Na terceira rodada, peça à criança que imagine outra ordem das caixas e preveja as saídas.",
+          "Imagine as caixas em outra ordem. A mesma regra ainda funciona? Por quê?"
         ],
         "professionalGuidance": [
           "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
-          "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
-          "Troque a ordem das caixas com um colega. A mesma regra ainda funciona? Por quê?"
+          "A regra serve para toda a fila? Na terceira rodada, peça à criança que imagine outra ordem das caixas e preveja as saídas.",
+          "Imagine as caixas em outra ordem. A mesma regra ainda funciona? Por quê?"
         ],
         "variants": [
           {
@@ -221,7 +221,7 @@
                         "sensor-00-1": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições.",
                         "sensor-11-0": "Aberta é o que o sensor detecta. Inverta esse sinal e combine as duas condições."
                       },
-                      "explanation": "A previsão bateu! Só a caixa A passou. Teste outra ordem com um colega."
+                      "explanation": "A previsão bateu! Só a caixa A passou. Imagine outra ordem e preveja a saída."
                     }
                   }
                 },
@@ -252,7 +252,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A regra serve para toda a fila? Na terceira rodada, peça a um colega que mude a ordem das caixas e preveja um erro. Depois troquem os papéis.",
+              "rationale": "A regra serve para toda a fila? Na terceira rodada, peça à criança que imagine outra ordem das caixas e preveja as saídas.",
               "objective": "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -779,7 +779,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Decodifica a versão recebida. No desafio em dupla, cria um desenho e testa a transmissão com outra pessoa.",
+            "statement": "Decodifica a versão recebida. No desafio opcional, cria um desenho e o reconstrói pelo código.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -801,12 +801,12 @@
         "professionalGuide": null,
         "homeGuidance": [
           "Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.",
-          "Se o colega trocar o significado de 0 e 1, o que aparece?"
+          "Se você trocar o significado de 0 e 1, o que aparece?"
         ],
         "professionalGuidance": [
           "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
           "Um arquivo guarda números conforme uma convenção. Compare o desenho enviado e a cópia recebida. A transmissão é uma simulação local.",
-          "Se o colega trocar o significado de 0 e 1, o que aparece?"
+          "Se você trocar o significado de 0 e 1, o que aparece?"
         ],
         "variants": [
           {
@@ -920,7 +920,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Do outro lado Você recebeu os sinais. Toque no papel para reconstruir o desenho. Convide um colega para conferir.",
+                    "prompt": "Do outro lado Você recebeu os sinais. Toque no papel para reconstruir o desenho. Confira com o código.",
                     "hints": [
                       "Pinte apenas os lugares com um. Compare o centro com a versão antiga."
                     ],

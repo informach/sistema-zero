@@ -44,7 +44,7 @@ const temas = [
   [
     'conversa',
     'pc-logica-decisoes',
-    'Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar em grupo como buscar ajuda sem ampliar a exposição.',
+    'Reconhecer o cyberbullying, apoiar a pessoa em particular e justificar no caso simulado como buscar ajuda sem ampliar a exposição.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {

@@ -635,7 +635,7 @@ const codigos = defineExplorador(
     label: 'Códigos sem repetir',
     guide: {
       skill: 'A regra de multiplicar escolhas',
-      home: 'Inventem senhas de duas letras com as iniciais da família. Quantas dá para fazer sem repetir letra?',
+      home: 'A criança pode inventar códigos de duas letras com as iniciais de três personagens. Quantas dá para fazer sem repetir letra?',
     },
     configIssue(config) {
       const cartao = cartaoIssue(config, ['numero'])

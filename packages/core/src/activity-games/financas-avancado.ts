@@ -154,7 +154,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     fala: 'Amanhã tem passeio. Vamos guardar um pouco?',
     rodadas: [
       'Guarde duas fichas no cofrinho.',
-      'Passe a vez. Depois, abra a caixa.',
+      'Toque no relógio. Depois, abra a caixa.',
       'Guarde as duas e abra a caixa depois.',
     ],
     ajudar: [

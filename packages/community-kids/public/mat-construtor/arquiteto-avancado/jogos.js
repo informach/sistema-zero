@@ -2336,7 +2336,7 @@ const criteria = {
       'Justifiquei uma distância em linha reta.',
     ],
     [
-      'Registrei onde outra pessoa chegou.',
+      'Registrei onde cheguei ao seguir as pistas.',
       'Expliquei uma pista ambígua ou como evitei a ambiguidade.',
     ],
   ],

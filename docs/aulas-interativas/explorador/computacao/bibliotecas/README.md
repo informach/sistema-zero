@@ -35,7 +35,7 @@ O **Parque das Descobertas** reúne seis missões para crianças de 7 e 8 anos. 
 | Missão | O que observar | BNCC |
 | --- | --- | --- |
 | Pare no sino | Testa a regra com o sino perto, longe e na partida. Nesse último caso, o robô precisa tocar uma vez sem andar. | EF03CO02 e EF03CO03 |
-| Dupla em ação | Separa movimento e toque, testa a direção e passa a vez para combinar o som. É possível fazer os dois papéis. | EF03CO03 e EF03CO02 |
+| Caminho e som | Separa movimento e toque, testa a direção e programa o som na chegada. | EF03CO03 e EF03CO02 |
 | A história do tucano | Guarda a cena escolhida em três formatos, edita o verbo e compara o resultado com o áudio original. | EF03CO05 |
 | Busca acompanhada | Busca por palavras e por assunto, depois compara duas pistas para localizar o ninho. Completar a prática em dois navegadores reais. | EF03CO07 |
 | Antes de compartilhar | Respeita a recusa do colega, escolhe quem recebe a foto e prevê o que um repasse ainda revelaria. | EF03CO09 |
@@ -54,7 +54,7 @@ A busca do jogo usa um acervo local. Para observar a EF03CO07, abra **Para o adu
 1. Importe [avancado.json](./avancado.json) pela chave `computacao-explorador-avancado`. Confira as seis atividades com a variante **Explorar o parque**. O [mapa](./mapa-avancado.json) documenta as rodadas e suas evidências.
 2. Revise e publique as atividades e a biblioteca. Vincule a biblioteca completa ao nível avançado da trilha de Computação do Explorador. Publique a trilha e confira o acesso com o perfil da faixa.
 3. No tucano, escolha uma fruta e guarde os três formatos. Retome em outra sessão e mude uma palavra. Confira o texto alterado, a imagem e o som original em **Para o adulto → A história do tucano**. Na tela, a frase original usa a narração do Zappy e a política de voz do Kids. Com a narração desativada, a frase aparece por escrito. Os três arquivos disponíveis para baixar são exemplos fixos e não capturam voz ou imagem da criança.
-4. No show, retome após a primeira rodada e confira a cor escolhida. Na dupla, confirme que testar só o caminho não concede uma estrela. Confira a repetição de um envio interrompido, as 18 estrelas ao reabrir o mapa e o retorno à trilha.
+4. No show, retome após a primeira rodada e confira a cor escolhida. No desafio do sino, confirme que testar só o caminho não concede uma estrela. Confira a repetição de um envio interrompido, as 18 estrelas ao reabrir o mapa e o retorno à trilha.
 
 ### Estação dos Comandos
 

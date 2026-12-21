@@ -19,7 +19,7 @@ const sourceNamespace = 'informach.computacao'
 const temas = [
   ['sino', 'pc-repeticao', 'Testar uma condição de parada perto, longe e já na partida.'],
   [
-    'dupla',
+    'caminho-som',
     'pc-repeticao',
     'Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.',
   ],

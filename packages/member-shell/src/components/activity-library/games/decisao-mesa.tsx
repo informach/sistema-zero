@@ -664,7 +664,7 @@ export function MesaDecisao({
             0,
             <>
               {face(s.deposit ? 'lia' : 'clock')}
-              <h2>{s.deposit ? 'Guardar 2' : 'Passar a vez'}</h2>
+              <h2>{s.deposit ? 'Guardar 2' : 'Avançar o tempo'}</h2>
               {s.deposit ? chips(s.deposit) : <small>Nada entrou</small>}
             </>,
             lit(a),

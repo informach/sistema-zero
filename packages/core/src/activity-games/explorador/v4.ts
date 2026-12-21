@@ -450,7 +450,7 @@ const provar = defineExplorador(
     label: 'Pistas que se provam',
     guide: {
       skill: 'Tentar com organização e negar o “todo”',
-      home: 'Brinquem de “verdade ou não”: “todo mundo aqui usa óculos”. Basta uma pessoa para derrubar?',
+      home: 'Desenhe três pessoas, uma sem óculos. Isso basta para refutar a frase “todas usam óculos”?',
     },
     configIssue(config) {
       const issue = cardIssue(config.stage, config.card)

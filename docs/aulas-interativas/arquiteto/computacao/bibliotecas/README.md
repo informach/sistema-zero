@@ -13,7 +13,7 @@
 | Um alerta inesperado | EF09CO04 | Reconstrói um incidente fictício, distingue programa malicioso de engano por mensagem e busca ajuda por canal independente. |
 | Debate do evento | EF69CO11 | Revê o horário das oficinas para permitir o embarque e responde à objeção com respeito. |
 
-O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por código introduz EF08CO03. A prática completa inclui a ordenação por inserção no Intermediário. Para observar a participação em debate, combine uma negociação em dupla após a simulação. Troquem os papéis e comparem as duas propostas no diário. Usem somente dados fictícios.
+O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por código introduz EF08CO03. A prática completa inclui a ordenação por inserção no Intermediário. Compare as duas propostas no diário. A participação em debate real pode ser observada em uma extensão opcional mediada. Use somente dados fictícios.
 
 ### Cadastro e verificação do Básico
 
@@ -40,7 +40,7 @@ O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por c
 
 O Intermediário trabalha 14 habilidades da matriz. Somadas às seis do Básico, são 20 das 33 previstas para a faixa. As outras 13 estão no planejamento do Avançado. A porta retoma EF07CO02 como apoio, sem somar essa habilidade novamente.
 
-Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no diário o que o estudante observou. Os testes livres não dão estrelas. Troquem os contratos em dupla e negociem as permissões de revisão. O mural é uma simulação. Para observar a circulação real, use uma rede pedagógica fechada com autorização, sem dados pessoais.
+Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no diário o que o estudante observou. Os testes livres não dão estrelas. Teste o contrato e reveja as permissões de revisão. O mural é uma simulação. Para observar a circulação real, use uma rede pedagógica fechada com autorização, sem dados pessoais.
 
 ### Cadastro e verificação do Intermediário
 

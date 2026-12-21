@@ -1295,12 +1295,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. Convide outra pessoa a usar a cabine seguindo apenas o guia.",
+          "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. A criança pode testar a cabine seguindo apenas o guia.",
           "Mostre seu manual a alguém. Qual passo você mudaria depois de ver a pessoa usar a cabine?"
         ],
         "professionalGuidance": [
           "Compor instruções ilustradas para usar a cabine e revisar o guia para incluir o salvamento.",
-          "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. Convide outra pessoa a usar a cabine seguindo apenas o guia.",
+          "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. A criança pode testar a cabine seguindo apenas o guia.",
           "Mostre seu manual a alguém. Qual passo você mudaria depois de ver a pessoa usar a cabine?"
         ],
         "variants": [
@@ -1436,7 +1436,7 @@
                         "line4-disk": "Acrescente a frase sobre guardar a foto. Depois abra Imagem e escolha o disco.",
                         "line3-camera": "Acrescente a frase sobre guardar a foto. Depois abra Imagem e escolha o disco."
                       },
-                      "explanation": "Guia pronto! Toque no título para criar sua capa. Baixe o guia e veja se alguém consegue usá-lo."
+                      "explanation": "Guia pronto! Toque no título para criar sua capa. Releia o guia e teste os passos."
                     }
                   }
                 },
@@ -1467,7 +1467,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. Convide outra pessoa a usar a cabine seguindo apenas o guia.",
+              "rationale": "A criança ordena frases, associa figuras, revisa o guia e pode escrever o próprio título e criar a capa. O lápis no título abre a edição. A criança pode testar a cabine seguindo apenas o guia.",
               "objective": "Compor instruções ilustradas para usar a cabine e revisar o guia para incluir o salvamento.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e reconhecer os números de 1 a 4."

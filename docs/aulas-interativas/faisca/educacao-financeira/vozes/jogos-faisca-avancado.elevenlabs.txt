@@ -496,7 +496,7 @@
 
 [cheerful, celebrating voice] Você guardou duas para depois e deixou duas para hoje.
 
-[warm, playful voice] Passe a vez. Depois, abra a caixa.
+[warm, playful voice] Toque no relógio. Depois, abra a caixa.
 
 [warm, playful voice] Tem quatro na caixa. Nada entra e nada sai.
 
