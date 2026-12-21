@@ -1,4 +1,4 @@
-name: Conferência editorial exclusiva de staging
+name: Staging • Galerias e avatar da Faísca • aplicativos
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
@@ -10,115 +10,109 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'be5cc6096086b16828a7a83612337fdfed877d58'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ede416b31313e13f31a06b3bcef5c5795567b5ec'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 150
+    env:
+      SOURCE: 4daaf1698f85bff12fa4a3ead708033008d0abce
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      # App Escola (A1 do Sistema Zero Escola, só no staging): vazia, o serviço fica fora da onda.
+      ESCOLA_SERVICE_ID: ${{ vars.RAILWAY_ESCOLA_SERVICE_ID }}
+      AI_SERVICE_ID: ${{ vars.RAILWAY_AI_SERVICE_ID }}
+      # Serviço Multiplayer (lote 6.1, só no staging): vazia, o serviço fica fora da onda.
+      MULTIPLAYER_SERVICE_ID: ${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: e78530d4f36082aae554dc9ea8ee046722d8dc44
+          ref: staging
+          fetch-depth: 30
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-railway
+            .github/workflows
             .railway
-            scripts/ci
-            scripts/release
+            scripts
             docs/aulas-interativas
-      - uses: ./.github/actions/setup-railway
-      - name: completo
+            packages
+            patches
+      - name: Conferir origem e escopo, sem alterações de infraestrutura
+        run: |
+          test "$(git branch --show-current)" = staging
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git merge-base --is-ancestor e78530d4f36082aae554dc9ea8ee046722d8dc44 HEAD
+          git diff --exit-code e78530d4f36082aae554dc9ea8ee046722d8dc44 HEAD -- packages/auth packages/members packages/core .railway .github scripts
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Verificar o PR e as experiências
+        run: |
+          bun test ./docs/aulas-interativas/computacao/avaliacoes/avaliacoes.test.ts
+          (cd packages/member-shell && bun test ./tests/computacao-simulado.test.ts ./tests/aulas-financeiras.test.ts)
+          (cd packages/community-kids && bun test ./tests/computacao-*.test.ts ./tests/zappy-ouvir-plataforma.test.tsx ./tests/main-container.test.tsx ./tests/faisca-home.test.tsx)
+          (cd packages/familia && bun test ./tests/package-lock-parent-course.test.tsx)
+      - name: Provar CORS do R2 público
+        working-directory: packages/admin
         env:
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: bun run r2:cors:public:check
+      - uses: ./.github/actions/setup-railway
+      - name: Verificar staging e validar a origem do Members e atualizar somente Kids
+        env:
+          GH_TOKEN: ${{ github.token }}
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
           RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
         run: |
-          node --input-type=module <<'NODE'
-          import {execFileSync} from 'node:child_process'
-          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
-          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
-          function remote(cmd,input){
-           const ssh=prepareSsh(process.env)
-           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
-           try{
-            let output=''
-            try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
-            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
-            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
-            return JSON.parse(result.slice(12))
-           }finally{ssh.dispose()}
-          }
-          async function inspect() {
-           const e=process.env
-           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
-           const sql=new Bun.SQL(e.DATABASE_URL)
-           try{
-            return await sql.begin('read only',async tx=>{
-              const refs=await tx`select l.slug,l.state,m.source_key as key,m.content_version as v,r.title,d.content_sha256=m.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as same
-                from members.activity_libraries l join members.activities a on a.library_id=l.id
-                join members.activity_revisions r on r.id=a.current_revision_id
-                left join members.activity_revision_withdrawals w on w.revision_id=r.id
-                left join members.activity_manifest_activities m on m.activity_id=a.id
-                left join members.activity_drafts d on d.activity_id=a.id
-                where w.revision_id is null and l.slug ~ '^(matematica-|avaliacao-|educacao-financeira-|computacao-|missao-saber-laboratorios-)' order by l.slug,m.source_key`
-              const sessions=await tx`select c.slug,c.status,count(l.id)::int as total,count(l.id) filter(where l.is_published)::int as published,
-                 count(l.id) filter(where l.is_published and b.videos>0)::int as ready,
-                 sum(b.videos)::int as videos,
-                 sum(b.soon)::int as soon,
-                 sum(b.games)::int as practices,
-                 sum(b.quizzes)::int as quizzes,
-                 count(l.id) filter(where d.document::text like '%"interactive"%')::int as with_interactive,
-                 sum(jsonb_array_length(d.document->'plannedVideos'))::int as planned,
-                 count(l.id) filter(where exists (select 1 from jsonb_array_elements(d.document->'plannedVideos') v where v->>'videoId' is not null))::int as with_media
-                 from members.courses c left join members.lessons l on l.course_id=c.id and l.archived_at is null
-                 left join members.lesson_drafts d on d.lesson_id=l.id
-                 left join lateral (select count(*) filter(where kind='video' and content->>'src' like 'https://player.vimeo.com/video/%') as videos,count(*) filter(where kind='coming_soon') as soon,count(*) filter(where kind='interactive') as games,count(*) filter(where kind='quiz') as quizzes from members.lesson_blocks where archived_at is null and lesson_id=l.id) b on true
-                 where c.slug in ('computacao-faisca','pensar-tambem-se-treina','tecnologia-para-aprender-a-vida-toda') or c.slug ~ '^(computacao-|matematica-olimpica-|educacao-financeira-|apoiar-a-preparacao-matematica$|ensinar-matematica-olimpica$)' group by c.id order by c.slug`
-              const linked=await tx`select distinct coalesce(l.slug,la.slug) as slug
-                 from members.editorial_track_items i join members.editorial_tracks t on t.id=i.track_id
-                 left join members.activity_libraries l on l.id=i.library_id left join members.activities a on a.id=i.activity_id
-                 left join members.activity_libraries la on la.id=a.library_id
-                 where t.status='published' and t.archived_at is null and t.area_slug in ('matematica','educacao-financeira','computacao')`
-              const tracks=await tx`select t.name,t.status,array_agg(coalesce(c.slug,l.slug,i.kind) order by i.position) as items
-              from members.editorial_tracks t join members.editorial_track_items i on i.track_id=t.id
-              left join members.courses c on c.id=i.course_id left join members.activity_libraries l on l.id=i.library_id
-              where t.archived_at is null and t.area_slug='computacao' group by t.id order by t.name`
-              return {refs,sessions,linked,tracks}
-            })
-           }finally{await sql.close()}
-          }
+          set -euo pipefail
+          conferir_staging() {
+            test "$(git branch --show-current)" = staging
+            test "$(gh api repos/informach/sistema-zero/branches/staging --jq .commit.sha)" = "$SOURCE"
+            node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs'
-          import {gunzipSync} from 'node:zlib'
-          const cmd='('+inspect.toString()+')().then(data=>console.log("SZ_CATALOGO="+JSON.stringify(Buffer.from(Bun.gzipSync(JSON.stringify(data))).toString("base64")))).catch(e=>{console.log("SZ_FALHA="+(/^[A-Z0-9_]+$/.test(e.code)?e.code:"alvo ou leitura"));process.exitCode=1})'
-          const data=JSON.parse(gunzipSync(Buffer.from(remote(cmd),'base64')))
-          const read=f=>JSON.parse(readFileSync(f,'utf8'))
-          for(const row of data.sessions)console.log('CATALOGO aulas '+JSON.stringify(row))
-          const dir='docs/aulas-interativas/'
-          const comp=['basico','intermediario','avancado'].map(n=>({slug:'computacao-faisca-'+n,files:[dir+'faisca/computacao/bibliotecas/'+n+'.json']}))
-          comp.push({slug:'computacao-explorador-basico',files:[dir+'explorador/computacao/bibliotecas/basico.json']})
-          comp.push(...['faisca','explorador','construtor','inventor','arquiteto','visionario','realizador'].map(b=>{const slug='computacao-'+b+(b==='faisca'?'-desafio-final':'-simulado-final');return {slug,files:[dir+b+'/computacao/avaliacoes/'+slug+'.json']}}))
-          comp.push({slug:'computacao-explorador-intermediario',files:[dir+'explorador/computacao/bibliotecas/intermediario.json']})
-          comp.push({slug:'computacao-explorador-avancado',files:[dir+'explorador/computacao/bibliotecas/avancado.json']})
-          comp.push({slug:'computacao-construtor-basico',files:[dir+'construtor/computacao/bibliotecas/basico.json']})
-          for(const row of data.tracks)console.log('CATALOGO trilha '+JSON.stringify(row))
-          for(const band of ['construtor','inventor'])for(const level of ['basico','intermediario','avancado']){
-           const slug='computacao-'+band+'-'+level
-           if(!comp.some(c=>c.slug===slug))comp.push({slug,files:[dir+band+'/computacao/bibliotecas/'+level+'.json']})
-          }
-          for(const level of ['basico', 'intermediario', 'avancado'])comp.push({slug:'computacao-arquiteto-'+level,files:[dir+'arquiteto/computacao/bibliotecas/'+level+'.json']})
-          comp.push({slug:'computacao-visionario-basico',files:[dir+'visionario/computacao/bibliotecas/basico.json']})
-          comp.push({slug:'computacao-visionario-intermediario',files:[dir+'visionario/computacao/bibliotecas/intermediario.json']})
-          comp.push({slug:'computacao-visionario-avancado',files:[dir+'visionario/computacao/bibliotecas/avancado.json']})
-          for(const level of ['basico','intermediario','avancado'])comp.push({slug:'computacao-realizador-'+level,files:[dir+'realizador/computacao/bibliotecas/'+level+'.json']})
-          const libs=[...[{"slug": "missao-saber-laboratorios-arquiteto", "files": ["docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-01.json", "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-02.json", "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-arquiteto-03.json"]}, {"slug": "missao-saber-laboratorios-construtor", "files": ["docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-construtor-01.json"]}, {"slug": "missao-saber-laboratorios-explorador", "files": ["docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-explorador-01.json"]}, {"slug": "missao-saber-laboratorios-inventor", "files": ["docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-inventor-01.json", "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-inventor-02.json"]}, {"slug": "missao-saber-laboratorios-visionario", "files": ["docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-01.json", "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-02.json", "docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/laboratorios/bibliotecas/missao-saber-laboratorios-visionario-03.json"]}],...read(dir+'matematica-olimpica/producao/catalogo-staging.json').libraries,...read(dir+'educacao-financeira/_producao/catalogo-nativo.json').libraries,...comp]
-          for(const {slug,files} of libs){
-           const actual=data.refs.filter(x=>x.slug===slug)
-           const map=new Map(actual.map(x=>[x.key,x]))
-           const want=files.flatMap(f=>read(f).activities)
-           const present=want.filter(x=>map.has(x.key))
-           const title=present.filter(x=>x.content.title===map.get(x.key).title)
-           const byVersion=title.filter(x=>x.contentVersion===map.get(x.key).v)
-           const info={slug,published:actual.every(x=>x.state==="published"),equal:present.filter(x=>map.get(x.key).synced&&map.get(x.key).same).length,want:want.length,live:actual.length,key:present.length,title:title.length,v:byVersion.length,synced:actual.filter(x=>x.synced).length,same:actual.filter(x=>x.same).length,track:data.linked.some(x=>x.slug===slug)}
-           console.log('CATALOGO chaves '+JSON.stringify(info))
-          }
+          import {requireStagingNativeDisabled,stagingNativeServiceIds} from './scripts/ci/staging-native-autodeploy-guard.mjs'
+          const services=stagingNativeServiceIds(readFileSync('.github/workflows/ci.yml','utf8'),process.env)
+          const {RAILWAY_PROJECT_ID:projectId,STAGING_ENV_ID:environmentId,RAILWAY_TOKEN:token}=process.env
+          const check=await requireStagingNativeDisabled({services,projectId,environmentId,token})
+          console.log('Autodeploy conferido',check.checked)
           NODE
+          }
+          conferir_staging
+          node scripts/ci/kids-journey-rollout.mjs verify "$SOURCE"
+          conferir_staging
+          declare -A SVC_ID=(
+            [community-kids]=fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f
+          )
+          gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
+
+          declare -A DEP=()
+          disparar() {
+            local s="$1"
+            BODY=$(jq -nc --arg sid "${SVC_ID[$s]}" --arg eid "$STAGING_ENV_ID" --arg sha "$SOURCE" \
+              '{query:"mutation($s:String!,$e:String!,$c:String){serviceInstanceDeployV2(serviceId:$s,environmentId:$e,commitSha:$c)}",variables:{s:$sid,e:$eid,c:$sha}}')
+            RESP=$(gql "$BODY")
+            ID=$(echo "$RESP" | jq -r '.data.serviceInstanceDeployV2 // empty')
+            if [ -z "$ID" ]; then echo "::error::deploy de $s falhou ao disparar: $(echo "$RESP" | jq -c '.errors // .')"; return 1; fi
+            DEP[$s]="$ID"
+            echo "  $s → deployment $ID"
+          }
+
+          # Uma consulta readonly por round para toda a onda, com backoff da API.
+          # Os IDs vêm somente dos ACKs; o monitor nunca dispara/repete deployments.
+          esperar() {
+            local entries='[]' s
+            for s in "$@"; do
+              entries=$(jq -c --arg service "$s" --arg id "${DEP[$s]}" --arg serviceId "${SVC_ID[$s]}" \
+                '. + [{service:$service,id:$id,serviceId:$serviceId}]' <<< "$entries")
+            done
+            RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$SOURCE"
+          }
+
+          disparar community-kids
+          esperar community-kids
