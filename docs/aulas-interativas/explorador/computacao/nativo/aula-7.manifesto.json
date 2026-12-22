@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O ateliê do clube\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p01"
+      "plannedVideo": "Título: O que dá para segurar\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma voz para a feira\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p02"
+      "plannedVideo": "Título: A peça que enxerga\n\nDistinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Escolha um aparelho com tela de toque.",
+              "rever": "O aparelho é o que dá para segurar. O programa dá um trabalho para ele.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -35,8 +35,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "pintar",
-                  "historia": "Quero pintar um cartaz. Tenho um tablet e uma caixa de som. Posso segurar os dois. Preciso de uma tela para desenhar com o dedo. Depois de pegar o aparelho, vou abrir um programa de pintura. Ele traz as cores para a tela.",
-                  "titulo": "O ateliê do clube",
+                  "historia": "Este é o computador do clube. Repare que dá para tocar nele: a tela, o teclado, o mouse. Tudo o que dá para segurar com as mãos é aparelho, ou peça do aparelho. Agora olha o que o Dedé faz: ele abre um programa de música, e o computador toca uma canção. Depois ele fecha e abre um jogo de corrida, e o mesmo computador vira um jogo. O aparelho continuou o mesmo. O que mudou foi o programa, que são as instruções que dão um trabalho para o aparelho. É como um violão: o violão é o mesmo, mas a música muda conforme o que a gente toca. Aponte uma coisa nesta mesa que dá para segurar. E agora pense: o que mudou quando a tela trocou a música pelo jogo? Guarde essa ideia, porque daqui a pouco é você quem vai montar o ateliê do clube.",
+                  "titulo": "O que dá para segurar",
                   "depois": "Agora abra o programa para pintar o cartaz."
                 },
                 "solution": {
@@ -52,7 +52,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O microfone recebe a voz.",
+              "rever": "Cada trabalho pede a peça certa e o programa certo, como a câmera e o programa de fotos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -61,8 +61,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "gravar",
-                  "historia": "Agora queremos gravar um convite falado. Um programa sozinho não capta minha voz. O microfone faz essa parte. Depois o programa de gravação guarda o som. Vamos montar esse estúdio de brincadeira, sem usar sua voz de verdade.",
-                  "titulo": "Uma voz para a feira",
+                  "historia": "Algumas peças do aparelho servem para receber coisas do mundo. Quando a Debinha tira uma foto da horta do clube, tem uma peça pequenininha que enxerga as plantas: a câmera. Só que a câmera, sozinha, não guarda nada. Quem guarda a foto é o programa de fotos, que coloca a imagem na galeria para ver depois. Então, para cada trabalho, o aparelho precisa da peça certa e do programa certo. Em casa e na escola é assim o tempo todo: tem peça que recebe as letras, peça que recebe o som, peça que recebe o toque do dedo. Aponte, no tablet da Debinha, a peça que enxerga. E qual é o trabalho do programa de fotos? Agora é a sua vez: monte o ateliê para pintar um cartaz e, depois, o estúdio para gravar um convite.",
+                  "titulo": "A peça que enxerga",
                   "depois": "Escolha o programa para gravar o convite."
                 },
                 "solution": {
@@ -83,7 +83,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O ateliê do clube",
+      "title": "O que dá para segurar",
       "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -97,7 +97,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma voz para a feira",
+      "title": "A peça que enxerga",
       "objective": "Distinguir uma peça que se pode tocar de um programa que dá uma função ao aparelho.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

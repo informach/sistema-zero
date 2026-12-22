@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma setinha vale um passo. A abelha pode chegar de dois jeitos.",
+              "rever": "Cada seta faz a abelha voar uma casinha, para onde a ponta aponta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -35,7 +35,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "abelha",
-                  "historia": "A abelha quer chegar à flor. Cada seta faz a abelha voar uma casa. Esta seta leva para o lado. Esta outra leva para cima. Vou colocar uma de cada vez e testar. E se eu começar pela outra seta? Veja se também dá certo.",
+                  "historia": "A abelha está com fome e quer chegar à flor, mas ela só voa quando recebe uma seta. Cada seta faz a abelha voar uma casinha, para o lado em que a ponta aponta. Olha esta seta: mostre com o braço para onde ela aponta. Isso, para o lado! E esta outra? Para cima! Agora repare onde está a abelha e onde está a flor. Com o dedo, faça no ar o caminho que você acha que ela pode voar. E se você começar pela outra seta, será que ela também chega? Lembre desse caminho, porque daqui a pouco é você quem vai escolher as setas.",
                   "titulo": "Para onde aponta a seta?"
                 },
                 "solution": {
@@ -51,7 +51,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A borboleta pode subir no começo, no meio ou no final.",
+              "rever": "Tem mais de um caminho até a flor, como as ruas que levam ao parque.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -63,7 +63,7 @@
                 "config": {
                   "mechanic": "aula_computacao",
                   "cena": "borboleta",
-                  "historia": "A borboleta está do outro lado do jardim. Olhe bem a ponta das setas. Agora há três lugares para os passos. A borboleta precisa subir, mas você escolhe quando. Acompanhe com o dedo antes de começar o voo.",
+                  "historia": "A borboleta também quer uma flor, só que a dela está bem mais longe, lá do outro lado do jardim. Sabe quando você vai ao parque e tem mais de uma rua que chega lá? Dá para passar pela praça ou pela padaria, e no fim você chega ao mesmo balanço. Com a borboleta é parecido, porque tem mais de um caminho até a flor. Olhe bem a ponta das setas, porque agora uma delas aponta para o outro lado. Com o dedo, faça no ar um caminho até a flor. Agora é a sua vez: leve a abelha e a borboleta até as flores e, se quiser, descubra mais de um caminho.",
                   "titulo": "A flor mais distante"
                 },
                 "solution": {

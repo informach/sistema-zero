@@ -8,9 +8,9 @@ EI03CO04 · EI03CO05
 
 computacao-faisca-a05-p01
 
-Ih, apareceu uma pedra! Meu plano manda a abelha para o lado e depois para cima. Vou testar. Ela parou na pedra. Posso mudar o plano. E se eu subir primeiro? Vou tirar as setas e experimentar outra ordem.
+[upbeat, welcoming voice] Sabe quando você monta uma torre de blocos e ela cai? Ninguém joga a torre inteira fora: a gente olha onde ela balançou e arruma ali. [engaging, energetic, conversational voice] Com um plano é igual. A abelha tem um plano pronto: uma seta para o lado e uma seta para cima. Vamos testar? [interested, animated voice] Ela tenta voar para o lado e... ih, parou! Tem uma pedra bem no caminho. [curious] Aponte onde o voo parou. [short pause] [thoughtful] O plano não está todo errado, ele só precisa de um ajuste. O que você mudaria? [short pause] [upbeat, encouraging voice] Fica com essa ideia, porque daqui a pouco é você quem vai consertar o plano.
 
-**Na tela.** Executar a tentativa até a pedra. Destacar a primeira seta, inverter o par e testar.
+**Na tela.** No "Sabe quando você monta uma torre", Debinha monta uma torre de blocos e ela cai. No "a gente olha onde ela balançou", o bloco torto recebe um contorno e Debinha arruma só ali. No "A abelha tem um plano pronto", o tabuleiro aparece com a abelha, a flor e a pedra, e as duas setas do plano ficam na fila embaixo dele. No "Ela tenta voar para o lado", a primeira seta acende e a abelha esbarra na pedra e fica na partida com um sinal de exclamação. No "O que você mudaria?", nada se move e as setas continuam na mesma ordem. Plano a plano em [aula-5.storyboard.md](../producao-flat2d/aula-5.storyboard.md).
 
 **Faça você.** Teste as setas. Mude o voo para desviar da pedra.
 
@@ -20,9 +20,9 @@ Ih, apareceu uma pedra! Meu plano manda a abelha para o lado e depois para cima.
 
 computacao-faisca-a05-p02
 
-A borboleta encontrou a pedra em outro lugar. Será que o plano da abelha serve? Vamos fazer só o primeiro movimento. Parou? Então guarde os passos que ajudam e troque os outros. Você pode testar de novo quantas vezes quiser.
+[curious] A borboleta também tem um plano, e o dela começa com uma seta para cima. [thoughtful] Só que aqui a pedra está em outro lugar, bem em cima da borboleta. [engaging, energetic, conversational voice] Antes de testar, vamos prever: se você acha que esse plano chega à flor, faça um joinha para cima, e se acha que não chega, faça um joinha para baixo. [short pause] [curious] E, se não chegar, onde você acha que o voo vai parar? Aponte. [short pause] [thoughtful] Quando a pedra muda de lugar, o plano também pode precisar mudar. [upbeat, encouraging voice] Agora é a sua vez: teste o plano da abelha e o da borboleta, veja onde cada voo para e mude o que precisar, quantas vezes quiser.
 
-**Na tela.** Mover a pedra para cima da partida. Exibir o plano inicial e pausar na colisão.
+**Na tela.** No "A borboleta também tem um plano", o tabuleiro aparece com a borboleta embaixo à direita, a flor em cima à esquerda e a fila com três setas, a primeira para cima. No "bem em cima da borboleta", a pedra aparece na casinha acima dela. No "vamos prever", Helena mostra o joinha para cima e o joinha para baixo, e o plano não é testado. No "onde você acha que o voo vai parar?", nada se move. No "Quando a pedra muda de lugar", o tabuleiro da abelha aparece pequeno ao lado, com a pedra no lugar dela. Plano a plano em [aula-5.storyboard.md](../producao-flat2d/aula-5.storyboard.md).
 
 **Faça você.** Teste o plano e ajude a borboleta a passar.
 

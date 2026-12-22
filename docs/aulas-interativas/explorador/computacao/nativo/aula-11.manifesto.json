@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O almoço do coelho\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
+      "plannedVideo": "Título: As palavras da busca\n\nEscolher termos de busca e comparar resultados e sugestões com uma fonte combinada.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a11-p01"
     },
     {
       "key": "video-2",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Combine o animal e a pergunta.",
+              "rever": "Junte o nome do bicho com o que você quer saber, e confira na fonte que o adulto escolheu.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "busca",
-                  "historia": "Com uma professora, vamos descobrir o que um coelho come. Ela escolheu um guia de animais para nossa brincadeira. Procurar só a palavra comida pode trazer receitas para pessoas. Junte o nome do bicho e o que queremos saber. Depois confira a fonte combinada.",
-                  "titulo": "O almoço do coelho",
+                  "historia": "O Dedé quer saber o que a tartaruga come, e foi pesquisar comigo no computador do clube. Na pesquisa, um adulto fica junto e combina com você onde procurar. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? É que a busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Quando a gente junta o nome do bicho com o que quer saber, ela fica mais certeira. Que palavras você juntaria? Fale em voz alta. E, mesmo com as palavras certas, a gente confere a resposta numa fonte combinada, como o guia de animais que eu escolhi. Guarde essa ideia, porque daqui a pouco é você quem vai pesquisar o almoço do coelho.",
+                  "titulo": "As palavras da busca",
                   "depois": "Escolha a ficha do guia que responde à pergunta."
                 },
                 "solution": {
@@ -55,7 +55,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Compare o palpite com o livro escolhido.",
+              "rever": "Um palpite de máquina pode errar. Confira no livro combinado.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -67,7 +67,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "sugestao",
-                  "historia": "Agora a professora trouxe um livro de animais. Queremos saber o que cobre o corpo do coelho. Uma ferramenta de inteligência artificial sugeriu penas. Será que o palpite serve? Abra a parte certa do livro, compare e use a pista que encontrar.",
+                  "historia": "Agora a Debinha quis saber se o pinguim voa, e perguntou para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. Será? Faça joinha para cima se você acha que o palpite está certo, ou para baixo se acha que não. Esse tipo de programa junta palavras que costumam aparecer juntas, e às vezes erra, mesmo falando com muita certeza. Por isso a gente confere numa fonte combinada. A Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. Repare: o palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro. Agora é a sua vez: pesquise o que o coelho come e, depois, confira o palpite da máquina no livro.",
                   "titulo": "O palpite da máquina",
                   "depois": "Compare o livro e o palpite. Qual pista tem apoio no texto?"
                 },
@@ -89,7 +89,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O almoço do coelho",
+      "title": "As palavras da busca",
       "objective": "Escolher termos de busca e comparar resultados e sugestões com uma fonte combinada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

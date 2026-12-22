@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O que significa três?\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p01"
+      "plannedVideo": "Título: Cinco o quê?\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A visita do sabiá\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p02"
+      "plannedVideo": "Título: O bolo e a música\n\nEscolher uma forma de registrar uma observação e interpretar um número com sua legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "O número conta quanto. A etiqueta mostra o que foi contado.",
+              "rever": "O número conta quanto. A etiqueta diz o que foi contado, como cinco ovos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "folhas",
-                  "historia": "Na horta contamos três folhas. Quero guardar a quantidade sem desenhar as folhas. Se eu deixar só o número três, alguém pode achar que contei três dias. Vamos escolher um registro e colocar uma palavra que explique a contagem.",
-                  "titulo": "O que significa três?",
+                  "historia": "Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Cinco o quê? Cinco ovos? Cinco dias para a festa? Cinco amigos que vêm amanhã? Pense numa ideia sua. Pois é, um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. Aí o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o bilhete ia dizer? Guarde essa ideia, porque daqui a pouco é você quem vai registrar uma descoberta na horta do clube.",
+                  "titulo": "Cinco o quê?",
                   "depois": "Complete o registro. Três o quê?"
                 },
                 "solution": {
@@ -55,7 +55,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Escolha o registro que dá para ouvir.",
+              "rever": "A foto guarda o que se vê, a gravação guarda o que se ouve, e o número guarda quanto tem.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -67,8 +67,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "canto",
-                  "historia": "Um sabiá veio cantar. A foto mostra as penas. Uma gravação guarda a melodia para ouvir depois. Qual delas leva o canto aos colegas? Para encontrar o registro mais tarde, escolha também uma etiqueta que diga o que ele guarda.",
-                  "titulo": "A visita do sabiá",
+                  "historia": "Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda tudo o que os olhos veem: as cores, o formato do bolo, o chapéu do Dedé. Mas e o parabéns que todo mundo cantou? Pois é, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada jeito de registrar guarda uma coisa diferente: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E para lembrar quantas velas tinha o bolo, que registro você usaria? Repare também: dar um nome a cada registro ajuda a achar depois. Agora é a sua vez: registre as folhas da horta e, depois, guarde o canto do sabiá para ouvir de novo.",
+                  "titulo": "O bolo e a música",
                   "depois": "Dê um nome à gravação do pássaro."
                 },
                 "solution": {
@@ -89,7 +89,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O que significa três?",
+      "title": "Cinco o quê?",
       "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -103,7 +103,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A visita do sabiá",
+      "title": "O bolo e a música",
       "objective": "Escolher uma forma de registrar uma observação e interpretar um número com sua legenda.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

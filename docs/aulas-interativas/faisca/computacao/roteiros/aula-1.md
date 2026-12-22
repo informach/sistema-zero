@@ -8,9 +8,9 @@ EI03CO01
 
 computacao-faisca-a01-p01
 
-Debinha enfeitou o jardim. Uma flor, uma abelha. Outra flor, outra abelha. Percebeu o pedacinho que volta? Vou bater uma palma para a flor e levantar as mãos para a abelha. Palma, mãos ao alto. Vamos repetir? Agora faltam dois enfeites.
+[upbeat, welcoming voice] Oi! Eu sou a Helena. Olha que bonito: a Debinha enfeitou o jardim com um cordão. [curious] Tem uma flor, uma abelha, e depois outra flor e outra abelha. Percebeu o pedacinho que volta? [engaging, energetic, conversational voice] Então vamos fazer esse pedacinho com o corpo: na flor, a gente bate uma palma, e na abelha, levanta as mãos. Faz comigo! Flor, palma. Abelha, mãos ao alto. Flor, palma. Abelha, mãos ao alto. [curious] Mas o cordão ainda não acabou, porque no final ficaram dois lugares vazios. Que gesto você acha que vem agora? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai completar a fila.
 
-**Na tela.** Acompanhar com o dedo da esquerda para a direita. Envolver cada par com um arco. Deixar dois lugares vazios.
+**Na tela.** No "a Debinha enfeitou o jardim", o cordão aparece com seis lugares e Debinha ao lado. No "Tem uma flor, uma abelha", cada figura acende quando é nomeada. No "Percebeu o pedacinho que volta?", um arco envolve cada par. No "Faz comigo!", Helena faz palma na flor e mãos ao alto na abelha, figura por figura. No "dois lugares vazios", os dois lugares do fim pulsam e continuam vazios até o último quadro. Plano a plano em [aula-1.storyboard.md](../producao-flat2d/aula-1.storyboard.md).
 
 **Faça você.** Flor, abelha, flor, abelha. Continue a fila.
 
@@ -20,9 +20,9 @@ Debinha enfeitou o jardim. Uma flor, uma abelha. Outra flor, outra abelha. Perce
 
 computacao-faisca-a01-p02
 
-Já anoiteceu. Dedé fez um cordão com luas e estrelas. Vamos descobrir o que volta? Olhe duas figuras de cada vez. Aponte a primeira. E agora a segunda. Você pode usar os mesmos gestos de antes com as novas figuras.
+[curious] E quando escurece? O Dedé também fez um cordão, só que no céu da noite, com luas e estrelas. [engaging, energetic, conversational voice] Será que aqui também tem um pedacinho que volta? Para descobrir, a gente olha duas figuras de cada vez: primeiro uma lua e uma estrela, depois outra lua e outra estrela. [interested, animated voice] As figuras mudaram, mas dá para usar os mesmos gestos de antes: na lua, uma palma, e na estrela, mãos ao alto, brilhando lá em cima. Vamos lá! Lua, palma. Estrela, mãos ao alto. Lua, palma. Estrela, mãos ao alto. Agora continue você, só com os gestos. [short pause] [curious] Repare: as figuras são outras, mas o jeito de repetir é o mesmo. [upbeat, encouraging voice] Agora é a sua vez: complete a fila do jardim e o cordão do céu.
 
-**Na tela.** Trocar o jardim pelo céu. Apontar os dois pares, sem preencher a lacuna.
+**Na tela.** No "E quando escurece?", o jardim escurece numa fusão e o cordão do céu aparece com Dedé. No "duas figuras de cada vez", um arco envolve o primeiro par e depois o segundo. No "Vamos lá!", Helena faz palma na lua e mãos ao alto na estrela, figura por figura. No "Agora continue você", os dois lugares vazios pulsam e nada é preenchido. No "o jeito de repetir é o mesmo", a fila do jardim aparece pequena acima do céu, com os mesmos arcos. No "Agora é a sua vez", as duas filas ficam com seus lugares vazios, sem preencher nenhum. Plano a plano em [aula-1.storyboard.md](../producao-flat2d/aula-1.storyboard.md).
 
 **Faça você.** Lua, estrela, lua, estrela. Complete o céu.
 

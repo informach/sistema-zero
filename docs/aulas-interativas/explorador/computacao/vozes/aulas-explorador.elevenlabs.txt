@@ -1,463 +1,93 @@
-computacao-explorador-a01-p01
+[upbeat, welcoming voice] Oi! Eu sou a Helena, e este é o clube das invenções. Esta semana o clube vai montar uma feira na praça, e o Dedé ficou de desenhar o caminho para a Debinha, que nunca foi lá. [engaging, energetic, conversational voice] Só que a praça tem muita coisa: árvores, bancos, um chafariz, passarinhos e um canteiro de flores. Se ele desenhar tudo, o bilhete fica cheio e a Debinha se perde. Por isso um mapa guarda só o que ajuda a chegar. É como quando você explica onde mora: você fala da padaria da esquina, e não de cada poste do caminho. [curious] Olha a praça inteira e aponte uma coisa que pode ficar fora do bilhete. [short pause] [thoughtful] Agora pense: o que não pode faltar de jeito nenhum? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar o bilhete.
 
-O clube vai montar uma feira de invenções! Para chegar, Dedé precisa atravessar a ponte e encontrar a barraca. Será que dá para desenhar a praça toda num bilhete pequeno? Vou guardar só o que ajuda a chegar. Experimente apontar o que pode ficar de fora.
+[long pause]
 
-Guarde duas pistas para cruzar a ponte e chegar à barraca.
+[curious] Olha este outro mapa: é a planta do clube, vista de cima. Para a Debinha chegar à estante de livros, o bilhete tinha o corredor e a estante. [engaging, energetic, conversational voice] Só que agora ela quer levar um copo até a pia. E aí, o mesmo bilhete serve? [short pause] [thoughtful] Pois é, um mapa depende de para onde a gente vai. Quando o destino muda, uma pista pode sair e outra pode entrar, mesmo que o lugar seja o mesmo. Até uma coisa que antes era só enfeite pode virar o lugar de chegar. Aponte a pista que não ajuda mais. [short pause] [curious] E qual parte do clube precisa entrar no bilhete agora? [short pause] [upbeat, encouraging voice] Agora é a sua vez: monte o bilhete para chegar à barraca e, depois, o bilhete de quem vai regar a flor do outro lado da ponte.
 
-A flor enfeita a praça. Você precisa dela para atravessar?
+[long pause]
 
-Procure a ponte e o lugar da feira.
+[engaging, energetic, conversational voice] No clube, a gente brinca de robô: o Dedé é o robô, e ele faz exatamente o que mandam, nem mais nem menos. [playful] A Debinha pediu: anda um pouquinho. E olha só o que aconteceu: ele foi andando até bater na parede! [thoughtful] É que um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. [curious] Agora o Dedé quer chegar à cesta de bolas. Com o dedo no ar, mostre o caminho que você faria, uma casa de cada vez. [short pause] [interested, animated voice] Repare: o seu caminho começou para o lado ou para a frente? Será que dá para chegar começando pelo outro jeito? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai programar a entrega do clube.
 
-O bilhete precisa mostrar a travessia e a chegada.
+[long pause]
 
-A flor é bonita, mas não ajuda a chegar. Troque essa pista.
+[curious] Lembra do robô do clube? Hoje alguém deixou uma caixa de brinquedos bem no meio do chão. [engaging, energetic, conversational voice] A Debinha mostrou as mesmas setas de antes, e o Dedé começou a andar: uma casa, e na segunda, opa, parou na frente da caixa. [thoughtful] E agora, joga o plano inteiro fora? Não precisa. A gente segue o plano seta por seta, com o dedo, até achar a primeira que não deu certo. As setas que vieram antes dela funcionaram, então podem ficar. Aponte a seta em que o robô parou. [short pause] [curious] E pense: o que você mudaria, a seta ou a ordem, para ele passar longe da caixa? [short pause] [upbeat, encouraging voice] Agora é a sua vez: leve o robô até a bandeira e, depois, conserte a entrega quando aparecer uma pedra no caminho.
 
-Troque a flor pela pista que faltou.
+[long pause]
 
-Ponte e barraca! O mapa mostra o que importa para a visita.
+[upbeat, welcoming voice] Esta é a prensa do clube. O robô que você conheceu anda com setas, mas a prensa não anda: ela só sabe carimbar. Cada máquina entende os seus próprios comandos. [engaging, energetic, conversational voice] O carimbo da prensa tem dois desenhos juntos, um sol e uma nuvem, e por isso cada batida faz o par inteiro de uma vez. A Debinha fez uma faixa assim para a porta do clube. Passe o dedo pela faixa e conte comigo os pares, sol e nuvem, um de cada vez. [short pause] [pleased, lively voice] Quatro pares! Então a prensa bateu quatro vezes: uma batida para cada par. [curious] E se eu mostrar uma seta do robô para a prensa, o que você acha que acontece? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai copiar uma faixa da feira.
 
-computacao-explorador-a01-p02
+[long pause]
 
-A praça é a mesma. Mas a visita mudou! Debinha quer levar água à flor do outro lado da ponte. Antes a flor era enfeite. E agora? Use o mapa para contar a alguém onde passar e onde parar.
+[curious] Chegou um pedido novo para a prensa: o Dedé quer uma faixa menor, só com dois pares, e começando pela nuvem. [thoughtful] Se a gente só der menos batidas, com o mesmo carimbo de antes, a faixa vai começar com o quê? [short pause] [engaging, energetic, conversational voice] Pois é, com o sol, porque a ordem do par está desenhada no carimbo. As batidas mudam só o tamanho da faixa. É como o carimbo de estrelinha da professora: ela carimba uma vez ou dez vezes, e o desenho sai sempre igual. [curious] Então olhe o pedido do Dedé: para acertar a ordem e o tamanho, o que precisa mudar, o carimbo, as batidas, ou os dois? [short pause] [upbeat, encouraging voice] Agora é a sua vez: copie a faixa da feira e, depois, faça o pedido menor que chegou para a prensa.
 
-Atravesse a ponte para regar a flor. Quais pistas ficam?
+[long pause]
 
-A barraca ficou para outra visita.
+[engaging, energetic, conversational voice] No pátio do clube, a Debinha desenhou uma linha de giz no chão, e a brincadeira é parar bem em cima dela. [curious] O Dedé tentou uma regra: dar três passos. Do lugar dele, deu certo. Mas depois ele começou mais perto da linha, deu os mesmos três passos e passou do ponto! [thoughtful] É que contar passos só funciona quando a gente sabe a distância antes. Existe outra regra: antes de cada passo, perguntar: já cheguei na linha? Se ainda não, dou um passo. Se já cheguei, eu paro. [engaging, energetic, conversational voice] Vamos fazer juntos? Fique em pé e, antes de cada passinho, pergunte baixinho: já cheguei? [short pause] [interested, animated voice] Repare: essa regra para no lugar certo, de perto ou de longe. [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai fazer o trem do clube parar na bandeira.
 
-Guarde a passagem e o lugar da rega.
+[long pause]
 
-A flor virou o lugar da visita.
+[curious] Agora a Debinha apaga a linha e desenha outra num lugar novo. A regra de contar três passos precisa ser trocada toda vez que a linha muda. Já a regra que pergunta continua servindo, porque ela olha o chão antes de cada passo. [thoughtful] É como encher o copo até a marca: não importa o tamanho do copo, você olha antes de pôr mais um pouco. [engaging, energetic, conversational voice] Mas olha que engraçado: desta vez a linha ficou bem embaixo dos pés da Debinha! Antes do primeiro passo, ela faz a pergunta de sempre: já cheguei? [short pause] [curious] Mostre com os dedos quantos passos você acha que ela vai dar. [short pause] [upbeat, encouraging voice] Agora é a sua vez: faça o trem parar na bandeira e, depois, veja o que muda quando a bandeira troca de lugar.
 
-Hoje não vamos à barraca. Troque essa pista.
+[long pause]
 
-A barraca pode sair. Que pista ainda falta?
+[upbeat, welcoming voice] Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. [engaging, energetic, conversational voice] Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. [short pause] [pleased, lively voice] Isso, é verdade: dá para ver a bola lá dentro. [curious] Agora outra: o urso está na cesta. [short pause] [thoughtful] Olha bem: o urso está sentado na cadeira, então essa frase não combina com a cena. Repare: quem decide se a frase é verdadeira não sou eu, é a cena. [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai conferir as frases sobre o robô.
 
-A ponte ficou. A flor entrou no mapa porque o destino mudou.
+[long pause]
 
-computacao-explorador-a02-p01
+[curious] Agora presta atenção numa palavra pequenininha que muda tudo: não. Lembra da bola na cesta? A frase era: a bola está na cesta, e era verdade. [engaging, energetic, conversational voice] Se eu disser: a bola não está na cesta, a bola nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. [short pause] [pleased, lively voice] Isso, agora é falso, porque a bola continua lá dentro. [interested, animated voice] Só que o Dedé resolveu brincar: tirou a bola da cesta e colocou no chão. [curious] A frase é a mesmíssima: a bola não está na cesta. E agora, joinha para cima ou para baixo? [short pause] [thoughtful] Repare: quando a cena muda, a resposta também pode mudar. [upbeat, encouraging voice] Agora é a sua vez: confira as frases com o robô dentro da caixa e, depois, com o robô do lado de fora.
 
-O robô do clube só entende setas. Cada seta manda andar um quadrado. A ponta mostra para onde. Vou andar com os dedos e parar em cada casa. Use três setas para levar o pacote até a bandeira. Existe mais de um caminho!
+[long pause]
 
-Leve o robô até a bandeira com três setas.
+[upbeat, welcoming voice] Este é o teatro de bolso do clube, e a Debinha quer montar uma cena: um sapo pulando na lagoa. [thoughtful] Parece muita coisa para pensar de uma vez, né? Então a gente divide em partes. É como arrumar a mochila: primeiro o estojo, depois o caderno, e no fim está tudo lá. [engaging, energetic, conversational voice] A primeira parte é o lugar. Onde esse sapo vai ficar: na lagoa ou na neve? Aponte o fundo certo. [short pause] [interested, animated voice] A segunda parte é o movimento. Como o sapo se mexe? Mostre com a mão. [short pause] [pleased, lively voice] Isso, ele pula! Agora a Debinha junta as duas partes, o lugar e o movimento, e a cena ganha vida. [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar uma peça no teatro de bolso.
 
-Conte as casas à direita e a subida.
+[long pause]
 
-Use duas setas para a direita e uma para cima.
+[curious] A cena do sapo ficou pronta, mas o Dedé teve uma ideia: e se o sapo dormisse em vez de pular? [thoughtful] Precisa montar tudo de novo? Não, porque a cena tem partes. Qual parte muda, o lugar ou o movimento? Aponte. [short pause] [pleased, lively voice] Isso, só o movimento. A lagoa continua lá, e o sapo agora fecha os olhos e ronca. [interested, animated voice] Agora a Debinha quer o sapo patinando na neve. E aí, qual parte precisa trocar desta vez? [short pause] [engaging, energetic, conversational voice] Repare: quando a gente separa a cena em partes, dá para trocar só o que a história pede e deixar o resto como está. [upbeat, encouraging voice] Agora é a sua vez: monte a peça do barco e, depois, a peça do balão, pensando em que parte precisa trocar.
 
-Cada seta vale uma casa.
+[long pause]
 
-Confira para que lado o robô pode andar.
+[upbeat, welcoming voice] Este é o computador do clube. Repare que dá para tocar nele: a tela, o teclado, o mouse. Tudo o que dá para segurar com as mãos é aparelho, ou peça do aparelho. [engaging, energetic, conversational voice] Agora olha o que o Dedé faz: ele abre um programa de música, e o computador toca uma canção. Depois ele fecha e abre um jogo de corrida, e o mesmo computador vira um jogo. [thoughtful] O aparelho continuou o mesmo. O que mudou foi o programa, que são as instruções que dão um trabalho para o aparelho. É como um violão: o violão é o mesmo, mas a música muda conforme o que a gente toca. [curious] Aponte uma coisa nesta mesa que dá para segurar. [short pause] [thoughtful] E agora pense: o que mudou quando a tela trocou a música pelo jogo? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar o ateliê do clube.
 
-Uma seta levou o robô para fora. Troque a seta marcada.
+[long pause]
 
-Entrega feita! Você pode subir no começo, no meio ou no fim.
+[curious] Algumas peças do aparelho servem para receber coisas do mundo. Quando a Debinha tira uma foto da horta do clube, tem uma peça pequenininha que enxerga as plantas: a câmera. [engaging, energetic, conversational voice] Só que a câmera, sozinha, não guarda nada. Quem guarda a foto é o programa de fotos, que coloca a imagem na galeria para ver depois. Então, para cada trabalho, o aparelho precisa da peça certa e do programa certo. [interested, animated voice] Em casa e na escola é assim o tempo todo: tem peça que recebe as letras, peça que recebe o som, peça que recebe o toque do dedo. [curious] Aponte, no tablet da Debinha, a peça que enxerga. [short pause] [thoughtful] E qual é o trabalho do programa de fotos? [short pause] [upbeat, encouraging voice] Agora é a sua vez: monte o ateliê para pintar um cartaz e, depois, o estúdio para gravar um convite.
 
-computacao-explorador-a02-p02
+[long pause]
 
-Uma pedra apareceu no caminho do robô. Vamos testar o plano antigo. Opa! Ele parou. Não jogue tudo fora. Acompanhe as setas uma por uma. Em que casa dá para subir antes da pedra?
+[engaging, energetic, conversational voice] Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, e o botão acende, a porta fecha e o elevador sobe. [thoughtful] Repare no caminho: o aperto do dedo entra no elevador, e isso a gente chama de entrada. Depois o elevador responde: a luz acende, o número muda no painel e a porta abre lá em cima. A resposta é a saída. [curious] Toda máquina que conversa com a gente tem esse caminho: alguma coisa entra e alguma coisa sai. Faça com a mão: o dedo apertando é a entrada. [short pause] [interested, animated voice] Agora aponte, no painel, onde aparece a resposta do elevador. [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai ligar a entrada e a saída na placa do clube.
 
-Conserte a entrega. Desvie da pedra.
+[long pause]
 
-Troque a primeira seta que bate na pedra.
+[curious] A resposta de uma máquina pode chegar de dois jeitos. Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. [engaging, energetic, conversational voice] Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. [thoughtful] Tem saída que a gente vê, como a luz e a tela, e saída que a gente escuta, como o apito e a música. [curious] Feche os olhos um instante: como você ia saber que a pipoca ficou pronta? [short pause] [interested, animated voice] Abra os olhos e aponte uma saída para os olhos no micro-ondas. [short pause] [upbeat, encouraging voice] Agora é a sua vez: mande uma letra para a placa do clube e, depois, faça a campainha tocar.
 
-Experimente subir logo na saída.
+[long pause]
 
-O robô não atravessa a pedra.
+[curious] Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. [thoughtful] Cinco o quê? Cinco ovos? Cinco dias para a festa? Cinco amigos que vêm amanhã? Pense numa ideia sua. [short pause] [engaging, energetic, conversational voice] Pois é, um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. [interested, animated voice] Aí o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. [curious] E se a etiqueta fosse dias, o que o bilhete ia dizer? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai registrar uma descoberta na horta do clube.
 
-A pedra bloqueia a direita. Troque o começo.
+[long pause]
 
-Depois de subir, siga pela fileira de cima.
+[upbeat, welcoming voice] Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. [thoughtful] A foto guarda tudo o que os olhos veem: as cores, o formato do bolo, o chapéu do Dedé. Mas e o parabéns que todo mundo cantou? [short pause] [engaging, energetic, conversational voice] Pois é, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada jeito de registrar guarda uma coisa diferente: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. [curious] E para lembrar quantas velas tinha o bolo, que registro você usaria? [short pause] [interested, animated voice] Repare também: dar um nome a cada registro ajuda a achar depois. [upbeat, encouraging voice] Agora é a sua vez: registre as folhas da horta e, depois, guarde o canto do sabiá para ouvir de novo.
 
-Você achou o bloqueio e mudou o caminho até a bandeira.
+[long pause]
 
-computacao-explorador-a03-p01
+[engaging, energetic, conversational voice] No fim da feira, todas as garrafinhas foram parar na caixa de achados e perdidos. São todas parecidas! [curious] Como a Debinha vai achar a dela? Pela etiqueta, que tem o nome dela e um desenho de borboleta. [thoughtful] Com as criações no computador acontece a mesma coisa. Quando você salva um desenho, dá um nome para ele. Depois, mesmo que os arquivos troquem de lugar na pasta, é pelo nome que você encontra o seu. [interested, animated voice] Olha: o Dedé misturou as garrafinhas de propósito. Aponte a garrafinha da Debinha. [short pause] [curious] E pense: se você salvasse um desenho seu hoje, que nome você daria? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai salvar a capa da feira e abrir de novo.
 
-A prensa carimba um par de figuras de cada vez. Olhe a faixa pronta. A estrela vem junto com o coração. Passe o dedo por um par e faça uma pausa. Agora conte os pares. Cada toque da prensa faz um par inteiro. Será que a prensa entende a seta do robô? Teste as duas máquinas.
+[long pause]
 
-Copie a faixa. Escolha o carimbo e quantas vezes usar.
+[curious] A Debinha desenhou um gato para o convite da feira e gostou muito. Só que agora ela quer colocar um chapéu de festa no gato, e também quer guardar o desenho do jeito que estava. [thoughtful] Como fazer as duas coisas? Ela faz uma cópia. O original fica guardado, quietinho, e a mudança vai só para a cópia. [engaging, energetic, conversational voice] É como fazer uma cópia de um desenho na impressora da escola e colorir só a cópia. Agora a Debinha tem duas versões: o gato de antes e o gato com chapéu. [curious] Aponte a versão nova. [short pause] [thoughtful] E pense: se ela quiser mostrar o desenho de antes amanhã, ele ainda existe? [short pause] [upbeat, encouraging voice] Agora é a sua vez: salve uma capa e abra de novo pelo nome e, depois, faça uma cópia nova de um convite.
 
-O primeiro par começa com a estrela.
+[long pause]
 
-Conte os grupos de duas figuras.
+[curious] O Dedé quer saber o que a tartaruga come, e foi pesquisar comigo no computador do clube. [engaging, energetic, conversational voice] Na pesquisa, um adulto fica junto e combina com você onde procurar. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? [short pause] [thoughtful] É que a busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Quando a gente junta o nome do bicho com o que quer saber, ela fica mais certeira. [curious] Que palavras você juntaria? Fale em voz alta. [short pause] [interested, animated voice] E, mesmo com as palavras certas, a gente confere a resposta numa fonte combinada, como o guia de animais que eu escolhi. [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai pesquisar o almoço do coelho.
 
-Conte os pares inteiros na faixa.
+[long pause]
 
-Seu carimbo começa com o coração. Veja o início do modelo.
+[curious] Agora a Debinha quis saber se o pinguim voa, e perguntou para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. [thoughtful] Será? Faça joinha para cima se você acha que o palpite está certo, ou para baixo se acha que não. [short pause] [engaging, energetic, conversational voice] Esse tipo de programa junta palavras que costumam aparecer juntas, e às vezes erra, mesmo falando com muita certeza. Por isso a gente confere numa fonte combinada. A Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. [interested, animated voice] Repare: o palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro. [upbeat, encouraging voice] Agora é a sua vez: pesquise o que o coelho come e, depois, confira o palpite da máquina no livro.
 
-A quantidade de pares mudou. Conte os grupos do modelo.
+[long pause]
 
-Três batidas, três pares. A prensa repetiu o par inteiro.
+[curious] Lembra da festa do Dedé? A Debinha tirou uma foto dele com a cara toda suja de bolo, e achou tão engraçada que quis mandar para o grupo da turma. [thoughtful] Só que a foto mostra o Dedé. Então ela é um pouco dele também, e ele tem o direito de decidir. Por isso a Debinha perguntou antes: posso mandar? E o Dedé balançou a cabeça: não. [engaging, energetic, conversational voice] E tudo bem dizer não. A Debinha respeitou, e a foto ficou guardada só com ela. [curious] Se fosse uma foto sua, você ia querer que perguntassem antes? Faça joinha para cima ou para baixo. [short pause] [thoughtful] E se a Debinha ainda quiser mostrar como foi a festa, o que ela pode fazer sem expor o Dedé? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai decidir o que vai para o mural da feira.
 
-computacao-explorador-a03-p02
+[long pause]
 
-Um visitante encomendou uma tira menor. As figuras são as mesmas, mas o coração aparece primeiro. Se eu mudar só a quantidade, será que o desenho muda de ordem? Confira o par e depois ajuste as batidas.
-
-Faça a tira menor, começando com o coração.
-
-Compare o início dos dois carimbos.
-
-Quantos corações há no pedido?
-
-Veja a primeira figura do novo par.
-
-O primeiro desenho precisa ser um coração.
-
-Cada batida faz um coração junto com uma estrela.
-
-A ordem veio do carimbo. Duas batidas deram o tamanho pedido.
-
-computacao-explorador-a04-p01
-
-O trem passeia por uma linha de estações. Uma regra manda andar sempre três casas. Outra manda olhar antes de cada passo. Já cheguei à bandeira? Se sim, paro. Se ainda não, ando uma casa. A bandeira pode mudar de lugar a cada volta.
-
-Pare na bandeira. Escolha a regra e preveja quantos passos dará.
-
-Três passos podem levar o trem longe demais.
-
-Conte os espaços entre o trem e a bandeira.
-
-Olhe a bandeira antes de cada passo.
-
-Três passos passam da bandeira. Teste a regra que olha o sinal.
-
-Conte as mudanças de casa, sem contar a partida.
-
-O trem andou duas casas. A bandeira fez o trem parar.
-
-computacao-explorador-a04-p02
-
-Mudamos a bandeira. Agora ela está bem na estação de partida! Vou perguntar de novo, antes de ligar o motor. O trem já está na bandeira? Mostre com os dedos quantos passos ele deve dar. Pode ser nenhum.
-
-A bandeira está na partida. Faça o trem parar lá.
-
-Procure a regra que olha antes de andar.
-
-Se já chegou, precisa sair do lugar?
-
-Primeiro olhe onde o trem está.
-
-Com três passos o trem sai da estação. Use o sinal.
-
-O trem já chegou. Tente zero passos.
-
-Zero passos! O trem viu a bandeira antes de andar.
-
-computacao-explorador-a05-p01
-
-O robozinho entrou na caixa de peças. Vou dizer uma frase. O robô está na caixa. Olhe bem e compare com o que vê. Agora acrescente uma palavra pequena, não. A cena ficou igual. Será que a resposta continua a mesma?
-
-O robô está na caixa. É verdade?
-
-Procure as bordas da caixa em volta do robô.
-
-O robô ficou no mesmo lugar. A frase mudou.
-
-Quando dizemos “não”, a frase passa a dizer o contrário.
-
-E agora? O robô NÃO está na caixa.
-
-Veja o robô dentro da caixa. Confira a primeira frase.
-
-Ele continua dentro. A frase com não diz o contrário.
-
-A primeira frase era verdadeira. Com o não, ficou falsa.
-
-computacao-explorador-a05-p02
-
-Tiramos o robô para testar uma peça. Ele ficou ao lado da caixa. Vamos repetir as mesmas frases da primeira cena. A frase é igual, mas o robô mudou de lugar. Será que as respostas mudam também?
-
-O robô está na caixa. É verdade?
-
-Olhe o espaço vazio na caixa.
-
-A palavra não inverte a primeira frase.
-
-Agora o robô está ao lado da caixa.
-
-E agora? O robô NÃO está na caixa.
-
-A caixa está vazia. O robô está do lado de fora.
-
-O robô está fora. A frase com não combina com a cena.
-
-A cena mudou. Agora a frase com não é verdadeira.
-
-computacao-explorador-a06-p01
-
-Para a peça do clube precisamos de um lugar e um movimento. Vamos por partes. Primeiro, procure um cenário com água para o barco. Agora pense no que o barco faz. Quando juntarmos as duas partes, nossa cena vai ganhar vida.
-
-Monte a peça. Onde o barco pode navegar?
-
-Busque a água.
-
-O barco vai pelo mar, de um lado ao outro.
-
-Escolha o lugar antes de animar o barco.
-
-Monte a ação. Faça o barco atravessar o mar.
-
-Na montanha falta água para navegar.
-
-Em vez de subir pelo céu, atravesse as ondas.
-
-Você juntou o mar e o movimento. O barco atravessou o palco.
-
-computacao-explorador-a06-p02
-
-Para a próxima cena, trocamos o barco por um balão. Ele vai subir entre as nuvens. O que precisamos trocar no fundo? E na ação? Monte uma parte, olhe o resultado e complete o espetáculo.
-
-Monte o céu para a viagem do balão.
-
-Procure as nuvens.
-
-O balão sai de baixo e vai para o alto.
-
-Agora queremos um balão entre as nuvens.
-
-Agora faça o balão subir.
-
-Esse fundo mostra o mar. Procure as nuvens.
-
-O balão precisa ganhar altura. Mude o movimento.
-
-Você combinou céu e subida para contar outra história.
-
-computacao-explorador-a07-p01
-
-Quero pintar um cartaz. Tenho um tablet e uma caixa de som. Posso segurar os dois. Preciso de uma tela para desenhar com o dedo. Depois de pegar o aparelho, vou abrir um programa de pintura. Ele traz as cores para a tela.
-
-Pegue o aparelho para desenhar com o dedo.
-
-A caixa de som não tem tela.
-
-Veja qual programa tem um pincel.
-
-Escolha um aparelho com tela de toque.
-
-Agora abra o programa para pintar o cartaz.
-
-A caixa toca sons. Para desenhar, procure a tela.
-
-O gravador guarda sons. Procure o pincel.
-
-O tablet é o aparelho. O programa de pintura criou o desenho.
-
-computacao-explorador-a07-p02
-
-Agora queremos gravar um convite falado. Um programa sozinho não capta minha voz. O microfone faz essa parte. Depois o programa de gravação guarda o som. Vamos montar esse estúdio de brincadeira, sem usar sua voz de verdade.
-
-Pegue a peça que recebe a voz.
-
-O teclado recebe letras.
-
-Procure o programa que guarda sons.
-
-O microfone recebe a voz.
-
-Escolha o programa para gravar o convite.
-
-As teclas enviam letras. Procure a peça que recebe a voz.
-
-O pincel é para desenhos. Escolha o gravador.
-
-O microfone recebe a voz e o gravador guarda o som.
-
-computacao-explorador-a08-p01
-
-A placa do clube espera uma letra. Quando aperto uma tecla, envio um pedido. Isso é uma entrada. Quando a letra aparece, vejo a resposta. É uma saída. Precisamos ligar a entrada que manda uma letra e a saída que mostra a letra.
-
-Envie a letra A para a placa.
-
-Procure a tecla com a letra A.
-
-Em que parte a letra pode aparecer?
-
-Envie a letra e depois mostre na tela.
-
-O A entrou. Ligue a saída para ver a letra.
-
-A câmera manda imagens. Use a tecla para mandar a letra.
-
-Na caixa de som você pode ouvir. Onde dá para ver?
-
-A tecla enviou a letra. A tela mostrou o A.
-
-computacao-explorador-a08-p02
-
-A campainha tem outro caminho. Quero tocar um botão para ouvir um sino. Qual parte percebe meu toque? Para receber a resposta com os ouvidos, o que preciso ligar? Acompanhe o sinal do botão até o som.
-
-Envie o toque para a campainha.
-
-Um botão recebe o toque.
-
-Qual peça toca o sino?
-
-Um toque entra e um som sai.
-
-Por onde deve sair o som do sino?
-
-A tela de saída só mostra. Use o botão da campainha.
-
-Para ouvir, ligue a caixa de som.
-
-Seu toque entrou. A caixa respondeu com o som do sino.
-
-computacao-explorador-a09-p01
-
-Na horta contamos três folhas. Quero guardar a quantidade sem desenhar as folhas. Se eu deixar só o número três, alguém pode achar que contei três dias. Vamos escolher um registro e colocar uma palavra que explique a contagem.
-
-Guarde a quantidade de folhas com um número.
-
-Conte as folhas. Escolha a forma com um número.
-
-O que você contou no ramo?
-
-O número conta quanto. A etiqueta mostra o que foi contado.
-
-Complete o registro. Três o quê?
-
-A figura mostra a planta. Procure o número que conta as folhas.
-
-Dias medem tempo. Nós contamos as folhas.
-
-Três folhas! O número com a legenda conta a descoberta.
-
-computacao-explorador-a09-p02
-
-Um sabiá veio cantar. A foto mostra as penas. Uma gravação guarda a melodia para ouvir depois. Qual delas leva o canto aos colegas? Para encontrar o registro mais tarde, escolha também uma etiqueta que diga o que ele guarda.
-
-Guarde o canto do sabiá para ouvir depois.
-
-Uma fotografia mostra as cores.
-
-O registro é do pássaro, não da chuva.
-
-Escolha o registro que dá para ouvir.
-
-Dê um nome à gravação do pássaro.
-
-A foto mostra o sabiá, mas não toca a melodia.
-
-A gravação veio do pássaro. Confira a etiqueta.
-
-Uma gravação guarda o canto. A etiqueta ajuda a encontrá-lo.
-
-computacao-explorador-a10-p01
-
-O clube vai guardar uma capa. Você pode testar uma legenda e uma cor. Escolha uma figura e salve com o nome que aparece junto dela. Vou fechar o desenho. Agora olhe a prateleira. Os arquivos trocaram de lugar! Use o nome da sua capa para abrir de novo.
-
-Escolha uma capa para salvar.
-
-Pode salvar qualquer uma das duas.
-
-Na prateleira, procure o mesmo nome.
-
-Lembre o nome que escolheu.
-
-Abra a capa que você salvou.
-
-As duas capas valem. Escolha uma.
-
-Essa é outra capa. Compare o nome com o cartão salvo.
-
-Você usou o nome para abrir a mesma capa em outro lugar.
-
-computacao-explorador-a10-p02
-
-Vamos editar um convite sem apagar o original. Escolha um dos desenhos. Vou colocar uma estrela nele e guardar uma cópia com a palavra nova. Agora há duas versões. Descubra qual tem a estrela e abra para ver a mudança.
-
-Escolha um desenho para ganhar uma estrela.
-
-Os dois desenhos aceitam a mudança.
-
-Procure a versão nova.
-
-A versão nova tem uma estrela.
-
-Abra a versão nova, com a estrela.
-
-Você pode escolher qualquer desenho.
-
-Essa é a versão antiga. A estrela ficou na cópia nova.
-
-Você abriu a cópia com a estrela. O original ficou guardado.
-
-computacao-explorador-a11-p01
-
-Com uma professora, vamos descobrir o que um coelho come. Ela escolheu um guia de animais para nossa brincadeira. Procurar só a palavra comida pode trazer receitas para pessoas. Junte o nome do bicho e o que queremos saber. Depois confira a fonte combinada.
-
-Com a professora, pesquise o que o coelho come.
-
-Procure as palavras coelho e comida juntas.
-
-A professora escolheu o guia de animais.
-
-Combine o animal e a pergunta.
-
-Escolha a ficha do guia que responde à pergunta.
-
-Só comida pode trazer receitas. Inclua o coelho.
-
-A receita é de bolo. Consulte o guia de animais combinado.
-
-No guia, o feno aparece na alimentação do coelho. Você conferiu a fonte.
-
-computacao-explorador-a11-p02
-
-Agora a professora trouxe um livro de animais. Queremos saber o que cobre o corpo do coelho. Uma ferramenta de inteligência artificial sugeriu penas. Será que o palpite serve? Abra a parte certa do livro, compare e use a pista que encontrar.
-
-Abra o livro na parte sobre o corpo do coelho.
-
-Veja o nome do animal no índice.
-
-Leia com a professora a palavra pelos.
-
-Compare o palpite com o livro escolhido.
-
-Compare o livro e o palpite. Qual pista tem apoio no texto?
-
-Aves têm penas. Procure o coelho no índice.
-
-O palpite diz penas, mas o livro mostra pelos.
-
-O palpite não servia. O livro ajudou a conferir a resposta.
-
-computacao-explorador-a12-p01
-
-Queremos colocar uma foto no mural da feira. Minha colega também aparece. A foto é de todos que estão nela. Antes de mostrar, vamos perguntar se ela quer participar e conversar com um adulto. Se ela disser que não, podemos usar o desenho do clube.
-
-Sua colega aparece na foto. O que fazer antes do mural?
-
-Ouça sua colega primeiro.
-
-Respeite o não e escolha o desenho do clube.
-
-Pergunte antes de usar a foto de outra pessoa.
-
-Ela disse que não quer. O que vai para o mural?
-
-Ainda não sabemos se ela quer. Pergunte antes de mostrar.
-
-Ela não quer mostrar a foto. Use o desenho no mural.
-
-Você respeitou a escolha da colega e usou o desenho do clube.
-
-computacao-explorador-a12-p02
-
-Uma mensagem pede a senha para ganhar uma surpresa. É só uma encenação. Não precisamos abrir o prêmio nem responder. Vamos parar e chamar um adulto de confiança. Conte o que apareceu na tela, sem contar sua senha.
-
-Uma mensagem pediu a senha. O que você faz?
-
-Deixe a senha em segredo.
-
-Peça ajuda a um adulto de confiança.
-
-Você pode parar sem responder.
-
-Quem pode ajudar a cuidar desse pedido?
-
-Não envie a senha. Pare antes de responder.
-
-Um colega também pode precisar de ajuda. Chame um adulto.
-
-Você parou e pediu ajuda sem revelar a senha.
+[curious] Agora o Dedé está jogando no tablet, e de repente aparece uma mensagem: mande o seu endereço e ganhe cem moedas! [confident, clear, unhurried voice] Esse é um combinado importante, então vou falar com todas as letras. Endereço, senha, foto e o nome da sua escola são informações pessoais, e a gente não manda para ninguém que pede numa tela. Quando aparecer um pedido assim, você não precisa resolver por conta própria: você para, não responde e chama um adulto de confiança. [reassuring, encouraging voice] O Dedé fez isso: parou, deixou o tablet na mesa e me chamou. Mostre comigo a mão de pare. [short pause] [thoughtful] E pense: quem é um adulto de confiança que você pode chamar? Fale o nome baixinho. [short pause] [upbeat, encouraging voice] Agora é a sua vez: decida o que vai para o mural da feira e, depois, o que fazer quando uma mensagem pedir a sua senha.

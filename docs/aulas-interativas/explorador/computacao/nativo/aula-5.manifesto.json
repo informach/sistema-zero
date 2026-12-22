@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um visitante na caixa\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p01"
+      "plannedVideo": "Título: Detetives da verdade\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Fora da caixa\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p02"
+      "plannedVideo": "Título: A palavrinha não\n\nConferir uma frase e sua negação em uma cena concreta.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a05-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Quando dizemos “não”, a frase passa a dizer o contrário.",
+              "rever": "Quem decide se a frase é verdadeira é a cena. Olhe e confira.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "dentro",
-                  "historia": "O robozinho entrou na caixa de peças. Vou dizer uma frase. O robô está na caixa. Olhe bem e compare com o que vê. Agora acrescente uma palavra pequena, não. A cena ficou igual. Será que a resposta continua a mesma?",
-                  "titulo": "Um visitante na caixa",
+                  "historia": "Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. Isso, é verdade: dá para ver a bola lá dentro. Agora outra: o urso está na cesta. Olha bem: o urso está sentado na cadeira, então essa frase não combina com a cena. Repare: quem decide se a frase é verdadeira não sou eu, é a cena. Guarde essa ideia, porque daqui a pouco é você quem vai conferir as frases sobre o robô.",
+                  "titulo": "Detetives da verdade",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },
                 "solution": {
@@ -55,7 +55,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Agora o robô está ao lado da caixa.",
+              "rever": "A palavra não faz a frase dizer o contrário. Quando a cena muda, a resposta pode mudar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -67,8 +67,8 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "fora",
-                  "historia": "Tiramos o robô para testar uma peça. Ele ficou ao lado da caixa. Vamos repetir as mesmas frases da primeira cena. A frase é igual, mas o robô mudou de lugar. Será que as respostas mudam também?",
-                  "titulo": "Fora da caixa",
+                  "historia": "Agora presta atenção numa palavra pequenininha que muda tudo: não. Lembra da bola na cesta? A frase era: a bola está na cesta, e era verdade. Se eu disser: a bola não está na cesta, a bola nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Isso, agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar: tirou a bola da cesta e colocou no chão. A frase é a mesmíssima: a bola não está na cesta. E agora, joinha para cima ou para baixo? Repare: quando a cena muda, a resposta também pode mudar. Agora é a sua vez: confira as frases com o robô dentro da caixa e, depois, com o robô do lado de fora.",
+                  "titulo": "A palavrinha não",
                   "depois": "E agora? O robô NÃO está na caixa."
                 },
                 "solution": {
@@ -89,7 +89,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um visitante na caixa",
+      "title": "Detetives da verdade",
       "objective": "Conferir uma frase e sua negação em uma cena concreta.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -103,7 +103,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Fora da caixa",
+      "title": "A palavrinha não",
       "objective": "Conferir uma frase e sua negação em uma cena concreta.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
