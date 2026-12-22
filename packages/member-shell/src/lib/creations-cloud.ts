@@ -252,6 +252,7 @@ export interface CreationsCloud {
     produce: SnapshotProducer,
     onUploaded?: UploadedListener,
     onStale?: StaleListener,
+    timing?: 'immediate' | 'idle',
   ): void
   /** Enfileira a remoção SEM debounce (cancela um upload pendente do mesmo item). */
   enqueueRemove(
@@ -1801,11 +1802,13 @@ export function createCreationsCloud(options: {
     produce: SnapshotProducer,
     onUploaded?: UploadedListener,
     onStale?: StaleListener,
+    timing: 'immediate' | 'idle' = 'idle',
   ): void {
     failedItems.delete(itemId)
     seen.add(itemId)
     pending.set(itemId, { kind: 'upload', produce, onUploaded, onStale, failures: 0 })
-    schedule(idleMs)
+    // A primeira gravação pode antecipar o prazo, sem interromper o recuo de uma retentativa.
+    schedule(timing === 'immediate' ? 0 : idleMs)
     notifyItems()
   }
 

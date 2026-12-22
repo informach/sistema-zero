@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import '../../../pinta/src/testing/idbMock'
 import type { PintaCausalEntry } from '@sistemazero/core/creations/pinta-causal'
 import { createWorkshopPintaPersistence } from '@sistemazero/pinta/workshop-reader'
+import { createPixelSpriteAsset } from '../../../pinta/src/core/project'
 import {
   attachWorkshopBook,
   pintaWorkshopAssetToJson,
@@ -9,6 +10,7 @@ import {
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
 import { nativeNineGallery } from '../../../pinta/src/testing/nativeNineFixtures'
 import { createCreationsCloud } from '../../src/lib/creations-cloud'
+import { stagePintaCausalWrite } from '../../src/lib/pinta-causal-authoring'
 import { decodeCausalEntry } from '../../src/lib/pinta-causal-pull'
 import { createCloudMirroredPintaPersistence } from '../../src/lib/pinta-cloud-persistence'
 
@@ -153,3 +155,67 @@ test('reader A guarda pela conta os mapas projetados e o pull os decodifica com 
     cloud.dispose({ abort: true })
   }
 })
+
+for (const race of ['upload', 'other-tab'] as const) {
+  test(`nova versão enquanto a fila avança: ${race}`, async () => {
+    const db = createWorkshopPintaPersistence({
+      namespace: crypto.randomUUID(),
+      guardCausalWrites: true,
+    })
+    const local = db.causal
+    const signal = new AbortController().signal
+    await local.applyPull({ fromEpoch: null, epoch: '1', transitions: [] }, () => true)
+    const asset = createPixelSpriteAsset({ name: 'Gato', frameSize: 8 })
+    const { pending } = await stagePintaCausalWrite({ local, assets: [asset], catalog: [], signal })
+    const saved = (await db.loadAssetById(asset.id))!
+    const options = { signal, catalog: [saved] }
+    let attempts = 0
+    const write = stagePintaCausalWrite({
+      ...options,
+      assets: [{ ...saved, name: 'gato-de-bigode' }],
+      local: {
+        ...local,
+        prepare: async (opId) => {
+          attempts++
+          if (race === 'upload') {
+            const { puts, blobs } = (await local.retained(opId))!
+            const intent = {
+              protocol: 1 as const,
+              reader: 8,
+              opId,
+              baseEpoch: '1',
+              readSet: [],
+              members: [
+                {
+                  ...puts[0]!,
+                  action: 'put' as const,
+                  baseRevision: 0,
+                  operation: { type: 'create' as const },
+                },
+              ],
+            }
+            expect(await local.seal(pending.preparation, intent, 'a'.repeat(64), blobs)).toBe(true)
+          } else {
+            await stagePintaCausalWrite({
+              ...options,
+              local,
+              assets: [{ ...saved, name: 'gato-da-outra-aba' }],
+            })
+          }
+          return local.prepare(opId)
+        },
+      },
+    })
+    if (race === 'upload') {
+      const next = await write
+      expect(next.pending.follows).toBe(pending.opId)
+      expect(next.pending.opId).not.toBe(pending.opId)
+      expect((await db.loadAssetById(asset.id))?.name).toBe('gato-de-bigode')
+      expect((await local.inspect()).sealed?.local.preparation).toBe(pending.preparation)
+    } else {
+      await expect(write).rejects.toThrow('outra janela')
+      expect((await db.loadAssetById(asset.id))?.name).toBe('gato-da-outra-aba')
+    }
+    expect(attempts).toBe(1)
+  })
+}

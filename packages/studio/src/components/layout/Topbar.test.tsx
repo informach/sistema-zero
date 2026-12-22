@@ -145,6 +145,21 @@ describe('Topbar × chrome do host', () => {
     expect(header?.querySelectorAll('.sz-bar-seal')).toHaveLength(1)
   })
 
+  it('o primeiro envio mostra Guardando no lugar de Salvo mesmo a 1366px', () => {
+    const { chrome } = chromeWith({
+      status: {
+        tone: 'muted',
+        icon: 'upload',
+        label: 'Guardando…',
+        text: 'Guardando na sua conta…',
+      },
+    })
+    mount(1366, chrome)
+    expect(screen.queryByText('Salvo')).toBeNull()
+    expect(screen.getByText('Guardando…')).toBeTruthy()
+    expect(screen.getAllByTitle('Guardando na sua conta…')).toHaveLength(1)
+  })
+
   it('a partir de 1600px: quando algo acontece (sem internet) o selo volta a ter a frase curta', () => {
     const { chrome } = chromeWith({
       status: {

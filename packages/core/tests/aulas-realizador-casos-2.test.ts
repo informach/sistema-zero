@@ -492,7 +492,7 @@ describe('Realizador, módulo 2 (aulas 7 a 12): o caso próprio', () => {
       expect(c.situacao.razoes).toHaveLength(3)
       expect({ chave, metodo: s.situacao.metodo, certa: s.situacao.certa }).toEqual({
         chave,
-        ...SITUACAO[chave],
+        ...SITUACAO[chave]!,
       })
       expect(s.situacao.falasMetodos).toHaveLength(3)
       // O caminho certo é o da mesma matemática da aula; os outros dizem por que não servem.

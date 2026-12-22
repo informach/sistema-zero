@@ -104,7 +104,10 @@ test('básico do Realizador · o Ver exemplo não passa pela resposta e devolve 
         // O player do Realizador desenha o exemplo pelo treino: ele é a própria mesa, com as linhas na ordem.
         if (JSON.stringify(m.training?.rows) !== JSON.stringify(m.visual.rows))
           falhas.push(`${id}: o treino não é a mesa da rodada`)
-        if (JSON.stringify(m.training?.cards) !== JSON.stringify(m.visual.cards))
+        if (
+          JSON.stringify(m.training && 'cards' in m.training ? m.training.cards : undefined) !==
+          JSON.stringify(m.visual.cards)
+        )
           falhas.push(`${id}: as fichas do treino não são as da rodada`)
         for (const c of (m.visual.cards ?? []) as string[][]) {
           if (m.lines?.some((l) => l.includes(`${c[1]} · ${c[2]}`)))

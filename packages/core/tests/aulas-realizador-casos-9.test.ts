@@ -429,7 +429,7 @@ describe('aulas 48 a 54 do Realizador com caso próprio (módulo 9)', () => {
           chave,
           {
             result: 'not_yet',
-            feedback: s.falasMetodos[i],
+            feedback: s.falasMetodos[i]!,
             summary: expect.any(String),
             marks: ['situacao', `situacao-metodo-${i}`, 'previsao-certa'],
           },
@@ -439,7 +439,7 @@ describe('aulas 48 a 54 do Realizador com caso próprio (módulo 9)', () => {
       const achou = { ...jogada, situacaoMetodo: s.metodo }
       expect(check(item, achou)).toEqual({
         result: 'not_yet',
-        feedback: s.falasMetodos[s.metodo],
+        feedback: s.falasMetodos[s.metodo]!,
         summary: expect.any(String),
         marks: ['situacao', 'situacao-razao', 'previsao-certa'],
       })
@@ -448,7 +448,7 @@ describe('aulas 48 a 54 do Realizador com caso próprio (módulo 9)', () => {
         const razao = { ...achou, situacaoRazao: i }
         expect(check(item, razao)).toEqual({
           result: 'not_yet',
-          feedback: s.falas[i],
+          feedback: s.falas[i]!,
           summary: expect.any(String),
           marks: ['situacao', 'situacao-razao', `situacao-razao-${i}`, 'previsao-certa'],
         })

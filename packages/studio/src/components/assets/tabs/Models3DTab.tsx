@@ -6,7 +6,9 @@ import { useT } from '../../../studio/i18n'
 import { miniaturasDosModelos } from '../../../three/modelThumbnails'
 import type { EditTarget } from '../creationOrigin'
 import { EditInOriginButton } from '../EditInOriginButton'
+import { creation3DNoteKey } from '../has3DConsumer'
 import { Scene3DAssetRow } from '../Scene3DAssetRow'
+import { useImport3DGate } from '../useImport3DGate'
 import {
   AssetNameInput,
   AssetRow,
@@ -131,6 +133,7 @@ export function Models3DTab({
   raylib = false,
   codeNameOf,
 }: Models3DTabProps): JSX.Element {
+  const gate = useImport3DGate(has3DExtension, raylib)
   const t = useT()
   return (
     <div className="flex flex-col gap-4">
@@ -171,11 +174,7 @@ export function Models3DTab({
             : 'Aqui a textura do Molda entra como imagem. Para usar um modelo 3D, troque para a extensão Raylib 3D, em "Extensões".'}
         </p>
       ) : !has3DExtension ? (
-        <p className="text-xs text-sz-fg-mute">
-          Para USAR um modelo 3D, instale antes uma extensão que entenda 3D: Jogo 3D, Jogo 3D
-          Avançado ou Mundo 3D, em "Extensões". (O Canvas 3D já vem no Estúdio, não precisa
-          instalar.)
-        </p>
+        <p className="text-xs text-sz-fg-mute">{t(creation3DNoteKey(gate))}</p>
       ) : null}
 
       <section>
@@ -184,11 +183,13 @@ export function Models3DTab({
         </h3>
         {models3d.length === 0 ? (
           <EmptyHint>
-            {raylib && !has3DExtension
-              ? 'O Raylib 2D não usa modelos 3D. A textura do Molda entra como imagem, pelo "Trazer do Molda".'
-              : raylib
-                ? 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° do Molda entra como imagem panorâmica.'
-                : 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° é um arquivo .hdr.'}
+            {!raylib && !has3DExtension && !gate.full3DOffer
+              ? 'Nenhum modelo 3D neste projeto.'
+              : raylib && !has3DExtension
+                ? 'O Raylib 2D não usa modelos 3D. A textura do Molda entra como imagem, pelo "Trazer do Molda".'
+                : raylib
+                  ? 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° do Molda entra como imagem panorâmica.'
+                  : 'Nenhum modelo 3D ainda. Monte um no Molda e traga ele aqui, ou envie um .glb do computador. O céu 360° é um arquivo .hdr.'}
           </EmptyHint>
         ) : (
           <>

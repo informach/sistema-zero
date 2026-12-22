@@ -673,9 +673,10 @@ export function GalleryScreen(): JSX.Element {
       : null)
   // O cartão da faixa lilás diz ONDE os desenhos estão: na conta (com a nuvem ligada) ou só
   // neste aparelho. Nunca promete a nuvem que não existe.
-  const savedText = hostChrome?.account
-    ? COPY.gallery.savedAccount(assets.length)
-    : COPY.gallery.savedDevice(assets.length)
+  const savedText =
+    hostChrome?.account && headerPill?.tone === 'ok'
+      ? COPY.gallery.savedAccount(assets.length)
+      : COPY.gallery.savedDevice(assets.length)
   const savedTitleId = useId()
   // Só a primeira leitura da conta pode confirmar que ainda não há criações.
   const ready = loaded && !loadError && (!syncing || assets.length > 0)

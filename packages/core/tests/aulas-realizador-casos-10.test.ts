@@ -449,7 +449,7 @@ describe('aulas 55 a 61 do Realizador com caso próprio (módulo 10)', () => {
       const achou = { ...jogada, situacaoMetodo: s.metodoCerto }
       expect(check(item, achou)).toEqual({
         result: 'not_yet',
-        feedback: s.metodos[s.metodoCerto]?.fala,
+        feedback: s.metodos[s.metodoCerto]!.fala,
         summary: expect.any(String),
         marks: ['situacao', 'situacao-razao', 'previsao-certa'],
       })

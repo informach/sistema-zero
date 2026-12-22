@@ -1,5 +1,7 @@
 import type { EditableStudioProject as Project } from '../../core/editableProject'
 import { projectUsesRaylib, projectUsesRaylib3D } from '../../core/raylibMediaPaths'
+import type { LearningConfig } from '../../studio/config'
+import { isJavaScriptExtensionOffered } from '../../studio/extension-presentation'
 
 /**
  * Quem CONSOME `.glb`/`.hdr` no projeto. Sem nenhum consumidor, um binário 3D seria
@@ -143,12 +145,20 @@ export function creationBlockedFor3D(
   kind: 'model' | 'sky' | 'texture' | 'drawing',
   gate: { has3D: boolean; raylib: boolean },
 ): boolean {
-  if (kind === 'texture' || kind === 'drawing') return false
-  if (gate.raylib) return !gate.has3D
-  return !gate.has3D
+  return (kind === 'model' || kind === 'sky') && !gate.has3D
 }
 
 /** The note that explains the blocked creations in that project. */
-export function creation3DNoteKey(gate: { raylib: boolean }): string {
-  return gate.raylib ? 'moldaImport.needs3dRaylib' : 'moldaImport.needs3d'
+export function creation3DNoteKey(gate: { raylib: boolean; full3DOffer?: boolean }): string {
+  if (gate.raylib) return 'moldaImport.needs3dRaylib'
+  return gate.full3DOffer === false ? 'moldaImport.imagesOnly' : 'moldaImport.needs3d'
+}
+
+/** Só citar as três extensões quando o menu oferece todas elas. Não altera o acesso. */
+export function full3DOffer(
+  learning: Pick<LearningConfig, 'allowExtensions' | 'extensionPresentation'>,
+): boolean {
+  return [...THREE_D_CONSUMER_EXTENSIONS].every((id) =>
+    isJavaScriptExtensionOffered(id, learning.allowExtensions, learning.extensionPresentation),
+  )
 }

@@ -464,7 +464,7 @@ describe('aulas 36 a 42 do Visionário com caso próprio (módulo 8)', () => {
       const achou = { ...jogada, fronteiraCaso: f.casoCerto }
       expect(check(item, achou)).toEqual({
         result: 'not_yet',
-        feedback: f.casos[f.casoCerto]?.fala,
+        feedback: f.casos[f.casoCerto]!.fala,
         summary: expect.any(String),
         marks: ['fronteira', 'fronteira-condicao', 'previsao-certa'],
       })

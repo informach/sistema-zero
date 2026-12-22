@@ -37,7 +37,13 @@ export function usarEscalaDoJogo(tier, kind, n) {
 }
 
 /** Roda `fn` com a escala `k` e devolve a anterior no fim (para as contas fora da tela). Com `conta`, os
- * números das contas sem R$ também seguem a escala (o que o Realizador mostra). */
+ * números das contas sem R$ também seguem a escala (o que o Realizador mostra).
+ * @template T
+ * @param {number} k
+ * @param {() => T} fn
+ * @param {boolean} [conta]
+ * @returns {T}
+ */
 export function comEscala(k, fn, conta = false) {
   const antes = escala,
     contaAntes = contaNaEscala

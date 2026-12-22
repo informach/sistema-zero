@@ -786,7 +786,7 @@ describe('Realizador, módulo 7 (aulas 37 a 42): o caso próprio de cada momento
         const metodo = { ...jogada, situacaoMetodo: i }
         expect(check(item, metodo)).toEqual({
           result: 'not_yet',
-          feedback: s.falasMetodos[i],
+          feedback: s.falasMetodos[i]!,
           summary: expect.any(String),
           marks: ['situacao', `situacao-metodo-${i}`, 'previsao-certa'],
         })
@@ -795,7 +795,7 @@ describe('Realizador, módulo 7 (aulas 37 a 42): o caso próprio de cada momento
       const achou = { ...jogada, situacaoMetodo: s.metodo }
       expect(check(item, achou)).toEqual({
         result: 'not_yet',
-        feedback: s.falasMetodos[s.metodo],
+        feedback: s.falasMetodos[s.metodo]!,
         summary: expect.any(String),
         marks: ['situacao', 'situacao-razao', 'previsao-certa'],
       })
@@ -803,7 +803,7 @@ describe('Realizador, módulo 7 (aulas 37 a 42): o caso próprio de cada momento
         const razao = { ...achou, situacaoRazao: i }
         expect(check(item, razao)).toEqual({
           result: 'not_yet',
-          feedback: s.falas[i],
+          feedback: s.falas[i]!,
           summary: expect.any(String),
           marks: ['situacao', 'situacao-razao', `situacao-razao-${i}`, 'previsao-certa'],
         })

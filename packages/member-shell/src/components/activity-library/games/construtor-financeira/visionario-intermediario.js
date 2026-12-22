@@ -196,6 +196,8 @@ const changedTests = {
 // `visionario`: `true` = os testes dos casos próprios do Visionário (revisão de 22/12/2026); um objeto
 // `{ experimentos, outros, graficos }` = os de outra faixa com casos próprios (o intermediário do
 // Realizador, realizador-intermediario-casos.js), sem cair nos testes antigos.
+/** @typedef {boolean | typeof import('./realizador-intermediario-casos').CASOS_DO_REALIZADOR} SelecaoDeCasos */
+/** @param {SelecaoDeCasos} [visionario] */
 export function experimentVI(n, experiments, other, visionario = false) {
   if (visionario && typeof visionario === 'object')
     return (other && visionario.outros[n]) || visionario.experimentos[n]
@@ -275,6 +277,7 @@ export function experimentVI(n, experiments, other, visionario = false) {
     }[n] || experiments[n]
   )
 }
+/** @param {SelecaoDeCasos} [visionario] */
 export function chartVi(n, v, other, cash = 270, visionario = false) {
   const money = M
   let rows, tip

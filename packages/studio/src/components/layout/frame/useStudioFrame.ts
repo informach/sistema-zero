@@ -41,8 +41,8 @@ export function frameSaveState({
     if (hostStatus.tone === 'ok') return { state: 'saved', text: 'Guardado na conta' }
     if (hostStatus.tone === 'muted' && hostStatus.icon === 'upload')
       return { state: 'saving', text: 'Guardando…' }
-    // Sem internet ou erro na nuvem: o projeto está guardado aqui, e o selo do host diz o resto.
-    if (hostStatus.tone !== 'muted') return { state: 'local', text: 'Guardado neste aparelho' }
+    // A conta ainda não confirmou a cópia (inclusive durante uma migração).
+    return { state: 'local', text: 'Guardado neste aparelho' }
   }
   return account
     ? { state: 'saved', text: 'Guardado na conta' }

@@ -411,7 +411,7 @@ describe('Arquiteto em diante: a janela "Trazer materiais"', () => {
     expect(within(janela).getByText(/Tamanho do projeto: .+ de .+/)).toBeTruthy()
   })
 
-  it('marca de fontes diferentes e traz tudo; o erro num item não para os outros', async () => {
+  it('traz materiais de várias fontes sem marcar modelos incompatíveis', async () => {
     const pinta = pintaAdapter()
     const molda = moldaAdapter()
     const janela = await abrirJanela({ pinta, molda })
@@ -421,22 +421,51 @@ describe('Arquiteto em diante: a janela "Trazer materiais"', () => {
     await click(within(janela).getByRole('tab', { name: /Molda/ }))
     await within(janela).findByRole('button', { name: 'Marcar nave-cristal' })
     // Sem o Jogo 3D o modelo não entra; a textura entra como imagem.
+    expect(cartao(janela, 'nave-cristal').getAttribute('aria-disabled')).toBe('true')
     await click(cartao(janela, 'nave-cristal'))
-    await click(cartao(janela, 'grama-do-molda'))
-    expect(screen.getByText('4 materiais marcados')).toBeTruthy()
+    expect(pressed(cartao(janela, 'nave-cristal'))).toBe(false)
+    fireEvent.keyDown(cartao(janela, 'grama-do-molda'), { key: 'a', ctrlKey: true })
+    expect(pressed(cartao(janela, 'nave-cristal'))).toBe(false)
+    expect(screen.getByText('3 materiais marcados')).toBeTruthy()
     expect(screen.getByText('Pode misturar Pinta, Molda e Equipe.')).toBeTruthy()
 
-    await click(screen.getByRole('button', { name: 'Trazer 4 materiais' }))
-    expect(await screen.findByText('3 de 4 trazidos. Não deu certo: nave-cristal.')).toBeTruthy()
+    await click(screen.getByRole('button', { name: 'Trazer 3 materiais' }))
+    expect(await screen.findByText('3 materiais trazidos.')).toBeTruthy()
     expect(pinta.importCalls).toEqual(['d1', 'd3'])
     expect(molda.importCalls).toEqual(['t1'])
     const libIds = assetsNow().map((a) => a.libId)
     expect(libIds).toContain('personal:d1')
     expect(libIds).toContain('personal:d3')
     expect(libIds).toContain('personal:t1')
-    // O que entrou foi desmarcado; o que falhou continua marcado.
-    expect(screen.getByText('1 material marcado')).toBeTruthy()
-    expect(pressed(cartao(janela, 'nave-cristal'))).toBe(true)
+    expect(screen.getByText('Nada marcado')).toBeTruthy()
+  })
+
+  it('não mantém a seleção de um desenho removido da galeria durante a importação', async () => {
+    const pinta = pintaAdapter({
+      import: async () => ({ ok: false, code: 'not-found', error: 'sumiu' }),
+    })
+    const janela = await abrirJanela({ pinta })
+    await click(cartao(janela, 'dragao-pintado'))
+    await click(screen.getByRole('button', { name: 'Trazer 1 material' }))
+    expect(await screen.findByText('0 de 1 trazidos. Não deu certo: dragao-pintado.')).toBeTruthy()
+    expect(screen.getByText('Nada marcado')).toBeTruthy()
+  })
+
+  it('continua após uma falha de importação e mantém só o item que falhou marcado', async () => {
+    const base = pintaAdapter()
+    const pinta = pintaAdapter({
+      import: async (id) =>
+        id === 'd1'
+          ? { ok: false as const, code: 'raster-failed' as const, error: 'tente novamente' }
+          : base.import(id),
+    })
+    const janela = await abrirJanela({ pinta })
+    await click(cartao(janela, 'dragao-pintado'))
+    await click(cartao(janela, 'arvore'))
+    await click(screen.getByRole('button', { name: 'Trazer 2 materiais' }))
+    expect(await screen.findByText('1 de 2 trazidos. Não deu certo: dragao-pintado.')).toBeTruthy()
+    expect(pressed(cartao(janela, 'dragao-pintado'))).toBe(true)
+    expect(pressed(cartao(janela, 'arvore'))).toBe(false)
   })
 
   it('o que já está no jogo é atualizado, sem cópia', async () => {

@@ -39,7 +39,13 @@ mock.module('@sistemazero/member-shell/lib/parent-session', () => ({
 }))
 mock.module('@/server/creative-tools', () => ({
   getCreativeToolsState: async () =>
-    estado === 'ready' ? { kind: 'ready' } : { kind: 'unavailable' },
+    estado === 'ready'
+      ? {
+          kind: 'ready',
+          session: { id: MARIANA },
+          creationSource: falha('antiga') ? 'canonical_subject' : undefined,
+        }
+      : { kind: 'unavailable' },
 }))
 const realToolLock = await import('@/lib/tool-lock')
 mock.module('@/lib/tool-lock', () => ({
@@ -50,7 +56,7 @@ mock.module('@/server/family-children', () => ({
   readFrameChildren: async () => criancas,
   readFamilyChildren: async () => [],
 }))
-mock.module('@/server/home', () => ({
+mock.module('@/server/home-request', () => ({
   homeRequest: async () =>
     new Request('https://familia.test/', { headers: { 'x-sz-session': 's1' } }),
 }))
@@ -148,6 +154,38 @@ const galeria = (request: Request, canonical = false) => {
 mock.module('@/server/shell', () => ({
   shell: {
     routes: {
+      nativeFreeList: {
+        GET: async (req: Request) => {
+          const tool = new URL(req.url).pathname.split('/').at(-1)
+          pedidos.push({
+            fonte: 'conta',
+            detalhe: [tool, req.headers.get('x-sz-viewer'), req.headers.get('x-sz-session')],
+          })
+          if (tool === 'pinta')
+            return Response.json(
+              { error: { code: 'PINTA_CAUSAL_CONFLICT', message: 'protocol-required' } },
+              { status: 409 },
+            )
+          const instant = '2026-12-15T19:00:00Z'
+          return Response.json({
+            items: [
+              {
+                tool,
+                itemId: THEO,
+                name: 'Pássaro',
+                kind: 'model',
+                itemUpdatedAt: instant,
+                revision: 1,
+                formatVersion: 1,
+                bytes: 80,
+                thumb: null,
+                syncedAt: instant,
+              },
+            ],
+            nextCursor: null,
+          })
+        },
+      },
       pintaCausalGallery: { GET: (req: Request) => galeria(req) },
       canonicalPintaCausalGallery: { GET: (req: Request) => galeria(req, true) },
     },
@@ -185,6 +223,10 @@ mock.module('@/server/shell-context', () => ({
           nextCursor: null,
         })
       },
+      listPensaBoardsReadonly: async () =>
+        falha('antiga')
+          ? [{ id: 'q1', title: 'Ideia', plan: {}, updatedAt: '2026-12-16T00:00:00Z' }]
+          : [],
       listPensaProjectsReadonly: async () =>
         falha('pensa')
           ? null
@@ -275,6 +317,29 @@ describe('readCriar', () => {
     expect(dados.mural).toEqual({ state: 'classificacao' })
     expect(dados.resumos.pinta.state).toBe('falhou')
     expect(pedidos.some((p) => p.fonte === 'galeria')).toBe(false)
+  })
+  test('após a migração, lê as galerias da própria conta e reabre o quadro do Pensa', async () => {
+    falhar.add('antiga')
+    const { dados } = await readCriar()
+    for (const tool of ['molda', 'estudio'] as const)
+      expect(dados.resumos[tool]).toMatchObject({
+        state: 'ok',
+        value: { total: 1, itens: [{ nome: 'Pássaro' }] },
+      })
+    expect(pedidos.filter((p) => p.fonte === 'conta').map((p) => p.detalhe)).toContainEqual([
+      'studio',
+      MARIANA,
+      's1',
+    ])
+    expect(pedidos.filter((p) => p.fonte === 'galeria').map((p) => p.detalhe)).toEqual([
+      [MARIANA, 's1', true],
+    ])
+    expect(dados.resumos.pinta).toMatchObject({ state: 'ok', value: { total: 1 } })
+    const pensa = dados.resumos.pensa
+    expect(pensa.state === 'ok' && pensa.value.itens.map((i) => i.href)).toEqual([
+      '/pensa?quadro=q1',
+      '/pensa?plano=pl1',
+    ])
   })
   test('conta sem as lápides, "mais de N" com a página seguinte e o Pensa só com os ativos', async () => {
     const { dados, aquecerEstudio } = await readCriar()

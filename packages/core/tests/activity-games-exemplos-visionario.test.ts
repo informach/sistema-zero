@@ -201,7 +201,7 @@ test('Os laboratórios têm enunciado próprio e o dinheiro na escala do Vision�
       game.rounds.forEach((m, r) => {
         if (m.kind !== 'lab') return
         laboratorios++
-        const deles = (arquiteto as { rounds: { q: string }[] }[])[g].rounds[r].q
+        const deles = (arquiteto as { rounds: { q: string }[] }[])[g]!.rounds[r]!.q
         const id = `${tier} #${g + 1}.${r + 1}`
         if (m.q === deles) repetidos.push(id)
         if (!SEM_ESCALA[nivel][g + 1] && numeros(m.q).join() === numeros(deles).join())

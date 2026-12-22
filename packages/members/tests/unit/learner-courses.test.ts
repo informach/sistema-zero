@@ -508,6 +508,6 @@ test('o pacote do adulto lista o catálogo do Família sem liberar a formação 
     },
     'adult',
   )
-  expect(view.courses.map((item) => item.courseId)).toEqual([f.courses[0]?.id])
+  expect(view.courses.map((item) => item.courseId)).toEqual([f.courses[0]!.id])
   expect(f.factsContext()).toMatchObject({ kind: 'adult_account', accountId })
 })
