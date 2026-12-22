@@ -246,6 +246,31 @@ describe('tirar e pôr cenário (painel do Estúdio, 17/12/2026)', () => {
     expect(inicio.fora).toBeUndefined()
   })
 
+  test('mudar a camada é um único gesto reversível e mantém o escolhido', async () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      const stage = { ...STAGE, casas: STAGE.casas.map((m) => ({ ...m, coluna: 2 })) }
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, stage)
+      await tick()
+      workspace.clearUndo()
+      applyCenaArrumacaoToWorkspace(workspace, {
+        acao: 'camada',
+        quem: 'pronta:gato',
+        destino: 'frente',
+      })
+      await tick()
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual({
+        ...stage,
+        casas: stage.casas.slice().reverse(),
+      })
+      workspace.undo(false)
+      await tick()
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual(stage)
+    } finally {
+      workspace.dispose()
+    }
+  })
+
   test('no workspace: tirar o cenário do começo é um gesto; um Desfazer volta', async () => {
     const workspace = new Blockly.Workspace()
     try {

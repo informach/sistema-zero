@@ -182,7 +182,7 @@ describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísc
     expect(api.estado().personagens[0]?.coluna).toBeGreaterThanOrEqual(1)
   })
 
-  test('A7: soltar numa casa livre toca o "encaixou"; numa ocupada, o personagem fica', async () => {
+  test('A7: soltar sobre outro desenho encaixa e permite separar os dois', async () => {
     win.__szCenaVivaParado = true
     boot()
     const g = win.SZGame2D as unknown as { playSound(frequency: number, ms: number): void }
@@ -190,17 +190,16 @@ describe('palco 2D da Cena Viva: o Estúdio guiando (F6 e A7 do canvas da Faísc
     g.playSound = (frequency: number) => sounds.push(frequency)
     await wait(50)
     const canvas = document.querySelector('#tela') as HTMLCanvasElement
-    // Sobre o peixe (4, 0): recusa, sem som.
+    // O gato vai para a frente do peixe.
     pointer('pointerdown', cell(1, 2), canvas)
     pointer('pointermove', cell(4, 0), window)
     pointer('pointerup', cell(4, 0), window)
-    expect(sounds).toEqual([])
-    expect(reports.some((r) => r.acao === 'casa')).toBe(false)
-    // Numa casa livre: o som curto e a casa nova vai ao Estúdio.
-    pointer('pointerdown', cell(1, 2), canvas)
+    expect(sounds).toEqual([880])
+    expect(reports).toContainEqual({ acao: 'casa', quem: 'pronta:gato', coluna: 4, linha: 0 })
+    pointer('pointerdown', cell(4, 0), canvas)
     pointer('pointermove', cell(2, 3), window)
     pointer('pointerup', cell(2, 3), window)
-    expect(sounds).toEqual([880])
+    expect(sounds).toEqual([880, 880])
     // (O Estúdio grava a casa e refaz o documento; o motor desta prévia continua o mesmo.)
     expect(reports).toContainEqual({ acao: 'casa', quem: 'pronta:gato', coluna: 2, linha: 3 })
   })

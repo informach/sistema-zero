@@ -567,6 +567,7 @@ function dressMenu(
     if (!text || item.querySelector(`.${MENU_WORD_CLASS}`)) return
     const span = document.createElement('span')
     span.className = MENU_WORD_CLASS
+    if (capitalizeAlt) item.title = text
     span.textContent = text
     span.setAttribute('aria-hidden', 'true')
     ;(item.querySelector('.blocklyMenuItemContent') ?? item).appendChild(span)
@@ -582,7 +583,11 @@ function dressMenu(
     )
   content.parentElement?.classList.toggle('sz-cv-menu--largo', wide)
   // Cinco opções (o Andar até 5) cabem numa linha só, sem uma sozinha embaixo.
-  content.parentElement?.classList.toggle('sz-cv-menu--cinco', options.length === 5)
+  content.parentElement?.classList.toggle('sz-cv-menu--atores', capitalizeAlt)
+  content.parentElement?.classList.toggle(
+    'sz-cv-menu--cinco',
+    !capitalizeAlt && options.length === 5,
+  )
 }
 
 /** O menu aberto de um campo da Cena Viva ganha a classe (grade branca) e a cor da gaveta. */
@@ -606,6 +611,7 @@ function markMenu(
       CENA_MENU_CROSS_CLASS,
       'sz-cv-menu--largo',
       'sz-cv-menu--cinco',
+      'sz-cv-menu--atores',
     )
     div?.style.removeProperty('--sz-cv-cor')
   }
@@ -624,7 +630,7 @@ function markMenu(
         content,
         this.getOptions(false) as unknown as readonly (readonly [unknown, string])[],
         looks,
-        looks === null,
+        this instanceof FieldActorPicker,
       )
       // A cruz do Andar: quem anda fica no meio (a seta aponta para longe dele).
       const menu = content.querySelector('.blocklyMenu')

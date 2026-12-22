@@ -208,6 +208,55 @@ async function importProject(page: Page, project: Project) {
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
 }
 
+test('Faísca mantém cada nome comprido dentro da própria opção no seletor de personagens', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  const name = 'm'.repeat(48)
+  const names = ['minha-moita-grande-na-floresta', name, 'flor']
+  const dataUrl = await page.evaluate(() => {
+    const image = document.createElement('canvas')
+    image.width = image.height = 60
+    image.getContext('2d')!.fillRect(0, 0, 60, 60)
+    return image.toDataURL()
+  })
+  await importProject(page, {
+    ...projects['2d'],
+    assets: names.map((name) => ({
+      id: name,
+      name,
+      source: 'library',
+      kind: 'image',
+      width: 60,
+      height: 60,
+      dataUrl,
+    })),
+  })
+  const url = new URL(page.url())
+  url.searchParams.set('faixa', 'faisca')
+  await page.goto(url.toString())
+  await page
+    .locator('.blocklyBlockCanvas [class*="sz_frame_cv_comecar"] > .blocklyEditableField')
+    .first()
+    .click()
+  const item = page
+    .locator('.sz-cv-menu .blocklyMenuItem')
+    .filter({ has: page.locator(`img[alt="${name}"]`) })
+  await expect(item).toHaveAttribute('title', `M${name.slice(1)}`)
+  await item.scrollIntoViewIfNeeded()
+  const sizes = await item.evaluate((el) => {
+    const option = el.getBoundingClientRect()
+    const label = el.querySelector('.sz-cv-menu-palavra')!
+    const box = label.getBoundingClientRect()
+    return {
+      inside: box.left >= option.left && box.right <= option.right && box.bottom <= option.bottom,
+      wraps: box.height > parseFloat(getComputedStyle(label).lineHeight),
+      fits: label.scrollWidth <= label.clientWidth,
+    }
+  })
+  expect(sizes).toEqual({ inside: true, wraps: true, fits: true })
+})
+
 async function showPreview(page: Page) {
   const tab = page.getByRole('tab', { name: 'Jogo', exact: true })
   if (await tab.isVisible()) await tab.click()
