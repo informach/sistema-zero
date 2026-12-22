@@ -8,13 +8,15 @@ import { IdentityUuidSchema } from '../identity'
  * direito de vez:
  * - adulto: a conta ativa, sem exclusão em preparo ou em andamento;
  * - criança: a conta do responsável ativa, o perfil ativo e pronto, a custódia da família e a
- *   guarda vigente do responsável sobre o perfil.
+ *   guarda vigente do responsável sobre o perfil;
+ * - convidado gratuito (5.4, `guest`, `profileId` = o convidado): o convidado existe, não foi
+ *   apagado, é desta conta e a conta está ativa.
  * Não é licença, permissão dos pais nem prova de sessão.
  */
 export const SubjectStandingRequestSchema = z.strictObject({
   accountId: IdentityUuidSchema,
   profileId: IdentityUuidSchema,
-  audience: z.enum(['kids', 'adult']),
+  audience: z.enum(['kids', 'adult', 'guest']),
 })
 export type SubjectStandingRequest = z.infer<typeof SubjectStandingRequestSchema>
 
