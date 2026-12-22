@@ -1,0 +1,631 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-toque-quarto",
+  "retomada": {
+    "arte": "faisca-toque-noite",
+    "em": {
+      "fala": "na parede",
+      "offset": 0.28,
+      "vez": 1
+    },
+    "duracao": 0.32
+  },
+  "atores": [
+    {
+      "id": "helena",
+      "x": 365,
+      "y": 137,
+      "escala": 1.17
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 480,
+      "y": 286,
+      "escala": 1
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Cadê o meu ursinho?",
+      "tomada": "fala-debinha-crianca-4ee08ef9e6534f21e548"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "penumbra",
+      "arte": "faisca-toque-escuro",
+      "x": 0,
+      "y": 0,
+      "escala": 1,
+      "ate": {
+        "fala": "na parede",
+        "offset": 0.49,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "frente": true,
+      "fundoIntegral": true
+    },
+    {
+      "id": "interruptor",
+      "arte": "faisca-toque-apagado",
+      "x": 668,
+      "y": 476,
+      "escala": 1,
+      "entrada": "fixa"
+    },
+    {
+      "id": "ligado",
+      "arte": "faisca-toque-aceso",
+      "x": 668,
+      "y": 476,
+      "escala": 1,
+      "de": {
+        "fala": "na parede",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "urso",
+      "arte": "faisca-toque-ursinho",
+      "x": 1300,
+      "y": 457,
+      "escala": 1.04,
+      "de": {
+        "fala": "na parede",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "clique",
+      "arte": "faisca-toque-toque",
+      "x": 655,
+      "y": 490,
+      "escala": 1.6,
+      "de": {
+        "fala": "na parede",
+        "offset": 0.22000000000000003,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "na parede",
+        "offset": 0.81,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "baixo",
+      "arte": "faisca-toque-halo",
+      "x": 614,
+      "y": 447,
+      "escala": 1.21,
+      "de": {
+        "fala": "a mão aperta",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "linha",
+      "arte": "faisca-toque-caminho",
+      "x": 723,
+      "y": 166,
+      "escala": 1,
+      "de": "aqui embaixo",
+      "ate": {
+        "fala": "agora você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "tracarS": 1.75
+    },
+    {
+      "id": "alto",
+      "arte": "faisca-toque-halo",
+      "x": 886,
+      "y": 12,
+      "escala": 1.84,
+      "de": "aparece lá",
+      "ate": {
+        "fala": "agora você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "dedo",
+      "arte": "faisca-toque-toque",
+      "x": 593.5,
+      "y": 335.5,
+      "escala": 1.21,
+      "de": {
+        "fala": "no ar com",
+        "offset": 0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "no ar com",
+        "offset": 0.71,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "abraco",
+      "arte": "faisca-toque-abraco",
+      "x": 393,
+      "y": 522,
+      "escala": 0.87,
+      "de": {
+        "fala": "achou o ursinho",
+        "offset": 0.04999999999999999,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e a luz precisa",
+        "offset": 0.06999999999999998,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "frente": true
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "está escuro",
+      "segundos": 3.33,
+      "alvo": "interruptor"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "pressionar",
+      "em": {
+        "fala": "na parede",
+        "offset": 0.28,
+        "vez": 1
+      },
+      "segundos": 1.01,
+      "alvo": "interruptor"
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "surpresa",
+      "em": "a lâmpada acendeu",
+      "segundos": 1.55
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "olhar",
+      "em": "acendeu",
+      "segundos": 1.14,
+      "alvo": "urso"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "a mão aperta",
+      "segundos": 1.53,
+      "alvo": "interruptor"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "lá em cima",
+      "segundos": 1.43,
+      "alvo": "alto"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": "agora você",
+      "segundos": 0.9
+    },
+    {
+      "ator": "helena",
+      "pose": "pressionar",
+      "em": {
+        "fala": "no ar com",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "alvo": "dedo"
+    },
+    {
+      "ator": "helena",
+      "pose": "repouso",
+      "em": {
+        "fala": "achou o ursinho",
+        "offset": 0.51,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "abracar",
+      "em": {
+        "fala": "achou o ursinho",
+        "offset": 0.31,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "repouso",
+      "em": {
+        "fala": "e a luz precisa",
+        "offset": 0.01999999999999999,
+        "vez": 1
+      }
+    },
+    {
+      "ator": "debinha-crianca",
+      "pose": "pensar",
+      "em": "será que ela",
+      "segundos": 3.9,
+      "alvo": "ligado"
+    },
+    {
+      "ator": "helena",
+      "pose": "pensar",
+      "em": "outro botão",
+      "segundos": 1.18
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-d",
+      "em": "o mesmo interruptor",
+      "segundos": 1.09,
+      "alvo": "ligado"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "o que você acha"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "daqui a pouco",
+        "offset": 0.69,
+        "vez": 1
+      },
+      "segundos": 1.69
+    }
+  ],
+  "camera": [
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "ate": {
+        "fala": "cadê o meu",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "cadê o meu",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "para achar",
+        "offset": -0.17,
+        "vez": 1
+      },
+      "zoom": 1.85,
+      "centroX": 537,
+      "centroY": 445,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "interruptor",
+      "de": {
+        "fala": "para achar",
+        "offset": -0.17,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e olha só",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "zoom": 2.05,
+      "centroX": 624,
+      "centroY": 505,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "e olha só",
+        "offset": 0.16,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "a mão aperta",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "a mão aperta",
+        "offset": -0.15,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora você",
+        "offset": -0.08,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "achou o ursinho",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca", "abraco"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena", "dedo"],
+          "dx": -8,
+          "dy": -198,
+          "escala": 1.89
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "proximo",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "achou o ursinho",
+        "offset": 0.33,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "e a luz precisa",
+        "offset": -0.22,
+        "vez": 1
+      },
+      "zoom": 1.43,
+      "centroX": 950,
+      "centroY": 580,
+      "compor": [
+        {
+          "ids": ["helena", "urso"],
+          "ocultar": true
+        },
+        {
+          "ids": ["debinha-crianca", "abraco"],
+          "dx": 291,
+          "dy": -222,
+          "escala": 1.56
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "debinha-crianca",
+      "de": {
+        "fala": "e a luz precisa",
+        "offset": -0.22,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "será que ela",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena", "abraco"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "conjunto",
+      "alvo": "helena",
+      "de": {
+        "fala": "será que ela",
+        "offset": 0.2,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "daqui a pouco",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 520,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "daqui a pouco",
+        "offset": 0.29,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -355,
+          "dy": -196,
+          "escala": 1.94
+        },
+        {
+          "ids": ["debinha-crianca"],
+          "dx": 621,
+          "dy": 0,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "noite",
+    "efeitos": [
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "na parede",
+          "offset": 0.28,
+          "vez": 1
+        },
+        "volume": 0.8
+      },
+      {
+        "efeito": "sinal",
+        "em": {
+          "fala": "na parede",
+          "offset": 0.46,
+          "vez": 1
+        },
+        "volume": 0.57
+      },
+      {
+        "efeito": "clique",
+        "em": {
+          "fala": "no ar com",
+          "offset": 0.18,
+          "vez": 1
+        },
+        "volume": 0.64
+      },
+      {
+        "efeito": "tecido",
+        "em": {
+          "fala": "achou o ursinho",
+          "offset": 0.55,
+          "vez": 1
+        },
+        "volume": 0.8
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Descobrir o interruptor ao lado da porta",
+      "ilustracao": "interruptor"
+    },
+    {
+      "acao": "Seguir a ligação da mão até a lâmpada",
+      "ilustracao": "linha"
+    },
+    {
+      "acao": "Achar e abraçar o ursinho",
+      "ilustracao": "abraco"
+    }
+  ]
+}

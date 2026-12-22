@@ -17,10 +17,13 @@ export const lengths = {
   sinal: 0.33,
   pedra: 0.34,
   chuva: 1.82,
+  clique: 0.15,
+  caixinha: 2.48,
 }
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
 const tau = 2 * Math.PI
+const notas = [523.25, 659.25, 783.99, 1046.5, 880, 783.99]
 export function samples(event: Sound) {
   const { efeito, quadro, volume } = event
   let seed = quadro + 711
@@ -54,6 +57,22 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'clique') {
+      const s = t < 0.038 ? t : t - 0.038
+      low += 0.32 * (n - low)
+      a = (1.4 * low + Math.sin(tau * (t < 0.038 ? 1280 : 760) * s)) * Math.exp(-s * 81)
+    } else if (efeito === 'caixinha') {
+      // A mesma frase nas duas intensidades. Cada lâmina ressoa até a nota seguinte.
+      for (const [j, f] of notas.entries()) {
+        const s = t - j * 0.32
+        if (s < 0) break
+        const w = tau * f * s
+        a +=
+          (Math.sin(w) + 0.18 * Math.sin(2.01 * w) + 0.09 * Math.sin(4.1 * w)) *
+          Math.min(1, s * 270) *
+          Math.exp(-6 * s) *
+          Math.min(1, (1 - u) * 18)
+      }
     } else if (efeito === 'chuva') {
       low += 0.092 * (n - low)
       mid += 0.51 * (n - mid)
@@ -139,6 +158,8 @@ export function samples(event: Sound) {
       sinal: 0.036,
       pedra: 0.105,
       chuva: 0.042,
+      clique: 0.12,
+      caixinha: 0.073,
     }[efeito] *
       volume) /
     Math.max(0.001, peak)
