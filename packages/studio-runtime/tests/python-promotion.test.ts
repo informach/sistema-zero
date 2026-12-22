@@ -4,9 +4,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import {
   PYTHON_BINDING_EVIDENCE_FEATURE,
   PYTHON_BOUND_MEMBER_EVIDENCE_FEATURE,
+  PYTHON_MULTIPLAYER_TURTLE_FEATURE,
   PYTHON_PINTA_REGIONS_FEATURE,
   PYTHON_PINTA_SCENE_MODULE_PATHS,
   PYTHON_PUBLIC_NAMESPACE_FEATURE,
@@ -24,6 +26,8 @@ import {
   studioAuthoringChoices,
 } from '../../studio/src/core/authoringOptions'
 import { PYGAME_GAME_EXAMPLES } from '../../studio/src/examples/python/pygameGames'
+import { pythonReleaseOpensMultiplayer } from '../../studio/src/official-extensions/multiplayer/editorHost/labPython'
+import { PYTHON_MULTIPLAYER_CODECS } from '../../studio/src/python/extensions/multiplayer/catalog'
 import { PGZERO_MODULE_FILES } from '../../studio/src/runtime/python/pgzero/contract'
 import {
   PYGAME_CE_WHEEL,
@@ -308,6 +312,64 @@ test('a product promotion exposes Pygame-ce, the two Raylib extensions and their
   const blocks = plan.configuration.members.releases[0]!.blockIds
   expect(blocks.some((id) => id.startsWith('sz_py_rl2d_'))).toBe(true)
   expect(blocks.some((id) => id.startsWith('sz_py_rl3d_'))).toBe(true)
+  expect(plan.input.release).not.toHaveProperty('multiplayer')
+  expect(blocks.some((id) => multiplayerBlockIds.has(id))).toBe(false)
+})
+
+const multiplayerBlockIds = new Set(PYTHON_MULTIPLAYER_CODECS.map(({ id }) => id))
+
+test('a release that asks for Multiplayer declares it and approves exactly its blocks', async () => {
+  const features = ['turtle-compound-shapes', PYTHON_MULTIPLAYER_TURTLE_FEATURE] as const
+  const f = await fixture('staging', features)
+  const without = await preparePythonPromotion(f.input)
+  const input = { ...f.input, release: { ...f.input.release, multiplayer: true } }
+  const plan = await preparePythonPromotion(input)
+  expect(plan.deployment.release.manifest.extensions).toEqual([
+    ...without.deployment.release.manifest.extensions,
+    { id: 'multiplayer', versions: [MULTIPLAYER_AUTHORING_VERSION] },
+  ])
+  // O mesmo SDK: só o manifesto (e por isso a identidade) muda.
+  expect(plan.deployment.distribution).toEqual(without.deployment.distribution)
+  expect(plan.deployment.release.manifestSha256).not.toBe(without.deployment.release.manifestSha256)
+  const before = without.configuration.members.releases[0]!
+  const after = plan.configuration.members.releases[0]!
+  expect(after.blockIds.filter((id) => !before.blockIds.includes(id))).toEqual(
+    [...multiplayerBlockIds].sort(),
+  )
+  expect(before.blockIds.filter((id) => !after.blockIds.includes(id))).toEqual([])
+  expect(after.runtime.manifestSha256).toBe(plan.deployment.release.manifestSha256)
+  expect(pythonReleaseOpensMultiplayer(plan.configuration.members.catalog, after.runtime)).toBe(
+    true,
+  )
+  expect(pythonReleaseOpensMultiplayer(without.configuration.members.catalog, before.runtime)).toBe(
+    false,
+  )
+  expect(await verifyPythonPromotionPlan(plan, plan.planSha256)).toEqual(plan)
+})
+
+test('Multiplayer is refused on bytes without the Python bridge and in the private compiler', async () => {
+  const f = await fixture()
+  await expect(
+    preparePythonPromotion({ ...f.input, release: { ...f.input.release, multiplayer: true } }),
+  ).rejects.toThrow(
+    `A distribuição não contém o recurso Python do Multiplayer (${PYTHON_MULTIPLAYER_TURTLE_FEATURE}).`,
+  )
+  const compiler = await fixture('staging', [
+    ...analysisFeatures,
+    PYTHON_MULTIPLAYER_TURTLE_FEATURE,
+  ])
+  await expect(
+    preparePythonPromotion({
+      ...compiler.input,
+      purpose: 'source-analysis',
+      release: {
+        profileId: 'python-objective-compiler',
+        releaseId: '2026-12-22-1',
+        capabilities: ['execute'],
+        multiplayer: true,
+      },
+    }),
+  ).rejects.toThrow('O compilador privado não declara o Multiplayer.')
 })
 
 test.each([
