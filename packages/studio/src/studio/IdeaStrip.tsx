@@ -1,4 +1,5 @@
 import { cenaReadyArtById, svgDataUrl } from '@sistemazero/core/cena-art'
+import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
 import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
 import { faiscaFigureArticle, type PensaFaiscaStoryStep } from '@sistemazero/core/pensa/faisca'
 import { useId, useState } from 'react'
@@ -36,10 +37,12 @@ function Figure({
   id,
   empty,
   image,
+  sketch,
 }: {
   id: string | null
   empty: string
   image?: string | undefined
+  sketch?: boolean | undefined
 }) {
   const art = id ? cenaReadyArtById(id) : undefined
   return (
@@ -54,6 +57,7 @@ function Figure({
         </span>
       )}
       <figcaption>{image ? 'Meu desenho' : art ? art.label : empty}</figcaption>
+      {sketch ? <span className="text-xs">Rascunho no Pensa</span> : null}
     </figure>
   )
 }
@@ -157,6 +161,8 @@ function IdeaStripLoaded({
   const article = faiscaFigureArticle(actorId)
   const actorName = story.imagens?.quem ? 'desenho' : (cenaReadyArtById(actorId)?.label ?? 'gato')
   const Who = `${capitalize(article)} ${actorName}`
+  const sketchActor = story.rascunhos?.includes('quem')
+  const sketchScene = story.rascunhos?.includes('onde')
 
   return (
     <aside
@@ -201,8 +207,18 @@ function IdeaStripLoaded({
         <div id={mainId} className="sz-tool-mission-panel__main">
           <div className="sz-tool-mission-panel__body">
             <section className="sz-idea-stage" aria-label="O palco">
-              <Figure image={story.imagens?.quem} id={story.quem} empty="Quem?" />
-              <Figure image={story.imagens?.onde} id={story.onde} empty="Onde?" />
+              <Figure
+                image={story.imagens?.quem}
+                id={sketchActor ? CENA_FALLBACK_ACTOR_ID : story.quem}
+                empty="Quem?"
+                sketch={sketchActor}
+              />
+              <Figure
+                image={story.imagens?.onde}
+                id={sketchScene ? CENA_DEFAULT_SCENE_ID : story.onde}
+                empty="Onde?"
+                sketch={sketchScene}
+              />
             </section>
             <ol className="sz-idea-steps">
               {steps.map(({ step, action, done }) => {

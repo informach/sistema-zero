@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/pensa'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
-import type { PensaHostAdapter } from '../../core/types'
+import { type PensaHostAdapter, PensaStudioOpenError } from '../../core/types'
 import { PensaBoardApp } from '../PensaBoardApp'
 import { FaiscaBoard } from './FaiscaBoard'
 import { faiscaEmptyBoard, faiscaSlots, setFaiscaItem } from './model'
@@ -136,7 +136,7 @@ describe('o quadro da Faísca', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Quem?' }))
     expect(screen.getByRole('dialog', { name: 'Quem vai brincar?' })).toBeTruthy()
     expect(dialog().queryByRole('button', { name: 'O que faz' })).toBeNull()
-    expect(dialog().getByRole('button', { name: 'Desenhar' })).toBeTruthy()
+    expect(dialog().getByRole('button', { name: 'Desenhar uma ideia' })).toBeTruthy()
     fireEvent.click(dialog().getByRole('button', { name: 'Fechar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Primeiro' }))
     expect(dialog().getByRole('button', { name: 'O que faz' })).toBeTruthy()
@@ -247,7 +247,7 @@ describe('o quadro da Faísca', () => {
 
   test('desenha na folha e o desenho entra no lugar', () => {
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
-    choose('Primeiro', 'Desenhar')
+    choose('Primeiro', 'Desenhar uma ideia')
     const pad = screen.getByRole('img', { name: 'Folha para desenhar' })
     fireEvent.pointerDown(pad, { clientX: 10, clientY: 10, pointerId: 1 })
     fireEvent.pointerMove(pad, { clientX: 60, clientY: 40, pointerId: 1 })
@@ -401,6 +401,39 @@ describe('o quadro da Faísca', () => {
     fireEvent.click(bridge.getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() => expect(onOpenStudio).toHaveBeenCalled())
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+  })
+
+  test('a ponte explica o rascunho e avisa se não conseguiu conferir os jogos', async () => {
+    const start = faiscaEmptyBoard()
+    const view = faiscaSlots(start)
+    if (!view) throw Error('Faltam os lugares')
+    const strokes = [
+      [
+        { x: 20, y: 30 },
+        { x: 40, y: 60 },
+      ],
+    ]
+    const { doc } = setFaiscaItem(start, view, 'quem', { strokes })
+    const host = adapter()
+    host.pintaDrawings = { list: async () => [], image: async () => '' }
+    const onOpenStudio = async () => {
+      throw new PensaStudioOpenError('cloud-check')
+    }
+    render(<Harness start={doc} host={host} extra={{ onOpenStudio }} />)
+    figure('Onde?', 'floresta')
+    action('Primeiro', 'Andar')
+    action('Depois', 'Pular')
+    action('No final', 'Ganhar estrela')
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    expect(
+      dialog().getByRole('img', { name: 'O palco começa com o gato na floresta' }),
+    ).toBeTruthy()
+    expect(dialog().getByText(/Seu rascunho fica no Pensa.*desenhe no Pinta/)).toBeTruthy()
+    fireEvent.click(dialog().getByRole('button', { name: 'Abrir no Estúdio' }))
+    await waitFor(() =>
+      expect(dialog().getByRole('alert').textContent).toContain('conferir seus jogos'),
+    )
+    expect(faiscaSlots(current())?.items.quem?.strokes).toEqual(strokes)
   })
 
   test('com o projeto já no Estúdio, "Abrir no Estúdio" vai direto', async () => {

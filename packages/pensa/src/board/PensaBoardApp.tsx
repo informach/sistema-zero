@@ -36,7 +36,7 @@ import {
   TrashIcon,
 } from '../components/icons'
 import { ScreenHeader } from '../components/screens/ScreenHeader'
-import type { PensaHostAdapter } from '../core/types'
+import { type PensaHostAdapter, PensaStudioOpenError } from '../core/types'
 import type { PensaLessonHandle } from '../lesson/types'
 import { BoardCanvas } from './BoardCanvas'
 import { construtorStarterBoard } from './construtorStarterBoard'
@@ -210,9 +210,11 @@ function BoardWorkspace({
     boardId: string | undefined,
   ): Promise<void> {
     if (!open || !boardId) throw new Error('Sem quadro')
-    const saved = await state.flush()
+    const saved = await state.flush().catch((cause: unknown) => {
+      throw new PensaStudioOpenError('board-save', { cause })
+    })
     const story = saved ? readPensaFaiscaStory(saved) : null
-    if (!story) throw new Error('O quadro não foi guardado')
+    if (!story) throw new PensaStudioOpenError('board-save')
     await open({ story, boardId })
   }
   const early =

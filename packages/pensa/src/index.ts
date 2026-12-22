@@ -13,4 +13,4 @@ export type {
   PensaPintaDrawings,
   PensaTransport,
 } from './core/types'
-export { PensaApiError } from './core/types'
+export { PensaApiError, PensaStudioOpenError } from './core/types'

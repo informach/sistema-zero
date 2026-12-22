@@ -1,6 +1,6 @@
 /**
  * As janelas do quadro da Faísca, no desenho do canvas "Pensa Faísca" (15/12/2026):
- * - "Escolher": o que pôr no lugar, em ladrilhos grandes ("O que faz", "Desenhar", "Escolher
+ * - "Escolher": o que pôr no lugar, em ladrilhos grandes ("O que faz", "Desenhar uma ideia", "Escolher
  *   figura" e "Do Pinta");
  * - "Figuras": as figuras prontas e os desenhos do Pinta, em abas;
  * - "Ações": as dez ações, cada uma com a figura do bloco igual do Estúdio;
@@ -26,12 +26,10 @@ import { FigureArt, ItemArt, strokePath } from './FaiscaArt'
 import {
   DESENHO_NAO_VEIO,
   DESENHOS_NAO_VIERAM,
-  ESTUDIO_NAO_ABRIU,
   FICAR_NO_PENSA,
   FxNaoVeio,
   FxPassagemIndo,
   HISTORIA_CONTINUA,
-  IDEIA_CONTINUA_NO_PENSA,
   PASSAGEM_INDO_ESTUDIO,
 } from './FaiscaPassagem'
 import {
@@ -165,7 +163,7 @@ export function ChooseSheet({
               <path className="pz-fx-pencil__lead" d="M66 96l4 6 4-6z" />
             </g>
           </svg>
-          <span className="pz-fx-tile__label">Desenhar</span>
+          <span className="pz-fx-tile__label">Desenhar uma ideia</span>
         </button>
         <button type="button" className="pz-fx-tile pz-fx-tile--figs" onClick={onFigures}>
           <span className="pz-fx-tile__figs" aria-hidden="true">
@@ -636,7 +634,8 @@ export function BridgeSheet({
   zappy,
   listen,
   opening,
-  failed,
+  failure,
+  hasPinta,
   zappyThinking,
   returnFocusTo,
   onClose,
@@ -648,7 +647,8 @@ export function BridgeSheet({
   zappy?: string | undefined
   listen: Listen
   opening: boolean
-  failed: boolean
+  failure: { titulo: string; detalhe: string } | null
+  hasPinta: boolean
   zappyThinking?: string | undefined
   returnFocusTo?: RefObject<HTMLElement | null>
   onClose(): void
@@ -669,10 +669,12 @@ export function BridgeSheet({
         ].join(' ')
       : 'o palco da sua ideia'
   const hint =
-    who?.image || where?.image
-      ? 'Seu desenho vai junto para o palco novo.'
-      : who?.strokes || where?.strokes
-        ? 'Seu desenho fica no Pensa.'
+    who?.strokes || where?.strokes
+      ? hasPinta
+        ? 'Seu rascunho fica no Pensa. Para usar uma arte sua no jogo, desenhe no Pinta e escolha em Do Pinta.'
+        : 'Seu rascunho fica no Pensa. O jogo começa com as figuras que você vê aqui.'
+      : who?.image || where?.image
+        ? 'Seu desenho vai junto para o palco novo.'
         : ''
   const said =
     `${BRIDGE_TITLE} O palco começa com ${preview}. Você coloca os blocos. ${hint}`.trim()
@@ -769,10 +771,9 @@ export function BridgeSheet({
         </div>
       </div>
       {opening ? <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" /> : null}
-      {failed ? (
+      {failure ? (
         <FxNaoVeio
-          titulo={ESTUDIO_NAO_ABRIU}
-          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          {...failure}
           zappy={zappyThinking}
           listen={listen}
           onRetry={onOpen}

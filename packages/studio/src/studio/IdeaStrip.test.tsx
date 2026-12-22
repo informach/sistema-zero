@@ -124,13 +124,18 @@ test('com o Quem desenhado (fora das figuras prontas), o gato do começo faz os 
     <IdeaStrip
       save={async () => {}}
       idea={{
-        story: { ...story, quem: null, passos: [{ lugar: 'primeiro', acao: 'som', figura: null }] },
+        story: {
+          ...story,
+          quem: null,
+          rascunhos: ['quem'],
+          passos: [{ lugar: 'primeiro', acao: 'som', figura: null }],
+        },
         projectId: 'ideia-x',
       }}
     />,
   )
   expect(screen.getByText('O gato faz um som')).toBeTruthy()
-  expect(screen.getByText('Quem?')).toBeTruthy()
+  expect(screen.getByText('Rascunho no Pensa')).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Voltar ao meu plano' })).toBeNull()
 })
 
