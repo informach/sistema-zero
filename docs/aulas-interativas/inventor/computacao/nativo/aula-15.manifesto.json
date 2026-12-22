@@ -33,7 +33,7 @@
                 "prompt": "Crie uma página de jogo com título, meta e tema.",
                 "hints": [
                   "O título dá uma identidade à página.",
-                  "Defina a meta e escolha as cores."
+                  "Quem abrir a página sem você do lado vai saber como ganhar?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
@@ -84,15 +84,15 @@
                 "kind": "faisca_game",
                 "prompt": "Prepare o mural da turma com autorização e créditos.",
                 "hints": [
-                  "Confira a permissão para a imagem escolhida.",
-                  "Registre tanto o trabalho da equipe quanto o apoio usado."
+                  "De quem é cada imagem da capa, e quem já disse que pode usar?",
+                  "Quem ajudou a fazer o jogo além de você? E quem combinou de ver o mural?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "publicar",
                   "historia": "A dupla quer mostrar o Pega-Pipoca numa página do mural da escola. Antes, a Debinha leu tudo como se fosse uma pessoa de fora. Na capa, o Dedé pôs uma foto de um colega rindo no intervalo, sem perguntar se ele deixava. Nos créditos estava só feito pelo Dedé, mas a Debinha programou o placar, a base do jogo veio pronta, e uma ferramenta de inteligência artificial deu a ideia do milho queimado. E a página ia ficar aberta para qualquer pessoa da internet. Aponte o que não pode entrar na página sem pedir antes. A foto do colega: imagem de uma pessoa só entra com a autorização dela. E por que vale pôr nos créditos também a ajuda de fora, como a base pronta e a ideia da ferramenta? Agora é a sua vez: crie a página do seu jogo e, depois, prepare o mural da turma com autorização e créditos.",
                   "titulo": "Antes de mostrar para a escola",
-                  "quadro": "O desenho está liberado. A foto não tem autorização.",
+                  "quadro": "A foto mostra um colega, que ainda não foi consultado. O desenho foi feito pela turma para o mural.",
                   "grupos": [
                     {
                       "nome": "Capa",
@@ -112,7 +112,7 @@
                   "mechanic": "aula_iv_computacao",
                   "cena": "publicar",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "A foto ainda não tem autorização. Escolha a capa que podemos usar.",
+                  "ajuste": "Quem aparece na foto ainda não autorizou. Escolha uma capa que já pode ser usada.",
                   "tente": "Confira quem contribuiu e limite a visualização ao público combinado.",
                   "explanation": "Publicação simulada concluída. A equipe tem um jogo, um manual e um plano seguro para apresentá-los."
                 }

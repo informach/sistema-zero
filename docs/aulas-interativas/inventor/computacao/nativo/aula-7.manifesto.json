@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Ligue A a D passando por uma única estação.",
                 "hints": [
-                  "Uma das pontas da nova ligação deve alcançar D.",
-                  "Siga as linhas da estação escolhida."
+                  "Siga com o dedo as linhas que saem de A. Até onde a mensagem já chega?",
+                  "Para D entrar na rede, uma ponta da ligação nova fica em D. Onde fica a outra?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",

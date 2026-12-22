@@ -14,7 +14,7 @@ computacao-inventor-a15-p01
 
 **Faça você.** Crie uma página de jogo com título, meta e tema.
 
-**Pistas.** O título dá uma identidade à página. Defina a meta e escolha as cores.
+**Pistas.** O título dá uma identidade à página. Quem abrir a página sem você do lado vai saber como ganhar?
 
 ## Antes de mostrar para a escola
 
@@ -26,7 +26,7 @@ computacao-inventor-a15-p02
 
 **Faça você.** Prepare o mural da turma com autorização e créditos.
 
-**Pistas.** Confira a permissão para a imagem escolhida. Registre tanto o trabalho da equipe quanto o apoio usado.
+**Pistas.** De quem é cada imagem da capa, e quem já disse que pode usar? Quem ajudou a fazer o jogo além de você? E quem combinou de ver o mural?
 
 ## Para observar
 

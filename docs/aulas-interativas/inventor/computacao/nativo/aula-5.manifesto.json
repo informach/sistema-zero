@@ -40,7 +40,7 @@
                   "cena": "ficha",
                   "historia": "A dupla está criando um jogo, e cada personagem tem uma ficha com dois campos: vida e velocidade. As fichas ficam numa lista, cada uma na sua posição: na primeira, o Raio; na segunda, a Brisa; na terceira, o Tora. O Dedé quer dar 8 de vida à Brisa, e para isso toma duas decisões: qual posição da lista e qual campo da ficha. Aponte onde fica a vida da Brisa. Isso: segunda posição, campo vida. Só que, na pressa, ele mudou a coluna inteira, e todo mundo ficou com 8 de vida. O jogo perdeu a graça: o Raio, que era o mais fraco, virou tão forte quanto a Brisa. Mudar um item é uma coisa; mudar a lista toda é outra. Depois de mudar uma ficha, o que você conferiria para ter certeza de que só ela mudou? Guarde essa ideia, porque daqui a pouco é você quem vai cuidar das fichas de uma frota.",
                   "titulo": "A ficha certa",
-                  "quadro": "Posições de 1 a 3. Lua está na segunda.",
+                  "quadro": "Cada ficha da frota ocupa uma posição da lista e tem um campo de carga.",
                   "grupos": [
                     {
                       "nome": "Selecionar ficha",
@@ -71,8 +71,8 @@
                 "kind": "faisca_game",
                 "prompt": "Some 2 só às cargas de até 2 unidades.",
                 "hints": [
-                  "A última ficha está exatamente no limite.",
-                  "Acrescentar energia preserva o que já havia."
+                  "Leia a regra escolhida com cada carga, 1, 4 e 2. Quais entram?",
+                  "Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois do teste."
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",

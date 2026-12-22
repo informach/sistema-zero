@@ -30,17 +30,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Programe a corrida. Uma estrela vale 1 e a meta é 2.",
+                "prompt": "Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.",
                 "hints": [
-                  "Compare a mudança no placar ao pegar uma estrela.",
-                  "Um caminho de rochas deve terminar com zero."
+                  "Teste e olhe o placar a cada coluna: ele muda só quando deve?",
+                  "Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "jogo",
                   "historia": "A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. Para testar, o Dedé só jogou partidas em que ganhava. Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.",
                   "titulo": "O Pega-Pipoca",
-                  "quadro": "Rochas não pontuam. Teste a pista e confira as regras.",
+                  "quadro": "Descrição do jogo • só as estrelas fazem o placar andar, um ponto por estrela, e a corrida acaba na segunda estrela.",
                   "grupos": [
                     {
                       "nome": "Ao tocar uma estrela",
@@ -73,17 +73,17 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ajuste a meta para 3 sem mudar o valor dos objetos.",
+                "prompt": "Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.",
                 "hints": [
-                  "Compare a meta nova com a da primeira fase.",
-                  "Troque apenas a condição de encerramento."
+                  "Execute a fase como está. Com quantos pontos ela termina?",
+                  "Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ajustar",
                   "historia": "A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. E ela não deixou o Dedé fazer a pipoca valer 2 para chegar mais rápido, porque aí seria outro jogo. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.",
                   "titulo": "A fase mais longa",
-                  "quadro": "Estrela vale 1. Rocha vale zero. A nova meta é 3.",
+                  "quadro": "Pedido da turma • a mesma corrida, só que mais longa: vence quem pegar 3 estrelas.",
                   "grupos": [
                     {
                       "nome": "Ao tocar uma estrela",

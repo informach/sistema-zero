@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe os dados da nave por tipo.",
+                "prompt": "Separe os dados do veículo por tipo.",
                 "hints": [
-                  "O nome inteiro é uma etiqueta.",
-                  "O que pode entrar em uma soma? Qual campo só admite dois estados?"
+                  "Pense no uso de cada campo: entrar numa conta, dar um nome ou responder sim ou não.",
+                  "O 7 de Lua 7 entra em alguma conta ou faz parte do nome, como o 702 do ônibus? E qual campo só tem duas respostas?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
@@ -60,7 +60,7 @@
                   "mechanic": "aula_iv_computacao",
                   "cena": "tipos",
                   "planos": [[1, 0, 2]],
-                  "ajuste": "O sete identifica a nave junto com Lua.",
+                  "ajuste": "O sete identifica o veículo junto com Lua.",
                   "tente": "Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.",
                   "explanation": "Texto identifica, número permite calcular e um valor lógico registra sim ou não."
                 }
@@ -75,7 +75,7 @@
                 "kind": "faisca_game",
                 "prompt": "Monte a entrada e a saída do teste de partida.",
                 "hints": [
-                  "O que muda quando a nave recarrega?",
+                  "O que muda quando o veículo recarrega?",
                   "Que tipo de resposta cabe numa pergunta como “pode sair”?"
                 ],
                 "config": {
@@ -83,19 +83,19 @@
                   "cena": "contrato",
                   "historia": "Na cantina, o aplicativo do cartão da escola responde uma pergunta só: dá para comprar o lanche? Para isso, ele recebe o saldo do cartão e compara com o preço. O dado que entra se chama entrada, e a resposta que sai é a saída. A entrada é um número, porque entra em conta, e a saída é do tipo lógico, porque a pergunta só aceita sim ou não. Definir um problema é isso: dizer o que entra, o que sai e a regra que liga os dois. O lanche custa 6 reais, e o Dedé tem 3 no cartão. Dá para comprar? Responda com o polegar: para cima é sim, para baixo é não. Não dá: 3 não cobre 6. E se o aplicativo recebesse o nome do Dedé no lugar do saldo, ele conseguiria responder? Por quê? Agora é a sua vez: separe por tipo os dados do veículo Lua 7 e, depois, monte a entrada e a saída do teste de partida.",
                   "titulo": "A pergunta do aplicativo",
-                  "quadro": "A nave parte com carga de 3 ou mais.",
+                  "quadro": "O veículo parte com carga de 3 ou mais.",
                   "grupos": [
                     {
                       "nome": "Entrada",
-                      "opcoes": ["Nome da nave", "Carga em unidades", "Cor do painel"]
+                      "opcoes": ["Nome do veículo", "Carga em unidades", "Cor do painel"]
                     },
                     {
                       "nome": "Saída",
-                      "opcoes": ["Pode sair? Sim ou não", "Nome da equipe", "Número da nave"]
+                      "opcoes": ["Pode sair? Sim ou não", "Nome da equipe", "Número do veículo"]
                     }
                   ],
                   "previsao": {
-                    "nome": "Com carga 3, a nave parte?",
+                    "nome": "Com carga 3, o veículo parte?",
                     "opcoes": ["Sim", "Não"]
                   }
                 },
@@ -104,7 +104,7 @@
                   "cena": "contrato",
                   "planos": [[1, 0]],
                   "ajuste": "A regra compara uma medida com três. O nome ou a cor não dão essa medida.",
-                  "tente": "A tela precisa responder à pergunta de partida, não identificar a nave.",
+                  "tente": "A tela precisa responder à pergunta de partida, não identificar o veículo.",
                   "explanation": "O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite."
                 }
               }

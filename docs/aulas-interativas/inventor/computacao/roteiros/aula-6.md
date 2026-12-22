@@ -14,7 +14,7 @@ computacao-inventor-a06-p01
 
 **Faça você.** Ordene os módulos para entregar uma amostra.
 
-**Pistas.** Qual parte encontra a amostra? O depósito só funciona com a garra cheia.
+**Pistas.** Pergunte o que cada módulo precisa receber para funcionar. Qual módulo começa sem depender de nenhum outro? E quem precisa do que ele entrega?
 
 ## Uma rotina, duas turmas
 
@@ -26,7 +26,7 @@ computacao-inventor-a06-p02
 
 **Faça você.** Atenda Sul e Norte uma vez cada, em qualquer ordem.
 
-**Pistas.** Confira o tamanho do lote da base escolhida. A segunda chamada precisa atender a outra base.
+**Pistas.** Confira o tamanho do lote da base escolhida. Depois do teste, cada base recebeu o seu lote inteiro, uma vez só?
 
 ## Para observar
 

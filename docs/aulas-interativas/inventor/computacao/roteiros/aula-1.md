@@ -12,9 +12,9 @@ computacao-inventor-a01-p01
 
 **Na tela.** No "Oi! Eu sou a Helena", Helena no laboratório de projetos da escola, ao lado da bancada; numa prateleira atrás dela, a maquete do veículo lunar Lua 7 com a plaquinha da Missão Aurora. No "Repare no aplicativo de ônibus da Debinha.", a Debinha na bancada, de celular na mão; a tela do aplicativo aparece grande na área do objeto, à esquerda, com três linhas: 702, 4 min e lotado sim. No "Com o 4 dá para fazer conta", o 4 min vira 2 min no painel de estado, com uma seta de menos 2 entre os dois; as outras linhas não se mexem. No "Já o 702 é o nome da linha", o 702 ganha um contorno de etiqueta; ao lado, um mais 1 tracejado aparece e é riscado. No "E o lotado só pode ser sim ou não.", o campo lotado vira um interruptor de duas posições, que passa de sim para não e volta; nenhum outro valor aparece. No "esses jeitos de usar se chamam tipos de dados", no quadro de hipótese, à direita, três cartões com ícone: aspas para texto, uma régua de números para número e um interruptor para sim ou não. No "Qual das três informações você usaria numa conta?", a tela com as três linhas ao lado dos três cartões de tipo, sem ligação entre eles; câmera parada, e a cena espera. No "Isso, os 4 minutos.", a linha dos 4 minutos ganha contorno, e o cartão número acende ao lado dela. No "E o número da sua casa", uma porta de casa com o número na placa, ao lado dos três cartões de tipo; nenhum cartão se liga a ela, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, a maquete do Lua 7 na prateleira e os três cartões de tipo soltos na bancada. Plano a plano em [aula-1.storyboard.md](../producao-flat2d/aula-1.storyboard.md).
 
-**Faça você.** Separe os dados da nave por tipo.
+**Faça você.** Separe os dados do veículo por tipo.
 
-**Pistas.** O nome inteiro é uma etiqueta. O que pode entrar em uma soma? Qual campo só admite dois estados?
+**Pistas.** Pense no uso de cada campo: entrar numa conta, dar um nome ou responder sim ou não. O 7 de Lua 7 entra em alguma conta ou faz parte do nome, como o 702 do ônibus? E qual campo só tem duas respostas?
 
 ## A pergunta do aplicativo
 
@@ -26,8 +26,8 @@ computacao-inventor-a01-p02
 
 **Faça você.** Monte a entrada e a saída do teste de partida.
 
-**Pistas.** O que muda quando a nave recarrega? Que tipo de resposta cabe numa pergunta como “pode sair”?
+**Pistas.** O que muda quando o veículo recarrega? Que tipo de resposta cabe numa pergunta como “pode sair”?
 
 ## Para observar
 
-Troquem os valores por outros do mesmo tipo. O número da nave é uma quantidade ou faz parte de um nome?
+Troquem os valores por outros do mesmo tipo. O número do veículo é uma quantidade ou faz parte de um nome?

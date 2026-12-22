@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Ordene os módulos para entregar uma amostra.",
                 "hints": [
-                  "Qual parte encontra a amostra?",
-                  "O depósito só funciona com a garra cheia."
+                  "Pergunte o que cada módulo precisa receber para funcionar.",
+                  "Qual módulo começa sem depender de nenhum outro? E quem precisa do que ele entrega?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
@@ -60,7 +60,7 @@
                   "mechanic": "aula_iv_computacao",
                   "cena": "modulos",
                   "planos": [[1, 2, 0]],
-                  "ajuste": "Ainda não sabemos onde a pedra está.",
+                  "ajuste": "A garra ainda não sabe onde a pedra está.",
                   "tente": "O módulo não recebeu o que precisava. Confira a saída do anterior.",
                   "explanation": "O sensor passou a posição para a garra. A garra entregou a pedra ao depósito."
                 }
@@ -76,7 +76,7 @@
                 "prompt": "Atenda Sul e Norte uma vez cada, em qualquer ordem.",
                 "hints": [
                   "Confira o tamanho do lote da base escolhida.",
-                  "A segunda chamada precisa atender a outra base."
+                  "Depois do teste, cada base recebeu o seu lote inteiro, uma vez só?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",

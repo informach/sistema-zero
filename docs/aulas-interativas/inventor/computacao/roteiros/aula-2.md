@@ -14,7 +14,7 @@ computacao-inventor-a02-p01
 
 **Faça você.** Chegue à antena em quatro passos sem pisar na cratera.
 
-**Pistas.** Contorne o centro por uma das bordas. Veja onde o veículo para. Em que passo ele mudou de direção?
+**Pistas.** Antes de montar, siga a grade com o dedo: por quais casas o veículo chega à antena sem passar pelo centro? Teste e veja onde o veículo para. Em que passo ele mudou de direção?
 
 ## Carteira por carteira
 
@@ -26,7 +26,7 @@ computacao-inventor-a02-p02
 
 **Faça você.** Visite as quatro casas. Recolha só as pedras.
 
-**Pistas.** Compare voltas e casas. Uma volta não obriga a fechar a garra.
+**Pistas.** Compare o número de voltas com o número de casas da faixa. Depois do teste, olhe as tentativas no vazio: em que casas a garra fechou sem precisar?
 
 ## Para observar
 

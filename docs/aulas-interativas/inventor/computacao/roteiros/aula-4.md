@@ -26,7 +26,7 @@ computacao-inventor-a04-p02
 
 **Faça você.** Calcule o saldo para viagens de 1 e 3 trechos.
 
-**Pistas.** Quantas vezes se gasta três? Gastar faz a reserva diminuir.
+**Pistas.** Quantas vezes se gasta três? Depois de gastar, a reserva fica maior ou menor que 12?
 
 ## Para observar
 

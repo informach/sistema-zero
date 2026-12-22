@@ -29,7 +29,7 @@ const dicas: Record<string, string> = {
   jogo: 'O teste joga pela pista de cima. Depois que as regras funcionarem, você poderá mudar de pista a cada jogada.',
 }
 const resultadoPrevisto: Record<string, string> = {
-  contrato: 'Com carga 3, a nave parte. O limite inclui 3.',
+  contrato: 'Com carga 3, o veículo parte. O limite inclui 3.',
   ciclo: 'Duas casas tinham pedras e a garra coletou as duas.',
   contar: 'O contador terminou em 2. A leitura 4 também entrou.',
   depurar: 'O programa inicial ignorava o 4. Após a correção, ele conta 4 e 5.',

@@ -131,7 +131,7 @@ function Pista({ p, passo }: PainelAurora) {
       className="au-grade"
       role="img"
       aria-label={
-        'Antena no alto à direita. Cratera no centro. Robô na linha ' +
+        'Antena no alto à direita. Cratera no centro. Veículo na linha ' +
         (y + 1) +
         ', coluna ' +
         (x + 1) +

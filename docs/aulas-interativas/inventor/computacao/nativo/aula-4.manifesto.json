@@ -74,7 +74,10 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Calcule o saldo para viagens de 1 e 3 trechos.",
-                "hints": ["Quantas vezes se gasta três?", "Gastar faz a reserva diminuir."],
+                "hints": [
+                  "Quantas vezes se gasta três?",
+                  "Depois de gastar, a reserva fica maior ou menor que 12?"
+                ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "custo",

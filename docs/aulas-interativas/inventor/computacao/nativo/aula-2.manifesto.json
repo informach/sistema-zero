@@ -32,15 +32,15 @@
                 "kind": "faisca_game",
                 "prompt": "Chegue à antena em quatro passos sem pisar na cratera.",
                 "hints": [
-                  "Contorne o centro por uma das bordas.",
-                  "Veja onde o veículo para. Em que passo ele mudou de direção?"
+                  "Antes de montar, siga a grade com o dedo: por quais casas o veículo chega à antena sem passar pelo centro?",
+                  "Teste e veja onde o veículo para. Em que passo ele mudou de direção?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "trilha",
                   "historia": "No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laboratório. O certo era: sobe a escada, vira à esquerda e entra na terceira porta. Só que, na pressa, ela trocou duas instruções de lugar. O Dedé seguiu a mensagem na ordem, sem pular nenhuma, e abriu a porta da sala dos professores. As instruções eram as mesmas; o que mudou foi a ordem. Uma sequência de instruções precisas, que alguém executa na ordem, é um algoritmo. Quem executa não adivinha: faz o que está escrito. Compare as duas versões e aponte as instruções que trocaram de lugar. Isso, o vira à esquerda e o entra na terceira porta. Agora pense: existe só um caminho certo até o laboratório? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai planejar o percurso de um veículo lunar.",
                   "titulo": "O caminho por mensagem",
-                  "quadro": "O robô segue a ordem dos blocos. O centro está bloqueado.",
+                  "quadro": "O veículo segue a ordem dos blocos. O centro está bloqueado.",
                   "grupos": [
                     {
                       "nome": "1º passo",
@@ -78,13 +78,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Visite as quatro casas. Recolha só as pedras.",
-                "hints": ["Compare voltas e casas.", "Uma volta não obriga a fechar a garra."],
+                "hints": [
+                  "Compare o número de voltas com o número de casas da faixa.",
+                  "Depois do teste, olhe as tentativas no vazio: em que casas a garra fechou sem precisar?"
+                ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
                   "cena": "ciclo",
                   "historia": "No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele faz assim: anda até a próxima carteira, olha em cima e, se tiver alguma coisa esquecida, põe na caixa de achados. Repare nas duas ideias juntas. A repetição faz o mesmo trecho uma vez para cada carteira, sem escrever cinco vezes a mesma coisa. E, dentro dela, a condição decide: só recolhe se tiver objeto. A fileira tem cinco carteiras, e só duas têm coisas esquecidas: um estojo e um fone. Quantas vezes o trecho se repete? Mostre com os dedos. Cinco, uma por carteira, mesmo recolhendo só duas coisas. E se o recolher ficasse fora do se, o que o Dedé faria nas carteiras vazias? Agora é a sua vez: leve o veículo até a antena sem cair na cratera e, depois, programe a garra que recolhe as pedras.",
                   "titulo": "Carteira por carteira",
-                  "quadro": "Em cada volta, avance e então decida se usa a garra.",
+                  "quadro": "Cada volta avança uma casa e depois faz a ação escolhida.",
                   "grupos": [
                     {
                       "nome": "Repetir",

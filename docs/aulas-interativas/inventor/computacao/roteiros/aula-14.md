@@ -12,9 +12,9 @@ computacao-inventor-a14-p01
 
 **Na tela.** No "o Pega-Pipoca.", na tela grande do laboratório, o jogo da dupla: uma panela no alto soltando pipocas e milhos queimados, e um pote embaixo; a dupla com o controle. No "quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina.", no painel de estado, três peças de regra acendem uma a uma, cada uma com um ícone: etiqueta de valor, placar e bandeira de chegada. No "pipoca vale 1, milho queimado vale zero", a pipoca ganha a etiqueta 1 e o milho queimado, a etiqueta 0; o milho é escuro e tem outra forma. No "O placar é uma variável", o placar mostra 0 e, quando uma pipoca cai no pote, passa para 1. No "Pipoca, pipoca, milho queimado, pipoca.", quatro coisas caem no pote, uma a cada palavra; o placar fica coberto por uma mão desenhada. No "Quantos pontos tem o placar?", o pote com as quatro coisas e o placar coberto; câmera parada, e a cena espera. No "Três, porque o milho queimado não mudou nada.", a mão sai do placar; ele refaz a contagem, 1, 2, fica em 2 no milho queimado e vai para 3. No "o Dedé só jogou partidas em que ganhava.", o Dedé comemorando uma vitória atrás da outra, com o placar em 5. No "Por que testar uma partida em que você só pega milho queimado", duas partidas lado a lado com o mesmo começo: numa, o pote cheio de pipocas; na outra, só milho queimado, com o placar sem número, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; ao fundo, uma pista lunar de corrida em colunas, com estrelas e rochas, sem placar. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
-**Faça você.** Programe a corrida. Uma estrela vale 1 e a meta é 2.
+**Faça você.** Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.
 
-**Pistas.** Compare a mudança no placar ao pegar uma estrela. Um caminho de rochas deve terminar com zero.
+**Pistas.** Teste e olhe o placar a cada coluna: ele muda só quando deve? Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?
 
 ## A fase mais longa
 
@@ -24,9 +24,9 @@ computacao-inventor-a14-p02
 
 **Na tela.** No "que só termina com 8 pontos.", na tela grande, o Pega-Pipoca com um 8 desenhado num balão de pedido da turma; a dupla na frente. No "O Dedé mudou o título para fase dois", o título do jogo troca para fase dois; as três peças de regra no painel não mudam. No "a partida acabou de novo no quinto ponto.", o placar chega a 5 e a tela de fim de jogo aparece; a turma em silhueta faz cara de decepção. No "reproduzir o erro, jogando até o quinto ponto", no quadro de hipótese, quatro passos acendem um a um: reproduzir, hipótese, mudar uma peça e testar de novo. No "fazer a pipoca valer 2 para chegar mais rápido", o Dedé tenta trocar a etiqueta da pipoca para 2, e a Debinha segura a mão dele; a etiqueta continua em 1. No "a peça que diz quanto vale a pipoca está errada?", as três peças da regra paradas, sem destaque; câmera parada, e a cena espera. No "Não está", a peça do valor ganha um visto; as outras duas continuam sem marca. No "qual peça da regra você mudaria", a peça do valor com o visto e as outras duas sem marca, paradas, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, a pista lunar de corrida com estrelas e rochas e um placar em zero. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
-**Faça você.** Ajuste a meta para 3 sem mudar o valor dos objetos.
+**Faça você.** Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.
 
-**Pistas.** Compare a meta nova com a da primeira fase. Troque apenas a condição de encerramento.
+**Pistas.** Execute a fase como está. Com quantos pontos ela termina? Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?
 
 ## Para observar
 

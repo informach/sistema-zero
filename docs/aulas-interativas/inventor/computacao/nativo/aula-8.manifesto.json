@@ -32,8 +32,8 @@
                 "kind": "faisca_game",
                 "prompt": "Reconstrua o recado na ordem dos números.",
                 "hints": [
-                  "Use o número e não a ordem de chegada.",
-                  "O pacote do meio tem número dois."
+                  "Cada pacote tem duas partes: o número e o pedaço do recado. Qual delas diz a ordem?",
+                  "Teste e leia o recado montado. Ele forma uma palavra? Qual número ficou fora do lugar?"
                 ],
                 "config": {
                   "mechanic": "aula_iv_computacao",
@@ -83,7 +83,7 @@
                   "cena": "protocolo",
                   "historia": "Na rodada seguinte, a frase tinha três cartões de novo, mas chegaram assim: o dois, outra cópia do dois e o três. Um colega achou que o cartão dois tinha se perdido e levou de novo, e o um ficou pelo caminho. A dupla tinha combinado um acordo: cada cartão leva um número, quem recebe confere os números e pede de volta o que faltar. Um acordo assim, seguido igual por quem manda e por quem recebe, se chama protocolo, e a internet funciona com eles. Pelo acordo, que número o Dedé precisa pedir de novo? Mostre com os dedos. O um, que nunca chegou. Agora pense: se só o Dedé conhecesse esse acordo, o que aconteceria quando ele pedisse o cartão que faltou? Por quê? Agora é a sua vez: remonte o recado pelos números e, depois, recupere a mensagem que chegou com falta e repetição.",
                   "titulo": "O cartão repetido",
-                  "quadro": "Recebidos 1, 3, 3. Confirme só com 1, 2 e 3.",
+                  "quadro": "Recebidos 1, 3, 3. O recado completo tem os pacotes 1, 2 e 3.",
                   "grupos": [
                     {
                       "nome": "Cópia de 3",

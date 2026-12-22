@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Recupere a versão editável do dia 8 e trabalhe em uma cópia.",
+                "prompt": "Recupere a versão aprovada no dia 8 num formato que ainda dê para editar, sem perder o original.",
                 "hints": [
                   "Compare dia e tipo, não só a data.",
                   "Qual opção deixa a versão aprovada disponível?"

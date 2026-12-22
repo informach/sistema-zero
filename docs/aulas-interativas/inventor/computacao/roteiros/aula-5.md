@@ -26,7 +26,7 @@ computacao-inventor-a05-p02
 
 **Faça você.** Some 2 só às cargas de até 2 unidades.
 
-**Pistas.** A última ficha está exatamente no limite. Acrescentar energia preserva o que já havia.
+**Pistas.** Leia a regra escolhida com cada carga, 1, 4 e 2. Quais entram? Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois do teste.
 
 ## Para observar
 

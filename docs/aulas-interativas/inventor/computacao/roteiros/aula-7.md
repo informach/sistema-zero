@@ -14,7 +14,7 @@ computacao-inventor-a07-p01
 
 **Faça você.** Ligue A a D passando por uma única estação.
 
-**Pistas.** Uma das pontas da nova ligação deve alcançar D. Siga as linhas da estação escolhida.
+**Pistas.** Siga com o dedo as linhas que saem de A. Até onde a mensagem já chega? Para D entrar na rede, uma ponta da ligação nova fica em D. Onde fica a outra?
 
 ## Quando uma ligação cai
 

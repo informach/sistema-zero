@@ -166,7 +166,7 @@ export function simular(c: Cenario, p: Blocos, passo: number): string {
         ? it.map((x) => x + ' → ' + (x >= 3 ? 'Sim' : 'Não')).join('   /   ')
         : a !== 1
           ? 'Falta uma medida de carga'
-          : 'A saída não informa se a nave parte.'
+          : 'A saída não informa se o veículo parte.'
     case 'versoes':
       return l(0) + ' • ' + (b ? 'Cópia criada' : 'Original sobrescrito')
     case 'sinal':

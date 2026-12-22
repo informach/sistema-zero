@@ -26,7 +26,7 @@ computacao-inventor-a10-p02
 
 **Faça você.** Permita só o necessário para gravar e feche o acesso ao terminar.
 
-**Pistas.** O aviso é de voz. A lista de amigos e o local não entram no áudio.
+**Pistas.** Para cada acesso, pergunte: para gravar o aviso, o gravador precisa disso? Contatos e localização mudam alguma coisa no áudio? E depois que a gravação acaba?
 
 ## Para observar
 

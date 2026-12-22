@@ -1,14 +1,14 @@
 Oi! Eu sou a Helena, e eu acompanho a turma no laboratório de projetos da escola, onde a equipe prepara a Missão Aurora. Repare no aplicativo de ônibus da Debinha. Ele mostra a linha 702, a chegada em 4 minutos e se o ônibus está lotado: sim. As três parecem dados iguais, mas cada uma serve para uma coisa. Com o 4 dá para fazer conta: daqui a 2 minutos, faltam 2. Já o 702 é o nome da linha, e ninguém soma 1 ao 702. E o lotado só pode ser sim ou não. Na programação, esses jeitos de usar se chamam tipos de dados: texto, número e o tipo lógico, de sim ou não. Qual das três informações você usaria numa conta? Aponte. Isso, os 4 minutos. E o número da sua casa: ele é texto ou número? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai separar os dados de um veículo lunar.
 
-Separe os dados da nave por tipo.
+Separe os dados do veículo por tipo.
 
-O nome inteiro é uma etiqueta.
+Pense no uso de cada campo: entrar numa conta, dar um nome ou responder sim ou não.
 
-O que pode entrar em uma soma? Qual campo só admite dois estados?
+O 7 de Lua 7 entra em alguma conta ou faz parte do nome, como o 702 do ônibus? E qual campo só tem duas respostas?
 
 Cada dado tem um tipo pelo uso: número entra em conta, texto dá nome, e o tipo lógico só guarda sim ou não, como no aplicativo de ônibus da Debinha.
 
-O sete identifica a nave junto com Lua.
+O sete identifica o veículo junto com Lua.
 
 Conte as células. Depois observe que o sinal só pode estar ligado ou desligado.
 
@@ -18,7 +18,7 @@ Na cantina, o aplicativo do cartão da escola responde uma pergunta só: dá par
 
 Monte a entrada e a saída do teste de partida.
 
-O que muda quando a nave recarrega?
+O que muda quando o veículo recarrega?
 
 Que tipo de resposta cabe numa pergunta como “pode sair”?
 
@@ -26,7 +26,7 @@ Definir um problema é dizer o que entra, o que sai e a regra que liga os dois, 
 
 A regra compara uma medida com três. O nome ou a cor não dão essa medida.
 
-A tela precisa responder à pergunta de partida, não identificar a nave.
+A tela precisa responder à pergunta de partida, não identificar o veículo.
 
 O programa recebe uma quantidade e devolve uma decisão. Três já atende ao limite.
 
@@ -34,9 +34,9 @@ No primeiro dia, a Debinha mandou ao Dedé, por mensagem, o caminho do laborató
 
 Chegue à antena em quatro passos sem pisar na cratera.
 
-Contorne o centro por uma das bordas.
+Antes de montar, siga a grade com o dedo: por quais casas o veículo chega à antena sem passar pelo centro?
 
-Veja onde o veículo para. Em que passo ele mudou de direção?
+Teste e veja onde o veículo para. Em que passo ele mudou de direção?
 
 Quem executa segue as instruções na ordem em que estão escritas, como o Dedé com a mensagem da Debinha. Trocar a ordem muda onde se chega, e pode existir mais de um caminho certo.
 
@@ -50,9 +50,9 @@ No fim da aula, o Dedé ficou de recolher o que a turma esqueceu na fileira. Ele
 
 Visite as quatro casas. Recolha só as pedras.
 
-Compare voltas e casas.
+Compare o número de voltas com o número de casas da faixa.
 
-Uma volta não obriga a fechar a garra.
+Depois do teste, olhe as tentativas no vazio: em que casas a garra fechou sem precisar?
 
 A repetição faz o mesmo trecho uma vez para cada lugar, e a condição dentro dela decide o que fazer em cada um, como o Dedé recolhendo o que ficou nas carteiras.
 
@@ -66,9 +66,9 @@ Na quadra, a turma fez um desafio de embaixadinhas, e a Debinha anotou o resulta
 
 Conte as leituras de 4 ou mais.
 
-Quatro também conta.
+Leia a regra escolhida com a leitura 4: ela entra na contagem?
 
-Uma leitura forte acrescenta uma ocorrência, seja qual for seu valor.
+A pergunta é quantas leituras foram fortes ou quanto elas somam? Lembre do 27 do Dedé nas embaixadinhas.
 
 Um contador começa em zero e sobe um cada vez que a regra vale, seja qual for o valor, como a Debinha contando os colegas das embaixadinhas.
 
@@ -80,15 +80,15 @@ Seis e quatro entraram na contagem. O total foi dois.
 
 No laboratório, a equipe montou o aplicativo do cineclube da escola. O filme de sexta é para quem tem 12 anos ou mais, e uma ferramenta de inteligência artificial sugeriu a regra: libera se a idade for maior que 12. O Dedé testou com 10 anos, e o aplicativo barrou. Testou com 15, e liberou. Aí a Debinha, que tem exatamente 12, tentou entrar e foi barrada. Sugestão de máquina é um palpite, e palpite se testa. O jeito é reproduzir o erro, pensar numa hipótese e mudar só uma parte. Responda com o polegar: pela regra sugerida, 12 é maior que 12? Não é, e por isso a Debinha ficou de fora. Por que os testes com 10 e com 15 não pegaram esse erro? E que palavra da regra você trocaria? Agora é a sua vez: conte as leituras fortes da antena e, depois, conserte a regra que uma ferramenta sugeriu.
 
-Teste a regra com 4. Ajuste o contador para incluir o limite.
+Execute a regra sugerida, descubra por que ela não chega ao resultado certo e mude só o necessário.
 
-Repare na leitura do meio.
+Execute sem editar e compare com o resultado certo. Que leitura ficou de fora?
 
 Maior e maior ou igual dão o mesmo resultado para cinco. E para quatro?
 
 Sugestão de uma ferramenta é palpite: reproduza o erro com a mesma entrada, teste o valor do limite e mude uma parte só, como a equipe fez com a idade 12 do cineclube.
 
-A comparação descartou um valor que precisávamos incluir ou aceitou o menor.
+A comparação deixou de fora um valor que devia entrar ou aceitou o menor.
 
 O contador deve subir de um em um para cada leitura aceita.
 
@@ -116,7 +116,7 @@ Calcule o saldo para viagens de 1 e 3 trechos.
 
 Quantas vezes se gasta três?
 
-Gastar faz a reserva diminuir.
+Depois de gastar, a reserva fica maior ou menor que 12?
 
 O gasto é o número de viagens vezes o preço de uma, e o saldo é o que tinha menos o gasto, como no cartão de ônibus da Debinha. Uma regra com o gasto fixo só acerta um caso.
 
@@ -146,9 +146,9 @@ Agora a dupla quer uma fonte de cura no jogo: cada personagem com vida até 3 ga
 
 Some 2 só às cargas de até 2 unidades.
 
-A última ficha está exatamente no limite.
+Leia a regra escolhida com cada carga, 1, 4 e 2. Quais entram?
 
-Acrescentar energia preserva o que já havia.
+Recarregar acrescenta energia ou troca o que havia? Olhe a primeira ficha depois do teste.
 
 Percorra a lista e faça a mesma pergunta em cada ficha. Somar guarda o valor que já havia, e até 3 inclui o próprio 3, como na fonte de cura do jogo da dupla.
 
@@ -162,13 +162,13 @@ Para a feira de ciências, a equipe vai fazer um vídeo de um minuto sobre o ve�
 
 Ordene os módulos para entregar uma amostra.
 
-Qual parte encontra a amostra?
+Pergunte o que cada módulo precisa receber para funcionar.
 
-O depósito só funciona com a garra cheia.
+Qual módulo começa sem depender de nenhum outro? E quem precisa do que ele entrega?
 
 Módulos são partes que recebem alguma coisa e entregam outra. Cada um depende do que o anterior entregou, como o roteiro, a gravação e a edição do vídeo da feira.
 
-Ainda não sabemos onde a pedra está.
+A garra ainda não sabe onde a pedra está.
 
 O módulo não recebeu o que precisava. Confira a saída do anterior.
 
@@ -180,7 +180,7 @@ Atenda Sul e Norte uma vez cada, em qualquer ordem.
 
 Confira o tamanho do lote da base escolhida.
 
-A segunda chamada precisa atender a outra base.
+Depois do teste, cada base recebeu o seu lote inteiro, uma vez só?
 
 Uma rotina tem nome e recebe um número: cada chamada usa o número do seu caso, como a rotina montar kits da Debinha, chamada uma vez para cada turma.
 
@@ -194,9 +194,9 @@ Na gincana, cada equipe ficou num ponto da escola com um rádio: portaria, quadr
 
 Ligue A a D passando por uma única estação.
 
-Uma das pontas da nova ligação deve alcançar D.
+Siga com o dedo as linhas que saem de A. Até onde a mensagem já chega?
 
-Siga as linhas da estação escolhida.
+Para D entrar na rede, uma ponta da ligação nova fica em D. Onde fica a outra?
 
 Num grafo, cada linha liga dois vizinhos nos dois sentidos, e a mensagem pode pular de vizinho em vizinho, como nos rádios da gincana.
 
@@ -226,9 +226,9 @@ Na última prova da gincana, a Debinha tinha de mandar ao Dedé a frase secreta 
 
 Reconstrua o recado na ordem dos números.
 
-Use o número e não a ordem de chegada.
+Cada pacote tem duas partes: o número e o pedaço do recado. Qual delas diz a ordem?
 
-O pacote do meio tem número dois.
+Teste e leia o recado montado. Ele forma uma palavra? Qual número ficou fora do lugar?
 
 Uma mensagem viaja em pacotes numerados que podem chegar fora de ordem. Quem recebe monta pelo número, como os cartões da frase secreta da gincana.
 
@@ -256,7 +256,7 @@ O destino ignorou a cópia, recuperou o dois e confirmou o conjunto completo.
 
 A Debinha precisa mudar só o título do cartaz da feira. Na pasta, há três arquivos com quase o mesmo nome: cartaz final, cartaz final 2 e cartaz final de verdade. O nome não ajuda. O que ajuda são as informações sobre o arquivo, como a data de alteração e o formato. Elas se chamam metadados. O formato diz o que dá para fazer: o arquivo do editor guarda as camadas; a imagem pronta serve para mostrar, mas virou uma figura só. Eu aprovei o cartaz na segunda-feira, e na terça o Dedé mexeu nas cores sem avisar. Olhe as datas e aponte o arquivo alterado por último. Isso, o de terça, com as cores do Dedé. Para mudar o título sem perder o cartaz aprovado, o que ela faz antes de começar a editar? Guarde essa ideia, porque daqui a pouco é você quem vai recuperar uma versão do arquivo da missão.
 
-Recupere a versão editável do dia 8 e trabalhe em uma cópia.
+Recupere a versão aprovada no dia 8 num formato que ainda dê para editar, sem perder o original.
 
 Compare dia e tipo, não só a data.
 
@@ -306,9 +306,9 @@ Para o cartaz da feira, a Debinha instalou um editor de fotos no tablet do labor
 
 Permita só o necessário para gravar e feche o acesso ao terminar.
 
-O aviso é de voz.
+Para cada acesso, pergunte: para gravar o aviso, o gravador precisa disso?
 
-A lista de amigos e o local não entram no áudio.
+Contatos e localização mudam alguma coisa no áudio? E depois que a gravação acaba?
 
 Dê ao aplicativo só a permissão de que a tarefa precisa e feche quando terminar, como a Debinha com o editor de fotos, que só precisava das fotos.
 
@@ -416,11 +416,11 @@ A segunda série produziu duas unidades a menos. A conclusão vale para este mod
 
 A dupla programou um jogo, o Pega-Pipoca. A panela solta pipocas e milhos queimados, e você mexe o pote para pegar. A regra do jogo tem três peças: quanto vale cada coisa, onde o placar guarda os pontos e quando a partida termina. Na primeira versão, pipoca vale 1, milho queimado vale zero, e a partida termina quando o placar chega a 5. O placar é uma variável: ele começa em zero e muda a cada pipoca. Pipoca, pipoca, milho queimado, pipoca. Quantos pontos tem o placar? Mostre com os dedos. Três, porque o milho queimado não mudou nada. Para testar, o Dedé só jogou partidas em que ganhava. Por que testar uma partida em que você só pega milho queimado é tão importante quanto testar a vitória? Guarde essa ideia, porque daqui a pouco é você quem vai programar uma corrida por turnos.
 
-Programe a corrida. Uma estrela vale 1 e a meta é 2.
+Programe a corrida pela descrição do jogo: quanto vale cada coisa e quando a partida termina.
 
-Compare a mudança no placar ao pegar uma estrela.
+Teste e olhe o placar a cada coluna: ele muda só quando deve?
 
-Um caminho de rochas deve terminar com zero.
+Imagine uma partida em que você só pega rochas. Com que placar ela deveria terminar?
 
 A regra de um jogo tem peças: quanto vale cada coisa, o placar que guarda os pontos e quando a partida termina. Teste a vitória e a partida sem pontos, como no Pega-Pipoca.
 
@@ -432,11 +432,11 @@ O placar distingue estrelas de rochas e a partida termina ao atingir dois pontos
 
 A turma pediu uma fase mais difícil do Pega-Pipoca, que só termina com 8 pontos. O Dedé mudou o título para fase dois e chamou a turma. Só que a partida acabou de novo no quinto ponto. Antes de mudar tudo, a Debinha seguiu um método: reproduzir o erro, jogando até o quinto ponto, pensar em qual peça da regra fez a partida acabar antes, mudar só essa peça e testar de novo. E ela não deixou o Dedé fazer a pipoca valer 2 para chegar mais rápido, porque aí seria outro jogo. Responda com o polegar: a peça que diz quanto vale a pipoca está errada? Não está: cada pipoca soma 1, como deveria. Então, qual peça da regra você mudaria, e como testaria se a fase dois termina na hora certa? Agora é a sua vez: programe a corrida com placar e meta e, depois, ajuste a regra para uma fase mais longa.
 
-Ajuste a meta para 3 sem mudar o valor dos objetos.
+Execute a fase montada, descubra qual peça faz a corrida acabar antes e mude só essa.
 
-Compare a meta nova com a da primeira fase.
+Execute a fase como está. Com quantos pontos ela termina?
 
-Troque apenas a condição de encerramento.
+Das três peças da regra, qual decide quando a partida acaba? As outras já funcionavam?
 
 Para mudar o jogo, reproduza o erro, ache a peça da regra que causa o problema e mude só ela, como a Debinha fez na fase dois do Pega-Pipoca.
 
@@ -452,7 +452,7 @@ Crie uma página de jogo com título, meta e tema.
 
 O título dá uma identidade à página.
 
-Defina a meta e escolha as cores.
+Quem abrir a página sem você do lado vai saber como ganhar?
 
 Uma página de jogo diz o que é, como se joga, como termina e quem fez, e muda junto quando a regra muda, como o manual do Pega-Pipoca da Debinha.
 
@@ -466,13 +466,13 @@ A dupla quer mostrar o Pega-Pipoca numa página do mural da escola. Antes, a Deb
 
 Prepare o mural da turma com autorização e créditos.
 
-Confira a permissão para a imagem escolhida.
+De quem é cada imagem da capa, e quem já disse que pode usar?
 
-Registre tanto o trabalho da equipe quanto o apoio usado.
+Quem ajudou a fazer o jogo além de você? E quem combinou de ver o mural?
 
 Antes de publicar, confira a autorização de cada imagem de pessoa, dê crédito a todos que ajudaram, inclusive a base pronta e as ferramentas, e escolha quem vai ver, como na página do Pega-Pipoca.
 
-A foto ainda não tem autorização. Escolha a capa que podemos usar.
+Quem aparece na foto ainda não autorizou. Escolha uma capa que já pode ser usada.
 
 Confira quem contribuiu e limite a visualização ao público combinado.
 

@@ -14,7 +14,7 @@ computacao-inventor-a08-p01
 
 **Faça você.** Reconstrua o recado na ordem dos números.
 
-**Pistas.** Use o número e não a ordem de chegada. O pacote do meio tem número dois.
+**Pistas.** Cada pacote tem duas partes: o número e o pedaço do recado. Qual delas diz a ordem? Teste e leia o recado montado. Ele forma uma palavra? Qual número ficou fora do lugar?
 
 ## O cartão repetido
 
