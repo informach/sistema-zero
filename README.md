@@ -5,6 +5,10 @@ identidade, pagamentos, área do aluno, painel admin e mensageria, atrás de um 
 Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma independente
 (Railway), compartilhando uma lib comum e **um único Postgres** (um schema por serviço).
 
+## Produção de aulas animadas
+
+Consulte o [guia do Estúdio para produzir, transferir e revisar aulas](scripts/cursos/estudio/README.md). O pacote de edição do EdiAula inclui as cenas originais do EdiSVG e o áudio.
+
 ## Arquitetura
 
 ```

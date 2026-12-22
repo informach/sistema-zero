@@ -32,7 +32,7 @@ summary{font-weight:600;padding:10px 0}details{margin-top:12px}a{color:#1c56d2}
 <main><aside><select id="curso" aria-label="Curso"></select><input id="busca" type="search" placeholder="Buscar aula, clipe ou personagem" aria-label="Busca"><div class="sub" id="count"></div><div id="items"></div></aside>
 <section>
 <div class="sub" id="kicker"></div><h1 id="title"></h1><p id="direction"></p>
-<nav><button type="button" class="primary" id="preview">Gerar prévia</button><button type="button" id="mount">Montar com voz</button><button type="button" id="film">Renderizar MP4</button><button type="button" id="package">Copiar para Projetos</button><button type="button" id="refresh">Reler roteiros</button></nav>
+<nav><button type="button" id="preview">Gerar prévia</button><button type="button" id="mount">Montar com voz</button><button type="button" class="primary" id="editable">ZIP editável do trecho</button><button type="button" id="film">MP4 para conferência</button><button type="button" id="package">Copiar para Projetos</button><button type="button" id="refresh">Reler roteiros</button></nav>
 <div id="msg" role="status"></div>
 <article id="stage"><div id="screen"></div><div id="work"><h2>Fala e direção</h2><div id="words"></div><div id="audio"></div></div></article>
 <div id="cut" class="line"><label>Início em segundos<input id="from" type="number" min="0" step="0.1" value="0"></label><label>Fim em segundos<input id="to" type="number" min="0.1" step="0.1" value="5"></label><button type="button" id="sample">Conferir trecho</button></div>
@@ -94,6 +94,7 @@ function display(data){
  $('copy').hidden=!$('dest').textContent
  $('package').disabled=!d.folder
  $('cut').style.display=d.voz?'flex':'none'
+ $('editable').disabled=!d.receita||!d.voz
  $('mount').disabled=$('film').disabled=!d.voz
  $('audio').replaceChildren()
  if(d.voz)el($('audio'),'audio','',{src:uri('voz'),controls:true,preload:'none'})
@@ -104,7 +105,7 @@ function display(data){
  $('events').replaceChildren()
  for(const c of d.control)el($('events'),'p','“'+c.ancora+'”   ·   '+(c.pose||c.mecanismo||c.alvo)+(c.pausaS?'   ·   Pausa de '+c.pausaS+' s':'')+'   '+(c.detalhe||''))
  $('raw').value=JSON.stringify(spec,null,2)
- note(d.trecho?'Prévia de trecho. O filme completo não foi substituído.':d.kit?'Kit salvo na pasta Kits.':d.entrega?'Cópia salva na pasta Projetos.':d.erro||d.avisos.join(' · ')||(d.rascunho?'Ensaio sem voz. Os tempos são estimados.':d.filme?'MP4 e projeto EdiAula disponíveis.':d.projeto?'Projeto editável com voz.':d.receita?'Pronto para a prévia.':'Modelo inicial. Confira as peças e os gestos antes de salvar.'),!!d.erro||!!d.avisos.length)
+ note(d.editavel?'ZIP salvo em Editaveis. Abra como pacote no EdiAula e salve cada cena no EdiSVG antes de exportar.':d.trecho?'Prévia de trecho. O filme completo não foi substituído.':d.kit?'Kit salvo na pasta Kits.':d.entrega?'Cópia salva na pasta Projetos.':d.erro||d.avisos.join(' · ')||(d.rascunho?'Ensaio sem voz. Os tempos são estimados.':d.filme?'MP4 e projeto EdiAula disponíveis.':d.projeto?'Projeto editável com voz.':d.receita?'Pronto para a prévia.':'Modelo inicial. Confira as peças e os gestos antes de salvar.'),!!d.erro||!!d.avisos.length)
  showList();editor()
 }
 const tabs=['Peças','Ilustrações','Elenco','Falas','Gestos','Sons','Câmera','Biblioteca','Modelos','Sincronia','Histórico','Aula']
@@ -215,6 +216,7 @@ $('apply').onclick=()=>{try{const value=JSON.parse($('raw').value);if(!Array.isA
 $('save').onclick=()=>{try{action('salvar',JSON.stringify({edicao:d.edicao,spec:JSON.parse($('raw').value)}))}catch(err){note(err.message,true)}}
 $('undo').onclick=()=>{if(clean())display(d)}
 $('upload').onsubmit=e=>{e.preventDefault();action('importar',new FormData(e.target))}
+$('editable').onclick=()=>action('editavel')
 $('preview').onclick=()=>action('ensaio');$('mount').onclick=()=>action('montar');$('film').onclick=()=>action('render')
 $('refresh').onclick=()=>action('atualizar')
 $('sample').onclick=()=>action('trecho',JSON.stringify({start:$('from').valueAsNumber,end:$('to').valueAsNumber}))

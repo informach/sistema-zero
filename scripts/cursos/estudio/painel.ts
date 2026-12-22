@@ -8,6 +8,7 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { editable } from './editavel'
 import { art, read, sha, work } from './kit'
 import { receive, request } from './mcp'
 import { register } from './medidas'
@@ -64,7 +65,6 @@ export function deliver(e: Entry) {
   mkdirSync(dest)
   for (const f of [
     e.c.clipe + '.edisvg',
-    e.c.clipe + '.ediaula',
     'aula.mp4',
     'voz.mp3',
     'sons.json',
@@ -240,6 +240,15 @@ const server = Bun.serve({
           register(e, await req.json())
           return json(detail(e))
         }
+        if (
+          u.pathname === '/editavel' ||
+          u.pathname === '/editavel-aula' ||
+          u.pathname === '/editavel-ensaio'
+        ) {
+          const rows = u.pathname === '/editavel' ? [e] : group(entries, e)
+          const entrega = await editable(rows, u.pathname === '/editavel-ensaio')
+          return json({ ...detail(e), entrega, editavel: true })
+        }
         if (u.pathname === '/unir')
           return json({ ...detail(e), entrega: (await assemble(entries, e)).pasta })
         if (u.pathname === '/lote-aula' || u.pathname === '/ensaio-aula') {
@@ -260,7 +269,12 @@ const server = Bun.serve({
           await render(e.key, true, dir, false, { start, end })
           return json({ ...detail(e), trecho: true })
         }
-        if (u.pathname === '/entregar') return json({ ...detail(e), entrega: deliver(e) })
+        if (u.pathname === '/entregar') {
+          const zip = await editable([e], !report(e).projeto)
+          const folder = deliver(e)
+          copyFileSync(zip, join(folder, e.c.clipe + '.zip'))
+          return json({ ...detail(e), entrega: folder })
+        }
         if (u.pathname === '/salvar') {
           const data = await req.json()
           const current = existsSync(e.file) ? read(e.file) : ''

@@ -24,8 +24,9 @@ input{cursor:text;flex:1;min-width:150px}.filter{margin:18px 0}select{max-width:
 <div class="row top"><h1>Três pilotos de aula</h1><small>Revisão 9 &nbsp; · &nbsp; 22 dez 2026 &nbsp; · &nbsp; Full HD</small></div>
 <div class="grid"><div><video controls playsinline preload="metadata" aria-label="Piloto selecionado"><track kind="captions" srclang="pt-BR" label="Português"></video><nav aria-label="Ir para uma cena"></nav><div id="info" aria-live="polite"></div></div>
 <aside aria-label="Escolher um piloto"><div class="box"><b>Como assistir</b><p>A versão contínua do Faísca reúne duas partes. Arquiteto e Pais mostram a abertura de cada aula. Ative as legendas no player.</p><a href="projetos/provas/gestos.html">Conferir os gestos dos 13 avatares</a><br><a href="projetos/provas/bracos.mp4">Braços da Debinha e da Helena · ¼×</a><br><a href="projetos/provas/palmas.mp4">Ver as palmas em câmera lenta · ¼×</a><br><a href="projetos/provas/palmas.png">Ampliar os três momentos da palma</a><p><b>Figurino da família</b></p><a href="projetos/provas/helena.png">Helena de corpo inteiro</a><br><a href="projetos/provas/golas.png">Golas e colar</a> · <a href="projetos/provas/cinturas.png">Cinturas</a><p><b>Psicóloga convidada</b></p><a href="projetos/provas/vivi.svg">Vivianne Lima · Vivi</a> · <a href="projetos/provas/vivi.edisvg" download>EdiSVG</a><br><a href="projetos/provas/vivi-voz.mp4">Ouvir ViviPro · teste de 3 s</a></div></aside></div>
-<section id="arquivos"><details><summary><h3>Quatro projetos de vídeo e provas visuais</h3></summary>
-<p>As duas partes do Faísca ficam separadas para encaixar nas atividades da plataforma. O EdiSVG guarda os desenhos, movimentos e a voz. O EdiAula referencia o MP4 na pasta deste computador.</p>
+<section id="arquivos"><details><summary><h3>Pacotes editáveis e provas visuais</h3></summary>
+<p><a href="projetos/faisca-aula-1.zip">Baixar aula 1 completa do Faísca para edição</a></p>
+<p>As duas partes do Faísca ficam separadas para encaixar nas atividades da plataforma. O EdiSVG guarda os desenhos, movimentos e a voz. Abra o ZIP pelo comando Abrir aula empacotada do EdiAula. Use Editar no EdiSVG e salve cada cena antes de exportar.</p>
 <div class="files"><div id="parts"></div><div><img src="projetos/provas/realizador.png" alt="André e Débora na cartela para alunos adultos"><p>Realizador · Estudo visual para alunos adultos</p><a href="projetos/provas/realizador.edisvg">Cartela editável</a><a href="projetos/provas/realizador.png">PNG</a></div></div></details></section>
 <section id="direcao"><div class="tag">Preparação editorial</div><h2>Direção dos cursos</h2>
 <p>O catálogo inclui o Faísca, os cursos para pais e a Educação financeira do Arquiteto. Os três pilotos acima demonstram quatro desses trechos. As demais fichas orientam a produção.</p>
@@ -55,7 +56,7 @@ pilots.forEach((p,i)=>{
  const b=document.createElement('button');sidebar.insertBefore(b,$('.box'));b.onclick=()=>pick(i)
  el(b,'img','',{src:p.file+'.jpg?v='+p.revision,alt:''});const d=el(b,'div','');el(d,'strong',p.name);el(d,'small',p.course);el(d,'small',clock(Math.round(p.duration)))
  p.ids.forEach((k,j)=>{const {folder,clip}=parts[k];el($('#parts'),'p',p.name+' · Parte '+(j+1));const links=el($('#parts'),'div','',{className:'links'})
- for(const [label,file] of [['EdiSVG',clip+'.edisvg'],['EdiAula',clip+'.ediaula'],['Vídeo','aula.mp4'],['Falas','voz.mp3'],['Mix','narracao.mp3'],['Receita','direcao.json']])el(links,'a',label,{href:folder+'/'+file})})
+ for(const [label,file] of [['EdiSVG',clip+'.edisvg'],['ZIP editável do EdiAula',clip+'.zip'],['Vídeo','aula.mp4'],['Falas','voz.mp3'],['Mix','narracao.mp3'],['Receita','direcao.json']])el(links,'a',label,{href:folder+'/'+file})})
 })
 el($('#parts'),'p','Provas de 20 segundos')
 for(const [title,id] of [['Gestos do Faísca','faisca-1'],['Vozes de Dedé e Debinha','pais']])el($('#parts'),'a',title,{href:'projetos/provas/'+id+'.mp4'})
