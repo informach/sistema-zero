@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades. Rever: “No vídeo: corte cada lado em dezenas e unidades.”
-2. **Agora outro caso:** Agora 34 por 12, sem nenhuma área pronta. Corte os lados. Rever: “No vídeo: os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir.”
+2. **Agora outro caso:** Agora 27 por 13, sem nenhuma área pronta. Corte os lados. Rever: “No vídeo: os quatro pedaços cobrem o retângulo inteiro, sem sobrar nem repetir.”
 
 **Verificação da apostila:** Um retângulo mede 26 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas? Referência para quem acompanha: As parcelas são 200, 100, 60 e 30; a soma é 390.
 

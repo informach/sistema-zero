@@ -687,11 +687,337 @@ export const CASO_ANTES_DO_INVENTOR: Readonly<Record<number, AulaFaiscaMomento>>
 }
 
 /**
- * O momento 2 de antes, nas aulas em que a previsão do momento 2 comparava com o caso do momento 1 e o
- * passo da faixa de chegada a copia ou a herda: I01 a I04 (o Arquiteto A01, A02, A11 e A12 repetem a
- * previsão do Inventor) e I26 (o Arquiteto A31 fica com a previsão do Inventor).
+ * O momento 2 de antes, pela aula do Inventor: o das 19 aulas que repetiam o caso do Construtor e
+ * ganharam caso próprio também no momento 2 (revisão de 22/12/2026). O passo da faixa de chegada copia
+ * ou herda a previsão do Inventor (o Arquiteto A01, A02, A11, A12 e A31), então o momento inteiro fica.
  */
 export const MOMENTO2_ANTES_DO_INVENTOR: Readonly<Record<number, AulaFaiscaMomento>> = {
+  9: {
+    prompt: 'Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.',
+    hints: ['Pule blocos até o 30. Se não sobrar nada, é o último do bloco.'],
+    rever: rever(9, 2),
+    config: {
+      mechanic: 'aula_con_ciclo',
+      momento: 2,
+      bloco: ['estrela', 'circulo', 'quadrado'],
+      mostra: 9,
+      posicao: 30,
+      marcado: true,
+      plano: ['Achar o bloco', 'Pular blocos', 'Ver a sobra'],
+      tema: '#0b7a54',
+      previsao: {
+        pergunta: 'Na posição 30, o resto por 3 vai ser zero?',
+        opcoes: ['Sim', 'Não'],
+      },
+      porque: {
+        pergunta: 'Por que quadrado?',
+        itens: [
+          '30 fecha 10 blocos: resto zero é o último do bloco.',
+          'Resto zero é o primeiro do bloco.',
+          'Porque 30 termina em zero.',
+        ],
+      },
+    },
+    solution: {
+      mechanic: 'aula_con_ciclo',
+      figura: 'quadrado',
+      porques: [
+        {
+          figura: 'estrela',
+          text: 'Sobra zero: a posição 30 fecha o 10º bloco.',
+          marca: 'ultimo',
+        },
+        { figura: 'circulo', text: 'Círculo fica no meio do bloco.', marca: 'meio' },
+      ],
+      explanation: 'Quadrado! Sobra zero: o 30 fecha o 10º bloco.',
+      previsao: 0,
+      porque: {
+        certo: 0,
+        falas: [
+          'Quadrado! Sobra zero: o 30 fecha o 10º bloco.',
+          'Resto zero quer dizer bloco completo: cai no último.',
+          'A posição 20 também termina em zero e cai no círculo.',
+        ],
+      },
+    },
+  },
+  12: {
+    prompt: 'Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.',
+    hints: ['Primeiro a área toda, depois tire o pedaço.'],
+    rever: rever(12, 2),
+    config: {
+      mechanic: 'aula_con_area',
+      momento: 2,
+      colunas: 7,
+      linhas: 6,
+      pedaco: { x: 4, y: 0, w: 3, h: 2 },
+      contas: ['sobra'],
+      registro: [2],
+      contorno: true,
+      plano: ['Área toda', 'Tirar o pedaço', 'O que sobra'],
+      tema: '#0b7a54',
+      previsao: {
+        pergunta: '7 por 6 menos 3 por 2: a área fica acima de 30?',
+        opcoes: ['Acima', 'Abaixo'],
+      },
+      porque: {
+        pergunta: 'Por que 36?',
+        itens: [
+          '42 quadradinhos menos os 6 do pedaço.',
+          '7 + 6 + 7 + 6 = 26.',
+          'Porque 6 × 6 = 36.',
+        ],
+      },
+    },
+    solution: {
+      mechanic: 'aula_con_area',
+      lacunas: [
+        {
+          certo: 36,
+          erros: [
+            { valor: 42, fala: '42 era antes de tirar.' },
+            { valor: 26, fala: '26 é o contorno. A área conta os quadradinhos.' },
+            { valor: 48, fala: 'Tirar diminui.' },
+          ],
+          outro: 'Confira: a área toda, 6 linhas de 7, menos o pedaço.',
+        },
+      ],
+      diminui: 'Tirar diminui.',
+      explanation: 'Isso! 42 menos 6: sobram 36 quadradinhos.',
+      previsao: 0,
+      porque: {
+        certo: 0,
+        falas: [
+          'Isso! 42 menos 6: sobram 36 quadradinhos.',
+          '26 é o contorno. A área conta os quadradinhos.',
+          'Conta que bate por acaso não prova. 42 − 6 = 36 explica.',
+        ],
+      },
+    },
+  },
+  17: {
+    prompt: 'Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.',
+    hints: [
+      'Monte cartões listrados de várias formas e veja a tabela.',
+      'Procure um cartão listrado que respeite a regra sem ser triângulo.',
+    ],
+    rever: rever(17, 2),
+    config: {
+      mechanic: 'aula_con_pistas',
+      momento: 2,
+      regra: { forma: 'triangulo', pintura: 'listrado' },
+      respostaPorRazao: true,
+      plano: ['Montar cartões', 'Conferir a regra', 'Por quê?'],
+      tema: '#a51957',
+      previsao: {
+        pergunta: 'Um cartão listrado precisa ser triângulo?',
+        opcoes: ['Precisa', 'Não precisa'],
+      },
+      porque: {
+        pergunta: 'Por que não precisa?',
+        itens: [
+          'A regra diz que todo listrado é triângulo.',
+          'Fiz três cartões e nenhum quebrou a regra.',
+          'Um quadrado listrado respeita a regra e não é triângulo.',
+        ],
+      },
+    },
+    solution: {
+      mechanic: 'aula_con_pistas',
+      falas: ['Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.'],
+      dica: 'Teste outras formas listradas.',
+      explanation: 'Não precisa! Um listrado pode ser de outra forma e respeitar a regra.',
+      previsao: 1,
+      porque: {
+        certo: 2,
+        falas: [
+          'A regra é ao contrário: todo triângulo é listrado.',
+          'Testes não bastam. Um contraexemplo basta: o quadrado listrado.',
+          'Não precisa! Um listrado pode ser de outra forma e respeitar a regra.',
+        ],
+      },
+    },
+  },
+  14: comPassoDoInventor(doConstrutor(K2_AULAS, 9, 2), '#b5470a', [
+    {
+      pergunta: '4 símbolos, 4 molduras, 1 proibido. Passa de 12?',
+      opcoes: ['Passa', 'Não passa'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Por que 15?',
+      certo: 2,
+      cartoes: [
+        ['Porque 4 × 4 − 4.', 'Só um par é proibido: tira 1.'],
+        [
+          'Porque 8 peças dão 15 pares.',
+          '8 é o total de peças. Pares são símbolo com moldura: 4 × 4.',
+        ],
+        ['4 × 4 = 16 pares, e só um é proibido.', ''],
+      ],
+    },
+  ]),
+  15: comPassoDoInventor(doConstrutor(K3_AULAS, 15, 2), '#b5470a', [
+    {
+      pergunta: 'Com 4 caixas, precisa de 14 peças ou mais?',
+      opcoes: ['Menos de 14', '14 ou mais'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Por que 13, e não 12?',
+      certo: 0,
+      cartoes: [
+        ['Com 12 dá para ter 3 em cada caixa; a 13ª força uma caixa com 4.', ''],
+        ['Porque 12 é par.', 'Par não importa. Importa o pior caso: 3 em cada uma.'],
+        ['Porque 4 × 4 = 16, menos 3.', '16 é 4 em todas. Basta uma caixa com 4.'],
+      ],
+    },
+  ]),
+  19: comPassoDoInventor(doConstrutor(K4_AULAS, 17, 2), '#a51957', [
+    {
+      pergunta: 'Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?',
+      opcoes: ['Menos', 'Mais'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Como saber que estrela 8 e lua 5 estão certos?',
+      certo: 0,
+      cartoes: [
+        ['Os valores conferem em todas as pistas, até na terceira.', ''],
+        ['8 + 5 = 13 numa pista basta.', 'Uma pista só não basta: confira todas.'],
+        ['A estrela é maior no desenho.', 'Tamanho do desenho não é valor.'],
+      ],
+    },
+  ]),
+  22: comPassoDoInventor(doConstrutor(K4_AULAS, 16, 2), '#0b6e8a', [
+    {
+      pergunta: 'Agora 15, 12 e 5 nos dois. O total passa de 27?',
+      opcoes: ['Passa', 'Não passa'],
+      certo: 1,
+    },
+    {
+      pergunta: 'Por que 22?',
+      certo: 0,
+      cartoes: [
+        ['15 + 12 conta os 5 do meio duas vezes: 27 − 5 = 22.', ''],
+        ['15 + 12 − 5 − 5.', 'Tirou o meio duas vezes: ele conta uma vez.'],
+        ['12 + 5 + 5.', 'Faltou quem usa só A: 15 − 5 = 10.'],
+      ],
+    },
+  ]),
+  23: comPassoDoInventor(doConstrutor(K4_AULAS, 19, 2), '#0b6e8a', [
+    {
+      pergunta: '3005 − 1248 vai precisar de troca?',
+      opcoes: ['Vai', 'Não vai'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Como saber que 1757 está certo?',
+      certo: 1,
+      cartoes: [
+        ['Parece perto de 1700.', 'Parecer não confere. A soma inversa confere.'],
+        ['1757 + 1248 reconstrói 3005.', ''],
+        ['Nos milhares, 3 − 1 = 2.', 'Depois da troca, nos milhares ficou 2 − 1 = 1.'],
+      ],
+    },
+  ]),
+  24: comPassoDoInventor(doConstrutor(K4_AULAS, 20, 2), '#0b6e8a', [
+    { pergunta: '34 × 12 passa de 400?', opcoes: ['Passa', 'Não passa'], certo: 0 },
+    {
+      pergunta: 'Por que 408?',
+      certo: 0,
+      cartoes: [
+        ['300 + 40 + 60 + 8: as 4 partes do retângulo.', ''],
+        ['30 × 10 + 4 × 2 = 308.', 'Faltaram 30 × 2 e 4 × 10.'],
+        ['34 × 10 + 2.', 'O 2 multiplica o 34 todo: 34 × 2 = 68.'],
+      ],
+    },
+  ]),
+  25: comPassoDoInventor(doConstrutor(K5_AULAS, 21, 2), '#8a5a00', [
+    { pergunta: '950 ÷ 6: o resto pode ser 6?', opcoes: ['Pode', 'Não pode'], certo: 1 },
+    {
+      pergunta: 'Por que o resto é 2?',
+      certo: 1,
+      cartoes: [
+        ['O resto é o último algarismo.', 'O último é 0, e o resto é 2.'],
+        ['950 = 6 × 158 + 2, e 2 é menor que 6.', ''],
+        [
+          'Porque 9 + 5 + 0 = 14, e sobra 2.',
+          'Somar os algarismos não dá o resto por 6. Os grupos dão.',
+        ],
+      ],
+    },
+  ]),
+  29: comPassoDoInventor(doConstrutor(K4_AULAS, 18, 2), '#3f3fb5', [
+    {
+      pergunta: '47 em caixas de 6: vai sobrar peça depois das caixas cheias?',
+      opcoes: ['Sobra', 'Fica certinho'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Por que 8, e não 7?',
+      certo: 0,
+      cartoes: [
+        ['7 caixas guardam 42; as 5 peças que sobram pedem a 8ª.', ''],
+        ['Porque sobram 5 caixas.', '5 são as peças que sobram, não as caixas.'],
+        ['Porque 6 + 2 = 8.', 'Esse 2 não vem do problema: veja as peças fora.'],
+      ],
+    },
+  ]),
+  30: comPassoDoInventor(doConstrutor(K5_AULAS, 22, 2), '#3f3fb5', [
+    {
+      pergunta: 'Agora aguenta 3 kg e já tem 2475 g. Cabe mais de 500 g?',
+      opcoes: ['Mais', 'Menos'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Por que 525?',
+      certo: 1,
+      cartoes: [
+        ['Porque 2475 − 3 = 2472.', 'Unidades diferentes: passe 3 kg para gramas.'],
+        ['3 kg = 3000 g; 3000 − 2475 = 525.', ''],
+        ['Porque 3000 − 2475 = 625.', 'Confira: 2475 + 625 passa de 3000.'],
+      ],
+    },
+  ]),
+  31: comPassoDoInventor(doConstrutor(K5_AULAS, 23, 2), '#3f3fb5', [
+    {
+      pergunta: 'O filme passa das 15h por mais de 1 hora?',
+      opcoes: ['Mais', 'Menos'],
+      certo: 0,
+    },
+    {
+      pergunta: 'Por que 90?',
+      certo: 1,
+      cartoes: [
+        [
+          'Porque 100 − 50 = 50.',
+          '50 são os minutos do relógio às 14h50. Antes das 15h faltam 10.',
+        ],
+        ['10 minutos ficam antes das 15h: 100 − 10.', ''],
+        ['Porque o filme dura 100.', '100 é o filme todo; a pergunta é o que passa das 15h.'],
+      ],
+    },
+  ]),
+  32: comPassoDoInventor(doConstrutor(K5_AULAS, 24, 2), '#3f3fb5', [
+    {
+      pergunta: 'Com 24, o menor contorno vai ser o mais parecido com um quadrado?',
+      opcoes: ['Sim', 'Não'],
+      certo: 0,
+    },
+    {
+      pergunta: `Por que 4${NB}×${NB}6?`,
+      certo: 0,
+      cartoes: [
+        [
+          `Na lista completa (1${NB}×${NB}24, 2${NB}×${NB}12, 3${NB}×${NB}8, 4${NB}×${NB}6), 20 é o menor.`,
+          '',
+        ],
+        ['O mais comprido sempre ganha.', 'O mais comprido tem o maior contorno: 50.'],
+        ['Porque 4 + 6 = 10.', 'O contorno soma os 4 lados: 4 + 6 + 4 + 6 = 20.'],
+      ],
+    },
+  ]),
   1: {
     prompt: 'Agora sem registro: forme o maior número com 0, 4 e 5.',
     hints: [

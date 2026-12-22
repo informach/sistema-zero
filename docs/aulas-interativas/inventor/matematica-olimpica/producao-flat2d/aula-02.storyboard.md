@@ -1,6 +1,6 @@
 # Aula 2 · Frações com um inteiro de referência
 
-Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda. · Faça você: A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: Vão sobrar mais ou menos que 9 peças? Depois, outro caso: Agora são 24 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar frações seguidas de uma quantidade dizendo qual é o inteiro em cada passo, e prever o que acontece com o resultado quando a quantidade do começo muda. · Faça você: A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Aposta antes de começar: Vão sobrar mais ou menos que 9 peças? Depois, outro caso: Agora são 6 peças. Use a metade, depois um terço do que restou. · Plano do jogo: Usar a metade · Terço do resto · Contar o que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/02-fracoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

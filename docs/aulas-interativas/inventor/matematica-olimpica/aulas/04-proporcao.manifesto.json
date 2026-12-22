@@ -123,30 +123,30 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                "prompt": "Agora a escala é 1 : 1000. Meça o segmento com a régua.",
                 "hints": [
                   "Meça, conte os cm e passe para metros: 100 cm = 1 m.",
-                  "Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade."
+                  "Com 1 : 1000, cada cm do mapa vale 1000 cm de verdade."
                 ],
                 "config": {
                   "mechanic": "aula_con_escala",
                   "momento": 2,
-                  "escala": 4000,
+                  "escala": 1000,
                   "cm": 3,
                   "cartas": [2, 3, 4],
-                  "lacunas": [5],
-                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
+                  "lacunas": [4],
+                  "plano": ["Medir no mapa", "Cada cm vale 1000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "A escala passou de 1 : 8000 para 1 : 4000. E a distância de verdade?",
-                    "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
+                    "pergunta": "A escala passou de 1 : 8000 para 1 : 1000. E a distância de verdade?",
+                    "opcoes": ["Fica 8 vezes maior", "Fica igual", "Fica 8 vezes menor"]
                   },
                   "porque": {
-                    "pergunta": "Por que a distância caiu pela metade?",
+                    "pergunta": "Por que a distância ficou 8 vezes menor?",
                     "itens": [
                       "Porque o segmento ficou menor no mapa.",
-                      "Cada cm do mapa passou a valer 4000 cm, a metade de 8000.",
-                      "Porque subtrai: 8000 − 4000."
+                      "Cada cm do mapa passou a valer 1000 cm, a oitava parte de 8000.",
+                      "Porque subtrai: 8000 − 1000."
                     ]
                   }
                 },
@@ -167,38 +167,38 @@
                   },
                   "registro": [
                     {
-                      "certo": 120,
+                      "certo": 30,
                       "erros": [
                         {
-                          "valor": 12000,
+                          "valor": 3000,
                           "fala": "Isso está em centímetros. A pergunta pede metros."
                         },
                         {
-                          "valor": 1200,
+                          "valor": 300,
                           "fala": "1 m tem 100 cm, não 10."
                         },
                         {
-                          "valor": 12,
+                          "valor": 3,
                           "fala": "1 m tem 100 cm, não 1000."
                         }
                       ],
-                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 12000?"
+                      "outro": "Cada 100 cm é 1 m. Quantos 100 cabem em 3000?"
                     }
                   ],
                   "falas": [
-                    "Agora a escala é 1 : 4000. Meça o segmento com a régua.",
+                    "Agora a escala é 1 : 1000. Meça o segmento com a régua.",
                     "O 0 está no começo. Quanto mede o segmento no mapa?",
-                    "Isso: 3 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.",
+                    "Isso: 3 cm. Cada cm do mapa vale 1000 cm de verdade. Toque em cada cm.",
                     "Agora passe para metros: 100 cm = 1 m. Quantos metros?"
                   ],
-                  "explanation": "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
+                  "explanation": "Isso! 3 × 1000 cm = 3000 cm, que são 30 m.",
                   "previsao": 2,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "O segmento continua com 3 cm. Mudou a escala.",
-                      "Isso! 3 × 4000 cm = 12000 cm, que são 120 m.",
-                      "Não se subtrai: cada cm vale 4000, então multiplica por 3."
+                      "Isso! 3 × 1000 cm = 3000 cm, que são 30 m.",
+                      "Não se subtrai: cada cm vale 1000, então multiplica por 3."
                     ]
                   }
                 }

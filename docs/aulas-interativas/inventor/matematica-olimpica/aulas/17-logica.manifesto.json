@@ -108,48 +108,48 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "prompt": "Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra.",
                 "hints": [
                   "Monte cartões listrados de várias formas e veja a tabela.",
-                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                  "Procure um cartão listrado que respeite a regra sem ser círculo."
                 ],
                 "config": {
                   "mechanic": "aula_con_pistas",
                   "momento": 2,
                   "regra": {
-                    "forma": "triangulo",
+                    "forma": "circulo",
                     "pintura": "listrado"
                   },
                   "respostaPorRazao": true,
                   "plano": ["Montar cartões", "Conferir a regra", "Por quê?"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Um cartão listrado precisa ser triângulo?",
+                    "pergunta": "Um cartão listrado precisa ser círculo?",
                     "opcoes": ["Precisa", "Não precisa"]
                   },
                   "porque": {
                     "pergunta": "Por que não precisa?",
                     "itens": [
-                      "A regra diz que todo listrado é triângulo.",
+                      "A regra diz que todo listrado é círculo.",
                       "Fiz três cartões e nenhum quebrou a regra.",
-                      "Um quadrado listrado respeita a regra e não é triângulo."
+                      "Um triângulo listrado respeita a regra e não é círculo."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_pistas",
                   "falas": [
-                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                    "Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra."
                   ],
                   "dica": "Teste outras formas listradas.",
-                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "explanation": "Não precisa! Um triângulo listrado respeita a regra e não é círculo.",
                   "previsao": 1,
                   "porque": {
                     "certo": 2,
                     "falas": [
-                      "A regra é ao contrário: todo triângulo é listrado.",
-                      "Testes não bastam. Um contraexemplo basta: o quadrado listrado.",
-                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                      "A regra é ao contrário: todo círculo é listrado.",
+                      "Testes não bastam. Um contraexemplo basta: o triângulo listrado.",
+                      "Não precisa! Um triângulo listrado respeita a regra e não é círculo."
                     ]
                   }
                 }

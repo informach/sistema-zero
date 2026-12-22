@@ -1,6 +1,6 @@
 # Aula 3 · A porcentagem precisa de uma base
 
-Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes. · Faça você: A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas. Aposta antes de começar: Aumenta 20% e depois diminui 25%. Volta a 800? Depois, outro caso: Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular um aumento seguido de um desconto com a barra de colunas de dez por cento, refazendo a base depois de cada mudança, e explicar por que o valor não volta ao de antes. · Faça você: A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas. Aposta antes de começar: Aumenta 20% e depois diminui 25%. Volta a 800? Depois, outro caso: Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra. · Plano do jogo: Aumentar 20% · Nova base · Tirar 25% · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/03-porcentagem.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

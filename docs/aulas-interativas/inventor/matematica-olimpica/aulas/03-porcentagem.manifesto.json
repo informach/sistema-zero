@@ -118,30 +118,30 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                "prompt": "Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
                 "hints": [
                   "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
-                  "Os 25% são do novo valor, não de 400."
+                  "Os 25% são do novo valor, não de 600."
                 ],
                 "config": {
                   "mechanic": "aula_con_porcento",
                   "momento": 2,
-                  "base": 400,
-                  "aumento": 20,
+                  "base": 600,
+                  "aumento": 30,
                   "desconto": 25,
                   "lacunas": [3],
-                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "plano": ["Aumentar 30%", "Nova base", "Tirar 25%"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Com 400, a metade de 800, o resultado é a metade de 720?",
-                    "opcoes": ["Sim", "Não"]
+                    "pergunta": "Agora 600 aumenta 30% e perde 25%. Volta a 600?",
+                    "opcoes": ["Volta a 600", "Fica acima", "Fica abaixo"]
                   },
                   "porque": {
-                    "pergunta": "Por que 360, e não 380?",
+                    "pergunta": "Por que 585, e não 630?",
                     "itens": [
-                      "Porque 25% de 400 é 100.",
-                      "Porque 400 − 20 = 380.",
-                      "Os 25% saem de 480, o valor depois do aumento."
+                      "Porque 30% − 25% = 5% de aumento.",
+                      "Os 25% saem de 780, o valor depois do aumento.",
+                      "Porque 25% de 600 é 150."
                     ]
                   }
                 },
@@ -149,42 +149,42 @@
                   "mechanic": "aula_con_porcento",
                   "registro": [
                     {
-                      "certo": 360,
+                      "certo": 585,
                       "erros": [
                         {
-                          "valor": 380,
-                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                          "valor": 630,
+                          "fala": "Não se subtraem: os 25% são de 780, não de 600."
                         },
                         {
-                          "valor": 300,
-                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                          "valor": 450,
+                          "fala": "Os 25% são do novo valor, 780, não de 600."
                         },
                         {
-                          "valor": 400,
-                          "fala": "Aumentar 20% e tirar 25% não se anulam."
+                          "valor": 600,
+                          "fala": "Aumentar 30% e tirar 25% não se anulam."
                         },
                         {
-                          "valor": 480,
+                          "valor": 780,
                           "fala": "Esse é depois do aumento. Falta tirar 25%."
                         }
                       ],
-                      "outro": "Confira: 20% de 400 a mais, depois tire um quarto do novo valor."
+                      "outro": "Confira: 30% de 600 a mais, depois tire um quarto do novo valor."
                     }
                   ],
                   "falas": [
-                    "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
-                    "Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.",
+                    "Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.",
+                    "Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.",
                     "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
                     "Agora digite o resultado: quanto ficou?"
                   ],
-                  "explanation": "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.",
-                  "previsao": 0,
+                  "explanation": "Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.",
+                  "previsao": 2,
                   "porque": {
-                    "certo": 2,
+                    "certo": 1,
                     "falas": [
-                      "Depois do aumento a base é 480, não 400.",
-                      "20% de 400 são 80, não 20.",
-                      "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360."
+                      "Porcentagens de bases diferentes não se subtraem: 25% de 780 é 195.",
+                      "Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.",
+                      "25% é do novo valor, 780, não de 600."
                     ]
                   }
                 }

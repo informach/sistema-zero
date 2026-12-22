@@ -1,6 +1,6 @@
 # Aula 14 · Contagem em etapas e por casos
 
-Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: 5 símbolos e 4 molduras: há mais de 9 pares? Depois, outro caso: Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Contar todos os pares de duas listas como as casas de uma tabela, linhas vezes colunas, tirar só o par proibido e explicar por que a tabela não repete nem esquece nenhum par. · Faça você: Toque num símbolo para testar cada moldura. A casa do cadeado é proibida. Aposta antes de começar: 5 símbolos e 4 molduras: há mais de 9 pares? Depois, outro caso: Agora 3 símbolos e 5 molduras. Um par é proibido. Faça a tabela. · Plano do jogo: Todos os pares · Tirar o proibido · Contar · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/14-contagem-casos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** A barra toda é 100% = 800. Aumente 20%: toque nas colunas novas. Rever: “No vídeo: depois do aumento, a base passou a ser o valor novo.”
-2. **Agora outro caso:** Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra. Rever: “No vídeo: cada passo pega uma porcentagem do que existe naquele momento.”
+2. **Agora outro caso:** Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra. Rever: “No vídeo: cada passo pega uma porcentagem do que existe naquele momento.”
 
 **Verificação da apostila:** Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado? Referência para quem acompanha: 400×1,2×0,75=360.
 

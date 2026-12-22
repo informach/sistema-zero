@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Estrela, círculo, quadrado... Qual fica na posição 52? Primeiro toque no bloco que se repete. Rever: “No vídeo: ache o bloco que se repete, pule de bloco em bloco e veja quanto sobra.”
-2. **Agora outro caso:** Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo. Rever: “No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.”
+2. **Agora outro caso:** Agora a posição 57. O bloco já está marcado: pule blocos e escolha o símbolo. Rever: “No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.”
 
 **Verificação da apostila:** Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique. Referência para quem acompanha: quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.
 

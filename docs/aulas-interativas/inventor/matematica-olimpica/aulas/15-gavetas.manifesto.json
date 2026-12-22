@@ -102,7 +102,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                "prompt": "Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
                 "hints": [
                   "Encha todas as caixas por igual, uma de cada vez.",
                   "Com todas com 3, o que faz a próxima peça?"
@@ -110,22 +110,22 @@
                 "config": {
                   "mechanic": "aula_con_caixas",
                   "momento": 2,
-                  "caixas": 4,
+                  "caixas": 5,
                   "limite": 3,
                   "pecas": 16,
                   "lacunas": [2],
                   "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "Com 4 caixas, precisa de 14 peças ou mais?",
-                    "opcoes": ["Menos de 14", "14 ou mais"]
+                    "pergunta": "Com 5 caixas e a meta de 4 numa, bastam 12 peças?",
+                    "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "porque": {
-                    "pergunta": "Por que 13, e não 12?",
+                    "pergunta": "Por que 16, e não 15?",
                     "itens": [
-                      "Com 12 dá para ter 3 em cada caixa; a 13ª força uma caixa com 4.",
-                      "Porque 12 é par.",
-                      "Porque 4 × 4 = 16, menos 3."
+                      "Com 15 dá para ter 3 em cada caixa; a 16ª força uma caixa com 4.",
+                      "Porque 16 é par.",
+                      "Porque 4 × 4 = 16."
                     ]
                   }
                 },
@@ -134,15 +134,15 @@
                   "espalhar": "Com 4 numa caixa ficou fácil. Espalhe.",
                   "registro": [
                     {
-                      "certo": 13,
+                      "certo": 16,
                       "erros": [
                         {
-                          "valor": 12,
-                          "fala": "Com 12 todas ficam com 3."
+                          "valor": 15,
+                          "fala": "Com 15 todas ficam com 3."
                         },
                         {
-                          "valor": 16,
-                          "fala": "16 é 4 em todas. Basta uma caixa com 4."
+                          "valor": 20,
+                          "fala": "20 é 4 em todas. Basta uma caixa com 4."
                         },
                         {
                           "valor": 4,
@@ -153,18 +153,18 @@
                     }
                   ],
                   "falas": [
-                    "Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
+                    "Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.",
                     "Todas com 3: é o pior caso. E a próxima peça?",
                     "Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?"
                   ],
-                  "explanation": "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
-                  "previsao": 0,
+                  "explanation": "Isso! Com 15, todas podem ficar com 3. Com 16, alguma fica com 4.",
+                  "previsao": 1,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! Com 12, todas podem ficar com 3. Com 13, alguma fica com 4.",
+                      "Isso! Com 15, todas podem ficar com 3. Com 16, alguma fica com 4.",
                       "Par não importa. Importa o pior caso: 3 em cada uma.",
-                      "16 é 4 em todas. Basta uma caixa com 4."
+                      "Conta que bate por acaso. O pior caso é 5 × 3, mais 1."
                     ]
                   }
                 }

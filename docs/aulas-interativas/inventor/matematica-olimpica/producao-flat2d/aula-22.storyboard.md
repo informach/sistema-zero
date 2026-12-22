@@ -1,6 +1,6 @@
 # Aula 22 · Conjuntos que se sobrepõem
 
-Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Aposta antes de começar: Quem usa pelo menos um: dá 26 + 18 = 44? Depois, outro caso: Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Contar quem está em pelo menos um de dois grupos pondo no meio quem está nos dois, e explicar por que a soma dos dois grupos conta o meio duas vezes. · Faça você: 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Aposta antes de começar: Quem usa pelo menos um: dá 26 + 18 = 44? Depois, outro caso: Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um? · Plano do jogo: Os dois juntos · Só A e só B · Todos · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/22-conjuntos.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

@@ -115,13 +115,13 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
+                "prompt": "Agora 860 dividido por 7. Tire os grupos e digite só o resto.",
+                "hints": ["Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
-                  "dividendo": 950,
-                  "divisor": 6,
+                  "dividendo": 860,
+                  "divisor": 7,
                   "lacunas": [
                     {
                       "caixas": 1,
@@ -131,15 +131,15 @@
                   "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#8a5a00",
                   "previsao": {
-                    "pergunta": "950 ÷ 6: o resto pode ser 6?",
+                    "pergunta": "860 ÷ 7: o resto pode ser 7?",
                     "opcoes": ["Pode", "Não pode"]
                   },
                   "porque": {
-                    "pergunta": "Por que o resto é 2?",
+                    "pergunta": "Por que o resto é 6?",
                     "itens": [
                       "O resto é o último algarismo.",
-                      "950 = 6 × 158 + 2, e 2 é menor que 6.",
-                      "Porque 9 + 5 + 0 = 14, e sobra 2."
+                      "860 = 7 × 122 + 6, e 6 é menor que 7.",
+                      "Porque 8 + 6 + 0 = 14."
                     ]
                   }
                 },
@@ -147,24 +147,24 @@
                   "mechanic": "aula_con_divisao",
                   "registro": [
                     {
-                      "certo": 2,
+                      "certo": 6,
                       "erros": [
                         {
-                          "valor": 158,
-                          "fala": "158 são os grupos. A pergunta é o resto."
+                          "valor": 122,
+                          "fala": "122 são os grupos. A pergunta é o resto."
                         }
                       ],
                       "outro": "Confira: o resto é o que fica no estoque no fim."
                     }
                   ],
-                  "explanation": "Isso! 950 = 6 × 158 + 2. O resto é 2.",
+                  "explanation": "Isso! 860 = 7 × 122 + 6. O resto é 6.",
                   "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "O último é 0, e o resto é 2.",
-                      "Isso! 950 = 6 × 158 + 2. O resto é 2.",
-                      "Somar os algarismos não dá o resto por 6. Os grupos dão."
+                      "O último é 0, e o resto é 6.",
+                      "Isso! 860 = 7 × 122 + 6. O resto é 6.",
+                      "Somar os algarismos não dá o resto por 7. Os grupos dão."
                     ]
                   }
                 }

@@ -112,27 +112,27 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
+                "prompt": "Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um?",
+                "hints": ["Ponha o 9 no meio. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,
-                  "a": 15,
-                  "b": 12,
-                  "ab": 5,
+                  "a": 21,
+                  "b": 16,
+                  "ab": 9,
                   "lacunas": [2],
                   "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
+                    "pergunta": "Agora 21, 16 e 9 nos dois. O total passa de 37?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {
-                    "pergunta": "Por que 22?",
+                    "pergunta": "Por que 28?",
                     "itens": [
-                      "15 + 12 conta os 5 do meio duas vezes: 27 − 5 = 22.",
-                      "15 + 12 − 5 − 5.",
-                      "12 + 5 + 5."
+                      "21 + 16 conta os 9 do meio duas vezes: 37 − 9 = 28.",
+                      "21 + 16 − 9 − 9.",
+                      "16 + 9 + 9."
                     ]
                   }
                 },
@@ -140,28 +140,28 @@
                   "mechanic": "aula_con_aros",
                   "registro": [
                     {
-                      "certo": 22,
+                      "certo": 28,
                       "erros": [
                         {
-                          "valor": 27,
-                          "fala": "Os 5 do meio foram contados duas vezes."
+                          "valor": 37,
+                          "fala": "Os 9 do meio foram contados duas vezes."
                         },
                         {
-                          "valor": 17,
+                          "valor": 19,
                           "fala": "Tirou o meio duas vezes."
                         }
                       ],
                       "outro": "Conte cada região uma vez: só A, o meio e só B."
                     }
                   ],
-                  "explanation": "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                  "explanation": "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
                   "previsao": 1,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 10 + 5 + 7 = 22. O meio conta uma vez só.",
+                      "Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.",
                       "Tirou o meio duas vezes: ele conta uma vez.",
-                      "Faltou quem usa só A: 15 − 5 = 10."
+                      "Faltou quem usa só A: 21 − 9 = 12."
                     ]
                   }
                 }

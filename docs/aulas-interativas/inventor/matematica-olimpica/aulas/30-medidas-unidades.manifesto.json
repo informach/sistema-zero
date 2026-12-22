@@ -124,14 +124,14 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
+                "prompt": "Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem?",
                 "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 2,
-                  "kg": 3,
-                  "ja": 2475,
-                  "escala": 2000,
+                  "kg": 9,
+                  "ja": 8375,
+                  "escala": 8000,
                   "pesos": [100, 25],
                   "conta": false,
                   "lacunas": [
@@ -147,15 +147,15 @@
                   "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais de 500 g?",
-                    "opcoes": ["Mais", "Menos"]
+                    "pergunta": "Agora aguenta 9 kg e já tem 8375 g. Cabe mais de 1 kg?",
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
                   },
                   "porque": {
-                    "pergunta": "Por que 525?",
+                    "pergunta": "Por que 625?",
                     "itens": [
-                      "Porque 2475 − 3 = 2472.",
-                      "3 kg = 3000 g; 3000 − 2475 = 525.",
-                      "Porque 3000 − 2475 = 625."
+                      "Porque 8375 − 9 = 8366.",
+                      "9 kg = 9000 g; 9000 − 8375 = 625.",
+                      "Porque 9000 − 8375 = 725."
                     ]
                   }
                 },
@@ -163,46 +163,46 @@
                   "mechanic": "aula_con_unidade",
                   "registro": [
                     {
-                      "certo": 3000,
+                      "certo": 9000,
                       "erros": [
                         {
-                          "valor": 30,
-                          "fala": "1 kg são 1000 g. 30 g não chega nem a 1 kg."
+                          "valor": 90,
+                          "fala": "1 kg são 1000 g. 90 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 300,
-                          "fala": "1 kg são 1000 g. 300 g não chega nem a 1 kg."
+                          "valor": 900,
+                          "fala": "1 kg são 1000 g. 900 g não chega nem a 1 kg."
                         },
                         {
-                          "valor": 3,
-                          "fala": "3 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
+                          "valor": 9,
+                          "fala": "9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g."
                         }
                       ],
                       "outro": "Lembre: 1 kg são 1000 g."
                     },
                     {
-                      "certo": 525,
+                      "certo": 625,
                       "erros": [
                         {
-                          "valor": 2997,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 8991,
+                          "fala": "9 está em quilos e 8375 em gramas."
                         },
                         {
-                          "valor": 2472,
-                          "fala": "3 está em quilos e 2475 em gramas."
+                          "valor": 8366,
+                          "fala": "9 está em quilos e 8375 em gramas."
                         }
                       ],
                       "outro": "Some os pesos que você pôs na caixa."
                     }
                   ],
-                  "explanation": "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
-                  "previsao": 0,
+                  "explanation": "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                  "previsao": 1,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "Unidades diferentes: passe 3 kg para gramas.",
-                      "Isso! 3 kg são 3000 g. Cabem mais 525 g.",
-                      "Confira: 2475 + 625 passa de 3000."
+                      "Unidades diferentes: passe 9 kg para gramas.",
+                      "Isso! 9 kg são 9000 g. Cabem mais 625 g.",
+                      "Confira: 8375 + 725 passa de 9000."
                     ]
                   }
                 }

@@ -1,6 +1,6 @@
 # Matemática do Inventor em flat 2D: o acervo da produção
 
-Curso **Estratégias para problemas novos** (Inventor, 11 e 12 anos, 6º e 7º anos): 32 aulas, 82 clipes, cerca de 112 minutos de vídeo (6697 s estimados pela fala, com as 183 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
+Curso **Estratégias para problemas novos** (Inventor, 11 e 12 anos, 6º e 7º anos): 32 aulas, 82 clipes, cerca de 112 minutos de vídeo (6691 s estimados pela fala, com as 183 pausas de participação; o tempo real vem do áudio gerado). O contrato de produção é o [Storyboard para produção no EdiSVG](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md); a direção visual é a da [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html), na linguagem Laboratório de ideias. O review pedagógico e o que mudou estão em [REVIEW.md](REVIEW.md). Este README é escrito pelo `storyboards.py`: as tabelas saem da fonte.
 
 | Arquivo | O que tem |
 | --- | --- |

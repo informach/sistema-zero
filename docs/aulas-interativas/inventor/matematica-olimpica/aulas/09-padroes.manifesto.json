@@ -115,27 +115,27 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "prompt": "Agora a posição 57. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 57. Se não sobrar nada, é o último do bloco."],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
                   "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
-                  "posicao": 30,
+                  "posicao": 57,
                   "marcado": true,
                   "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a54",
                   "previsao": {
-                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "pergunta": "Na posição 57, o resto por 3 vai ser zero?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "porque": {
                     "pergunta": "Por que quadrado?",
                     "itens": [
-                      "30 fecha 10 blocos: resto zero é o último do bloco.",
+                      "57 fecha 19 blocos: resto zero é o último do bloco.",
                       "Resto zero é o primeiro do bloco.",
-                      "Porque 30 termina em zero."
+                      "Porque 57 termina em 7."
                     ]
                   }
                 },
@@ -145,7 +145,7 @@
                   "porques": [
                     {
                       "figura": "estrela",
-                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "text": "Sobra zero: a posição 57 fecha o 19º bloco.",
                       "marca": "ultimo"
                     },
                     {
@@ -154,14 +154,14 @@
                       "marca": "meio"
                     }
                   ],
-                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "explanation": "Quadrado! Sobra zero: o 57 fecha o 19º bloco.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                      "Quadrado! Sobra zero: o 57 fecha o 19º bloco.",
                       "Resto zero quer dizer bloco completo: cai no último.",
-                      "A posição 20 também termina em zero e cai no círculo."
+                      "A posição 47 também termina em 7 e cai no círculo."
                     ]
                   }
                 }

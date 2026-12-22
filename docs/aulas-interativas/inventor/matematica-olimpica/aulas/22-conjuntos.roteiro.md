@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** 26 usam A, 18 usam B e 6 usam os dois. Onde ficam os 6? Toque na região. Rever: “No vídeo: quem está nos dois grupos fica no meio, dentro dos dois aros.”
-2. **Agora outro caso:** Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.”
+2. **Agora outro caso:** Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um? Rever: “No vídeo: a soma dos dois grupos conta o meio duas vezes, então tire o meio uma vez só.”
 
 **Verificação da apostila:** 13 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um? Referência para quem acompanha: Some e retire a interseção: 13+11−3=21.
 

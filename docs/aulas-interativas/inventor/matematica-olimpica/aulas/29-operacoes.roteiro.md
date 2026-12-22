@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Rever: “No vídeo: o quociente conta só os grupos cheios, e a sobra também precisa de lugar.”
-2. **Agora outro caso:** Agora são 47 peças e cabem 6 em cada caixa. Guarde todas. Rever: “No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.”
+2. **Agora outro caso:** Agora são 38 peças e cabem 6 em cada caixa. Guarde todas. Rever: “No vídeo: encha os grupos até não caber mais nenhum cheio. Depois, olhe o que sobrou.”
 
 **Verificação da apostila:** Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas? Referência para quem acompanha: 6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7.
 

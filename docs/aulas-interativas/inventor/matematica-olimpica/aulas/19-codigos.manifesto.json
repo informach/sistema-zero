@@ -132,23 +132,23 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
-                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 22."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 2,
-                  "pistas": [16, 13],
+                  "pistas": [22, 15],
                   "lacunas": [2, 2, 2],
                   "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
                   "tema": "#a51957",
                   "previsao": {
-                    "pergunta": "Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?",
+                    "pergunta": "Estrela + estrela = 22 e estrela + lua = 15. A lua vale menos que a estrela?",
                     "opcoes": ["Menos", "Mais"]
                   },
                   "porque": {
-                    "pergunta": "Como saber que estrela 8 e lua 5 estão certos?",
+                    "pergunta": "Como saber que estrela 11 e lua 4 estão certos?",
                     "itens": [
                       "Os valores conferem em todas as pistas, até na terceira.",
-                      "8 + 5 = 13 numa pista basta.",
+                      "11 + 4 = 15 numa pista basta.",
                       "A estrela é maior no desenho."
                     ]
                   }
@@ -157,28 +157,28 @@
                   "mechanic": "aula_con_codigo",
                   "registro": [
                     {
-                      "certo": 8
+                      "certo": 11
                     },
                     {
-                      "certo": 5
+                      "certo": 4
                     },
                     {
-                      "certo": 18,
+                      "certo": 19,
                       "erros": [
                         {
-                          "valor": 13,
+                          "valor": 15,
                           "fala": "São três símbolos: duas luas e uma estrela."
                         }
                       ],
                       "outro": "Use os mesmos valores das outras pistas."
                     }
                   ],
-                  "explanation": "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                  "explanation": "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Estrela 8 e lua 5 em todas as pistas. A pista 3 dá 18.",
+                      "Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.",
                       "Uma pista só não basta: confira todas.",
                       "Tamanho do desenho não é valor."
                     ]

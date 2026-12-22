@@ -1,6 +1,6 @@
 # Aula 29 · Escolher e conferir as quatro operações
 
-Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo. · Faça você: Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Aposta antes de começar: 26 peças em caixas de 5: bastam 5 caixas? Depois, outro caso: Agora são 47 peças e cabem 6 em cada caixa. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Decidir quantos grupos guardam todas as peças fazendo grupos cheios e olhando a sobra, e explicar por que uma sobra, mesmo pequena, pede mais um grupo. · Faça você: Guarde as 26 peças. Cabem 5 em cada caixa. Toque numa caixa para encher. Aposta antes de começar: 26 peças em caixas de 5: bastam 5 caixas? Depois, outro caso: Agora são 38 peças e cabem 6 em cada caixa. Guarde todas. · Plano do jogo: Encher caixas · Ver a sobra · Contar caixas · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/29-operacoes.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

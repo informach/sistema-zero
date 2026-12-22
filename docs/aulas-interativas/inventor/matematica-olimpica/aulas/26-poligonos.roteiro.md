@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** Qual é a soma dos ângulos de um polígono de 8 lados? Do canto amarelo, trace as diagonais. Rever: “No vídeo: de um canto, as diagonais cortam o polígono em triângulos, e cada triângulo soma cento e oitenta graus.”
-2. **Agora outro caso:** Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.”
+2. **Agora outro caso:** Agora um polígono de 12 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos. Rever: “No vídeo: os dois lados que encostam no canto não ganham triângulo próprio.”
 
 **Verificação da apostila:** Qual é a soma dos ângulos internos de um polígono convexo com 9 lados? Referência para quem acompanha: São 7 triângulos de 180°: 1260°.
 

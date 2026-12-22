@@ -1428,7 +1428,7 @@
       "clipe": "video-4-ideia-1",
       "aula": 4,
       "titulo": "Quando a escala muda",
-      "duracaoEstimadaS": 93,
+      "duracaoEstimadaS": 94,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -1453,12 +1453,12 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.",
+          "ancora": "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer quarenta metros.",
           "plano": "detalhe",
           "alvo": "rotulo"
         },
         {
-          "ancora": "A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros.",
+          "ancora": "A Debinha refez a conta: cinco vezes quarenta, duzentos metros.",
           "plano": "comparacao",
           "alvo": "contas-da-debinha"
         },
@@ -1510,10 +1510,10 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.",
+          "ancora": "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer quarenta metros.",
           "alvo": "rotulo",
           "mecanismo": "troca-estado",
-          "detalhe": "O rótulo do mapa troca para 1 cm = 30 m; o corredor continua com os mesmos 5 cm na régua."
+          "detalhe": "O rótulo do mapa troca para 1 cm = 40 m; o corredor continua com os mesmos 5 cm na régua."
         },
         {
           "ancora": "E de verdade, dentro do jogo?",
@@ -1522,22 +1522,22 @@
           "pausaS": 3
         },
         {
-          "ancora": "A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros.",
+          "ancora": "A Debinha refez a conta: cinco vezes quarenta, duzentos metros.",
           "alvo": "contas-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, a folha de contas da Debinha: 5 × 30 = 150 m."
+          "detalhe": "Na metade esquerda, a folha de contas da Debinha: 5 × 40 = 200 m."
         },
         {
-          "ancora": "O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou.",
+          "ancora": "O Dedé pensou na escala: cada centímetro passou a valer o quádruplo, então o corredor também ficou quatro vezes maior.",
           "alvo": "corredores",
           "mecanismo": "copiar",
-          "detalhe": "Na metade direita, o corredor de 50 m e, embaixo, três corredores de 50 m enfileirados, na mesma escala, somando 150."
+          "detalhe": "Na metade direita, o corredor de 50 m e, embaixo, quatro corredores de 50 m enfileirados, na mesma escala, somando 200."
         },
         {
           "ancora": "É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.",
           "alvo": "duas-estrategias",
           "mecanismo": "comparar",
-          "detalhe": "As duas estratégias com 150 m acesos ao mesmo tempo."
+          "detalhe": "As duas estratégias com 200 m acesos ao mesmo tempo."
         },
         {
           "ancora": "É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.",
@@ -11440,7 +11440,7 @@
       "clipe": "video-32-ideia",
       "aula": 32,
       "titulo": "Quando a lista está completa",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 86,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -11457,7 +11457,7 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
+          "ancora": "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -11484,24 +11484,24 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
+          "ancora": "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Pátio da escola; Debinha com o crachá de organização ao lado da pilha de 18 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda."
+          "detalhe": "Pátio da escola; Debinha com o crachá de organização ao lado da pilha de 10 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
+          "ancora": "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
+          "ancora": "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
+          "ancora": "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
@@ -11509,7 +11509,7 @@
           "ancora": "O Dedé apostou numa passarela comprida, de uma placa de largura.",
           "alvo": "passarela",
           "mecanismo": "mover",
-          "detalhe": "Vista de cima: as 18 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”."
+          "detalhe": "Vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”."
         },
         {
           "ancora": "O Dedé apostou numa passarela comprida, de uma placa de largura.",
@@ -11524,34 +11524,34 @@
           "pausaS": 3
         },
         {
-          "ancora": "Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dezoito, duas de nove, três de seis.",
+          "ancora": "Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco.",
           "alvo": "tabela",
           "mecanismo": "aparecer",
-          "detalhe": "Os três retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 18, 2 × 9, 3 × 6."
+          "detalhe": "Os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5."
         },
         {
-          "ancora": "E com seis linhas de três?",
+          "ancora": "E com cinco linhas de duas?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
         },
         {
-          "ancora": "É o três por seis virado.",
+          "ancora": "É o dois por cinco virado.",
           "alvo": "tabela",
           "mecanismo": "troca-estado",
-          "detalhe": "O retângulo de 6 por 3 gira e cai em cima do de 3 por 6; a tabela ganha uma linha de fechamento."
+          "detalhe": "O retângulo de 5 por 2 gira e cai em cima do de 2 por 5; a tabela ganha uma linha de fechamento."
         },
         {
           "ancora": "O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados.",
           "alvo": "contornos",
           "mecanismo": "aparecer",
-          "detalhe": "Ao lado da tabela, 2 × (1 + 18) = 38, 2 × (2 + 9) = 22 e 2 × (3 + 6) = 18; o parêntese ganha o rótulo “os dois lados”."
+          "detalhe": "Ao lado da tabela, 2 × (1 + 10) = 22 e 2 × (2 + 5) = 14; o parêntese ganha o rótulo “os dois lados”."
         },
         {
           "ancora": "A passarela do Dedé teve o maior contorno.",
           "alvo": "cena",
           "mecanismo": "troca-estado",
-          "detalhe": "Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 3 × 6 na prancheta."
+          "detalhe": "Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 2 × 5 na prancheta."
         },
         {
           "ancora": "A passarela do Dedé teve o maior contorno.",
@@ -11577,13 +11577,13 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "a tabela com os três retângulos de dezoito placas e os contornos, enquanto quem assiste explica onde a lista para"
+      "terminaEm": "a tabela com os dois retângulos de dez placas e os contornos, enquanto quem assiste explica onde a lista para"
     },
     {
       "clipe": "video-32-aplicar",
       "aula": 32,
       "titulo": "Dois testes ou a lista toda",
-      "duracaoEstimadaS": 91,
+      "duracaoEstimadaS": 89,
       "elenco": ["helena", "dede-inventor", "debinha-inventor"],
       "figurino": {
         "helena": "helena-aula",
@@ -11601,12 +11601,12 @@
       ],
       "planos": [
         {
-          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "O Dedé testou dois canteiros: um de dois por dezoito, com contorno quarenta, e o seis por seis, com vinte e quatro.",
+          "ancora": "O Dedé testou dois canteiros: um de dois por quinze, com contorno trinta e quatro, e o cinco por seis, com vinte e dois.",
           "plano": "comparacao",
           "alvo": "testes-do-dede"
         },
@@ -11629,38 +11629,38 @@
       ],
       "eventos": [
         {
-          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Horta comunitária; Dedé de luvas e boné ao lado do rolo de tela; Debinha com uma folha de contas. Helena à esquerda."
         },
         {
-          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
           "alvo": "dede-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+          "ancora": "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
           "alvo": "debinha-inventor",
           "pose": "repouso"
         },
         {
-          "ancora": "O Dedé testou dois canteiros: um de dois por dezoito, com contorno quarenta, e o seis por seis, com vinte e quatro.",
+          "ancora": "O Dedé testou dois canteiros: um de dois por quinze, com contorno trinta e quatro, e o cinco por seis, com vinte e dois.",
           "alvo": "testes-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, os dois canteiros do Dedé desenhados na malha, com os contornos 40 e 24."
+          "detalhe": "Na metade esquerda, os dois canteiros do Dedé desenhados na malha, com os contornos 34 e 22."
         },
         {
-          "ancora": "A Debinha fez a lista toda, em ordem: um por trinta e seis, dois por dezoito, três por doze, quatro por nove e seis por seis.",
+          "ancora": "A Debinha fez a lista toda, em ordem: um por trinta, dois por quinze, três por dez e cinco por seis.",
           "alvo": "lista-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade direita, na mesma altura, a tabela da Debinha com cinco linhas e os contornos 74, 40, 30, 26 e 24."
+          "detalhe": "Na metade direita, na mesma altura, a tabela da Debinha com quatro linhas e os contornos 62, 34, 26 e 22."
         },
         {
           "ancora": "Quem pode afirmar que não existe um canteiro com menos cerca?",

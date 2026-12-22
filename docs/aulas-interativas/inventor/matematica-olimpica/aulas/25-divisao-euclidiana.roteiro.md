@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** Qual é o resto de 1647 dividido por 8? Tire grupos de 8 do estoque. Rever: “No vídeo: tire primeiro os grupos grandes e depois os menores.”
-2. **Agora outro caso:** Agora 950 dividido por 6. Tire os grupos e digite só o resto. Rever: “No vídeo: o resto é sempre menor que o tamanho do grupo.”
+2. **Agora outro caso:** Agora 860 dividido por 7. Tire os grupos e digite só o resto. Rever: “No vídeo: o resto é sempre menor que o tamanho do grupo.”
 
 **Verificação da apostila:** Qual é o resto de 1125 dividido por 7? Referência para quem acompanha: 1125=7×160+5.
 

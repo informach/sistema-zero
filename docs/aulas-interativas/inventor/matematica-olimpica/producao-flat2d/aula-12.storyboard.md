@@ -1,6 +1,6 @@
 # Aula 12 · Área e perímetro são perguntas diferentes
 
-Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno. · Faça você: Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro. Aposta antes de começar: Tirar o pedaço do canto diminui a área. E o contorno? Depois, outro caso: Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Calcular a área de uma figura tirando da área toda o pedaço que saiu, comparar com a divisão em retângulos e distinguir o que acontece com a área e com o contorno. · Faça você: Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro. Aposta antes de começar: Tirar o pedaço do canto diminui a área. E o contorno? Depois, outro caso: Agora 10 por 6, tirando um pedaço de 4 por 2. Tire o pedaço e diga quanto sobra. · Plano do jogo: Área toda · Tirar o pedaço · O que sobra · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/12-medidas.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

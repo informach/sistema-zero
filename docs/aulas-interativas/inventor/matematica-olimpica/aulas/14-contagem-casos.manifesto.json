@@ -108,28 +108,28 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
+                "prompt": "Agora 3 símbolos e 5 molduras. Um par é proibido. Faça a tabela.",
                 "hints": ["Conte a tabela toda e tire só o proibido."],
                 "config": {
                   "mechanic": "aula_con_tabela",
                   "momento": 2,
-                  "simbolos": ["estrela", "lua", "coracao", "gota"],
-                  "molduras": ["circulo", "quadrado", "triangulo", "losango"],
-                  "proibido": [2, 1],
+                  "simbolos": ["estrela", "lua", "coracao"],
+                  "molduras": ["circulo", "quadrado", "triangulo", "losango", "hexagono"],
+                  "proibido": [0, 3],
                   "contas": ["podem"],
                   "registro": [2],
                   "plano": ["Todos os pares", "Tirar o proibido", "Contar"],
                   "tema": "#b5470a",
                   "previsao": {
-                    "pergunta": "4 símbolos, 4 molduras, 1 proibido. Passa de 12?",
+                    "pergunta": "3 símbolos, 5 molduras, 1 proibido. Passa de 12?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {
-                    "pergunta": "Por que 15?",
+                    "pergunta": "Por que 14?",
                     "itens": [
-                      "Porque 4 × 4 − 4.",
-                      "Porque 8 peças dão 15 pares.",
-                      "4 × 4 = 16 pares, e só um é proibido."
+                      "Porque 3 × 5 − 3.",
+                      "Porque 8 peças dão 14 pares.",
+                      "3 × 5 = 15 pares, e só um é proibido."
                     ]
                   }
                 },
@@ -137,28 +137,28 @@
                   "mechanic": "aula_con_tabela",
                   "lacunas": [
                     {
-                      "certo": 15,
+                      "certo": 14,
                       "erros": [
                         {
-                          "valor": 16,
-                          "fala": "16 é a tabela toda. Um par é proibido."
+                          "valor": 15,
+                          "fala": "15 é a tabela toda. Um par é proibido."
                         },
                         {
                           "valor": 8,
-                          "fala": "4 mais 4 conta as peças, não os pares."
+                          "fala": "3 mais 5 conta as peças, não os pares."
                         }
                       ],
                       "outro": "Conte os pares de cada linha e some."
                     }
                   ],
-                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15.",
+                  "explanation": "Isso! 15 pares na tabela, menos o proibido: 14.",
                   "previsao": 0,
                   "porque": {
                     "certo": 2,
                     "falas": [
                       "Só um par é proibido: tira 1.",
-                      "8 é o total de peças. Pares são símbolo com moldura: 4 × 4.",
-                      "Isso! 16 pares na tabela, menos o proibido: 15."
+                      "8 é o total de peças. Pares são símbolo com moldura: 3 × 5.",
+                      "Isso! 15 pares na tabela, menos o proibido: 14."
                     ]
                   }
                 }

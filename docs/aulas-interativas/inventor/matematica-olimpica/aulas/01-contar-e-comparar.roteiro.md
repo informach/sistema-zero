@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Forme o maior número com 0, 4 e 8. Siga o plano: comece pela centena. Rever: “No vídeo: o maior algarismo vai na casa que vale mais.”
-2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 4 e 5. Rever: “No vídeo: a dezena vale mais que a unidade, então o segundo maior vai na dezena.”
+2. **Agora outro caso:** Agora sem registro: forme o maior número com 0, 7 e 8. Rever: “No vídeo: a dezena vale mais que a unidade, então o segundo maior vai na dezena.”
 
 **Verificação da apostila:** Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5. Referência para quem acompanha: A maior ordem recebe 5, depois 4; zero fica na unidade.
 

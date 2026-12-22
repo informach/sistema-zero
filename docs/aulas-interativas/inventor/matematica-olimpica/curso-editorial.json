@@ -846,28 +846,28 @@
         {
           "key": "ideia-1",
           "titulo": "Quando a escala muda",
-          "fala": "[upbeat, welcoming voice] No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros. [engaging, energetic, conversational voice] Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros. [curious] O corredor continua com cinco centímetros no mapa. E de verdade, dentro do jogo? [short pause] [engaging, energetic, conversational voice] A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros. O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou. [pleased, lively voice] É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção. [engaging, energetic, conversational voice] É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua. [thoughtful] Mas nem tudo é proporcional. A idade e a altura, por exemplo: com o dobro da idade, ninguém fica com o dobro da altura. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale oito mil e passar a metros. [curious] O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros. [engaging, energetic, conversational voice] Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer quarenta metros. [curious] O corredor continua com cinco centímetros no mapa. E de verdade, dentro do jogo? [short pause] [engaging, energetic, conversational voice] A Debinha refez a conta: cinco vezes quarenta, duzentos metros. O Dedé pensou na escala: cada centímetro passou a valer o quádruplo, então o corredor também ficou quatro vezes maior. [pleased, lively voice] É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção. [engaging, energetic, conversational voice] É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua. [thoughtful] Mas nem tudo é proporcional. A idade e a altura, por exemplo: com o dobro da idade, ninguém fica com o dobro da altura. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: medir no mapa, lembrar que cada centímetro vale oito mil e passar a metros. [curious] O mapa tem escala um para oito mil. Antes de medir, aposte: três centímetros nesse mapa dão mais ou menos que cem metros na rua? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
               "No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros.",
               "quarto do Dedé; no notebook, o mapa da fase com um corredor marcado e o rótulo 1 cm = 10 m; Debinha sentada ao lado. Helena à esquerda"
             ],
             [
-              "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.",
-              "o rótulo do mapa troca para 1 cm = 30 m; o corredor continua com os mesmos 5 cm na régua"
+              "Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer quarenta metros.",
+              "o rótulo do mapa troca para 1 cm = 40 m; o corredor continua com os mesmos 5 cm na régua"
             ],
             ["E de verdade, dentro do jogo?", "pausa de 3 s: nada se mexe"],
             [
-              "A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros.",
-              "na metade esquerda, a folha de contas da Debinha: 5 × 30 = 150 m"
+              "A Debinha refez a conta: cinco vezes quarenta, duzentos metros.",
+              "na metade esquerda, a folha de contas da Debinha: 5 × 40 = 200 m"
             ],
             [
-              "O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou.",
-              "na metade direita, o corredor de 50 m e, embaixo, três corredores de 50 m enfileirados, na mesma escala, somando 150"
+              "O Dedé pensou na escala: cada centímetro passou a valer o quádruplo, então o corredor também ficou quatro vezes maior.",
+              "na metade direita, o corredor de 50 m e, embaixo, quatro corredores de 50 m enfileirados, na mesma escala, somando 200"
             ],
             [
               "É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.",
-              "as duas estratégias com 150 m acesos ao mesmo tempo"
+              "as duas estratégias com 200 m acesos ao mesmo tempo"
             ],
             [
               "É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.",
@@ -6190,59 +6190,59 @@
         {
           "key": "ideia",
           "titulo": "Quando a lista está completa",
-          "fala": "[upbeat, welcoming voice] A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta. A fita é cara, então ela quer o palco com o menor contorno. [thoughtful] O Dedé apostou numa passarela comprida, de uma placa de largura. [curious] E você, que formato aposta? [short pause] [confident, clear, unhurried voice] Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dezoito, duas de nove, três de seis. [curious] Com quatro ou cinco linhas não dá, porque sobram placas. E com seis linhas de três? [short pause] [pleased, lively voice] É o três por seis virado. Por isso, liste em ordem, linha por linha, até os retângulos começarem a se repetir virados: aí todos já apareceram. [confident, clear, unhurried voice] O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados. A passarela tem trinta e oito, o dois por nove tem vinte e dois, e o três por seis tem dezoito. [engaging, energetic, conversational voice] A passarela do Dedé teve o maior contorno. E, como a lista está completa, a Debinha sabe que não existe palco com menos fita. [upbeat, encouraging voice] Explique em voz alta como a Debinha soube que a lista tinha acabado. [short pause] Agora clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta. A fita é cara, então ela quer o palco com o menor contorno. [thoughtful] O Dedé apostou numa passarela comprida, de uma placa de largura. [curious] E você, que formato aposta? [short pause] [confident, clear, unhurried voice] Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco. [curious] Com três ou quatro linhas não dá, porque sobram placas. E com cinco linhas de duas? [short pause] [pleased, lively voice] É o dois por cinco virado. Por isso, liste em ordem, linha por linha, até os retângulos começarem a se repetir virados: aí todos já apareceram. [confident, clear, unhurried voice] O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados. A passarela tem vinte e dois, e o dois por cinco tem catorze. [engaging, energetic, conversational voice] A passarela do Dedé teve o maior contorno. E, como a lista está completa, a Debinha sabe que não existe palco com menos fita. [upbeat, encouraging voice] Explique em voz alta como a Debinha soube que a lista tinha acabado. [short pause] Agora clique em Próxima parte.",
           "naTela": [
             [
-              "A Debinha organiza o palco da banda da escola com dezoito placas quadradas iguais, e vai passar uma fita de luz em volta.",
-              "pátio da escola; Debinha com o crachá de organização ao lado da pilha de 18 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda"
+              "A Debinha organiza o palco da banda da escola com dez placas quadradas iguais, e vai passar uma fita de luz em volta.",
+              "pátio da escola; Debinha com o crachá de organização ao lado da pilha de 10 placas e do rolo de fita de LED; Dedé carrega uma caixa de som. Helena à esquerda"
             ],
             [
               "O Dedé apostou numa passarela comprida, de uma placa de largura.",
-              "vista de cima: as 18 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”"
+              "vista de cima: as 10 placas numa fila só, comprida; a área Hipótese do quadro de investigação mostra “a passarela?”"
             ],
             ["E você, que formato aposta?", "pausa de 3 s: nada se mexe"],
             [
-              "Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dezoito, duas de nove, três de seis.",
-              "os três retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 18, 2 × 9, 3 × 6"
+              "Para testar, a Debinha fez uma lista em ordem pelo número de linhas: uma linha de dez, duas de cinco.",
+              "os dois retângulos aparecem um de cada vez, na mesma escala, e cada um entra numa linha da tabela: 1 × 10, 2 × 5"
             ],
             [
-              "E com seis linhas de três?",
-              "pausa de 3 s: tentativas tracejadas de 4 e 5 linhas mostram placas sobrando e somem; o retângulo de 6 linhas de 3 aparece"
+              "E com cinco linhas de duas?",
+              "pausa de 3 s: tentativas tracejadas de 3 e 4 linhas mostram placas sobrando e somem; o retângulo de 5 linhas de 2 aparece"
             ],
             [
-              "É o três por seis virado.",
-              "o retângulo de 6 por 3 gira e cai em cima do de 3 por 6; a tabela ganha uma linha de fechamento"
+              "É o dois por cinco virado.",
+              "o retângulo de 5 por 2 gira e cai em cima do de 2 por 5; a tabela ganha uma linha de fechamento"
             ],
             [
               "O contorno tem dois lados de cada tamanho, então é duas vezes a soma dos lados.",
-              "ao lado da tabela, 2 × (1 + 18) = 38, 2 × (2 + 9) = 22 e 2 × (3 + 6) = 18; o parêntese ganha o rótulo “os dois lados”"
+              "ao lado da tabela, 2 × (1 + 10) = 22 e 2 × (2 + 5) = 14; o parêntese ganha o rótulo “os dois lados”"
             ],
             [
               "A passarela do Dedé teve o maior contorno.",
-              "Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 3 × 6 na prancheta"
+              "Helena de volta; o Dedé ri e desfaz a passarela; Debinha marca o 2 × 5 na prancheta"
             ],
             [
               "Explique em voz alta como a Debinha soube que a lista tinha acabado.",
-              "pausa de 3 s: a tabela parada com os três retângulos e os contornos"
+              "pausa de 3 s: a tabela parada com os dois retângulos e os contornos"
             ]
           ]
         },
         {
           "key": "aplicar",
           "titulo": "Dois testes ou a lista toda",
-          "fala": "[upbeat, welcoming voice] Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro. [engaging, energetic, conversational voice] O Dedé testou dois canteiros: um de dois por dezoito, com contorno quarenta, e o seis por seis, com vinte e quatro. Escolheu o seis por seis. A Debinha fez a lista toda, em ordem: um por trinta e seis, dois por dezoito, três por doze, quatro por nove e seis por seis. [curious] Os dois escolheram o mesmo canteiro. Quem pode afirmar que não existe um canteiro com menos cerca? [short pause] [reassuring, encouraging voice] Só a Debinha. O Dedé acertou, mas dois testes não bastam: algum canteiro fora da conta podia ser melhor. Só a lista completa prova que não existe escolha melhor. [thoughtful] Nas duas listas da aula, o retângulo mais parecido com um quadrado teve o menor contorno. É uma boa hipótese para prever, mas, num caso novo, quem prova é a lista. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: listar todos, medir o contorno e escolher o menor. [engaging, energetic, conversational voice] São dezesseis quadradinhos, e o um por dezesseis já está na lista. [curious] Antes de testar, aposte: esse retângulo mais comprido tem o menor contorno? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
+          "fala": "[upbeat, welcoming voice] Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro. [engaging, energetic, conversational voice] O Dedé testou dois canteiros: um de dois por quinze, com contorno trinta e quatro, e o cinco por seis, com vinte e dois. Escolheu o cinco por seis. A Debinha fez a lista toda, em ordem: um por trinta, dois por quinze, três por dez e cinco por seis. [curious] Os dois escolheram o mesmo canteiro. Quem pode afirmar que não existe um canteiro com menos cerca? [short pause] [reassuring, encouraging voice] Só a Debinha. O Dedé acertou, mas dois testes não bastam: algum canteiro fora da conta podia ser melhor. Só a lista completa prova que não existe escolha melhor. [thoughtful] Nas duas listas da aula, o retângulo mais parecido com um quadrado teve o menor contorno. É uma boa hipótese para prever, mas, num caso novo, quem prova é a lista. [upbeat, encouraging voice] Agora é a sua vez. O plano tem três passos: listar todos, medir o contorno e escolher o menor. [engaging, energetic, conversational voice] São dezesseis quadradinhos, e o um por dezesseis já está na lista. [curious] Antes de testar, aposte: esse retângulo mais comprido tem o menor contorno? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.",
           "naTela": [
             [
-              "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta e seis quadradinhos de terra, e a tela da cerca vem por metro.",
+              "Na horta do bairro, o Dedé vai cercar um canteiro retangular de trinta quadradinhos de terra, e a tela da cerca vem por metro.",
               "horta comunitária; Dedé de luvas e boné ao lado do rolo de tela; Debinha com uma folha de contas. Helena à esquerda"
             ],
             [
-              "O Dedé testou dois canteiros: um de dois por dezoito, com contorno quarenta, e o seis por seis, com vinte e quatro.",
-              "na metade esquerda, os dois canteiros do Dedé desenhados na malha, com os contornos 40 e 24"
+              "O Dedé testou dois canteiros: um de dois por quinze, com contorno trinta e quatro, e o cinco por seis, com vinte e dois.",
+              "na metade esquerda, os dois canteiros do Dedé desenhados na malha, com os contornos 34 e 22"
             ],
             [
-              "A Debinha fez a lista toda, em ordem: um por trinta e seis, dois por dezoito, três por doze, quatro por nove e seis por seis.",
-              "na metade direita, na mesma altura, a tabela da Debinha com cinco linhas e os contornos 74, 40, 30, 26 e 24"
+              "A Debinha fez a lista toda, em ordem: um por trinta, dois por quinze, três por dez e cinco por seis.",
+              "na metade direita, na mesma altura, a tabela da Debinha com quatro linhas e os contornos 62, 34, 26 e 22"
             ],
             [
               "Quem pode afirmar que não existe um canteiro com menos cerca?",

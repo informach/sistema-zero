@@ -12,8 +12,8 @@ import { K5_AULAS } from './k5-aulas'
  * Os protótipos destas aulas (`I14-Tabela` … `I32-Retangulos`, canvas de 18/12/2026) são os do
  * Construtor com o mesmo brinquedo, as mesmas falas, dicas e o mesmo plano; mudam o tema (o do módulo
  * do Inventor), o passo do Inventor (`PREVER` e `RAZOES`) e o "No vídeo:", que cita os vídeos do Inventor
- * (`REVER_DO_INVENTOR_NR2`). O momento 2 parte do momento do Construtor correspondente e acrescenta o
- * tema, a previsão, o porquê e o "No vídeo:". O momento 1 tem um caso próprio do Inventor (revisão de
+ * (`REVER_DO_INVENTOR_NR2`). Os dois momentos partem do momento do Construtor correspondente e
+ * acrescentam o tema, a previsão, o porquê, o "No vídeo:" e um caso próprio do Inventor (revisão de
  * 22/12/2026): quem vem do Construtor não joga de novo o mesmo caso com os mesmos números. O caso
  * (`CasoProprio`) troca os números da config, a solução recalculada, a fala do começo e as dicas; o
  * brinquedo, a mecânica e a ideia da aula continuam os do Construtor. O Arquiteto e o Realizador, que
@@ -175,20 +175,20 @@ export function comPassoDoInventor(
   }
 }
 
-/** Os dois momentos: o 1, com o caso próprio do Inventor; o 2, com os números do Construtor. */
+/** Os dois momentos, cada um com o caso próprio do Inventor no lugar dos números do Construtor. */
 const par = (
   grupo: AulasFaiscaDoGrupo,
   aula: number,
   tema: string,
   m1: readonly [Prever, Razoes, CasoProprio],
-  m2: readonly [Prever, Razoes],
+  m2: readonly [Prever, Razoes, CasoProprio],
 ): readonly [AulaFaiscaMomento, AulaFaiscaMomento] => [
   comPassoDoInventor(doConstrutor(grupo, aula, 1), tema, m1),
   comPassoDoInventor(doConstrutor(grupo, aula, 2), tema, m2),
 ]
 
 export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
-  // I14 · A tabela dos pares (base C09). Caso do Inventor: 5 × 4 − 1 = 19; verificação 4 × 4 − 1 = 15.
+  // I14 · A tabela dos pares (base C09). Caso do Inventor: 5 × 4 − 1 = 19; momento 2: 3 × 5 − 1 = 14.
   14: par(
     K2_AULAS,
     9,
@@ -246,25 +246,46 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: '4 símbolos, 4 molduras, 1 proibido. Passa de 12?',
+        pergunta: '3 símbolos, 5 molduras, 1 proibido. Passa de 12?',
         opcoes: ['Passa', 'Não passa'],
         certo: 0,
       },
       {
-        pergunta: 'Por que 15?',
+        pergunta: 'Por que 14?',
         certo: 2,
         cartoes: [
-          ['Porque 4 × 4 − 4.', 'Só um par é proibido: tira 1.'],
+          ['Porque 3 × 5 − 3.', 'Só um par é proibido: tira 1.'],
           [
-            'Porque 8 peças dão 15 pares.',
-            '8 é o total de peças. Pares são símbolo com moldura: 4 × 4.',
+            'Porque 8 peças dão 14 pares.',
+            '8 é o total de peças. Pares são símbolo com moldura: 3 × 5.',
           ],
-          ['4 × 4 = 16 pares, e só um é proibido.', ''],
+          ['3 × 5 = 15 pares, e só um é proibido.', ''],
         ],
+      },
+      {
+        prompt: 'Agora 3 símbolos e 5 molduras. Um par é proibido. Faça a tabela.',
+        config: {
+          simbolos: ['estrela', 'lua', 'coracao'],
+          molduras: ['circulo', 'quadrado', 'triangulo', 'losango', 'hexagono'],
+          proibido: [0, 3],
+        },
+        solution: {
+          lacunas: [
+            {
+              certo: 14,
+              erros: [
+                { valor: 15, fala: '15 é a tabela toda. Um par é proibido.' },
+                { valor: 8, fala: '3 mais 5 conta as peças, não os pares.' },
+              ],
+              outro: 'Conte os pares de cada linha e some.',
+            },
+          ],
+          explanation: 'Isso! 15 pares na tabela, menos o proibido: 14.',
+        },
       },
     ],
   ),
-  // I15 · O pior caso (base C15). Caso do Inventor: 5 caixas, 3 numa → 11; verificação 4 caixas → 13.
+  // I15 · O pior caso (base C15). Caso do Inventor: 5 caixas, 3 numa → 11; momento 2: 5 caixas, 4 numa → 16.
   15: par(
     K3_AULAS,
     15,
@@ -319,22 +340,46 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Com 4 caixas, precisa de 14 peças ou mais?',
-        opcoes: ['Menos de 14', '14 ou mais'],
-        certo: 0,
+        pergunta: 'Com 5 caixas e a meta de 4 numa, bastam 12 peças?',
+        opcoes: ['Bastam', 'Precisa mais'],
+        certo: 1,
       },
       {
-        pergunta: 'Por que 13, e não 12?',
+        pergunta: 'Por que 16, e não 15?',
         certo: 0,
         cartoes: [
-          ['Com 12 dá para ter 3 em cada caixa; a 13ª força uma caixa com 4.', ''],
-          ['Porque 12 é par.', 'Par não importa. Importa o pior caso: 3 em cada uma.'],
-          ['Porque 4 × 4 = 16, menos 3.', '16 é 4 em todas. Basta uma caixa com 4.'],
+          ['Com 15 dá para ter 3 em cada caixa; a 16ª força uma caixa com 4.', ''],
+          ['Porque 16 é par.', 'Par não importa. Importa o pior caso: 3 em cada uma.'],
+          ['Porque 4 × 4 = 16.', 'Conta que bate por acaso. O pior caso é 5 × 3, mais 1.'],
         ],
+      },
+      {
+        prompt:
+          'Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.',
+        config: { caixas: 5, limite: 3, pecas: 16 },
+        solution: {
+          registro: [
+            {
+              certo: 16,
+              erros: [
+                { valor: 15, fala: 'Com 15 todas ficam com 3.' },
+                { valor: 20, fala: '20 é 4 em todas. Basta uma caixa com 4.' },
+                { valor: 4, fala: '4 é numa caixa só, se tiver sorte. Garantir é no pior caso.' },
+              ],
+              outro: 'Conte as peças postas: o pior caso e mais uma.',
+            },
+          ],
+          falas: [
+            'Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr.',
+            'Todas com 3: é o pior caso. E a próxima peça?',
+            'Com mais uma, uma caixa ficou com 4! Quantas peças garantem 4?',
+          ],
+          explanation: 'Isso! Com 15, todas podem ficar com 3. Com 16, alguma fica com 4.',
+        },
       },
     ],
   ),
-  // I19 · O código dos símbolos (base C17). Caso do Inventor: duas peças + 9 = 17 → 4; verificação estrela 8, lua 5, pista 3 → 18.
+  // I19 · O código dos símbolos (base C17). Caso do Inventor: duas peças + 9 = 17 → 4; momento 2: estrela 11, lua 4, pista 3 → 19.
   19: par(
     K4_AULAS,
     17,
@@ -402,22 +447,38 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?',
+        pergunta: 'Estrela + estrela = 22 e estrela + lua = 15. A lua vale menos que a estrela?',
         opcoes: ['Menos', 'Mais'],
         certo: 0,
       },
       {
-        pergunta: 'Como saber que estrela 8 e lua 5 estão certos?',
+        pergunta: 'Como saber que estrela 11 e lua 4 estão certos?',
         certo: 0,
         cartoes: [
           ['Os valores conferem em todas as pistas, até na terceira.', ''],
-          ['8 + 5 = 13 numa pista basta.', 'Uma pista só não basta: confira todas.'],
+          ['11 + 4 = 15 numa pista basta.', 'Uma pista só não basta: confira todas.'],
           ['A estrela é maior no desenho.', 'Tamanho do desenho não é valor.'],
         ],
       },
+      {
+        hints: ['Na pista 1 só há estrelas: duas iguais que dão 22.'],
+        config: { pistas: [22, 15] },
+        solution: {
+          registro: [
+            { certo: 11 },
+            { certo: 4 },
+            {
+              certo: 19,
+              erros: [{ valor: 15, fala: 'São três símbolos: duas luas e uma estrela.' }],
+              outro: 'Use os mesmos valores das outras pistas.',
+            },
+          ],
+          explanation: 'Estrela 11 e lua 4 em todas as pistas. A pista 3 dá 19.',
+        },
+      },
     ],
   ),
-  // I22 · Os dois aros (base C16). Caso do Inventor: 26, 18, 6 → 38; verificação 15, 12, 5 → 22.
+  // I22 · Os dois aros (base C16). Caso do Inventor: 26, 18, 6 → 38; momento 2: 21, 16, 9 → 28.
   22: par(
     K4_AULAS,
     16,
@@ -467,22 +528,40 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Agora 15, 12 e 5 nos dois. O total passa de 27?',
+        pergunta: 'Agora 21, 16 e 9 nos dois. O total passa de 37?',
         opcoes: ['Passa', 'Não passa'],
         certo: 1,
       },
       {
-        pergunta: 'Por que 22?',
+        pergunta: 'Por que 28?',
         certo: 0,
         cartoes: [
-          ['15 + 12 conta os 5 do meio duas vezes: 27 − 5 = 22.', ''],
-          ['15 + 12 − 5 − 5.', 'Tirou o meio duas vezes: ele conta uma vez.'],
-          ['12 + 5 + 5.', 'Faltou quem usa só A: 15 − 5 = 10.'],
+          ['21 + 16 conta os 9 do meio duas vezes: 37 − 9 = 28.', ''],
+          ['21 + 16 − 9 − 9.', 'Tirou o meio duas vezes: ele conta uma vez.'],
+          ['16 + 9 + 9.', 'Faltou quem usa só A: 21 − 9 = 12.'],
         ],
+      },
+      {
+        prompt: 'Agora: 21 usam A, 16 usam B e 9 usam os dois. Quantos usam pelo menos um?',
+        hints: ['Ponha o 9 no meio. Depois pense em só A e só B.'],
+        config: { a: 21, b: 16, ab: 9 },
+        solution: {
+          registro: [
+            {
+              certo: 28,
+              erros: [
+                { valor: 37, fala: 'Os 9 do meio foram contados duas vezes.' },
+                { valor: 19, fala: 'Tirou o meio duas vezes.' },
+              ],
+              outro: 'Conte cada região uma vez: só A, o meio e só B.',
+            },
+          ],
+          explanation: 'Isso! 12 + 9 + 7 = 28. O meio conta uma vez só.',
+        },
       },
     ],
   ),
-  // I23 · O quadro das trocas (base C19). Caso do Inventor: 5007 − 1382 = 3625; verificação 3005 − 1248 = 1757.
+  // I23 · O quadro das trocas (base C19). Caso do Inventor: 5007 − 1382 = 3625; momento 2: 7003 − 2468 = 4535.
   23: par(
     K4_AULAS,
     19,
@@ -527,22 +606,50 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: '3005 − 1248 vai precisar de troca?',
+        pergunta: '7003 − 2468 vai precisar de troca?',
         opcoes: ['Vai', 'Não vai'],
         certo: 0,
       },
       {
-        pergunta: 'Como saber que 1757 está certo?',
+        pergunta: 'Como saber que 4535 está certo?',
         certo: 1,
         cartoes: [
-          ['Parece perto de 1700.', 'Parecer não confere. A soma inversa confere.'],
-          ['1757 + 1248 reconstrói 3005.', ''],
-          ['Nos milhares, 3 − 1 = 2.', 'Depois da troca, nos milhares ficou 2 − 1 = 1.'],
+          ['Parece perto de 4500.', 'Parecer não confere. A soma inversa confere.'],
+          ['4535 + 2468 reconstrói 7003.', ''],
+          ['Nos milhares, 7 − 2 = 5.', 'Depois da troca, nos milhares ficou 6 − 2 = 4.'],
         ],
+      },
+      {
+        prompt: 'Agora 7003 − 2468, sem ajuda por coluna. Troque no quadro e escreva o resultado.',
+        hints: ['Nas unidades, 3 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar.'],
+        config: { a: 7003, b: 2468 },
+        solution: {
+          registro: [
+            {
+              certo: 4535,
+              erros: [
+                {
+                  valor: 5465,
+                  fala: 'Em cada ordem você tirou o menor do maior. Quando falta, troque.',
+                },
+                { valor: 4545, fala: 'Depois de trocar, a ordem de cima fica com uma a menos.' },
+                { valor: 4635, fala: 'Depois de trocar, a ordem de cima fica com uma a menos.' },
+              ],
+              outro: 'Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque.',
+            },
+            {
+              certo: 7003,
+              erros: [{ valor: 2067, fala: 'Para conferir, some: 4535 mais 2468.' }],
+              outro:
+                'Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima.',
+            },
+          ],
+          explanation: 'Isso! 7003 − 2468 = 4535, e 4535 + 2468 volta a 7003.',
+        },
       },
     ],
   ),
-  // I24 · O retângulo dos produtos (base C20). Caso do Inventor: 43 × 16 = 688; verificação 34 × 12 = 408.
+  // I24 · O retângulo dos produtos (base C20). Caso do Inventor: 43 × 16 = 688; momento 2: 27 × 13 = 351.
   24: par(
     K4_AULAS,
     20,
@@ -597,19 +704,56 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
       },
     ],
     [
-      { pergunta: '34 × 12 passa de 400?', opcoes: ['Passa', 'Não passa'], certo: 0 },
+      { pergunta: '27 × 13 passa de 300?', opcoes: ['Passa', 'Não passa'], certo: 0 },
       {
-        pergunta: 'Por que 408?',
+        pergunta: 'Por que 351?',
         certo: 0,
         cartoes: [
-          ['300 + 40 + 60 + 8: as 4 partes do retângulo.', ''],
-          ['30 × 10 + 4 × 2 = 308.', 'Faltaram 30 × 2 e 4 × 10.'],
-          ['34 × 10 + 2.', 'O 2 multiplica o 34 todo: 34 × 2 = 68.'],
+          ['200 + 70 + 60 + 21: as 4 partes do retângulo.', ''],
+          ['20 × 10 + 7 × 3 = 221.', 'Faltaram 20 × 3 e 7 × 10.'],
+          ['27 × 10 + 3.', 'O 3 multiplica o 27 todo: 27 × 3 = 81.'],
         ],
+      },
+      {
+        prompt: 'Agora 27 por 13, sem nenhuma área pronta. Corte os lados.',
+        config: {
+          largura: 27,
+          altura: 13,
+          cortesLargura: [
+            [14, 13],
+            [20, 7],
+            [17, 10],
+          ],
+          cortesAltura: [
+            [10, 3],
+            [7, 6],
+            [12, 1],
+          ],
+        },
+        solution: {
+          registro: [
+            { certo: 200 },
+            { certo: 70 },
+            { certo: 60 },
+            { certo: 21 },
+            {
+              certo: 351,
+              erros: [
+                { valor: 221, fala: 'Faltaram dois retângulos: 20 × 3 e 7 × 10.' },
+                { valor: 151, fala: 'Faltou um retângulo. Some as quatro áreas.' },
+                { valor: 281, fala: 'Faltou um retângulo. Some as quatro áreas.' },
+                { valor: 291, fala: 'Faltou um retângulo. Some as quatro áreas.' },
+                { valor: 330, fala: 'Faltou um retângulo. Some as quatro áreas.' },
+              ],
+              outro: 'Some as quatro áreas, uma por uma.',
+            },
+          ],
+          explanation: 'Isso! 200 + 70 + 60 + 21 = 351. Então 27 × 13 = 351.',
+        },
       },
     ],
   ),
-  // I25 · Dividir em etapas (base C21). Caso do Inventor: 1647 ÷ 8 = 205, resto 7; verificação 950 ÷ 6, resto 2.
+  // I25 · Dividir em etapas (base C21). Caso do Inventor: 1647 ÷ 8 = 205, resto 7; momento 2: 860 ÷ 7, resto 6.
   25: par(
     K5_AULAS,
     21,
@@ -657,22 +801,34 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
       },
     ],
     [
-      { pergunta: '950 ÷ 6: o resto pode ser 6?', opcoes: ['Pode', 'Não pode'], certo: 1 },
+      { pergunta: '860 ÷ 7: o resto pode ser 7?', opcoes: ['Pode', 'Não pode'], certo: 1 },
       {
-        pergunta: 'Por que o resto é 2?',
+        pergunta: 'Por que o resto é 6?',
         certo: 1,
         cartoes: [
-          ['O resto é o último algarismo.', 'O último é 0, e o resto é 2.'],
-          ['950 = 6 × 158 + 2, e 2 é menor que 6.', ''],
-          [
-            'Porque 9 + 5 + 0 = 14, e sobra 2.',
-            'Somar os algarismos não dá o resto por 6. Os grupos dão.',
-          ],
+          ['O resto é o último algarismo.', 'O último é 0, e o resto é 6.'],
+          ['860 = 7 × 122 + 6, e 6 é menor que 7.', ''],
+          ['Porque 8 + 6 + 0 = 14.', 'Somar os algarismos não dá o resto por 7. Os grupos dão.'],
         ],
+      },
+      {
+        prompt: 'Agora 860 dividido por 7. Tire os grupos e digite só o resto.',
+        hints: ['Tire 100 grupos de 7, depois grupos de 10, depois de 1. O que sobra?'],
+        config: { dividendo: 860, divisor: 7 },
+        solution: {
+          registro: [
+            {
+              certo: 6,
+              erros: [{ valor: 122, fala: '122 são os grupos. A pergunta é o resto.' }],
+              outro: 'Confira: o resto é o que fica no estoque no fim.',
+            },
+          ],
+          explanation: 'Isso! 860 = 7 × 122 + 6. O resto é 6.',
+        },
       },
     ],
   ),
-  // I26 · Triângulos no polígono (base C25). Caso do Inventor: 8 lados → 1080; verificação 7 lados → 900.
+  // I26 · Triângulos no polígono (base C25). Caso do Inventor: 8 lados → 1080; momento 2: 12 lados → 1800.
   26: par(
     K5_AULAS,
     25,
@@ -721,22 +877,44 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Com 7 lados, a soma é menor que 1080?',
+        pergunta: 'Com 12 lados, a soma fica menor, igual ou maior que 1080?',
         opcoes: ['Menor', 'Igual', 'Maior'],
-        certo: 0,
+        certo: 2,
       },
       {
-        pergunta: 'Por que 900?',
+        pergunta: 'Por que 1800?',
         certo: 2,
         cartoes: [
           ['Cada ângulo vale 180°.', '180° é a soma de um triângulo, não um ângulo do polígono.'],
-          ['1 lado a menos: 1080 − 1.', 'Cada lado a menos tira um triângulo: 180°, não 1.'],
-          ['7 lados dão 5 triângulos: 5 × 180 = 900.', ''],
+          ['4 lados a mais: 1080 + 4.', 'Cada lado a mais põe um triângulo: 180°, não 1.'],
+          ['12 lados dão 10 triângulos: 10 × 180 = 1800.', ''],
         ],
+      },
+      {
+        prompt:
+          'Agora um polígono de 12 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.',
+        config: { lados: 12 },
+        solution: {
+          registro: [
+            {
+              certo: 1800,
+              erros: [
+                {
+                  valor: 2160,
+                  fala: '12 × 180 conta um por lado. De um canto saem 10 triângulos.',
+                },
+                { valor: 1440, fala: '1440 é para 10 lados.' },
+                { valor: 1620, fala: '9 são as diagonais. Conte os triângulos pintados.' },
+              ],
+              outro: 'Conte os triângulos pintados. Cada um tem 180°.',
+            },
+          ],
+          explanation: 'Isso! 10 triângulos de 180°: 1800°.',
+        },
       },
     ],
   ),
-  // I29 · Guardar em caixas (base C18). Caso do Inventor: 26 em caixas de 5 → 6; verificação 47 em caixas de 6 → 8.
+  // I29 · Guardar em caixas (base C18). Caso do Inventor: 26 em caixas de 5 → 6; momento 2: 38 em caixas de 6 → 7.
   29: par(
     K4_AULAS,
     18,
@@ -786,22 +964,41 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: '47 em caixas de 6: vai sobrar peça depois das caixas cheias?',
+        pergunta: '38 em caixas de 6: vai sobrar peça depois das caixas cheias?',
         opcoes: ['Sobra', 'Fica certinho'],
         certo: 0,
       },
       {
-        pergunta: 'Por que 8, e não 7?',
+        pergunta: 'Por que 7, e não 6?',
         certo: 0,
         cartoes: [
-          ['7 caixas guardam 42; as 5 peças que sobram pedem a 8ª.', ''],
-          ['Porque sobram 5 caixas.', '5 são as peças que sobram, não as caixas.'],
-          ['Porque 6 + 2 = 8.', 'Esse 2 não vem do problema: veja as peças fora.'],
+          ['6 caixas guardam 36; as 2 peças que sobram pedem a 7ª.', ''],
+          ['Porque sobram 2 caixas.', '2 são as peças que sobram, não as caixas.'],
+          ['Porque 38 termina em 8.', 'O 8 do 38 não conta caixas: veja as peças fora.'],
         ],
+      },
+      {
+        prompt: 'Agora são 38 peças e cabem 6 em cada caixa. Guarde todas.',
+        config: { pecas: 38, cabe: 6, caixas: 9 },
+        solution: {
+          registro: [
+            {
+              certo: 7,
+              erros: [
+                { valor: 6, fala: 'Sobraram 2 peças fora. Elas também precisam de caixa.' },
+                { valor: 2, fala: '2 são as peças que sobram, não as caixas.' },
+                { valor: 9, fala: 'A 8ª e a 9ª ficariam vazias.' },
+                { valor: 38, fala: '38 são as peças, não as caixas.' },
+              ],
+              outro: 'Conte as caixas cheias. E as peças que sobram?',
+            },
+          ],
+          explanation: 'Isso! 6 caixas guardam 36. As 2 que sobram precisam da caixa 7.',
+        },
       },
     ],
   ),
-  // I30 · A unidade importa (base C22). Caso do Inventor: 8 kg, 7350 g → 650 g; verificação 3 kg, 2475 g → 525 g.
+  // I30 · A unidade importa (base C22). Caso do Inventor: 8 kg, 7350 g → 650 g; momento 2: 9 kg, 8375 g → 625 g.
   30: par(
     K5_AULAS,
     22,
@@ -851,22 +1048,48 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Agora aguenta 3 kg e já tem 2475 g. Cabe mais de 500 g?',
-        opcoes: ['Mais', 'Menos'],
-        certo: 0,
+        pergunta: 'Agora aguenta 9 kg e já tem 8375 g. Cabe mais de 1 kg?',
+        opcoes: ['Mais de 1 kg', 'Menos de 1 kg'],
+        certo: 1,
       },
       {
-        pergunta: 'Por que 525?',
+        pergunta: 'Por que 625?',
         certo: 1,
         cartoes: [
-          ['Porque 2475 − 3 = 2472.', 'Unidades diferentes: passe 3 kg para gramas.'],
-          ['3 kg = 3000 g; 3000 − 2475 = 525.', ''],
-          ['Porque 3000 − 2475 = 625.', 'Confira: 2475 + 625 passa de 3000.'],
+          ['Porque 8375 − 9 = 8366.', 'Unidades diferentes: passe 9 kg para gramas.'],
+          ['9 kg = 9000 g; 9000 − 8375 = 625.', ''],
+          ['Porque 9000 − 8375 = 725.', 'Confira: 8375 + 725 passa de 9000.'],
         ],
+      },
+      {
+        prompt: 'Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem?',
+        config: { kg: 9, ja: 8375, escala: 8000 },
+        solution: {
+          registro: [
+            {
+              certo: 9000,
+              erros: [
+                { valor: 90, fala: '1 kg são 1000 g. 90 g não chega nem a 1 kg.' },
+                { valor: 900, fala: '1 kg são 1000 g. 900 g não chega nem a 1 kg.' },
+                { valor: 9, fala: '9 é em quilos. Aqui vai em gramas: 1 kg são 1000 g.' },
+              ],
+              outro: 'Lembre: 1 kg são 1000 g.',
+            },
+            {
+              certo: 625,
+              erros: [
+                { valor: 8991, fala: '9 está em quilos e 8375 em gramas.' },
+                { valor: 8366, fala: '9 está em quilos e 8375 em gramas.' },
+              ],
+              outro: 'Some os pesos que você pôs na caixa.',
+            },
+          ],
+          explanation: 'Isso! 9 kg são 9000 g. Cabem mais 625 g.',
+        },
       },
     ],
   ),
-  // I31 · A linha do tempo (base C23). Caso do Inventor: 8h30 + 150 min → 120 depois das 9h; verificação 14h50 + 100 → 90.
+  // I31 · A linha do tempo (base C23). Caso do Inventor: 8h30 + 150 min → 120 depois das 9h; momento 2: 14h45 + 120 → 105.
   31: par(
     K5_AULAS,
     23,
@@ -932,20 +1155,43 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
         certo: 0,
       },
       {
-        pergunta: 'Por que 90?',
+        pergunta: 'Por que 105?',
         certo: 1,
         cartoes: [
           [
-            'Porque 100 − 50 = 50.',
-            '50 são os minutos do relógio às 14h50. Antes das 15h faltam 10.',
+            'Porque 120 − 45 = 75.',
+            '45 são os minutos do relógio às 14h45. Antes das 15h faltam 15.',
           ],
-          ['10 minutos ficam antes das 15h: 100 − 10.', ''],
-          ['Porque o filme dura 100.', '100 é o filme todo; a pergunta é o que passa das 15h.'],
+          ['15 minutos ficam antes das 15h: 120 − 15.', ''],
+          ['Porque o filme dura 120.', '120 é o filme todo; a pergunta é o que passa das 15h.'],
         ],
+      },
+      {
+        prompt: 'O filme começa às 14h45 e dura 120 minutos. Em quantos minutos passa das 15h?',
+        config: {
+          inicio: 885,
+          passo: 15,
+          blocos: 8,
+          marco: 900,
+          lacunas: [{ caixas: 3, max: 3 }],
+        },
+        solution: {
+          registro: [
+            {
+              certo: 105,
+              erros: [
+                { valor: 120, fala: '120 é o filme todo.' },
+                { valor: 15, fala: '15 é antes das 15h.' },
+              ],
+              outro: 'Conte só os pedaços depois da linha das 15h.',
+            },
+          ],
+          explanation: 'Isso! 15 minutos até as 15h. Depois: 120 − 15 = 105 minutos.',
+        },
       },
     ],
   ),
-  // I32 · O menor contorno (base C24). Caso do Inventor: 16 quadradinhos → 16; verificação 24 → 20.
+  // I32 · O menor contorno (base C24). Caso do Inventor: 16 quadradinhos → 16; momento 2: 20 quadradinhos → 18.
   32: par(
     K5_AULAS,
     24,
@@ -1000,21 +1246,61 @@ export const NR2_AULAS: AulasFaiscaDoGrupo = comReverDoInventor({
     ],
     [
       {
-        pergunta: 'Com 24, o menor contorno vai ser o mais parecido com um quadrado?',
+        pergunta: 'Com 20, o menor contorno vai ser o mais parecido com um quadrado?',
         opcoes: ['Sim', 'Não'],
         certo: 0,
       },
       {
-        pergunta: `Por que 4${NB}×${NB}6?`,
+        pergunta: `Por que 4${NB}×${NB}5?`,
         certo: 0,
         cartoes: [
-          [
-            `Na lista completa (1${NB}×${NB}24, 2${NB}×${NB}12, 3${NB}×${NB}8, 4${NB}×${NB}6), 20 é o menor.`,
-            '',
-          ],
-          ['O mais comprido sempre ganha.', 'O mais comprido tem o maior contorno: 50.'],
-          ['Porque 4 + 6 = 10.', 'O contorno soma os 4 lados: 4 + 6 + 4 + 6 = 20.'],
+          [`Na lista completa (1${NB}×${NB}20, 2${NB}×${NB}10, 4${NB}×${NB}5), 18 é o menor.`, ''],
+          ['O mais comprido sempre ganha.', 'O mais comprido tem o maior contorno: 42.'],
+          ['Porque 4 + 5 = 9.', 'O contorno soma os 4 lados: 4 + 5 + 4 + 5 = 18.'],
         ],
+      },
+      {
+        prompt:
+          'Agora são 20 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.',
+        config: { quadradinhos: 20, linhasMax: 8, prontos: [] },
+        solution: {
+          registro: [
+            {
+              certo: 42,
+              erros: [
+                {
+                  valor: 20,
+                  fala: '20 são os quadradinhos de dentro. Some os 4 lados: 1 + 20 + 1 + 20.',
+                },
+                { valor: 21, fala: 'Isso é só a metade. Some os 4 lados: 1 + 20 + 1 + 20.' },
+              ],
+              outro: 'Some os 4 lados: 1 + 20 + 1 + 20.',
+            },
+            {
+              certo: 24,
+              erros: [
+                {
+                  valor: 20,
+                  fala: '20 são os quadradinhos de dentro. Some os 4 lados: 2 + 10 + 2 + 10.',
+                },
+                { valor: 12, fala: 'Isso é só a metade. Some os 4 lados: 2 + 10 + 2 + 10.' },
+              ],
+              outro: 'Some os 4 lados: 2 + 10 + 2 + 10.',
+            },
+            {
+              certo: 18,
+              erros: [
+                {
+                  valor: 20,
+                  fala: '20 são os quadradinhos de dentro. Some os 4 lados: 4 + 5 + 4 + 5.',
+                },
+                { valor: 9, fala: 'Isso é só a metade. Some os 4 lados: 4 + 5 + 4 + 5.' },
+              ],
+              outro: 'Some os 4 lados: 4 + 5 + 4 + 5.',
+            },
+          ],
+          explanation: 'Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.',
+        },
       },
     ],
   ),

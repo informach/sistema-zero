@@ -299,7 +299,7 @@ export function ConFracoesGame({
               <button
                 key={a}
                 type="button"
-                aria-label={`${us ? 'Parte usada, ' : 'Parte de '}${b - a} peças`}
+                aria-label={`${us ? 'Parte usada, ' : 'Parte de '}${b - a} ${b - a === 1 ? 'peça' : 'peças'}`}
                 disabled={parado}
                 onClick={() => usa(a, b)}
                 className={cn('grid place-items-center border-0 p-0', pisca && 'fg-wrong')}

@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas? Rever: “No vídeo: só dá para subtrair quando as duas medidas estão na mesma unidade.”
-2. **Agora outro caso:** Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem? Rever: “No vídeo: complete até o limite e confira somando.”
+2. **Agora outro caso:** Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem? Rever: “No vídeo: complete até o limite e confira somando.”
 
 **Verificação da apostila:** Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber? Referência para quem acompanha: O limite é 6000 g; subtraindo a massa presente, sobram 350 g.
 

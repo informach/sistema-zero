@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões.
 
 1. **Como no vídeo:** O ensaio começa às 8h30 e dura 150 minutos. Em quantos minutos passa das 9h? Ande até as 9h. Rever: “No vídeo: o marco corta o intervalo em dois pedaços, o de antes e o de depois.”
-2. **Agora outro caso:** O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h? Rever: “No vídeo: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total.”
+2. **Agora outro caso:** O filme começa às 14h45 e dura 120 minutos. Em quantos minutos passa das 15h? Rever: “No vídeo: primeiro, quanto falta para o marco. Depois, tire esse pedaço do total.”
 
 **Verificação da apostila:** Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Referência para quem acompanha: Faltam 15 minutos para as dez. Restam 90−15=75 minutos.
 

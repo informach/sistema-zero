@@ -101,28 +101,28 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
+                "prompt": "Agora 7003 − 2468, sem ajuda por coluna. Troque no quadro e escreva o resultado.",
                 "hints": [
-                  "Nas unidades, 5 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
+                  "Nas unidades, 3 − 8 não dá. Dezenas e centenas estão vazias: comece pelo milhar."
                 ],
                 "config": {
                   "mechanic": "aula_con_trocas",
                   "momento": 2,
-                  "a": 3005,
-                  "b": 1248,
+                  "a": 7003,
+                  "b": 2468,
                   "lacunas": [4, 4],
                   "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "3005 − 1248 vai precisar de troca?",
+                    "pergunta": "7003 − 2468 vai precisar de troca?",
                     "opcoes": ["Vai", "Não vai"]
                   },
                   "porque": {
-                    "pergunta": "Como saber que 1757 está certo?",
+                    "pergunta": "Como saber que 4535 está certo?",
                     "itens": [
-                      "Parece perto de 1700.",
-                      "1757 + 1248 reconstrói 3005.",
-                      "Nos milhares, 3 − 1 = 2."
+                      "Parece perto de 4500.",
+                      "4535 + 2468 reconstrói 7003.",
+                      "Nos milhares, 7 − 2 = 5."
                     ]
                   }
                 },
@@ -130,42 +130,42 @@
                   "mechanic": "aula_con_trocas",
                   "registro": [
                     {
-                      "certo": 1757,
+                      "certo": 4535,
                       "erros": [
                         {
-                          "valor": 2243,
+                          "valor": 5465,
                           "fala": "Em cada ordem você tirou o menor do maior. Quando falta, troque."
                         },
                         {
-                          "valor": 1767,
+                          "valor": 4545,
                           "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
                         },
                         {
-                          "valor": 1857,
+                          "valor": 4635,
                           "fala": "Depois de trocar, a ordem de cima fica com uma a menos."
                         }
                       ],
                       "outro": "Confira ordem por ordem, das unidades para a esquerda. Quando falta, troque."
                     },
                     {
-                      "certo": 3005,
+                      "certo": 7003,
                       "erros": [
                         {
-                          "valor": 509,
-                          "fala": "Para conferir, some: 1757 mais 1248."
+                          "valor": 2067,
+                          "fala": "Para conferir, some: 4535 mais 2468."
                         }
                       ],
                       "outro": "Some ordem por ordem, das unidades. Quando passa de 9, troque 10 por 1 da ordem de cima."
                     }
                   ],
-                  "explanation": "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005.",
+                  "explanation": "Isso! 7003 − 2468 = 4535, e 4535 + 2468 volta a 7003.",
                   "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
                       "Parecer não confere. A soma inversa confere.",
-                      "Isso! 3005 − 1248 = 1757, e 1757 + 1248 volta a 3005.",
-                      "Depois da troca, nos milhares ficou 2 − 1 = 1."
+                      "Isso! 7003 − 2468 = 4535, e 4535 + 2468 volta a 7003.",
+                      "Depois da troca, nos milhares ficou 6 − 2 = 4."
                     ]
                   }
                 }

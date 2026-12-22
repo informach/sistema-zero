@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Comece pelo plano: toque na placa e leia a regra. Rever: “No vídeo: uma regra com todo vale para cada um daquele tipo e não diz nada dos outros.”
-2. **Agora outro caso:** Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra. Rever: “No vídeo: para derrubar uma conclusão, basta um contraexemplo.”
+2. **Agora outro caso:** Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra. Rever: “No vídeo: para derrubar uma conclusão, basta um contraexemplo.”
 
 **Verificação da apostila:** Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa. Referência para quem acompanha: Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.
 

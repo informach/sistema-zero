@@ -12,11 +12,12 @@ import type { AulasFaiscaDoGrupo } from './aulas-tipos'
  * área, I17 a `respostaPorRazao` das pistas e I20 a medida que `muda` da mediana. I11 usa o
  * pentágono e o hexágono do brinquedo dos polígonos.
  *
- * Caso próprio do Inventor no momento 1 (revisão de 22/12/2026): nas aulas 1, 2, 3, 4, 9, 12 e 17 o
- * momento 1 repetia o caso do Construtor com os mesmos números. Agora tem números (ou regra) do
- * Inventor: I01 0, 4 e 8 → 840; I02 18 peças → 9, 3 e 6; I03 800, +20% e −25% → 720; I04 3 cm em
+ * Caso próprio do Inventor (revisão de 22/12/2026): nas aulas 1, 2, 3, 4, 9, 12 e 17 os dois momentos
+ * repetiam o caso do Construtor com os mesmos números. Agora têm números (ou regra) do Inventor. Momento 1: I01 0, 4 e 8 → 840; I02 18 peças → 9, 3 e 6; I03 800, +20% e −25% → 720; I04 3 cm em
  * 1 : 8000 → 240 m; I09 a posição 52 → estrela; I12 8 por 7 menos 3 por 3 → 47; I17 “todo quadrado é
- * liso”. A previsão do momento 2 que comparava com o momento 1 (I01 a I04) compara com o caso novo. O
+ * liso”. Momento 2: I01 0, 7 e 8 → 870; I02 6 peças → 2; I03 600, +30% e −25% → 585; I04 3 cm em
+ * 1 : 1000 → 30 m; I09 a posição 57 → quadrado; I12 10 por 6 menos 4 por 2 → 52; I17 “todo círculo é
+ * listrado”. A previsão do momento 2 compara com o caso novo do momento 1. O
  * Arquiteto e o Realizador, que partem destes momentos, continuam com o caso de antes
  * (`antes-do-inventor.ts`).
  */
@@ -30,7 +31,6 @@ const MEDIANA_OUTRO = 'A mediana é uma das medidas: a do meio, com a fila em or
 const METRO_10 = '1 m tem 100 cm, não 10.'
 const METRO_1000 = '1 m tem 100 cm, não 1000.'
 const METRO_CM = 'Isso está em centímetros. A pergunta pede metros.'
-const BASE_480 = 'Os 25% são do novo valor, 480, não de 400.'
 const CASAS = 'Leia na ordem das casas: centena, dezena, unidade.'
 const SEGMENTO = {
   certo: 3,
@@ -103,7 +103,7 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora sem registro: forme o maior número com 0, 4 e 5.',
+      prompt: 'Agora sem registro: forme o maior número com 0, 7 e 8.',
       hints: [
         'Siga o plano: o maior cartão na centena, depois a dezena.',
         'Toque num cartão e depois na casa.',
@@ -112,33 +112,33 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       config: {
         mechanic: 'aula_con_casas',
         momento: 2,
-        cartas: [4, 0, 5],
+        cartas: [7, 0, 8],
         plano: ['Maior na centena', 'Depois a dezena', 'Ler o número'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'Agora o 8 vira 5. O maior número muda?',
+          pergunta: 'Agora o 4 vira 7. O maior número muda?',
           opcoes: ['Fica maior', 'Fica igual', 'Fica menor'],
         },
         porque: {
-          pergunta: 'Por que 540, e não 504?',
+          pergunta: 'Por que 870, e não 807?',
           itens: [
-            'Porque 540 tem mais algarismos.',
+            'Porque 870 tem mais algarismos.',
             'Porque o zero sempre fica no meio.',
-            'Porque a dezena vale mais que a unidade: o 4 rende mais nela.',
+            'Porque a dezena vale mais que a unidade: o 7 rende mais nela.',
           ],
         },
       },
       solution: {
         mechanic: 'aula_con_casas',
-        numero: 540,
-        explanation: '540 é o maior. A maior casa ficou com o maior cartão.',
-        previsao: 2,
+        numero: 870,
+        explanation: '870 é o maior. A maior casa ficou com o maior cartão.',
+        previsao: 0,
         porque: {
           certo: 2,
           falas: [
-            'Os dois têm três algarismos: 5, 4 e 0.',
-            'Em 540 o zero ficou na unidade, não no meio.',
-            '540 é o maior. A maior casa ficou com o maior cartão.',
+            'Os dois têm três algarismos: 8, 7 e 0.',
+            'Em 870 o zero ficou na unidade, não no meio.',
+            '870 é o maior. A maior casa ficou com o maior cartão.',
           ],
         },
       },
@@ -211,56 +211,56 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora são 24 peças. Use a metade, depois um terço do que restou.',
-      hints: ['Primeiro a metade. Depois um terço do que restou, não das 24.'],
+      prompt: 'Agora são 6 peças. Use a metade, depois um terço do que restou.',
+      hints: ['Primeiro a metade. Depois um terço do que restou, não das 6.'],
       rever: 'No vídeo: em cada passo, diga qual é o inteiro.',
       config: {
         mechanic: 'aula_con_fracoes',
         momento: 2,
-        pecas: 24,
+        pecas: 6,
         tesouras: false,
         lacunas: [2],
         plano: ['Usar a metade', 'Terço do resto', 'Contar o que sobra'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'De 18 sobraram 6, um terço da barra. Com 24, sobra um terço de novo?',
+          pergunta: 'De 18 sobraram 6, um terço da barra. Com 6 peças, sobra um terço de novo?',
           opcoes: ['Sim, um terço', 'Não'],
         },
         porque: {
-          pergunta: 'Por que sobram 8?',
+          pergunta: 'Por que sobram 2?',
           itens: [
-            'Metade de 24 é 12; um terço de 12 é 4; 12 − 4 = 8.',
-            'Um terço de 24 é 8.',
+            'Metade de 6 é 3; um terço de 3 é 1; 3 − 1 = 2.',
+            'Porque 6 ÷ 3 = 2 é o terço que se usa.',
             'Usar metade e depois um terço se anulam.',
           ],
         },
       },
       solution: {
         mechanic: 'aula_con_fracoes',
-        sobram: 8,
+        sobram: 2,
         registro: [
           {
-            certo: 8,
+            certo: 2,
             erros: [
-              { valor: 4, fala: 'O terço é do resto, 12 peças, não das 24.' },
-              { valor: 12, fala: 'Essa é a metade. Falta usar um terço do resto.' },
+              { valor: 4, fala: 'O terço é do resto, 3 peças, não das 6.' },
+              { valor: 3, fala: 'Essa é a metade. Falta usar um terço do resto.' },
             ],
             outro: 'Conte as peças que não estão cinza.',
           },
         ],
         realce: [
           { lacuna: 0, valor: 4, marca: 'resto' },
-          { lacuna: 0, valor: 12, marca: 'terco' },
+          { lacuna: 0, valor: 3, marca: 'terco' },
           { lacuna: 0, marca: 'sobra' },
         ],
-        explanation: 'Sobram 8! O terço foi do resto, 12 peças, não das 24.',
+        explanation: 'Sobram 2! O terço foi do resto, 3 peças, não das 6.',
         previsao: 0,
         porque: {
           certo: 0,
           falas: [
-            'Sobram 8! O terço foi do resto, 12 peças, não das 24.',
-            'O terço é do resto, 12, e não das 24.',
-            'Não se anulam: sobra um terço das 24.',
+            'Sobram 2! O terço foi do resto, 3 peças, não das 6.',
+            'O terço usado é do resto, 3 peças: é 1, não 2.',
+            'Não se anulam: sobra um terço da barra.',
           ],
         },
       },
@@ -335,31 +335,31 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.',
+      prompt: 'Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.',
       hints: [
         'Primeiro aumente, depois faça a nova barra e tire um quarto dela.',
-        'Os 25% são do novo valor, não de 400.',
+        'Os 25% são do novo valor, não de 600.',
       ],
       rever: 'No vídeo: cada passo pega uma porcentagem do que existe naquele momento.',
       config: {
         mechanic: 'aula_con_porcento',
         momento: 2,
-        base: 400,
-        aumento: 20,
+        base: 600,
+        aumento: 30,
         desconto: 25,
         lacunas: [3],
-        plano: ['Aumentar 20%', 'Nova base', 'Tirar 25%'],
+        plano: ['Aumentar 30%', 'Nova base', 'Tirar 25%'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'Com 400, a metade de 800, o resultado é a metade de 720?',
-          opcoes: ['Sim', 'Não'],
+          pergunta: 'Agora 600 aumenta 30% e perde 25%. Volta a 600?',
+          opcoes: ['Volta a 600', 'Fica acima', 'Fica abaixo'],
         },
         porque: {
-          pergunta: 'Por que 360, e não 380?',
+          pergunta: 'Por que 585, e não 630?',
           itens: [
-            'Porque 25% de 400 é 100.',
-            'Porque 400 − 20 = 380.',
-            'Os 25% saem de 480, o valor depois do aumento.',
+            'Porque 30% − 25% = 5% de aumento.',
+            'Os 25% saem de 780, o valor depois do aumento.',
+            'Porque 25% de 600 é 150.',
           ],
         },
       },
@@ -367,30 +367,30 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_con_porcento',
         registro: [
           {
-            certo: 360,
+            certo: 585,
             erros: [
-              { valor: 380, fala: BASE_480 },
-              { valor: 300, fala: BASE_480 },
-              { valor: 400, fala: 'Aumentar 20% e tirar 25% não se anulam.' },
-              { valor: 480, fala: 'Esse é depois do aumento. Falta tirar 25%.' },
+              { valor: 630, fala: 'Não se subtraem: os 25% são de 780, não de 600.' },
+              { valor: 450, fala: 'Os 25% são do novo valor, 780, não de 600.' },
+              { valor: 600, fala: 'Aumentar 30% e tirar 25% não se anulam.' },
+              { valor: 780, fala: 'Esse é depois do aumento. Falta tirar 25%.' },
             ],
-            outro: 'Confira: 20% de 400 a mais, depois tire um quarto do novo valor.',
+            outro: 'Confira: 30% de 600 a mais, depois tire um quarto do novo valor.',
           },
         ],
         falas: [
-          'Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.',
-          'Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.',
+          'Agora 600 aumenta 30% e depois perde 25% do novo valor. Use a barra.',
+          'Três colunas: 30% a mais. Agora a base mudou: toque em Nova barra.',
           'A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.',
           'Agora digite o resultado: quanto ficou?',
         ],
-        explanation: 'Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.',
-        previsao: 0,
+        explanation: 'Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.',
+        previsao: 2,
         porque: {
-          certo: 2,
+          certo: 1,
           falas: [
-            'Depois do aumento a base é 480, não 400.',
-            '20% de 400 são 80, não 20.',
-            'Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.',
+            'Porcentagens de bases diferentes não se subtraem: 25% de 780 é 195.',
+            'Isso! 600 virou 780, e um quarto de 780 é 195: dá 585.',
+            '25% é do novo valor, 780, não de 600.',
           ],
         },
       },
@@ -463,32 +463,32 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora a escala é 1 : 4000. Meça o segmento com a régua.',
+      prompt: 'Agora a escala é 1 : 1000. Meça o segmento com a régua.',
       hints: [
         'Meça, conte os cm e passe para metros: 100 cm = 1 m.',
-        'Com 1 : 4000, cada cm do mapa vale 4000 cm de verdade.',
+        'Com 1 : 1000, cada cm do mapa vale 1000 cm de verdade.',
       ],
       rever:
         'No vídeo: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.',
       config: {
         mechanic: 'aula_con_escala',
         momento: 2,
-        escala: 4000,
+        escala: 1000,
         cm: 3,
         cartas: [2, 3, 4],
-        lacunas: [5],
-        plano: ['Medir no mapa', 'Cada cm vale 4000', 'Passar a metros'],
+        lacunas: [4],
+        plano: ['Medir no mapa', 'Cada cm vale 1000', 'Passar a metros'],
         tema: TEMA_A,
         previsao: {
-          pergunta: 'A escala passou de 1 : 8000 para 1 : 4000. E a distância de verdade?',
-          opcoes: ['Dobra', 'Fica igual', 'Cai pela metade'],
+          pergunta: 'A escala passou de 1 : 8000 para 1 : 1000. E a distância de verdade?',
+          opcoes: ['Fica 8 vezes maior', 'Fica igual', 'Fica 8 vezes menor'],
         },
         porque: {
-          pergunta: 'Por que a distância caiu pela metade?',
+          pergunta: 'Por que a distância ficou 8 vezes menor?',
           itens: [
             'Porque o segmento ficou menor no mapa.',
-            'Cada cm do mapa passou a valer 4000 cm, a metade de 8000.',
-            'Porque subtrai: 8000 − 4000.',
+            'Cada cm do mapa passou a valer 1000 cm, a oitava parte de 8000.',
+            'Porque subtrai: 8000 − 1000.',
           ],
         },
       },
@@ -497,29 +497,29 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         medida: SEGMENTO,
         registro: [
           {
-            certo: 120,
+            certo: 30,
             erros: [
-              { valor: 12000, fala: METRO_CM },
-              { valor: 1200, fala: METRO_10 },
-              { valor: 12, fala: METRO_1000 },
+              { valor: 3000, fala: METRO_CM },
+              { valor: 300, fala: METRO_10 },
+              { valor: 3, fala: METRO_1000 },
             ],
-            outro: 'Cada 100 cm é 1 m. Quantos 100 cabem em 12000?',
+            outro: 'Cada 100 cm é 1 m. Quantos 100 cabem em 3000?',
           },
         ],
         falas: [
-          'Agora a escala é 1 : 4000. Meça o segmento com a régua.',
+          'Agora a escala é 1 : 1000. Meça o segmento com a régua.',
           'O 0 está no começo. Quanto mede o segmento no mapa?',
-          'Isso: 3 cm. Cada cm do mapa vale 4000 cm de verdade. Toque em cada cm.',
+          'Isso: 3 cm. Cada cm do mapa vale 1000 cm de verdade. Toque em cada cm.',
           'Agora passe para metros: 100 cm = 1 m. Quantos metros?',
         ],
-        explanation: 'Isso! 3 × 4000 cm = 12000 cm, que são 120 m.',
+        explanation: 'Isso! 3 × 1000 cm = 3000 cm, que são 30 m.',
         previsao: 2,
         porque: {
           certo: 1,
           falas: [
             'O segmento continua com 3 cm. Mudou a escala.',
-            'Isso! 3 × 4000 cm = 12000 cm, que são 120 m.',
-            'Não se subtrai: cada cm vale 4000, então multiplica por 3.',
+            'Isso! 3 × 1000 cm = 3000 cm, que são 30 m.',
+            'Não se subtrai: cada cm vale 1000, então multiplica por 3.',
           ],
         },
       },
@@ -590,8 +590,8 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.',
-      hints: ['Pule blocos até o 30. Se não sobrar nada, é o último do bloco.'],
+      prompt: 'Agora a posição 57. O bloco já está marcado: pule blocos e escolha o símbolo.',
+      hints: ['Pule blocos até o 57. Se não sobrar nada, é o último do bloco.'],
       rever:
         'No vídeo: resto zero quer dizer que o bloco fechou, então a posição cai no último do bloco.',
       config: {
@@ -599,20 +599,20 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         momento: 2,
         bloco: ['estrela', 'circulo', 'quadrado'],
         mostra: 9,
-        posicao: 30,
+        posicao: 57,
         marcado: true,
         plano: ['Achar o bloco', 'Pular blocos', 'Ver a sobra'],
         tema: TEMA_C,
         previsao: {
-          pergunta: 'Na posição 30, o resto por 3 vai ser zero?',
+          pergunta: 'Na posição 57, o resto por 3 vai ser zero?',
           opcoes: ['Sim', 'Não'],
         },
         porque: {
           pergunta: 'Por que quadrado?',
           itens: [
-            '30 fecha 10 blocos: resto zero é o último do bloco.',
+            '57 fecha 19 blocos: resto zero é o último do bloco.',
             'Resto zero é o primeiro do bloco.',
-            'Porque 30 termina em zero.',
+            'Porque 57 termina em 7.',
           ],
         },
       },
@@ -622,19 +622,19 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         porques: [
           {
             figura: 'estrela',
-            text: 'Sobra zero: a posição 30 fecha o 10º bloco.',
+            text: 'Sobra zero: a posição 57 fecha o 19º bloco.',
             marca: 'ultimo',
           },
           { figura: 'circulo', text: 'Círculo fica no meio do bloco.', marca: 'meio' },
         ],
-        explanation: 'Quadrado! Sobra zero: o 30 fecha o 10º bloco.',
+        explanation: 'Quadrado! Sobra zero: o 57 fecha o 19º bloco.',
         previsao: 0,
         porque: {
           certo: 0,
           falas: [
-            'Quadrado! Sobra zero: o 30 fecha o 10º bloco.',
+            'Quadrado! Sobra zero: o 57 fecha o 19º bloco.',
             'Resto zero quer dizer bloco completo: cai no último.',
-            'A posição 20 também termina em zero e cai no círculo.',
+            'A posição 47 também termina em 7 e cai no círculo.',
           ],
         },
       },
@@ -814,31 +814,31 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.',
+      prompt: 'Agora 10 por 6, tirando um pedaço de 4 por 2. Tire o pedaço e diga quanto sobra.',
       hints: ['Primeiro a área toda, depois tire o pedaço.'],
       rever:
         'No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.',
       config: {
         mechanic: 'aula_con_area',
         momento: 2,
-        colunas: 7,
+        colunas: 10,
         linhas: 6,
-        pedaco: { x: 4, y: 0, w: 3, h: 2 },
+        pedaco: { x: 6, y: 0, w: 4, h: 2 },
         contas: ['sobra'],
         registro: [2],
         contorno: true,
         plano: ['Área toda', 'Tirar o pedaço', 'O que sobra'],
         tema: TEMA_C,
         previsao: {
-          pergunta: '7 por 6 menos 3 por 2: a área fica acima de 30?',
+          pergunta: '10 por 6 menos 4 por 2: a área fica acima de 50?',
           opcoes: ['Acima', 'Abaixo'],
         },
         porque: {
-          pergunta: 'Por que 36?',
+          pergunta: 'Por que 52?',
           itens: [
-            '42 quadradinhos menos os 6 do pedaço.',
-            '7 + 6 + 7 + 6 = 26.',
-            'Porque 6 × 6 = 36.',
+            '60 quadradinhos menos os 8 do pedaço.',
+            '10 + 6 + 10 + 6 = 32.',
+            'Porque 4 × 13 = 52.',
           ],
         },
       },
@@ -846,24 +846,24 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
         mechanic: 'aula_con_area',
         lacunas: [
           {
-            certo: 36,
+            certo: 52,
             erros: [
-              { valor: 42, fala: '42 era antes de tirar.' },
-              { valor: 26, fala: '26 é o contorno. A área conta os quadradinhos.' },
-              { valor: 48, fala: 'Tirar diminui.' },
+              { valor: 60, fala: '60 era antes de tirar.' },
+              { valor: 32, fala: '32 é o contorno. A área conta os quadradinhos.' },
+              { valor: 68, fala: 'Tirar diminui.' },
             ],
-            outro: 'Confira: a área toda, 6 linhas de 7, menos o pedaço.',
+            outro: 'Confira: a área toda, 6 linhas de 10, menos o pedaço.',
           },
         ],
         diminui: 'Tirar diminui.',
-        explanation: 'Isso! 42 menos 6: sobram 36 quadradinhos.',
+        explanation: 'Isso! 60 menos 8: sobram 52 quadradinhos.',
         previsao: 0,
         porque: {
           certo: 0,
           falas: [
-            'Isso! 42 menos 6: sobram 36 quadradinhos.',
-            '26 é o contorno. A área conta os quadradinhos.',
-            'Conta que bate por acaso não prova. 42 − 6 = 36 explica.',
+            'Isso! 60 menos 8: sobram 52 quadradinhos.',
+            '32 é o contorno. A área conta os quadradinhos.',
+            'Conta que bate por acaso não prova. 60 − 8 = 52 explica.',
           ],
         },
       },
@@ -939,44 +939,44 @@ export const NR1_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.',
+      prompt: 'Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra.',
       hints: [
         'Monte cartões listrados de várias formas e veja a tabela.',
-        'Procure um cartão listrado que respeite a regra sem ser triângulo.',
+        'Procure um cartão listrado que respeite a regra sem ser círculo.',
       ],
       rever: 'No vídeo: para derrubar uma conclusão, basta um contraexemplo.',
       config: {
         mechanic: 'aula_con_pistas',
         momento: 2,
-        regra: { forma: 'triangulo', pintura: 'listrado' },
+        regra: { forma: 'circulo', pintura: 'listrado' },
         respostaPorRazao: true,
         plano: ['Montar cartões', 'Conferir a regra', 'Por quê?'],
         tema: TEMA_E,
         previsao: {
-          pergunta: 'Um cartão listrado precisa ser triângulo?',
+          pergunta: 'Um cartão listrado precisa ser círculo?',
           opcoes: ['Precisa', 'Não precisa'],
         },
         porque: {
           pergunta: 'Por que não precisa?',
           itens: [
-            'A regra diz que todo listrado é triângulo.',
+            'A regra diz que todo listrado é círculo.',
             'Fiz três cartões e nenhum quebrou a regra.',
-            'Um quadrado listrado respeita a regra e não é triângulo.',
+            'Um triângulo listrado respeita a regra e não é círculo.',
           ],
         },
       },
       solution: {
         mechanic: 'aula_con_pistas',
-        falas: ['Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.'],
+        falas: ['Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra.'],
         dica: 'Teste outras formas listradas.',
-        explanation: 'Não precisa! Um listrado pode ser de outra forma e respeitar a regra.',
+        explanation: 'Não precisa! Um triângulo listrado respeita a regra e não é círculo.',
         previsao: 1,
         porque: {
           certo: 2,
           falas: [
-            'A regra é ao contrário: todo triângulo é listrado.',
-            'Testes não bastam. Um contraexemplo basta: o quadrado listrado.',
-            'Não precisa! Um listrado pode ser de outra forma e respeitar a regra.',
+            'A regra é ao contrário: todo círculo é listrado.',
+            'Testes não bastam. Um contraexemplo basta: o triângulo listrado.',
+            'Não precisa! Um triângulo listrado respeita a regra e não é círculo.',
           ],
         },
       },

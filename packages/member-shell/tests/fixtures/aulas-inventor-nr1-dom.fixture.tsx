@@ -221,24 +221,24 @@ test('I01 M1: prevê “Não passa”; o 4 na centena volta; 840; 12 volta; o po
   await game.close()
 })
 
-test('I01 M2: prevê “Fica maior”; 504 volta; 540; o porquê, com a previsão diferente', async () => {
+test('I01 M2: prevê “Fica maior”; 807 volta; 870; o porquê', async () => {
   const item = momento(1, 2)
   const game = await mount(item)
   await preve(game, item, 'Fica maior')
-  await game.tap('Cartão 5')
+  await game.tap('Cartão 8')
   await game.tap('Casa das centenas')
   await game.tap('Cartão 0')
   await game.tap('Casa das dezenas')
-  await game.tap('Cartão 4')
+  await game.tap('Cartão 7')
   await game.tap('Casa das unidades')
   expect(game.fala()).toBe(
-    '504 não é o maior. A dezena vale mais que a unidade: o 4 rende mais nas dezenas.',
+    '807 não é o maior. A dezena vale mais que a unidade: o 7 rende mais nas dezenas.',
   )
-  await game.tap('Cartão 4')
+  await game.tap('Cartão 7')
   await game.tap('Casa das dezenas')
   await game.tap('Cartão 0')
   await game.tap('Casa das unidades')
-  await explica(game, item, 'diferente', 0, 'Os dois têm três algarismos: 5, 4 e 0.')
+  await explica(game, item, 'certa', 0, 'Os dois têm três algarismos: 8, 7 e 0.')
   await game.close()
 })
 
@@ -263,19 +263,19 @@ test('I02 M1: prevê “Mais que 9”; metade; o terço do resto; 6 volta; sobra
   await game.close()
 })
 
-test('I02 M2: prevê “Sim, um terço”; ÷ 2 e ÷ 3; 4 volta; 8; o porquê', async () => {
+test('I02 M2: prevê “Sim, um terço”; ÷ 2 e ÷ 3; 4 volta; 2; o porquê', async () => {
   const item = momento(2, 2)
   const game = await mount(item)
   await preve(game, item, 'Sim, um terço')
   expect(game.has('Cortar depois da peça')).toBe(false)
   await game.tap('Cortar em 2 partes iguais')
-  await game.tap('Parte de 12 peças', 1)
+  await game.tap('Parte de 3 peças', 1)
   await game.tap('Cortar em 3 partes iguais')
-  await game.tap('Parte de 4 peças')
+  await game.tap('Parte de 1 peça')
   await game.digita(4)
-  expect(game.fala()).toBe('O terço é do resto, 12 peças, não das 24.')
-  await game.digita(8)
-  await explica(game, item, 'certa', 1, 'O terço é do resto, 12, e não das 24.')
+  expect(game.fala()).toBe('O terço é do resto, 3 peças, não das 6.')
+  await game.digita(2)
+  await explica(game, item, 'certa', 1, 'O terço usado é do resto, 3 peças: é 1, não 2.')
   await game.close()
 })
 
@@ -299,20 +299,25 @@ test('I03 M1: prevê “Volta a 800”; 80 volta; 160, 960; nova barra; 200 volt
   await game.close()
 })
 
-test('I03 M2: prevê “Sim”; aumenta, nova barra, um quarto; 480 e 380 voltam; 360', async () => {
+test('I03 M2: prevê “Volta a 600”; aumenta 30%, nova barra, um quarto; 780 e 630 voltam; 585', async () => {
   const item = momento(3, 2)
   const game = await mount(item)
-  await preve(game, item, 'Sim')
-  await game.tap('Lugar de coluna nova')
-  await game.tap('Lugar de coluna nova')
+  await preve(game, item, 'Volta a 600')
+  for (let k = 0; k < 3; k++) await game.tap('Lugar de coluna nova')
   await game.tap('Nova barra')
   await game.tap('Um quarto da barra')
-  await game.digita(480)
+  await game.digita(780)
   expect(game.fala()).toBe('Esse é depois do aumento. Falta tirar 25%.')
-  await game.digita(380)
-  expect(game.fala()).toBe('Os 25% são do novo valor, 480, não de 400.')
-  await game.digita(360)
-  await explica(game, item, 'certa', 0, 'Depois do aumento a base é 480, não 400.')
+  await game.digita(630)
+  expect(game.fala()).toBe('Não se subtraem: os 25% são de 780, não de 600.')
+  await game.digita(585)
+  await explica(
+    game,
+    item,
+    'diferente',
+    0,
+    'Porcentagens de bases diferentes não se subtraem: 25% de 780 é 195.',
+  )
   await game.close()
 })
 
@@ -340,20 +345,20 @@ test('I04 M1: prevê “Menos de 100 m”; a régua; a carta 4 volta; 24000 cm; 
   await game.close()
 })
 
-test('I04 M2: prevê “Cai pela metade”; 1 : 4000; a carta 2 volta; 12000 e 1200 voltam; 120', async () => {
+test('I04 M2: prevê “Fica 8 vezes menor”; 1 : 1000; a carta 2 volta; 3000 e 300 voltam; 30', async () => {
   const item = momento(4, 2)
   const game = await mount(item)
-  await preve(game, item, 'Cai pela metade')
+  await preve(game, item, 'Fica 8 vezes menor')
   await game.tap('Régua em centímetros')
   await game.tap('2')
   expect(game.fala()).toBe('O segmento passa do 2. Olhe na régua onde ele termina.')
   await game.tap('3')
   for (let k = 0; k < 3; k++) await game.tap('1 centímetro do mapa')
-  await game.digita(12000)
+  await game.digita(3000)
   expect(game.fala()).toBe('Isso está em centímetros. A pergunta pede metros.')
-  await game.digita(1200)
+  await game.digita(300)
   expect(game.fala()).toBe('1 m tem 100 cm, não 10.')
-  await game.digita(120)
+  await game.digita(30)
   await explica(game, item, 'certa', 0, 'O segmento continua com 3 cm. Mudou a escala.')
   await game.close()
 })
@@ -379,13 +384,13 @@ test('I09 M1: prevê “Meio”; o bloco; 17 blocos; 3 volta; 1; o círculo volt
   await game.close()
 })
 
-test('I09 M2: prevê “Não”; 10 blocos; estrela e círculo voltam; o quadrado', async () => {
+test('I09 M2: prevê “Não”; 19 blocos; estrela e círculo voltam; o quadrado', async () => {
   const item = momento(9, 2)
   const game = await mount(item)
   await preve(game, item, 'Não')
-  for (let k = 0; k < 10; k++) await game.tap('Pular mais 1 bloco')
+  for (let k = 0; k < 19; k++) await game.tap('Pular mais 1 bloco')
   await game.tap('estrela')
-  expect(game.fala()).toBe('Sobra zero: a posição 30 fecha o 10º bloco.')
+  expect(game.fala()).toBe('Sobra zero: a posição 57 fecha o 19º bloco.')
   await game.tap('círculo')
   expect(game.fala()).toBe('Círculo fica no meio do bloco.')
   await game.tap('quadrado')
@@ -450,18 +455,18 @@ test('I12 M1: prevê “Diminui também”; 56; tira o pedaço; o contorno fica 
   await game.close()
 })
 
-test('I12 M2: prevê “Acima”; tira o pedaço; o contorno 26; 26 volta; 36', async () => {
+test('I12 M2: prevê “Acima”; tira o pedaço; o contorno 32; 32 volta; 52', async () => {
   const item = momento(12, 2)
   const game = await mount(item)
   await preve(game, item, 'Acima')
-  expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 26')
+  expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 32')
   await game.tap('Fora do retângulo')
   expect(game.said.at(-1)).toBe(areaFalaTirou(item.config as never))
-  expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 26')
-  await game.digita(26)
-  expect(game.fala()).toBe('26 é o contorno. A área conta os quadradinhos.')
-  await game.digita(36)
-  await explica(game, item, 'certa', 1, '26 é o contorno. A área conta os quadradinhos.')
+  expect(game.el('Contorno')?.getAttribute('aria-label')).toBe('Contorno: 32')
+  await game.digita(32)
+  expect(game.fala()).toBe('32 é o contorno. A área conta os quadradinhos.')
+  await game.digita(52)
+  await explica(game, item, 'certa', 1, '32 é o contorno. A área conta os quadradinhos.')
   await game.close()
 })
 
@@ -490,16 +495,16 @@ test('I17 M2: prevê “Não precisa”; os cartões; sem Sim/Não: a resposta v
     await game.tap(pintura)
     await game.tap('Fazer cartão')
   }
-  await fazer('triângulo', 'liso')
-  expect(game.fala()).toBe('Quebra a regra: todo triângulo é listrado.')
-  await fazer('triângulo', 'listrado')
   await fazer('círculo', 'liso')
+  expect(game.fala()).toBe('Quebra a regra: todo círculo é listrado.')
+  await fazer('círculo', 'listrado')
+  await fazer('quadrado', 'liso')
   expect(game.has('Sim')).toBe(false)
-  await fazer('quadrado', 'listrado')
+  await fazer('triângulo', 'listrado')
   // O contraexemplo está na tabela: sem “Sim”/“Não”, o “Por quê?” decide.
   expect(game.has('Sim')).toBe(false)
   expect(game.has('Não')).toBe(false)
-  await explica(game, item, 'certa', 0, 'A regra é ao contrário: todo triângulo é listrado.')
+  await explica(game, item, 'certa', 0, 'A regra é ao contrário: todo círculo é listrado.')
   await game.close()
 })
 

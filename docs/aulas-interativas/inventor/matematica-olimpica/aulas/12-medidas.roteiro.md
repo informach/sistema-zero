@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Quantos quadradinhos tem o retângulo todo, de 7 por 8? Complete o registro. Rever: “No vídeo: a área é a área toda menos o pedaço que saiu. Área e contorno são perguntas diferentes.”
-2. **Agora outro caso:** Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.”
+2. **Agora outro caso:** Agora 10 por 6, tirando um pedaço de 4 por 2. Tire o pedaço e diga quanto sobra. Rever: “No vídeo: completar o retângulo e tirar o pedaço dá o mesmo que dividir a figura em dois retângulos.”
 
 **Verificação da apostila:** De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra? Referência para quem acompanha: Área total 42, menos 6: 36.
 

@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** A barra tem 18 peças. Use a metade: corte a barra em 2 partes iguais. Rever: “No vídeo: depois do primeiro passo, o que sobrou vira o novo inteiro.”
-2. **Agora outro caso:** Agora são 24 peças. Use a metade, depois um terço do que restou. Rever: “No vídeo: em cada passo, diga qual é o inteiro.”
+2. **Agora outro caso:** Agora são 6 peças. Use a metade, depois um terço do que restou. Rever: “No vídeo: em cada passo, diga qual é o inteiro.”
 
 **Verificação da apostila:** Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram? Referência para quem acompanha: Após usar metade, restam 12. Um terço dessas é 4; sobram 8.
 

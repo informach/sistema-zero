@@ -21,7 +21,7 @@ import type { ExploradorGameProps } from './tipos'
 
 /**
  * Aula 25 · Triângulos dentro do polígono (protótipo `C25-Diagonais`, nova). Um polígono de
- * `lados` lados (5 a 9) com o canto de cima escolhido (amarelo). Tocar noutro canto traça a
+ * `lados` lados (5 a 12) com o canto de cima escolhido (amarelo). Tocar noutro canto traça a
  * diagonal; o vizinho (um lado) fica vermelho e a repetida a tela recusa. Com as `lados − 3`
  * diagonais, os triângulos se pintam (numerados só com 2 lacunas). Registro com 2 lacunas:
  * “triângulos: ☐” e “t × 180 = ☐☐☐☐°”; com 1, “soma dos ângulos: ☐☐☐☐°”.

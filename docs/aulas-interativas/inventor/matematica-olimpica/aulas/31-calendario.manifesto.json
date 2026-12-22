@@ -113,19 +113,19 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
+                "prompt": "O filme começa às 14h45 e dura 120 minutos. Em quantos minutos passa das 15h?",
                 "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 2,
-                  "inicio": 890,
-                  "passo": 10,
-                  "blocos": 10,
+                  "inicio": 885,
+                  "passo": 15,
+                  "blocos": 8,
                   "marco": 900,
                   "nome": "filme",
                   "lacunas": [
                     {
-                      "caixas": 2,
+                      "caixas": 3,
                       "max": 3
                     }
                   ],
@@ -136,11 +136,11 @@
                     "opcoes": ["Mais", "Menos"]
                   },
                   "porque": {
-                    "pergunta": "Por que 90?",
+                    "pergunta": "Por que 105?",
                     "itens": [
-                      "Porque 100 − 50 = 50.",
-                      "10 minutos ficam antes das 15h: 100 − 10.",
-                      "Porque o filme dura 100."
+                      "Porque 120 − 45 = 75.",
+                      "15 minutos ficam antes das 15h: 120 − 15.",
+                      "Porque o filme dura 120."
                     ]
                   }
                 },
@@ -148,28 +148,28 @@
                   "mechanic": "aula_con_tempo",
                   "registro": [
                     {
-                      "certo": 90,
+                      "certo": 105,
                       "erros": [
                         {
-                          "valor": 100,
-                          "fala": "100 é o filme todo."
+                          "valor": 120,
+                          "fala": "120 é o filme todo."
                         },
                         {
-                          "valor": 10,
-                          "fala": "10 é antes das 15h."
+                          "valor": 15,
+                          "fala": "15 é antes das 15h."
                         }
                       ],
                       "outro": "Conte só os pedaços depois da linha das 15h."
                     }
                   ],
-                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                  "explanation": "Isso! 15 minutos até as 15h. Depois: 120 − 15 = 105 minutos.",
                   "previsao": 0,
                   "porque": {
                     "certo": 1,
                     "falas": [
-                      "50 são os minutos do relógio às 14h50. Antes das 15h faltam 10.",
-                      "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
-                      "100 é o filme todo; a pergunta é o que passa das 15h."
+                      "45 são os minutos do relógio às 14h45. Antes das 15h faltam 15.",
+                      "Isso! 15 minutos até as 15h. Depois: 120 − 15 = 105 minutos.",
+                      "120 é o filme todo; a pergunta é o que passa das 15h."
                     ]
                   }
                 }

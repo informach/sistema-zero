@@ -1,6 +1,6 @@
 # Aula 4 · Razões, proporcionalidade e situações que não são proporcionais
 
-Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda. · Faça você: Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela. Aposta antes de começar: 3 cm no mapa: na rua dá mais ou menos que 100 m? Depois, outro caso: Agora a escala é 1 : 4000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 8000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Ler uma escala como o valor de cada centímetro do mapa, passar centímetros a metros conferindo a ordem de grandeza e prever o que acontece com a distância real quando a escala muda. · Faça você: Escala 1 : 8000. Leve a régua até o começo do segmento, ou toque nela. Aposta antes de começar: 3 cm no mapa: na rua dá mais ou menos que 100 m? Depois, outro caso: Agora a escala é 1 : 1000. Meça o segmento com a régua. · Plano do jogo: Medir no mapa · Cada cm vale 8000 · Passar a metros · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/04-proporcao.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
@@ -25,16 +25,16 @@ Duração estimada: 74 s (pela fala, com as pausas) · Elenco: Helena, Debinha I
 
 ## Clipe video-4-ideia-1 · Quando a escala muda
 
-Duração estimada: 93 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
+Duração estimada: 94 s (pela fala, com as pausas) · Elenco: Helena, Dedé Inventor, Debinha Inventor · Cenário: `quarto-do-dede-inventor` · Figurino: Helena `helena-aula`, Dedé Inventor `dede-inventor`, Debinha Inventor `debinha-inventor`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “No mapa da fase que o Dedé desenhou, cada centímetro valia dez metros do jogo, e um corredor de cinco centímetros tinha cinquenta metros.” | conjunto | Quarto do Dedé; no notebook, o mapa da fase com um corredor marcado e o rótulo 1 cm = 10 m; Debinha sentada ao lado. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado`; Debinha `sentado` | notebook | situar |
-| 2 | “Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer trinta metros.” | detalhe | O rótulo do mapa troca para 1 cm = 30 m; o corredor continua com os mesmos 5 cm na régua. | só a voz da Helena | mapa | mudar a escala |
+| 2 | “Depois, ele resolveu que o mundo do jogo seria maior: sem redesenhar o mapa, cada centímetro passou a valer quarenta metros.” | detalhe | O rótulo do mapa troca para 1 cm = 40 m; o corredor continua com os mesmos 5 cm na régua. | só a voz da Helena | mapa | mudar a escala |
 | 3 | “E de verdade, dentro do jogo?” | detalhe | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 4 | “A Debinha refez a conta: cinco vezes trinta, cento e cinquenta metros.” | comparacao | Na metade esquerda, a folha de contas da Debinha: 5 × 30 = 150 m. | só a voz da Helena | mapa | mostrar a estratégia 1 |
-| 5 | “O Dedé pensou na escala: cada centímetro passou a valer o triplo, então o corredor também triplicou.” | comparacao | Na metade direita, o corredor de 50 m e, embaixo, três corredores de 50 m enfileirados, na mesma escala, somando 150. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
-| 6 | “É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.” | comparacao | As duas estratégias com 150 m acesos ao mesmo tempo. | só a voz da Helena | as duas estratégias | nomear a ideia |
+| 4 | “A Debinha refez a conta: cinco vezes quarenta, duzentos metros.” | comparacao | Na metade esquerda, a folha de contas da Debinha: 5 × 40 = 200 m. | só a voz da Helena | mapa | mostrar a estratégia 1 |
+| 5 | “O Dedé pensou na escala: cada centímetro passou a valer o quádruplo, então o corredor também ficou quatro vezes maior.” | comparacao | Na metade direita, o corredor de 50 m e, embaixo, quatro corredores de 50 m enfileirados, na mesma escala, somando 200. | só a voz da Helena | folha da Debinha | mostrar a estratégia 2 |
+| 6 | “É a proporcionalidade: quando o valor de cada centímetro muda, a distância de verdade muda na mesma proporção.” | comparacao | As duas estratégias com 200 m acesos ao mesmo tempo. | só a voz da Helena | as duas estratégias | nomear a ideia |
 | 7 | “É como o zoom do mapa no celular: quando você afasta o zoom, o mesmo centímetro da tela passa a mostrar muito mais rua.” | proximo (corte) | Desenho de 2 a 3 s no mesmo traço: um celular com um mapa; o zoom se afasta e, no mesmo pedaço da tela, aparecem mais quarteirões. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
 | 8 | “Mas nem tudo é proporcional.” | medio (corte) | Helena de volta; ao lado dela, um gráfico simples de altura por idade que sobe e depois quase para. | Helena `apresentar` (atencao) | gráfico | o limite da ideia |
 | 9 | “Agora é a sua vez.” | medio (fusao) | Fusão para o palco do jogo da aula 4; o cartão do plano aparece à direita com três linhas, acesas uma de cada vez: “Medir no mapa”, “Cada cm vale 8000”, “Passar a metros”. | Helena `apresentar` (curiosa) | palco | ponte |

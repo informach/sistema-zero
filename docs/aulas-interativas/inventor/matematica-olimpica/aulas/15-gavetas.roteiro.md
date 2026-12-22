@@ -53,7 +53,7 @@
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois. Os dois momentos mostram o plano que o vídeo 2 apresenta, começam com uma previsão (a aposta em que o vídeo 2 para) e terminam no “Por quê?”, a escolha da razão certa entre três cartões. Depois do jogo, o vídeo 3 mostra o engano comum da aula e fecha a aula.
 
 1. **Como no vídeo:** Quantas peças garantem 3 numa caixa? Monte o pior caso: 2 em cada. Rever: “No vídeo: garantir é vencer o pior caso: espalhe o máximo sem chegar lá e ponha mais uma.”
-2. **Agora outro caso:** Agora 4 caixas. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. Rever: “No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.”
+2. **Agora outro caso:** Agora 5 caixas e a meta é 4 numa. Pior caso: ponha sem deixar 4 numa. Toque na caixa para pôr. Rever: “No vídeo: no pior caso, todos os montes ficam com uma a menos do que o pedido.”
 
 **Verificação da apostila:** Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas? Referência para quem acompanha: Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro.
 

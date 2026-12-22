@@ -1,6 +1,6 @@
 # Aula 17 · Pistas, certezas e contraexemplos
 
-Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra fala de todo quadrado. Ela diz algo dos círculos? Depois, outro caso: Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Tirar de uma regra com todo só o que ela garante, sem usá-la ao contrário, e derrubar uma conclusão com um contraexemplo, sabendo que vários testes favoráveis não bastam. · Faça você: Comece pelo plano: toque na placa e leia a regra. Aposta antes de começar: A regra fala de todo quadrado. Ela diz algo dos círculos? Depois, outro caso: Um cartão é listrado. Precisa ser círculo? Monte cartões e teste a regra. · Plano do jogo: Ler a regra · Olhar o cartão · Concluir · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/17-logica.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

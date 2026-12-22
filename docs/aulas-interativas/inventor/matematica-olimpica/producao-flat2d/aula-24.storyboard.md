@@ -1,6 +1,6 @@
 # Aula 24 · Multiplicação pela decomposição dos fatores
 
-Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro. · Faça você: O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades. Aposta antes de começar: 43 × 16 passa de 600? Depois, outro caso: Agora 34 por 12, sem nenhuma área pronta. Corte os lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Multiplicar cortando os dois lados do retângulo em dezenas e unidades, somar as quatro áreas e explicar por que elas formam o produto inteiro. · Faça você: O retângulo mede 43 por 16. Corte cada lado em dezenas e unidades. Aposta antes de começar: 43 × 16 passa de 600? Depois, outro caso: Agora 27 por 13, sem nenhuma área pronta. Corte os lados. · Plano do jogo: Cortar os lados · Quatro áreas · Somar · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/24-multiplicar-decompor.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

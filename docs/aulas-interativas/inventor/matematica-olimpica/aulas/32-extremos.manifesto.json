@@ -105,26 +105,26 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
+                "prompt": "Agora são 20 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
                 "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 2,
-                  "quadradinhos": 24,
+                  "quadradinhos": 20,
                   "linhasMax": 8,
                   "prontos": [],
                   "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#3f3fb5",
                   "previsao": {
-                    "pergunta": "Com 24, o menor contorno vai ser o mais parecido com um quadrado?",
+                    "pergunta": "Com 20, o menor contorno vai ser o mais parecido com um quadrado?",
                     "opcoes": ["Sim", "Não"]
                   },
                   "porque": {
-                    "pergunta": "Por que 4 × 6?",
+                    "pergunta": "Por que 4 × 5?",
                     "itens": [
-                      "Na lista completa (1 × 24, 2 × 12, 3 × 8, 4 × 6), 20 é o menor.",
+                      "Na lista completa (1 × 20, 2 × 10, 4 × 5), 18 é o menor.",
                       "O mais comprido sempre ganha.",
-                      "Porque 4 + 6 = 10."
+                      "Porque 4 + 5 = 9."
                     ]
                   }
                 },
@@ -132,70 +132,56 @@
                   "mechanic": "aula_con_retangulos",
                   "registro": [
                     {
-                      "certo": 50,
+                      "certo": 42,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 1 + 24 + 1 + 24."
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 1 + 20 + 1 + 20."
                         },
                         {
-                          "valor": 25,
-                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 24 + 1 + 24."
+                          "valor": 21,
+                          "fala": "Isso é só a metade. Some os 4 lados: 1 + 20 + 1 + 20."
                         }
                       ],
-                      "outro": "Some os 4 lados: 1 + 24 + 1 + 24."
+                      "outro": "Some os 4 lados: 1 + 20 + 1 + 20."
                     },
                     {
-                      "certo": 28,
+                      "certo": 24,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 2 + 12 + 2 + 12."
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 2 + 10 + 2 + 10."
                         },
                         {
-                          "valor": 14,
-                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 12 + 2 + 12."
+                          "valor": 12,
+                          "fala": "Isso é só a metade. Some os 4 lados: 2 + 10 + 2 + 10."
                         }
                       ],
-                      "outro": "Some os 4 lados: 2 + 12 + 2 + 12."
+                      "outro": "Some os 4 lados: 2 + 10 + 2 + 10."
                     },
                     {
-                      "certo": 22,
+                      "certo": 18,
                       "erros": [
                         {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 3 + 8 + 3 + 8."
+                          "valor": 20,
+                          "fala": "20 são os quadradinhos de dentro. Some os 4 lados: 4 + 5 + 4 + 5."
                         },
                         {
-                          "valor": 11,
-                          "fala": "Isso é só a metade. Some os 4 lados: 3 + 8 + 3 + 8."
+                          "valor": 9,
+                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 5 + 4 + 5."
                         }
                       ],
-                      "outro": "Some os 4 lados: 3 + 8 + 3 + 8."
-                    },
-                    {
-                      "certo": 20,
-                      "erros": [
-                        {
-                          "valor": 24,
-                          "fala": "24 são os quadradinhos de dentro. Some os 4 lados: 4 + 6 + 4 + 6."
-                        },
-                        {
-                          "valor": 10,
-                          "fala": "Isso é só a metade. Some os 4 lados: 4 + 6 + 4 + 6."
-                        }
-                      ],
-                      "outro": "Some os 4 lados: 4 + 6 + 4 + 6."
+                      "outro": "Some os 4 lados: 4 + 5 + 4 + 5."
                     }
                   ],
-                  "explanation": "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
+                  "explanation": "Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 4 × 6 tem o menor contorno: 20. Nenhum é melhor.",
-                      "O mais comprido tem o maior contorno: 50.",
-                      "O contorno soma os 4 lados: 4 + 6 + 4 + 6 = 20."
+                      "Isso! 4 × 5 tem o menor contorno: 18. Nenhum é melhor.",
+                      "O mais comprido tem o maior contorno: 42.",
+                      "O contorno soma os 4 lados: 4 + 5 + 4 + 5 = 18."
                     ]
                   }
                 }

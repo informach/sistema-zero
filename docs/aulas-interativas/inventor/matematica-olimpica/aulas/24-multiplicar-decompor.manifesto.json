@@ -122,29 +122,29 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
+                "prompt": "Agora 27 por 13, sem nenhuma área pronta. Corte os lados.",
                 "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 2,
-                  "largura": 34,
-                  "altura": 12,
-                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
-                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
+                  "largura": 27,
+                  "altura": 13,
+                  "cortesLargura": [[14, 13], [20, 7], [17, 10]],
+                  "cortesAltura": [[10, 3], [7, 6], [12, 1]],
                   "prontas": [],
                   "lacunas": [3, 3, 3, 3, 3],
                   "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#0b6e8a",
                   "previsao": {
-                    "pergunta": "34 × 12 passa de 400?",
+                    "pergunta": "27 × 13 passa de 300?",
                     "opcoes": ["Passa", "Não passa"]
                   },
                   "porque": {
-                    "pergunta": "Por que 408?",
+                    "pergunta": "Por que 351?",
                     "itens": [
-                      "300 + 40 + 60 + 8: as 4 partes do retângulo.",
-                      "30 × 10 + 4 × 2 = 308.",
-                      "34 × 10 + 2."
+                      "200 + 70 + 60 + 21: as 4 partes do retângulo.",
+                      "20 × 10 + 7 × 3 = 221.",
+                      "27 × 10 + 3."
                     ]
                   }
                 },
@@ -152,52 +152,52 @@
                   "mechanic": "aula_con_produtos",
                   "registro": [
                     {
-                      "certo": 300
+                      "certo": 200
                     },
                     {
-                      "certo": 40
+                      "certo": 70
                     },
                     {
                       "certo": 60
                     },
                     {
-                      "certo": 8
+                      "certo": 21
                     },
                     {
-                      "certo": 408,
+                      "certo": 351,
                       "erros": [
                         {
-                          "valor": 308,
-                          "fala": "Faltaram dois retângulos: 30 × 2 e 4 × 10."
+                          "valor": 221,
+                          "fala": "Faltaram dois retângulos: 20 × 3 e 7 × 10."
                         },
                         {
-                          "valor": 108,
+                          "valor": 151,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 368,
+                          "valor": 281,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 348,
+                          "valor": 291,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         },
                         {
-                          "valor": 400,
+                          "valor": 330,
                           "fala": "Faltou um retângulo. Some as quatro áreas."
                         }
                       ],
                       "outro": "Some as quatro áreas, uma por uma."
                     }
                   ],
-                  "explanation": "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
+                  "explanation": "Isso! 200 + 70 + 60 + 21 = 351. Então 27 × 13 = 351.",
                   "previsao": 0,
                   "porque": {
                     "certo": 0,
                     "falas": [
-                      "Isso! 300 + 40 + 60 + 8 = 408. Então 34 × 12 = 408.",
-                      "Faltaram 30 × 2 e 4 × 10.",
-                      "O 2 multiplica o 34 todo: 34 × 2 = 68."
+                      "Isso! 200 + 70 + 60 + 21 = 351. Então 27 × 13 = 351.",
+                      "Faltaram 20 × 3 e 7 × 10.",
+                      "O 3 multiplica o 27 todo: 27 × 3 = 81."
                     ]
                   }
                 }

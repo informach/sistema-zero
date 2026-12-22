@@ -1,6 +1,6 @@
 # Aula 23 · Somar e subtrair entendendo as trocas
 
-Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma. · Faça você: Comece pelas unidades: 7 − 2. Escreva o resultado embaixo da conta. Aposta antes de começar: 5007 − 1382 dá mais ou menos que 4000? Depois, outro caso: Agora 3005 − 1248, sem ajuda por coluna. Troque no quadro e escreva o resultado. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Subtrair com trocas em cadeia quando há casas vazias, explicando por que a troca muda a escrita sem mudar a quantidade, e conferir o resultado pela soma. · Faça você: Comece pelas unidades: 7 − 2. Escreva o resultado embaixo da conta. Aposta antes de começar: 5007 − 1382 dá mais ou menos que 4000? Depois, outro caso: Agora 7003 − 2468, sem ajuda por coluna. Troque no quadro e escreva o resultado. · Plano do jogo: Trocar quando falta · Tirar por ordem · Conferir somando · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/23-trocas-posicionais.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

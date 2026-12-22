@@ -110,7 +110,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Agora sem registro: forme o maior número com 0, 4 e 5.",
+                "prompt": "Agora sem registro: forme o maior número com 0, 7 e 8.",
                 "hints": [
                   "Siga o plano: o maior cartão na centena, depois a dezena.",
                   "Toque num cartão e depois na casa."
@@ -118,33 +118,33 @@
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 2,
-                  "cartas": [4, 0, 5],
+                  "cartas": [7, 0, 8],
                   "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#7036a7",
                   "previsao": {
-                    "pergunta": "Agora o 8 vira 5. O maior número muda?",
+                    "pergunta": "Agora o 4 vira 7. O maior número muda?",
                     "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
                   },
                   "porque": {
-                    "pergunta": "Por que 540, e não 504?",
+                    "pergunta": "Por que 870, e não 807?",
                     "itens": [
-                      "Porque 540 tem mais algarismos.",
+                      "Porque 870 tem mais algarismos.",
                       "Porque o zero sempre fica no meio.",
-                      "Porque a dezena vale mais que a unidade: o 4 rende mais nela."
+                      "Porque a dezena vale mais que a unidade: o 7 rende mais nela."
                     ]
                   }
                 },
                 "solution": {
                   "mechanic": "aula_con_casas",
-                  "numero": 540,
-                  "explanation": "540 é o maior. A maior casa ficou com o maior cartão.",
-                  "previsao": 2,
+                  "numero": 870,
+                  "explanation": "870 é o maior. A maior casa ficou com o maior cartão.",
+                  "previsao": 0,
                   "porque": {
                     "certo": 2,
                     "falas": [
-                      "Os dois têm três algarismos: 5, 4 e 0.",
-                      "Em 540 o zero ficou na unidade, não no meio.",
-                      "540 é o maior. A maior casa ficou com o maior cartão."
+                      "Os dois têm três algarismos: 8, 7 e 0.",
+                      "Em 870 o zero ficou na unidade, não no meio.",
+                      "870 é o maior. A maior casa ficou com o maior cartão."
                     ]
                   }
                 }

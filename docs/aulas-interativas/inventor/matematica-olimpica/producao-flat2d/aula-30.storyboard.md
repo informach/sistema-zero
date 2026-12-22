@@ -1,6 +1,6 @@
 # Aula 30 · Comprimento, massa e capacidade: a unidade importa
 
-Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando. · Faça você: A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas? Aposta antes de começar: A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo? Depois, outro caso: Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Pôr as duas medidas na mesma unidade antes de subtrair, achar quanto ainda cabe até um limite completando até ele e conferir o resultado somando. · Faça você: A caixa aguenta 8 kg e já tem 7350 g. Primeiro, tudo em gramas: 8 kg são quantos gramas? Aposta antes de começar: A caixa aguenta 8 kg e já tem 7350 g. Ainda cabe mais de meio quilo? Depois, outro caso: Agora aguenta 9 kg e já tem 8375 g. Quantos gramas ainda cabem? · Plano do jogo: Tudo em gramas · Completar até o limite · Quanto falta · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/30-medidas-unidades.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 
