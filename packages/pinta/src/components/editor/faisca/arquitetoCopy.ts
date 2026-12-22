@@ -174,7 +174,7 @@ export const ARQUITETO_COPY = {
   noDesenho: 'No desenho',
   alternativa: 'Alternativa',
   alternativaAria: (letra: string) => `Alternativa ${letra}`,
-  ganhouNenhum: 'nenhum critério ainda',
+  ganhouNenhum: 'Ainda não venceu em nenhum critério',
   criteriosDaComparacao: 'Critérios desta comparação',
   semCriterios: 'Escreva um critério para julgar as duas.',
   opcoes: { A: 'A', E: 'Empate', B: 'B' },
@@ -184,7 +184,7 @@ export const ARQUITETO_COPY = {
     `A vence em ${a}, B em ${b}${e ? `, empate em ${e}` : ''}${faltam ? `. Falta julgar ${faltam}.` : '.'}`,
   placarFaltam:
     'Julgue todos os critérios antes de escolher. Um critério pode valer mais que os outros: diga qual na decisão.',
-  placarEmpate: 'Empate. Escolha pelo critério que mais importa e anote o porquê.',
+  placarEmpate: 'Empate. Para desempatar, reveja os votos ou acrescente outro critério.',
   placarJaE: 'A escolhida é a que já está no desenho.',
   placarTroca: (letra: string) =>
     `Escolher a versão ${letra} troca o desenho. A outra fica em Versões, com o porquê.`,

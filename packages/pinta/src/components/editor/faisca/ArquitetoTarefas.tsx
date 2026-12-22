@@ -449,6 +449,7 @@ export function ColunaComparar({
   const notas = work.comparacao?.notas ?? {}
   const noDesenho = escolhida ?? 'B'
   const pode = placar.faltam === 0 && placar.vencedora !== null && placar.vencedora !== noDesenho
+  const empate = placar.faltam === 0 && !placar.vencedora
   const nota =
     placar.faltam > 0
       ? C.placarFaltam
@@ -530,10 +531,10 @@ export function ColunaComparar({
             <button
               type="button"
               className="pin-construtor-botao pin-arquiteto-roxo"
-              aria-disabled={!pode}
-              onClick={onFicar}
+              disabled={!empate && !pode}
+              onClick={empate ? onCriarCriterio : onFicar}
             >
-              {botao}
+              {empate ? C.novoCriterio : botao}
             </button>
           </div>
           <button type="button" className="pin-construtor-mini" onClick={onContraexemplo}>
