@@ -122,6 +122,32 @@ export function partida(c: Cenario, p: Plano) {
       )
   }
 }
+/**
+ * O "Ver exemplo": monta o plano de exemplo da cena (`config.exemplo`), uma escolha por quadro, e
+ * para antes do teste. O exemplo ensina o gesto de montar; o resultado de um plano só aparece no
+ * teste do próprio estudante, para o exemplo nunca dizer qual escolha passa ou falha.
+ */
+export function quadrosDoExemplo(c: Cenario): Quadro[] {
+  const exemplo = c.exemplo
+  if (!exemplo) return []
+  return [
+    ...exemplo.map((_, i) => ({
+      ...partida(
+        c,
+        exemplo.map((v, k) => (k <= i ? v : -1)),
+      ),
+      texto: c.grupos[i]!.nome + ' • ' + nomeBloco(c, exemplo, i),
+      nota: 'Montando o exemplo • ' + (i + 1) + ' de ' + exemplo.length,
+    })),
+    {
+      ...partida(c, exemplo),
+      texto: 'Exemplo montado',
+      nota: 'O resultado aparece quando você testa o seu plano.',
+    },
+  ]
+}
+/** O lote da cena `parada`: seis pedidos, um por passo; a primeira tentativa parou no quinto. */
+export const PARADA_PEDIDOS = 6
 export function simularOficina(c: Cenario, p: Plano): Quadro[] {
   if (p.includes(-1)) return [partida(c, p)]
   const [a = 0, b = 0, d = 0] = p
@@ -223,7 +249,7 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
             'O serviço não recebeu a consulta.',
           ]
         : [
-            'Ainda não sabemos qual turno consultar.',
+            'Sem o turno, não há saldo a consultar.',
             'A disponibilidade não foi conferida.',
             'A vaga ainda não foi registrada.',
             'O comprovante ficou pendente.',
@@ -481,11 +507,11 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       ]
     }
     case 'parada':
-      return Array.from({ length: a + 3 }, (_, i) =>
+      return Array.from({ length: a + PARADA_PEDIDOS - 1 }, (_, i) =>
         q(
           'Passo ' + (i + 1),
-          ['Atendidos • ' + (i + 1), 'Pendentes • ' + (3 - i)],
-          i < a + 2
+          ['Atendidos • ' + (i + 1), 'Pendentes • ' + (PARADA_PEDIDOS - 1 - i)],
+          i < a + PARADA_PEDIDOS - 2
             ? 'Um pedido por passo.'
             : !a
               ? 'O limite foi atingido com um pedido na fila.'
@@ -493,7 +519,7 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
                 ? 'O lote terminou. O teste só permite concluir sobre esta execução.'
                 : 'O quarto passo resolveu a pendência deste lote.',
           0,
-          { barras: [i + 1, 3 - i] },
+          { barras: [i + 1, PARADA_PEDIDOS - 1 - i] },
         ),
       )
     case 'trajeto':
@@ -502,11 +528,12 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       let robo = sensor ? 0 : 3
       const caminho = [robo],
         quadros: Quadro[] = []
-      for (const [i, v] of (sensor ? [a, a, b] : p).entries()) {
+      // Na pista, três casas livres e a caixa na quarta; na grade, o bloqueio é a casa 4.
+      for (const [i, v] of (sensor ? [a, a, a, b] : p).entries()) {
         const proximo = sensor ? robo + 1 : robo + (v ? 1 : -3)
-        const obstaculo = proximo === (sensor ? 3 : 4)
+        const obstaculo = proximo === 4
         const fora = !sensor && (proximo < 0 || (v === 1 && robo % 3 === 2))
-        const parar = sensor && (i < 2 ? !v : !!v)
+        const parar = sensor && (i < 3 ? !v : !!v)
         const colisao = !parar && (obstaculo || fora)
         if (!parar && !colisao) {
           robo = proximo
@@ -521,7 +548,7 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
                 ? 'O próximo passo sairia do mapa.'
                 : 'Movimento bloqueado para evitar colisão.'
               : parar
-                ? i < 2
+                ? i < 3
                   ? 'O veículo parou antes de sair.'
                   : v === 2
                     ? 'Parou e enviou o aviso.'
@@ -529,7 +556,7 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
                 : !sensor && robo === 2
                   ? 'Entrega na bancada.'
                   : 'Movimento ' + (i + 1) + ' concluído.',
-            sensor ? Number(i === 2) : i,
+            sensor ? Number(i === 3) : i,
             { robo, caminho: [...caminho] },
           ),
         )
@@ -538,24 +565,25 @@ export function simularOficina(c: Cenario, p: Plano): Quadro[] {
       return quadros
     }
     case 'turno': {
-      const t = a ? 5 : 20,
-        tempo = t + (b ? 0 : 10)
+      // Registro manual de 40 min ou importação de 10, mais 12 min de revisão dos casos duvidosos.
+      const t = a ? 10 : 40,
+        tempo = t + (b ? 0 : 12)
       return [
         q(
           'Registro • ' + t + ' minutos',
-          ['Manual • 20', 'Importação • 5'],
+          ['Manual • 40', 'Importação • 10'],
           'Tempo antes da revisão.',
           a,
-          { barras: [20, 5] },
+          { barras: [40, 10] },
         ),
         q(
           'Tempo total • ' + tempo + ' min',
-          ['Registro • ' + t, 'Revisão • ' + (b ? 0 : 10), 'Total • ' + tempo],
+          ['Registro • ' + t, 'Revisão • ' + (b ? 0 : 12), 'Total • ' + tempo],
           (b ? 'Ainda pode haver duplicações. ' : 'A equipe conferiu os casos duvidosos. ') +
             'Sua previsão • ' +
             nomes[2],
           2,
-          { barras: [t, b ? 0 : 10, tempo] },
+          { barras: [t, b ? 0 : 12, tempo] },
         ),
       ]
     }

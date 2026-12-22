@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Uma regra para dois turnos\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p01"
+      "plannedVideo": "Título: Uma regra, dois tamanhos\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma vaga a mais por engano\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p02"
+      "plannedVideo": "Título: O lugar que não existia\n\nReutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a03-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Imagine uma cadeira para cada lugar. Risque uma cadeira por reserva ativa e conte as que ficaram livres.",
+              "rever": "A regra de vagas livres é uma só, lugares menos ocupados, e serve para tamanhos diferentes: no estacionamento do mercado, o térreo e o subsolo usam a mesma conta, e só os números de entrada mudam.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Calcule as vagas livres e indique o turno que ainda pode receber uma pessoa.",
                 "hints": [
-                  "Lugar ocupado diminui o saldo.",
-                  "Use a mesma conta de manhã e à tarde."
+                  "Se a conta der mais vagas livres do que lugares na sala, o que está errado?",
+                  "A mesma regra serve para salas de tamanhos diferentes? Teste nas duas."
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "saldo",
-                  "historia": "A quantidade de vagas livres muda ao longo do dia. O número de lugares de cada sala é diferente, mas a conta é a mesma. Da capacidade de cada turno, retire as reservas que continuam ativas. Reaproveite a regra mudando apenas os valores de entrada.",
-                  "titulo": "Uma regra para dois turnos",
+                  "historia": "Na entrada do estacionamento do mercado, um painel mostra quantas vagas estão livres em cada andar. A conta é uma só: vagas do andar menos carros que estão lá dentro. Quando um carro entra, o número desce; quando sai, sobe. No térreo cabem 30 carros, e há 26 lá dentro. Quantas vagas livres o painel mostra? Diga o número. Quatro: 30 menos 26. O subsolo é menor, com 18 vagas, e ninguém escreveu outra conta para ele. A mesma regra foi reaproveitada, e só mudaram os números de entrada. Reaproveitar uma solução que funciona economiza trabalho e erro, desde que você entenda o que cada parte faz. O que precisa ser igual nos dois andares para a mesma regra servir, e o que pode mudar? Guarde essa ideia, porque daqui a pouco é você quem vai calcular as vagas livres dos turnos da oficina.",
+                  "titulo": "Uma regra, dois tamanhos",
                   "quadro": "Manhã • 6 lugares e 5 reservas. Tarde • 4 lugares e 4 reservas. Considere apenas reservas ativas.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["Tarde", "Manhã"]
                     }
                   ],
+                  "exemplo": [0, 0],
                   "previsao": {
                     "nome": "Se uma reserva da tarde for cancelada, qual será o novo saldo desse turno?",
                     "opcoes": ["0", "1", "4"]
@@ -61,7 +62,7 @@
                   "cena": "saldo",
                   "planos": [[1, 1]],
                   "ajuste": "Somar as reservas faria a sala parecer maior.",
-                  "tente": "Um saldo de zero já significa lotação.",
+                  "tente": "Qual turno ficou com saldo zero? Ele ainda pode receber alguém?",
                   "explanation": "Sobra uma vaga de manhã e nenhuma à tarde. A regra funciona para os dois tamanhos."
                 }
               }
@@ -69,21 +70,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Se a última vaga acabou de ser ocupada, qual valor o próximo pedido deve encontrar?",
+              "rever": "O erro de uma regra de vagas costuma morar no limite, onde a resposta muda: na van de 16 lugares, a regra até 16 aceitou a décima sétima pessoa. Teste primeiro o caso de fronteira, com uma vaga e com nenhuma.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Aceite o primeiro pedido e envie o segundo à espera.",
+                "prompt": "Corrija a regra para que, com uma vaga e dois pedidos, só o primeiro seja aceito.",
                 "hints": [
-                  "Qual comparação impede aceitar com zero vagas?",
-                  "O segundo pedido precisa enxergar o saldo atualizado."
+                  "Com zero vagas, a sua comparação ainda deixa alguém entrar?",
+                  "Quando B consulta o saldo, a vaga de A já foi descontada?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "limite",
-                  "historia": "O sistema aceitava novas reservas mesmo quando o saldo era zero. Reproduza a falha com dois pedidos e só uma vaga. Corrija a condição e decida quando atualizar o saldo. Observe o que acontece com a segunda pessoa.",
-                  "titulo": "Uma vaga a mais por engano",
-                  "quadro": "Começo • 1 vaga. Pedidos A e B em sequência. A cada aceite, retire uma vaga. Um pedido em espera não diminui o saldo.",
+                  "historia": "A associação de moradores fretou uma van de 16 lugares para um passeio. A planilha de inscrição tinha uma regra: aceita mais uma pessoa enquanto o número de inscritos for até 16. A Débora cuidou das inscrições, e a planilha nunca recusou ninguém. Com 16 inscritos, a regra até 16 deixa entrar mais um? Pense e responda. Deixa, porque 16 ainda está dentro do até 16. A planilha aceitou a décima sétima pessoa, e no dia do passeio faltou um banco. O erro mora no limite, onde a regra muda de resposta. Por isso o primeiro teste de uma regra de vagas é o caso de fronteira: com uma vaga e com nenhuma. Que inscrições você testaria antes de abrir a planilha para o bairro, e por quê? Agora é a sua vez: calcule as vagas livres dos turnos e, depois, corrija a regra que aceitava pedido sem vaga.",
+                  "titulo": "O lugar que não existia",
+                  "quadro": "Começo • 1 vaga. Os pedidos A e B chegam um logo depois do outro. Um pedido em espera não diminui o saldo.",
                   "grupos": [
                     {
                       "nome": "Aceitar quando",
@@ -93,7 +94,8 @@
                       "nome": "Atualizar",
                       "opcoes": ["A cada aceite", "Só no fim do lote"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -113,7 +115,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Uma regra para dois turnos",
+      "title": "Uma regra, dois tamanhos",
       "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +129,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma vaga a mais por engano",
+      "title": "O lugar que não existia",
       "objective": "Reutilizar uma regra de saldo, investigar um erro de limite e verificar o efeito de uma desistência.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse trabalho para cinco, mas os casos duvidosos ainda exigem dez minutos de revisão. Compare tempos sem retirar da pessoa responsável a possibilidade de corrigir um erro. Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontecer por comentários, sem uma reunião obrigatória. Restringir o acesso e manter versões ajuda a corrigir uma alteração indevida. O material também precisa funcionar com teclado."
+        "markdown": "O André levava uma hora para passar a limpo, numa planilha, os gastos e as vendas do mês. Agora a planilha importa o extrato do banco e separa tudo por tipo em 5 minutos, mas classificou como venda o Pix da irmã dele, que pagava um empréstimo. Conferir os casos estranhos leva mais 15 minutos, e o fechamento passa a levar 20. A automação mudou o trabalho: tirou a parte repetitiva e deixou com a pessoa a decisão que pede conhecer o caso. A associação de moradores escreve a ata das reuniões num documento online, aberto para qualquer pessoa com o link editar, e um parágrafo sumiu. A Débora, da diretoria, trabalha à noite, não vai às reuniões e precisa revisar a ata. Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. O documento também precisa funcionar para todo mundo, inclusive para quem não usa mouse."
       }
     },
     {
@@ -25,18 +25,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Inclua no tempo total tanto a entrada dos dados quanto a conferência de possíveis duplicações.",
+              "rever": "A automação muda o trabalho: tira a parte repetitiva, e a conferência continua com quem conhece o caso. A planilha do André importava o extrato em 5 minutos, mas classificou o Pix da irmã como venda, e a conferência levava mais 15.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Termine em até 20 minutos, com revisão humana e possibilidade de correção.",
-                "hints": ["Some o tempo das duas etapas.", "O plano precisa incluir a revisão."],
+                "prompt": "Escolha como registrar os dez pedidos dentro do prazo, sem perder a chance de corrigir um erro, e diga quanto tempo leva.",
+                "hints": [
+                  "Quanto tempo leva cada etapa da sua rotina? Some todas.",
+                  "Se o lote trouxer uma duplicação, quem percebe e corrige?"
+                ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "turno",
-                  "historia": "Registrar dez pedidos à mão ocupa vinte minutos. Importar o lote reduz esse trabalho para cinco, mas os casos duvidosos ainda exigem dez minutos de revisão. Compare tempos sem retirar da pessoa responsável a possibilidade de corrigir um erro.",
-                  "titulo": "O tempo que a automação libera",
-                  "quadro": "Registro manual • 20 min. Importação • 5 min. Revisão • 10 min. O lote pode incluir duplicações.",
+                  "historia": "Todo mês, o André passa a limpo, numa planilha, os gastos e as vendas das marmitas. Levava uma hora. Agora o banco exporta o extrato, e a planilha importa tudo e separa por tipo em 5 minutos. “A planilha classificou sozinha, pode mandar para o contador assim.” Só que ela classificou como venda o Pix da irmã dele, que pagou um empréstimo. Conferir os casos estranhos leva mais 15 minutos. Com 5 minutos de importação e 15 de conferência, quanto leva o fechamento agora? Diga o número. Vinte minutos. A automação mudou o trabalho do André: tirou a parte repetitiva e deixou com ele o que pede conhecer a própria vida. Em que tipo de lançamento você não deixaria a planilha decidir sozinha? Guarde essa ideia, porque daqui a pouco é você quem vai redesenhar o registro de pedidos da oficina.",
+                  "titulo": "O que a automação muda no trabalho",
+                  "quadro": "Registro manual • 40 min. Importação • 10 min. Revisão dos casos duvidosos • 12 min. O lote pode trazer duplicações. Prazo • 30 min.",
                   "grupos": [
                     {
                       "nome": "Registro",
@@ -48,38 +51,39 @@
                     },
                     {
                       "nome": "Tempo total",
-                      "opcoes": ["5 min", "15 min", "30 min"]
+                      "opcoes": ["10 min", "22 min", "52 min"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "turno",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "Só o registro manual já consumiria o prazo inteiro.",
-                  "tente": "Conte cinco minutos de importação e dez de revisão.",
-                  "explanation": "A nova rotina leva quinze minutos. A decisão sobre duplicações continua com a equipe."
+                  "ajuste": "O registro manual sozinho já passa do prazo.",
+                  "tente": "Some as etapas da rotina que você escolheu. Alguém confere as duplicações?",
+                  "explanation": "A nova rotina leva 22 minutos. A decisão sobre duplicações continua com a equipe."
                 }
               }
             },
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Imagine uma pessoa que chega depois da reunião e usa apenas o teclado. Como ela recupera o que mudou e comenta?",
+              "rever": "Colaborar num documento é combinar quem pode editar, como cada pessoa deixa a revisão, mesmo em outro horário, e como voltar a uma versão anterior. Na ata da associação, o link aberto para editar fez sumir um parágrafo, e a Débora, que trabalha à noite, precisava revisar sem ir à reunião.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Permita revisar em outro horário, com teclado e sem edição pública.",
                 "hints": [
                   "Quem precisa de permissão para editar?",
-                  "Garanta uma opção para outro horário e uma alternativa ao arrasto."
+                  "Como alguém que não pôde ir à reunião vê o que mudou e deixa a sua opinião?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "acesso",
-                  "historia": "Uma pessoa edita a agenda e outra confere quando puder. A revisão pode acontecer por comentários, sem uma reunião obrigatória. Restringir o acesso e manter versões ajuda a corrigir uma alteração indevida. O material também precisa funcionar com teclado.",
-                  "titulo": "Uma agenda que outra pessoa consegue revisar",
-                  "quadro": "Só a equipe pode alterar os arquivos. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
+                  "historia": "A associação de moradores escreve a ata das reuniões num documento online. A Débora, da diretoria, trabalha no turno da noite e não vai às reuniões, mas precisa revisar a ata. O documento estava com a opção qualquer pessoa com o link pode editar, e um parágrafo sumiu. Com essa opção, quem consegue mudar a ata? Pense e responda. Qualquer pessoa com o link, até quem não é da diretoria. Colaborar num documento é combinar três coisas: quem pode editar, como cada um deixa a sua revisão, mesmo em outro horário, e como voltar a uma versão anterior. E precisa funcionar para todo mundo, inclusive para quem não usa mouse. Como a Débora revisa a ata no turno dela, sem que ninguém perca o que ela sugeriu? Agora é a sua vez: redesenhe o registro de pedidos e, depois, a revisão da agenda da oficina.",
+                  "titulo": "Revisar sem estar na reunião",
+                  "quadro": "A agenda é da equipe de quatro pessoas. A revisão precisa ficar registrada. Uma das pessoas navega por teclado.",
                   "grupos": [
                     {
                       "nome": "Permissão",
@@ -93,7 +97,8 @@
                       "nome": "Controle",
                       "opcoes": ["Só arrastar", "Botões e teclado"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",

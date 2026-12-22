@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Uma etiqueta com o número três guarda um dado. Um gerador pode usar esse mesmo número para produzir três instruções de emissão. Ao executar as instruções, a fila recebe senhas diferentes. Esse uso de um programa para construir outro é uma forma de metaprogramação. O verificador interrompe o programa depois de três passos. A rotina precisa de quatro. Se liberarmos mais um passo, o que acontece? Neste exemplo podemos conferir. Não existe um método geral capaz de decidir sempre se qualquer programa vai terminar para qualquer entrada."
+        "markdown": "O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No aplicativo de lembretes, ela informou a primeira dose, o intervalo e os dias, e o aplicativo criou sozinho a lista de seis alarmes que o relógio do celular vai tocar. Um programa produziu instruções para outro programa executar: isso se chama metaprogramação. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado e não toca nada. A lista gerada também precisa ser conferida antes de se confiar nela. A atualização do celular do André está parada em 99 por cento há vinte minutos. Não dá para ter certeza de que travou: pode estar só demorando. Os sistemas usam um limite de tempo e interrompem o que passa dele, mas parar no limite não prova que o programa nunca terminaria. A ideia de um programa vigia, que descobriria sempre se outro travou, também não resolve: está provado que não existe um vigia que acerte para qualquer programa e qualquer entrada. O limite de tempo é uma escolha prática, não uma prova."
       }
     },
     {
@@ -25,21 +25,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um programa pode produzir instruções para outro executar. Acompanhe o contador antes e depois de cada emissão.",
+              "rever": "Um programa pode produzir instruções para outro executar, e isso se chama metaprogramação: o aplicativo de lembretes da Débora criou a lista de alarmes que o relógio do celular toca. Um bilhete com um número é só um dado e não executa nada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Gere e execute a sequência de senhas 41, 42 e 43.",
                 "hints": [
-                  "O número de cópias por si só não emite uma senha.",
-                  "Cada emissão avança o contador uma vez."
+                  "Uma etiqueta com um número consegue emitir uma senha?",
+                  "Quantas senhas o pedido lista? Cada uma precisa de quê?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "gerar",
-                  "historia": "Uma etiqueta com o número três guarda um dado. Um gerador pode usar esse mesmo número para produzir três instruções de emissão. Ao executar as instruções, a fila recebe senhas diferentes. Esse uso de um programa para construir outro é uma forma de metaprogramação.",
-                  "titulo": "Um programa que escreve outro",
-                  "quadro": "O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. Uma etiqueta não executa comandos.",
+                  "historia": "O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No celular, ela abriu o aplicativo de lembretes, informou o horário da primeira dose, o intervalo e os dias, e ele criou sozinho a lista de alarmes. Quem toca, depois, é o relógio do celular, seguindo essa lista. De 8 em 8 horas, por 2 dias, quantos alarmes o aplicativo precisa criar? Diga o número. Seis: três por dia, em dois dias. Repare que um programa produziu instruções para outro programa executar. Isso tem nome, metaprogramação: um programa cuja saída é um programa. Já um bilhete com 8 em 8 horas, colado na geladeira, é só um dado, e não toca nada. Por que conferir a lista de alarmes que o aplicativo criou, antes de confiar nela? Guarde essa ideia, porque daqui a pouco é você quem vai gerar as senhas da oficina.",
+                  "titulo": "Um programa que cria alarmes",
+                  "quadro": "O contador começa em 41. Cada comando EMITIR registra o valor atual e avança uma unidade. O gerador pode produzir uma etiqueta com um número ou um programa com comandos.",
                   "grupos": [
                     {
                       "nome": "Saída",
@@ -50,6 +50,7 @@
                       "opcoes": ["2", "3", "4"]
                     }
                   ],
+                  "exemplo": [0, 0],
                   "previsao": {
                     "nome": "Qual será a próxima senha depois das três emissões?",
                     "opcoes": ["43", "44", "45"]
@@ -68,25 +69,25 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O teste parou por causa de um limite. Observe o que acontece ao permitir mais um passo antes de tirar conclusões.",
+              "rever": "Parar num limite de tempo não prova que um programa nunca terminaria: a atualização do celular do André, parada em 99 por cento, podia estar só demorando. E não existe um vigia que decida sempre, para qualquer programa e qualquer entrada, se ele vai terminar.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Conclua o lote e interprete o limite da primeira tentativa.",
                 "hints": [
                   "Quantos pedidos faltavam quando o teste parou?",
-                  "Uma execução específica não explica todos os programas."
+                  "O que esta execução mostra sobre outros programas, com outras entradas?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "parada",
-                  "historia": "O verificador interrompe o programa depois de três passos. A rotina precisa de quatro. Se liberarmos mais um passo, o que acontece? Neste exemplo podemos conferir. Não existe um método geral capaz de decidir sempre se qualquer programa vai terminar para qualquer entrada.",
-                  "titulo": "O teste terminou cedo",
-                  "quadro": "A tarefa executa um pedido por passo. Restam quatro pedidos. A primeira tentativa parou ao atingir o limite de três passos.",
+                  "historia": "O celular do André está atualizando o sistema, e a barra parou em 99 por cento há vinte minutos. Dá para ter certeza de que travou? Pense e responda. Não dá. Pode estar só demorando. Por isso os sistemas usam um limite de tempo: passou do limite, interrompem. Mas parar no limite não prova que o programa nunca terminaria. “Põe um programa para vigiar o outro e avisar se travou!” Muita gente já pensou nisso, Zappy. Só que está provado que não existe um vigia que acerte sempre, para qualquer programa e qualquer entrada. Esse é um limite da computação, e não falta de esforço. Então, por que os sistemas usam um limite de tempo, mesmo sabendo que ele pode cortar um programa que ia terminar? Agora é a sua vez: gere as senhas da oficina e, depois, interprete um teste que parou no limite.",
+                  "titulo": "Travou ou está demorando?",
+                  "quadro": "A tarefa executa um pedido por passo. Restam seis pedidos. A primeira tentativa parou ao atingir o limite de cinco passos.",
                   "grupos": [
                     {
                       "nome": "Novo limite",
-                      "opcoes": ["3 passos", "4 passos"]
+                      "opcoes": ["5 passos", "6 passos"]
                     },
                     {
                       "nome": "Primeiro teste",
@@ -96,15 +97,16 @@
                       "nome": "Alcance",
                       "opcoes": ["Vale para qualquer programa", "Vale para este lote"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "parada",
                   "planos": [[1, 0, 1]],
-                  "ajuste": "O teste precisa permitir o quarto passo.",
+                  "ajuste": "O teste precisa permitir o sexto passo.",
                   "tente": "O corte foi do verificador. Limite sua conclusão ao lote observado.",
-                  "explanation": "Com quatro passos, o lote terminou. Interromper cedo não prova repetição infinita."
+                  "explanation": "Com seis passos, o lote terminou. Interromper cedo não prova repetição infinita."
                 }
               }
             }

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um acordo entre turnos\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p01"
+      "plannedVideo": "Título: Vagas onde a procura está\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma ferramenta para usar de novo\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p02"
+      "plannedVideo": "Título: Um plano que aguenta dois dias\n\nMontar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.\n\nVídeo ainda não gravado. Fala integral: computacao-realizador-a15-p02"
     },
     {
       "key": "faca-voce",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um lugar livre à tarde só atende quem pode ir nesse turno. Confira a fila e as vagas livres separadamente.",
+              "rever": "O total de vagas não diz se elas estão no horário em que as pessoas podem ir. No posto de saúde, dividir 12 consultas em seis e seis deixava três pessoas da manhã sem consulta e três vagas vazias à tarde. A divisão nasce dos dados da procura.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Atenda cinco pedidos de manhã e três à tarde sem aumentar a capacidade.",
                 "hints": [
                   "O total de vagas não indica se elas estão no horário necessário.",
-                  "Depois de reservar cinco lugares de manhã, quantos sobram?"
+                  "Compare, turno a turno, a procura com as vagas."
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "acordo",
-                  "historia": "A equipe pode abrir oito lugares, distribuídos entre manhã e tarde. Há cinco pedidos de manhã e três à tarde. Cada turno tem sua lista. Compare duas distribuições e veja se sobra lugar em um horário enquanto alguém aguarda no outro.",
-                  "titulo": "Um acordo entre turnos",
+                  "historia": "O posto de saúde do bairro tem 12 consultas por dia, entre manhã e tarde. Pelos registros, a procura é de 9 pessoas de manhã e 3 à tarde. “Seis e seis é o mais justo, ninguém pode reclamar.” Dividindo seis e seis, quantas pessoas da manhã ficam sem consulta? Diga o número. Três, e à tarde sobram três vagas vazias. São 12 vagas para 12 pessoas, e mesmo assim gente fica sem atendimento, porque a vaga só serve no horário em que a pessoa pode ir. Uma boa divisão nasce dos dados da procura, e não da conta mais simples. E nem sempre é você quem decide: às vezes, é preciso negociar. Se a direção só aceitar até 8 consultas de manhã, que proposta você levaria, e que dado usaria para defendê-la? Guarde essa ideia, porque daqui a pouco é você quem vai dividir as vagas da oficina.",
+                  "titulo": "Vagas onde a procura está",
                   "quadro": "Há 8 vagas no dia. Cada pessoa só pode comparecer no turno pedido. A tarde recebe as vagas que restam depois de reservar as da manhã.",
                   "grupos": [
                     {
@@ -51,6 +51,7 @@
                       "opcoes": ["0", "1", "2"]
                     }
                   ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Se houver quatro vagas em cada turno, quantas pessoas ficarão em espera?",
                     "opcoes": ["0", "1", "2"]
@@ -61,7 +62,7 @@
                   "cena": "acordo",
                   "planos": [[2, 0]],
                   "ajuste": "Compare a procura de cada turno com as vagas nesse horário.",
-                  "tente": "Oito lugares bem distribuídos permitem atender aos oito pedidos.",
+                  "tente": "Em algum turno sobrou vaga enquanto alguém esperava no outro?",
                   "explanation": "Com cinco vagas de manhã e três à tarde, não há espera nem ociosidade."
                 }
               }
@@ -69,20 +70,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Mantenha a mesma divisão de vagas nos dois testes. Compare o maior número de pessoas em espera antes de escolher.",
+              "rever": "Um plano bom é testado em mais de um cenário, com os resultados guardados lado a lado. A divisão que o André fez olhando só a segunda sobrava no almoço e faltava no jantar da sexta. Ao apresentar, diga a escolha, o que ela resolve e o que o teste não cobriu.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Planeje 10 vagas para os dois cenários com no máximo uma pessoa em espera por cenário.",
                 "hints": [
                   "Teste primeiro a maior procura de manhã e depois a maior procura da tarde.",
-                  "Com dez vagas, a manhã precisa de pelo menos cinco e a tarde de pelo menos quatro. Registre as duas filas."
+                  "Qual divisão deixa no máximo uma pessoa esperando em A? E em B?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "agenda",
-                  "historia": "Agora são dez vagas. A procura pode ser maior de manhã ou à tarde. Escolha uma distribuição para manter no máximo uma pessoa em espera em cada cenário. Depois experimente sua própria agenda, faça uma cópia e registre o que mudou. Não é preciso informar nomes.",
-                  "titulo": "Uma ferramenta para usar de novo",
+                  "historia": "O André vai contratar uma ajudante e precisa decidir quantas marmitas fazer para o almoço e quantas para o jantar. A procura muda: na segunda, os pedidos se concentram no almoço; na sexta, no jantar. Ele montou uma divisão olhando só a segunda. Uma divisão que funciona na segunda serve também para a sexta? Pense e responda. Nem sempre. A procura mudou, e a mesma divisão pode sobrar num turno e faltar no outro. Um plano bom é testado em mais de um cenário, e os resultados ficam guardados lado a lado. Ao apresentar, você diz a escolha, o que ela resolve e o que o teste não cobriu. Ao apresentar a sua escolha à equipe, que limite do seu teste você contaria junto? Agora é a sua vez: divida as vagas da oficina entre os turnos e, depois, monte a agenda que aguenta os dois cenários.",
+                  "titulo": "Um plano que aguenta dois dias",
                   "quadro": "Cenário A • 6 pedidos de manhã e 3 à tarde. B • 4 de manhã e 5 à tarde. O turno não muda. A agenda deve mostrar a espera e preservar as duas simulações.",
                   "grupos": [
                     {
@@ -97,7 +98,8 @@
                       "nome": "Comparação",
                       "opcoes": ["Só último cenário", "Preservar os dois"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -117,7 +119,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um acordo entre turnos",
+      "title": "Vagas onde a procura está",
       "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -131,7 +133,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma ferramenta para usar de novo",
+      "title": "Um plano que aguenta dois dias",
       "objective": "Montar, testar e exportar uma agenda que distribui vagas por turno e mostra a fila esperada.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

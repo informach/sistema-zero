@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A Oficina do Bairro (Computação do Realizador): exemplo e números próprios (22/12/2026)
+
+- `explorador/aula-rl-computacao.tsx`: o "Ver exemplo" usa o plano da cena (`config.exemplo`, conferido no
+  core) e para antes do teste (`quadrosDoExemplo` em `oficina-simulador.ts`); sem `exemplo`, o botão não
+  aparece. A tabela `modelos` do player saiu: ela começava por escolhas certas e rodava até o resultado.
+- `oficina-simulador.ts`: três cenas trocaram os números para não repetir o caso do Visionário. A parada tem
+  seis pedidos e limite de cinco passos (`PARADA_PEDIDOS`); o turno tem registro manual de 40 min,
+  importação de 10 e revisão de 12; a pista do sensor tem três casas livres e a caixa na quarta (o
+  `oficina-painel.tsx` desenha cinco casas, e a escala das barras acompanha). O simulador e os manifestos de
+  `docs/aulas-interativas/realizador/computacao/nativo/` mudam juntos; a prévia local das formações de pais e
+  educadores embute este simulador (`docs/aulas-interativas-tecnico/computacao-adultos/previa.py`).
+- Testes: `tests/oficina-simulador.test.ts` e a fixture `tests/fixtures/aulas-rl-computacao-dom.fixture.tsx`
+  (via `tests/aulas-rl-computacao.test.ts`).
+
 ## Os jogos de finanças do Realizador com casos próprios e escala (22/12/2026)
 
 - `escala-do-dinheiro.js`: `usarEscalaDoJogo` também aplica a tabela do core `realizador-laboratorios.ts`

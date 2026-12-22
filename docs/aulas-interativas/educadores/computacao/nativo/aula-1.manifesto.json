@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai. A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores."
+        "markdown": "Quem guarda o ingresso de um jogo só como link no e-mail pode ficar parado na catraca: com milhares de celulares no mesmo lugar, a internet não carrega, e o link não abre. Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF ou uma imagem, leva o conteúdo para dentro do aparelho e abre mesmo sem rede. Vale guardar assim os documentos que precisam abrir em lugares sem sinal. A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que manda para as vagas. Para uma vaga nova, apagou do texto o emprego antigo na padaria e salvou por cima, a conselho do André. A vaga seguinte pedia experiência com atendimento, justamente o que estava na padaria. O PDF antigo ainda tinha essa parte, mas ele serve para ler e enviar, não para editar. Por isso vale guardar a fonte editável e a versão de envio, e salvar cada mudança como uma versão nova, com nome e data, em vez de salvar por cima."
       }
     },
     {
@@ -25,20 +25,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um link guarda o caminho até o site. Uma cópia completa leva o conteúdo para o aparelho. O que acontece se você desligar a rede?",
+              "rever": "Um link guarda só o caminho até um site, e esse caminho precisa de internet. Um arquivo baixado, como um PDF, leva o conteúdo para dentro do aparelho, como o ingresso que abre na catraca do estádio mesmo sem sinal.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Guarde o aviso e comprove que ele abre sem conexão.",
+                "prompt": "Guarde o aviso dos horários de um jeito que funcione na recepção, onde o sinal oscila, e escolha como conferir isso.",
                 "hints": [
-                  "Qual opção traz o conteúdo junto?",
-                  "Um nome na pasta não garante que o arquivo abre."
+                  "Se a rede cair agora, qual das duas opções ainda mostra os horários?",
+                  "Ver o arquivo listado na pasta é o mesmo que ver o aviso aberto?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "arquivo",
-                  "historia": "Uma associação oferece uma oficina de pequenos reparos. Você precisa consultar os horários na recepção, onde o sinal oscila. Um endereço salvo aponta para um serviço. Um arquivo completo baixado fica no aparelho. Vamos conferir o que abre quando a rede cai.",
-                  "titulo": "O aviso precisa abrir sem internet",
+                  "historia": "Eu acompanho a Oficina do Bairro, uma associação que conserta coisas da vizinhança e organiza as inscrições das oficinas. Antes dela, uma cena que você talvez conheça. Você chega à entrada do estádio com o ingresso guardado num link do e-mail. Com milhares de celulares no mesmo lugar, a internet não carrega, e a fila atrás de você só cresce. Sem sinal, o link abre o ingresso? Responda em voz alta. Não abre. O link guarda só o caminho até o site, e o caminho precisa de internet. Já o arquivo baixado, um PDF ou uma imagem, guarda o conteúdo dentro do aparelho e abre mesmo sem rede. E que documento seu você precisaria abrir num lugar sem sinal? Guarde essa ideia, porque daqui a pouco é você quem vai guardar o aviso da oficina.",
+                  "titulo": "Link ou cópia?",
                   "quadro": "O site exige conexão e não guarda cópia automática. O PDF inclui todo o aviso. A pasta do aparelho continua disponível sem rede.",
                   "grupos": [
                     {
@@ -50,6 +50,7 @@
                       "opcoes": ["Abrir sem rede", "Ver só o nome"]
                     }
                   ],
+                  "exemplo": [0, 1],
                   "previsao": {
                     "nome": "Se o site mudar depois, o PDF baixado também muda sozinho?",
                     "opcoes": ["Sim", "Não"]
@@ -68,20 +69,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Antes de corrigir, confira duas coisas na origem. Ela permite editar? Ainda contém os dois dias?",
+              "rever": "Guarde a fonte que se edita, como o texto do currículo da Débora, e a versão para ler e enviar, como o PDF. Cada mudança vira uma versão nova, com nome e data, para você ainda achar o que apagou.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Recupere o sábado em uma versão editável e preserve as anteriores.",
+                "prompt": "Recupere a agenda com sexta e sábado numa versão que a equipe ainda consiga editar, sem perder nenhuma versão anterior.",
                 "hints": [
-                  "Confira qual fonte tem os dois dias.",
-                  "Escolha um destino que ainda não existe."
+                  "Qual das três fontes tem os dois dias e ainda deixa editar?",
+                  "Se a correção der errado, ainda vai existir uma versão para comparar?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "versao",
-                  "historia": "A versão um da agenda estava correta. Uma alteração na versão dois apagou o sábado. Recupere a fonte que ainda permite editar e salve o resultado com outro nome. Assim você poderá conferir a correção sem perder as versões anteriores.",
-                  "titulo": "Recuperar sem perder o original",
+                  "historia": "A Débora tem dois arquivos do currículo: o texto, que ela edita, e o PDF, que ela manda para as vagas. Para uma vaga nova, ela apagou do texto o emprego antigo na padaria. “Salva por cima mesmo, ninguém vai querer a versão velha.” Só que a vaga seguinte pedia experiência com atendimento, e a padaria era isso. O PDF antigo ainda tem a padaria. Ele serve para editar o currículo como o arquivo de texto? Pense e responda. Não do mesmo jeito: o PDF é para ler e enviar, e o que se edita é o texto. Por isso vale guardar os dois, e cada mudança como uma versão nova, com nome e data, em vez de salvar por cima. Que nome você daria aos arquivos para achar a versão certa daqui a um mês? Agora é a sua vez: guarde o aviso da oficina para a recepção e, depois, recupere a agenda que perdeu o sábado.",
+                  "titulo": "A versão que dá para editar",
                   "quadro": "Agenda v1 editável • sexta e sábado. V2 • sexta. O PDF de divulgação é somente leitura.",
                   "grupos": [
                     {
@@ -92,7 +93,8 @@
                       "nome": "Destino",
                       "opcoes": ["Substituir v1", "Criar v3"]
                     }
-                  ]
+                  ],
+                  "exemplo": [2, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",

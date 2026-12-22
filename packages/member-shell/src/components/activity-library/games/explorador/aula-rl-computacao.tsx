@@ -18,6 +18,7 @@ import {
   type Plano,
   type PropsOficina,
   partida,
+  quadrosDoExemplo,
   simularOficina,
 } from './oficina-simulador'
 
@@ -54,40 +55,12 @@ export function AulaRlComputacao({
   const demo = modo === 'exemplo'
   const ocupado = modo !== null
   const bloqueado = ocupado || disabled || fim
-  const modelos: Partial<Record<PropsOficina['config']['cena'], number[]>> = {
-    arquivo: [0, 0],
-    versao: [2, 1],
-    criterio: [1, 1],
-    limite: [1, 1],
-    minimo: [1, 1],
-    apoio: [1, 1],
-    ocupacao: [1, 0, 0],
-    pico: [1, 0, 0],
-    ia: [0, 1, 1],
-    sensor: [1, 0],
-    turno: [1, 1, 0],
-    boletim: [1, 1, 1],
-    sequencia: [1, 0, 3, 2],
-    rede: [2, 3, 1, 0],
-    gerar: [1, 0],
-    trajeto: [0, 1, 0],
-    agenda: [0, 0, 1],
-  }
-  const exemplo = demo ? (modelos[c.cena] ?? p.map(() => 0)) : p
-  const montagem = demo ? exemplo.length : 0
+  // O exemplo é o plano da cena (config.exemplo), nunca derivado do que o estudante montou, e para
+  // antes do teste: ele mostra o gesto sem dizer qual escolha passa (oficina-simulador.ts).
+  const exemplo = demo && c.exemplo ? c.exemplo : p
   const visual = demo ? exemplo.map((v, i) => (i < passo ? v : -1)) : p
-  const quadros = simularOficina(c, exemplo)
-  if (demo)
-    quadros.unshift(
-      ...exemplo.map((_, i) => ({
-        ...partida(
-          c,
-          exemplo.map((v, k) => (k <= i ? v : -1)),
-        ),
-        texto: c.grupos[i]!.nome + ' • ' + nomeBloco(c, exemplo, i),
-        nota: 'Montando o exemplo • ' + (i + 1) + ' de ' + montagem,
-      })),
-    )
+  const quadros = demo ? quadrosDoExemplo(c) : simularOficina(c, exemplo)
+  const montagem = demo ? quadros.length : 0
   const total = quadros.length
   const n = ocupado ? passo : fim || erro >= 0 ? total : 0
   const atual = n > 0 ? quadros[n - 1]! : partida(c, visual)
@@ -201,13 +174,15 @@ export function AulaRlComputacao({
             {fila
               ? 'Selecione as peças na ordem desejada. Toque em uma posição ocupada para liberar a vaga.'
               : 'Combine opções. Troque uma escolha por vez e observe o efeito no painel.'}{' '}
-            Acompanhe cada escolha e o resultado. O exemplo pode falhar. Ao final, sua montagem
-            volta.
+            O exemplo mostra como escolher, sem dizer se a escolha está certa: o resultado só
+            aparece no teste do seu plano. Ao final, sua montagem volta.
           </p>
-          <button type="button" disabled={ocupado || disabled} onClick={() => rodar('exemplo')}>
-            <Play />
-            Ver exemplo
-          </button>
+          {c.exemplo && (
+            <button type="button" disabled={ocupado || disabled} onClick={() => rodar('exemplo')}>
+              <Play />
+              Ver exemplo
+            </button>
+          )}
         </div>
       )}
       {c.previsao && (!fim || play.palpite >= 0) && (

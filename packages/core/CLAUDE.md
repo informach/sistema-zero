@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## O "Ver exemplo" da Computação do Realizador (22/12/2026)
+
+`activity-games/explorador/aula-rl-computacao.ts` (Oficina do Bairro) ganhou `config.exemplo`, como o
+`aula_vs_computacao` do Visionário e o `aula_aq_computacao` do Arquiteto: o plano que o "Ver exemplo"
+monta. `configIssue` recusa exemplo impossível; `solutionIssue` recusa exemplo que use uma escolha aceita
+num grupo em que há escolha recusada, ou que seja, inteiro, um plano aceito (`exemploSemResposta`). Os 30
+exemplos estão nos manifestos de `docs/aulas-interativas/realizador/computacao/nativo/` (registro em
+`producao-flat2d/gerador/atividade_20261222.py`). Um manifesto com `exemplo` num core antigo é recusado:
+deploy do core antes de reimportar. Teste: `tests/aulas-realizador-computacao.test.ts` (o exemplo existe e o
+mesmo exemplo com o primeiro plano aceito é recusado; o Rever é conferido em `vozes/zappy-atividades`).
+
 ## O dinheiro dos laboratórios do Realizador (22/12/2026, Educação financeira)
 
 `activity-games/realizador-laboratorios.ts`: a escala do dinheiro dos laboratórios do Realizador, no molde

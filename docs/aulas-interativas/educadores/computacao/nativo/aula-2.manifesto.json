@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Um aviso pede para organizar melhor a fila. Para transformar essa intenção em uma regra, precisamos de fatos observáveis. Há duas vagas e três pedidos em ordem de chegada. O atendimento precisa distinguir quem conseguiu uma vaga e quem está na espera. Antes de confirmar uma inscrição, confira qual turno foi escolhido e se ainda existe vaga nele. Registre a reserva antes de mostrar a confirmação. Aqui os pedidos chegam um de cada vez e o turno escolhido ainda tem vaga."
+        "markdown": "No prédio da Débora, duas famílias reservaram o salão de festas para o mesmo sábado, e a síndica avisou que a portaria passaria a organizar melhor as reservas. Organizar melhor é uma intenção, não uma regra: cada pessoa entende de um jeito, e nenhum sistema automatiza uma intenção. Para virar regra, é preciso dizer que dado entra, o que a regra decide e o que acontece com cada pessoa, inclusive com quem não fica com a data. Um critério como dar o salão a quem precisa mais só vira regra quando existe um dado que permita decidir. O André vende marmitas pelo celular. Numa sexta, com dez feijoadas na panela e os pedidos chegando todos de uma vez, ele confirmou cada mensagem antes de olhar a panela e, no fim, tinha prometido doze. Duas pessoas ficaram sem a marmita prometida. O problema não foi a quantidade, foi a ordem: um atendimento tem etapas, e as mesmas etapas, em outra ordem, dão outro resultado. A ordem decide se a promessa é verdadeira."
       }
     },
     {
@@ -25,20 +25,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Anote a ordem de chegada e marque uma vaga de cada vez. Qual pedido continua na fila quando a última vaga acaba?",
+              "rever": "Uma intenção como organizar melhor não é regra: cada pessoa entende de um jeito, e nenhum sistema automatiza isso. Para virar regra, diga que dado entra, o que a regra decide e o que sai para cada pessoa, inclusive para quem não conseguiu, como no salão de festas do prédio da Débora.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Atenda por ordem de chegada e mantenha o excedente em espera.",
+                "prompt": "Transforme o pedido de organizar melhor a fila numa regra que a recepção consiga conferir, com três pedidos e duas vagas.",
                 "hints": [
-                  "Quem pediu primeiro?",
-                  "Depois de preencher as vagas, ainda há um pedido a registrar."
+                  "Que fato de cada pedido qualquer pessoa da recepção consegue conferir depois?",
+                  "Quando as vagas acabam, o que acontece com o terceiro pedido?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "criterio",
-                  "historia": "Um aviso pede para organizar melhor a fila. Para transformar essa intenção em uma regra, precisamos de fatos observáveis. Há duas vagas e três pedidos em ordem de chegada. O atendimento precisa distinguir quem conseguiu uma vaga e quem está na espera.",
-                  "titulo": "Quando uma inscrição está confirmada?",
+                  "historia": "No prédio da Débora, duas famílias reservaram o salão de festas para o mesmo sábado, e a discussão foi parar no grupo dos moradores. A síndica respondeu que, daqui em diante, a portaria vai organizar melhor as reservas. Organizar melhor é uma regra que o porteiro consegue seguir e alguém consegue conferir? Diga em voz alta. Não é. Cada pessoa entende de um jeito, e nenhum sistema automatiza uma intenção. Para virar regra, a intenção precisa de fatos que qualquer um confere: que dado entra, o que a regra decide e o que sai para cada pessoa, inclusive para quem não ficou com a data. Se a regra fosse dar o salão para quem precisa mais, que dado o porteiro teria para decidir? Guarde essa ideia, porque daqui a pouco é você quem vai transformar um pedido parecido numa regra para a oficina.",
+                  "titulo": "De uma intenção a uma regra",
                   "quadro": "Pedidos A, B e C, nessa ordem. Há duas vagas. Cada pedido é de uma pessoa. Ninguém deve desaparecer da lista.",
                   "grupos": [
                     {
@@ -49,7 +49,8 @@
                       "nome": "Quando lotar",
                       "opcoes": ["Lista de espera", "Ignorar pedido"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -64,21 +65,21 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Pense no que o próximo atendente verá no sistema assim que a pessoa receber o comprovante.",
+              "rever": "Um atendimento tem etapas, e a ordem decide se a promessa é verdadeira. O André confirmou doze feijoadas antes de olhar a panela que tinha dez: fez todas as etapas, só que na ordem errada.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte o atendimento até emitir uma confirmação válida.",
                 "hints": [
-                  "Comece pela informação que identifica o turno.",
-                  "O saldo precisa ser conferido antes de registrar."
+                  "Que informação você precisa ter antes de consultar quantas vagas restam?",
+                  "Quando o comprovante chega à pessoa, o sistema já mostra a vaga como ocupada?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "sequencia",
-                  "historia": "Antes de confirmar uma inscrição, confira qual turno foi escolhido e se ainda existe vaga nele. Registre a reserva antes de mostrar a confirmação. Aqui os pedidos chegam um de cada vez e o turno escolhido ainda tem vaga.",
-                  "titulo": "A ordem evita promessas em dobro",
-                  "quadro": "Um pedido por vez. Resta uma vaga. O registro da reserva diminui o saldo. O comprovante vem após o registro.",
+                  "historia": "O André vende marmitas pelo celular. Na sexta, ele faz dez de feijoada, e os pedidos chegam todos ao mesmo tempo. “Confirmo logo, depois eu vejo se tem.” Ele mandou confirmado a cada mensagem e, no fim, contou: doze feijoadas prometidas para dez marmitas. Com dez na panela e doze confirmações, quantas pessoas ficam sem a marmita prometida? Diga o número. Duas. E o problema não foi a feijoada, foi a ordem. Um atendimento tem etapas, e trocar a ordem muda o resultado: o André fez tudo o que precisava, só que confirmou antes de olhar a panela. Em que ponto da conversa a panela precisa ser conferida, e em que ponto a venda precisa ser anotada? Agora é a sua vez: transforme o pedido da fila numa regra e, depois, monte o atendimento da oficina na ordem que não promete vaga a mais.",
+                  "titulo": "Confirmar só o que existe",
+                  "quadro": "Um pedido por vez. Resta uma vaga no turno escolhido. Registrar a reserva diminui o saldo.",
                   "grupos": [
                     {
                       "nome": "1º passo",
@@ -116,14 +117,15 @@
                         "Conferir saldo"
                       ]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 1, 2, 3]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "sequencia",
                   "planos": [[1, 3, 0, 2]],
-                  "ajuste": "Ainda não sabemos qual turno consultar.",
-                  "tente": "Primeiro confira, depois reserve e só então comunique.",
+                  "ajuste": "Sem o turno, que saldo você consulta?",
+                  "tente": "Releia a sua ordem: em que passo alguém poderia receber uma promessa que o sistema ainda não registrou?",
                   "explanation": "A reserva foi registrada antes da confirmação. A próxima consulta já encontra zero vagas."
                 }
               }

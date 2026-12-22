@@ -8,7 +8,7 @@
       "key": "leitura-1",
       "content": {
         "kind": "rich_text",
-        "markdown": "Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva, mesmo que o envio se repita. Para contar participantes, use só inscrições ativas e conte cada número uma vez. A tabela usa apenas códigos fictícios. A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode mudar quando você ordena a tabela. A senha continua identificando o mesmo pedido. Selecione o registro e o campo necessários, preservando os demais."
+        "markdown": "Na vaquinha do futebol de sábado, a planilha juntou doze comprovantes de Pix. Dois eram o mesmo Pix enviado duas vezes, e um pagamento tinha sido devolvido. Dois comprovantes com o mesmo código de transação são um pagamento só. Contar com confiança é fazer uma consulta aos dados: escolher o que vale e contar identificadores diferentes, e não linhas. Mudar a ordem das linhas não muda o resultado de uma consulta bem feita. O André guarda os clientes fixos das marmitas numa planilha com código, nome, bairro e endereço. Para trocar o endereço da cliente de código 7, ordenou a planilha por bairro e mudou a terceira linha, que já era de outra pessoa. Ordenar muda a posição das linhas; o que identifica cada registro é o código, que separa até dois clientes de mesmo nome. Na hora de alterar, muda-se só o campo necessário."
       }
     },
     {
@@ -25,21 +25,21 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Duas linhas com o mesmo código podem ter vindo da mesma pessoa. Separe os cancelamentos antes de contar.",
+              "rever": "Contar com confiança é fazer uma consulta aos dados: escolher o que vale e contar identificadores diferentes, não linhas. Na vaquinha do futebol, o mesmo Pix enviado duas vezes era um pagamento só, e o devolvido não entrava na conta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Conte os pedidos ativos sem duplicação.",
+                "prompt": "Diga quantas reservas ocupam lugar de verdade nesta tabela.",
                 "hints": [
-                  "Primeiro retire os cancelados.",
-                  "O código 31 entrou duas vezes na tabela."
+                  "Uma reserva cancelada ocupa lugar?",
+                  "Duas linhas com o mesmo código são duas pessoas ou o mesmo pedido enviado duas vezes?"
                 ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "lista",
-                  "historia": "Uma falha de envio duplicou uma linha. O número do pedido identifica a reserva, mesmo que o envio se repita. Para contar participantes, use só inscrições ativas e conte cada número uma vez. A tabela usa apenas códigos fictícios.",
-                  "titulo": "Quantas reservas estão ativas?",
-                  "quadro": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. Um código repetido é o mesmo pedido.",
+                  "historia": "O grupo do futebol de sábado fez uma vaquinha para a festa de fim de ano, e cada pessoa mandou o comprovante do Pix no grupo. A planilha juntou doze comprovantes. Só que dois eram o mesmo Pix enviado duas vezes, e um pagamento foi devolvido, porque a pessoa desistiu. Dois comprovantes com o mesmo código de transação são dois pagamentos? Responda em voz alta. Não são. É o mesmo Pix, mandado duas vezes, e o código é o que identifica cada pagamento. Contar com confiança é fazer uma pergunta aos dados, uma consulta: primeiro escolher o que vale, e depois contar códigos diferentes, e não linhas. Se você ordenasse os comprovantes pelo nome de quem pagou, o total mudaria? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai contar as reservas da oficina.",
+                  "titulo": "Quantos pagaram de verdade?",
+                  "quadro": "Linhas de envio • 31 ativo, 32 cancelado, 31 ativo, 33 ativo. O código é o número do pedido.",
                   "grupos": [
                     {
                       "nome": "Filtro",
@@ -53,7 +53,8 @@
                       "nome": "Total",
                       "opcoes": ["2", "3", "4"]
                     }
-                  ]
+                  ],
+                  "exemplo": [1, 0, 2]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
@@ -68,17 +69,20 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma linha muda de posição quando você reorganiza a tabela. Qual informação continua ligada à mesma reserva?",
+              "rever": "A posição de uma linha muda quando você ordena a planilha; o que identifica o registro é o código. O André ordenou os clientes por bairro e trocou o endereço de outra pessoa. Na hora de alterar, mude só o campo que precisa.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Passe a reserva 33 para a tarde e mantenha a inscrição ativa.",
-                "hints": ["A senha não é o número da linha.", "Mude só o campo do horário."],
+                "hints": [
+                  "Depois de ordenar a tabela, a terceira linha ainda é a reserva 33?",
+                  "Qual campo precisa mudar para a pessoa trocar de turno, e qual precisa continuar igual?"
+                ],
                 "config": {
                   "mechanic": "aula_rl_computacao",
                   "cena": "ficha",
-                  "historia": "A pessoa com a senha trinta e três quer mudar de turno. O número da linha pode mudar quando você ordena a tabela. A senha continua identificando o mesmo pedido. Selecione o registro e o campo necessários, preservando os demais.",
-                  "titulo": "Mudar só uma inscrição",
+                  "historia": "O André guarda numa planilha os clientes fixos das marmitas: código, nome, bairro e endereço de entrega. A cliente de código 7 mudou de casa, e ele foi trocar o endereço. Antes, ordenou a planilha por bairro, para organizar as entregas. “Ordenei por bairro, agora é só mudar a linha 3.” Depois de ordenar por bairro, quem estava na linha 3 continua na linha 3? Pense e responda. Nem sempre. Ordenar muda a posição das linhas, e o André mudou o endereço de outra cliente. A posição é só onde a linha está agora; o código é o que identifica a pessoa. E, na hora de alterar, muda só o campo que precisa. Se dois clientes tiverem o mesmo nome, o que ainda separa um do outro na planilha? Agora é a sua vez: conte as reservas que ocupam lugar e, depois, mude o turno da pessoa certa.",
+                  "titulo": "A linha certa",
                   "quadro": "Ordem atual • 33 manhã ativa, 31 manhã ativa, 32 tarde cancelada. O turno da tarde tem disponibilidade.",
                   "grupos": [
                     {
@@ -89,7 +93,8 @@
                       "nome": "Alterar",
                       "opcoes": ["Situação para cancelada", "Turno para tarde"]
                     }
-                  ]
+                  ],
+                  "exemplo": [0, 0]
                 },
                 "solution": {
                   "mechanic": "aula_rl_computacao",
