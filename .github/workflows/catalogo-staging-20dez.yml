@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'e4360b81b311b8b616d91125a806dcbfd1dbcc4f'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a16f8f5bf6709d9e82798238ba5043edea82dce7'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -24,8 +24,6 @@ jobs:
             scripts/ci
             scripts/release
             docs/aulas-interativas
-            packages
-            patches
       - uses: actions/checkout@v5
         with:
           ref: 447cea4cabd69e760ea831b7b992f6ef954b6510
@@ -36,14 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - name: Preparar adaptador privado do Admin
-        run: |
-          bun install --frozen-lockfile --ignore-scripts
-          bun build packages/admin/src/server/r2.ts --target node --format cjs --conditions react-server --minify --outfile /tmp/admin-catalogo.cjs
-      - name: piloto
+      - name: recuperar
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -678,7 +669,7 @@ jobs:
            const vids=t=>t.blocks.filter(x=>x.content.kind==='video')
            const pending=a.plannedVideos,live=vids(b)
            const proof=(ok,label)=>{if(!ok)throw Error(label)}
- 
+           const media=d=>d.blocks.filter(t=>t.content.kind==='video')
            const others=d=>d.blocks.filter(t=>t.content.kind!=='video')
            const planned=d=>d.blocks.filter(t=>t.plannedVideo).map(t=>t.plannedVideo)
            const ready=(s,ids)=>{
@@ -704,168 +695,31 @@ jobs:
            const variants=[prev,doc]
            const previews=[old,diff]
            const matches=(x,i)=>x.fingerprint===draft.revision&&!x.removedExamples.length&&!x.removedSections.length&&x.blocks.every(t=>t.action==='preserve')&&same(x.sections,a.sections)&&a.title===variants[i].title&&same(planned(variants[i]),pending.map(t=>t.instructions))
-           const current=matches(diff,1)?1:0
-           proof(matches(previews[current],current)&&!draft.canUndoRestore,'edicao divergente')
-           proof(a.slug===doc.lessonSlug&&pending.every(v=>v.videoId===null&&vids(a).some(t=>t.id===v.blockId&&!t.content.src&&t.content.provider==='vimeo')),'vinculo real')
-           proof(sameAttachments(a.attachments,b.attachments)&&same(others(a),others(b))&&a.title===b.title,'conteudo divergente')
-           const ids=live.map(t=>t.id)
-           const qa=!ids.every(id=>pending.some(v=>v.blockId===id))
-           const effective=qa?await preview(testing(variants[current])):previews[current]
-           proof(same(ready(effective.sections,ids),b.sections)&&ids.length===pending.length&&ids.every(id=>effective.blocks.some(t=>t.id===id&&['preserve','create'].includes(t.action))),'estrutura diferente')
-           const noVideos=['computacao-realizador-educadores','computacao-realizador-responsaveis'].includes(slug)&&!live.length&&!vids(a).length&&!pending.length&&!planned(prev).length&&!planned(doc).length
-           proof(noVideos||live.length&&new Set(live.map(t=>t.content.src)).size===1&&live.every(t=>t.content.provider==='vimeo'&&t.content.durationSeconds===2&&/^https:\/\/player\.vimeo\.com\/video\/\d+(?:\?|$)/.test(t.content.src)),'midia divergente')
-           const src=live[0]?.content.src,videoId=noVideos?null:new URL(src).pathname.split('/').at(-1)
-           const pdf=slug==='pensar-tambem-se-treina'&&l.slug===slug+'-aula-1'
-           if(pdf){
-           const item=a.attachments[0]
-           proof(a.attachments.length===1&&item.fileType==='application/pdf'&&item.url==='r2priv:cursos/'+slug+'/staging/'+(current?p.payload.pdf.sha:'242977b00aa3b5e7521f846ab474b0d554281cdfbf6836841e67f36af3e2b4ca')+'/apostila.pdf'&&item.sizeBytes===(current?78294:78158)&&a.blocks.some(t=>t.content.kind==='materials'&&t.content.items.some(x=>x.attachmentId===item.id)),'apostila divergente')
-           }
-           if(current){report.push({kept:1,parts:live.length});continue}
-           const retired=diff.blocks.filter(t=>t.action==='retire')
-           proof(diff.fingerprint===draft.revision&&!diff.removedExamples.length&&diff.removedSections.length===retired.length&&diff.blocks.every(t=>t.action==='preserve'||t.action==='update'&&a.blocks.some(b=>t.id===b.id&&['interactive','rich_text','quiz'].includes(b.content.kind))||t.action==='retire'&&pending.some(v=>v.blockId===t.id)),'escopo')
-           if(retired.length){
-           proof(!qa&&slug.startsWith('matematica-olimpica-')&&pending.length===7&&retired.length===4&&planned(doc).length===3,'quantidade')
-           for(const s of diff.removedSections)proof(a.sections.some(x=>x.id===s.id&&x.blockIds.length===1&&retired.some(t=>t.id===x.blockIds[0])),'secao')
-           const sql=new Bun.SQL(process.env.DATABASE_URL)
-           try{
-           const [row]=await sql.begin('read only',tx=>tx`select exists(select from members.lesson_progress where lesson_id=${l.id}::uuid union all select from members.lesson_block_progress where lesson_id=${l.id}::uuid union all select from members.lesson_section_progress where lesson_id=${l.id}::uuid union all select from members.lesson_completions where lesson_id=${l.id}::uuid union all select from members.learning_attempts where lesson_id=${l.id}::uuid union all select from members.quiz_attempts where lesson_id=${l.id}::uuid) as started`)
-           proof(!row.started,'progresso')
-           }finally{await sql.close()}
-           }
-           const expectedIds=ids.filter(id=>!retired.some(t=>t.id===id))
+
+           proof(slug==='computacao-construtor'&&l.slug==='computacao-construtor-aula-1','destino')
+           const test=await preview(testing(doc))
+           report.push({canonical:matches(diff,1),tested:test.blocks.map(x=>x.action),actions:diff.blocks.map(t=>t.action),pending:pending.length,detached:pending.every(v=>v.videoId===null)&&vids(a).every(x=>!x.content.src),aligned:same(others(a),others(b))&&sameAttachments(a.attachments,b.attachments)})
+           if(!matches(diff,1)){
+           proof(!draft.canUndoRestore&&diff.fingerprint===draft.revision&&test.fingerprint===draft.revision&&!test.removedExamples.length&&!test.removedSections.length&&test.blocks.every(t=>t.action==='preserve')&&same(test.sections,a.sections)&&a.title===doc.title&&same(planned(testing(doc)),pending.map(v=>v.instructions)),'comparacao')
+           proof(same(others(a),others(b))&&sameAttachments(a.attachments,b.attachments)&&same(vids(a).map(t=>t.id),live.map(t=>t.id))&&pending.every(v=>v.videoId===null)&&vids(a).every(x=>!x.content.src),'pendente')
            const count=planned(doc).length
-           proof(expectedIds.length===count,'partes')
-           if(p.payload.mode==='check'){report.push({ready:1,parts:count,qa:Number(qa)});continue}
-
-           proof(p.payload.mode==='publish','modo')
-           let published=false,imported=false,changed=false,inTransition=false,prepared=false
-           const apply=async(document,previewed)=>{
-           proof(previewed.fingerprint===draft.revision&&!previewed.removedExamples.length,'versao')
-           const saved=await call('/lessons/'+l.id+'/import-learning','POST',{document,mode:'preserve',operationId:crypto.randomUUID(),expectedFingerprint:draft.revision})
-           draft=await call(path)
-           proof(saved.revision===draft.revision,'conflito')
+           proof(!diff.removedSections.length&&!diff.removedExamples.length&&diff.blocks.filter(x=>x.action==='create').length===count&&diff.blocks.filter(x=>x.action==='remove').length===count&&diff.blocks.every(x=>x.action==='preserve'||x.action==='create'||x.action==='remove'&&pending.some(v=>v.blockId===x.id)),'escopo')
+           const saved=await call('/lessons/'+l.id+'/import-learning','POST',{document:doc,mode:'preserve',operationId:crypto.randomUUID(),expectedFingerprint:draft.revision})
+           const checked=await call(path)
+           proof(saved.revision===checked.revision&&same(others(a),others(checked.document))&&sameAttachments(a.attachments,checked.document.attachments)&&same(planned(doc),checked.document.plannedVideos.map(v=>v.instructions))&&(await preview(doc)).blocks.every(x=>x.action==='preserve'),'recuperar')
+           report.push({restored:1})
            }
-           const command=()=>({expectedRevision:draft.revision,operationId:crypto.randomUUID(),readyVideoIds:noVideos?[]:[videoId]})
-           const patch=async change=>{draft=await call(path,'PATCH',{change,expectedRevision:draft.revision,operationId:crypto.randomUUID()});proof(draft.revision,'revisao')}
-           const switchMode=async document=>{
-           const previous=draft.document
-           const view=await preview(document)
-           const actions=view.blocks
-           proof(!view.removedSections.length&&!view.removedExamples.length&&actions.filter(x=>x.action==='create').length===count&&actions.filter(x=>x.action==='remove').length===count&&actions.every(x=>x.action==='preserve'||x.action==='create'||x.action==='remove'&&previous.plannedVideos.some(v=>v.blockId===x.id)),'edicao de teste')
-           await apply(document,view)
-           proof(same(others(previous),others(draft.document))&&sameAttachments(previous.attachments,draft.document.attachments),'desvio')
-           }
-           let base,body
-           try{
-           phase='importar'
-           await apply(doc,diff);imported=true
-           proof(same(a.attachments,draft.document.attachments)&&same(diff.sections,draft.document.sections)&&same(planned(doc),draft.document.plannedVideos.map(v=>v.instructions)),'importacao')
-           const editable=doc.blocks.filter(x=>['interactive','rich_text','quiz'].includes(x.content?.kind))
-           const valid=t=>t.title===doc.title&&editable.every(x=>t.blocks.some(y=>same(y.content,x.content)))&&others(a).every(x=>t.blocks.some(y=>x.id===y.id&&(x.content.kind===y.content.kind)&&(['interactive','rich_text','quiz'].includes(x.content.kind)||same(y.content,x.content))))
-           proof(valid(draft.document),'conteudo')
-           if(pdf){
-           phase='pdf'
-           const url='r2priv:cursos/'+slug+'/staging/'+p.payload.pdf.sha+'/apostila.pdf'
-           await patch({type:'attachments',attachments:[{...a.attachments[0],url,sizeBytes:78294}]})
-           changed=true
-           }
-           base=structuredClone((await call(path)).document)
-           if(qa){phase='vinculo de teste';await switchMode(testing(doc));inTransition=true}
-           phase='vincular'
-           body=structuredClone(draft.document)
-           const plans=body.plannedVideos
-           proof(same(plans.map(v=>v.blockId),expectedIds)&&vids(body).every(t=>!t.content.src),'ids')
-           const sections=ready(body.sections,expectedIds)
-           prepared=!noVideos
-           for(const v of vids(body))await patch({type:'block',block:{...v,content:{...v.content,src,durationSeconds:2}}})
-           if(!noVideos)await patch({type:'planned-videos',plannedVideos:plans.map(v=>({...v,videoId}))})
-           if(!same(body.sections,sections))await patch({type:'structure',sections})
-           const verify=t=>valid(t)&&same(sections,t.sections)&&sameAttachments(base.attachments,t.attachments)&&same(vids(t).map(x=>x.id),expectedIds)&&vids(t).every(v=>v.content.src===src&&v.content.durationSeconds===2)
-           phase='validar'
-           const currentDraft=await call(path)
-           proof(currentDraft.revision===draft.revision&&verify(currentDraft.document),'previa')
-           const issues=await call(path+'/validate','POST',command())
-           proof(!issues.length,'validacao '+(issues[0]?.code??''))
-           phase='publicar'
-           draft=await call(path+'/publish','POST',command());published=true
-           phase='releitura'
-           proof(verify((await call(path+'/published')).document),'publicado')
-           }finally{
-           const failed=phase
-           phase='restauracao'
-           if(prepared){
-           for(const v of vids(body))await patch({type:'block',block:v})
-           await patch({type:'planned-videos',plannedVideos:body.plannedVideos})
-           if(!same(ready(body.sections,expectedIds),body.sections))await patch({type:'structure',sections:body.sections})
-           }
-           if(inTransition)await switchMode(doc)
-           if(!published&&imported){
-           if(changed)await patch({type:'attachments',attachments:a.attachments})
-           const roll=await preview(prev)
-           proof(!roll.removedExamples.length&&!roll.removedSections.length&&same(roll.sections,a.sections)&&roll.blocks.every(t=>['preserve','create','update'].includes(t.action)),'restaurar')
-           await apply(prev,roll)
-           }
-           const restored=await call(path)
-           proof(same(restored.document,published?base:a),'restaurado')
-           phase=failed
-           }
-           report.push({published:1,parts:count,restored:1})
-
            }catch(e){report.push({error:phase,lesson:doc.lessonSlug,detail:/^(GET|POST|PATCH)/.test(e.message)?String(e.message).match(/: (\d+)/)?.[1]:String(e.message).slice(0,55)});break}}
            return report
           }
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          function storage(cmd,input){
-           const ssh=prepareSsh(process.env)
-           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
-           try{
-            let output=''
-            try{
-             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s','e00eca0b-5323-4424-9b58-fdb073cfce82','-i',ssh.identity,'--','node','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
-            }catch(e){output=String(e.stdout??'')}
-            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
-            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
-            return JSON.parse(result.slice(12))
-           }finally{ssh.dispose()}
-          }
-          async function upload(){
-           const e=process.env
-           if(e.RAILWAY_SERVICE_NAME!=='admin'||e.RAILWAY_SERVICE_ID!=='e00eca0b-5323-4424-9b58-fdb073cfce82'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||(e.COURSE_PUBLICATION_ENVIRONMENT&&e.COURSE_PUBLICATION_ENVIRONMENT!=='staging'))throw Error('alvo')
-           const {readFileSync}=require('node:fs')
-           const {createHash}=require('node:crypto')
-           const {gunzipSync}=require('node:zlib')
-           const {bundle,slug,sha,file,key}=JSON.parse(gunzipSync(Buffer.from(readFileSync(0,'utf8').trim(),'base64')))
-           const bytes=Buffer.from(file,'base64')
-           if(sha!==createHash('sha256').update(bytes).digest('hex')||key!=='cursos/'+slug+'/staging/'+sha+'/apostila.pdf'||!['pensar-tambem-se-treina'].includes(slug))throw Error('arquivo')
-           const adapter={exports:{}}
-           new Function('module','exports','require',bundle)(adapter,adapter.exports,require)
-           const {r2DigestPrivateObject,r2PutObjectPrivate}=adapter.exports
-           const exists=await r2DigestPrivateObject(key,bytes.length)
-           if(!exists)await r2PutObjectPrivate({key,body:bytes,contentType:'application/pdf'})
-           const stored=await r2DigestPrivateObject(key,bytes.length)
-           return {ok:stored?.sha256===sha&&stored?.bytes===bytes.length&&stored?.contentType==='application/pdf'}
-          }
-          const cmd='('+upload.toString()+')().then(r=>console.log("SZ_CATALOGO="+JSON.stringify(r))).catch(e=>console.log("SZ_FALHA="+(["alvo","arquivo"].includes(e.message)?e.message:e.name)))'
-          {
-          const slug='pensar-tambem-se-treina',sha='f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2'
-          const pdf=readFileSync(dir+'pais/'+slug+'/apostila.pdf')
-          const key='cursos/'+slug+'/staging/'+sha+'/apostila.pdf'
-          if(!request('',async(p,payload)=>!!p.actorId,{}))throw Error('permissao')
-          const uploaded=storage(cmd,gzipSync(JSON.stringify({bundle:readFileSync('/tmp/admin-catalogo.cjs','utf8'),file:pdf.toString('base64'),slug,sha,key})).toString('base64'))
-          if(!uploaded.ok)throw Error('digest')
-          console.log('CATALOGO PDF conferido',pdf.length)
-          }
           for(const [slug,paths] of Object.entries(groups)){
-           const sample={'computacao-realizador-educadores':0,'computacao-construtor':0,'matematica-olimpica-faisca':0,'matematica-olimpica-inventor':0,'pensar-tambem-se-treina':0}
-           if(!Object.hasOwn(sample,slug))continue
-           paths.splice(1)
-
+           if(slug!=='computacao-construtor')continue;paths.splice(1)
            const stats={}
-           for(let i=0;i<paths.length;i+=4){
-           const docs=paths.slice(i,i+4).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
-           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"publish",pdf:{sha:"f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2"}})
-           if(res.some(row=>row.error)){console.log('CATALOGO falha '+JSON.stringify({slug,i,res}));throw Error('Publicação suspensa')}
-          for(const row of res){const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
+           for(let i=0;i<paths.length;i+=8){
+           const docs=paths.slice(i,i+8).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
+           const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"check",pdf:{sha:"f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2"}})
+           for(const row of res){if(row.error)process.exitCode=1;const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
            }
            for(const [key,n] of Object.entries(stats))console.log('CATALOGO '+slug+' '+n+' '+key)
           }
