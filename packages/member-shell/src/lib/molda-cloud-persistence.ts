@@ -64,6 +64,8 @@ export interface MoldaPersistenceLike {
   remove(id: string): Promise<void>
   removeIfUnchanged(id: string, expectedUpdatedAt: number | null): Promise<boolean>
   removeMany(ids: readonly string[]): Promise<void>
+  /** O seletor de outra ferramenta precisa esperar pela primeira leitura da conta. */
+  restoreEmptyGallery?(): Promise<void>
   subscribe?(listener: (event: MoldaCloudPersistenceEvent) => void): () => void
   /** Desliga o que o wrapper escuta por fora (abrir/fechar do editor). O host chama ao trocar. */
   dispose?(): void
@@ -801,6 +803,11 @@ export function createCloudMirroredMoldaPersistence(options: {
     }) ?? null
 
   return {
+    async restoreEmptyGallery() {
+      if (!cloud.supported) return
+      const items = await localSummaries()
+      if (items.length === 0) await reconcile(items)
+    },
     async listSummaries() {
       const summaries = await localSummaries()
       if (now() - lastReconcileEndedAt >= reconcileMinIntervalMs) startReconcile(summaries)

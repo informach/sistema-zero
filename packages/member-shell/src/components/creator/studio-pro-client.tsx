@@ -143,6 +143,7 @@ function StudioProClientSession({
     viewerId,
     hiddenPinta,
     hiddenMolda,
+    { audience, creationSource },
   )
   // Carga COMPLETA (não soft-nav): sair da rota PRO larga o cross-origin isolation
   // (COEP) limpo, evitando que o /estudio clássico herde o COEP do documento isolado.

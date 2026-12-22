@@ -178,6 +178,8 @@ export function PensaClient({
     false,
     viewerId,
     hiddenPinta,
+    undefined,
+    { audience, creationSource: studioCreationSource },
   )
   const adapter = useMemo<PensaHostAdapter>(
     () => ({
@@ -289,7 +291,18 @@ export function PensaClient({
       ...(pintaDrawings && viewerId && audience === 'kids' && !supportReadOnly
         ? {
             pintaDrawings: createPensaPintaDrawings(creatorStorageNamespace(viewerId, audience), {
-              ...(hiddenPinta ? { hidden: hiddenPinta } : {}),
+              ...(pintaLibrary
+                ? {
+                    listGallery: async (_namespace: string, signal: AbortSignal) =>
+                      (await pintaLibrary.list({ signal })).map(({ id, name, thumbDataUrl }) => ({
+                        id,
+                        name,
+                        thumbDataUrl: thumbDataUrl ?? null,
+                      })),
+                  }
+                : hiddenPinta
+                  ? { hidden: hiddenPinta }
+                  : {}),
             }),
             onOpenPintaSketch: (boardId, original) => {
               rememberPensaSketchOrigin(viewerId, boardId, original)

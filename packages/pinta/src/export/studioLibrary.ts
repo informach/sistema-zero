@@ -79,9 +79,16 @@ import {
 } from './studioMapBundle'
 import { readPintaWorkshopBackup } from './workshopDocument'
 
-export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
+export { holdPintaEditorLock, withClosedPintaEditors } from '../state/causalEditorLocks'
+export {
+  capturePintaAssetForImage,
+  createPintaPersistence,
+  isPintaAssetOpen,
+  setPintaStorageNamespace,
+} from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
 export type { PintaExportedAsset }
+export { createWorkshopPintaPersistence }
 
 /** Native fingerprints only. No canvas, export or imported artwork. Local authority may
  * migrate/recover existing records atomically. `selection` is the

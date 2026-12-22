@@ -687,6 +687,7 @@ export function StudioFullClient({
     viewerId,
     hiddenPinta,
     hiddenMolda,
+    { audience, creationSource },
   )
 
   // "Trazer da equipe": só no jogo de um plano do Pensa em equipe, para quem programa, e só
