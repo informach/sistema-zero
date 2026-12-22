@@ -1,0 +1,626 @@
+{
+  "versao": 1,
+  "marca": false,
+  "cenario": "faisca-voo-jardim",
+  "atores": [
+    {
+      "id": "helena",
+      "x": 1619,
+      "y": 136,
+      "escala": 1.16
+    },
+    {
+      "id": "zappy",
+      "x": 216,
+      "y": 252,
+      "escala": 0.84,
+      "de": {
+        "fala": "será que só",
+        "offset": -0.62,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "sabe quando",
+        "offset": -0.12,
+        "vez": 1
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Será que só tem um caminho até lá?",
+      "tomada": "fala-zappy-7f48da134f1f0f251180"
+    }
+  ],
+  "pecas": [
+    {
+      "id": "campo",
+      "arte": "faisca-voo-tabuleiro",
+      "x": 282,
+      "y": 116,
+      "escala": 1,
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "abelha",
+      "arte": "faisca-voo-abelha",
+      "x": 344,
+      "y": 478,
+      "escala": 1,
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "flor",
+      "arte": "faisca-voo-flor",
+      "x": 644,
+      "y": 178,
+      "escala": 1,
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "direita",
+      "arte": "faisca-voo-direita",
+      "x": 545,
+      "y": 330,
+      "escala": 1,
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "cima",
+      "arte": "faisca-voo-cima",
+      "x": 783,
+      "y": 330,
+      "escala": 1,
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "jogo",
+      "arte": "faisca-voo-tabuleiro",
+      "x": 363,
+      "y": 116,
+      "escala": 1,
+      "de": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "borboleta",
+      "arte": "faisca-voo-borboleta",
+      "x": 1025,
+      "y": 478,
+      "escala": 1,
+      "de": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "pulsar": [
+        {
+          "fala": "a borboleta quer",
+          "offset": 0.52,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "destino",
+      "arte": "faisca-voo-flor",
+      "x": 425,
+      "y": 178,
+      "escala": 1,
+      "de": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "entrada": "fixa",
+      "pulsar": [
+        {
+          "fala": "lá do outro lado",
+          "offset": 0.17,
+          "vez": 1
+        }
+      ]
+    },
+    {
+      "id": "bairro",
+      "arte": "faisca-voo-bairro",
+      "x": 90,
+      "y": 98,
+      "escala": 1,
+      "de": {
+        "fala": "sabe quando",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "com a borboleta",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    },
+    {
+      "id": "praca",
+      "arte": "faisca-voo-via-praca",
+      "x": 90,
+      "y": 98,
+      "escala": 1,
+      "de": "dá para passar",
+      "ate": {
+        "fala": "com a borboleta",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "tracarS": 1.45
+    },
+    {
+      "id": "padaria",
+      "arte": "faisca-voo-via-padaria",
+      "x": 90,
+      "y": 98,
+      "escala": 1,
+      "de": "ou pela padaria",
+      "ate": {
+        "fala": "com a borboleta",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "tracarS": 1.46
+    },
+    {
+      "id": "chegada",
+      "arte": "faisca-voo-chegada",
+      "x": 1155,
+      "y": 509,
+      "escala": 1,
+      "de": "mesmo balanço",
+      "ate": {
+        "fala": "com a borboleta",
+        "offset": 0.32,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "subir",
+      "arte": "faisca-voo-cima",
+      "x": 750,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "olhe bem",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "voltar",
+      "arte": "faisca-voo-esquerda",
+      "x": 512,
+      "y": 330,
+      "escala": 1,
+      "de": {
+        "fala": "olhe bem",
+        "offset": 0.49,
+        "vez": 1
+      },
+      "entrada": "crescer"
+    },
+    {
+      "id": "ponta",
+      "arte": "faisca-voo-ponta",
+      "x": 512,
+      "y": 330,
+      "escala": 1,
+      "de": "uma delas aponta",
+      "ate": {
+        "fala": "com o dedo",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "entrada": "fixa"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "a gente usou",
+      "segundos": 1.7,
+      "alvo": "flor"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "a borboleta quer",
+      "segundos": 1.36,
+      "alvo": "borboleta"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "bem mais longe",
+      "segundos": 1.87,
+      "alvo": "destino"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "será que só",
+      "segundos": 2.64
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "boa pergunta",
+      "segundos": 1.35,
+      "alvo": "zappy"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "quando você vai",
+      "segundos": 1.6,
+      "alvo": "bairro"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "dá para passar",
+      "segundos": 2.3,
+      "alvo": "praca"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": {
+        "fala": "mesmo balanço",
+        "offset": 0.11,
+        "vez": 1
+      },
+      "segundos": 1.45,
+      "alvo": "chegada"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "tem mais de um",
+      "segundos": 1.6,
+      "alvo": "jogo"
+    },
+    {
+      "ator": "helena",
+      "pose": "apontar-e",
+      "em": "uma delas aponta",
+      "segundos": 2.3,
+      "alvo": "voltar"
+    },
+    {
+      "ator": "helena",
+      "pose": "escuta",
+      "em": "faça no ar"
+    },
+    {
+      "ator": "helena",
+      "pose": "apresentar",
+      "em": {
+        "fala": "agora é a sua",
+        "offset": 0.97,
+        "vez": 1
+      },
+      "segundos": 1.61
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "até as flores",
+      "segundos": 1.62,
+      "alvo": "destino"
+    },
+    {
+      "ator": "helena",
+      "pose": "olhar",
+      "em": "descubra mais",
+      "segundos": 1.37,
+      "alvo": "borboleta"
+    }
+  ],
+  "camera": [
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "ate": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -1222,
+          "dy": -139,
+          "escala": 1.61
+        },
+        {
+          "ids": ["campo", "abelha", "flor"],
+          "dx": -192,
+          "dy": 8,
+          "escala": 0.97
+        },
+        {
+          "ids": ["direita", "cima"],
+          "dx": -192,
+          "dy": 435,
+          "escala": 0.97
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "jogo",
+      "de": {
+        "fala": "a borboleta quer",
+        "offset": -0.19,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "sabe quando",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["jogo", "borboleta", "destino"],
+          "dx": 43,
+          "dy": 37,
+          "escala": 1.02
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "helena",
+      "de": {
+        "fala": "sabe quando",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "com a borboleta",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["jogo", "borboleta", "destino"],
+          "ocultar": true
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "jogo",
+      "de": {
+        "fala": "com a borboleta",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "olhe bem",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "detalhe",
+      "alvo": "helena",
+      "de": {
+        "fala": "olhe bem",
+        "offset": -0.05,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "com o dedo",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["jogo", "borboleta", "destino"],
+          "ocultar": true
+        },
+        {
+          "ids": ["helena"],
+          "dx": -1270,
+          "dy": -167,
+          "escala": 1.74
+        },
+        {
+          "ids": ["subir"],
+          "dx": -1607.3,
+          "dy": -471,
+          "escala": 2.35
+        },
+        {
+          "ids": ["voltar", "ponta"],
+          "dx": -488.7,
+          "dy": -471,
+          "escala": 2.35
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "superior",
+      "alvo": "jogo",
+      "de": {
+        "fala": "com o dedo",
+        "offset": -0.12,
+        "vez": 1
+      },
+      "ate": {
+        "fala": "agora é a sua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1.04,
+      "centroX": 967,
+      "centroY": 536,
+      "compor": [
+        {
+          "ids": ["subir", "voltar", "ponta"],
+          "dx": 0,
+          "dy": 440,
+          "escala": 1
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    },
+    {
+      "plano": "medio-da-professora",
+      "alvo": "helena",
+      "de": {
+        "fala": "agora é a sua",
+        "offset": 0.18,
+        "vez": 1
+      },
+      "zoom": 1,
+      "centroX": 960,
+      "centroY": 540,
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": -1222,
+          "dy": -139,
+          "escala": 1.61
+        },
+        {
+          "ids": ["jogo", "borboleta", "destino"],
+          "dx": -174,
+          "dy": 16,
+          "escala": 0.96
+        },
+        {
+          "ids": ["subir", "voltar", "ponta"],
+          "dx": -174,
+          "dy": 438.4,
+          "escala": 0.96
+        }
+      ],
+      "entradaS": 0,
+      "saidaS": 0
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.55,
+    "efeitos": [
+      {
+        "efeito": "passarinho",
+        "em": {
+          "fala": "a borboleta quer",
+          "offset": -0.19,
+          "vez": 1
+        },
+        "volume": 0.42
+      },
+      {
+        "efeito": "trilha",
+        "em": "dá para passar",
+        "volume": 0.73
+      },
+      {
+        "efeito": "trilha",
+        "em": "ou pela padaria",
+        "volume": 0.73
+      },
+      {
+        "efeito": "sinal",
+        "em": "mesmo balanço",
+        "volume": 0.56
+      },
+      {
+        "efeito": "sinal",
+        "em": "olhe bem",
+        "volume": 0.54
+      },
+      {
+        "efeito": "sinal",
+        "em": "uma delas aponta",
+        "volume": 0.56
+      }
+    ]
+  },
+  "situacoes": [
+    {
+      "acao": "Encontrar dois percursos até o parque",
+      "ilustracao": "bairro"
+    },
+    {
+      "acao": "Comparar a chegada ao mesmo balanço",
+      "ilustracao": "chegada"
+    },
+    {
+      "acao": "Reconhecer a nova direção",
+      "ilustracao": "voltar"
+    }
+  ]
+}

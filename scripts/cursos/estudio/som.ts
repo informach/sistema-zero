@@ -13,6 +13,8 @@ export const lengths = {
   tecido: 0.39,
   gole: 0.31,
   vidro: 0.32,
+  trilha: 0.56,
+  sinal: 0.33,
 }
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
@@ -50,6 +52,14 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'trilha' || efeito === 'sinal') {
+      const k = efeito === 'trilha' ? Math.min(2, Math.floor(t / 0.15)) : 0
+      const local = t - k * 0.15
+      const freq = efeito === 'trilha' ? [392, 493.88, 587.33][k]! : 659.25
+      a =
+        (Math.sin(tau * freq * local) + 0.15 * Math.sin(tau * 2 * freq * local)) *
+        Math.min(1, local * 170) *
+        Math.exp(-local * 23)
     } else if (efeito === 'tecido') {
       low += 0.08 * (n - low)
       mid += 0.27 * (n - mid)
@@ -110,6 +120,8 @@ export function samples(event: Sound) {
       tecido: 0.036,
       gole: 0.037,
       vidro: 0.03,
+      trilha: 0.033,
+      sinal: 0.036,
     }[efeito] *
       volume) /
     Math.max(0.001, peak)

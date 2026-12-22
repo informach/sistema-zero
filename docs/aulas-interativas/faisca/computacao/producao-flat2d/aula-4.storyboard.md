@@ -16,7 +16,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena · Cenário: `jardim-tabu
 | 4 | “mostre com o braço para onde ela aponta.” | detalhe | A seta fica parada. **Pausa de 2 s.** | Helena `escuta` | tudo | participar com o corpo |
 | 5 | “E esta outra?” | detalhe | A seta para cima cresce ao lado da primeira. **Pausa de 2 s.** | Helena `escuta` | seta para o lado | ler o símbolo |
 | 6 | “repare onde está a abelha e onde está a flor.” | superior | Contorno pulsa na casinha da abelha e depois na da flor. | Helena aponta uma e depois a outra | setas | observar |
-| 7 | “Com o dedo, faça no ar o caminho” | superior | Nenhum trajeto é desenhado. **Pausa de 3 s.** | Helena `escuta` | tudo | planejar |
+| 7 | “Com o dedo, faça no ar o caminho que você acha que ela pode voar.” | superior | Nenhum trajeto é desenhado. **Pausa de 3 s.** | Helena `escuta` | tudo | planejar |
 | 8 | “E se você começar pela outra seta,” | médio da professora | Helena volta ao primeiro plano, com o tabuleiro ao fundo. | Helena `pensar` | tabuleiro | comparar caminhos |
 | 9 | “Lembre desse caminho,” | médio da professora | O tabuleiro fica como começou. | Helena `apresentar` para a câmera | tabuleiro | passar a vez |
 
