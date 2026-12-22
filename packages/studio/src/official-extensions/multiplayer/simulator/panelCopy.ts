@@ -143,6 +143,8 @@ const ptBR = {
   'online.problem.code': 'Esse código não é de uma sala. Confira e tente de novo.',
   'online.problem.ended': 'A sala foi encerrada.',
   'online.problem.ended-by-you': 'Você encerrou a sala. Já pode abrir outra.',
+  'online.problem.SESSION_CHANGED':
+    'Você entrou com outra conta nesta janela. Recarregue a página e tente de novo.',
   'online.problem.access-ended': 'Você não pode mais jogar nesta sala.',
   'online.problem.replaced': 'Você entrou nesta sala por outra janela, e esta saiu.',
   'online.problem.transport': 'A conexão com a sala caiu e não voltou. Entre de novo com o código.',
@@ -336,6 +338,8 @@ const en: Record<SimulatorCopyKey, string> = {
   'online.problem.code': 'That is not a room code. Check it and try again.',
   'online.problem.ended': 'The room was closed.',
   'online.problem.ended-by-you': 'You closed the room. You can open another one now.',
+  'online.problem.SESSION_CHANGED':
+    'You signed in with another account in this window. Reload the page and try again.',
   'online.problem.access-ended': 'You can no longer play in this room.',
   'online.problem.replaced': 'You joined this room from another window, and this one left.',
   'online.problem.transport':
