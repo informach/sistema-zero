@@ -1,13 +1,14 @@
 /**
  * "Ver minha história" (canvas "Pensa Faísca", 15/12/2026): as páginas da ideia em ordem, uma por
  * vez (Começo, Primeiro, Depois e No final), com a figura grande e a frase. A frase é texto da
- * plataforma (voz do Zappy pelo `renderPlatformListen`); o que a criança escreveu aparece à parte
- * e vai com `textoLivre` (a voz do aparelho).
+ * plataforma. O que a criança escreveu aparece à parte e o host pode narrar o quadro salvo.
  */
 import { type ReactNode, type RefObject, useId, useState } from 'react'
 import { ItemArt } from './FaiscaArt'
 import { FxClose, FxDialog, FxIcon, FxSay } from './FaiscaUi'
 import { type FaiscaBoardView, faiscaItemHasArt, faiscaItemName, faiscaStory } from './model'
+
+export type FaiscaBoardListen = (nodeIds: string[], textos: string[], rotulo: string) => ReactNode
 
 export function StoryView({
   open,
@@ -15,6 +16,7 @@ export function StoryView({
   zappy,
   returnFocusTo,
   listen,
+  listenBoard,
   onClose,
 }: {
   open: boolean
@@ -23,6 +25,7 @@ export function StoryView({
   zappy?: { happy?: string | undefined; party?: string | undefined }
   returnFocusTo?: RefObject<HTMLElement | null>
   listen(textos: string[], rotulo: string, textoLivre?: boolean): ReactNode
+  listenBoard?: FaiscaBoardListen | undefined
   onClose(): void
 }) {
   const titleId = useId()
@@ -37,6 +40,10 @@ export function StoryView({
   const arts = page.slots.flatMap((slot) => {
     const item = view.items[slot]
     return item && faiscaItemHasArt(item) ? [{ slot, item }] : []
+  })
+  const captions = page.slots.flatMap((slot) => {
+    const item = view.items[slot]
+    return item?.caption.trim() ? [item] : []
   })
   const zappySrc = last ? (zappy?.party ?? zappy?.happy) : zappy?.happy
   function close() {
@@ -87,7 +94,13 @@ export function StoryView({
         {page.freeText ? (
           <div className="pz-fx-story__free">
             <p>{page.freeText}</p>
-            <FxSay size={44}>{listen([page.freeText], 'Ouvir o que você contou', true)}</FxSay>
+            <FxSay size={44}>
+              {listenBoard?.(
+                captions.map((item) => item.nodeId),
+                captions.map((item) => item.caption),
+                'Ouvir o que você contou',
+              ) ?? listen([page.freeText], 'Ouvir o que você contou', true)}
+            </FxSay>
           </div>
         ) : null}
       </section>

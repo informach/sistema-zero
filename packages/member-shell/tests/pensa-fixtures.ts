@@ -268,6 +268,7 @@ export function pensaNarrationMembers(context = pensaContext()): PrivateNarratio
       status: 200,
       body: { projectId: context.view.project.id },
     }),
+    pensaBoardRequest: async () => ({ status: 404, body: null }),
     privateNarration: async () => ({
       status: 200,
       body: { status: 'generate', key: 'private/test.mp3' },

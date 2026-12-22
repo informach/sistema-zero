@@ -4,7 +4,7 @@ import {
   PensaBoardNodeSchema,
 } from '@sistemazero/core/pensa'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 export function NodeEditor({
   node,
@@ -21,12 +21,14 @@ export function NodeEditor({
   readOnly = false,
   focusOnMount = false,
   faisca = false,
+  listen,
 }: {
   /**
    * Faísca (proposta visual de 11/12/2026, prancha F5): o painel não pede texto à criança. A caixa
    * de texto fica recolhida em "Escrever (para um adulto)", para registrar o que ela contou.
    */
   faisca?: boolean
+  listen?: ReactNode
   onDraftChange(dirty: boolean): void
   node: PensaBoardNode
   document: PensaBoardDocument
@@ -126,6 +128,7 @@ export function NodeEditor({
   return (
     <div className="pz-stack">
       <h2 className="pz-title">{node.kind === 'group' ? 'Seu grupo' : 'Sua ideia'}</h2>
+      {!hasDraft ? listen : null}
       {faisca ? (
         <details className="pz-board__adult">
           <summary ref={adultSummary} className="pz-muted">

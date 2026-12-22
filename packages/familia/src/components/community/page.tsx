@@ -1,4 +1,5 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import type { ZappyGreeting } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { ArrowLeft, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -22,6 +23,7 @@ export function PageBand({
   children,
   compact = false,
   ouvir,
+  saudacao,
   tone,
   icon: Icon,
 }: {
@@ -36,6 +38,7 @@ export function PageBand({
   compact?: boolean
   /** O que o "Ouvir esta página" lê (o título e a frase de apoio, em geral). Sem ele, sem botão. */
   ouvir?: readonly string[]
+  saudacao?: ZappyGreeting | null | undefined
   /** O tom da parte: a faixa tingida (Aprender, Criar, Comunidade, Recados, Minha família). */
   tone?: PartTone
   /** O ícone do ladrilho, junto com o `tone`. */
@@ -52,7 +55,12 @@ export function PageBand({
     actions || ouvir?.length ? (
       <div className="flex flex-wrap items-center gap-3">
         {ouvir?.length ? (
-          <ZappyOuvirButton textos={ouvir} rotulo="Ouvir esta página" className="sz-ouvir-pagina" />
+          <ZappyOuvirButton
+            textos={ouvir}
+            saudacao={saudacao}
+            rotulo="Ouvir esta página"
+            className="sz-ouvir-pagina"
+          />
         ) : null}
         {actions}
       </div>
@@ -104,6 +112,7 @@ export function PageBand({
               {ouvir?.length ? (
                 <ZappyOuvirButton
                   textos={ouvir}
+                  saudacao={saudacao}
                   rotulo="Ouvir esta página"
                   className="sz-ouvir-pagina"
                 />

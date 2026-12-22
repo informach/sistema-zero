@@ -12,22 +12,37 @@ afterEach(() => {
   for (const restore of restorers.splice(0)) restore()
 })
 
-function setup() {
+function setup(origin: 'pensa_message' | 'pensa_board' = 'pensa_message') {
   const user = { ...PENSA_USER, role: 'staff' }
-  const ref = {
-    origin: 'pensa_message',
-    projectId: randomUUID(),
-    messageId: randomUUID(),
-    messageRevision: 1,
-  }
+  const ref =
+    origin === 'pensa_board'
+      ? {
+          origin,
+          boardId: randomUUID(),
+          nodeId: randomUUID(),
+          revision: 1,
+        }
+      : {
+          origin: 'pensa_message',
+          projectId: randomUUID(),
+          messageId: randomUUID(),
+          messageRevision: 1,
+        }
   let source = 'Confira o gato. Contato: crianca@example.com'
-  const ledger = mock(async (_actor: unknown, input: { type: string }) => ({
-    status: 200,
-    body: {
-      status: input.type === 'claim' ? ('generate' as const) : ('ready' as const),
-      key: 'private/this-lease.mp3',
-    },
-  }))
+  const cached = new Set<string>()
+  const ledger = mock(async (_actor: unknown, input: { type: string; id: string }) => {
+    if (input.type === 'commit') cached.add(input.id)
+    return {
+      status: 200,
+      body: {
+        status:
+          input.type === 'claim' && !cached.has(input.id)
+            ? ('generate' as const)
+            : ('ready' as const),
+        key: 'private/this-lease.mp3',
+      },
+    }
+  })
   const members = { ...pensaNarrationMembers(), privateNarration: ledger }
   const fetchMock = spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Uint8Array(200)))
   const config = spyOn(env, 'getEnv').mockReturnValue({
@@ -48,11 +63,11 @@ function setup() {
     session: { getSession: async () => user },
     resolveSource: async () => source || null,
   }).privateNarration
-  const request = (viewer = user.id) =>
+  const request = (viewer = user.id, revision = 1) =>
     new Request('https://kids.test/api/voice/narrate', {
       method: 'POST',
       headers: { 'x-sz-viewer': viewer },
-      body: JSON.stringify(ref),
+      body: JSON.stringify(ref.origin === 'pensa_board' ? { ...ref, revision } : ref),
     })
   return {
     route,
@@ -125,4 +140,24 @@ test('a fala do Pensa passa pela régua do Pensa: placar não vira telefone', as
   expect((await f.route.POST(f.request())).status).toBe(200)
   const payload = JSON.parse(String(f.fetchMock.mock.calls[0]?.[1]?.body))
   expect(payload.text).toContain('9999 9999')
+})
+
+test('o quadro gera uma vez, mesmo após outra edição, e gera de novo se o texto narrado mudar', async () => {
+  const f = setup('pensa_board')
+  f.setSource('O sapo encontra um peixe.')
+  expect((await f.route.POST(f.request())).status).toBe(200)
+  expect((await f.route.POST(f.request(undefined, 2))).status).toBe(200)
+  expect(f.fetchMock).toHaveBeenCalledTimes(1)
+  f.setSource('O sapo encontra uma tartaruga.')
+  f.fetchMock.mockResolvedValueOnce(new Response(new Uint8Array(200)))
+  expect((await f.route.POST(f.request(undefined, 3))).status).toBe(200)
+  expect(f.fetchMock).toHaveBeenCalledTimes(2)
+  expect(f.sign).toHaveBeenCalledTimes(3)
+})
+
+test('um cartão com contato fica na voz do aparelho e não reserva créditos', async () => {
+  const f = setup('pensa_board')
+  expect((await f.route.POST(f.request())).status).toBe(422)
+  expect(f.ledger).not.toHaveBeenCalled()
+  expect(f.fetchMock).not.toHaveBeenCalled()
 })

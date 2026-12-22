@@ -489,6 +489,33 @@ function BoardWorkspace({
   }
   const listenPlatform = (textos: string[], rotulo: string, textoLivre = false) =>
     adapter.renderPlatformListen?.({ textos, rotulo, textoLivre }) ?? null
+  const listenBoard =
+    !lesson && adapter.renderBoardListen && boardId && !adapter.readOnly
+      ? (nodeIds: string[], textos: string[], rotulo: string) =>
+          adapter.renderBoardListen?.({
+            key: JSON.stringify([boardId, nodeIds, textos]),
+            textos,
+            rotulo,
+            async prepare() {
+              const saved = await state.flushBoard()
+              if (
+                saved?.id !== boardId ||
+                nodeIds.some(
+                  (id, index) =>
+                    saved.document.nodes.find((node) => node.id === id)?.text.trim() !==
+                    textos[index]?.trim(),
+                )
+              )
+                return null
+              return nodeIds.map((nodeId) => ({
+                origin: 'pensa_board' as const,
+                boardId,
+                revision: saved.revision,
+                nodeId,
+              }))
+            },
+          })
+      : undefined
   const alerts = (
     <>
       {adapter.readOnly ? (
@@ -946,6 +973,7 @@ function BoardWorkspace({
               state.travel('redo')
             }}
             adapter={adapter}
+            listenBoard={listenBoard}
             onDraftChange={setEditing}
             {...(lesson
               ? {}
@@ -1120,6 +1148,11 @@ function BoardWorkspace({
                     key={`${state.board?.id}:${selected.id}`}
                     onDraftChange={setEditing}
                     node={selected}
+                    listen={
+                      selected.text.trim() && listenBoard
+                        ? listenBoard([selected.id], [selected.text], 'Ouvir a ideia')
+                        : null
+                    }
                     readOnly={adapter.readOnly}
                     focusOnMount={selected.id === focusNewId}
                     document={doc}

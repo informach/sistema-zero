@@ -26,10 +26,21 @@ mesmo armazenamento de mídia. Use referência protegida para a chave. Para vali
 confira a assinatura do áudio, a reprodução, a interrupção e uma segunda leitura
 sem nova geração. Uma sessão de suporte não pode gerar fala.
 
-A leitura de texto livre por iniciativa do usuário é uma função de acessibilidade
-separada. Os recados e os nomes escritos pelos usuários ficam fora da rota pública.
-O Início do Família usa uma saudação sem nomes para a narração. As narrações
-privadas do tutor continuam sujeitas à autorização e ao armazenamento privado.
+O Início do Kids e do Família usa um catálogo editorial de saudações com 24 primeiros
+nomes. O aplicativo escolhe a entrada a partir do primeiro nome, e a rota pública
+resolve a frase pela entrada fechada do catálogo. Cada combinação de nome e saudação
+é gerada somente quando pedida e reaproveitada no R2. Um nome fora da lista é lido
+pelo aparelho. O catálogo fica em `packages/member-shell/src/lib/zappy-greeting.ts`.
+
+O texto do quadro e das histórias do Pensa usa `POST /api/voice/narrate`. O botão
+salva o quadro antes de pedir a fala pela referência do cartão e sua revisão. O
+servidor relê o quadro no perfil autenticado, reserva os caracteres e guarda o MP3
+no R2 privado. Repetir a fala reaproveita o áudio mesmo após uma edição em outro
+cartão. Uma edição de texto só gera outro áudio quando ele for ouvido. Os limites
+da narração privada por conta também valem para o quadro. Os logs registram
+síntese, reaproveitamento, caracteres e tempo do servidor sem registrar o texto.
+Dados pessoais identificados e indisponibilidade mantêm a leitura pelo aparelho.
+Recados e ditado livre continuam na voz do aparelho.
 
 ## Histórico de implementação até 16/12/2026
 

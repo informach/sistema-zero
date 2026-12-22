@@ -67,7 +67,7 @@ export function isCourseDone(course: {
 }
 
 /** "Bom dia", "Boa tarde" ou "Boa noite" pela hora de São Paulo. */
-export function greetingFor(date: Date): string {
+export function greetingFor(date: Date): 'Bom dia' | 'Boa tarde' | 'Boa noite' {
   const hour = Number(
     new Intl.DateTimeFormat('pt-BR', {
       hour: 'numeric',

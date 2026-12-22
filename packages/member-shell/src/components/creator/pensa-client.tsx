@@ -3,7 +3,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
-import { PrivateZappyVoice } from '@sistemazero/member-shell/components/private-zappy-voice'
+import {
+  PensaBoardZappyVoice,
+  PrivateZappyVoice,
+} from '@sistemazero/member-shell/components/private-zappy-voice'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import {
@@ -187,6 +190,18 @@ export function PensaClient({
       renderListen:
         narrationEnabled && viewerId
           ? (reference) => <PrivateZappyVoice viewerId={viewerId} reference={reference} />
+          : undefined,
+      renderBoardListen:
+        narrationEnabled && viewerId && !supportReadOnly
+          ? ({ key, textos, rotulo, prepare }) => (
+              <PensaBoardZappyVoice
+                key={key}
+                viewerId={viewerId}
+                textos={textos}
+                rotulo={rotulo}
+                prepare={prepare}
+              />
+            )
           : undefined,
       // O "Ouvir" dos textos da tela da Faísca (perguntas do Zappy, nomes das figuras, a história):
       // a voz do Zappy (ElevenLabs) no texto da plataforma; o que a criança escreveu chega com

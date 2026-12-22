@@ -306,6 +306,13 @@ export function usePensaBoard(
     setUndo([])
     setRedo([])
   }
+  async function flushBoard() {
+    await finishing.current
+    const latest = current.current
+    if (!latest || conflict) return null
+    if (JSON.stringify(latest.document) === confirmedRef.current) return latest
+    return (await save()) ?? null
+  }
   return {
     items,
     board,
@@ -322,13 +329,9 @@ export function usePensaBoard(
     open,
     back,
     save,
+    flushBoard,
     async flush() {
-      await finishing.current
-      const latest = current.current
-      if (!latest || conflict) return null
-      if (JSON.stringify(latest.document) === confirmedRef.current) return latest.document
-      const saved = await save()
-      return saved?.document ?? null
+      return (await flushBoard())?.document ?? null
     },
     travel,
     history,
