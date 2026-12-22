@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '71c71bef74321051ebc42cd06022fb497b1bcb49'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'f7161bf05ee76fc1a9045dadd8d3e3d1d2979266'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
             /docs/aulas-interativas/**/*.manifesto.json
             /docs/aulas-interativas/**/*.biblioteca.json
       - uses: ./.github/actions/setup-railway
-      - name: lote
+      - name: continuar
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -807,13 +807,14 @@ jobs:
            return report
           }
           const source=original.replace('return perform(p, call)','return assess(p,call)')+'\n'+assess.toString()
-          for(const [slug,paths] of Object.entries(groups)){
+          for(const [slug,paths] of Object.entries(groups).slice(Object.keys(groups).indexOf('pensar-tambem-se-treina')+1)){
            if(['apoiar-a-preparacao-matematica','educacao-financeira-realizador-responsaveis'].includes(slug))continue
            if(slug==='pensar-tambem-se-treina'&&paths[0].endsWith('-1.manifesto.json'))paths.shift()
 
            const stats={}
-           for(let i=0;i<paths.length;i+=4){
-           const docs=paths.slice(i,i+4).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
+           for(let i=0;i<paths.length;i+=2){
+           const docs=paths.slice(i,i+2).map(x=>['anterior/',''].map(base=>withMaterials(read(base+x),slug.startsWith('matematica-')&&x.includes('/aulas/01-'))))
+           console.log('CATALOGO inicio',slug,i)
            const res=request(source,async(p,payload)=>run({...p,payload}),{slug,docs,mode:"publish",pdf:{sha:"f8ff93ef35ad073504a311fe67790b2279b5358fadabeca270cbc27cd0816ff2"}})
            if(res.some(row=>row.error)){console.log('CATALOGO falha '+JSON.stringify({slug,i,res}));throw Error('Publicação suspensa')}
           for(const row of res){const k=JSON.stringify(row);stats[k]=(stats[k]??0)+1}
