@@ -15,7 +15,10 @@ LEITURAS = AULAS / 'realizador/computacao/producao-flat2d/leituras.json'
 # A camada da família da formação de responsáveis (orientação por idade, situação para discutir, pista, proposta
 # sem tela e os dois vídeos próprios de cada aula). Fonte: pais/computacao/producao-flat2d/gerador/.
 FAMILIA = AULAS / 'pais/computacao/producao-flat2d/familia.json'
-# Clipes da Computação do Realizador que a formação de responsáveis reaproveita, sem mudança, na primeira parte.
+# A camada da sala de aula da formação de educadores (orientação por faixa da turma, situação para discutir, pista,
+# proposta sem tela e os dois vídeos próprios de cada aula). Fonte: educadores/computacao/producao-flat2d/gerador/.
+EDUCADORES = AULAS / 'educadores/computacao/producao-flat2d/educadores.json'
+# Clipes da Computação do Realizador que as duas formações reaproveitam, sem mudança, na primeira parte.
 REALIZADOR_CENAS = AULAS / 'realizador/computacao/producao-flat2d/cenas.json'
 
 
@@ -68,15 +71,12 @@ def build(folder, role, title, audience, teacher):
     modules = ['Regras e registros', 'Redes, dados e automação', 'Projetos e convivência',
                'Prática docente' if teacher else 'Acompanhamento em família']
     labs = rows('oficinas')
-    if teacher:
-        hints, cases, intros = [r[0] for r in rows('pistas')], rows(folder), [r[0] for r in rows('mediacao')]
-    else:
-        family = read(FAMILIA)
-        lessons = [family[str(i)] for i in range(1, 22)]
-        hints, cases = [x['pista'] for x in lessons], [x['caso'] for x in lessons]
-        intros = [x['familia'] for x in lessons]
-        reused = {c['clipe']: c['titulo'] for c in read(REALIZADOR_CENAS)['clipes']}
-    assert len(hints) == 21 and len(cases) == 21 and len(labs) == 6 and len(intros) == (15 if teacher else 21)
+    layer = read(EDUCADORES if teacher else FAMILIA)
+    lessons = [layer[str(i)] for i in range(1, 22)]
+    hints, cases = [x['pista'] for x in lessons], [x['caso'] for x in lessons]
+    intros = [x['sala' if teacher else 'familia'] for x in lessons]
+    reused = {c['clipe']: c['titulo'] for c in read(REALIZADOR_CENAS)['clipes']}
+    assert len(hints) == 21 and len(cases) == 21 and len(labs) == 6 and len(intros) == 21
     summary = ['# ' + title, audience + ' · duas partes por aula, prática e simulado final.']
     for i, row in enumerate(cases, 1):
         assert len(row) == 14
@@ -96,7 +96,7 @@ def build(folder, role, title, audience, teacher):
             band = 'Oficina do Bairro'
         else:
             lab = labs[i-16]
-            assert len(lab) == 20
+            assert len(lab) == 19
             band, stage, code, topic, concept, scene, prompt = lab[:7]
             source = (AULAS / band.lower().replace('í','i').replace('á','a') / 'computacao/roteiros/BNCC.md').read_text()
             text = re.search('## '+code+r'[^\n]*\n\n([^\n]+)', source)[1]
@@ -105,42 +105,33 @@ def build(folder, role, title, audience, teacher):
                 refs.append(dict(code='EF01CO02',text=re.search(r'## EF01CO02[^\n]*\n\n([^\n]+)', source)[1]))
                 stage += ' e 1º ano'
             band += ' · ' + stage
-            guidance = lab[18] if teacher else intros[i-1]
-            if i == 16 and teacher:
-                guidance += ' No primeiro ano, proponha uma sequência do cotidiano. Uma pessoa dita como guardar os materiais e outra segue os passos na ordem indicada.'
+            guidance = intros[i-1]
             first = experience(topic, prompt, scene.replace(' / ','\n'),
-                               [[lab[j], lab[j+2], lab[j+4]] for j in (7,8)], lab[13:18], i, lab[19])
+                               [[lab[j], lab[j+2], lab[j+4]] for j in (7,8)], lab[13:18], i, lab[18])
             goal = text
         references[lesson] = refs
         codes = ', '.join(ref['code'] for ref in refs)
         second = experience(name, scenario, '', [[row[j],row[j+1],''] for j in (2,4,6)],
                             row[8:13], 100*teacher+i+50, hints[i-1])
-        # Na formação de responsáveis, o "Em família" tem um parágrafo por idade (aulas 1 a 15) e cada aula
-        # tem dois vídeos próprios, gravados a partir de familia.json; as aulas 1 a 15 reaproveitam ainda, na
-        # primeira parte, os dois vídeos da Computação do Realizador.
-        paragraphs = [guidance] if teacher else list(guidance)
+        # O "Em família" (responsáveis) e o "Na sala de aula" (educadores) têm um parágrafo por idade nas aulas 1
+        # a 15, e cada aula tem dois vídeos próprios, gravados a partir de familia.json ou de educadores.json; as
+        # aulas 1 a 15 reaproveitam ainda, na primeira parte, os dois vídeos da Computação do Realizador.
+        paragraphs = list(guidance)
         guidance = ' '.join(paragraphs)
-        if not teacher:
-            own = lessons[i-1]['clipes']
-            if i <= 15:
-                for p in (1, 2):
-                    clip = f'computacao-realizador-a{i:02}-p{p:02}'
-                    videos.append(dict(lessonSlug=lesson, sectionKey='parte-1', videoKey=f'realizador-{p}', partKey=clip,
-                                       title=reused[clip], topic=band, reusedFrom='computacao-realizador'))
-            for p, clip in enumerate(own, 1):
-                videos.append(dict(lessonSlug=lesson, sectionKey='parte-2' if i <= 15 or p == 2 else 'parte-1',
-                                   videoKey=('familia-5-a-10' if p == 1 else 'familia-11-a-17') if i <= 15 else f'video-{p}',
-                                   partKey=clip['clipe'], title=clip['titulo'], topic=band))
-                scripts.append(f"[{clip['clipe']}]\n{clip['fala']}")
+        own = lessons[i-1]['clipes']
+        if i <= 15:
+            for p in (1, 2):
+                clip = f'computacao-realizador-a{i:02}-p{p:02}'
+                videos.append(dict(lessonSlug=lesson, sectionKey='parte-1', videoKey=f'realizador-{p}', partKey=clip,
+                                   title=reused[clip], topic=band, reusedFrom='computacao-realizador'))
+        ages = ('turma-5-a-10', 'turma-11-a-17') if teacher else ('familia-5-a-10', 'familia-11-a-17')
+        for p, clip in enumerate(own, 1):
+            videos.append(dict(lessonSlug=lesson, sectionKey='parte-2' if i <= 15 or p == 2 else 'parte-1',
+                               videoKey=ages[p-1] if i <= 15 else f'video-{p}',
+                               partKey=clip['clipe'], title=clip['titulo'], topic=band))
+            scripts.append(f"[{clip['clipe']}]\n{clip['fala']}")
         blocks, sections = [], []
-        for j, (heading, speech, aim) in enumerate([
-                (topic, concept, goal),
-                (label + ' · ' + name, guidance + ' ' + action, action)], 1):
-            key = f'video-{j}'
-            part = f'{slug}-a{i:02}-p{j:02}'
-            if teacher:
-                videos.append(dict(lessonSlug=lesson, videoKey=key, partKey=part, title=heading, topic=band))
-                scripts.append(f'[{part}]\n{speech}')
+        for j, (heading, aim) in enumerate([(topic, goal), (label + ' · ' + name, action)], 1):
             # Até a gravação, a parte pode ser concluída inteiramente pela prática.
             text_key = f'leitura-{j}'
             practice = 'faca-voce' if j == 1 else 'mediacao'
@@ -188,7 +179,9 @@ O [Complemento à BNCC de Computação](https://basenacionalcomum.mec.gov.br/ima
     videos_md = ("""Cada aula tem duas partes. Nas aulas 1 a 15, a primeira parte reaproveita, sem mudança, os dois vídeos e o Faça você da [Computação do Realizador](../../realizador/computacao/producao-flat2d/README.md): a pessoa entende a ideia na própria vida. A segunda parte é desta formação: um vídeo com a Debinha, para quem acompanha crianças de 5 a 10 anos, e um com o Dedé, para quem convive com adolescentes de 11 a 17, a orientação por idade, uma situação para discutir e uma proposta sem tela. Nas aulas 16 a 21, os dois vídeos são desta formação, um para a ideia da faixa e outro para o apoio. A produção em flat 2D (storyboards, `cenas.json`, review e conferência) está em [producao-flat2d](producao-flat2d/README.md); as vozes, em [vozes](vozes/).
 
 A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""" if not teacher else
-                 """A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes. As duas partes de cada aula usam texto e prática verificável, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""")
+                 """Cada aula tem duas partes. Nas aulas 1 a 15, a primeira parte reaproveita, sem mudança, os dois vídeos e o Faça você da [Computação do Realizador](../../realizador/computacao/producao-flat2d/README.md), com a Helena: quem ensina entende a ideia na própria vida antes de levá-la para a turma. A segunda parte é desta formação, com o Júlio, professor de computação: um vídeo com uma turma de 5 a 10 anos e um com uma turma de 11 a 17, o texto Na sala de aula (o gesto, o erro comum da turma, a pergunta, a evidência e a habilidade da BNCC Computação da turma), uma situação para discutir e uma proposta sem tela. Nas aulas 16 a 21, os dois vídeos são desta formação, um para a ideia da faixa da turma e outro para a mediação. A produção em flat 2D (storyboards, `cenas.json`, review e conferência) está em [producao-flat2d](producao-flat2d/README.md); as vozes, em [vozes](vozes/).
+
+A [orientação pedagógica](../../computacao/formacoes.md) explica o uso da BNCC. As gravações ainda estão pendentes, e as duas partes de cada aula se concluem pela prática, sem exigir vídeos provisórios. A prévia oferece voz opcional do navegador. A versão local mantém progresso neste navegador e não emite certificado.""")
     (out/'README.md').write_text(f"""# {title}
 
 Formação para {audience.lower()}. [Abrir curso local](index.html) · [Leitura](leitura.md) · [Plano de aulas](nativo/modulos.md) · [Roteiros de voz](roteiros/falas.txt) · [Referências por aula](nativo/referencias-bncc.json) · [Fontes](fontes.md).

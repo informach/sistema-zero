@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Uma conta certa pode alimentar uma decisão errada. Peça um exemplo em que as duas condições dão respostas diferentes. Registre o saldo antes de decidir e depois de cada aceite."
+        "markdown": "Com turmas de 5 a 10 anos, ensaie a regra com objetos, como tampinhas ou bonecos, e peça que a turma escolha os números do teste. O erro comum é testar só com números confortáveis, longe do limite. Pergunte com quantos a resposta da regra muda. A evidência é a criança que escolhe sozinha testar o limite e o número logo depois dele. No quinto ano, isso trabalha a EF05CO04: algoritmos com sequências, repetições e decisões do tipo se.\n\nCom turmas de 11 a 17 anos, quando a dupla reaproveita um programa, pergunte o que mudou desde a versão anterior e que valor fica na beirada da regra. O erro comum é confiar num teste antigo, feito com outros números. Peça uma tabela com antes, ação e depois para cada teste e registre se a dupla propõe o caso de fronteira sem a sua ajuda. No sétimo ano, isso trabalha a EF07CO02: analisar programas para encontrar e remover erros."
       }
     },
     {
@@ -123,30 +123,30 @@
         "kind": "interactive",
         "title": "Testar os limites",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Qual valor o segundo pedido realmente consulta?"],
+        "hints": ["Quando a segunda compra olhou o estoque, a primeira já tinha sido descontada?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um grupo aceita pedidos quando saldo ≥ 0. Outros só testaram com saldo 5.\",\"scene\":\"\",\"items\":[[\"Dizer que a operação de subtração está errada.\",\"O grupo refaz a conta e mantém a condição defeituosa.\",\"\"],[\"Pedir uma previsão para 1 e para 0 antes de executar.\",\"Em zero as duas condições divergem. A turma encontra um contraexemplo.\",\"\"],[\"Iniciar com 10 e testar um pedido.\",\"Ambas as condições aceitam e o erro fica invisível.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Num grupo de sexto ano, a lojinha da festa junina vende uma ficha de pescaria enquanto o estoque for maior ou igual a zero. O grupo testou com estoque cinco e diz que está pronto.\",\"scene\":\"\",\"items\":[[\"Dizer ao grupo que a subtração está errada.\",\"O grupo refaz a conta, que estava certa, e mantém a condição com defeito.\",\"\"],[\"Pedir uma previsão para estoque um e estoque zero antes de executar.\",\"Com zero, a regra ainda vende, e o grupo encontra sozinho o caso que quebra.\",\"\"],[\"Testar com estoque dez e um pedido.\",\"A regra vende, e o erro continua invisível.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "O grupo corrige para saldo positivo e ainda aceita duas vezes. O que investigar?",
+          "prompt": "O grupo corrigiu a condição, mas dois colegas compraram a última ficha ao mesmo tempo e os dois levaram. O que investigar?",
           "choices": [
             {
               "id": "a",
-              "label": "A ordem alfabética dos nomes."
+              "label": "A ordem alfabética de quem comprou."
             },
             {
               "id": "b",
-              "label": "O número de vezes que o saldo inicial foi exibido na tela."
+              "label": "Quantas vezes o estoque inicial aparece na tela."
             },
             {
               "id": "c",
-              "label": "O instante da atualização do saldo."
+              "label": "Em que momento o estoque é atualizado."
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "A condição correta precisa consultar o estado atualizado."
+          "explanation": "Cada venda precisa consultar o estoque já atualizado; se as duas consultas acontecem antes da atualização, as duas encontram uma ficha."
         }
       }
     },
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nFaça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, ensaiem com tampinhas a regra de uma brincadeira, começando com o número do limite e com um a mais. O que a regra faz? Com os maiores, montem uma tabela com antes, ação e depois e peçam que outra dupla execute dois pedidos seguidos usando o último saldo.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Testar os limites",
-      "objective": "Faça uma tabela com antes, ação e depois. Peça que alguém execute um novo pedido usando o último saldo.",
+      "objective": "Com os menores, ensaiem com tampinhas a regra de uma brincadeira, começando com o número do limite e com um a mais. O que a regra faz? Com os maiores, montem uma tabela com antes, ação e depois e peçam que outra dupla execute dois pedidos seguidos usando o último saldo.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

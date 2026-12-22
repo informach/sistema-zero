@@ -48,7 +48,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Antes de desenhar, definam usuário e destino. Comparem modelos pela orientação que oferecem. Uma segunda rota pode exigir outros atributos."
+        "markdown": "Com turmas de sete e oito anos, convide alguém a usar o mapa ou a explicação da criança sem ajuda. Quando a pessoa parar, pergunte à autora ou ao autor onde ela parou e deixe que a criança escolha o que acrescentar. Comente a estratégia que você viu, como testar com um colega, e não só o resultado. Antes de desenhar, definam quem vai usar o mapa e para onde vai; uma segunda rota pode pedir outros detalhes."
       }
     },
     {
@@ -57,30 +57,30 @@
         "kind": "interactive",
         "title": "Planejar a partir da habilidade",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Qual parte do desenho altera a possibilidade de atravessar?"],
+        "hints": ["Qual parte do mapa muda a possibilidade de chegar?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O plano diz apenas “desenhar um mapa bonito”. A turma deve comparar representações. Que ajuste fazer?\",\"scene\":\"\",\"items\":[[\"Atribuir pontos pelo número de cores.\",\"A avaliação mede decoração e perde a finalidade do mapa.\",\"\"],[\"Pedir a reprodução exata do mapa do livro.\",\"Só há uma representação disponível para análise.\",\"\"],[\"Propor dois mapas para a mesma rota e justificar os símbolos úteis.\",\"A travessia permite discutir quais atributos cada modelo preserva.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de terceiro ano, o plano de aula diz apenas: desenhar um mapa bonito do caminho até a quadra. A habilidade escolhida é criar e comparar modelos.\",\"scene\":\"\",\"items\":[[\"Dar pontos pelo número de cores do mapa.\",\"A avaliação mede a decoração e perde a finalidade do mapa.\",\"\"],[\"Pedir a cópia exata do mapa do livro.\",\"Só existe uma representação para comparar.\",\"\"],[\"Propor dois mapas para a mesma rota e pedir que a turma justifique os símbolos úteis.\",\"A comparação mostra que detalhes cada mapa conserva e para quê.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Que mudança avalia se um atributo é essencial para o objetivo?",
+          "prompt": "Que mudança na tarefa mostra se um detalhe do mapa é essencial para a rota?",
           "choices": [
             {
               "id": "a",
-              "label": "Remover a ponte e testar a rota."
+              "label": "Tirar o detalhe e ver se alguém ainda chega."
             },
             {
               "id": "b",
-              "label": "Comparar os tamanhos dos desenhos."
+              "label": "Comparar o tamanho dos desenhos."
             },
             {
               "id": "c",
-              "label": "Trocar a paleta de cores mantendo a rota e todos os símbolos."
+              "label": "Trocar as cores e manter todos os símbolos."
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "Um modelo pode dispensar detalhes e ainda precisa preservar relações importantes para a tarefa."
+          "explanation": "Um modelo pode dispensar detalhes, mas precisa conservar as relações de que a tarefa depende."
         }
       }
     },
@@ -88,7 +88,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nPlaneje uma rota acessível e outra com uma barreira. Peça que a dupla explique qual detalhe afeta cada público.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nPlanejem uma rota acessível e outra com uma barreira, e peçam que a dupla explique qual detalhe do mapa afeta cada pessoa que vai usá-lo.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -110,7 +110,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Planejar a partir da habilidade",
-      "objective": "Planeje uma rota acessível e outra com uma barreira. Peça que a dupla explique qual detalhe afeta cada público.",
+      "objective": "Planejem uma rota acessível e outra com uma barreira, e peçam que a dupla explique qual detalhe do mapa afeta cada pessoa que vai usá-lo.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Verifique direito de uso e alcance da mensagem em etapas distintas. Mesmo um cartaz com a atribuição correta pode deixar alguém de fora se o horário só estiver disponível em áudio."
+        "markdown": "Com turmas de 5 a 10 anos, quando a turma quiser usar uma imagem achada numa busca, explique que a busca encontra e quem fez decide. O erro comum é achar que escrever de onde veio a imagem dá permissão. Ofereça dois caminhos: um banco de imagens de licença livre, com o crédito completo, ou um desenho da própria turma, assinado. A evidência é a criança que pergunta quem fez antes de usar. No quinto ano, isso trabalha a EF05CO09: limites dos direitos autorais nas mídias digitais.\n\nCom turmas de 11 a 17 anos, quando um aviso da turma sair errado, peça uma correção que diga o que mudou, de quanto para quanto, e que vá em texto pelos mesmos caminhos do erro. O erro comum é apagar a publicação e achar que o problema sumiu. Lembre que um aviso só em imagem ou só em áudio não chega a todos. A evidência é a correção publicada pela própria equipe. No Ensino Médio, isso trabalha a EM13CO20: publicar avaliando as consequências da disseminação."
       }
     },
     {
@@ -123,18 +123,18 @@
         "kind": "interactive",
         "title": "Direitos e circulação",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Outra pessoa conseguiria localizar a obra e consultar os termos de uso?"],
+        "hints": ["O que alguém precisaria para encontrar a obra e conferir as condições de uso?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um cartaz usa imagem de busca sem licença conhecida e avisa a mudança de sala só em áudio.\",\"scene\":\"\",\"items\":[[\"Trocar a imagem e manter o áudio isolado.\",\"Parte do público continua sem acesso ao horário.\",\"\"],[\"Adicionar o nome do buscador como crédito.\",\"A permissão continua desconhecida e a barreira sonora permanece.\",\"\"],[\"Rever permissão e criar versão textual datada no mesmo canal.\",\"A correção chega a quem recebeu o aviso e a origem da imagem fica verificável.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de oitavo ano, o grêmio faz um cartaz digital com uma ilustração encontrada numa busca, sem licença conhecida. A mudança de sala da reunião vai só num áudio no grupo.\",\"scene\":\"\",\"items\":[[\"Trocar a imagem e manter só o áudio.\",\"Parte da turma continua sem saber a sala nova.\",\"\"],[\"Pôr o nome do buscador como crédito.\",\"A permissão continua desconhecida, e o aviso segue só em áudio.\",\"\"],[\"Pedir que o grêmio procure a licença ou troque a imagem, e mande a mudança de sala também em texto, no mesmo grupo.\",\"A origem da imagem fica conferível, e o aviso chega também a quem não ouve o áudio.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Qual evidência sustenta o uso de um recurso CC BY 4.0?",
+          "prompt": "O grêmio achou uma ilustração com licença CC BY 4.0. O que precisa acompanhar a imagem no cartaz?",
           "choices": [
             {
               "id": "a",
-              "label": "Autoria, fonte, licença e indicação de alterações."
+              "label": "Autor, fonte, licença e indicação de alterações."
             },
             {
               "id": "b",
@@ -142,7 +142,7 @@
             },
             {
               "id": "c",
-              "label": "A primeira posição na busca de imagens."
+              "label": "A posição da imagem na página de busca."
             }
           ],
           "correctChoiceId": "a",
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDistribua fichas de autoria e licença. Cada grupo deve montar um crédito e uma alternativa textual ao aviso.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, montem um convite com um desenho da própria turma e uma ficha de autoria: quem desenhou e quando. Com os maiores, distribuam fichas de autoria e licença; cada grupo monta um crédito e reescreve em texto um aviso que só existia em imagem.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Direitos e circulação",
-      "objective": "Distribua fichas de autoria e licença. Cada grupo deve montar um crédito e uma alternativa textual ao aviso.",
+      "objective": "Com os menores, montem um convite com um desenho da própria turma e uma ficha de autoria: quem desenhou e quando. Com os maiores, distribuam fichas de autoria e licença; cada grupo monta um crédito e reescreve em texto um aviso que só existia em imagem.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

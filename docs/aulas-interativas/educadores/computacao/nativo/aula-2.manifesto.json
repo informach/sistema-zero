@@ -138,7 +138,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Peça um procedimento que outra equipe consiga executar. Separe a entrada, a decisão e o comprovante. Se a ordem falhar, voltem ao primeiro passo que depende de algo ainda desconhecido."
+        "markdown": "Com turmas de 5 a 10 anos, quando um combinado for uma intenção, como ser justo ou organizar melhor, peça que a turma o transforme numa regra que um colega consiga seguir sem perguntar nada. O erro comum é aceitar uma palavra que cada um entende de um jeito. Teste a regra com um colega que a executa ao pé da letra e pergunte onde ele precisou adivinhar. A evidência é a criança que aponta a parte que ainda depende de opinião. No segundo ano, isso trabalha a EF02CO02: a precisão da instrução muda o resultado.\n\nCom turmas de 11 a 17 anos, quando a turma descreve um procedimento, peça os casos de teste antes da versão final, com a última vaga e com dois pedidos ao mesmo tempo. O erro comum é testar só com folga e concluir que funciona. Pergunte em que momento o procedimento consulta o que ainda está disponível. Registre se a dupla explica por que a ordem das etapas muda o resultado. No sexto ano, isso trabalha a EF06CO03: descrever com precisão a solução de um problema e construir o programa."
       }
     },
     {
@@ -147,30 +147,30 @@
         "kind": "interactive",
         "title": "Da regra ao algoritmo",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Que alteração permite observar a prioridade com os mesmos pedidos?"],
+        "hints": ["Quem fica sem a quadra no dia da chuva, e o que a regra diz para essa turma?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"As equipes confirmam a reserva antes de olhar o saldo. Qual teste torna o erro visível?\",\"scene\":\"\",\"items\":[[\"Exibir a sequência correta para cópia.\",\"O registro final não revela por que a ordem importa.\",\"\"],[\"Entregar dois pedidos para a última vaga e rastrear cada passo.\",\"A segunda confirmação indevida aponta onde faltou conferir o saldo.\",\"\"],[\"Ensaiar só com todas as vagas disponíveis.\",\"Sobra lugar e a regra defeituosa parece funcionar.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de quarto ano, o combinado para a quadra no recreio é cada turma usar um pouco. Duas turmas discutem quase todo dia sobre de quem é a vez.\",\"scene\":\"\",\"items\":[[\"Pedir às turmas que sejam mais compreensivas.\",\"O combinado continua aberto a interpretações, e a discussão volta.\",\"\"],[\"Pedir que a turma transforme o combinado numa regra que alguém de fora consiga conferir.\",\"A turma escreve um rodízio por dia da semana, que qualquer pessoa confere no quadro.\",\"\"],[\"Decidir você o rodízio e avisar as duas turmas.\",\"A discussão para, mas a turma não pratica transformar uma intenção em regra.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Como avaliar a regra de prioridade quando muda a ordem dos pedidos?",
+          "prompt": "O rodízio está escrito, mas num dia de chuva a quadra fecha. O que a regra ainda precisa dizer?",
           "choices": [
             {
               "id": "a",
-              "label": "Exibir só a lista das confirmações."
+              "label": "Que ninguém usa a quadra naquela semana."
             },
             {
               "id": "b",
-              "label": "Inverter a fila e justificar a nova espera."
+              "label": "O que acontece com a turma que perdeu a vez."
             },
             {
               "id": "c",
-              "label": "Repetir os pedidos com os mesmos nomes e registrar o tempo de resposta."
+              "label": "Que a turma mais velha escolhe primeiro."
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Variar a entrada separa a regra geral da memorização de nomes."
+          "explanation": "Uma regra completa diz também o que acontece com quem não fica com a vez; sem isso, a decisão volta a depender de opinião."
         }
       }
     },
@@ -178,7 +178,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nPeça que outra dupla execute as instruções literalmente. Marquem a primeira linha ambígua.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, transformem uma intenção da turma, como dividir bem os brinquedos, numa regra com fichas ou palitos com nomes, e peçam que um colega a aplique sem perguntar nada. Com os maiores, escrevam as etapas de um procedimento em cartões e troquem dois de lugar para ver o que muda no resultado.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -200,7 +200,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · Da regra ao algoritmo",
-      "objective": "Peça que outra dupla execute as instruções literalmente. Marquem a primeira linha ambígua.",
+      "objective": "Com os menores, transformem uma intenção da turma, como dividir bem os brinquedos, numa regra com fichas ou palitos com nomes, e peçam que um colega a aplique sem perguntar nada. Com os maiores, escrevam as etapas de um procedimento em cartões e troquem dois de lugar para ver o que muda no resultado.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

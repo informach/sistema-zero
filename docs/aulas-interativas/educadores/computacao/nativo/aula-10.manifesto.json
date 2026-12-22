@@ -118,7 +118,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Interromper uma execução em certo tempo só descreve a janela observada. Faça a turma formular uma conclusão limitada ao lote testado e depois procurar uma entrada que exija mais passos."
+        "markdown": "Com turmas de 5 a 10 anos, quando um teste acabar antes do fim, porque o tempo ou a folha acabaram, peça que a turma diga o que viu até ali. O erro comum é transformar o fim da tentativa numa certeza, como ele nunca vai parar. Pergunte até onde o teste chegou e o que ainda falta testar. A evidência é a criança que fala do tamanho do teste e propõe continuar. No terceiro ano, isso trabalha a EF03CO02: repetições que dependem de uma condição.\n\nCom turmas de 11 a 17 anos, quando a turma criar algo que produz instruções, como um gerador de tabelas ou de desafios, peça o gerador, e não só o resultado. O erro comum é entregar a lista pronta, que pode ter sido feita à mão. Peça que a dupla rode o gerador com outra entrada e confira a saída. A evidência são as instruções testadas com um valor inicial diferente. No Ensino Médio, isso trabalha a EM13CO04: algoritmos que são entrada ou saída de outros algoritmos."
       }
     },
     {
@@ -127,30 +127,32 @@
         "kind": "interactive",
         "title": "O alcance de um teste",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["O que você pode executar com uma entrada diferente?"],
+        "hints": [
+          "O que o teste observou de fato, e o que seria um palpite sobre o que não foi observado?"
+        ],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Após três passos, a execução é interrompida pelo simulador. Um grupo afirma ter provado um laço infinito.\",\"scene\":\"\",\"items\":[[\"Generalizar a partir da primeira pausa.\",\"Uma interrupção externa vira uma propriedade indevida do programa.\",\"\"],[\"Votar se a execução terminaria.\",\"A opinião coletiva não produz um novo registro.\",\"\"],[\"Ampliar o limite e registrar até onde cada teste chegou.\",\"A quarta ação pode terminar o lote. A primeira janela foi curta.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Numa turma de oitavo ano, o simulador interrompe todo programa que passa de cinco segundos. O programa de uma dupla, que ordena quinhentos nomes, é interrompido, e a dupla escreve no relatório que o programa trava.\",\"scene\":\"\",\"items\":[[\"Aceitar a conclusão, porque o simulador interrompeu.\",\"Uma interrupção de fora vira, sem prova, uma propriedade do programa.\",\"\"],[\"Pôr em votação se o programa terminaria com mais tempo.\",\"A opinião da turma não produz nenhum registro novo.\",\"\"],[\"Pedir que a dupla teste com listas menores e registre até onde cada execução chegou.\",\"A dupla vê o programa terminar com cinquenta e com cem nomes e limita a conclusão ao que testou.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Que artefato evidencia geração de uma sequência?",
+          "prompt": "O que a dupla pode afirmar no relatório sobre a lista de quinhentos nomes?",
           "choices": [
             {
               "id": "a",
-              "label": "Título da sequência copiado no quadro."
+              "label": "Que funciona, porque terminou com cem nomes."
             },
             {
               "id": "b",
-              "label": "Instruções executáveis testadas com outro valor inicial."
+              "label": "Que não terminou em cinco segundos."
             },
             {
               "id": "c",
-              "label": "Captura de três números já prontos."
+              "label": "Que entrou numa repetição que nunca termina."
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Trocar a entrada deixa visível o papel das instruções."
+          "explanation": "O limite de tempo descreve a janela observada; não prova que o programa travaria nem que terminaria."
         }
       }
     },
@@ -158,7 +160,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nUse um envelope por comando. Uma dupla executa e outra marca a última ação observada.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
+        "markdown": "**Para experimentar sem tela**\n\nCom os menores, usem um envelope por comando: uma dupla executa, outra marca a última ação observada antes de o tempo acabar, e a turma continua depois. Com os maiores, escrevam a regra de uma sequência e peçam que outra dupla a execute com outro valor inicial.\n\n**Para retomar**\n\nQue hipótese a turma testou? O que mudou na segunda tentativa? Registre a evidência, o apoio usado e o próximo teste."
       }
     }
   ],
@@ -180,7 +182,7 @@
     {
       "key": "parte-2",
       "title": "Na sala de aula · O alcance de um teste",
-      "objective": "Use um envelope por comando. Uma dupla executa e outra marca a última ação observada.",
+      "objective": "Com os menores, usem um envelope por comando: uma dupla executa, outra marca a última ação observada antes de o tempo acabar, e a turma continua depois. Com os maiores, escrevam a regra de uma sequência e peçam que outra dupla a execute com outro valor inicial.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,
