@@ -26,6 +26,33 @@ describe('regras do projeto salvo, compiladas no servidor (sala online, Etapa 6.
     expect(result.project.id).toBe(raw.id)
   })
 
+  for (const engine of ['game-2d-advanced', 'game-3d', 'game-3d-advanced'] as const)
+    test(`o ${engine} salvo compila no servidor com o mesmo resultado do laboratório`, async () => {
+      const raw = familyProject('cooperative', engine)
+      const result = await compileSavedMultiplayerProject(raw, COMMITTED_KERNEL_HASH, signal())
+      if (!result.ok) throw new Error(`recusado: ${result.reason} ${result.detail ?? ''}`)
+      const lab = await compileForLab(
+        await prepareEditableStudioProject(raw),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+      )
+      expect(result.manifest.rulesHash).toBe(lab.rulesHash)
+      expect(result.manifest.engine).toMatchObject({ engineId: engine, language: 'javascript' })
+      expect(result.rules.entities.length).toBeGreaterThan(0)
+    })
+
+  test('o Mundo 3D ainda não abre sala online: o servidor recusa sem a foto do mundo', async () => {
+    // A foto das colisões roda o código da criança e não pode rodar no processo das partidas
+    // (plano principal); até haver um ambiente isolado para ela, a recusa é explícita.
+    expect(
+      await compileSavedMultiplayerProject(
+        familyProject('cooperative', 'world-3d'),
+        COMMITTED_KERNEL_HASH,
+        signal(),
+      ),
+    ).toMatchObject({ ok: false, reason: 'rules' })
+  })
+
   test('documento que não abre, Python, motor sem porta e regras quebradas são recusados com o motivo', async () => {
     expect(
       await compileSavedMultiplayerProject({ id: 'x' }, COMMITTED_KERNEL_HASH, signal()),
