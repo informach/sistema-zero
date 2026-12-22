@@ -13,6 +13,7 @@
  * LANÇA: o teste de cada figura pega a mudança da arte antes da criança.
  */
 import { cenaReadyArtById } from '@sistemazero/core/cena-art'
+import { CENA_VIVA_PALCO_2D } from '@sistemazero/core/cena-art/defaults'
 import type { PintaAsset } from '../core/project'
 import type { Vec2, VectorShape } from '../vector/model'
 import { makeEllipse, makePath, makeRect, type ShapeStyle } from '../vector/shapes'
@@ -346,7 +347,10 @@ export function svgParaFormas(svg: string, largura: number, altura: number): Vec
 /** O quadro do personagem (o maior quadro vetorial, o mesmo do "Desenhar" da Faísca). */
 export const CENA_VIVA_PERSONAGEM_LADO = 128
 /** O cenário na proporção do palco da Cena Viva (1180 x 600), à metade. */
-export const CENA_VIVA_CENARIO = { largura: 590, altura: 300 } as const
+export const CENA_VIVA_CENARIO = {
+  largura: CENA_VIVA_PALCO_2D.width / 2,
+  altura: CENA_VIVA_PALCO_2D.height / 2,
+} as const
 
 export type CenaVivaModeloId = 'gato' | 'sapo' | 'peixe' | 'estrela' | 'praia' | 'lagoa'
 

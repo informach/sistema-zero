@@ -247,6 +247,15 @@ describe('o trilho e as cartas', () => {
   })
 })
 
+test('a grade de um cenário antigo acompanha a área que aparece na Cena Viva', async () => {
+  await abrir(createVectorBackgroundAsset({ name: 'cenario-antigo', width: 590, height: 400 }))
+  expect(palco().getAttribute('viewBox')).toBe('0 0 590 400')
+  const grade = palco().querySelector('[data-pin-cena-viva-grade]')
+  expect(grade?.getAttribute('d')).toContain('M 295 50 v 300')
+  expect(grade?.getAttribute('d')).toContain('M 0 200 h 590')
+  expect(grade?.getAttribute('d')).toContain('M 0 50 h 590 v 300 h -590 Z')
+})
+
 describe('formas, peças e o Mexer', () => {
   test('Levar muda a posição por toque e um desfazer devolve a figura', async () => {
     await abrir()
@@ -611,17 +620,25 @@ describe('a galeria da Faísca', () => {
     expect(janela.queryByText(COPY.templates.items.nave.title) === null).toBe(true)
   })
 
-  test('o Desenhar usa o tamanho da folha do responsável', async () => {
-    const persistence = await galeria({ newDrawingSize: { width: 960, height: 540 } })
+  test.each([
+    { size: { width: 320, height: 240 }, width: 413, height: 210 },
+    { size: { width: 480, height: 360 }, width: 590, height: 300 },
+    { size: { width: 960, height: 540 }, width: 1003, height: 510 },
+  ])('o cenário respeita o porte da folha e abre em $width × $height', async ({
+    size,
+    width,
+    height,
+  }) => {
+    const persistence = await galeria({ newDrawingSize: size })
     fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
     const [novo] = await persistence.listAllAssets()
-    expect(novo?.kind === 'vector-background' && novo.width === 960 && novo.height === 540).toBe(
-      true,
-    )
+    expect(
+      novo?.kind === 'vector-background' && novo.width === width && novo.height === height,
+    ).toBe(true)
   })
 
   test('o Desenhar pergunta antes; Personagem cria um personagem de 128 x 128', async () => {
@@ -638,6 +655,7 @@ describe('a galeria da Faísca', () => {
     expect(
       novo?.kind === 'vector-sprite' && novo.frameWidth === 128 && novo.frameHeight === 128,
     ).toBe(true)
+    expect(palco().querySelector('[data-pin-cena-viva-grade]')).toBeNull()
   })
 
   test('fechar a pergunta não cria nada', async () => {
@@ -650,17 +668,38 @@ describe('a galeria da Faísca', () => {
     expect((await persistence.listAllAssets()).length).toBe(0)
   })
 
-  test('um tamanho fora dos limites cai no 480 x 360', async () => {
+  test('um tamanho inválido abre a folha padrão com seis colunas e quatro linhas só no editor', async () => {
     const persistence = await galeria({ newDrawingSize: { width: 5, height: 99999 } })
     fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
     fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
-    const [novo] = await persistence.listAllAssets()
-    expect(novo?.kind === 'vector-background' && novo.width === 480 && novo.height === 360).toBe(
-      true,
-    )
+    const svg = palco()
+    expect(svg.getAttribute('viewBox')).toBe('0 0 590 300')
+    const grade = svg.querySelector('[data-pin-cena-viva-grade]')
+    const linhas = grade?.getAttribute('d') ?? ''
+    expect(linhas.match(/ v /g)).toHaveLength(5)
+    expect(linhas.match(/ h /g)).toHaveLength(3)
+    expect(linhas).toContain('M 295 0 v 300')
+    expect(linhas).toContain('M 0 150 h 590')
+    expect(grade?.getAttribute('stroke-dasharray')).toBe('4 6')
+    expect(grade?.parentElement?.getAttribute('pointer-events')).toBe('none')
+    fireEvent.click(instrumento('Formas'))
+    fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.back }))
+    await screen.findByRole('button', { name: 'Desenhar' })
+
+    const [salvo] = await persistence.listAllAssets()
+    expect(salvo?.kind).toBe('vector-background')
+    if (salvo?.kind !== 'vector-background') throw Error('Cenário não salvo')
+    expect(salvo.shapes.map(({ type }) => type)).toEqual(['ellipse'])
+    const { exportLoadedAssetForStudio } = await import('../../../export/studioLibrary')
+    const resultado = await exportLoadedAssetForStudio(salvo)
+    if (!resultado.ok) throw Error(`Falha ao exportar: ${resultado.reason}`)
+    const imagem = decodeURIComponent(resultado.asset.dataUrl)
+    expect(imagem).toContain('<ellipse')
+    expect(imagem).not.toContain('stroke-dasharray')
   })
 })
 
