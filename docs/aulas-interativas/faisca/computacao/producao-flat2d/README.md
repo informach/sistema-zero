@@ -32,7 +32,7 @@ Regras de cena que valem para todos os clipes: quadro 1920 × 1080 a 30 FPS, ár
 
 | Id | Quem | Clipes | No acervo | Figurino |
 | --- | --- | --- | --- | --- |
-| `helena` | Professora, voz de todos os clipes | 18 | Sim, [prototipos/helena.svg](../../../../../art/aulas/flat-2d/prototipos/helena.svg), importada no EdiSVG | Cardigã azul-marinho sobre blusa marfim, calça grafite. Igual em todo o curso. |
+| `helena` | Professora, voz de todos os clipes | 18 | Sim, [prototipos/helena.svg](../../../../../art/aulas/flat-2d/prototipos/helena.svg), importada no EdiSVG | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`). Igual em todo o curso. |
 | `debinha-crianca` | Debinha, 5–6 anos, sem voz própria | a01-p01, a03-p01, a05-p01, a06-p01, a07-p01, a08-p01, a09-p01, a09-p02 | Sim, [prototipos/debinha-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/debinha-crianca.svg) | Vestido rosa com legging. **Falta desenhar:** pijama (a07-p01, hora de dormir). |
 | `dede-crianca` | Dedé, 5–6 anos, sem voz própria | a01-p02, a03-p02, a06-p02, a07-p02, a08-p02, a09-p01 | Sim, [prototipos/dede-crianca.svg](../../../../../art/aulas/flat-2d/prototipos/dede-crianca.svg) | Camiseta azul-marinho com estrela, calça escura e tênis vermelho. **Falta desenhar:** bermuda e boné para o piquenique (a06-p02). |
 

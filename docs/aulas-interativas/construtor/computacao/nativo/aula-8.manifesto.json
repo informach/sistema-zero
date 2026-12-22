@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Um dia sem rede\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01"
+      "plannedVideo": "Título: Música sem sinal\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A legenda mudou\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02"
+      "plannedVideo": "Título: A receita e o bolo\n\nComparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a08-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma cópia local está no aparelho. Um arquivo remoto pode depender da conexão.",
+              "rever": "Um arquivo local fica no aparelho e abre sem rede. Um link é só o endereço de um arquivo remoto, como a música nova da Debinha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "local",
-                  "historia": "A equipe vai levar o tablet à mata, onde não há conexão. No tablet há uma cópia de ontem. No servidor remoto está o mapa de hoje. Antes de sair, precisamos guardar a versão de hoje no aparelho. Quando o sinal desaparecer, teste o que ainda pode ser aberto.",
-                  "titulo": "Um dia sem rede",
+                  "historia": "Na volta, a van entrou na serra e o sinal de internet sumiu. A música que tocava pela internet parou no meio, porque fica guardada longe, num computador da empresa de música, e só chega com conexão. Isso é um arquivo remoto. Já as músicas que o Dedé tinha baixado continuaram tocando: estão guardadas no próprio celular, e isso é um arquivo local. Um link é só o endereço do arquivo, como o de uma casa; a cópia baixada é a casa inteira dentro do aparelho. A música nova que a Debinha escolheu hoje está só no link. Ela toca na serra? Faça o joinha. Não toca: sem sinal, o endereço não leva a lugar nenhum. E o que a Debinha teria que fazer antes de sair, para ouvir essa música na serra? Guarde essa ideia, porque daqui a pouco é você quem vai preparar o mapa da equipe para um dia sem rede.",
+                  "titulo": "Música sem sinal",
                   "quadro": "Tablet • ontem   /   Servidor • hoje",
                   "grupos": [
                     {
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O projeto conserva as partes. A imagem é uma cópia para mostrar.",
+              "rever": "O projeto guarda as partes separadas para editar, como a receita. A imagem exportada junta tudo para mostrar, como o bolo pronto.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "versao",
-                  "historia": "O projeto conserva texto e figura em partes separadas. Uma imagem exportada pode juntar tudo numa camada. O título da trilha está errado. Abra o que permite trocar só o texto e faça uma nova imagem para o mural. Guarde o projeto para a próxima revisão.",
-                  "titulo": "A legenda mudou",
+                  "historia": "O Dedé fez o convite da festa da estação num editor. No arquivo do projeto, cada coisa é uma parte separada: o desenho do sapo, o fundo e o texto com a data. Para mandar no grupo, ele exportou uma imagem, e na imagem tudo vira uma camada só, como uma foto. Aí ele viu que a data estava errada. Tentou consertar na imagem e, olha só, a borracha apagou o número e um pedaço do sapo junto! É como um bolo pronto: dá para ver o que tem nele, mas não dá para tirar o açúcar. Para mudar o açúcar, você volta na receita e faz outro bolo. Então, quem é a receita e quem é o bolo? Aponte. Pois é: o projeto é a receita, e a imagem é o bolo. E por que vale guardar os dois arquivos, e não só um? Agora é a sua vez: leve o mapa de hoje para a mata sem internet e, depois, conserte o título do cartaz da trilha.",
+                  "titulo": "A receita e o bolo",
                   "quadro": "No projeto o título é uma parte separada.",
                   "grupos": [
                     {
@@ -109,7 +109,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Um dia sem rede",
+      "title": "Música sem sinal",
       "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -123,7 +123,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A legenda mudou",
+      "title": "A receita e o bolo",
       "objective": "Comparar armazenamento local e remoto e distinguir projeto editável de imagem exportada.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

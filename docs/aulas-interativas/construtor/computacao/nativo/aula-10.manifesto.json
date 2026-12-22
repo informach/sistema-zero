@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A ponte está aberta?\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p01"
+      "plannedVideo": "Título: Quem disse, quando e como sabe\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: A revisão do relatório\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p02"
+      "plannedVideo": "Título: Todos são vacas?\n\nVerificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a10-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Duas publicações podem repetir a mesma fonte.",
+              "rever": "Antes de acreditar, pergunte quem disse, quando disse e como sabe, como a turma fez com a mensagem da trilha do lago.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "fontes",
-                  "historia": "O mural tem uma notícia antiga, um aviso da equipe de hoje e uma cópia do aviso. Para decidir sobre a ponte, precisamos saber quem observou, quando e com que evidência. Uma cópia não é uma nova observação. Vamos comparar o relatório com o registro de outra equipe.",
-                  "titulo": "A ponte está aberta?",
+                  "historia": "No grupo da turma apareceu uma mensagem: amanhã a trilha do lago vai estar fechada! O Dedé já ia avisar todo mundo, mas, antes de acreditar, vale fazer três perguntas: quem disse, quando disse e como sabe. A turma foi atrás e achou três coisas: o print de uma notícia do ano passado, a mesma mensagem encaminhada por três colegas, e um aviso da guarda-parque, com a data de hoje, dizendo que ela mesma passou pela trilha de manhã. Qual dessas fontes responde às três perguntas? Aponte. O aviso da guarda-parque: tem autora, tem a data de hoje e tem alguém que viu. Agora repare nas três mensagens encaminhadas. Elas contam como três confirmações, ou como uma só? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai investigar o aviso da ponte no mural da estação.",
+                  "titulo": "Quem disse, quando e como sabe",
                   "quadro": "Hoje é dia 12. A turma precisa de uma informação atual.",
                   "grupos": [
                     {
@@ -65,7 +65,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Uma única exceção pode derrubar uma frase sobre todos.",
+              "rever": "Uma frase sobre todos cai com uma única exceção, como o cavalo no meio das vacas. Anote quando uma ideia veio do assistente e quem conferiu.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -77,8 +77,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "palpite",
-                  "historia": "Uma ferramenta de inteligência artificial sugeriu que todas as aves registradas eram azuis. A planilha tem três observações. Examine cada registro, procure uma exceção e escreva uma conclusão que os dados apoiam. Guarde também a origem da sugestão.",
-                  "titulo": "A revisão do relatório",
+                  "historia": "A Debinha fotografou um pasto pela janela da van e pediu a um assistente de inteligência artificial que descrevesse a foto. Ele respondeu: todos os animais da foto são vacas. Parece certo, mas é um palpite, e palpite se confere com o que a gente vê. Olha a foto: vacas pastando, vacas na sombra e, no canto, perto da cerca, um cavalo. Aponte o animal que derruba a frase do assistente. O cavalo! Repare: uma frase sobre todos cai com uma única exceção. Então, como você diria uma frase verdadeira sobre a foto? Diga em voz alta. E mais um cuidado: no caderno da viagem, a Debinha anota que a primeira ideia veio do assistente e que a turma conferiu na foto. Agora é a sua vez: ache a informação confiável sobre a ponte e, depois, confira o palpite da ferramenta sobre as aves.",
+                  "titulo": "Todos são vacas?",
                   "quadro": "Palpite da ferramenta • Todas as aves eram azuis.",
                   "grupos": [
                     {
@@ -113,7 +113,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A ponte está aberta?",
+      "title": "Quem disse, quando e como sabe",
       "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -127,7 +127,7 @@
     },
     {
       "key": "parte-2",
-      "title": "A revisão do relatório",
+      "title": "Todos são vacas?",
       "objective": "Verificar autoria, data e evidência antes de usar um aviso ou uma sugestão de inteligência artificial.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

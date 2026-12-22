@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: Convite ilustrado\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p01"
+      "plannedVideo": "Título: Um cartaz que se lê de longe\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Uma história em duas telas\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02"
+      "plannedVideo": "Título: Uma tela de cada vez\n\nCriar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a09-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Um cartaz combina o que se vê e o que se lê.",
+              "rever": "Letra e fundo bem diferentes se leem de longe, e a figura precisa contar a mesma história da mensagem, como no cartaz da Debinha.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "cartaz",
-                  "historia": "Vamos convidar a turma para conhecer a reserva. No editor, combine um símbolo, uma mensagem e uma cor de fundo. Veja a prévia a cada escolha. Leia o cartaz em voz alta. Ele conta o que você quer dizer? Experimente outra versão antes de guardar.",
-                  "titulo": "Convite ilustrado",
+                  "historia": "A turma vai pendurar cartazes no mural da estação, e a Debinha fez duas versões do mesmo cartaz, o da coleta de lixo na trilha. Na primeira, as letras amarelas ficaram em cima de um fundo branco, e a figura é um sorvete. Na segunda, as letras são escuras num fundo claro, e a figura é uma mão de luva pegando uma garrafinha. Afaste o rosto da tela e aponte o cartaz que você consegue ler de longe. O segundo. Quando a letra e o fundo são bem diferentes, a mensagem salta. E a figura do sorvete, por que ela atrapalha, mesmo sendo bonita? Repare como a Debinha trabalhou: mudou uma coisa de cada vez e comparou. Um cartaz junta o que se vê e o que se lê, e as duas coisas precisam contar a mesma história. Guarde essa ideia, porque daqui a pouco é você quem vai criar o convite da reserva.",
+                  "titulo": "Um cartaz que se lê de longe",
                   "quadro": "Todos os temas são da reserva. Não use nomes nem fotos pessoais.",
                   "grupos": [
                     {
@@ -97,7 +97,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A ordem das telas muda a história de quem assiste.",
+              "rever": "Quem assiste vê uma tela de cada vez: comece pelo que chama a atenção e termine com o que fazer, como nas telas das tampinhas.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -109,8 +109,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "telas",
-                  "historia": "Na apresentação, quem assiste vê uma tela de cada vez. Primeira tela, apresente a descoberta. Segunda tela, indique como cuidar da mata. Escolha uma abertura e um convite para agir. Use os controles de apresentação para conferir o ritmo da sua história.",
-                  "titulo": "Uma história em duas telas",
+                  "historia": "Uma apresentação é diferente de um cartaz: quem assiste vê uma tela de cada vez, na ordem que você escolheu. Por isso a ordem conta a história. O Dedé fez duas telas sobre as tampinhas do pátio. Uma conta que a turma achou quarenta tampinhas no chão do pátio. A outra pede: jogue a tampinha no coletor amarelo. Ele mostrou primeiro o pedido, e a turma não entendeu o porquê. Em que ordem você mostraria as duas telas? Diga em voz alta. Começar pela descoberta prende a atenção e dá o motivo; terminar com o pedido deixa a turma com uma ação na mão. E depois de montar, o que você faria para conferir se a história funciona, antes de apresentar para todo mundo? Agora é a sua vez: crie o convite da reserva e, depois, monte uma apresentação de duas telas sobre o que a expedição descobriu.",
+                  "titulo": "Uma tela de cada vez",
                   "quadro": "Comece com uma descoberta. Termine com uma ação.",
                   "grupos": [
                     {
@@ -141,7 +141,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "Convite ilustrado",
+      "title": "Um cartaz que se lê de longe",
       "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -155,7 +155,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Uma história em duas telas",
+      "title": "Uma tela de cada vez",
       "objective": "Criar um cartaz e uma sequência de apresentação, conferir o resultado e revisar a composição.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

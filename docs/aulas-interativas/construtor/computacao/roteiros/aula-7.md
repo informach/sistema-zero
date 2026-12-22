@@ -4,25 +4,25 @@ Conectar dispositivos às funções e explicar como o sistema operacional organi
 
 EF05CO05 · EF05CO07
 
-## O caminho do canto
+## A viagem da foto
 
 computacao-construtor-a07-p01
 
-A equipe quer captar o canto de uma ave, transformar o sinal, guardar o arquivo e ouvir depois. O microfone recebe o som. O processador executa os cálculos. O armazenamento conserva os dados. Para ouvir, é preciso uma saída de som. Ligue as peças conforme a tarefa.
+[engaging, energetic, conversational voice] O Dedé fotografou uma borboleta com o tablet da estação, e essa foto fez uma viagem por dentro do aparelho. Primeiro, a câmera captou a imagem: ela é uma peça de entrada, porque leva a informação para dentro. Depois, o processador, que trabalha como o cérebro do tablet, transformou a imagem em números. Em seguida, o armazenamento guardou a foto, para ela continuar lá mesmo com o tablet desligado. Por fim, a tela mostrou a borboleta: a tela é uma peça de saída. [curious] Com o dedo, aponte as quatro paradas na ordem da viagem. [short pause] [thoughtful] Agora imagine que a tela do tablet quebrou. A foto da borboleta ainda pode estar guardada? Por quê? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de outro registro da expedição.
 
-**Na tela.** Mostrar o sinal percorrendo a sequência. Usar uma ave ilustrada sem ativar microfone.
+**Na tela.** No "O Dedé fotografou uma borboleta", o Dedé no jardim da estação, com o tablet apontado para uma borboleta azul numa flor. No "fez uma viagem por dentro do aparelho.", o tablet fica transparente e mostra quatro peças por dentro, ligadas por uma linha pontilhada: câmera, processador, armazenamento e tela. No "a câmera captou a imagem", a imagem da borboleta entra pela lente da câmera; uma seta aponta para dentro. No "o processador, que trabalha como o cérebro do tablet", a borboleta passa pelo chip e vira uma fileira de quadradinhos com números. No "o armazenamento guardou a foto", os números entram numa gaveta desenhada, que fecha; o tablet desliga, e a gaveta continua com eles. No "a tela mostrou a borboleta", os números saem da gaveta e viram a borboleta na tela; uma seta aponta para fora. No "aponte as quatro paradas na ordem da viagem.", as quatro peças soltas, fora de ordem, sem setas e sem números, e a cena espera. No "a tela do tablet quebrou.", a tela ganha uma rachadura desenhada e fica escura; a gaveta do armazenamento continua fechada ao lado. No "A foto da borboleta ainda pode estar guardada?", a tela rachada e a gaveta fechada lado a lado; nada abre, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; o tablet por dentro fica ao fundo. Plano a plano em [aula-7.storyboard.md](../producao-flat2d/aula-7.storyboard.md).
 
 **Faça você.** Monte o caminho para captar, processar, guardar e ouvir.
 
 **Pistas.** Qual peça recebe o canto da ave? O arquivo fica guardado antes de ser ouvido.
 
-## Quem organiza os pedidos?
+## Quem leva o pedido
 
 computacao-construtor-a07-p02
 
-O programa de gravação pede para abrir o arquivo e tocar o som. O sistema operacional executa programas e organiza o acesso às peças. Se o som estiver saindo pelos fones, aumentar o brilho não ajuda. Teste a ligação e mude o destino do áudio.
+[curious] A Debinha terminou o cartaz da borboleta e clicou para imprimir. Só que o programa de desenho não sabe nada de impressoras. Quem cuida disso é o sistema operacional: o programa principal, que faz os outros funcionarem e organiza quem usa cada peça. [engaging, energetic, conversational voice] É como a recepção da estação, que manda cada pedido para o lugar certo. O programa pede, o sistema operacional escolhe a peça e entrega o pedido. [interested, animated voice] Olha só: a folha saiu na impressora da secretaria, no outro prédio. Para sair aqui na sala, adianta mudar a cor da borboleta? Faça o joinha. [short pause] [thoughtful] Não adianta: o desenho está certo, o que precisa mudar é o destino do pedido. Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça. [short pause] [upbeat, encouraging voice] Agora é a sua vez: monte o caminho do canto de uma ave e, depois, faça o som chegar a toda a turma.
 
-**Na tela.** Mostrar um aplicativo solicitando reprodução ao sistema. Trocar a saída dos fones para a caixa.
+**Na tela.** No "A Debinha terminou o cartaz da borboleta e clicou para imprimir.", a Debinha no computador da estação, com o cartaz da borboleta na tela e a mão no mouse. No "o programa de desenho não sabe nada de impressoras.", a janela do programa de desenho com um balão de pedido (uma folha com uma setinha) e, ao lado, um ponto de interrogação. No "Quem cuida disso é o sistema operacional", um diagrama em três andares: em cima, os programas; no meio, uma faixa larga do sistema operacional; embaixo, as peças (tela, teclado, impressora da sala e impressora da secretaria). No "É como a recepção da estação", um balcão de recepção com escaninhos de cartas; uma mão pega uma carta e põe no escaninho certo. No "O programa pede, o sistema operacional escolhe a peça e entrega o pedido.", o pedido desce do programa, passa pela faixa do sistema operacional e segue para uma das peças. No "a folha saiu na impressora da secretaria", duas impressoras lado a lado: a da sala, parada e vazia, e a da secretaria, num prédio ao longe, soltando a folha da borboleta. No "adianta mudar a cor da borboleta? Faça o joinha.", as duas impressoras e o cartaz na tela, tudo parado, e a cena espera. No "o que precisa mudar é o destino do pedido.", no diagrama, o trecho da linha do pedido entre o sistema operacional e as peças ganha um contorno; a impressora da sala pisca uma vez. No "Pense num outro pedido do dia a dia", o diagrama ao fundo com um espaço vazio pulsando na fila dos programas e outro na fila das peças, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, uma ave cantando num galho e as peças do caminho do som soltas, sem ligação. Plano a plano em [aula-7.storyboard.md](../producao-flat2d/aula-7.storyboard.md).
 
 **Faça você.** Ligue o gravador à caixa de som da turma.
 

@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: O caminho do canto\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p01"
+      "plannedVideo": "Título: A viagem da foto\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Quem organiza os pedidos?\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02"
+      "plannedVideo": "Título: Quem leva o pedido\n\nConectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a07-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Cada parte do computador tem uma função no percurso do som.",
+              "rever": "A informação entra por uma peça, o processador transforma, o armazenamento guarda e uma peça de saída mostra, como na viagem da foto da borboleta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "som",
-                  "historia": "A equipe quer captar o canto de uma ave, transformar o sinal, guardar o arquivo e ouvir depois. O microfone recebe o som. O processador executa os cálculos. O armazenamento conserva os dados. Para ouvir, é preciso uma saída de som. Ligue as peças conforme a tarefa.",
-                  "titulo": "O caminho do canto",
+                  "historia": "O Dedé fotografou uma borboleta com o tablet da estação, e essa foto fez uma viagem por dentro do aparelho. Primeiro, a câmera captou a imagem: ela é uma peça de entrada, porque leva a informação para dentro. Depois, o processador, que trabalha como o cérebro do tablet, transformou a imagem em números. Em seguida, o armazenamento guardou a foto, para ela continuar lá mesmo com o tablet desligado. Por fim, a tela mostrou a borboleta: a tela é uma peça de saída. Com o dedo, aponte as quatro paradas na ordem da viagem. Agora imagine que a tela do tablet quebrou. A foto da borboleta ainda pode estar guardada? Por quê? Guarde essa ideia, porque daqui a pouco é você quem vai montar o caminho de outro registro da expedição.",
+                  "titulo": "A viagem da foto",
                   "quadro": "Toque nas peças na ordem do percurso.",
                   "grupos": [
                     {
@@ -97,7 +97,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "O sistema operacional faz a ligação entre o programa e o equipamento.",
+              "rever": "O programa pede, e o sistema operacional escolhe a peça que atende, como a recepção da estação com os pedidos.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -109,8 +109,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "sistema",
-                  "historia": "O programa de gravação pede para abrir o arquivo e tocar o som. O sistema operacional executa programas e organiza o acesso às peças. Se o som estiver saindo pelos fones, aumentar o brilho não ajuda. Teste a ligação e mude o destino do áudio.",
-                  "titulo": "Quem organiza os pedidos?",
+                  "historia": "A Debinha terminou o cartaz da borboleta e clicou para imprimir. Só que o programa de desenho não sabe nada de impressoras. Quem cuida disso é o sistema operacional: o programa principal, que faz os outros funcionarem e organiza quem usa cada peça. É como a recepção da estação, que manda cada pedido para o lugar certo. O programa pede, o sistema operacional escolhe a peça e entrega o pedido. Olha só: a folha saiu na impressora da secretaria, no outro prédio. Para sair aqui na sala, adianta mudar a cor da borboleta? Faça o joinha. Não adianta: o desenho está certo, o que precisa mudar é o destino do pedido. Pense num outro pedido do dia a dia em que o sistema operacional escolhe a peça. Agora é a sua vez: monte o caminho do canto de uma ave e, depois, faça o som chegar a toda a turma.",
+                  "titulo": "Quem leva o pedido",
                   "quadro": "O arquivo já foi gravado. A saída atual é o fone.",
                   "grupos": [
                     {
@@ -141,7 +141,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "O caminho do canto",
+      "title": "A viagem da foto",
       "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -155,7 +155,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Quem organiza os pedidos?",
+      "title": "Quem leva o pedido",
       "objective": "Conectar dispositivos às funções e explicar como o sistema operacional organiza os pedidos de um programa.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

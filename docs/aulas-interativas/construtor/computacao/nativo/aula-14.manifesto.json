@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A contagem final\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p01"
+      "plannedVideo": "Título: As figurinhas do álbum\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: O mural da estação\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02"
+      "plannedVideo": "Título: Antes de publicar\n\nIntegrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a14-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Inclua observações reais que não estejam repetidas.",
+              "rever": "O filtro faz as mesmas perguntas para cada item, e só entra quem responde sim a todas, como as figurinhas do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "filtro",
-                  "historia": "Há quatro registros no caderno. Um deles é só um ensaio da câmera. Outro é uma repetição. Para contar os avistamentos, vamos percorrer a lista. Para cada ficha, pergunte se é uma observação real e se não está repetida. Se as duas respostas forem sim, inclua a ficha. Depois compare sua seleção.",
-                  "titulo": "A contagem final",
+                  "historia": "No último dia, o Dedé abriu os pacotinhos de figurinhas do álbum da reserva e quer saber quantas vão para o álbum. Ele usa um filtro com duas perguntas, feitas para cada figurinha, uma de cada vez: ela é deste álbum? E eu ainda não tenho? Só entra quem responde sim às duas. São cinco figurinhas: a onça, que ele ainda não tem; o tucano, que já está colado; um jogador de futebol, de outro álbum; o sapo, novinho; e o tucano de novo. Vá com ele, uma por uma, e faça o joinha para cada figurinha que entra no álbum. Entram a onça e o sapo: duas figurinhas. Repare que o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um? Guarde essa ideia, porque daqui a pouco é você quem vai fazer a contagem final das aves da expedição.",
+                  "titulo": "As figurinhas do álbum",
                   "quadro": "Uma decisão para cada registro.",
                   "grupos": [
                     {
@@ -73,7 +73,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Confira os dados, a permissão e o crédito antes de mostrar o trabalho.",
+              "rever": "Antes de publicar, confira o número, a permissão da imagem e o crédito de quem fez, como na notícia da gincana.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -85,8 +85,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "boletim",
-                  "historia": "Chegou a hora de apresentar a expedição. O relatório tem duas observações válidas. A turma fez uma ilustração e autorizou o uso com crédito. Há também uma foto de visitantes sem permissão. Faça o boletim com o resultado conferido, a imagem autorizada e a autoria.",
-                  "titulo": "O mural da estação",
+                  "historia": "Para fechar a expedição, a turma vai publicar no mural da escola uma notícia sobre a gincana na reserva. O primeiro rascunho ficou assim: a manchete diz que a turma achou trinta pegadas, mas essa conta incluiu as repetidas; a foto mostra o rosto de um visitante que ninguém consultou; e a ilustração do tatu não diz quem desenhou. Antes de publicar, vale fazer três conferências: o número passou pelo filtro? A imagem tem permissão? O crédito diz quem fez? Olhe o rascunho e aponte um problema. Agora pense: qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê? Repare que um boletim bom não é só bonito: ele é conferido, respeita quem aparece e reconhece quem fez. Agora é a sua vez: faça a contagem final das aves e, depois, monte o boletim da Estação da Mata para o mural.",
+                  "titulo": "Antes de publicar",
                   "quadro": "O filtro confirmou 2 registros. Só o desenho tem permissão.",
                   "grupos": [
                     {
@@ -121,7 +121,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A contagem final",
+      "title": "As figurinhas do álbum",
       "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -135,7 +135,7 @@
     },
     {
       "key": "parte-2",
-      "title": "O mural da estação",
+      "title": "Antes de publicar",
       "objective": "Integrar uma regra de seleção, a revisão do registro e a publicação responsável de um relatório.",
       "intent": "explanation",
       "blockKeys": ["video-2"],

@@ -4,25 +4,25 @@ Escolher uma ferramenta adequada à tarefa e justificar a escolha conforme conex
 
 EF05CO011 · EF05CO06
 
-## Sem sinal no vale
+## O acampamento sem tomada
 
 computacao-construtor-a13-p01
 
-No vale não há sinal de internet. A equipe levou um tablet carregado, com editor instalado, e um caderno. Ambos podem guardar anotações. Um formulário que depende de conexão fica fora de alcance. Escolha uma solução e mostre por que ela serve.
+[engaging, energetic, conversational voice] Na última noite, a turma acampou na clareira, e a equipe precisava anotar os sons dos bichos. Havia três jeitos: o caderno com lápis, o aplicativo de notas do tablet, que guarda tudo no próprio aparelho, e um formulário que só funciona com internet. [curious] Só que ali não tinha sinal, e a bateria do tablet acabou cedo. Qual desses três jeitos ainda funciona? Aponte. [short pause] [pleased, lively voice] O caderno: ele não precisa de bateria nem de sinal. [thoughtful] Repare que não existe uma ferramenta melhor para tudo. A escolha depende do lugar e do que você tem: sinal, bateria e quem vai ler depois. Agora imagine a escola, com internet, e a coordenação precisando ver as anotações na hora, lá da cidade. Qual jeito serve melhor? Por quê? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai escolher como a equipe anota no vale sem sinal.
 
-**Na tela.** Desligar a conexão no cenário. Comparar papel, editor local e formulário apenas online.
+**Na tela.** No "a turma acampou na clareira", noite na clareira: barracas, uma fogueira apagada com pedras em volta e lanternas acesas; o Dedé e a Debinha sentados num tronco. No "o caderno com lápis", três cartões acendem um por vez, quando cada um é dito: o caderno com lápis, o tablet com o aplicativo de notas e uma gaveta dentro dele, e o formulário com uma nuvem de internet. No "não tinha sinal, e a bateria do tablet acabou", o ícone de sinal ganha um x, e a bateria do tablet esvazia até a tela apagar. No "Qual desses três jeitos ainda funciona? Aponte.", os três cartões lado a lado, parados, com o sinal cortado e a bateria vazia acima, e a cena espera. No "O caderno", o cartão do caderno ganha um visto; a Debinha anota com uma lanterna de cabeça. No "não existe uma ferramenta melhor para tudo.", ao lado da Helena, três ícones de condição: sinal, bateria e uma pessoa que vai ler depois. No "Qual jeito serve melhor? Por quê?", os três cartões de novo, agora com o sinal cheio e a bateria cheia, e ao longe um prédio da cidade com uma tela; nada é marcado, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; a clareira ao fundo. Plano a plano em [aula-13.storyboard.md](../producao-flat2d/aula-13.storyboard.md).
 
 **Faça você.** Faça anotações sem rede e combine a ferramenta com o motivo.
 
 **Pistas.** Há duas maneiras que funcionam sem sinal. Combine cada ferramenta com o lugar onde ela guarda a anotação.
 
-## Duas equipes, um mapa
+## Quem pode mexer
 
 computacao-construtor-a13-p02
 
-De volta à escola, há conexão e duas equipes em salas diferentes. Precisamos alterar ao mesmo tempo o mesmo mapa sem tornar o projeto público. Uma foto não conserva as partes de edição. Compare o que as ferramentas permitem e escolha a permissão adequada.
+[curious] De volta à escola, a Debinha e dois colegas vão escrever juntos o roteiro de uma peça, mas cada um mora num bairro. A primeira ideia foi tirar foto da folha e mandar no grupo. Só que numa foto ninguém consegue mudar o texto. [engaging, energetic, conversational voice] Então eles abriram um documento compartilhado: um arquivo só, guardado na internet, que os três editam ao mesmo tempo, cada um da sua casa. [interested, animated voice] E aí vem a parte importante: quem pode fazer o quê. Dá para escolher quem edita, quem só vê e quem nem abre. A professora quer acompanhar o roteiro, mas sem mexer. Que permissão você daria para ela? Diga em voz alta. [short pause] [pleased, lively voice] Só para ver. [thoughtful] E para quem não faz parte da peça, o roteiro deveria ficar aberto? Por quê? [short pause] [upbeat, encouraging voice] Agora é a sua vez: escolha como a equipe anota no vale sem sinal e, depois, faça as duas equipes editarem o mesmo mapa.
 
-**Na tela.** Comparar uma captura estática e um editor compartilhado com dois grupos autorizados.
+**Na tela.** No "cada um mora num bairro.", o mapa desenhado de uma cidade com três casas em bairros diferentes; numa janela, a Debinha no computador. No "tirar foto da folha e mandar no grupo.", a folha do roteiro vira uma foto que se copia três vezes, uma para cada casa. No "numa foto ninguém consegue mudar o texto.", um cursor tenta clicar numa palavra da foto e nada acontece; aparecem três folhas diferentes, uma em cada casa. No "um documento compartilhado", as três casas se ligam por linhas a um único documento no meio do mapa; três cursores de cores e formas diferentes escrevem nele ao mesmo tempo. No "quem edita, quem só vê e quem nem abre.", três ícones acendem um por vez: um lápis, um olho e um cadeado fechado. No "Que permissão você daria para ela? Diga em voz alta.", os três ícones ao lado de um ícone de professora com prancheta; nada se liga, e a cena espera. No "Só para ver.", o olho se liga ao ícone da professora. No "E para quem não faz parte da peça", o mapa da cidade com outras casas em volta, apagadas; o documento no meio, parado, e a cena espera. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o vale sem sinal com o caderno e o tablet, e o mapa da reserva entre duas salas, parados. Plano a plano em [aula-13.storyboard.md](../producao-flat2d/aula-13.storyboard.md).
 
 **Faça você.** Permita que só as duas equipes editem o mesmo mapa.
 

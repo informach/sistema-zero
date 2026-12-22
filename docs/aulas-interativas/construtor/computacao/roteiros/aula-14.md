@@ -4,25 +4,25 @@ Integrar uma regra de seleção, a revisão do registro e a publicação respons
 
 EF05CO04 · EF04CO02 · EF04CO07 · EF05CO09
 
-## A contagem final
+## As figurinhas do álbum
 
 computacao-construtor-a14-p01
 
-Há quatro registros no caderno. Um deles é só um ensaio da câmera. Outro é uma repetição. Para contar os avistamentos, vamos percorrer a lista. Para cada ficha, pergunte se é uma observação real e se não está repetida. Se as duas respostas forem sim, inclua a ficha. Depois compare sua seleção.
+[engaging, energetic, conversational voice] No último dia, o Dedé abriu os pacotinhos de figurinhas do álbum da reserva e quer saber quantas vão para o álbum. Ele usa um filtro com duas perguntas, feitas para cada figurinha, uma de cada vez: ela é deste álbum? E eu ainda não tenho? Só entra quem responde sim às duas. [interested, animated voice] São cinco figurinhas: a onça, que ele ainda não tem; o tucano, que já está colado; um jogador de futebol, de outro álbum; o sapo, novinho; e o tucano de novo. [curious] Vá com ele, uma por uma, e faça o joinha para cada figurinha que entra no álbum. [short pause] [pleased, lively voice] Entram a onça e o sapo: duas figurinhas. [thoughtful] Repare que o jogador e os tucanos ficaram de fora, mas por motivos diferentes. Qual é o motivo de cada um? [short pause] [upbeat, encouraging voice] Guarde essa ideia, porque daqui a pouco é você quem vai fazer a contagem final das aves da expedição.
 
-**Na tela.** Identificar em cada linha o tipo de registro e a informação sobre duplicação. Marcar cada decisão ao executar.
+**Na tela.** No "o Dedé abriu os pacotinhos de figurinhas", o Dedé na mesa da sala da estação, com o álbum da reserva aberto e pacotinhos rasgados. No "ela é deste álbum? E eu ainda não tenho?", um funil desenhado com dois cartões de pergunta na boca: a capa do álbum e uma página com um espaço vazio. No "Só entra quem responde sim às duas.", os dois cartões ganham um visto juntos, e só então uma figurinha passa pelo funil. No "São cinco figurinhas", cinco figurinhas em fila na mesa, cada uma aparecendo quando é dita: onça, tucano, jogador de futebol, sapo e tucano. No "faça o joinha para cada figurinha que entra no álbum.", a fila parada; uma setinha pequena fica sobre a primeira figurinha, e nenhuma é marcada, e a cena espera. No "Entram a onça e o sapo", a onça e o sapo deslizam para os espaços vazios do álbum; o número 2 aparece grande ao lado. No "o jogador e os tucanos ficaram de fora", o jogador e os dois tucanos parados num canto da mesa, em dois grupinhos separados, sem nenhuma explicação, e a cena espera. No "Guarde essa ideia", Helena volta ao primeiro plano; o álbum e as figurinhas ficam ao fundo. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
 **Faça você.** Monte o filtro. Conte só as observações reais sem repetição.
 
 **Pistas.** O primeiro registro atende aos dois critérios. Ensaio e repetição ficam fora por motivos diferentes.
 
-## O mural da estação
+## Antes de publicar
 
 computacao-construtor-a14-p02
 
-Chegou a hora de apresentar a expedição. O relatório tem duas observações válidas. A turma fez uma ilustração e autorizou o uso com crédito. Há também uma foto de visitantes sem permissão. Faça o boletim com o resultado conferido, a imagem autorizada e a autoria.
+[curious] Para fechar a expedição, a turma vai publicar no mural da escola uma notícia sobre a gincana na reserva. O primeiro rascunho ficou assim: a manchete diz que a turma achou trinta pegadas, mas essa conta incluiu as repetidas; a foto mostra o rosto de um visitante que ninguém consultou; e a ilustração do tatu não diz quem desenhou. [engaging, energetic, conversational voice] Antes de publicar, vale fazer três conferências: o número passou pelo filtro? A imagem tem permissão? O crédito diz quem fez? [interested, animated voice] Olhe o rascunho e aponte um problema. [short pause] [thoughtful] Agora pense: qual dos três problemas pode prejudicar uma pessoa de verdade? Por quê? [short pause] [pleased, lively voice] Repare que um boletim bom não é só bonito: ele é conferido, respeita quem aparece e reconhece quem fez. [upbeat, encouraging voice] Agora é a sua vez: faça a contagem final das aves e, depois, monte o boletim da Estação da Mata para o mural.
 
-**Na tela.** Construir a manchete, posicionar uma ilustração e completar a assinatura. Não usar fotos reais ou envio à internet.
+**Na tela.** No "a turma vai publicar no mural da escola", o mural do corredor da escola, com um espaço vazio; o Dedé e a Debinha seguram o rascunho da notícia. No "a manchete diz que a turma achou trinta pegadas", no rascunho, a manchete com o número 30 e pegadas desenhadas; algumas pegadas aparecem duas vezes, iguais. No "a foto mostra o rosto de um visitante", no rascunho, uma foto com um visitante de boné em primeiro plano, desenhado de forma simples. No "a ilustração do tatu não diz quem desenhou.", no rascunho, um tatu desenhado com uma faixa de crédito vazia embaixo. No "o número passou pelo filtro?", ao lado da Helena aparecem três cartões, um por vez, quando cada pergunta é dita: um funil, um cadeado aberto com um rosto e uma assinatura. No "aponte um problema.", o rascunho inteiro, parado; nenhum problema marcado, e a cena espera. No "qual dos três problemas pode prejudicar uma pessoa de verdade?", os três cartões de conferência lado a lado, parados, e a cena espera. No "um boletim bom não é só bonito", os três cartões se alinham embaixo de uma folha de boletim em branco. No "Agora é a sua vez", Helena volta ao primeiro plano; ao fundo, o caderno de registros das aves e o boletim da Estação da Mata em branco. Plano a plano em [aula-14.storyboard.md](../producao-flat2d/aula-14.storyboard.md).
 
 **Faça você.** Monte o boletim final com a contagem revisada e uma imagem autorizada.
 

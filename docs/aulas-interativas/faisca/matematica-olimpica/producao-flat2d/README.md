@@ -38,7 +38,7 @@ O acervo flat 2D (`art/aulas/flat-2d/prototipos/`, projetos em `art/aulas/flat-2
 
 | Figurino | Quem | Roupa | Aulas | Situação no acervo |
 | --- | --- | --- | --- | --- |
-| `helena-aula` | Helena | Cardigã azul-marinho sobre blusa marfim, calça grafite e sapatilha caramelo | todas | existe (figurino padrão) |
+| `helena-aula` | Helena | Figurino de professora do acervo, definido em `art/aulas/flat-2d` (chave `helena`) | todas | existe (figurino padrão) |
 | `dede-casa` | Dedé | Camiseta azul-marinho com a estrela amarela, bermuda cinza, meias e tênis vermelho | 1, 3, 5, 10, 11, 12 | existe a camiseta; **falta** a bermuda (o padrão é calça) |
 | `dede-pijama` | Dedé | Pijama azul-marinho de estrelinhas amarelas, descalço | 7 | **falta** |
 | `dede-avental` | Dedé | `dede-casa` com avental de massinha azul-claro | 8 | **falta** o avental |

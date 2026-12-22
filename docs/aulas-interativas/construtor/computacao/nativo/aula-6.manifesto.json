@@ -6,11 +6,11 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A marca da trilha\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p01"
+      "plannedVideo": "Título: Um T pelo rádio\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p01"
     },
     {
       "key": "video-2",
-      "plannedVideo": "Título: Um código com cores\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p02"
+      "plannedVideo": "Título: Dois números para cada cor\n\nCodificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.\n\nVídeo ainda não gravado. Fala integral: computacao-construtor-a06-p02"
     },
     {
       "key": "faca-voce",
@@ -26,7 +26,7 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Cada pixel vira um dígito. A ordem também faz parte do código.",
+              "rever": "Cada pixel vira um número: pintado é um, vazio é zero. Quem manda e quem recebe combinam a legenda e por onde começar a ler, como no T do Dedé.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -38,8 +38,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "bits",
-                  "historia": "Para enviar o símbolo da trilha, vamos transformar o desenho em dados. Cada quadradinho é um pixel. Usaremos um para uma casa pintada e zero para uma casa vazia. Leia uma linha de cada vez, começando no alto à esquerda. O outro computador usa a mesma legenda para reconstruir a figura.",
-                  "titulo": "A marca da trilha",
+                  "historia": "O Dedé quer mandar um desenho para a Debinha, que está na outra sala, só que o rádio da estação manda números, e não desenhos. Então ele dividiu o desenho numa grade de quadradinhos. Cada quadradinho é um pixel: pintado vira um, vazio vira zero. O desenho é a letra T, de tucano, numa grade de três por três. A primeira linha está toda pintada, então, lendo da esquerda para a direita, sai um, um, um. Leia comigo a segunda linha, em voz alta, com os números. Zero, um, zero: só o meio está pintado. Só que a Debinha montou a grade começando pela linha de baixo, e o T saiu de ponta-cabeça! Por que os dois precisam combinar a legenda e também por onde começar a ler? Guarde essa ideia, porque daqui a pouco é você quem vai mandar o símbolo da trilha em números.",
+                  "titulo": "Um T pelo rádio",
                   "quadro": "0 vazio • 1 pintado",
                   "grupos": [
                     {
@@ -81,7 +81,7 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Cada par de dígitos representa uma cor da legenda.",
+              "rever": "Cada par de números é uma cor da legenda. Leia de dois em dois, como no recado da Debinha: a ordem dos números muda a cor.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
@@ -93,8 +93,8 @@
                 "config": {
                   "mechanic": "aula_ct_computacao",
                   "cena": "cores",
-                  "historia": "Agora vamos receber uma imagem. Dois dígitos juntos representam uma cor. Zero zero indica areia. Zero um representa água. Um zero indica mata. Um um é o sol. Para ler a mensagem, separe os pares em vez de ler cada dígito sozinho.",
-                  "titulo": "Um código com cores",
+                  "historia": "Com um e zero, cada pixel só tem duas escolhas: pintado ou vazio. E se a gente quiser cores? A saída é usar dois números para cada pixel. Com dois números, dá para fazer quatro combinações: zero zero, zero um, um zero e um um. Cada combinação vira uma cor, numa legenda combinada. A Debinha combinou assim com a turma: zero zero é branco, zero um é vermelho, um zero é azul e um um é amarelo. E o recado dela chegou: um um, zero zero. Usando a legenda, diga as duas cores, na ordem. Amarelo e branco. Repare que a leitura vai de dois em dois números, e não de um em um. Agora olhe bem: zero um e um zero têm os mesmos números. São a mesma cor? Por quê? Agora é a sua vez: mande o símbolo da trilha em uns e zeros e, depois, decifre a imagem colorida que chegou para a estação.",
+                  "titulo": "Dois números para cada cor",
                   "quadro": "01   10   00   11",
                   "grupos": [
                     {
@@ -133,7 +133,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A marca da trilha",
+      "title": "Um T pelo rádio",
       "objective": "Codificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.",
       "intent": "explanation",
       "blockKeys": ["video-1"],
@@ -147,7 +147,7 @@
     },
     {
       "key": "parte-2",
-      "title": "Um código com cores",
+      "title": "Dois números para cada cor",
       "objective": "Codificar uma imagem em grade, transmitir uma sequência e reconstruir as cores com uma legenda.",
       "intent": "explanation",
       "blockKeys": ["video-2"],
