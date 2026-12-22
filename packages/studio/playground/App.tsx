@@ -22,11 +22,18 @@ import {
   E2E_AUTOSAVE_MS,
   PLAYGROUND_ALL_BLOCKS,
   PLAYGROUND_MULTIPLAYER_LAB,
+  PLAYGROUND_MULTIPLAYER_ONLINE,
   PLAYGROUND_PEDAGOGICAL_BAND,
   PLAYGROUND_PREVIEW_SHELL_URL,
 } from './initialQuery'
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
+import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
+
+/** A sala online do ensaio no navegador (`?multiplayer-online`), só com o laboratório ligado. */
+const PLAYGROUND_ONLINE = PLAYGROUND_MULTIPLAYER_ONLINE
+  ? createPlaygroundMultiplayerOnline(PLAYGROUND_MULTIPLAYER_ONLINE)
+  : undefined
 
 // Só para os e2e da gravação de SAÍDA (`?autosave-ms=600000`): segura o autosave do editor
 // (o debounce e o teto), para o spec provar a gravação de quando a página vai embora ou a aba
@@ -421,6 +428,7 @@ function EditorScreen({
         // para clientes, pois podem estar desatualizados). Ver examples-visibility.ts.
         showExamples
         multiplayerLab={PLAYGROUND_MULTIPLAYER_LAB}
+        multiplayerOnline={PLAYGROUND_ONLINE}
         // Experiência completa no playground (defaults embarcados: terminal/IA OFF).
         // Projeto profissional força terminal + allowedModes:['code'] via a flag.
         features={

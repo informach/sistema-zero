@@ -60,3 +60,21 @@ export const PLAYGROUND_PREVIEW_SHELL_URL =
 // Multiplayer (a loja oferece o complemento oculto e o editor abre as quatro telas). Sem o
 // parâmetro, o playground se comporta como o Estúdio dos alunos. Ver `src/studio/multiplayer-lab.ts`.
 export const PLAYGROUND_MULTIPLAYER_LAB = initialQuery.get('multiplayer-lab') === '1'
+
+// `?multiplayer-online=http://127.0.0.1:<porta>&pessoa=a` (junto com o laboratório): o ensaio da
+// sala online no navegador liga o editor ao BFF de teste (`multiplayer/tests/e2e/online-stack.ts`)
+// no lugar das rotas do app, como uma pessoa da equipe. Só endereços desta máquina.
+function playgroundMultiplayerOnline(): { readonly base: string; readonly person: string } | null {
+  const raw = initialQuery.get('multiplayer-online')
+  const person = initialQuery.get('pessoa') ?? ''
+  if (!PLAYGROUND_MULTIPLAYER_LAB || !raw || !/^[a-z]$/.test(person)) return null
+  let url: URL
+  try {
+    url = new URL(raw)
+  } catch {
+    return null
+  }
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname)) return null
+  return { base: url.origin, person }
+}
+export const PLAYGROUND_MULTIPLAYER_ONLINE = playgroundMultiplayerOnline()

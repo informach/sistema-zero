@@ -81,7 +81,14 @@ export interface GatewayProcess {
   stop(): Promise<void>
 }
 
-export async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
+/**
+ * `socketOrigins`: origens a mais que podem abrir o socket, além da do app de teste (o editor do
+ * ensaio no navegador, em loopback: a borda só aceita https ou http de loopback).
+ */
+export async function startGateway(
+  serviceEndpoint: string,
+  options: { socketOrigins?: readonly string[] } = {},
+): Promise<GatewayProcess> {
   const port = await availablePort()
   const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
     cwd: resolve(import.meta.dir, '../../../api-gateway'),
@@ -102,7 +109,7 @@ export async function startGateway(serviceEndpoint: string): Promise<GatewayProc
       JWT_AUDIENCE: AUDIENCE,
       MULTIPLAYER_URL: serviceEndpoint,
       MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
-      MULTIPLAYER_SOCKET_ORIGINS: GATEWAY_ORIGIN,
+      MULTIPLAYER_SOCKET_ORIGINS: [GATEWAY_ORIGIN, ...(options.socketOrigins ?? [])].join(','),
     },
     stdout: 'ignore',
     stderr: 'pipe',

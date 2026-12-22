@@ -1,0 +1,92 @@
+import { OnlineRoomRefusal, type StudioMultiplayerOnline } from '@sistemazero/studio'
+
+/**
+ * O adaptador da sala online do ensaio no navegador: o mesmo contrato e as mesmas rotas do BFF dos
+ * apps (`member-shell/src/lib/multiplayer-online.ts`), apontados para o BFF de teste e com a pessoa
+ * do ensaio no lugar da sessão do app. O bilhete de upgrade vai direto para o host do navegador.
+ */
+export function createPlaygroundMultiplayerOnline(options: {
+  readonly base: string
+  readonly person: string
+}): StudioMultiplayerOnline {
+  const record = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value)
+  const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
+
+  async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
+    const response = await fetch(`${options.base}/api/multiplayer/salas${path}`, {
+      ...init,
+      headers: {
+        ...(init.headers as Record<string, string>),
+        'x-pessoa-do-ensaio': options.person,
+      },
+      signal,
+      cache: 'no-store',
+    })
+    const body: unknown = await response.json().catch(() => null)
+    if (!response.ok)
+      throw new OnlineRoomRefusal(
+        record(body) && record(body.error) && text(body.error.code)
+          ? body.error.code
+          : `HTTP_${response.status}`,
+      )
+    return body
+  }
+  const post = (body: unknown, headers: Record<string, string> = {}): RequestInit => ({
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  })
+  const room = (roomId: string, action: string) => `/${encodeURIComponent(roomId)}/${action}`
+
+  return {
+    async createRoom({ projectId, idempotencyKey, signal }) {
+      const body = await call(
+        '',
+        post(
+          { origin: { kind: 'saved-project', projectId } },
+          { 'idempotency-key': idempotencyKey },
+        ),
+        signal,
+      )
+      const created = record(body) && record(body.room) ? body.room : null
+      if (!created || !text(created.roomId) || typeof created.generation !== 'number')
+        throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+      return { roomId: created.roomId, generation: created.generation }
+    },
+    async admit({ roomId, generation, signal }) {
+      const body = await call(room(roomId, 'entrada'), post({ generation }), signal)
+      const seat = record(body) && record(body.seat) ? body.seat : null
+      if (
+        !record(body) ||
+        !seat ||
+        !text(seat.name) ||
+        !text(seat.sessionId) ||
+        !text(seat.roomId) ||
+        !text(body.upgradeTicket) ||
+        !text(body.socketUrl)
+      )
+        throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+      return {
+        seat: {
+          name: seat.name,
+          sessionId: seat.sessionId,
+          roomId: seat.roomId,
+          ...(text(seat.processId) ? { processId: seat.processId } : {}),
+          ...(text(seat.publicAddress) ? { publicAddress: seat.publicAddress } : {}),
+          ...(text(seat.reconnectionToken) ? { reconnectionToken: seat.reconnectionToken } : {}),
+        },
+        upgradeTicket: body.upgradeTicket,
+        socketUrl: body.socketUrl,
+      }
+    },
+    async artifact({ roomId, signal }) {
+      const body = await call(room(roomId, 'jogo'), { method: 'GET' }, signal)
+      if (!record(body)) throw new OnlineRoomRefusal('UPSTREAM_INCOMPATIBLE')
+      return { project: body.project, rules: body.rules, declarationRules: body.declarationRules }
+    },
+    async close({ roomId, generation, signal }) {
+      await call(room(roomId, 'fim'), post({ generation }), signal)
+    },
+  }
+}

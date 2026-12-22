@@ -39,6 +39,9 @@ export default defineConfig({
         /engine-regions\.spec\.ts/,
         // A medida dos mundos grandes só vale numa placa de vídeo de verdade (`playwright.gpu.config.ts`).
         /grande-gpu\.spec\.ts/,
+        // A sala online precisa do BFF, da borda e do serviço de salas do ensaio (job próprio:
+        // `playwright.multiplayer-online.config.ts`).
+        /multiplayer-editor-online\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],

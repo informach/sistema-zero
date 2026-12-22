@@ -1,0 +1,164 @@
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
+
+/**
+ * A sala ONLINE do Jogo 2D no editor de verdade (`playwright.multiplayer-online.config.ts`): duas
+ * pessoas da equipe, cada uma na sua janela do editor, jogam a mesma sala pela borda e pelo serviço
+ * de salas reais. `a` guarda o projeto na conta e abre a sala; `b` entra com o código. O jogo de
+ * cada tela é o que o servidor conferiu e compilou, e o kernel do servidor decide o movimento.
+ */
+const repo = fileURLToPath(new URL('../../../', import.meta.url))
+const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5410}`
+let project = ''
+
+test.beforeAll(() => {
+  project = execFileSync(
+    'bun',
+    ['--no-env-file', 'packages/studio/e2e/fixtures/multiplayer-editor-lab/project.ts'],
+    { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
+  )
+})
+
+interface Person {
+  readonly page: Page
+  readonly errors: string[]
+}
+
+/** Uma pessoa da equipe com o editor aberto no projeto Jogo 2D e a aba do laboratório. */
+async function openEditor(browser: Browser, person: 'a' | 'b'): Promise<Person> {
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning')
+      errors.push(`[${person}] ${message.text()}`)
+  })
+  page.on('pageerror', (error) => errors.push(`[${person}] ${error.message}`))
+  await page.goto(
+    `/?multiplayer-lab=1&multiplayer-online=${encodeURIComponent(stack)}&pessoa=${person}`,
+  )
+  await page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'coleta.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(project),
+  })
+  await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await expect(online(page)).toBeVisible()
+  return { page, errors }
+}
+
+const online = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
+const status = (page: Page) => online(page).locator('[data-online-status]')
+
+/** A fase da sala online; fora do esperado, a falha leva o texto da tela e os erros. */
+async function expectPhase(person: Person, phase: string, timeout = 60_000) {
+  try {
+    await expect(online(person.page)).toHaveAttribute('data-phase', phase, { timeout })
+  } catch (error) {
+    const shown = await status(person.page)
+      .textContent()
+      .catch(() => null)
+    const detail = await online(person.page)
+      .locator('details pre')
+      .textContent({ timeout: 1_000 })
+      .catch(() => null)
+    throw new Error(
+      `${String(error)}\nTela: ${shown ?? '(sem texto)'}\nDetalhe: ${detail ?? '(nenhum)'}\n${person.errors.slice(-12).join('\n')}`,
+    )
+  }
+}
+
+/** A tela do jogo da sala (o quadro protegido que a execução online liga). */
+async function screenOf(person: Person): Promise<Frame> {
+  const frame = online(person.page).locator('iframe[data-online-screen]')
+  await expect(frame).toHaveCount(1, { timeout: 30_000 })
+  await expect(
+    person.page.frameLocator('iframe[data-online-screen]').locator('body'),
+  ).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+  const handle = await frame.elementHandle()
+  const content = await handle?.contentFrame()
+  if (!content) throw new Error('A tela da sala não abriu.')
+  return content
+}
+
+interface Facts {
+  readonly slot: number
+  readonly players: number
+  readonly x: number
+}
+const facts = (frame: Frame) =>
+  frame.evaluate(() => (window as unknown as { fatosDoAutor(): Facts }).fatosDoAutor() as Facts)
+const connected = (frame: Frame, slot: number) =>
+  frame.evaluate(
+    (player) =>
+      (window as unknown as { mp: { isConnected(p: number): boolean } }).mp.isConnected(player),
+    slot,
+  )
+
+/** Segura a seta para a direita na tela da pessoa até o kernel do servidor mover o personagem. */
+async function walkRight(person: Person, frame: Frame) {
+  const before = (await facts(frame)).x
+  await online(person.page).locator('iframe[data-online-screen]').click()
+  await person.page.keyboard.down('ArrowRight')
+  try {
+    await expect
+      .poll(async () => (await facts(frame)).x, { timeout: 20_000 })
+      .toBeGreaterThan(before + 2)
+  } finally {
+    await person.page.keyboard.up('ArrowRight')
+  }
+}
+
+test('duas pessoas da equipe jogam a mesma sala online do Jogo 2D pelo editor', async ({
+  browser,
+}) => {
+  test.setTimeout(240_000)
+  const a = await openEditor(browser, 'a')
+  const b = await openEditor(browser, 'b')
+
+  // `a` abre a sala do projeto guardado na conta e recebe o código.
+  await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expectPhase(a, 'lobby', 90_000)
+  const code = (await online(a.page).locator('[data-online-code]').textContent())?.trim() ?? ''
+  expect(code).toMatch(/^[0-9a-f-]{36}\.\d+$/)
+
+  // `b` entra com o código, na outra janela.
+  await online(b.page).locator('[data-online-code-input]').fill(code)
+  await online(b.page).getByRole('button', { name: 'Entrar na sala' }).click()
+  await expectPhase(b, 'lobby', 60_000)
+  for (const person of [a, b])
+    await expect(status(person.page)).toContainText('Na sala: 2 de 4', { timeout: 30_000 })
+
+  // As duas dizem que estão prontas; só quem abriu começa a partida.
+  for (const person of [a, b])
+    await online(person.page).getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(status(a.page)).toContainText('Prontos: 2', { timeout: 30_000 })
+  await expect(online(b.page).getByRole('button', { name: 'Começar a partida' })).toHaveCount(0)
+  await online(a.page).getByRole('button', { name: 'Começar a partida' }).click()
+  for (const person of [a, b]) await expectPhase(person, 'playing')
+
+  // Cada tela é um jogador diferente da MESMA partida.
+  const screenA = await screenOf(a)
+  const screenB = await screenOf(b)
+  const [factsA, factsB] = [await facts(screenA), await facts(screenB)]
+  expect(new Set([factsA.slot, factsB.slot]).size).toBe(2)
+  expect(factsA.players).toBe(2)
+  expect(factsB.players).toBe(2)
+  expect(await connected(screenA, factsB.slot)).toBe(true)
+  expect(await connected(screenB, factsA.slot)).toBe(true)
+
+  // O teclado de cada janela vira entrada da partida; o servidor move e a tela confirma.
+  await walkRight(a, screenA)
+  await walkRight(b, screenB)
+
+  // `b` sai pela tela: a partida de `a` vê o lugar de `b` vago.
+  await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
+  await expectPhase(b, 'closed')
+  await expect.poll(() => connected(screenA, factsB.slot), { timeout: 20_000 }).toBe(false)
+
+  await online(a.page).getByRole('button', { name: 'Sair da sala' }).click()
+  await expectPhase(a, 'closed')
+  await expect(online(a.page).locator('iframe[data-online-screen]')).toHaveCount(0)
+})

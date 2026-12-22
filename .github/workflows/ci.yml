@@ -1650,6 +1650,66 @@ jobs:
           path: packages/studio/.cache/playwright-results
           retention-days: 7
 
+  # A sala online do Jogo 2D no editor de verdade: duas janelas do editor (Chromium) jogam a mesma
+  # sala pelo BFF, pela borda e pelo serviço de salas reais, com Postgres e Redis descartáveis em
+  # Docker (`packages/studio/playwright.multiplayer-online.config.ts`).
+  multiplayer-online-browser:
+    name: multiplayer-online-browser
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para a sala
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      - name: Compilar o playground de produção antes da prontidão do servidor
+        working-directory: packages/studio
+        timeout-minutes: 5
+        env:
+          E2E_PORT: '5196'
+        run: node scripts/serve-e2e.ts --build-only
+
+      - name: Sala online do Jogo 2D com duas pessoas no editor
+        working-directory: packages/studio
+        env:
+          E2E_PREBUILT: '1'
+          E2E_PORT: '5196'
+        run: bunx playwright test --config playwright.multiplayer-online.config.ts
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-online-browser
+          path: packages/studio/.cache/multiplayer-online-results
+          retention-days: 7
+          include-hidden-files: true
+
   molda-cenarios-e2e:
     name: molda-cenarios-e2e
     runs-on: ubuntu-24.04
