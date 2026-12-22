@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "O ícone engana até quem tem experiência. Convide a criança a apostar no que vai abrir antes de testar. Se ela apontar o favorito, pergunte o que esse botão guarda. Espere o resultado e deixe que ela mude de ideia."
+        "markdown": "Com crianças de 5 a 10 anos, troque a explicação por um teste. Peça uma aposta antes: o que vai abrir sem internet? Desliguem a rede em casa, tentem abrir e deixem que a criança mude de ideia com o que viu. O coração ou a estrela de um aplicativo costumam guardar só o caminho; baixar guarda o conteúdo no aparelho.\n\nCom quem tem de 11 a 17 anos, o trabalho é da pessoa. Em vez de salvar por ela, pergunte como ela acharia a versão de ontem se precisasse. Deixe que ela escolha os nomes e onde guardar. A sua parte é perguntar antes de agir e conferir junto, se ela quiser."
       }
     },
     {
@@ -123,30 +123,30 @@
         "kind": "interactive",
         "title": "Uma cópia para o caminho",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Qual alternativa deixa os dois originais disponíveis?"],
+        "hints": ["Se o colega pedir o slide antigo amanhã, de onde ele sairia?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Na saída, a criança aponta para o favorito do mapa e diz que já está salvo. No caminho não haverá sinal.\",\"scene\":\"\",\"items\":[[\"O coração já mostra que está guardado.\",\"Sem rede, o atalho aponta para um site que não abre.\",\"\"],[\"Deixe que eu baixe tudo para você.\",\"O arquivo fica disponível, mas a criança continua sem saber como verificar uma cópia.\",\"\"],[\"Como podemos descobrir agora se vai abrir?\",\"Uma cópia de teste abre com a rede simulada desligada. A criança compara o que conseguiu consultar.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A adolescente de catorze anos apresenta um trabalho amanhã. A apresentação está só num link, e a internet da escola costuma falhar.\",\"scene\":\"\",\"items\":[[\"Baixar você mesmo a apresentação no pen drive dela.\",\"A apresentação vai abrir, mas ela não aprendeu a conferir uma cópia.\",\"\"],[\"Dizer que o link basta, porque a escola tem internet.\",\"Se a rede falhar, ela fica sem a apresentação na hora de falar.\",\"\"],[\"Perguntar como ela vai abrir se a rede falhar e combinar um teste em casa, com o wi-fi desligado.\",\"Ela vê que o link não abre sem rede e decide levar uma cópia baixada.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "A versão antiga tem um desenho que sumiu na nova. Como recuperar sem perder as mudanças?",
+          "prompt": "Na véspera, ela muda três slides e quer apagar a versão antiga. Um colega pode pedir um slide que saiu. O que propor?",
           "choices": [
             {
               "id": "a",
-              "label": "Gravar o arquivo antigo por cima do novo."
+              "label": "Salvar por cima e refazer o slide se o colega pedir."
             },
             {
               "id": "b",
-              "label": "Renomear o favorito para “versão nova”."
+              "label": "Mandar ao colega o link da versão nova."
             },
             {
               "id": "c",
-              "label": "Criar outra versão e trazer o desenho antigo."
+              "label": "Salvar a nova com outro nome e manter a antiga."
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Uma terceira cópia preserva as duas fontes para comparação."
+          "explanation": "Uma versão com outro nome preserva as duas para comparar e recuperar."
         }
       }
     },
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDesenhem o mapa e escrevam o endereço onde ele está guardado em outro papel. Qual dos dois ajuda longe da gaveta?\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nFaçam dois cartões: num, desenhem a figurinha inteira; no outro, escrevam só em que gaveta ela está. Fechem a gaveta: qual cartão ainda mostra a figurinha? Com os maiores, escrevam três versões de um bilhete, com nome e data, e peçam a alguém que ache a do meio.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Uma cópia para o caminho",
-      "objective": "Desenhem o mapa e escrevam o endereço onde ele está guardado em outro papel. Qual dos dois ajuda longe da gaveta?",
+      "objective": "Façam dois cartões: num, desenhem a figurinha inteira; no outro, escrevam só em que gaveta ela está. Fechem a gaveta: qual cartão ainda mostra a figurinha? Com os maiores, escrevam três versões de um bilhete, com nome e data, e peçam a alguém que ache a do meio.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

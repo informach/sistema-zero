@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Você pode brincar de robô e pedir que a criança dê os comandos. Depois de alguns passos, mude o sinal no papel. Deixe que ela diga o que o robô deveria observar antes de continuar."
+        "markdown": "Com crianças de 5 a 10 anos, brinque de robô: a criança dá os comandos, e você só faz o que ela mandou. Quando algo atrapalhar o caminho, deixe que ela desenhe os passos no papel e teste com o dedo antes de mandar de novo.\n\nCom quem tem de 11 a 17 anos, numa rotina nova, como ir sozinho a algum lugar, conversem sobre onde é preciso conferir a cada vez, e não só sobre o caminho decorado. Deixe que a pessoa marque os pontos de parar e olhar, e acompanhe as primeiras vezes."
       }
     },
     {
@@ -123,30 +123,30 @@
         "kind": "interactive",
         "title": "Um caminho seguro",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Em qual situação os dois robôs deveriam agir de formas diferentes?"],
+        "hints": ["Em qual situação o personagem deveria andar, e em qual deveria parar?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Uma cadeira bloqueia o caminho do robô de papel. A criança insiste na sequência de ontem.\",\"scene\":\"\",\"items\":[[\"Eu movo a cadeira a cada rodada.\",\"A rota funciona só com intervenção externa.\",\"\"],[\"O que o robô percebe antes de dar o passo?\",\"A criança acrescenta uma verificação e consegue parar antes da cadeira.\",\"\"],[\"Dê o mesmo passo mais depressa.\",\"A velocidade muda e a colisão continua.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"No jogo que está criando, o menino de dez anos fez o personagem andar cinco passos para a frente. Quando mudou uma pedra de lugar, o personagem passou a bater nela, e ele quer apagar o jogo.\",\"scene\":\"\",\"items\":[[\"Sugerir que o personagem ande mais rápido.\",\"A velocidade muda, e a batida continua.\",\"\"],[\"Perguntar o que o personagem poderia conferir antes de cada passo.\",\"Ele acrescenta uma verificação, e o personagem para antes da pedra.\",\"\"],[\"Mover a pedra de volta para o lugar antigo.\",\"O personagem volta a passar, mas só enquanto nada mudar.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Se o caminho está livre, como distinguir um sensor útil de um robô que nunca se move?",
+          "prompt": "Com o caminho livre, como saber se a verificação não deixou o personagem parado para sempre?",
           "choices": [
             {
               "id": "a",
-              "label": "Mudar a cor da barreira mantendo tudo bloqueado."
+              "label": "Trocar a cor da pedra e testar de novo."
             },
             {
               "id": "b",
-              "label": "Observar o avanço sem barreira."
+              "label": "Testar também sem nenhuma pedra."
             },
             {
               "id": "c",
-              "label": "Testar só a parada."
+              "label": "Testar só com a pedra bem na frente do personagem."
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Um bom teste observa tanto o avanço quanto a parada."
+          "explanation": "Um bom teste observa o avanço no caminho livre e a parada diante da pedra."
         }
       }
     },
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nDesenhem uma trilha no chão ou no papel e brinquem de robô. Mudem o obstáculo de lugar sem avisar e testem a lista de passos de novo. Com os maiores, escrevam uma regra com se, como: se tiver algo na frente, pare.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Um caminho seguro",
-      "objective": "Desenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.",
+      "objective": "Desenhem uma trilha no chão ou no papel e brinquem de robô. Mudem o obstáculo de lugar sem avisar e testem a lista de passos de novo. Com os maiores, escrevam uma regra com se, como: se tiver algo na frente, pare.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

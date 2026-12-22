@@ -122,7 +122,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Pense numa sala em que pessoas entram e saem. Faça uma fotografia imaginária em cada mudança. Pergunte qual dessas fotos mostraria mais gente ao mesmo tempo."
+        "markdown": "Com crianças de 5 a 10 anos, brinquem de anotar a cada mudança: um risquinho para cada pessoa que entra e um apagadinho para cada uma que sai, na ordem. Depois pergunte em que momento havia mais gente. O fim da brincadeira pode esconder o momento mais cheio.\n\nCom quem tem de 11 a 17 anos, quando houver uma fila ou um horário em disputa, peça que a própria pessoa monte o modelo, com uma hipótese de chegada escrita. Testem duas hipóteses e deixem que ela negocie com os números na mão."
       }
     },
     {
@@ -131,14 +131,14 @@
         "kind": "interactive",
         "title": "O pico que ninguém viu",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Mova uma peça para cada pessoa atendida. Observe o que sobrou."],
+        "hints": ["Mova uma peça para cada criança atendida e veja o que sobrou."],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"No fim da brincadeira há duas pessoas na sala. Alguém conclui que nunca houve mais de duas.\",\"scene\":\"\",\"items\":[[\"Fotografe apenas o fim da rodada.\",\"A imagem final preserva o saldo e esconde a lotação anterior.\",\"\"],[\"Vamos reconstruir quem entrou antes das saídas?\",\"As peças mostram cinco juntas antes de três saírem.\",\"\"],[\"Some todas as entradas do dia.\",\"Entradas em horários distintos viram uma multidão que talvez nunca tenha existido.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Na escola, até oito crianças podem ficar na quadra no recreio. A menina de dez anos anotou só quantas estavam lá no fim e diz que nunca passou de oito.\",\"scene\":\"\",\"items\":[[\"Aceitar a anotação do fim do recreio.\",\"O número final esconde o momento mais cheio.\",\"\"],[\"Reconstruir com ela quem entrou e quem saiu, na ordem.\",\"A lista mostra mais de oito crianças juntas antes de algumas saírem.\",\"\"],[\"Somar todas as entradas do recreio.\",\"Crianças que entraram em horários diferentes viram uma multidão que talvez nunca existiu.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Chegam seis de uma vez. Cabem quatro por rodada. Quantas pessoas ainda esperam após a primeira?",
+          "prompt": "Chegam seis crianças de uma vez, e cabem quatro por rodada. Quantas ainda esperam depois da primeira?",
           "choices": [
             {
               "id": "a",
@@ -146,7 +146,7 @@
             },
             {
               "id": "b",
-              "label": "Nenhuma."
+              "label": "Nenhuma, porque a rodada atende quem chegou."
             },
             {
               "id": "c",
@@ -154,7 +154,7 @@
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "Quatro saem da fila e duas passam para a próxima rodada."
+          "explanation": "Quatro saem da fila na primeira rodada, e duas passam para a próxima."
         }
       }
     },
@@ -162,7 +162,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nDistribuam seis objetos em duas rodadas de três e depois em uma de seis. Comparem a espera.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nCom seis objetos, brinquem de atender quatro por rodada: primeiro chegam três e três, depois os seis de uma vez. Comparem quem espera. Com os maiores, anotem a fila de uma manhã de verdade e testem outra hipótese de horário.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -184,7 +184,7 @@
     {
       "key": "parte-2",
       "title": "Em família · O pico que ninguém viu",
-      "objective": "Distribuam seis objetos em duas rodadas de três e depois em uma de seis. Comparem a espera.",
+      "objective": "Com seis objetos, brinquem de atender quatro por rodada: primeiro chegam três e três, depois os seis de uma vez. Comparem quem espera. Com os maiores, anotem a fila de uma manhã de verdade e testem outra hipótese de horário.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

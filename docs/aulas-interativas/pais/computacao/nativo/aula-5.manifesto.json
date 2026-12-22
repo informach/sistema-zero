@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Comece com algo pequeno que possa ser descartado. A pergunta sobre o que precisa funcionar ajuda a escolher o teste. Se o medo é perder o desenho, abrir depressa diz pouco sobre recuperação."
+        "markdown": "Com crianças de 5 a 10 anos, quando uma tarefa cansa, proponha comparar dois jeitos e contar o trabalho de cada um, como quantas meias ela olhou. Quem compara é a criança. Um jeito organizado costuma pesar menos quando a pilha cresce.\n\nCom quem tem de 11 a 17 anos, antes de escolher uma ferramenta, pergunte o que precisa funcionar até o fim do trabalho. Proponha um teste pequeno, com algo que pode ser descartado, e deixe a escolha com a pessoa."
       }
     },
     {
@@ -123,30 +123,30 @@
         "kind": "interactive",
         "title": "Escolher pelo que funciona",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["O que precisamos manter igual para comparar o trabalho?"],
+        "hints": ["O que precisa ficar igual nas duas tentativas para a comparação valer?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"Um aplicativo de desenho abre rápido. Outro guarda o trabalho quando a sessão termina. O medo é perder um desenho longo.\",\"scene\":\"\",\"items\":[[\"Escolha o primeiro que abrir.\",\"O cronômetro mede a abertura, sem revelar se o desenho foi guardado.\",\"\"],[\"Teste direto com seu único desenho.\",\"A experiência coloca em risco justamente a obra que se quer preservar.\",\"\"],[\"Vamos fazer um rabisco e testar se ele volta?\",\"Ao reabrir, um aplicativo recupera o rabisco e o outro mostra uma página vazia.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A menina de nove anos vai guardar as fotos do passeio da escola e quer o aplicativo que tem os filtros mais bonitos. O que ela mais quer é não perder as fotos.\",\"scene\":\"\",\"items\":[[\"Escolher pelos filtros, que é o que ela quer agora.\",\"Os filtros agradam, mas ninguém conferiu se as fotos ficam guardadas.\",\"\"],[\"Testar direto com as fotos do passeio.\",\"O teste arrisca justamente as fotos que ela quer guardar.\",\"\"],[\"Perguntar o que precisa funcionar e testar os dois aplicativos com duas fotos de ensaio.\",\"Ela vê qual aplicativo ainda mostra as fotos depois de fechar e abrir de novo.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Sem instalar nada, como comparar duas formas de organizar oito cartas?",
+          "prompt": "Sem instalar nada, como comparar dois jeitos de organizar oito cartas?",
           "choices": [
             {
               "id": "a",
-              "label": "Contar só as cartas."
+              "label": "Contar as cartas."
             },
             {
               "id": "b",
-              "label": "Cronometrar só a preparação das caixas antes de começar."
+              "label": "Cronometrar só a preparação das caixas."
             },
             {
               "id": "c",
-              "label": "Contar as ações na mesma tarefa."
+              "label": "Contar as ações de cada jeito na mesma tarefa."
             }
           ],
           "correctChoiceId": "c",
-          "explanation": "A mesma entrada permite comparar o esforço das rotinas."
+          "explanation": "A mesma entrada permite comparar o esforço das duas rotinas."
         }
       }
     },
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nGuardem um desenho de ensaio em duas pastas de papel. Outra pessoa deve encontrá-lo e continuar.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nEmbaralhem oito cartas e procurem um par de dois jeitos: olhando todas ou separando antes por cor. Contem quantas cartas olharam em cada jeito. Com os maiores, guardem um desenho de ensaio em duas pastas de papel e vejam em qual outra pessoa encontra e continua.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Escolher pelo que funciona",
-      "objective": "Guardem um desenho de ensaio em duas pastas de papel. Outra pessoa deve encontrá-lo e continuar.",
+      "objective": "Embaralhem oito cartas e procurem um par de dois jeitos: olhando todas ou separando antes por cor. Contem quantas cartas olharam em cada jeito. Com os maiores, guardem um desenho de ensaio em duas pastas de papel e vejam em qual outra pessoa encontra e continua.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

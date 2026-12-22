@@ -10,15 +10,17 @@ Quem guarda o ingresso de um jogo só como link no e-mail pode ficar parado na c
 
 **Em família**
 
-O ícone engana até quem tem experiência. Convide a criança a apostar no que vai abrir antes de testar. Se ela apontar o favorito, pergunte o que esse botão guarda. Espere o resultado e deixe que ela mude de ideia.
+Com crianças de 5 a 10 anos, troque a explicação por um teste. Peça uma aposta antes: o que vai abrir sem internet? Desliguem a rede em casa, tentem abrir e deixem que a criança mude de ideia com o que viu. O coração ou a estrela de um aplicativo costumam guardar só o caminho; baixar guarda o conteúdo no aparelho.
+
+Com quem tem de 11 a 17 anos, o trabalho é da pessoa. Em vez de salvar por ela, pergunte como ela acharia a versão de ontem se precisasse. Deixe que ela escolha os nomes e onde guardar. A sua parte é perguntar antes de agir e conferir junto, se ela quiser.
 
 **Situação para discutir**
 
-Na saída, a criança aponta para o favorito do mapa e diz que já está salvo. No caminho não haverá sinal.
+A adolescente de catorze anos apresenta um trabalho amanhã. A apresentação está só num link, e a internet da escola costuma falhar.
 
 **Sem tela**
 
-Desenhem o mapa e escrevam o endereço onde ele está guardado em outro papel. Qual dos dois ajuda longe da gaveta?
+Façam dois cartões: num, desenhem a figurinha inteira; no outro, escrevam só em que gaveta ela está. Fechem a gaveta: qual cartão ainda mostra a figurinha? Com os maiores, escrevam três versões de um bilhete, com nome e data, e peçam a alguém que ache a do meio.
 
 ### 2. O combinado da vez
 
@@ -30,15 +32,17 @@ No prédio da Débora, duas famílias reservaram o salão de festas para o mesmo
 
 **Em família**
 
-Uma disputa de vez pode virar uma regra que todos conseguem verificar. Deixe os pedidos visíveis na mesa. Quem ainda não entrou também precisa aparecer no plano.
+Com crianças de 5 a 10 anos, troque o "seja justo" por uma regra que dá para ver: fichas na geladeira, chinelos em fila, palitos com nomes. Quem ainda não escreve pode usar um desenho na ficha. Combine também o que acontece com quem espera, para a regra servir a todos.
+
+Com quem tem de 11 a 17 anos, deixe que a própria pessoa escreva as etapas do combinado. Pergunte em que momento ela confere o limite antes de prometer. Se a ordem falhar, ela mesma conserta e avisa quem ficou de fora.
 
 **Situação para discutir**
 
-Dois irmãos disputam o último turno do jogo. A regra era seguir a ordem dos pedidos.
+Na festa de aniversário, o menino de seis anos cuida do pula-pula e quer escolher quem entra pelo amigo mais legal.
 
 **Sem tela**
 
-Usem cartões sem nomes. Troquem a ordem de chegada e perguntem quem espera e por quê.
+Façam uma fila de chinelos ou de fichas para uma brincadeira e testem com um pedido a mais do que as vagas. O que acontece com quem não entra? Com os maiores, peçam que escrevam as etapas de um combinado e troquem duas de lugar para ver o que muda.
 
 ### 3. Quando a caixa fica vazia
 
@@ -50,15 +54,17 @@ Na entrada do estacionamento de um mercado, um painel mostra as vagas livres de 
 
 **Em família**
 
-É fácil prometer a mesma peça duas vezes quando só olhamos para a quantidade inicial. Mova uma peça de verdade. Espere a criança indicar o que restou antes de atender de novo.
+Com crianças de 5 a 10 anos, ensaie a regra com objetos de verdade, como tampinhas, e comece com poucos. Pergunte o que acontece com um e com nenhum. Se a regra não tiver resposta para quando acaba, deixe que a criança complete.
+
+Com quem tem de 11 a 17 anos, quando uma regra parece pronta, pergunte que número fica bem no limite. Testar só com números grandes esconde o erro. Deixe o teste com a pessoa e pergunte o que ela observou.
 
 **Situação para discutir**
 
-Há uma peça livre e dois pedidos. A criança separou uma peça para cada boneco no desenho.
+O adolescente de quinze anos organiza a carona para o jogo do time com a regra do ano passado. Naquela época, o carro levava cinco; o deste ano leva quatro.
 
 **Sem tela**
 
-Experimentem começar com zero, uma e duas tampinhas. Peça à criança que preveja a primeira espera.
+Com tampinhas, ensaiem a regra de dar uma para cada um, começando com duas, uma e nenhuma. O que acontece com quem chega depois? Com os maiores, mudem a quantidade inicial e procurem o número em que a resposta muda.
 
 ### 4. Contar sem duplicar
 
@@ -70,15 +76,17 @@ Na vaquinha do futebol de sábado, a planilha juntou doze comprovantes de Pix. D
 
 **Em família**
 
-Uma linha a mais pode ser só uma repetição. Usem marcas inventadas para reconhecer o mesmo pedido mesmo que ele mude de posição. O nome de uma pessoa não é necessário.
+Com crianças de 5 a 10 anos, conte junto uma coleção que tenha marcas, como figurinhas numeradas. Pergunte como saber se duas peças são a mesma, em vez de recontar pela criança. Contar números diferentes evita contar a mesma coisa duas vezes.
+
+Com quem tem de 11 a 17 anos, numa lista ou planilha, pergunte o que identifica cada linha antes de mudar alguma coisa. A posição muda quando a lista é ordenada; um código, como o número da camisa, não muda. Deixe o teclado com a pessoa.
 
 **Situação para discutir**
 
-Uma inscrição fictícia aparece em duas folhas. A criança contou duas pessoas pelo número de linhas.
+O menino de dez anos conta, em papeizinhos, os votos da família para o nome do cachorro. O primo votou duas vezes, em papéis diferentes.
 
 **Sem tela**
 
-Desenhem cartões A, A e B. Virem um A para baixo e contem quantos códigos diferentes continuam visíveis.
+Desenhem cartões com um número atrás, repitam um deles e embaralhem. Quantos números diferentes há? Com os maiores, ordenem os cartões de outro jeito e corrijam um deles pelo número, não pela posição.
 
 ### 5. Escolher pelo que funciona
 
@@ -90,15 +98,17 @@ Para achar nomes repetidos na lista de convidados do casamento, a Débora pode c
 
 **Em família**
 
-Comece com algo pequeno que possa ser descartado. A pergunta sobre o que precisa funcionar ajuda a escolher o teste. Se o medo é perder o desenho, abrir depressa diz pouco sobre recuperação.
+Com crianças de 5 a 10 anos, quando uma tarefa cansa, proponha comparar dois jeitos e contar o trabalho de cada um, como quantas meias ela olhou. Quem compara é a criança. Um jeito organizado costuma pesar menos quando a pilha cresce.
+
+Com quem tem de 11 a 17 anos, antes de escolher uma ferramenta, pergunte o que precisa funcionar até o fim do trabalho. Proponha um teste pequeno, com algo que pode ser descartado, e deixe a escolha com a pessoa.
 
 **Situação para discutir**
 
-Um aplicativo de desenho abre rápido. Outro guarda o trabalho quando a sessão termina. O medo é perder um desenho longo.
+A menina de nove anos vai guardar as fotos do passeio da escola e quer o aplicativo que tem os filtros mais bonitos. O que ela mais quer é não perder as fotos.
 
 **Sem tela**
 
-Guardem um desenho de ensaio em duas pastas de papel. Outra pessoa deve encontrá-lo e continuar.
+Embaralhem oito cartas e procurem um par de dois jeitos: olhando todas ou separando antes por cor. Contem quantas cartas olharam em cada jeito. Com os maiores, guardem um desenho de ensaio em duas pastas de papel e vejam em qual outra pessoa encontra e continua.
 
 ### 6. Onde o pedido parou?
 
@@ -110,15 +120,17 @@ O aplicativo do posto de saúde não carrega na casa da Débora, embora o wi-fi 
 
 **Em família**
 
-A demora pode dar vontade de apertar outra vez. Contem o caminho do pedido como uma história de ida e volta. Uma resposta que ainda não chegou deixa mais de uma explicação possível.
+Com crianças de 5 a 10 anos, conte o caminho de um pedido como uma história de ida e volta: o aparelho, o roteador de casa, a internet e quem está do outro lado. Depois testem um trecho de cada vez, como abrir outro desenho. Uma resposta que não chega pode ter mais de uma explicação.
+
+Com quem tem de 11 a 17 anos, antes de trocar um aparelho ou de culpar alguém, pergunte que teste separa os trechos: outro aplicativo abre? Outras pessoas conseguem usar? Quando o serviço caiu para todos, trocar de aparelho não resolve.
 
 **Situação para discutir**
 
-A tela congelou depois do envio de uma reserva. A criança quer apertar várias vezes.
+O menino de onze anos enviou a inscrição de um campeonato de xadrez online, e a tela congelou. Ele quer clicar em Enviar várias vezes.
 
 **Sem tela**
 
-Passe um bilhete entre três pessoas. Interrompa o bilhete de volta e compare o que cada pessoa sabe.
+Passem um bilhete por três pessoas, ida e volta. Interrompam o bilhete na volta e perguntem o que cada pessoa sabe. Com os maiores, desenhem o caminho de um pedido e marquem que teste mostraria cada trecho.
 
 ### 7. Um pedido de código
 
@@ -130,15 +142,17 @@ O grupo de caminhada do bairro abriu inscrições numa planilha que pede nome, t
 
 **Em família**
 
-Diante de um pedido de segredo, interrompa o contato antes de discutir pistas. Acolha quem chamou você. Se o código já foi enviado, use o canal oficial de recuperação e reveja as sessões da conta.
+Com crianças de 5 a 10 anos, sente junto na hora de criar um perfil e pergunte, campo por campo, para que aquele dado serve. Um apelido e um desenho no lugar da foto costumam bastar. Combine que, antes de digitar qualquer informação, a criança chama um adulto.
+
+Com quem tem de 11 a 17 anos, agradeça quando a pessoa vier mostrar uma mensagem estranha, antes de discutir as pistas. Combinem uma frase para parar a conversa e um canal conhecido para conferir. Se um código ou uma senha já foi enviado, usem a recuperação oficial da conta e revejam os aparelhos conectados a ela.
 
 **Situação para discutir**
 
-Um perfil com a foto de um amigo pede um código recebido por mensagem para liberar um jogo.
+O menino de dez anos recebe, de um perfil com a foto do melhor amigo, o pedido do código que acabou de chegar por mensagem, para liberar um jogo.
 
 **Sem tela**
 
-Encenem um pedido com cartões vazios. Combinem uma frase para interromper o contato e pedir ajuda a alguém de confiança.
+Encenem um pedido com cartões em branco, sem nenhum dado de verdade. Combinem uma frase para parar a conversa e chamar um adulto de confiança. Com os maiores, listem os campos de um cadastro inventado e risquem os que não têm para quê.
 
 ### 8. O pico que ninguém viu
 
@@ -150,15 +164,17 @@ Um restaurante por quilo tem 25 cadeiras, e o dono anota a ocupação só no fim
 
 **Em família**
 
-Pense numa sala em que pessoas entram e saem. Faça uma fotografia imaginária em cada mudança. Pergunte qual dessas fotos mostraria mais gente ao mesmo tempo.
+Com crianças de 5 a 10 anos, brinquem de anotar a cada mudança: um risquinho para cada pessoa que entra e um apagadinho para cada uma que sai, na ordem. Depois pergunte em que momento havia mais gente. O fim da brincadeira pode esconder o momento mais cheio.
+
+Com quem tem de 11 a 17 anos, quando houver uma fila ou um horário em disputa, peça que a própria pessoa monte o modelo, com uma hipótese de chegada escrita. Testem duas hipóteses e deixem que ela negocie com os números na mão.
 
 **Situação para discutir**
 
-No fim da brincadeira há duas pessoas na sala. Alguém conclui que nunca houve mais de duas.
+Na escola, até oito crianças podem ficar na quadra no recreio. A menina de dez anos anotou só quantas estavam lá no fim e diz que nunca passou de oito.
 
 **Sem tela**
 
-Distribuam seis objetos em duas rodadas de três e depois em uma de seis. Comparem a espera.
+Com seis objetos, brinquem de atender quatro por rodada: primeiro chegam três e três, depois os seis de uma vez. Comparem quem espera. Com os maiores, anotem a fila de uma manhã de verdade e testem outra hipótese de horário.
 
 ### 9. Antes de repassar
 
@@ -170,15 +186,17 @@ No grupo da família chega uma mensagem em letras grandes dizendo que quem não 
 
 **Em família**
 
-Um resumo pode ser útil e ainda trazer um número antigo. Convide a criança a apontar a parte que precisa ser conferida. Mostre como você também muda de ideia quando encontra uma fonte melhor.
+Com crianças de 5 a 10 anos, diante de uma notícia, pergunte quem disse e quem pode confirmar. Procurem juntos a fonte que decide, como o aviso da escola. Enquanto nada confirma, a notícia é só uma notícia a conferir.
+
+Com quem tem de 11 a 17 anos, não proíba a ferramenta de inteligência artificial: peça que a pessoa escolha uma frase para conferir na fonte. Mostre que você também muda de ideia quando encontra uma fonte melhor. Combine que o trabalho diga quando houve ajuda de uma ferramenta.
 
 **Situação para discutir**
 
-Um resumo automático diz que o passeio é sexta. O aviso atualizado da escola diz quinta.
+A menina de onze anos usou um resumo automático do aviso do passeio, que diz sexta. O aviso atualizado da escola diz quinta.
 
 **Sem tela**
 
-Façam dois convites fictícios com datas de emissão diferentes. Peça que apontem a evidência da mudança.
+Façam dois convites de mentira com datas de emissão diferentes e peçam que a criança aponte qual vale e por quê. Com os maiores, escolham uma frase de um resumo e procurem onde ela pode ser conferida.
 
 ### 10. Parar e investigar
 
@@ -190,15 +208,17 @@ O médico receitou à Débora um remédio de 8 em 8 horas, por 2 dias. No aplica
 
 **Em família**
 
-Quando uma tentativa termina cedo, pergunte se foi o brinquedo que acabou ou se fomos nós que paramos de observar. Uma rodada um pouco maior ajuda a testar essa diferença.
+Com crianças de 5 a 10 anos, quando algo demora, combine um limite de espera, como contar até cem, e o que fazer depois. Diga que parar no limite é um combinado, não uma prova de que quebrou. Uma espera um pouco maior ajuda a separar o que travou do que só demorou.
+
+Com quem tem de 11 a 17 anos, quando a pessoa cria uma regra que produz listas, senhas ou desafios, pergunte como ela confere o que a regra produziu antes de usar. Uma lista pronta é diferente da regra que a produz, e as duas merecem teste.
 
 **Situação para discutir**
 
-O brinquedo deveria dar quatro passos. O teste termina após três e a criança diz que ele nunca vai parar.
+O adolescente de catorze anos diz que o programa da aula travou porque não terminou em cinco segundos, e quer apagar tudo.
 
 **Sem tela**
 
-Escrevam uma regra de avançar um número. Uma pessoa começa em 40 e outra executa três vezes.
+Escrevam uma regra de avançar um número, como a senha de uma lojinha. Uma pessoa começa em 40 e outra aplica a regra três vezes. Com os maiores, criem uma regra que sorteia tarefas e confiram juntos a primeira lista que ela produz.
 
 ### 11. Um caminho seguro
 
@@ -210,15 +230,17 @@ O André ganhou um robô aspirador e monta a rota dele no aplicativo, numa plant
 
 **Em família**
 
-Você pode brincar de robô e pedir que a criança dê os comandos. Depois de alguns passos, mude o sinal no papel. Deixe que ela diga o que o robô deveria observar antes de continuar.
+Com crianças de 5 a 10 anos, brinque de robô: a criança dá os comandos, e você só faz o que ela mandou. Quando algo atrapalhar o caminho, deixe que ela desenhe os passos no papel e teste com o dedo antes de mandar de novo.
+
+Com quem tem de 11 a 17 anos, numa rotina nova, como ir sozinho a algum lugar, conversem sobre onde é preciso conferir a cada vez, e não só sobre o caminho decorado. Deixe que a pessoa marque os pontos de parar e olhar, e acompanhe as primeiras vezes.
 
 **Situação para discutir**
 
-Uma cadeira bloqueia o caminho do robô de papel. A criança insiste na sequência de ontem.
+No jogo que está criando, o menino de dez anos fez o personagem andar cinco passos para a frente. Quando mudou uma pedra de lugar, o personagem passou a bater nela, e ele quer apagar o jogo.
 
 **Sem tela**
 
-Desenhem uma trilha. Troquem o bloqueio de posição sem avisar e testem a regra novamente.
+Desenhem uma trilha no chão ou no papel e brinquem de robô. Mudem o obstáculo de lugar sem avisar e testem a lista de passos de novo. Com os maiores, escrevam uma regra com se, como: se tiver algo na frente, pare.
 
 ### 12. Dividir a criação
 
@@ -230,15 +252,17 @@ O André levava uma hora para passar a limpo, numa planilha, os gastos e as vend
 
 **Em família**
 
-Quando cada pessoa usa um jeito de participar, vale combinar quem propõe a mudança e quem confere. Troquem de função e deixem uma marca de onde a história parou.
+Com crianças de 5 a 10 anos, num trabalho em dupla, combine papéis que se alternam: quem propõe e quem confere. Peça que quem parar deixe uma marca de onde a história parou. Assim, os dois decidem alguma coisa, e não só quem é mais rápido.
+
+Com quem tem de 11 a 17 anos, quando uma ferramenta automática fizer parte do trabalho, pergunte o que ela não tem como saber e quanto tempo levaria conferir. A automação tira a parte repetitiva; a decisão sobre o caso continua com a pessoa.
 
 **Situação para discutir**
 
-Para montar uma história em dupla, só uma pessoa consegue arrastar os quadros. A outra quer participar pelo teclado.
+Duas irmãs, de nove e de doze anos, montam uma história no computador. Só a mais velha consegue arrastar os quadros; a mais nova se vira melhor com o teclado.
 
 **Sem tela**
 
-Usem cartões numerados. Uma pessoa dita a ordem, outra organiza e depois invertem os papéis.
+Usem cartões numerados para montar uma história: uma pessoa dita a ordem, outra organiza, e depois trocam. Com os maiores, escolham uma tarefa automática da casa, como uma lista ou uma legenda, e combinem quem confere e quando.
 
 ### 13. Acolher no grupo
 
@@ -250,15 +274,17 @@ No grupo de mensagens do trabalho do André, alguém manda uma figurinha zomband
 
 **Em família**
 
-Escute antes de pedir detalhes. Agradeça a confiança e evite obrigar a criança a repetir o relato. Se houver risco, priorize proteção e procure ajuda adequada. Recados comuns podem esperar o horário combinado.
+Com crianças de 5 a 10 anos, quando ela contar algo que aconteceu com alguém, agradeça e escute antes de pedir detalhes. Explique que espalhar, mesmo para criticar, expõe a pessoa de novo. Decidam juntos a quem contar, como a professora. Se houver risco, a proteção vem primeiro.
+
+Com quem tem de 11 a 17 anos, negocie regras de descanso em vez de só tirar o aparelho: um horário para silenciar, um aviso de que responde depois e um caminho para o que não pode esperar. A pessoa propõe, e vocês combinam.
 
 **Situação para discutir**
 
-Uma criança mostra uma mensagem humilhante e pede que você não a espalhe.
+A adolescente de catorze anos conta que um colega postou um meme com a foto dela, e pede que você não fale nada com a escola.
 
 **Sem tela**
 
-Combinem quem procurar se algo assustar. Em risco imediato, procure proteção de um adulto e o serviço de emergência local.
+Combinem com a criança quem procurar se algo assustar ou machucar alguém, na escola e fora dela. Em risco imediato, a proteção vem primeiro: procurem um adulto e o serviço de emergência. Com os maiores, escrevam juntos uma regra de descanso do celular e o caminho para o que não pode esperar.
 
 ### 14. De quem é o desenho?
 
@@ -270,15 +296,17 @@ A Débora monta o cartaz de um bazar beneficente com uma foto encontrada numa bu
 
 **Em família**
 
-Procurem a origem da obra antes de montar o convite. O nome do autor e a permissão de uso respondem a perguntas diferentes. Uma criação própria também merece crédito.
+Com crianças de 5 a 10 anos, antes de usar um desenho achado na busca, perguntem juntos quem fez e se a página diz que pode usar. Se não diz, criar o próprio desenho é uma boa saída, e ele também merece crédito: desenho de quem fez.
+
+Com quem tem de 11 a 17 anos, quando uma informação errada circular, pergunte o que a correção precisa dizer: o que mudou, de quanto para quanto e quem confirmou. Ela vai pelos mesmos caminhos do erro e em texto, para chegar também a quem não ouve áudio. Quem escreve é a pessoa.
 
 **Situação para discutir**
 
-A família quer usar uma ilustração encontrada em uma busca. Não há indicação de licença.
+O adolescente de dezesseis anos quer usar uma música famosa no vídeo do trabalho da escola e diz que vai dar o crédito na descrição.
 
 **Sem tela**
 
-Criem um convite em papel com desenho, crédito e horário. Simulem uma alteração e destaquem o que mudou.
+Criem um convite em papel com desenho, crédito e horário. Depois simulem uma mudança de horário e escrevam a correção dizendo o que mudou. Com os maiores, procurem juntos uma imagem ou música com licença que permita o uso e escrevam o crédito.
 
 ### 15. Um plano para dois dias
 
@@ -290,15 +318,17 @@ Um posto de saúde tem 12 consultas por dia, entre manhã e tarde, e a procura �
 
 **Em família**
 
-Uma divisão que funciona hoje pode deixar alguém esperando amanhã. Mantenham os desenhos dos dois dias. Dê espaço para mais de uma proposta e perguntem quem cada uma ajuda.
+Com crianças de 5 a 10 anos, quando uma divisão parecer igual e deixar alguém esperando, olhem juntos para a procura de cada dia, como a agenda de lições. Deixe que as crianças proponham a troca e perguntem quem cada proposta ajuda.
+
+Com quem tem de 11 a 17 anos, peça que o plano seja testado em mais de uma semana, com os resultados lado a lado. Pergunte o que ele resolve e o que ainda não foi testado. O plano é da pessoa, e a conversa ajuda a ver o que ficou de fora.
 
 **Situação para discutir**
 
-A distribuição das mesas funciona no sábado. Domingo a procura muda e alguém quer apagar o primeiro desenho.
+Os primos de dez e de treze anos montaram a divisão das mesas do almoço de sábado. No domingo, chega mais gente de manhã, e um deles quer apagar o desenho de sábado.
 
 **Sem tela**
 
-Façam dois horários de uso de uma mesa. Mudem um compromisso e anotem quem ainda consegue participar.
+Façam dois horários para usar uma mesa ou um computador da casa, um para um dia calmo e outro para um dia cheio. Mudem um compromisso e anotem quem ainda consegue usar. Com os maiores, testem o plano da semana em dois cenários e guardem os dois.
 
 ### 16. Brincar sem entregar a resposta
 
@@ -310,15 +340,15 @@ Uma repetição pode caber no corpo. Faça uma palma e duas batidas de pé. Espe
 
 **Em família**
 
-Repita devagar com dois objetos da casa. Espere que a criança invente outra sequência antes de sugerir uma mudança. No primeiro ano, proponha uma sequência do cotidiano. Uma pessoa dita como guardar os materiais e outra segue os passos na ordem indicada.
+Com crianças de cinco ou seis anos, mostre um pedaço do padrão com gestos, sons ou objetos, passe a vez e espere em silêncio. Se a criança se perder, repita o pedaço mais devagar, uma vez, em vez de conduzir as mãos dela. No primeiro ano, proponha também uma sequência do dia a dia: uma pessoa dita como guardar os materiais, e a outra segue os passos na ordem.
 
 **Situação para discutir**
 
-A criança perde o ritmo de palma, pé, pé. Ela quer brincar de novo. Como começar?
+O menino de cinco anos monta uma fila de carrinhos: vermelho, azul, vermelho, azul. A irmã de nove anos diz que está errado e quer arrumar por ele.
 
 **Sem tela**
 
-Em dois minutos, alternem quem inventa e quem continua. Se preferir, use um toque e dois movimentos visíveis.
+Em dois minutos, alternem quem inventa um padrão e quem continua, com palmas, batidas na mesa ou objetos. Se o som for difícil para a criança, usem só movimentos que ela vê.
 
 ### 17. Dar uma pista e sair de cena
 
@@ -330,15 +360,15 @@ Um mapa é um modelo. Ele guarda relações que importam para uma tarefa. O rio 
 
 **Em família**
 
-Convidem alguém a usar o desenho sem explicações. Pergunte onde a pessoa parou e deixe a criança escolher o que acrescentar.
+Com crianças de sete ou oito anos, convide alguém a usar o mapa ou a explicação da criança sem ajuda. Quando a pessoa parar, pergunte à criança onde ela parou e deixe que ela escolha o que acrescentar. Uma pergunta por vez devolve a decisão para quem está fazendo.
 
 **Situação para discutir**
 
-No mapa de brinquedo, a criança desenha todas as árvores, mas a ponte sumiu. Ela pergunta se está certo.
+No mapa de brinquedo, a menina de sete anos desenhou todas as árvores do parque, mas a ponte sobre o rio sumiu. Ela pergunta se está certo.
 
 **Sem tela**
 
-Façam um mapa do quarto com três objetos. Peça que outra pessoa encontre um deles sem ouvir instruções.
+Façam um mapa do quarto com três objetos e peçam que outra pessoa encontre um deles só com o mapa, sem explicações. Quando ela parar, perguntem à criança onde e por quê.
 
 ### 18. Quando a tentativa trava
 
@@ -350,15 +380,15 @@ Na nossa grade, as linhas são lidas de cima para baixo e as colunas da esquerda
 
 **Em família**
 
-Se a procura cansar, cubra a outra linha com uma folha. Deixe a criança indicar o destino por gesto ou palavra e depois esconder uma peça para você.
+Com crianças de nove ou dez anos, quando a frustração chegar, ofereça uma pausa antes de insistir. Na volta, ofereça um apoio pequeno, como uma régua que cobre as outras linhas, e deixe que a criança decida se usa. Pedir apoio também é uma escolha, e a decisão das duas pistas continua dela.
 
 **Situação para discutir**
 
-Na caça ao tesouro, a criança troca linha por coluna e amassa a folha.
+Ontem, a menina de dez anos achou o tesouro da grade usando a régua. Hoje quer tentar sem, erra duas vezes e pede a régua de volta.
 
 **Sem tela**
 
-Desenhem uma grade de três por três em papel ou com barbante. Combinem primeiro o sentido de leitura.
+Desenhem uma grade de três por três no papel ou com barbante no chão e escondam um objeto. Combinem primeiro de que lado se começa a contar e deem duas pistas: a linha e a coluna.
 
 ### 19. Combinados sobre dados
 
@@ -370,15 +400,15 @@ No clube fictício, o código de um livro tem três caracteres e a quantidade in
 
 **Em família**
 
-Em vez de abrir um cadastro real, inventem códigos engraçados. Pergunte quais operações fariam sentido em cada coluna e quais dados vocês podem dispensar.
+Com quem tem onze ou doze anos, peça licença antes de olhar um projeto e pergunte sobre o que o projeto precisa, não sobre tudo o que está lá. Para testar, dados inventados funcionam como os verdadeiros e não expõem ninguém. Pergunte também que conta faz sentido em cada coluna: o número da camisa identifica, os gols se somam.
 
 **Situação para discutir**
 
-Uma adolescente quer simular um cadastro com contatos de colegas. Ela quer que você respeite sua privacidade.
+O menino de onze anos quer pôr no jogo que criou um ranking com o nome completo e a escola de cada amigo que jogar.
 
 **Sem tela**
 
-Inventem cartões de uma feira. Classifiquem código, quantidade e presença. Risquem um campo que não faz falta.
+Inventem cartões de uma feira com código, quantidade e se o produto está disponível. Perguntem que conta faz sentido em cada campo e risquem um campo que não faz falta.
 
 ### 20. Ajudar só quando combinado
 
@@ -390,15 +420,15 @@ Uma busca sequencial percorre uma lista em ordem. A cada posição, compara o va
 
 **Em família**
 
-Combine o tipo de ajuda desejada. Você pode ser quem escolhe o alvo enquanto o jovem testa o método. Deixe que ele decida quando quer discutir o resultado.
+Com quem tem treze ou catorze anos, pergunte que tipo de ajuda a pessoa quer antes de sugerir. Você pode escolher os casos difíceis enquanto ela testa o método, como procurar o último item ou um item que não existe. Deixe com ela a decisão de quando mostrar o resultado.
 
 **Situação para discutir**
 
-Um adolescente procura um título em uma lista grande. Ele pede tempo para tentar antes de ouvir sua sugestão.
+O adolescente de catorze anos procura um título numa lista grande. Ele pede tempo para tentar antes de ouvir a sua sugestão.
 
 **Sem tela**
 
-Combinem um intervalo curto. Escondam um cartão e testem a busca sem ele. Aceitem encerrar se a pessoa preferir.
+Combinem um tempo curto. Escondam um cartão numa pilha e testem a busca com um cartão que está no fim e com um que não está na pilha. Aceitem encerrar se a pessoa preferir.
 
 ### 21. Um projeto que pode continuar
 
@@ -410,12 +440,12 @@ Para emprestar materiais, uma equipe criou uma regra. A disponibilidade é o tot
 
 **Em família**
 
-Convide o jovem a explicar qual parte do trabalho reaproveitaria em casa. Com outra pessoa adulta, negociem uma aplicação útil e quando faria sentido revê-la.
+Com quem tem de quinze a dezessete anos, o projeto é da pessoa, e o adulto orienta. Pergunte qual é o próximo passo, que teste ela vai fazer e quando quer mostrar de novo. Combinem um dia para rever.
 
 **Situação para discutir**
 
-O jovem criou uma regra de vagas para um passeio. Quer usá-la em uma troca de livros. Como apoiar?
+A jovem de dezesseis anos criou uma regra de vagas para o passeio da turma e quer usá-la na troca de livros da escola.
 
 **Sem tela**
 
-Desenhem um plano de sete dias com um encontro para testar e outro para rever. Com adultos, perguntem primeiro que tarefa real lhes interessa.
+Desenhem juntos um plano de sete dias para um projeto da pessoa, com um dia para testar e outro para rever. Ela escolhe o projeto e o que entra no plano.

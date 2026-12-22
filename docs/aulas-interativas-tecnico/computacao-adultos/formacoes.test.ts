@@ -31,7 +31,18 @@ test('formações de Computação • percurso adulto e práticas de mediação 
     expect(indice.learner).toBe(curso.learner)
     expect(indice.lessonFiles.map((f: string) => curso.folder + '/' + f)).toEqual(curso.lessons)
     expect(curso.lessons).toHaveLength(22)
-    expect(new Set(curso.videoParts.map((v) => v.partKey)).size).toBe(42)
+    // Vídeos próprios: dois por aula. A formação de responsáveis reaproveita, na primeira parte das aulas 1 a
+    // 15, os dois vídeos da Computação do Realizador (reusedFrom), sem gravar outra versão deles.
+    const proprios = curso.videoParts.filter((v) => !('reusedFrom' in v))
+    const reaproveitados = curso.videoParts.filter((v) => 'reusedFrom' in v)
+    expect(new Set(proprios.map((v) => v.partKey)).size).toBe(42)
+    expect(reaproveitados.map((v) => v.partKey)).toEqual(
+      curso.profile === 'realizador-responsaveis'
+        ? Array.from({ length: 15 }, (_, i) =>
+            [1, 2].map((p) => `computacao-realizador-a${String(i + 1).padStart(2, '0')}-p0${p}`),
+          ).flat()
+        : [],
+    )
     for (const [i, path] of curso.lessons.slice(0, 21).entries()) {
       const doc: unknown = ler(path)
       assert(isLearningManifest(doc), path)
@@ -64,6 +75,14 @@ test('formações de Computação • percurso adulto e práticas de mediação 
         expect(texto).not.toMatch(
           /Responda|Pense e|Diga o|Guarde essa ideia|Agora é a sua vez|Vamos começar|Eu acompanho|Zappy|\?/,
         )
+      // A segunda parte da formação de responsáveis fala com quem acompanha crianças de 5 a 10 anos e
+      // com quem convive com adolescentes de 11 a 17, e nenhum texto chama quem faz o curso de "pais".
+      if (curso.profile === 'realizador-responsaveis') {
+        const familia = doc.blocks.find((b) => b.key === 'leitura-2')
+        const em = familia && 'content' in familia ? JSON.stringify(familia.content) : ''
+        if (i < 15) expect(em).toMatch(/Com crianças de 5 a 10 anos.+Com quem tem de 11 a 17 anos/)
+        expect(JSON.stringify(doc)).not.toMatch(/\bpais\b/i)
+      }
       if (i < 15) {
         const original = ler(
           'docs/aulas-interativas/realizador/computacao/nativo/aula-' + (i + 1) + '.manifesto.json',

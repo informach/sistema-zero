@@ -114,7 +114,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Procurem a origem da obra antes de montar o convite. O nome do autor e a permissão de uso respondem a perguntas diferentes. Uma criação própria também merece crédito."
+        "markdown": "Com crianças de 5 a 10 anos, antes de usar um desenho achado na busca, perguntem juntos quem fez e se a página diz que pode usar. Se não diz, criar o próprio desenho é uma boa saída, e ele também merece crédito: desenho de quem fez.\n\nCom quem tem de 11 a 17 anos, quando uma informação errada circular, pergunte o que a correção precisa dizer: o que mudou, de quanto para quanto e quem confirmou. Ela vai pelos mesmos caminhos do erro e em texto, para chegar também a quem não ouve áudio. Quem escreve é a pessoa."
       }
     },
     {
@@ -123,30 +123,30 @@
         "kind": "interactive",
         "title": "De quem é o desenho?",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["Considere o canal original e a possibilidade de ler a correção."],
+        "hints": ["O que outra pessoa precisa para encontrar a obra e conferir a permissão?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A família quer usar uma ilustração encontrada em uma busca. Não há indicação de licença.\",\"scene\":\"\",\"items\":[[\"Diga que a busca fez o desenho.\",\"O mecanismo de busca localiza a obra, sem conceder licença.\",\"\"],[\"Vamos criar outra ou procurar permissão de uso?\",\"Um desenho próprio com autoria indicada pode acompanhar o convite.\",\"\"],[\"Recorte a assinatura para sobrar espaço.\",\"A autoria foi escondida e a permissão continua ausente.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O adolescente de dezesseis anos quer usar uma música famosa no vídeo do trabalho da escola e diz que vai dar o crédito na descrição.\",\"scene\":\"\",\"items\":[[\"Sugerir que ele corte a música para ninguém reconhecer.\",\"A autoria fica escondida, e a permissão continua faltando.\",\"\"],[\"Perguntar onde ele pode ver se a música permite esse uso e procurar juntos uma com licença livre.\",\"Ele encontra uma música com licença que permite o uso e escreve o crédito pedido.\",\"\"],[\"Dizer que o crédito resolve.\",\"O nome do autor aparece, mas a permissão continua faltando.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Um áudio foi enviado com o horário antigo. Como alcançar o mesmo grupo e quem não ouve?",
+          "prompt": "A música escolhida tem uma licença que pede crédito. O que o crédito precisa dizer?",
           "choices": [
             {
               "id": "a",
-              "label": "Retificar no grupo com texto, fonte e data."
+              "label": "A obra, quem fez e a licença."
             },
             {
               "id": "b",
-              "label": "Apagar a única mensagem e esperar perguntas."
+              "label": "Só a palavra internet e o ano."
             },
             {
               "id": "c",
-              "label": "Publicar só outro áudio em rede aberta."
+              "label": "O nome do aplicativo em que o vídeo foi editado."
             }
           ],
           "correctChoiceId": "a",
-          "explanation": "A correção deve chegar ao grupo original em formato acessível."
+          "explanation": "O crédito diz o que foi usado, de quem é e com que permissão."
         }
       }
     },
@@ -154,7 +154,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nCriem um convite em papel com desenho, crédito e horário. Simulem uma alteração e destaquem o que mudou.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nCriem um convite em papel com desenho, crédito e horário. Depois simulem uma mudança de horário e escrevam a correção dizendo o que mudou. Com os maiores, procurem juntos uma imagem ou música com licença que permita o uso e escrevam o crédito.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -176,7 +176,7 @@
     {
       "key": "parte-2",
       "title": "Em família · De quem é o desenho?",
-      "objective": "Criem um convite em papel com desenho, crédito e horário. Simulem uma alteração e destaquem o que mudou.",
+      "objective": "Criem um convite em papel com desenho, crédito e horário. Depois simulem uma mudança de horário e escrevam a correção dizendo o que mudou. Com os maiores, procurem juntos uma imagem ou música com licença que permita o uso e escrevam o crédito.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

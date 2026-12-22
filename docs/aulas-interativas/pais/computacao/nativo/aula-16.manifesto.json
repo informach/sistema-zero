@@ -48,7 +48,7 @@
       "key": "leitura-2",
       "content": {
         "kind": "rich_text",
-        "markdown": "Repita devagar com dois objetos da casa. Espere que a criança invente outra sequência antes de sugerir uma mudança. No primeiro ano, proponha uma sequência do cotidiano. Uma pessoa dita como guardar os materiais e outra segue os passos na ordem indicada."
+        "markdown": "Com crianças de cinco ou seis anos, mostre um pedaço do padrão com gestos, sons ou objetos, passe a vez e espere em silêncio. Se a criança se perder, repita o pedaço mais devagar, uma vez, em vez de conduzir as mãos dela. No primeiro ano, proponha também uma sequência do dia a dia: uma pessoa dita como guardar os materiais, e a outra segue os passos na ordem."
       }
     },
     {
@@ -57,30 +57,30 @@
         "kind": "interactive",
         "title": "Brincar sem entregar a resposta",
         "instructions": "Experimente duas escolhas diferentes. Compare os efeitos e responda à pergunta abaixo.",
-        "hints": ["O padrão pode aparecer em outro som ou em outro gesto?"],
+        "hints": ["O que muda e o que fica igual quando o material muda?"],
         "required": true,
         "activity": {
           "type": "html",
-          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"A criança perde o ritmo de palma, pé, pé. Ela quer brincar de novo. Como começar?\",\"scene\":\"\",\"items\":[[\"Trocar imediatamente por cinco sons diferentes.\",\"A memória passa a pesar mais que a percepção do padrão.\",\"\"],[\"Conduzir as mãos dela até o fim.\",\"O ritmo aparece, mas fica difícil perceber se ela identificou a repetição.\",\"\"],[\"Fazer um grupo devagar e esperar que ela continue.\",\"A criança repete o grupo com o próprio corpo e escolhe quando parar.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
+          "html": "<style>\nbody{margin:0;color:#162e51;font:1rem/1.5 system-ui,sans-serif}main{padding:5px}h3{font-size:1.05rem;margin:0 0 12px}button{display:block;cursor:pointer;width:100%;background:white;min-height:48px;color:inherit;font:inherit;border:2px solid #c7d6e9;border-radius:13px;padding:10px 14px;margin:8px 0;text-align:left}button[aria-pressed=true]{border-color:#2459af;background:#e1efff}button:focus-visible{outline:3px solid #194faa;outline-offset:2px}output{display:block}article{margin:10px 0 0;border-radius:12px;background:#e0f5f0;padding:12px;border-left:5px solid #147664}article+article{background:#ebf0fa;border-color:#6682ac}small{display:block;font-weight:700}p{margin:.35em 0}b{white-space:pre-line}\n</style>\n<main><h3></h3><b></b><div></div><p role=\"status\"></p><output aria-live=\"polite\" aria-atomic=\"true\"></output></main>\n<script>\n(()=>{\n const data={\"prompt\":\"O menino de cinco anos monta uma fila de carrinhos: vermelho, azul, vermelho, azul. A irmã de nove anos diz que está errado e quer arrumar por ele.\",\"scene\":\"\",\"items\":[[\"Dizer que está tudo certo, para não ter briga.\",\"A conversa acaba, e o padrão dele fica sem ser olhado.\",\"\"],[\"Deixar a irmã arrumar, porque ela sabe mais.\",\"A fila fica pronta, e ninguém vê o que ele entendeu.\",\"\"],[\"Pedir que ele mostre o que vem depois e deixar a irmã continuar a próxima fila.\",\"Ele mostra o padrão do jeito dele, e a irmã participa sem tomar a vez.\",\"\"]]},main=document.querySelector(\"main\"),area=main.querySelector(\"output\")\n main.querySelector(\"h3\").textContent=data.prompt\n main.querySelector(\"b\").textContent=data.scene\n let history=[]\n function draw(){\n  main.querySelector('p').textContent = [\n    'Compare duas escolhas para continuar.',\n    'Agora experimente outra escolha.',\n    'Comparação feita. Responda à pergunta logo abaixo da atividade.'\n  ][history.length]\n  area.replaceChildren()\n  main.querySelectorAll(\"button\").forEach((b,i)=>{b.setAttribute(\"aria-pressed\",String(history[0]===i))})\n  history.forEach((id,i)=>{\n   const card=document.createElement(\"article\")\n   const [choice,result,why]=data.items[id]\n   for(const [tag,copy] of [[\"small\",i?\"Antes · \"+choice:\"Agora · \"+choice],[\"strong\",result],[\"p\",why]]){\n    if(copy){const e=document.createElement(tag);e.textContent=copy;card.append(e)}\n   }\n   area.append(card)\n  })\n }\n data.items.forEach(([choice],i)=>{\n  const b=document.createElement(\"button\")\n  b.textContent=choice;b.type=\"button\"\n  b.onclick=()=>{\n   history=[i,...history.filter(n=>n!==i)].slice(0,2)\n   draw()\n   window.learning.save({history:history.map(String)})\n   if(history.length===2)window.learning.participated()\n  }\n  main.querySelector(\"div\").append(b)\n })\n addEventListener(\"learning:restore\",e=>{\n  if(history.length)return\n  const ids=e.detail?.history\n  history=Array.isArray(ids)?[...new Set(ids.filter(i=>typeof i===\"string\"&&/^[0-2]$/.test(i)).map(Number).filter(i=>data.items[i]))].slice(0,2):[]\n  draw()\n })\n draw()\n new ResizeObserver(()=>window.learning.resize(Math.min(1600,Math.max(180,Math.ceil(main.getBoundingClientRect().height))))).observe(main)\n})()\n</script>\n"
         },
         "checkpoint": {
-          "prompt": "Como saber se ela reconheceu o grupo que se repete sem exigir leitura?",
+          "prompt": "Como saber se ele percebeu o pedaço que se repete, sem pedir que leia nada?",
           "choices": [
             {
               "id": "a",
-              "label": "Acelerar o ritmo."
+              "label": "Pedir que faça a fila mais depressa."
             },
             {
               "id": "b",
-              "label": "Recriar o ritmo com outros gestos."
+              "label": "Pedir que faça o mesmo padrão com outros objetos."
             },
             {
               "id": "c",
-              "label": "Nomear os sons na ordem em que apareceram uma única vez."
+              "label": "Pedir que diga as cores na ordem, uma vez."
             }
           ],
           "correctChoiceId": "b",
-          "explanation": "Recriar a estrutura mostra o que permaneceu quando os gestos mudaram."
+          "explanation": "Refazer a estrutura com outro material mostra o que ele conservou quando as peças mudaram."
         }
       }
     },
@@ -88,7 +88,7 @@
       "key": "plano",
       "content": {
         "kind": "rich_text",
-        "markdown": "**Para experimentar sem tela**\n\nEm dois minutos, alternem quem inventa e quem continua. Se preferir, use um toque e dois movimentos visíveis.\n\n**Para retomar**\n\nO que a pessoa tentou sozinha? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
+        "markdown": "**Para experimentar sem tela**\n\nEm dois minutos, alternem quem inventa um padrão e quem continua, com palmas, batidas na mesa ou objetos. Se o som for difícil para a criança, usem só movimentos que ela vê.\n\n**Para retomar**\n\nO que a criança ou o adolescente tentou sozinho? Qual pista ajudou? Combinem quando repetir a experiência com uma pequena mudança."
       }
     }
   ],
@@ -110,7 +110,7 @@
     {
       "key": "parte-2",
       "title": "Em família · Brincar sem entregar a resposta",
-      "objective": "Em dois minutos, alternem quem inventa e quem continua. Se preferir, use um toque e dois movimentos visíveis.",
+      "objective": "Em dois minutos, alternem quem inventa um padrão e quem continua, com palmas, batidas na mesa ou objetos. Se o som for difícil para a criança, usem só movimentos que ela vê.",
       "intent": "application",
       "blockKeys": ["leitura-2", "mediacao", "plano"],
       "workspaceKey": null,

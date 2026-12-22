@@ -1,21 +1,21 @@
-Qual alternativa deixa os dois originais disponíveis?|Que ação exige abrir e aproveitar uma versão anterior?
-Imagine que outra pessoa acabou de ficar com a vaga.|Que alteração permite observar a prioridade com os mesmos pedidos?
-Pense no primeiro pedido com a caixa vazia.|Qual valor o segundo pedido realmente consulta?
-Procure a marca que identifica um pedido mesmo se a cor mudar.|Crie um caso em que a quantidade de linhas supera a de pedidos válidos.
-O que precisamos manter igual para comparar o trabalho?|A ferramenta precisa recuperar o conteúdo depois de uma interrupção.
-Até onde vai a mensagem que a luz do roteador consegue comprovar?|É possível registrar uma dúvida sem prometer a vaga?
-Separe o número da vez de uma senha de acesso.|Quem controla o canal em que o pedido chegou?
-Mova uma peça para cada pessoa atendida. Observe o que sobrou.|Tente mudar uma variável de cada vez.
-Que afirmação já podemos sustentar com os avisos disponíveis?|Que diferença há entre não encontrar uma confirmação e provar um engano?
-Qual das duas opções contém uma instrução para continuar?|O que você pode executar com uma entrada diferente?
-Em qual situação os dois robôs deveriam agir de formas diferentes?|Quais comportamentos o enunciado exige em cada tipo de casa?
-Como descobrir se a história continua na ordem pretendida?|Inclua o trabalho que ainda falta até a entrega estar correta.
-O recado precisa mesmo de uma resposta agora?|Como ensaiar o pedido de ajuda sem expor novamente a pessoa?
-Considere o canal original e a possibilidade de ler a correção.|Outra pessoa conseguiria localizar a obra e consultar os termos de uso?
-Imagine a família chegando nos dois dias. Em qual deles faltaria lugar?|Mude uma condição do atendimento e preserve as outras.
-O padrão pode aparecer em outro som ou em outro gesto?|Qual registro inclui o que aconteceu e o apoio oferecido?
-Que parte da nova rota a criança pode decidir sozinha?|Qual parte do desenho altera a possibilidade de atravessar?
-Como deixar uma ajuda disponível sem indicar a resposta?|O que cada estudante terá de decidir sem a resposta da dupla?
-O código de três posições precisa continuar com três posições.|Pense numa operação válida para cada coluna e em outra que perderia informação.
-Quando o primeiro palpite falha, o que a busca faz?|Qual entrada pode encerrar a busca antes de comparar o primeiro item?
-De quem será a próxima decisão sobre o projeto?|Como descobrir o que cada participante já sabe antes de planejar o apoio?
+Que ação exige abrir e aproveitar uma versão anterior?
+Que alteração permite observar a prioridade com os mesmos pedidos?
+Qual valor o segundo pedido realmente consulta?
+Crie um caso em que a quantidade de linhas supera a de pedidos válidos.
+A ferramenta precisa recuperar o conteúdo depois de uma interrupção.
+É possível registrar uma dúvida sem prometer a vaga?
+Quem controla o canal em que o pedido chegou?
+Tente mudar uma variável de cada vez.
+Que diferença há entre não encontrar uma confirmação e provar um engano?
+O que você pode executar com uma entrada diferente?
+Quais comportamentos o enunciado exige em cada tipo de casa?
+Inclua o trabalho que ainda falta até a entrega estar correta.
+Como ensaiar o pedido de ajuda sem expor novamente a pessoa?
+Outra pessoa conseguiria localizar a obra e consultar os termos de uso?
+Mude uma condição do atendimento e preserve as outras.
+Qual registro inclui o que aconteceu e o apoio oferecido?
+Qual parte do desenho altera a possibilidade de atravessar?
+O que cada estudante terá de decidir sem a resposta da dupla?
+Pense numa operação válida para cada coluna e em outra que perderia informação.
+Qual entrada pode encerrar a busca antes de comparar o primeiro item?
+Como descobrir o que cada participante já sabe antes de planejar o apoio?
