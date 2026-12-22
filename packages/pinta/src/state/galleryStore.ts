@@ -92,12 +92,15 @@ export interface PintaGalleryState {
    * Cria um cenário grande (mapa por regiões, nativo 8) que só ocupa espaço onde a criança pinta.
    * Só um armazenamento da oficina (`workshopReader`) guarda esse formato; os outros recusam.
    */
-  createRegionMap(input: {
-    name: string
-    tilesetId: string
-    projectRef?: PintaProjectRef
-    projection?: 'isometric' | 'hexagonal'
-  }): Promise<PintaWorkshopAsset | null>
+  createRegionMap(
+    input: {
+      name: string
+      tilesetId: string
+      projectRef?: PintaProjectRef
+      projection?: 'isometric' | 'hexagonal'
+    },
+    options?: { autoName?: boolean },
+  ): Promise<PintaWorkshopAsset | null>
   /**
    * Cria a partir de um MODELO PRONTO: pode gerar VÁRIOS assets (um mapa vem com
    * o tileset). O principal recebe o nome escolhido; companheiros ganham sufixo
@@ -182,6 +185,19 @@ export function createGalleryStore(
     return new Set(
       [...assets, ...regionCards].filter(({ id }) => id !== except).map(({ name }) => name),
     )
+  }
+  // A sugestão da tela pode ter sido ocupada enquanto a criação aguardava na fila.
+  function creationName(raw: string, autoName: boolean): string | null {
+    const base = normalizeAssetName(raw)
+    if (!base) {
+      store.setState({ mutateError: COPY.newAsset.nameInvalid })
+      return null
+    }
+    const taken = names()
+    if (autoName) return uniqueName(base, taken)
+    if (!taken.has(base)) return base
+    store.setState({ mutateError: COPY.newAsset.nameTaken })
+    return null
   }
   async function displayedAsset(id: string): Promise<PintaWorkshopAsset | null> {
     const { assets, regionCards } = store.getState()
@@ -273,17 +289,9 @@ export function createGalleryStore(
     },
 
     async create(input, { autoName = false } = {}) {
-      const base = normalizeAssetName(input.name)
-      if (!base) {
-        set({ mutateError: COPY.newAsset.nameInvalid })
-        return null
-      }
-      const taken = names()
-      if (!autoName && taken.has(base)) {
-        set({ mutateError: COPY.newAsset.nameTaken })
-        return null
-      }
-      const asset = createAsset(input, autoName ? uniqueName(base, taken) : base)
+      const name = creationName(input.name, autoName)
+      if (!name) return null
+      const asset = createAsset(input, name)
       try {
         await persistOne(asset)
         set((state) => ({
@@ -298,16 +306,9 @@ export function createGalleryStore(
       }
     },
 
-    async createRegionMap(input) {
-      const name = normalizeAssetName(input.name)
-      if (!name) {
-        set({ mutateError: COPY.newAsset.nameInvalid })
-        return null
-      }
-      if (names().has(name)) {
-        set({ mutateError: COPY.newAsset.nameTaken })
-        return null
-      }
+    async createRegionMap(input, { autoName = false } = {}) {
+      const name = creationName(input.name, autoName)
+      if (!name) return null
       const sheet = get().assets.find((asset) => asset.id === input.tilesetId)
       const asset = persistence.workshopReader
         ? input.projection && sheet && isTilesetKind(sheet)
@@ -331,12 +332,9 @@ export function createGalleryStore(
     },
 
     async createPrepared(prepared) {
-      const base = normalizeAssetName(prepared.name)
-      if (!base) {
-        set({ mutateError: COPY.newAsset.nameInvalid })
-        return null
-      }
-      const asset = { ...prepared, name: uniqueName(base, names()) }
+      const name = creationName(prepared.name, true)
+      if (!name) return null
+      const asset = { ...prepared, name }
       try {
         await persistOne(asset)
         set((state) => ({ assets: upsertSorted(state.assets, asset), mutateError: null }))
@@ -626,7 +624,8 @@ export function createGalleryStore(
     load: () => enqueueMutation(actions.load),
     create: (input, options) => enqueueMutation(() => actions.create(input, options)),
     createPrepared: (asset) => enqueueMutation(() => actions.createPrepared(asset)),
-    createRegionMap: (input) => enqueueMutation(() => actions.createRegionMap(input)),
+    createRegionMap: (input, options) =>
+      enqueueMutation(() => actions.createRegionMap(input, options)),
     createFromTemplate: (input) => enqueueMutation(() => actions.createFromTemplate(input)),
     rename: (id, name) => enqueueMutation(() => actions.rename(id, name)),
     duplicate: (id) => enqueueMutation(() => actions.duplicate(id)),

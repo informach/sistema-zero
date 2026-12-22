@@ -254,8 +254,8 @@ export interface PintaHostAdapter {
     rotulo?: string
   }) => import('react').ReactNode
   /**
-   * O tamanho da folha NOVA do "Desenhar" da Faísca, escolhido pelo responsável na área dele.
-   * Ausente ou fora dos limites do cenário vetorial (16 a 2048, inteiro): 480 x 360.
+   * Referência de área escolhida pelo responsável para cenários novos da Faísca.
+   * A folha segue a proporção da Cena Viva. Sem tamanho válido, abre com 590 × 300.
    */
   newDrawingSize?: { width: number; height: number }
   /**

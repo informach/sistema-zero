@@ -1,3 +1,4 @@
+import type { Dirent } from 'node:fs'
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import {
@@ -53,24 +54,20 @@ export class FileCheckpointStore implements CheckpointBlobStore, CheckpointBlobL
 
   async list(prefix: string, limit: number): Promise<string[]> {
     const start = this.#path(prefix.replace(/\/+$/, ''))
-    let entries: string[]
+    if (limit <= 0) return []
+    let entries: Dirent[]
     try {
-      entries = await readdir(start, { recursive: true })
+      entries = await readdir(start, { recursive: true, withFileTypes: true })
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
       throw error
     }
     const keys: string[] = []
     for (const entry of entries) {
-      if (entry.endsWith('.tmp')) continue
-      const key = relative(this.#root, join(start, entry)).split(sep).join('/')
-      // Diretórios intermediários não são objetos: só o que tem bytes.
-      if (
-        await this.get(key)
-          .then((bytes) => bytes !== null)
-          .catch(() => false)
-      )
-        keys.push(key)
+      // A listagem não precisa carregar cada checkpoint na memória.
+      if (!entry.isFile() || entry.name.endsWith('.tmp')) continue
+      const key = relative(this.#root, join(entry.parentPath, entry.name)).split(sep).join('/')
+      keys.push(assertBlobKey(key))
       if (keys.length >= limit) break
     }
     return keys

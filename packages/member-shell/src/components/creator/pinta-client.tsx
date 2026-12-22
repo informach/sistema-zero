@@ -136,7 +136,8 @@ export function PintaClient({
   recordImageExports?: boolean
   /**
    * O tamanho da folha nova que o responsável escolheu na aba "Criações" do Família
-   * (`newDrawingSizeFromGamification`). Ausente = o tamanho de sempre (480 × 360).
+   * (`newDrawingSizeFromGamification`) orienta a área do cenário. Na Faísca, a folha
+   * segue a proporção da Cena Viva e o tamanho padrão é 590 × 300.
    */
   newDrawingSize?: { width: number; height: number }
   /**

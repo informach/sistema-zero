@@ -19,6 +19,10 @@ test('6.5: o diretório local lista os objetos por prefixo, com teto, e só os d
   const keys = [`${room}/g1/checkpoint/1-aa`, `${room}/g1/journal/1-2-bb`, `${room}/artifact/cc`]
   for (const key of keys) await store.put(key, new Uint8Array([1]))
   await store.put('rooms/outra/g1/checkpoint/1', new Uint8Array([1]))
+  store.get = async () => {
+    throw new Error('A listagem não deve ler o conteúdo dos objetos.')
+  }
+  expect(await store.list(`${room}/`, 0)).toEqual([])
   expect((await store.list(`${room}/`, 100)).sort()).toEqual([...keys].sort())
   expect(await store.list(`${room}/`, 2)).toHaveLength(2)
   expect(await store.list('rooms/nenhuma/', 10)).toEqual([])
