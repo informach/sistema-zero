@@ -10,6 +10,9 @@ export const lengths = {
   madeira: 0.2,
   passarinho: 0.62,
   passo: 0.22,
+  tecido: 0.39,
+  gole: 0.31,
+  vidro: 0.32,
 }
 export type Sound = { efeito: keyof typeof lengths; quadro: number; volume: number }
 const hz = 48000
@@ -47,6 +50,18 @@ export function samples(event: Sound) {
       a += 0.13 * Math.sin(tau * t * 890 * tone) * Math.exp(-115 * t)
       if (i > 1250) a += 0.17 * out[i - 1251]!
       if (i > 2030) a += 0.08 * out[i - 2031]!
+    } else if (efeito === 'tecido') {
+      low += 0.08 * (n - low)
+      mid += 0.27 * (n - mid)
+      a = (mid - low) * Math.sin(Math.PI * u) ** 2 * (0.72 + 0.28 * Math.sin(t * 44))
+    } else if (efeito === 'gole') {
+      phase += (tau * (260 + 146 * Math.sin(u * Math.PI * 2.4) + u * 175)) / hz
+      a = (Math.sin(phase) + 0.22 * Math.sin(phase * 2)) * Math.sin(Math.PI * u) ** 2
+    } else if (efeito === 'vidro') {
+      a =
+        (Math.sin(tau * t * 1180) + 0.32 * Math.sin(tau * t * 2368)) *
+        Math.exp(-18 * t) *
+        Math.min(1, t * 300)
     } else if (efeito === 'madeira' || efeito === 'passo') {
       const f = (efeito === 'passo' ? 116 : 470) * tone
       low += 0.13 * (n - low)
@@ -92,6 +107,9 @@ export function samples(event: Sound) {
       madeira: 0.058,
       passarinho: 0.022,
       passo: 0.085,
+      tecido: 0.036,
+      gole: 0.037,
+      vidro: 0.03,
     }[efeito] *
       volume) /
     Math.max(0.001, peak)

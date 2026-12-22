@@ -72,3 +72,9 @@ Para revisar as duas partes e as quatro esperas sem gerar nova voz, mantenha o M
 ```powershell
 bun scripts/cursos/estudio/revisar-camera.ts computacao-faisca 2 --video=aula-2.mp4 --saida=revisao-2.html --notas=docs/aulas-interativas/faisca/computacao/producao-flat2d/aula-2.camera.json
 ```
+
+## Computação 3 e objetos na mão
+
+- Na [brincadeira da meia](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a03-p01.json), reserve pelo menos um segundo para cada gesto de imitação (`vestir-meia` e `calcar-tenis`). Enquadre as mãos e o objeto. Confira se o tempo de resposta começa depois da demonstração completa. Use âncoras distintas quando o convite repetir uma frase da explicação.
+- Na [cozinha](../../../art/aulas/receitas/computacao-faisca/computacao-faisca-a03-p02.json), a peça `na-mao` inclui os dedos que seguram o copo. `pegada` identifica o ator e o ponto do pulso em coordenadas locais da arte. O braço do lado direito da tela acompanha esse ponto. Mantenha a peça à frente, com os mesmos tempos de entrada e saída do ator. Use trajetos retos e agrupe ator, bigode e copo em todos os reenquadramentos. Verifique a posição do pulso durante o movimento e a volta da mão em repouso. O copo deve baixar antes da fala.
+- A revisão inclui três pausas e os 16 planos do roteiro. Confira os sons de tecido, pisada, gole e vidro no MP4 e abra o ZIP em outra pasta para testar os vínculos.

@@ -43,6 +43,8 @@ const artItem = z.strictObject({
   entradaX: z.number().optional(),
   textoPx: z.number().positive().optional(),
   silenciosa: z.boolean().optional(),
+  // A arte em primeiro plano inclui os dedos que envolvem o objeto.
+  pegada: z.strictObject({ ator: id, x: z.number(), y: z.number() }).optional(),
   oscilar: z
     .strictObject({
       em: time,
@@ -66,7 +68,16 @@ export const recipe = z.strictObject({
         .array(
           z.strictObject({
             em: time,
-            efeito: z.enum(['passarinho', 'madeira', 'passo', 'jardim', 'abelha']),
+            efeito: z.enum([
+              'passarinho',
+              'madeira',
+              'passo',
+              'jardim',
+              'abelha',
+              'tecido',
+              'gole',
+              'vidro',
+            ]),
             volume: z.number().min(0).max(1),
           }),
         )
@@ -115,7 +126,16 @@ export const recipe = z.strictObject({
           .refine(
             (v) =>
               gestures.includes(v) ||
-              ['olhar', 'piscar', 'pensar', 'surpresa', 'comemorar', 'bater-asas'].includes(v),
+              [
+                'olhar',
+                'piscar',
+                'pensar',
+                'surpresa',
+                'comemorar',
+                'bater-asas',
+                'vestir-meia',
+                'calcar-tenis',
+              ].includes(v),
             'Pose não cadastrada',
           ),
         alvo: id.optional(),
@@ -495,6 +515,32 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         continue
       }
       if (obj.arte === 'abelha' && !obj.silenciosa) cue('abelha', start, r.som.abelha)
+      const grip = obj.pegada
+      if (grip) {
+        const person = boxes.get(grip.ator)
+        if (
+          !person ||
+          !r.atores.some((a) => a.id === grip.ator) ||
+          grip.ator === 'zappy' ||
+          !obj.frente ||
+          person.start !== start ||
+          person.end !== end ||
+          obj.oscilar ||
+          obj.entradaX !== undefined ||
+          obj.pulsar.length
+        )
+          throw Error('A pegada acompanha a entrada e a saída do personagem em ' + obj.id)
+        const wrist = (x: number, y: number) => ({
+          x: x + grip.x * obj.escala,
+          y: y + grip.y * obj.escala,
+        })
+        api.gesture(start, 'segurar-d', grip.ator, wrist(obj.x, obj.y), 0)
+        for (const m of obj.mover) {
+          if (m.arco) throw Error('Use trechos retos para conduzir a pegada')
+          api.gesture(time(m.em) + m.duracao, 'segurar-d', grip.ator, wrist(m.x, m.y), m.duracao)
+        }
+        if (end < duration) api.gesture(end, 'soltar-d', grip.ator)
+      }
       if (obj.oscilar) {
         const { ciclos, periodo, graus } = obj.oscilar
         const t = time(obj.oscilar.em),
@@ -575,9 +621,9 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
         throw Error('Gesto fora de cena ' + g.ator)
       check(t - 0.22, t, g.ator)
       if (g.pose === 'palma') cue('palma', t, r.som.palma)
-      if (g.pose === 'bater-asas') {
+      if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)
-          throw Error('Reserve ao menos um segundo para bater asas')
+          throw Error('Reserve ao menos um segundo para o gesto ' + g.pose)
         check(t - 0.22, t + g.segundos, g.ator)
       }
       let pose = g.pose
