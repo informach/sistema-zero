@@ -718,15 +718,22 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         )
           return
       }
-      const state = saveWorkspaceState(workspace)
-      const serialized = jsonStringify(state) ?? ''
-      if (!options.force && serialized === lastRegeneratedBlocksStateRef.current) return
+      const before = saveWorkspaceState(workspace)
+      const input = jsonStringify(before) ?? ''
+      if (!options.force && input === lastRegeneratedBlocksStateRef.current) return
+      // A leitura dos chapéus pode acrescentar ou retirar um personagem automático.
+      // A bandeja e o salvamento precisam do mesmo elenco que acabou de ir para a prévia.
+      let settled = false
+      const built = buildIRFromWorkspace(workspace, () => {
+        settled = true
+      })
+      const state = settled ? saveWorkspaceState(workspace) : before
+      const serialized = settled ? (jsonStringify(state) ?? '') : input
       lastAppliedBlocksStateRef.current = serialized
       lastAppliedBlocksStateObjectRef.current = state
       lastRegeneratedBlocksStateRef.current = serialized
       bumpSkippedRef.current = false
 
-      const built = buildIRFromWorkspace(workspace)
       // Lê o projeto mais recente do store (evita closure obsoleta) e preserva a
       // casca do documento (head/doctype) que os blocos não representam.
       const current = javaScriptProject(projectStoreApi.getState().project)
@@ -767,14 +774,13 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       // só abrir um jogo mudava o "Atualizado em" do card e o subia para a nuvem como
       // uma versão nova (a régua de "quem é mais novo" é esse `updatedAt`).
       const blocksUnchanged =
-        options.force === true &&
-        current !== null &&
-        jsonStringify(current.blocksState) === serialized
+        options.force === true && current !== null && jsonStringify(current.blocksState) === input
       // Comparação ESTRUTURAL do IR (uma só varredura) no lugar de
       // `JSON.stringify(a) === JSON.stringify(b)` (duas serializações O(N) do
       // projeto inteiro) — caminho de carga, mas sem desperdiçar duas strings.
       const hydrateDerivedIR = () => {
-        if (current && !deepEqualIR(current.ir, ir)) hydrateProjectState({ ir })
+        if (settled) hydrateProjectState({ ir, blocksState: state })
+        else if (current && !deepEqualIR(current.ir, ir)) hydrateProjectState({ ir })
       }
       // As mensagens já vêm escritas para a criança; publicá-las é o que permite
       // ao Zappy apontar "o nome X não existe" em vez de adivinhar.

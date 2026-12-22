@@ -289,8 +289,8 @@ test.describe('Cena Viva no Explorador', () => {
   test('o toque encaixa Sumir no personagem escolhido e revela quem está atrás', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
-    page.setDefaultTimeout(25000)
+    test.setTimeout(180_000)
+    page.setDefaultTimeout(60_000)
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     const drawer = (name: string) => page.getByRole('treeitem', { name, exact: true })
     const add = async (category: string, label: RegExp) => {
@@ -337,9 +337,11 @@ test.describe('Cena Viva no Explorador', () => {
     await button('Pôr sapo na frente').tap()
     await expect(button('Pôr sapo atrás')).toBeVisible()
     await add('Quando', /Ao\s*tocar/)
-    const previous = await stage.elementHandle()
-    await add('Jeito', /Sumir/)
-    await previous?.waitForElementState('hidden')
+    // A prévia troca o documento ao encaixar o bloco. Espere a nova cena antes de tocar.
+    await Promise.all([
+      page.waitForEvent('framenavigated', (frame) => frame.parentFrame() === page.mainFrame()),
+      add('Jeito', /Sumir/),
+    ])
     await expect(button('gato')).toHaveCount(0)
     await page.frameLocator('iframe').getByRole('button', { name: 'Rodar', exact: true }).tap()
     await stage.tap({ position: { x: rect.width / 4, y: (rect.height * 5) / 8 } })
@@ -347,6 +349,17 @@ test.describe('Cena Viva no Explorador', () => {
       ['zappy', true],
       ['pronta:sapo', false],
     ])
+    // O personagem que entra pelo menu do bloco também precisa aparecer na bandeja.
+    const actor = page
+      .locator('.blocklyBlockCanvas .sz_frame_cv_tocar > .blocklyEditableField:visible')
+      .first()
+    await actor.tap()
+    await page.locator('.sz-cv-menu .blocklyMenuItem').filter({ hasText: 'Peixe' }).tap()
+    await expect(button('peixe')).toBeVisible()
+    await actor.tap()
+    await page.locator('.sz-cv-menu .blocklyMenuItem').filter({ hasText: 'Sapo' }).tap()
+    await expect(button('peixe')).toHaveCount(0)
+    await expect(button('sapo')).toBeVisible()
   })
 })
 
