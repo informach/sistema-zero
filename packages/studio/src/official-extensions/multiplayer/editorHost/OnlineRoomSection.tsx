@@ -59,6 +59,7 @@ const IDLE: OnlineLabState = {
   problem: null,
   invitation: null,
   requests: [],
+  participants: [],
 }
 
 /** Os pedidos para entrar são relidos a cada 3 s enquanto quem hospeda está na sala. */
@@ -461,6 +462,45 @@ export function OnlineRoomSection({
               ))
             )}
           </div>
+        </div>
+      ) : null}
+      {hosting && inRoom && state.participants.length > 0 ? (
+        <div
+          className="flex flex-col gap-2 rounded-xl border-2 border-sz-border p-3"
+          data-online-seated=""
+        >
+          <strong className="text-sm text-sz-fg">{t('online.seated.title')}</strong>
+          {state.participants.map((person) => {
+            const ready = info?.ready.includes(person.slot as never) ?? false
+            return (
+              <div
+                key={person.profileId}
+                className="flex items-center gap-2 text-sm"
+                data-online-seat={person.slot}
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-sz-accent text-xs font-bold text-white">
+                  {person.slot}
+                </span>
+                <span className="flex-1">
+                  {person.you && person.host
+                    ? t('online.seated.you')
+                    : (person.label ?? t('online.seated.slot', { n: person.slot }))}
+                </span>
+                <span className={ready ? 'font-bold text-sz-success' : 'text-sz-fg-soft'}>
+                  {ready ? t('online.seated.ready') : t('online.seated.notReady')}
+                </span>
+                {person.you ? null : (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => void session?.remove(person.profileId)}
+                  >
+                    {t('online.seated.remove')}
+                  </Button>
+                )}
+              </div>
+            )
+          })}
         </div>
       ) : null}
       <p role="status" className="m-0 font-bold text-sz-fg" data-online-status="">

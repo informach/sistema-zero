@@ -45,6 +45,17 @@ export interface StudioMultiplayerOnline {
     readonly roomId: string
     readonly signal: AbortSignal
   }): Promise<readonly OnlineAdmissionRequest[]>
+  /** Quem está na sala agora (só quem hospeda vê), com o perfil para tirar da sala. */
+  participants(input: {
+    readonly roomId: string
+    readonly signal: AbortSignal
+  }): Promise<readonly OnlineParticipant[]>
+  /** Quem hospeda tira uma pessoa da sala (ela não volta por este convite). */
+  removeParticipant(input: {
+    readonly roomId: string
+    readonly profileId: string
+    readonly signal: AbortSignal
+  }): Promise<void>
   /** Quem hospeda aprova ou recusa um pedido. */
   decideRequest(input: {
     readonly roomId: string
@@ -58,6 +69,15 @@ export interface StudioMultiplayerOnline {
 export interface OnlineInvitation {
   readonly code: string
   readonly expiresAt: string
+}
+
+/** Uma pessoa na sala, vista por quem hospeda (o rótulo é o do pedido aprovado, ou nenhum). */
+export interface OnlineParticipant {
+  readonly slot: number
+  readonly profileId: string
+  readonly label: string | null
+  readonly host: boolean
+  readonly you: boolean
 }
 
 /** Um pedido para entrar, visto por quem hospeda. */

@@ -369,6 +369,7 @@ describe('HTTP das salas', () => {
       ['/v1/rooms/:roomId/invitations', 'POST'],
       ['/v1/rooms/:roomId/admissions', 'GET'],
       ['/v1/rooms/:roomId/admissions/:requestId/:verdict', 'POST'],
+      ['/v1/rooms/:roomId/participants', 'GET'],
       ['/v1/rooms/:roomId/participants/:profileId/kick', 'POST'],
       ['/v1/rooms/:roomId/reports', 'POST'],
       ['/v1/invitations/resolve', 'POST'],

@@ -14,6 +14,7 @@ const BFF = readFileSync(
 const NOT_RETURNED = new Set([
   'GET',
   'POST',
+  'DELETE',
   // Só lido: fora do canônico o BFF segue pelo V1 ou fecha com `SERVICE_UNAVAILABLE`.
   'CREATION_REOPEN_REQUIRED',
 ])

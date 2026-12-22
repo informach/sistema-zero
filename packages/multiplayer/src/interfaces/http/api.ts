@@ -36,6 +36,8 @@ const INVITE_ROUTE = /^\/v1\/invitations\/(resolve|request)$/
 const REPORT_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/reports$/i
 /** Expulsar (5.3c): quem hospeda tira uma pessoa da sala. */
 const KICK_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants\/([0-9a-f-]{36})\/kick$/i
+/** Quem está na sala (o "Na sala" de quem hospeda): só leitura do banco. */
+const PARTICIPANTS_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/participants$/i
 const ADMISSION_ROUTE = /^\/v1\/admissions\/([0-9a-f-]{36})$/i
 /**
  * O responsável da criança de outra família (5.3b): os pedidos que esperam por ele e os vínculos
@@ -362,6 +364,11 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (!report.success) throw new RoomRefusal('RULES_INVALID')
         return json(201, await service.report(actor, reported[1] as string, report.data.reason))
       }
+      const seated = PARTICIPANTS_ROUTE.exec(url.pathname)
+      if (seated) {
+        if (request.method !== 'GET') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+        return json(200, await service.participants(actor, seated[1] as string))
+      }
       const kick = KICK_ROUTE.exec(url.pathname)
       if (kick) {
         if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
@@ -433,6 +440,7 @@ export function createHttpApi(deps: HttpApiDeps) {
     if (url.pathname.startsWith('/internal/')) return internalRoute(request, url)
     const invite =
       INVITE_ROOM_ROUTE.exec(url.pathname) ??
+      PARTICIPANTS_ROUTE.exec(url.pathname) ??
       INVITE_ROUTE.exec(url.pathname) ??
       ADMISSION_ROUTE.exec(url.pathname) ??
       KICK_ROUTE.exec(url.pathname) ??

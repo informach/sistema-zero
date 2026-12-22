@@ -18,6 +18,7 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   ['GET', `/v1/rooms/${ID}/admissions`],
   ['POST', `/v1/rooms/${ID}/admissions/${ID}/approve`],
   ['POST', `/v1/rooms/${ID}/admissions/${ID}/deny`],
+  ['GET', `/v1/rooms/${ID}/participants`],
   ['POST', `/v1/rooms/${ID}/participants/${ID}/kick`],
   ['POST', `/v1/rooms/${ID}/reports`],
   ['POST', '/v1/invitations/resolve'],

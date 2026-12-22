@@ -196,6 +196,32 @@ dbTest('a família pede, quem hospeda vê o nome e aprova, e a criança entra', 
   expect(seat).toBeTruthy()
 })
 
+dbTest(
+  '"Na sala": só quem hospeda vê quem está em cada lugar, com o rótulo do pedido',
+  async () => {
+    const { rooms, invitations, host, room } = await setup()
+    const { invitation } = await invitations.issue(host, room.roomId)
+    const child = childOf(host, 'Ana Júlia')
+    const asked = await invitations.request(child, invitation.code)
+    await invitations.decide(host, room.roomId, asked.request.id, 'approve')
+    await rooms.reserveSeat(child, { roomId: room.roomId, generation: room.generation })
+    // Quem não hospeda recebe o mesmo que uma sala que não existe.
+    expect(await refusalCode(invitations.participants(child, room.roomId))).toBe('INVITE_INVALID')
+    expect(await refusalCode(invitations.participants(host, randomUUID()))).toBe('INVITE_INVALID')
+    const { participants } = await invitations.participants(host, room.roomId)
+    const mine = participants.find((item) => item.you)
+    const theirs = participants.find((item) => item.profileId === child.subjectId.toLowerCase())
+    expect(theirs).toMatchObject({ label: 'Ana Júlia', host: false, you: false })
+    if (mine) expect(mine).toMatchObject({ host: true, you: true })
+    // Tirada da sala, a pessoa some da lista.
+    await invitations.kick(host, room.roomId, child.subjectId)
+    const after = await invitations.participants(host, room.roomId)
+    expect(
+      after.participants.some((item) => item.profileId === child.subjectId.toLowerCase()),
+    ).toBe(false)
+  },
+)
+
 dbTest('a chave dos pais desligada barra o pedido e o lugar', async () => {
   const { rooms, invitations, host, room, participation } = await setup()
   const { invitation } = await invitations.issue(host, room.roomId)

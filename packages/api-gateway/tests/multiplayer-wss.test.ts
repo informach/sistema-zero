@@ -939,6 +939,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       '/multiplayer/v1/rooms/:roomId/close',
       '/multiplayer/v1/rooms/:roomId/connect',
       '/multiplayer/v1/rooms/:roomId/invitations',
+      '/multiplayer/v1/rooms/:roomId/participants',
       '/multiplayer/v1/rooms/:roomId/participants/:profileId/kick',
       '/multiplayer/v1/rooms/:roomId/reports',
       '/multiplayer/v1/rooms/:roomId/seats',
@@ -988,6 +989,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
       // 5.3b: o responsável lê os pedidos e os vínculos de confiança de uma criança.
       '/multiplayer/v1/guardian/children/:profileId/admissions',
       '/multiplayer/v1/guardian/children/:profileId/trusted-links',
+      '/multiplayer/v1/rooms/:roomId/participants',
     ])
       expect(byPath.get(path)?.methods).toEqual(['GET'])
     for (const path of [

@@ -76,6 +76,17 @@ type Room = typeof rooms.$inferSelect
  * hospeda. O responsável aprova (e pode marcar quem hospeda como criança amiga: vínculo de
  * confiança, que pula essa espera nos próximos pedidos) ou recusa. Adulto de outra conta não pede.
  */
+/** Quem está na sala, para quem hospeda (sem nome real: o rótulo é o do pedido aprovado). */
+export interface RoomParticipantsView {
+  readonly participants: readonly {
+    readonly slot: number
+    readonly profileId: string
+    readonly label: string | null
+    readonly host: boolean
+    readonly you: boolean
+  }[]
+}
+
 export class InvitationService {
   constructor(
     private readonly deps: {
@@ -310,6 +321,63 @@ export class InvitationService {
           ? { otherFamily: true }
           : {}),
         createdAt: row.createdAt.toISOString(),
+      })),
+    }
+  }
+
+  /**
+   * Quem está na sala agora, visto só por quem hospeda (a lista "Na sala" com "Tirar da sala"): o
+   * lugar, o perfil (para tirar) e o rótulo do pedido aprovado (o apelido de quem é de outra
+   * família, o nome de quem é da família). Quem entrou sem pedido (a equipe, pelo código da sala)
+   * fica sem rótulo, e a tela mostra o lugar. Reserva vencida não conta.
+   */
+  async participants(actor: MultiplayerActor, rawRoomId: string): Promise<RoomParticipantsView> {
+    const roomId = this.roomIdOf(rawRoomId)
+    const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
+    if (!room) return refuse('INVITE_INVALID')
+    this.assertHost(actor, room)
+    const now = this.deps.clock()
+    const seated = await this.deps.db
+      .select({
+        profileId: roomParticipants.profileId,
+        slot: roomParticipants.slot,
+        status: roomParticipants.status,
+        reservationUntil: roomParticipants.reservationUntil,
+      })
+      .from(roomParticipants)
+      .where(and(eq(roomParticipants.roomId, room.id), ne(roomParticipants.status, 'left')))
+      .orderBy(asc(roomParticipants.slot))
+    const present = seated.filter(
+      (row) =>
+        row.status !== 'reserved' || (row.reservationUntil !== null && row.reservationUntil > now),
+    )
+    const approved = present.length
+      ? await this.deps.db
+          .select({ profileId: admissionRequests.profileId, label: admissionRequests.displayLabel })
+          .from(admissionRequests)
+          .where(
+            and(
+              eq(admissionRequests.roomId, room.id),
+              eq(admissionRequests.status, 'approved'),
+              inArray(
+                admissionRequests.profileId,
+                present.map((row) => row.profileId),
+              ),
+            ),
+          )
+          .orderBy(desc(admissionRequests.createdAt))
+      : []
+    const labels = new Map<string, string>()
+    for (const row of approved)
+      if (row.label && !labels.has(row.profileId)) labels.set(row.profileId, row.label)
+    const self = actor.subjectId.toLowerCase()
+    return {
+      participants: present.map((row) => ({
+        slot: row.slot,
+        profileId: row.profileId,
+        label: labels.get(row.profileId) ?? null,
+        host: row.profileId === room.hostProfileId,
+        you: row.profileId === self,
       })),
     }
   }

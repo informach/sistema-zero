@@ -17,6 +17,7 @@ import type { RoomInfoMessage } from '@sistemazero/multiplayer-client/room-proto
 import {
   type OnlineAdmissionRequest,
   type OnlineInvitation,
+  type OnlineParticipant,
   OnlineRoomRefusal,
   type StudioMultiplayerOnline,
 } from '../../../studio/multiplayer-online'
@@ -42,6 +43,8 @@ export interface OnlineLabState {
   readonly invitation: OnlineInvitation | null
   /** Os pedidos para entrar que esperam quem hospeda. */
   readonly requests: readonly OnlineAdmissionRequest[]
+  /** Quem está na sala agora (só quem hospeda vê), para "Na sala" e "Tirar da sala". */
+  readonly participants: readonly OnlineParticipant[]
 }
 
 export interface OnlineRoomArtifact {
@@ -109,6 +112,8 @@ export interface OnlineLabSession {
   refreshRequests(): Promise<void>
   /** Quem hospeda aprova ou recusa um pedido. */
   decide(requestId: string, approve: boolean): Promise<void>
+  /** Quem hospeda tira uma pessoa da sala. */
+  remove(profileId: string): Promise<void>
   /** Quem hospeda encerra a sala para todos (o lugar de anfitriã fica livre na hora). */
   end(): Promise<void>
   leave(): Promise<void>
@@ -124,6 +129,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     problem: null,
     invitation: null,
     requests: [],
+    participants: [],
   }
   /** O que vale enquanto a pessoa está numa sala; trocar de sala troca tudo junto. */
   let current: {
@@ -176,6 +182,7 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       problem,
       invitation: null,
       requests: [],
+      participants: [],
     })
   }
 
@@ -302,11 +309,17 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     const active = current
     if (!active || !state.isHost) return
     try {
-      const requests = await deps.online.pendingRequests({
-        roomId: active.room.roomId,
-        signal: active.lifetime.signal,
-      })
-      if (current === active) set({ requests })
+      const [requests, participants] = await Promise.all([
+        deps.online.pendingRequests({
+          roomId: active.room.roomId,
+          signal: active.lifetime.signal,
+        }),
+        deps.online.participants({
+          roomId: active.room.roomId,
+          signal: active.lifetime.signal,
+        }),
+      ])
+      if (current === active) set({ requests, participants })
     } catch {
       // A lista é só leitura: a próxima leitura tenta de novo, sem virar problema na tela.
     }
@@ -393,6 +406,22 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         })
         if (current === active)
           set({ requests: state.requests.filter((request) => request.id !== requestId) })
+      } catch (error) {
+        if (current === active) set({ problem: { code: codeOf(error) } })
+      }
+      await refreshRequests()
+    },
+    async remove(profileId: string) {
+      const active = current
+      if (!active || !state.isHost) return
+      try {
+        await deps.online.removeParticipant({
+          roomId: active.room.roomId,
+          profileId,
+          signal: active.lifetime.signal,
+        })
+        if (current === active)
+          set({ participants: state.participants.filter((item) => item.profileId !== profileId) })
       } catch (error) {
         if (current === active) set({ problem: { code: codeOf(error) } })
       }

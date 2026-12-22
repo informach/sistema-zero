@@ -109,6 +109,36 @@ export function createMultiplayerOnlineAdapter(
           : [],
       )
     },
+    async participants({ roomId, signal }) {
+      const body = await call(room(roomId, 'participantes'), { method: 'GET' }, signal)
+      const list = record(body) && Array.isArray(body.participants) ? body.participants : null
+      if (!list) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return list.flatMap((item: unknown) =>
+        record(item) &&
+        typeof item.slot === 'number' &&
+        text(item.profileId) &&
+        (item.label === null || text(item.label)) &&
+        typeof item.host === 'boolean' &&
+        typeof item.you === 'boolean'
+          ? [
+              {
+                slot: item.slot,
+                profileId: item.profileId,
+                label: item.label,
+                host: item.host,
+                you: item.you,
+              },
+            ]
+          : [],
+      )
+    },
+    async removeParticipant({ roomId, profileId, signal }) {
+      await call(
+        `${room(roomId, 'participantes')}/${encodeURIComponent(profileId)}/expulsar`,
+        json({}),
+        signal,
+      )
+    },
     async decideRequest({ roomId, requestId, approve, signal }) {
       await call(
         `${room(roomId, 'pedidos')}/${encodeURIComponent(requestId)}/${approve ? 'aprovar' : 'recusar'}`,

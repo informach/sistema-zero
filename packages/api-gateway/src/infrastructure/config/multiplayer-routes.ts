@@ -169,6 +169,13 @@ export function multiplayerGatewayFromEnv(
       },
       {
         ...room,
+        id: 'multiplayer-room-participants',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/rooms/:roomId/participants',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
         id: 'multiplayer-admission-decide',
         pathPattern: '/multiplayer/v1/rooms/:roomId/admissions/:requestId/:verdict',
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },

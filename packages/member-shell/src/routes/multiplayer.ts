@@ -582,6 +582,18 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         )
       },
     },
+    /** Quem está na sala ("Na sala" de quem hospeda), com o perfil para tirar da sala. */
+    roomParticipants: {
+      async GET(_request: Request, context: RoomContext) {
+        const session = await deliverySession()
+        if (session instanceof Response) return session
+        const roomId = await roomOf(context)
+        if (!roomId) return invalid()
+        return passthrough(
+          await deps.gateway.gatewayFetch(room(roomId, 'participants'), { method: 'GET' }),
+        )
+      },
+    },
     decideAdmission: {
       async POST(_request: Request, context: DecisionContext) {
         const session = await deliverySession()

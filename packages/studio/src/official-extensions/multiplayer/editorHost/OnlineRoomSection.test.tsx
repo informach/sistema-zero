@@ -31,6 +31,10 @@ function adapter(overrides: Partial<StudioMultiplayerOnline> = {}) {
       return []
     },
     async decideRequest() {},
+    async participants() {
+      return []
+    },
+    async removeParticipant() {},
     ...overrides,
   }
   return { online, created }
